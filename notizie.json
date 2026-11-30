@@ -1,215 +1,212 @@
 {
  "v": 1,
- "data": "2026-11-28",
+ "data": "2026-11-30",
  "articoli": [
   {
-   "id": "2026-11-28-black-friday",
-   "cat": "Consumi",
-   "nastro": "Black Friday, in media 262 € a testa",
-   "titolo": "Black Friday, Confcommercio stima una spesa media di 262 € a testa",
-   "evid": "262 € a testa",
-   "sommario": "Secondo l'Ufficio Studi di Confcommercio, nella settimana del Black Friday gli italiani spendono in tutto 6,6 miliardi di euro, tra negozi e siti. Per chi compra vale una regola precisa su come si calcolano gli sconti.",
-   "numero": "262 €",
-   "nota": "6,6 miliardi in tutto",
-   "didascalia": "La spesa media a persona stimata da Confcommercio per la settimana del Black Friday 2026",
+   "id": "2026-11-30-cambio-luce",
+   "cat": "Bollette",
+   "nastro": "Luce, da dicembre il cambio in un giorno",
+   "titolo": "Luce, dal 1° dicembre si cambia fornitore in un giorno lavorativo",
+   "evid": "in un giorno lavorativo",
+   "sommario": "Da martedì 1° dicembre il passaggio da un venditore di energia elettrica a un altro diventa molto più rapido. Vale per le famiglie, non per il gas e non per le imprese.",
+   "numero": "24 ore",
+   "nota": "dal 1° dicembre",
+   "didascalia": "Il tempo massimo della fase tecnica del cambio di fornitore della luce, con le nuove regole dell'ARERA",
    "breve": [
-    "Giovedì 26 novembre Confcommercio ha stimato per la settimana del Black Friday un giro d'affari di 6,6 miliardi di euro e una spesa media di 262 € a persona.",
-    "Secondo la stessa stima, il valore delle vendite cresce del 3,1% rispetto al 2025 e sette persone su dieci approfittano delle offerte anche per i regali di Natale.",
-    "Per legge, chi annuncia uno sconto deve indicare come prezzo di partenza il più basso praticato nei 30 giorni precedenti."
+    "Da martedì 1° dicembre 2026 le famiglie possono cambiare venditore di energia elettrica in un giorno lavorativo, una volta finiti i controlli iniziali.",
+    "Le nuove regole sono state decise a marzo dall'ARERA, l'autorità che controlla luce e gas, e valgono solo per la luce delle case: gas e imprese restano con le regole di prima.",
+    "Finisce il vincolo del giorno 10: finora chi voleva cambiare fornitore dal mese successivo doveva fare richiesta entro quella data."
    ],
    "corpo": [
     {
-     "h": "Che cosa ha stimato Confcommercio",
+     "h": "Che cosa cambia",
      "p": [
-      "Il Black Friday è una giornata di sconti nata negli Stati Uniti. Quest'anno è caduto venerdì 27 novembre, ma molti negozi e siti allungano le offerte a tutta la settimana.",
-      "Giovedì 26 novembre l'Ufficio Studi di Confcommercio, l'associazione che rappresenta i commercianti, ha diffuso le sue stime. Nella settimana delle offerte il giro d'affari, cioè il valore di tutto quello che si vende, arriva a 6,6 miliardi di euro, contando sia gli acquisti nei negozi sia quelli online. La spesa media è di 262 € a persona. Il valore delle vendite cresce del 3,1% rispetto al 2025."
+      "Chi ha un contratto per la luce di casa può scegliere da chi comprare l'energia. Cambiare venditore, cioè l'azienda che manda le bollette, finora richiedeva diverse settimane.",
+      "Da martedì 1° dicembre 2026 entrano in vigore le nuove regole dell'ARERA, l'Autorità di regolazione per energia, reti e ambiente, approvate a marzo. Il passaggio vero e proprio da un venditore all'altro, la parte tecnica, deve concludersi entro un giorno lavorativo, cioè in 24 ore."
      ]
     },
     {
-     "h": "Come comprano gli italiani",
+     "h": "Come funziona",
      "p": [
-      "Secondo Confcommercio, il 72,1% degli intervistati usa sia i negozi sia i siti, il 22,6% compra solo online e il 5,3% solo nei negozi.",
-      "Il 70% usa le offerte anche per comprare i regali di Natale. Per l'associazione, solo una parte di questi acquisti, tra il 10 e il 15%, è spesa in più: il resto è spesa che altrimenti si farebbe a dicembre e che viene solo anticipata."
+      "Prima del passaggio ci sono dei controlli: si verificano i dati del cliente e della fornitura, cioè il contatore e il punto di prelievo. Secondo Libero Quotidiano e greenMe, questa verifica può durare fino a due giorni lavorativi.",
+      "Poi parte la fase tecnica, che con le nuove regole richiede al massimo un giorno lavorativo. In tutto, dalla richiesta al cambio, il processo non deve superare le tre settimane.",
+      "Finora la regola era diversa: per cambiare venditore dal primo giorno del mese successivo bisognava fare richiesta entro il giorno 10. Ora il cambio può partire in qualsiasi giorno lavorativo del mese."
      ]
     },
     {
-     "h": "La regola dei 30 giorni",
+     "h": "Chi può usarlo e chi no",
      "p": [
-      "Dal 2023 in Italia vale una regola europea, la direttiva Omnibus, entrata nell'articolo 17-bis del Codice del consumo. Chi annuncia uno sconto deve indicare come prezzo precedente il prezzo più basso praticato nei 30 giorni prima dello sconto.",
-      "Un esempio: un televisore costa 400 €, poi il prezzo sale a 500 € e infine viene proposto a 450 € come sconto del 10%. Per la legge il prezzo di partenza è 400 €, quindi a 450 € non c'è nessuno sconto.",
-      "Ci sono alcune eccezioni, per esempio per i prodotti alimentari che si deteriorano in fretta e per i prodotti in vendita da meno di 30 giorni. Chi pensa che uno sconto non rispetti la regola può fare una segnalazione all'Autorità Antitrust."
+      "Il cambio rapido vale solo per l'energia elettrica e solo per i clienti domestici, cioè le case. Per il gas restano le regole attuali. Sono escluse anche le imprese, i negozi e chi ha una partita IVA.",
+      "Restano fuori anche alcune forniture con bollette non pagate: per esempio quelle già sospese dal vecchio venditore per morosità. In questi casi il cambio è ancora possibile, ma con i tempi ordinari, più lunghi."
      ]
     },
     {
-     "h": "Se si compra online",
+     "h": "A che cosa fare attenzione",
      "p": [
-      "Per gli acquisti a distanza, come quelli su internet, chi compra ha di norma 14 giorni dalla consegna per ripensarci e restituire il prodotto. È il diritto di recesso, che ha alcune eccezioni previste dalla legge."
+      "Per i contratti firmati a distanza, per telefono o su internet, resta il diritto di ripensamento: 14 giorni per tornare indietro.",
+      "Chi ha un'offerta unica per luce e gas, detta dual fuel, può perdere gli sconti legati al gas se cambia solo il fornitore della luce.",
+      "Il Codacons, associazione dei consumatori, ha accolto con favore la misura. L'associazione Assium invita invece a fare attenzione al telemarketing aggressivo e ai contratti non richiesti."
      ]
     }
    ],
-   "perche": "Il prezzo precedente scritto accanto allo sconto dice da quale cifra si parte davvero. Sapere come va calcolato aiuta a capire quanto vale davvero un'offerta.",
+   "perche": "Cambiare fornitore della luce diventa più semplice e veloce. Prima di firmare conta leggere bene le condizioni dell'offerta, compresi gli sconti legati ad altri contratti.",
    "fonti": [
     {
-     "nome": "LaPresse",
-     "titolo": "Le stime di Confcommercio sul Black Friday (26 novembre)",
-     "url": "https://www.lapresse.it/economia/2026/11/26/black-friday-confcom-stima-giro-daffari-da-66-mld/"
-    },
-    {
-     "nome": "Sky TG24",
-     "titolo": "Giro d'affari, spesa media e canali di acquisto secondo Confcommercio (26 novembre)",
-     "url": "https://tg24.sky.it/economia/2026/11/26/black-friday-confcom-giro-affari"
-    },
-    {
-     "nome": "Italpress",
-     "titolo": "Confcommercio e la settimana del Black Friday (26 novembre)",
-     "url": "https://www.italpress.com/confcom-per-il-black-friday-giro-daffari-da-66-miliardi-di-euro/"
-    },
-    {
-     "nome": "Quotidiano di Ragusa",
-     "titolo": "La regola dei 30 giorni sul prezzo precedente e il diritto di recesso",
-     "url": "https://www.quotidianodiragusa.it/2026/11/13/tecnologie/sconti-falsi-black-friday-prezzo-precedente-30-giorni/"
-    },
-    {
-     "nome": "Affaritaliani",
-     "titolo": "Le date del Black Friday 2026 e come si calcolano gli sconti",
-     "url": "https://www.affaritaliani.it/economia/black-friday-2026-quando-inizia-e-come-riconoscere-i-falsi-sconti.html"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-28-export-extra-ue",
-   "cat": "Commercio",
-   "nastro": "Export fuori dall'Ue: −1,8% a ottobre",
-   "titolo": "Istat, a ottobre l'export verso i Paesi fuori dall'Ue cala dell'1,8%",
-   "evid": "cala dell'1,8%",
-   "sommario": "A ottobre le vendite italiane verso i Paesi fuori dall'Unione europea sono scese rispetto a settembre, mentre gli acquisti sono saliti. Il saldo resta positivo, ma pesa di più l'energia.",
-   "numero": "−1,8%",
-   "nota": "su settembre",
-   "didascalia": "La variazione delle esportazioni italiane verso i Paesi fuori dall'Unione europea a ottobre 2026, rispetto a settembre",
-   "breve": [
-    "Venerdì 27 novembre l'Istat ha comunicato che a ottobre l'export verso i Paesi fuori dall'Ue è sceso dell'1,8% rispetto a settembre, mentre l'import è salito del 10,7%.",
-    "Rispetto a ottobre 2025 l'export è comunque cresciuto del 3,7%, con aumenti verso la Cina (+13,6%) e gli Stati Uniti (+10,9%).",
-    "Il saldo resta positivo ma scende a 2.337 milioni di euro, da 5.183 milioni di un anno prima, soprattutto per il peso dell'energia comprata all'estero."
-   ],
-   "corpo": [
-    {
-     "h": "Che cosa ha detto l'Istat",
-     "p": [
-      "L'export, o esportazioni, è il valore di quello che le aziende italiane vendono all'estero. L'import, o importazioni, è il valore di quello che l'Italia compra dall'estero.",
-      "Venerdì 27 novembre l'Istat, l'istituto nazionale di statistica, ha comunicato che a ottobre l'export verso i Paesi fuori dall'Unione europea è sceso dell'1,8% rispetto a settembre. L'import invece è salito del 10,7%."
-     ]
-    },
-    {
-     "h": "Che cosa si vende di meno",
-     "p": [
-      "Rispetto a settembre sono calate le vendite di quasi tutti i tipi di prodotti: i beni intermedi, cioè materiali e componenti che servono ad altre aziende per produrre (−4,2%), i beni di consumo durevoli, come mobili ed elettrodomestici (−3,1%), i beni strumentali, cioè macchinari e attrezzature (−2,5%), e i beni di consumo non durevoli, come cibo e vestiti (−2,3%). È salito solo l'export di energia (+24,0%).",
-      "Se si guarda a un anno prima, il quadro è diverso: rispetto a ottobre 2025 l'export è cresciuto del 3,7%. Sono aumentate soprattutto le vendite verso la Cina (+13,6%), gli Stati Uniti (+10,9%) e la Turchia (+8,0%). Sono calate quelle verso i Paesi dell'Opec, i grandi produttori di petrolio (−6,7%), e la Svizzera (−2,9%)."
-     ]
-    },
-    {
-     "h": "Il peso dell'energia",
-     "p": [
-      "Il saldo commerciale è la differenza tra quello che si vende e quello che si compra. A ottobre è rimasto positivo, cioè l'Italia ha venduto più di quanto ha comprato, ma è sceso a 2.337 milioni di euro, contro i 5.183 milioni di ottobre 2025.",
-      "A pesare è soprattutto l'energia. Il deficit energetico, cioè quanto si spende per l'energia importata in più di quanto se ne vende, è salito a 6.889 milioni di euro, da 3.582 milioni di un anno prima. Senza l'energia il saldo è positivo per 9.226 milioni, più degli 8.765 milioni di ottobre 2025.",
-      "Nei primi dieci mesi dell'anno il saldo con i Paesi fuori dall'Ue è positivo per 38,5 miliardi di euro, contro i 35,4 miliardi dello stesso periodo del 2025."
-     ]
-    },
-    {
-     "h": "Che cosa guardare adesso",
-     "p": [
-      "I dati di un solo mese possono cambiare molto. Per questo l'Istat confronta anche periodi più lunghi: tra agosto e ottobre l'export è rimasto fermo rispetto ai tre mesi prima, mentre l'import è cresciuto dell'1,0%, spinto dall'energia (+13,6%)."
-     ]
-    }
-   ],
-   "perche": "Vendere all'estero è una parte importante del lavoro di molte aziende italiane. Il saldo con l'estero mostra inoltre quanto costa all'Italia l'energia che deve comprare fuori.",
-   "fonti": [
-    {
-     "nome": "Agrapress",
-     "titolo": "I dati Istat sul commercio con i Paesi extra Ue a ottobre, per prodotti e Paesi",
-     "url": "https://www.agrapress.it/2026/11/commercio-extra-ue-istat-a-ottobre-export-18-import-107-su-mese-saldo-commerciale-2-337mln/"
-    },
-    {
-     "nome": "La Voce d'Italia",
-     "titolo": "Export extra Ue in calo a ottobre, saldo energetico e non energetico",
-     "url": "https://lavoceditalia.com/2026/11/27/846092/commercio-extra-ue-frenata-dellexport-a-ottobre-boom-dellimport/"
-    },
-    {
-     "nome": "Tgcom24",
-     "titolo": "Il commercio estero extra Ue a ottobre secondo l'Istat",
-     "url": "https://www.tgcom24.mediaset.it/economia/commercio-estero-istat-ue-unione-europea_119480927-202602k.shtml"
-    },
-    {
-     "nome": "Geagency",
-     "titolo": "Export extra Ue e saldo commerciale di ottobre",
-     "url": "https://geagency.it/breaking-news/commercio-istat-a-ottobre-18-export-extra-ue-surplus-scende-a-23-mld-euro/"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-28-borsa",
-   "cat": "Borsa",
-   "nastro": "Borsa, Milano sale ancora: +1,9%",
-   "titolo": "Borsa, Milano sale ancora dell'1,9% con UniCredit e Fincantieri",
-   "evid": "sale ancora dell'1,9%",
-   "sommario": "Venerdì 27 novembre la Borsa di Milano ha chiuso il secondo giorno di fila in forte rialzo ed è tornata sopra i 49.000 punti. In testa Fincantieri, UniCredit e STMicroelectronics.",
-   "numero": "+1,9%",
-   "nota": "sopra 49.000 punti",
-   "didascalia": "Il rialzo del Ftse Mib, l'indice delle principali aziende della Borsa di Milano, nella seduta di venerdì 27 novembre",
-   "breve": [
-    "Venerdì 27 novembre il Ftse Mib ha chiuso in rialzo di circa l'1,9%, sopra i 49.000 punti, dopo il +2,36% di giovedì 26 novembre.",
-    "Fincantieri è salita di circa il 5,7%, UniCredit del 4,3% e STMicroelectronics del 3,9%. Pirelli ha chiuso in lieve calo (−0,3%).",
-    "Wall Street ha riaperto dopo la festa del Ringraziamento, con una seduta più corta del solito."
-   ],
-   "corpo": [
-    {
-     "h": "Che cosa è successo",
-     "p": [
-      "Il Ftse Mib è l'**indice** che riassume l'andamento delle 40 aziende più grandi della Borsa di Milano. Venerdì 27 novembre ha chiuso in rialzo di circa l'1,9%, poco sopra i 49.000 punti.",
-      "È il secondo giorno di fila di forte crescita: giovedì 26 novembre il Ftse Mib era salito del 2,36%. I due rialzi hanno più che recuperato i cali di martedì 24 e mercoledì 25 novembre. Nell'intera settimana l'indice ha guadagnato poco più dell'1%."
-     ]
-    },
-    {
-     "h": "Chi è salito di più",
-     "p": [
-      "Il rialzo più forte è stato di Fincantieri, che costruisce navi, salita di circa il 5,7%. UniCredit, una delle principali banche italiane, è salita di circa il 4,3%, dopo un nuovo via libera delle autorità all'acquisto della banca tedesca Commerzbank.",
-      "È salita anche STMicroelectronics, che produce microchip (+3,9%). Tra le poche **azioni** in calo c'è Pirelli, che produce pneumatici, scesa dello 0,3%."
-     ]
-    },
-    {
-     "h": "Perché le Borse salgono",
-     "p": [
-      "Secondo l'agenzia Radiocor, Milano ha continuato a recuperare dopo gli scossoni delle ultime settimane sulle aziende legate all'intelligenza artificiale, seguendo la ripresa del Nasdaq, la Borsa americana dove sono quotate molte aziende tecnologiche.",
-      "Venerdì 27 novembre **Wall Street**, la Borsa di New York, ha riaperto dopo la festa del Ringraziamento, ma con una seduta più corta del solito, nel giorno del Black Friday."
-     ]
-    },
-    {
-     "h": "Che cosa vuol dire per chi risparmia",
-     "p": [
-      "Chi ha risparmi in fondi che contengono azioni, anche attraverso un fondo pensione, ha visto in questa settimana il loro valore scendere e poi risalire. Sono movimenti normali per la Borsa: più che i singoli giorni, conta il periodo lungo."
-     ]
-    }
-   ],
-   "perche": "Due giorni di forti rialzi dopo due di forti cali mostrano quanto la Borsa possa cambiare in fretta. Capire che cosa muove i prezzi aiuta a non giudicare i propri risparmi da una sola giornata.",
-   "fonti": [
-    {
-     "nome": "Money.it",
-     "titolo": "La chiusura del Ftse Mib e dei singoli titoli (27 novembre)",
-     "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-27-11-2026"
-    },
-    {
-     "nome": "L'Unione Sarda (Radiocor)",
-     "titolo": "Milano prosegue il recupero, i titoli migliori e peggiori (27 novembre)",
-     "url": "https://www.unionesarda.it/economia/borsa-milano-prosegue-il-recupero-ftse-mib-1-9-jlzl49yi"
+     "nome": "Open",
+     "titolo": "Le nuove regole sul cambio di fornitore della luce (29 novembre)",
+     "url": "https://www.open.online/2026/11/29/cambio-rapido-fornitore-bolletta-luce-24-ore/"
     },
     {
      "nome": "Il Sole 24 Ore",
-     "titolo": "Gli indici di Borsa del 27 novembre (Radiocor)",
-     "url": "https://stream24.ilsole24ore.com/video/radiocor/la-borsa-indici-27-novembre-2026/AJd4R8UC"
+     "titolo": "Il cambio di fornitore elettrico in 24 ore da dicembre (29 novembre)",
+     "url": "https://stream24.ilsole24ore.com/video/economia/energia-primo-dicembre-si-potra-cambiare-fornitore-elettricita-24-ore/AJDzIMWC"
     },
     {
-     "nome": "Milano Finanza",
-     "titolo": "La diretta dei mercati e la chiusura anticipata di Wall Street (27 novembre)",
-     "url": "https://www.milanofinanza.it/news/borse-oggi-diretta-27-novembre-2026-chiusura-apertura-europee-borsa-milano-ftse-mib-piazza-affari-202611270737073527"
+     "nome": "Libero Quotidiano",
+     "titolo": "Come funziona il cambio di gestore della luce e chi resta escluso (28 novembre)",
+     "url": "https://www.liberoquotidiano.it/news/economia/cambio-gestore-in-24-ore-bollette-della-luce-dall1-dicembre-cambia-tutto/"
+    },
+    {
+     "nome": "Energia Oltre",
+     "titolo": "Le regole dell'ARERA, la morosità e il diritto di ripensamento (16 novembre)",
+     "url": "https://energiaoltre.it/bollette-dal-1-dicembre-2026-sara-possibile-cambiare-fornitore-di-luce-in-24-ore/"
+    },
+    {
+     "nome": "greenMe",
+     "titolo": "Le fasi del cambio e i tempi della verifica (29 novembre)",
+     "url": "https://www.greenme.it/energia/cambio-gestore-energia-elettrica-1-dicembre-2026/"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30-sp-francia",
+   "cat": "Europa",
+   "nastro": "Francia, S&P mette il voto sotto esame",
+   "titolo": "Francia, S&P conferma il voto A+ ma lo mette sotto osservazione",
+   "evid": "sotto osservazione",
+   "sommario": "Venerdì 27 novembre l'agenzia S&P ha lasciato invariato il giudizio sul debito francese, ma ha cambiato la prospettiva da stabile a negativa. Pesano il debito che cresce, l'economia debole e l'incertezza politica.",
+   "numero": "A+",
+   "nota": "outlook negativo",
+   "didascalia": "Il voto di S&P sul debito pubblico della Francia, confermato venerdì 27 novembre",
+   "breve": [
+    "Venerdì 27 novembre S&P Global Ratings ha confermato per la Francia il voto A+, ma ha portato la prospettiva da stabile a negativa.",
+    "Tra i motivi l'agenzia indica il debito pubblico in aumento, una crescita economica modesta e il rischio che le divisioni politiche continuino anche dopo le elezioni presidenziali del 2027.",
+    "Secondo l'istituto di statistica francese Insee, nel terzo trimestre del 2026 il prodotto interno lordo della Francia è sceso dello 0,2%."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa ha deciso S&P",
+     "p": [
+      "S&P Global Ratings è una delle tre grandi agenzie che danno un voto ai debiti degli Stati, il **rating**. Il voto dice quanto è probabile, secondo l'agenzia, che uno Stato ripaghi i suoi debiti. Si va dalla tripla A, il voto più alto, verso il basso.",
+      "Venerdì 27 novembre, in serata, S&P ha confermato per la Francia il voto A+. Ha però cambiato l'**outlook**, cioè la prospettiva, da stabile a negativo. Un outlook negativo non è una bocciatura: è un segnale che nelle prossime revisioni il voto potrebbe scendere."
+     ]
+    },
+    {
+     "h": "Perché",
+     "p": [
+      "L'agenzia ha spiegato la scelta con il **debito pubblico** che continua a crescere mentre l'economia cresce poco, e con la necessità di rimettere in ordine i conti. Tra i rischi cita anche la possibilità che le divisioni tra i partiti restino forti dopo le elezioni presidenziali del 2027.",
+      "Lo stesso giorno l'Insee, l'istituto di statistica francese, ha comunicato che nel terzo trimestre del 2026 il **Pil**, il valore di tutto quello che il Paese produce, è sceso dello 0,2% rispetto al trimestre precedente."
+     ]
+    },
+    {
+     "h": "La risposta del governo",
+     "p": [
+      "Il ministro dell'Economia francese, Roland Lescure, ha definito il giudizio un avvertimento. Ha chiesto ai deputati di approvare in fretta una legge di bilancio per il 2027 che riduca il **deficit**, cioè la differenza tra quello che lo Stato spende e quello che incassa."
+     ]
+    },
+    {
+     "h": "Perché se ne parla anche in Italia",
+     "p": [
+      "La Francia è la seconda economia dell'area euro. Il voto delle agenzie conta perché molti investitori lo guardano prima di prestare soldi a uno Stato comprando i suoi titoli di debito.",
+      "Quando il voto peggiora o rischia di peggiorare, chi presta può chiedere **interessi** più alti. Per questo i giudizi sui grandi Paesi europei vengono seguiti con attenzione anche dagli altri, Italia compresa."
+     ]
+    }
+   ],
+   "perche": "I voti delle agenzie aiutano a capire quanto costa a uno Stato prendere soldi in prestito. La prossima tappa da guardare in Francia è il voto del Parlamento sulla legge di bilancio per il 2027.",
+   "fonti": [
+    {
+     "nome": "Reuters (via Boursorama)",
+     "titolo": "La decisione di S&P sulla Francia e le motivazioni (27 novembre)",
+     "url": "https://www.boursorama.com/bourse/actualites/s-p-assortit-la-note-souveraine-de-la-france-d-une-perspective-negative-480ecf2212c42e72497c6bc0bc15ec88"
+    },
+    {
+     "nome": "Euronews",
+     "titolo": "L'outlook negativo, il Pil del terzo trimestre e le parole del ministro (28 novembre)",
+     "url": "https://www.euronews.com/2026/11/28/frances-credit-outlook-cut-to-negative-by-sp-economy-minister-calls-it-warning"
+    },
+    {
+     "nome": "Particle",
+     "titolo": "Rating A+ confermato e outlook negativo (27 novembre)",
+     "url": "https://particle.news/story/sp-moves-frances-rating-outlook-to-negative-keeps-a"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-30-opec",
+   "cat": "Petrolio",
+   "nastro": "Petrolio, l'Opec+ lascia ferme le quote",
+   "titolo": "Petrolio, l'Opec+ lascia ferme le quote e rinvia le scelte sul 2027",
+   "evid": "lascia ferme le quote",
+   "sommario": "Domenica 29 novembre i Paesi dell'Opec+ hanno confermato i livelli di produzione per i primi tre mesi del 2027. Le decisioni sul resto dell'anno arriveranno a giugno, o prima.",
+   "numero": "3 mesi",
+   "nota": "quote invariate",
+   "didascalia": "Il primo trimestre del 2027, per cui l'Opec+ lascia invariate le quote di produzione di petrolio",
+   "breve": [
+    "Domenica 29 novembre l'Opec+, il gruppo dei grandi Paesi produttori di petrolio, si è riunito online e ha lasciato invariate le quote di produzione per il primo trimestre del 2027.",
+    "Il gruppo non ha fissato le quote per il resto del 2027: la decisione è attesa alla riunione di giugno o prima, se possibile.",
+    "Pesa una disputa sulla capacità produttiva dei membri: Iraq e Kazakistan ritengono troppo basse le stime che li riguardano."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa è l'Opec+",
+     "p": [
+      "L'Opec è l'organizzazione dei Paesi esportatori di petrolio, di cui fa parte l'Arabia Saudita. L'Opec+ è il gruppo più largo che comprende anche altri produttori, tra cui la Russia.",
+      "I membri si accordano su quanto petrolio estrarre ogni giorno: le quote di produzione. Se si estrae meno, il petrolio in vendita è meno e il prezzo tende a salire; se si estrae di più, succede il contrario."
+     ]
+    },
+    {
+     "h": "Che cosa è stato deciso",
+     "p": [
+      "Domenica 29 novembre l'Opec+ ha tenuto online la riunione di fine anno. Le quote di produzione restano le stesse per gennaio, febbraio e marzo 2027.",
+      "Il comunicato finale non indica le quote per il resto del 2027. La decisione sui livelli di produzione successivi è attesa alla riunione di giugno 2027, o prima se le condizioni lo permettono.",
+      "A parte si sono riuniti i sette Paesi che negli ultimi anni hanno fatto tagli volontari della produzione. Gli Emirati Arabi Uniti, che facevano parte del gruppo, sono usciti dall'Opec e dall'Opec+ nel corso del 2026."
+     ]
+    },
+    {
+     "h": "Il nodo della capacità",
+     "p": [
+      "Per fissare le quote del 2027 il gruppo vuole basarsi su una valutazione di quanto petrolio ogni Paese è davvero in grado di estrarre, la capacità produttiva.",
+      "Iraq e Kazakistan contestano le stime che li riguardano, che giudicano troppo basse. Alcuni Paesi hanno chiesto altre consultazioni con consulenti indipendenti entro la fine di marzo 2027."
+     ]
+    },
+    {
+     "h": "Il contesto",
+     "p": [
+      "Il mercato del petrolio resta segnato dalla guerra in Medio Oriente, che ha colpito infrastrutture energetiche e rotte delle navi nel Golfo. Il prezzo del petrolio pesa sul costo di benzina, gasolio e riscaldamento, e quindi anche sull'**inflazione**."
+     ]
+    }
+   ],
+   "perche": "Le scelte dell'Opec+ incidono sulla quantità di petrolio in vendita nel mondo e quindi sul suo prezzo. Da qui passano i prezzi alla pompa e una parte del costo dell'energia.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "La fine della riunione Opec+ e il rinvio a giugno 2027 (29 novembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/11/29/petrolio-opec-proseguono-consultazioni-per-definire-livelli-di-produzione_2584fc8c-89ca-4ed8-9d66-bff62f7fcb89.html"
+    },
+    {
+     "nome": "Quotidiano Nazionale",
+     "titolo": "Quote invariate nel primo trimestre 2027, i sette Paesi e la disputa sulla capacità (29 novembre)",
+     "url": "https://www.quotidiano.net/economia/petrolio-ce-laccordo-dellopec-quote-invariate-nel-primo-trimestre-2027-vk5vu3x1"
+    },
+    {
+     "nome": "Reuters (via The Star)",
+     "titolo": "Le decisioni dell'Opec+, l'Iraq e la valutazione della capacità (29 novembre)",
+     "url": "https://www.thestar.com.my/news/world/2026/11/29/opec-set-to-keep-oil-output-unchanged-as-iran-war-capacity-rifts-persist"
+    },
+    {
+     "nome": "Investing.com",
+     "titolo": "Riunione online e decisioni rinviate (29 novembre)",
+     "url": "https://it.investing.com/news/commodities-news/opec-pronta-a-mantenere-invariati-gli-obiettivi-di-produzione-per-il-q1-2027-3667923"
     }
    ]
   }

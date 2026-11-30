@@ -1,10 +1,37 @@
 {
  "v": 1,
- "aggiornato": "2026-11-28",
+ "aggiornato": "2026-11-30",
  "mesi": [
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-11-30-cambio-luce",
+   "data": "2026-11-30",
+   "cat": "Bollette",
+   "titolo": "Luce, dal 1° dicembre si cambia fornitore in un giorno lavorativo",
+   "nastro": "Luce, da dicembre il cambio in un giorno",
+   "numero": "24 ore",
+   "min": 3
+  },
+  {
+   "id": "2026-11-30-sp-francia",
+   "data": "2026-11-30",
+   "cat": "Europa",
+   "titolo": "Francia, S&P conferma il voto A+ ma lo mette sotto osservazione",
+   "nastro": "Francia, S&P mette il voto sotto esame",
+   "numero": "A+",
+   "min": 2
+  },
+  {
+   "id": "2026-11-30-opec",
+   "data": "2026-11-30",
+   "cat": "Petrolio",
+   "titolo": "Petrolio, l'Opec+ lascia ferme le quote e rinvia le scelte sul 2027",
+   "nastro": "Petrolio, l'Opec+ lascia ferme le quote",
+   "numero": "3 mesi",
+   "min": 2
+  },
   {
    "id": "2026-11-28-black-friday",
    "data": "2026-11-28",
