@@ -1,0 +1,227 @@
+{
+ "v": 1,
+ "mese": "2026-12",
+ "articoli": [
+  {
+   "id": "2026-12-01-pensioni-dicembre",
+   "cat": "Pensioni",
+   "nastro": "Pensioni, a dicembre arriva la tredicesima",
+   "titolo": "Pensioni di dicembre: dal 1° dicembre arriva anche la tredicesima",
+   "evid": "anche la tredicesima",
+   "sommario": "Martedì 1° dicembre l'Inps paga le pensioni di dicembre, in banca e alle Poste. Insieme alla rata normale arriva la tredicesima e, per chi ha le pensioni più basse, un importo aggiuntivo fino a 154,94 €.",
+   "numero": "154,94 €",
+   "nota": "al massimo",
+   "didascalia": "L'importo aggiuntivo che a dicembre spetta, senza domanda, ai pensionati con i redditi più bassi",
+   "breve": [
+    "Le pensioni di dicembre 2026 vengono pagate martedì 1° dicembre, sia su conto in banca sia alle Poste, e contengono la tredicesima.",
+    "Chi ha una pensione annua fino a 7.954,05 € e redditi bassi riceve d'ufficio anche un importo aggiuntivo fino a 154,94 €.",
+    "Da gennaio 2027 le pensioni saliranno in via provvisoria del 3,2%, come stabilito da un decreto pubblicato il 24 novembre."
+   ],
+   "corpo": [
+    {
+     "h": "Quando arrivano i soldi",
+     "p": [
+      "La rata di dicembre viene pagata martedì 1° dicembre, il primo giorno utile del mese, sia in banca sia alle Poste.",
+      "Chi ritira la pensione in contanti all'ufficio postale segue un calendario in base all'iniziale del cognome: martedì 1° dicembre A e B, mercoledì 2 C e D, giovedì 3 dalla E alla K, venerdì 4 dalla L alla O, sabato 5, solo la mattina, dalla P alla R, lunedì 7 dalla S alla Z. In contanti si possono ritirare al massimo 1.000 € netti: sopra questa cifra la pensione va accreditata su un conto o una carta."
+     ]
+    },
+    {
+     "h": "La tredicesima",
+     "p": [
+      "La tredicesima è una mensilità in più che arriva una volta all'anno, insieme alla rata di dicembre. Chi ha ricevuto la pensione per tutto il 2026 ha diritto a una mensilità piena. Chi è andato in pensione durante l'anno la riceve in proporzione ai mesi in cui l'ha percepita.",
+      "La tredicesima è tassata con l'**Irpef**, l'imposta sul reddito. A dicembre però non vengono trattenute le **addizionali** regionali e comunali, che si pagano negli altri mesi."
+     ]
+    },
+    {
+     "h": "I 154,94 euro in più",
+     "p": [
+      "Chi ha le pensioni più basse riceve anche un importo aggiuntivo, previsto da una legge del 2000. Non serve fare domanda: lo paga l'Inps d'ufficio.",
+      "Spetta per intero a chi ha una pensione annua complessiva fino a 7.954,05 € e, in misura ridotta, fino a 8.108,99 €. Ci sono anche limiti di reddito: per chi vive da solo il reddito personale non deve superare 11.931,08 €; per chi è sposato, il reddito della coppia non deve superare 23.862,15 €."
+     ]
+    },
+    {
+     "h": "Che cosa succede a gennaio",
+     "p": [
+      "Un decreto dei ministeri dell'Economia e del Lavoro, pubblicato in Gazzetta Ufficiale il 24 novembre 2026, ha fissato al 3,2% l'aumento provvisorio delle pensioni dal 1° gennaio 2027. Serve a recuperare l'**inflazione**, cioè l'aumento dei prezzi.",
+      "L'aumento è pieno per le pensioni fino a quattro volte il minimo, circa 2.447 € lordi al mese. La legge di bilancio per il 2027, ancora in Parlamento, prevede percentuali più basse sopra questa soglia: eventuali differenze saranno sistemate in seguito con un **conguaglio**."
+     ]
+    }
+   ],
+   "perche": "Dicembre è il mese in cui la pensione è più alta. Il cedolino con il dettaglio delle voci si consulta sul sito dell'Inps, nell'area MyINPS.",
+   "fonti": [
+    {
+     "nome": "QuiFinanza",
+     "titolo": "Calendario dei pagamenti di dicembre, turni alle Poste e importo aggiuntivo (30 novembre)",
+     "url": "https://quifinanza.it/pensioni/pensioni-dicembre-2026-calendario-pagamenti-inps-tredicesima-bonus/1026275/"
+    },
+    {
+     "nome": "Fanpage",
+     "titolo": "Pagamenti di dicembre, quattordicesima e rivalutazione 2027 (30 novembre)",
+     "url": "https://www.fanpage.it/economia/pensioni-quando-arrivano-i-pagamenti-di-dicembre-2026-il-calendario-di-poste-italiane-e-le-ultime-novita/"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "Come si calcola e come si tassa la tredicesima dei pensionati (25 novembre)",
+     "url": "https://www.money.it/tredicesima-pensionati-2026"
+    },
+    {
+     "nome": "PensioniEFisco",
+     "titolo": "Il decreto del 13 novembre sull'aumento del 3,2% (26 novembre)",
+     "url": "https://www.pensioniefisco.it/perequazione-pensioni-2027-decreto-gazzetta-ufficiale-aumento-3-2-per-cento"
+    },
+    {
+     "nome": "Lavoro e Diritti",
+     "titolo": "Rivalutazione 2027 e comunicato Inps dell'11 novembre (26 novembre)",
+     "url": "https://www.lavoroediritti.com/pensioni-oggi/pensioni-2027-rivalutazione-aumenti-importi"
+    }
+   ],
+   "data": "2026-12-01"
+  },
+  {
+   "id": "2026-12-01-inflazione-novembre",
+   "cat": "Prezzi",
+   "nastro": "Inflazione ferma al 5,5% a novembre",
+   "titolo": "Inflazione ferma al 5,5% a novembre, ma l'energia corre ancora",
+   "evid": "l'energia corre ancora",
+   "sommario": "Secondo la stima provvisoria dell'Istat, a novembre i prezzi sono più alti del 5,5% rispetto a un anno prima, come a ottobre. Luce, gas e carburanti continuano a salire, mentre rallentano i servizi.",
+   "numero": "5,5%",
+   "nota": "come a ottobre",
+   "didascalia": "Quanto sono saliti i prezzi in Italia in un anno, a novembre 2026, secondo la stima provvisoria dell'Istat",
+   "breve": [
+    "Lunedì 30 novembre l'Istat ha stimato l'inflazione di novembre al 5,5% su un anno, lo stesso livello di ottobre; rispetto al mese prima i prezzi sono scesi dello 0,3%.",
+    "L'energia resta la voce che pesa di più: +62,7% su un anno le tariffe regolate e +30,4% gli altri prodotti energetici.",
+    "Il carrello della spesa sale del 2,6%, mentre l'inflazione di fondo, che non conta energia e cibi freschi, scende all'1,8%."
+   ],
+   "corpo": [
+    {
+     "h": "Il dato",
+     "p": [
+      "L'**inflazione** è l'aumento dei prezzi nel tempo. L'Istat la misura ogni mese su un **paniere**, un elenco di beni e servizi che le famiglie comprano di solito.",
+      "Lunedì 30 novembre l'Istat ha diffuso la stima provvisoria di novembre 2026: i prezzi sono più alti del 5,5% rispetto a novembre 2025, come nel mese di ottobre. Rispetto a ottobre, invece, sono scesi dello 0,3%."
+     ]
+    },
+    {
+     "h": "Che cosa sale e che cosa rallenta",
+     "p": [
+      "La spinta più forte viene ancora dall'energia. I prezzi dell'energia regolamentata, cioè le tariffe stabilite dalle autorità per alcuni clienti, sono più alti del 62,7% rispetto a un anno prima (a ottobre +61,6%). Gli altri prodotti energetici, come i carburanti, salgono del 30,4%.",
+      "Accelerano anche gli alimentari non lavorati, come frutta, verdura e carne fresca: +7,6%. Rallentano invece i servizi, che passano da +3,0% a +2,5%, soprattutto i trasporti e i servizi per il tempo libero."
+     ]
+    },
+    {
+     "h": "La spesa di tutti i giorni",
+     "p": [
+      "Il **carrello della spesa**, che raccoglie cibo e prodotti per la casa e per la cura della persona, sale del 2,6% su un anno, dal 2,3% di ottobre.",
+      "L'**inflazione di fondo**, cioè quella calcolata senza energia e alimentari freschi, scende dal 2,0% all'1,8%. È un indicatore che aiuta a capire quanto l'aumento dei prezzi si stia allargando oltre le voci più instabili.",
+      "Secondo il Codacons, con questi prezzi una famiglia tipo spende in un anno 1.836 € in più a parità di consumi."
+     ]
+    },
+    {
+     "h": "Che cosa succede adesso",
+     "p": [
+      "Secondo l'Istat, se i prezzi restassero fermi fino a fine anno l'inflazione media del 2026 sarebbe del 3,3%. È la cosiddetta inflazione acquisita.",
+      "Quando i prezzi salgono più degli stipendi, con gli stessi soldi si compra meno: si riduce il **potere d'acquisto**. Per questo il dato viene seguito da famiglie, imprese e dalla Banca centrale europea, che decide i tassi di interesse dell'area euro."
+     ]
+    }
+   ],
+   "perche": "L'inflazione dice quanto valgono meno i soldi che si hanno in tasca o sul conto. Le voci da guardare sono le bollette di luce e gas, che continuano a salire più di tutto il resto.",
+   "fonti": [
+    {
+     "nome": "Sky TG24",
+     "titolo": "Tutti i dati della stima di novembre, voce per voce (30 novembre)",
+     "url": "https://tg24.sky.it/economia/2026/11/30/inflazione-novembre-2026-istat"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Inflazione di novembre: energia, carrello e inflazione di fondo (30 novembre)",
+     "url": "https://teleborsa.ansa.it/notiziario/economia/istat-inflazione-di-novembre-sotto-le-attese/"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Inflazione stabile al 5,5% e la stima del Codacons (30 novembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/pmi/2026/11/30/-istat-linflazione-a-novembre-stabile-al-55-_4bc4003e-0bbe-4b4a-b893-ba780795ef6b.html"
+    }
+   ],
+   "data": "2026-12-01"
+  },
+  {
+   "id": "2026-12-01-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano ferma: su la tecnologia",
+   "titolo": "Borsa, Milano chiude piatta: salgono Prysmian e St, giù Stellantis",
+   "evid": "chiude piatta",
+   "sommario": "Lunedì 30 novembre Piazza Affari ha perso nel corso della giornata il rialzo della mattina e ha chiuso quasi invariata. Bene i titoli legati alla tecnologia, male auto e lusso.",
+   "numero": "+0,04%",
+   "nota": "49.294 punti",
+   "didascalia": "La variazione del Ftse Mib, l'indice principale della Borsa di Milano, lunedì 30 novembre",
+   "breve": [
+    "Lunedì 30 novembre il Ftse Mib ha chiuso a 49.294 punti, in rialzo dello 0,04%, dopo essere salito in apertura dello 0,78%.",
+    "I migliori sono stati Prysmian (+4,25%) e STMicroelectronics (+3,44%), sostenuti dagli acquisti sui titoli legati all'intelligenza artificiale.",
+    "Il peggiore è stato Stellantis, che ha perso oltre il 4%; in calo anche Ferrari e i marchi del lusso."
+   ],
+   "corpo": [
+    {
+     "h": "Com'è andata",
+     "p": [
+      "Il Ftse Mib è l'**indice** che riassume l'andamento delle 40 società più grandi quotate alla Borsa di Milano, chiamata anche Piazza Affari.",
+      "Lunedì 30 novembre la giornata era partita bene: in apertura l'indice guadagnava lo 0,78%. Verso mezzogiorno il rialzo si era già quasi azzerato e la seduta si è chiusa a 49.294 punti, con un aumento dello 0,04%. In pratica, una giornata ferma dopo i rialzi della settimana precedente."
+     ]
+    },
+    {
+     "h": "Chi è salito",
+     "p": [
+      "Tra le **azioni** più grandi, le migliori sono state Prysmian, che produce cavi per l'energia e le telecomunicazioni, con +4,25%, e STMicroelectronics, che produce chip, con +3,44%.",
+      "Secondo i commenti delle agenzie di stampa, la giornata è stata guidata dagli acquisti sulle società legate all'intelligenza artificiale."
+     ]
+    },
+    {
+     "h": "Chi è sceso",
+     "p": [
+      "Il titolo peggiore è stato Stellantis, il gruppo dell'auto che riunisce marchi come Fiat, Peugeot e Jeep, con un calo del 4,15%.",
+      "In calo anche Ferrari (−1,9%) e i marchi della moda e del lusso, come Brunello Cucinelli (−1,8%) e Moncler (−1,78%)."
+     ]
+    },
+    {
+     "h": "Che cosa vuol dire",
+     "p": [
+      "Un indice fermo non significa che tutto sia rimasto uguale: dentro la stessa giornata alcune società guadagnano e altre perdono, e i movimenti si compensano.",
+      "L'andamento di un solo giorno racconta l'umore degli investitori in quel momento, ma dice poco su come andranno le cose nei mesi successivi."
+     ]
+    }
+   ],
+   "perche": "La Borsa riflette quello che gli investitori pensano delle imprese. Chi ha risparmi investiti in fondi o in un **ETF** che segue l'indice vede il loro valore muoversi insieme ai prezzi delle azioni, giorno per giorno.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "La chiusura della Borsa di Milano del 30 novembre",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/11/30/borsa-milano-consolida-il-rialzo-ftse-mib-chiude-poco-variato-004_c80f2748-76a0-4fdd-b4f3-9739407a5ae3.html"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "Piazza Affari chiude piatta: migliori e peggiori titoli (30 novembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-piatta-30-11-2026"
+    },
+    {
+     "nome": "Reuters (via MarketScreener)",
+     "titolo": "A metà seduta Piazza Affari azzera il rialzo, acquisti sulla tecnologia (30 novembre)",
+     "url": "https://it.marketscreener.com/notizie/borsa-milano-azzera-rialzo-volumi-sottili-acquisti-ancora-focalizzati-su-tech-ce7851dedc8df320"
+    },
+    {
+     "nome": "Notizie.it",
+     "titolo": "Tecnologia in rialzo, auto e lusso in calo (30 novembre)",
+     "url": "https://www.notizie.it/borsa-di-milano-chiude-stabile-tech-in-rialzo-auto-e-lusso-in-calo/"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "L'apertura della seduta in rialzo dello 0,78% (30 novembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/30/borsa-milano-apre-in-rialzo-dello-078_92e67732-3866-43f4-a190-3fd18a072cbd.html"
+    },
+    {
+     "nome": "Teleborsa (via Borsa Italiana)",
+     "titolo": "La mattinata: acquisti sui titoli dell'intelligenza artificiale (30 novembre)",
+     "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/finanza/apprezzabile-rialzo-per-la-borsa-di-milano-allineata-alle-altre-borse-europee-3_2026-11-30_TLB-BIT.html?lang=it"
+    }
+   ],
+   "data": "2026-12-01"
+  }
+ ]
+}

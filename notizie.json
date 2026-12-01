@@ -1,212 +1,222 @@
 {
  "v": 1,
- "data": "2026-11-30",
+ "data": "2026-12-01",
  "articoli": [
   {
-   "id": "2026-11-30-cambio-luce",
-   "cat": "Bollette",
-   "nastro": "Luce, da dicembre il cambio in un giorno",
-   "titolo": "Luce, dal 1° dicembre si cambia fornitore in un giorno lavorativo",
-   "evid": "in un giorno lavorativo",
-   "sommario": "Da martedì 1° dicembre il passaggio da un venditore di energia elettrica a un altro diventa molto più rapido. Vale per le famiglie, non per il gas e non per le imprese.",
-   "numero": "24 ore",
-   "nota": "dal 1° dicembre",
-   "didascalia": "Il tempo massimo della fase tecnica del cambio di fornitore della luce, con le nuove regole dell'ARERA",
+   "id": "2026-12-01-pensioni-dicembre",
+   "cat": "Pensioni",
+   "nastro": "Pensioni, a dicembre arriva la tredicesima",
+   "titolo": "Pensioni di dicembre: dal 1° dicembre arriva anche la tredicesima",
+   "evid": "anche la tredicesima",
+   "sommario": "Martedì 1° dicembre l'Inps paga le pensioni di dicembre, in banca e alle Poste. Insieme alla rata normale arriva la tredicesima e, per chi ha le pensioni più basse, un importo aggiuntivo fino a 154,94 €.",
+   "numero": "154,94 €",
+   "nota": "al massimo",
+   "didascalia": "L'importo aggiuntivo che a dicembre spetta, senza domanda, ai pensionati con i redditi più bassi",
    "breve": [
-    "Da martedì 1° dicembre 2026 le famiglie possono cambiare venditore di energia elettrica in un giorno lavorativo, una volta finiti i controlli iniziali.",
-    "Le nuove regole sono state decise a marzo dall'ARERA, l'autorità che controlla luce e gas, e valgono solo per la luce delle case: gas e imprese restano con le regole di prima.",
-    "Finisce il vincolo del giorno 10: finora chi voleva cambiare fornitore dal mese successivo doveva fare richiesta entro quella data."
+    "Le pensioni di dicembre 2026 vengono pagate martedì 1° dicembre, sia su conto in banca sia alle Poste, e contengono la tredicesima.",
+    "Chi ha una pensione annua fino a 7.954,05 € e redditi bassi riceve d'ufficio anche un importo aggiuntivo fino a 154,94 €.",
+    "Da gennaio 2027 le pensioni saliranno in via provvisoria del 3,2%, come stabilito da un decreto pubblicato il 24 novembre."
    ],
    "corpo": [
     {
-     "h": "Che cosa cambia",
+     "h": "Quando arrivano i soldi",
      "p": [
-      "Chi ha un contratto per la luce di casa può scegliere da chi comprare l'energia. Cambiare venditore, cioè l'azienda che manda le bollette, finora richiedeva diverse settimane.",
-      "Da martedì 1° dicembre 2026 entrano in vigore le nuove regole dell'ARERA, l'Autorità di regolazione per energia, reti e ambiente, approvate a marzo. Il passaggio vero e proprio da un venditore all'altro, la parte tecnica, deve concludersi entro un giorno lavorativo, cioè in 24 ore."
+      "La rata di dicembre viene pagata martedì 1° dicembre, il primo giorno utile del mese, sia in banca sia alle Poste.",
+      "Chi ritira la pensione in contanti all'ufficio postale segue un calendario in base all'iniziale del cognome: martedì 1° dicembre A e B, mercoledì 2 C e D, giovedì 3 dalla E alla K, venerdì 4 dalla L alla O, sabato 5, solo la mattina, dalla P alla R, lunedì 7 dalla S alla Z. In contanti si possono ritirare al massimo 1.000 € netti: sopra questa cifra la pensione va accreditata su un conto o una carta."
      ]
     },
     {
-     "h": "Come funziona",
+     "h": "La tredicesima",
      "p": [
-      "Prima del passaggio ci sono dei controlli: si verificano i dati del cliente e della fornitura, cioè il contatore e il punto di prelievo. Secondo Libero Quotidiano e greenMe, questa verifica può durare fino a due giorni lavorativi.",
-      "Poi parte la fase tecnica, che con le nuove regole richiede al massimo un giorno lavorativo. In tutto, dalla richiesta al cambio, il processo non deve superare le tre settimane.",
-      "Finora la regola era diversa: per cambiare venditore dal primo giorno del mese successivo bisognava fare richiesta entro il giorno 10. Ora il cambio può partire in qualsiasi giorno lavorativo del mese."
+      "La tredicesima è una mensilità in più che arriva una volta all'anno, insieme alla rata di dicembre. Chi ha ricevuto la pensione per tutto il 2026 ha diritto a una mensilità piena. Chi è andato in pensione durante l'anno la riceve in proporzione ai mesi in cui l'ha percepita.",
+      "La tredicesima è tassata con l'**Irpef**, l'imposta sul reddito. A dicembre però non vengono trattenute le **addizionali** regionali e comunali, che si pagano negli altri mesi."
      ]
     },
     {
-     "h": "Chi può usarlo e chi no",
+     "h": "I 154,94 euro in più",
      "p": [
-      "Il cambio rapido vale solo per l'energia elettrica e solo per i clienti domestici, cioè le case. Per il gas restano le regole attuali. Sono escluse anche le imprese, i negozi e chi ha una partita IVA.",
-      "Restano fuori anche alcune forniture con bollette non pagate: per esempio quelle già sospese dal vecchio venditore per morosità. In questi casi il cambio è ancora possibile, ma con i tempi ordinari, più lunghi."
+      "Chi ha le pensioni più basse riceve anche un importo aggiuntivo, previsto da una legge del 2000. Non serve fare domanda: lo paga l'Inps d'ufficio.",
+      "Spetta per intero a chi ha una pensione annua complessiva fino a 7.954,05 € e, in misura ridotta, fino a 8.108,99 €. Ci sono anche limiti di reddito: per chi vive da solo il reddito personale non deve superare 11.931,08 €; per chi è sposato, il reddito della coppia non deve superare 23.862,15 €."
      ]
     },
     {
-     "h": "A che cosa fare attenzione",
+     "h": "Che cosa succede a gennaio",
      "p": [
-      "Per i contratti firmati a distanza, per telefono o su internet, resta il diritto di ripensamento: 14 giorni per tornare indietro.",
-      "Chi ha un'offerta unica per luce e gas, detta dual fuel, può perdere gli sconti legati al gas se cambia solo il fornitore della luce.",
-      "Il Codacons, associazione dei consumatori, ha accolto con favore la misura. L'associazione Assium invita invece a fare attenzione al telemarketing aggressivo e ai contratti non richiesti."
+      "Un decreto dei ministeri dell'Economia e del Lavoro, pubblicato in Gazzetta Ufficiale il 24 novembre 2026, ha fissato al 3,2% l'aumento provvisorio delle pensioni dal 1° gennaio 2027. Serve a recuperare l'**inflazione**, cioè l'aumento dei prezzi.",
+      "L'aumento è pieno per le pensioni fino a quattro volte il minimo, circa 2.447 € lordi al mese. La legge di bilancio per il 2027, ancora in Parlamento, prevede percentuali più basse sopra questa soglia: eventuali differenze saranno sistemate in seguito con un **conguaglio**."
      ]
     }
    ],
-   "perche": "Cambiare fornitore della luce diventa più semplice e veloce. Prima di firmare conta leggere bene le condizioni dell'offerta, compresi gli sconti legati ad altri contratti.",
+   "perche": "Dicembre è il mese in cui la pensione è più alta. Il cedolino con il dettaglio delle voci si consulta sul sito dell'Inps, nell'area MyINPS.",
    "fonti": [
     {
-     "nome": "Open",
-     "titolo": "Le nuove regole sul cambio di fornitore della luce (29 novembre)",
-     "url": "https://www.open.online/2026/11/29/cambio-rapido-fornitore-bolletta-luce-24-ore/"
+     "nome": "QuiFinanza",
+     "titolo": "Calendario dei pagamenti di dicembre, turni alle Poste e importo aggiuntivo (30 novembre)",
+     "url": "https://quifinanza.it/pensioni/pensioni-dicembre-2026-calendario-pagamenti-inps-tredicesima-bonus/1026275/"
     },
     {
-     "nome": "Il Sole 24 Ore",
-     "titolo": "Il cambio di fornitore elettrico in 24 ore da dicembre (29 novembre)",
-     "url": "https://stream24.ilsole24ore.com/video/economia/energia-primo-dicembre-si-potra-cambiare-fornitore-elettricita-24-ore/AJDzIMWC"
+     "nome": "Fanpage",
+     "titolo": "Pagamenti di dicembre, quattordicesima e rivalutazione 2027 (30 novembre)",
+     "url": "https://www.fanpage.it/economia/pensioni-quando-arrivano-i-pagamenti-di-dicembre-2026-il-calendario-di-poste-italiane-e-le-ultime-novita/"
     },
     {
-     "nome": "Libero Quotidiano",
-     "titolo": "Come funziona il cambio di gestore della luce e chi resta escluso (28 novembre)",
-     "url": "https://www.liberoquotidiano.it/news/economia/cambio-gestore-in-24-ore-bollette-della-luce-dall1-dicembre-cambia-tutto/"
+     "nome": "Money.it",
+     "titolo": "Come si calcola e come si tassa la tredicesima dei pensionati (25 novembre)",
+     "url": "https://www.money.it/tredicesima-pensionati-2026"
     },
     {
-     "nome": "Energia Oltre",
-     "titolo": "Le regole dell'ARERA, la morosità e il diritto di ripensamento (16 novembre)",
-     "url": "https://energiaoltre.it/bollette-dal-1-dicembre-2026-sara-possibile-cambiare-fornitore-di-luce-in-24-ore/"
+     "nome": "PensioniEFisco",
+     "titolo": "Il decreto del 13 novembre sull'aumento del 3,2% (26 novembre)",
+     "url": "https://www.pensioniefisco.it/perequazione-pensioni-2027-decreto-gazzetta-ufficiale-aumento-3-2-per-cento"
     },
     {
-     "nome": "greenMe",
-     "titolo": "Le fasi del cambio e i tempi della verifica (29 novembre)",
-     "url": "https://www.greenme.it/energia/cambio-gestore-energia-elettrica-1-dicembre-2026/"
+     "nome": "Lavoro e Diritti",
+     "titolo": "Rivalutazione 2027 e comunicato Inps dell'11 novembre (26 novembre)",
+     "url": "https://www.lavoroediritti.com/pensioni-oggi/pensioni-2027-rivalutazione-aumenti-importi"
     }
    ]
   },
   {
-   "id": "2026-11-30-sp-francia",
-   "cat": "Europa",
-   "nastro": "Francia, S&P mette il voto sotto esame",
-   "titolo": "Francia, S&P conferma il voto A+ ma lo mette sotto osservazione",
-   "evid": "sotto osservazione",
-   "sommario": "Venerdì 27 novembre l'agenzia S&P ha lasciato invariato il giudizio sul debito francese, ma ha cambiato la prospettiva da stabile a negativa. Pesano il debito che cresce, l'economia debole e l'incertezza politica.",
-   "numero": "A+",
-   "nota": "outlook negativo",
-   "didascalia": "Il voto di S&P sul debito pubblico della Francia, confermato venerdì 27 novembre",
+   "id": "2026-12-01-inflazione-novembre",
+   "cat": "Prezzi",
+   "nastro": "Inflazione ferma al 5,5% a novembre",
+   "titolo": "Inflazione ferma al 5,5% a novembre, ma l'energia corre ancora",
+   "evid": "l'energia corre ancora",
+   "sommario": "Secondo la stima provvisoria dell'Istat, a novembre i prezzi sono più alti del 5,5% rispetto a un anno prima, come a ottobre. Luce, gas e carburanti continuano a salire, mentre rallentano i servizi.",
+   "numero": "5,5%",
+   "nota": "come a ottobre",
+   "didascalia": "Quanto sono saliti i prezzi in Italia in un anno, a novembre 2026, secondo la stima provvisoria dell'Istat",
    "breve": [
-    "Venerdì 27 novembre S&P Global Ratings ha confermato per la Francia il voto A+, ma ha portato la prospettiva da stabile a negativa.",
-    "Tra i motivi l'agenzia indica il debito pubblico in aumento, una crescita economica modesta e il rischio che le divisioni politiche continuino anche dopo le elezioni presidenziali del 2027.",
-    "Secondo l'istituto di statistica francese Insee, nel terzo trimestre del 2026 il prodotto interno lordo della Francia è sceso dello 0,2%."
+    "Lunedì 30 novembre l'Istat ha stimato l'inflazione di novembre al 5,5% su un anno, lo stesso livello di ottobre; rispetto al mese prima i prezzi sono scesi dello 0,3%.",
+    "L'energia resta la voce che pesa di più: +62,7% su un anno le tariffe regolate e +30,4% gli altri prodotti energetici.",
+    "Il carrello della spesa sale del 2,6%, mentre l'inflazione di fondo, che non conta energia e cibi freschi, scende all'1,8%."
    ],
    "corpo": [
     {
-     "h": "Che cosa ha deciso S&P",
+     "h": "Il dato",
      "p": [
-      "S&P Global Ratings è una delle tre grandi agenzie che danno un voto ai debiti degli Stati, il **rating**. Il voto dice quanto è probabile, secondo l'agenzia, che uno Stato ripaghi i suoi debiti. Si va dalla tripla A, il voto più alto, verso il basso.",
-      "Venerdì 27 novembre, in serata, S&P ha confermato per la Francia il voto A+. Ha però cambiato l'**outlook**, cioè la prospettiva, da stabile a negativo. Un outlook negativo non è una bocciatura: è un segnale che nelle prossime revisioni il voto potrebbe scendere."
+      "L'**inflazione** è l'aumento dei prezzi nel tempo. L'Istat la misura ogni mese su un **paniere**, un elenco di beni e servizi che le famiglie comprano di solito.",
+      "Lunedì 30 novembre l'Istat ha diffuso la stima provvisoria di novembre 2026: i prezzi sono più alti del 5,5% rispetto a novembre 2025, come nel mese di ottobre. Rispetto a ottobre, invece, sono scesi dello 0,3%."
      ]
     },
     {
-     "h": "Perché",
+     "h": "Che cosa sale e che cosa rallenta",
      "p": [
-      "L'agenzia ha spiegato la scelta con il **debito pubblico** che continua a crescere mentre l'economia cresce poco, e con la necessità di rimettere in ordine i conti. Tra i rischi cita anche la possibilità che le divisioni tra i partiti restino forti dopo le elezioni presidenziali del 2027.",
-      "Lo stesso giorno l'Insee, l'istituto di statistica francese, ha comunicato che nel terzo trimestre del 2026 il **Pil**, il valore di tutto quello che il Paese produce, è sceso dello 0,2% rispetto al trimestre precedente."
+      "La spinta più forte viene ancora dall'energia. I prezzi dell'energia regolamentata, cioè le tariffe stabilite dalle autorità per alcuni clienti, sono più alti del 62,7% rispetto a un anno prima (a ottobre +61,6%). Gli altri prodotti energetici, come i carburanti, salgono del 30,4%.",
+      "Accelerano anche gli alimentari non lavorati, come frutta, verdura e carne fresca: +7,6%. Rallentano invece i servizi, che passano da +3,0% a +2,5%, soprattutto i trasporti e i servizi per il tempo libero."
      ]
     },
     {
-     "h": "La risposta del governo",
+     "h": "La spesa di tutti i giorni",
      "p": [
-      "Il ministro dell'Economia francese, Roland Lescure, ha definito il giudizio un avvertimento. Ha chiesto ai deputati di approvare in fretta una legge di bilancio per il 2027 che riduca il **deficit**, cioè la differenza tra quello che lo Stato spende e quello che incassa."
+      "Il **carrello della spesa**, che raccoglie cibo e prodotti per la casa e per la cura della persona, sale del 2,6% su un anno, dal 2,3% di ottobre.",
+      "L'**inflazione di fondo**, cioè quella calcolata senza energia e alimentari freschi, scende dal 2,0% all'1,8%. È un indicatore che aiuta a capire quanto l'aumento dei prezzi si stia allargando oltre le voci più instabili.",
+      "Secondo il Codacons, con questi prezzi una famiglia tipo spende in un anno 1.836 € in più a parità di consumi."
      ]
     },
     {
-     "h": "Perché se ne parla anche in Italia",
+     "h": "Che cosa succede adesso",
      "p": [
-      "La Francia è la seconda economia dell'area euro. Il voto delle agenzie conta perché molti investitori lo guardano prima di prestare soldi a uno Stato comprando i suoi titoli di debito.",
-      "Quando il voto peggiora o rischia di peggiorare, chi presta può chiedere **interessi** più alti. Per questo i giudizi sui grandi Paesi europei vengono seguiti con attenzione anche dagli altri, Italia compresa."
+      "Secondo l'Istat, se i prezzi restassero fermi fino a fine anno l'inflazione media del 2026 sarebbe del 3,3%. È la cosiddetta inflazione acquisita.",
+      "Quando i prezzi salgono più degli stipendi, con gli stessi soldi si compra meno: si riduce il **potere d'acquisto**. Per questo il dato viene seguito da famiglie, imprese e dalla Banca centrale europea, che decide i tassi di interesse dell'area euro."
      ]
     }
    ],
-   "perche": "I voti delle agenzie aiutano a capire quanto costa a uno Stato prendere soldi in prestito. La prossima tappa da guardare in Francia è il voto del Parlamento sulla legge di bilancio per il 2027.",
+   "perche": "L'inflazione dice quanto valgono meno i soldi che si hanno in tasca o sul conto. Le voci da guardare sono le bollette di luce e gas, che continuano a salire più di tutto il resto.",
    "fonti": [
     {
-     "nome": "Reuters (via Boursorama)",
-     "titolo": "La decisione di S&P sulla Francia e le motivazioni (27 novembre)",
-     "url": "https://www.boursorama.com/bourse/actualites/s-p-assortit-la-note-souveraine-de-la-france-d-une-perspective-negative-480ecf2212c42e72497c6bc0bc15ec88"
+     "nome": "Sky TG24",
+     "titolo": "Tutti i dati della stima di novembre, voce per voce (30 novembre)",
+     "url": "https://tg24.sky.it/economia/2026/11/30/inflazione-novembre-2026-istat"
     },
     {
-     "nome": "Euronews",
-     "titolo": "L'outlook negativo, il Pil del terzo trimestre e le parole del ministro (28 novembre)",
-     "url": "https://www.euronews.com/2026/11/28/frances-credit-outlook-cut-to-negative-by-sp-economy-minister-calls-it-warning"
+     "nome": "Teleborsa",
+     "titolo": "Inflazione di novembre: energia, carrello e inflazione di fondo (30 novembre)",
+     "url": "https://teleborsa.ansa.it/notiziario/economia/istat-inflazione-di-novembre-sotto-le-attese/"
     },
     {
-     "nome": "Particle",
-     "titolo": "Rating A+ confermato e outlook negativo (27 novembre)",
-     "url": "https://particle.news/story/sp-moves-frances-rating-outlook-to-negative-keeps-a"
+     "nome": "ANSA",
+     "titolo": "Inflazione stabile al 5,5% e la stima del Codacons (30 novembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/pmi/2026/11/30/-istat-linflazione-a-novembre-stabile-al-55-_4bc4003e-0bbe-4b4a-b893-ba780795ef6b.html"
     }
    ]
   },
   {
-   "id": "2026-11-30-opec",
-   "cat": "Petrolio",
-   "nastro": "Petrolio, l'Opec+ lascia ferme le quote",
-   "titolo": "Petrolio, l'Opec+ lascia ferme le quote e rinvia le scelte sul 2027",
-   "evid": "lascia ferme le quote",
-   "sommario": "Domenica 29 novembre i Paesi dell'Opec+ hanno confermato i livelli di produzione per i primi tre mesi del 2027. Le decisioni sul resto dell'anno arriveranno a giugno, o prima.",
-   "numero": "3 mesi",
-   "nota": "quote invariate",
-   "didascalia": "Il primo trimestre del 2027, per cui l'Opec+ lascia invariate le quote di produzione di petrolio",
+   "id": "2026-12-01-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano ferma: su la tecnologia",
+   "titolo": "Borsa, Milano chiude piatta: salgono Prysmian e St, giù Stellantis",
+   "evid": "chiude piatta",
+   "sommario": "Lunedì 30 novembre Piazza Affari ha perso nel corso della giornata il rialzo della mattina e ha chiuso quasi invariata. Bene i titoli legati alla tecnologia, male auto e lusso.",
+   "numero": "+0,04%",
+   "nota": "49.294 punti",
+   "didascalia": "La variazione del Ftse Mib, l'indice principale della Borsa di Milano, lunedì 30 novembre",
    "breve": [
-    "Domenica 29 novembre l'Opec+, il gruppo dei grandi Paesi produttori di petrolio, si è riunito online e ha lasciato invariate le quote di produzione per il primo trimestre del 2027.",
-    "Il gruppo non ha fissato le quote per il resto del 2027: la decisione è attesa alla riunione di giugno o prima, se possibile.",
-    "Pesa una disputa sulla capacità produttiva dei membri: Iraq e Kazakistan ritengono troppo basse le stime che li riguardano."
+    "Lunedì 30 novembre il Ftse Mib ha chiuso a 49.294 punti, in rialzo dello 0,04%, dopo essere salito in apertura dello 0,78%.",
+    "I migliori sono stati Prysmian (+4,25%) e STMicroelectronics (+3,44%), sostenuti dagli acquisti sui titoli legati all'intelligenza artificiale.",
+    "Il peggiore è stato Stellantis, che ha perso oltre il 4%; in calo anche Ferrari e i marchi del lusso."
    ],
    "corpo": [
     {
-     "h": "Che cosa è l'Opec+",
+     "h": "Com'è andata",
      "p": [
-      "L'Opec è l'organizzazione dei Paesi esportatori di petrolio, di cui fa parte l'Arabia Saudita. L'Opec+ è il gruppo più largo che comprende anche altri produttori, tra cui la Russia.",
-      "I membri si accordano su quanto petrolio estrarre ogni giorno: le quote di produzione. Se si estrae meno, il petrolio in vendita è meno e il prezzo tende a salire; se si estrae di più, succede il contrario."
+      "Il Ftse Mib è l'**indice** che riassume l'andamento delle 40 società più grandi quotate alla Borsa di Milano, chiamata anche Piazza Affari.",
+      "Lunedì 30 novembre la giornata era partita bene: in apertura l'indice guadagnava lo 0,78%. Verso mezzogiorno il rialzo si era già quasi azzerato e la seduta si è chiusa a 49.294 punti, con un aumento dello 0,04%. In pratica, una giornata ferma dopo i rialzi della settimana precedente."
      ]
     },
     {
-     "h": "Che cosa è stato deciso",
+     "h": "Chi è salito",
      "p": [
-      "Domenica 29 novembre l'Opec+ ha tenuto online la riunione di fine anno. Le quote di produzione restano le stesse per gennaio, febbraio e marzo 2027.",
-      "Il comunicato finale non indica le quote per il resto del 2027. La decisione sui livelli di produzione successivi è attesa alla riunione di giugno 2027, o prima se le condizioni lo permettono.",
-      "A parte si sono riuniti i sette Paesi che negli ultimi anni hanno fatto tagli volontari della produzione. Gli Emirati Arabi Uniti, che facevano parte del gruppo, sono usciti dall'Opec e dall'Opec+ nel corso del 2026."
+      "Tra le **azioni** più grandi, le migliori sono state Prysmian, che produce cavi per l'energia e le telecomunicazioni, con +4,25%, e STMicroelectronics, che produce chip, con +3,44%.",
+      "Secondo i commenti delle agenzie di stampa, la giornata è stata guidata dagli acquisti sulle società legate all'intelligenza artificiale."
      ]
     },
     {
-     "h": "Il nodo della capacità",
+     "h": "Chi è sceso",
      "p": [
-      "Per fissare le quote del 2027 il gruppo vuole basarsi su una valutazione di quanto petrolio ogni Paese è davvero in grado di estrarre, la capacità produttiva.",
-      "Iraq e Kazakistan contestano le stime che li riguardano, che giudicano troppo basse. Alcuni Paesi hanno chiesto altre consultazioni con consulenti indipendenti entro la fine di marzo 2027."
+      "Il titolo peggiore è stato Stellantis, il gruppo dell'auto che riunisce marchi come Fiat, Peugeot e Jeep, con un calo del 4,15%.",
+      "In calo anche Ferrari (−1,9%) e i marchi della moda e del lusso, come Brunello Cucinelli (−1,8%) e Moncler (−1,78%)."
      ]
     },
     {
-     "h": "Il contesto",
+     "h": "Che cosa vuol dire",
      "p": [
-      "Il mercato del petrolio resta segnato dalla guerra in Medio Oriente, che ha colpito infrastrutture energetiche e rotte delle navi nel Golfo. Il prezzo del petrolio pesa sul costo di benzina, gasolio e riscaldamento, e quindi anche sull'**inflazione**."
+      "Un indice fermo non significa che tutto sia rimasto uguale: dentro la stessa giornata alcune società guadagnano e altre perdono, e i movimenti si compensano.",
+      "L'andamento di un solo giorno racconta l'umore degli investitori in quel momento, ma dice poco su come andranno le cose nei mesi successivi."
      ]
     }
    ],
-   "perche": "Le scelte dell'Opec+ incidono sulla quantità di petrolio in vendita nel mondo e quindi sul suo prezzo. Da qui passano i prezzi alla pompa e una parte del costo dell'energia.",
+   "perche": "La Borsa riflette quello che gli investitori pensano delle imprese. Chi ha risparmi investiti in fondi o in un **ETF** che segue l'indice vede il loro valore muoversi insieme ai prezzi delle azioni, giorno per giorno.",
    "fonti": [
     {
      "nome": "ANSA",
-     "titolo": "La fine della riunione Opec+ e il rinvio a giugno 2027 (29 novembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/11/29/petrolio-opec-proseguono-consultazioni-per-definire-livelli-di-produzione_2584fc8c-89ca-4ed8-9d66-bff62f7fcb89.html"
+     "titolo": "La chiusura della Borsa di Milano del 30 novembre",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/11/30/borsa-milano-consolida-il-rialzo-ftse-mib-chiude-poco-variato-004_c80f2748-76a0-4fdd-b4f3-9739407a5ae3.html"
     },
     {
-     "nome": "Quotidiano Nazionale",
-     "titolo": "Quote invariate nel primo trimestre 2027, i sette Paesi e la disputa sulla capacità (29 novembre)",
-     "url": "https://www.quotidiano.net/economia/petrolio-ce-laccordo-dellopec-quote-invariate-nel-primo-trimestre-2027-vk5vu3x1"
+     "nome": "Money.it",
+     "titolo": "Piazza Affari chiude piatta: migliori e peggiori titoli (30 novembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-piatta-30-11-2026"
     },
     {
-     "nome": "Reuters (via The Star)",
-     "titolo": "Le decisioni dell'Opec+, l'Iraq e la valutazione della capacità (29 novembre)",
-     "url": "https://www.thestar.com.my/news/world/2026/11/29/opec-set-to-keep-oil-output-unchanged-as-iran-war-capacity-rifts-persist"
+     "nome": "Reuters (via MarketScreener)",
+     "titolo": "A metà seduta Piazza Affari azzera il rialzo, acquisti sulla tecnologia (30 novembre)",
+     "url": "https://it.marketscreener.com/notizie/borsa-milano-azzera-rialzo-volumi-sottili-acquisti-ancora-focalizzati-su-tech-ce7851dedc8df320"
     },
     {
-     "nome": "Investing.com",
-     "titolo": "Riunione online e decisioni rinviate (29 novembre)",
-     "url": "https://it.investing.com/news/commodities-news/opec-pronta-a-mantenere-invariati-gli-obiettivi-di-produzione-per-il-q1-2027-3667923"
+     "nome": "Notizie.it",
+     "titolo": "Tecnologia in rialzo, auto e lusso in calo (30 novembre)",
+     "url": "https://www.notizie.it/borsa-di-milano-chiude-stabile-tech-in-rialzo-auto-e-lusso-in-calo/"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "L'apertura della seduta in rialzo dello 0,78% (30 novembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/11/30/borsa-milano-apre-in-rialzo-dello-078_92e67732-3866-43f4-a190-3fd18a072cbd.html"
+    },
+    {
+     "nome": "Teleborsa (via Borsa Italiana)",
+     "titolo": "La mattinata: acquisti sui titoli dell'intelligenza artificiale (30 novembre)",
+     "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/finanza/apprezzabile-rialzo-per-la-borsa-di-milano-allineata-alle-altre-borse-europee-3_2026-11-30_TLB-BIT.html?lang=it"
     }
    ]
   }
