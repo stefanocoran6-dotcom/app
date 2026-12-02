@@ -3,6 +3,232 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-02-carburanti-dicembre",
+   "cat": "Prezzi",
+   "nastro": "Benzina e gasolio ancora in calo",
+   "titolo": "Carburanti, dicembre si apre con benzina e gasolio ancora in calo",
+   "evid": "ancora in calo",
+   "sommario": "Martedì 1° dicembre un litro di benzina al self service costa in media 1,912 €, uno di gasolio 2,182 €. I prezzi scendono da giorni, ma il gasolio resta molto più caro della benzina.",
+   "numero": "1,912 €",
+   "nota": "benzina self",
+   "didascalia": "Il prezzo medio di un litro di benzina al self service sulle strade italiane, martedì 1° dicembre, secondo i dati raccolti dal ministero delle Imprese",
+   "breve": [
+    "Martedì 1° dicembre il prezzo medio al self service è di 1,912 € al litro per la benzina e di 2,182 € per il gasolio, entrambi in leggero calo sul giorno prima.",
+    "Lunedì 16 novembre gli stessi prezzi erano 1,958 € e 2,208 €: in poco più di due settimane la benzina è scesa di circa 4,6 centesimi, il gasolio di circa 2,6.",
+    "In autostrada si paga di più: 1,945 € la benzina e 2,221 € il gasolio. Al servito si spendono in media 13 o 14 centesimi in più al litro."
+   ],
+   "corpo": [
+    {
+     "h": "I prezzi alla pompa",
+     "p": [
+      "Ogni giorno i distributori comunicano i loro prezzi al ministero delle Imprese e del Made in Italy, che ne calcola la media nazionale. Martedì 1° dicembre, sulla rete stradale, un litro di benzina al self service costava in media 1,912 € e uno di gasolio 2,182 €.",
+      "Rispetto al giorno prima la benzina è scesa di mezzo centesimo e il gasolio di 4 millesimi. Il gpl, il gas per auto, è rimasto fermo a 0,844 € al litro."
+     ]
+    },
+    {
+     "h": "Il calo delle ultime settimane",
+     "p": [
+      "Lunedì 16 novembre la benzina self costava in media 1,958 € e il gasolio 2,208 €. Da allora la benzina è scesa di circa 4,6 centesimi al litro e il gasolio di circa 2,6.",
+      "Sono differenze piccole sul singolo litro, ma si vedono sul pieno: con 50 litri, a questi prezzi medi, un pieno di benzina costa circa 95,60 € e uno di gasolio circa 109,10 €."
+     ]
+    },
+    {
+     "h": "Perché il gasolio costa di più",
+     "p": [
+      "Martedì 1° dicembre il gasolio costava circa 27 centesimi al litro più della benzina. Le tasse fisse sul litro, le accise, sono le stesse per i due carburanti, quindi la differenza nasce dal prezzo del prodotto all'ingrosso, che per il gasolio è più alto.",
+      "Sopra a prezzo e accise si paga anche l'Iva del 22%. Per questo, quando il prezzo all'ingrosso sale o scende, alla pompa la variazione arriva un po' amplificata e di solito con qualche giorno di ritardo."
+     ]
+    },
+    {
+     "h": "Dove si paga di più",
+     "p": [
+      "In autostrada i prezzi medi al self service erano di 1,945 € per la benzina e di 2,221 € per il gasolio. Scegliere il servito, cioè farsi fare il pieno dal benzinaio, costa in media 13 o 14 centesimi in più al litro.",
+      "Martedì 1° dicembre, a New York, il prezzo del petrolio è salito con decisione. I prezzi alla pompa seguono quelli del petrolio con un certo ritardo, quindi i movimenti dei prossimi giorni sono ancora da vedere."
+     ]
+    }
+   ],
+   "perche": "Il carburante è una spesa che torna ogni settimana per chi usa l'auto. I prezzi di ogni distributore si possono confrontare sul sito Osservaprezzi carburanti del ministero delle Imprese e sulle app che usano gli stessi dati.",
+   "fonti": [
+    {
+     "nome": "Secolo d'Italia",
+     "titolo": "Prezzi medi del ministero al self, al servito e in autostrada (1° dicembre)",
+     "url": "https://www.secoloditalia.it/2026/12/benzina-e-diesel-i-prezzi-scendono-ancora-dicembre-si-apre-con-nuovi-ribassi-anche-in-autostrada/"
+    },
+    {
+     "nome": "Staffetta Quotidiana",
+     "titolo": "Proseguono i ribassi di benzina e gasolio (1° dicembre)",
+     "url": "https://www.staffettaonline.com/articolo.aspx?id=409531"
+    },
+    {
+     "nome": "Corriere Nazionale",
+     "titolo": "Prezzi del 1° dicembre, differenza tra self e servito e accise riallineate",
+     "url": "https://www.corrierenazionale.it/2026/12/01/carburanti-in-italia-il-gasolio-costa-48-centesimi-piu-di-un-anno-fa"
+    },
+    {
+     "nome": "BlogSicilia",
+     "titolo": "Medie nazionali, autostrade e dati settimanali del ministero dell'Ambiente (1° dicembre)",
+     "url": "https://www.blogsicilia.it/oltrelostretto/prezzi-carburanti-oggi-1-dicembre-benzina-gasolio/1330763/"
+    },
+    {
+     "nome": "Teleborsa (via Borsa Italiana)",
+     "titolo": "I prezzi medi del 16 novembre secondo il ministero",
+     "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/economia/carburanti-prezzo-medio-self-benzina-cala-a-1958-euro-e-diesel-a-2208-euro-47_2026-11-16_TLB.html?lang=it"
+    }
+   ],
+   "data": "2026-12-02"
+  },
+  {
+   "id": "2026-12-02-pil-terzo-trimestre",
+   "cat": "Economia",
+   "nastro": "Pil, il terzo trimestre sale a +0,1%",
+   "titolo": "Pil, l'Istat rivede il terzo trimestre: l'economia cresce dello 0,1%",
+   "evid": "cresce dello 0,1%",
+   "sommario": "Martedì 1° dicembre l'Istat ha corretto al rialzo la prima stima: tra luglio e settembre l'economia italiana è cresciuta dello 0,1%, non era ferma. Spingono i consumi, frenano investimenti ed export.",
+   "numero": "+0,1%",
+   "nota": "prima stima 0,0%",
+   "didascalia": "La crescita del Pil italiano nel terzo trimestre 2026 rispetto al trimestre precedente, secondo i conti dell'Istat",
+   "breve": [
+    "Secondo l'Istat, nel terzo trimestre 2026 il Pil italiano è cresciuto dello 0,1% sul trimestre prima e dello 0,9% sullo stesso periodo del 2025; la stima di fine ottobre diceva 0,0% e 0,8%.",
+    "Sono saliti i consumi (+0,3%), mentre sono scesi gli investimenti (−0,7%) e le esportazioni (−0,8%).",
+    "Se nell'ultimo trimestre l'economia restasse ferma, il 2026 si chiuderebbe con una crescita dello 0,9%."
+   ],
+   "corpo": [
+    {
+     "h": "Il dato",
+     "p": [
+      "Il **Pil**, prodotto interno lordo, misura il valore di tutto quello che un Paese produce in un certo periodo. Quando sale, l'economia cresce.",
+      "Martedì 1° dicembre l'Istat ha pubblicato i conti del terzo trimestre 2026, cioè dei mesi da luglio a settembre. Il Pil è cresciuto dello 0,1% rispetto al trimestre precedente e dello 0,9% rispetto allo stesso trimestre del 2025. La prima stima, diffusa venerdì 30 ottobre, indicava una crescita zero sul trimestre e dello 0,8% sull'anno: entrambi i dati sono stati alzati di un decimale."
+     ]
+    },
+    {
+     "h": "Che cosa ha spinto e che cosa ha frenato",
+     "p": [
+      "I consumi, cioè la spesa di famiglie e pubblica amministrazione, sono saliti dello 0,3%. Gli **investimenti**, le spese delle imprese per macchinari, edifici e mezzi di produzione, sono scesi dello 0,7%.",
+      "Le esportazioni, cioè quello che l'Italia vende all'estero, sono calate dello 0,8%, mentre le importazioni sono salite dello 0,3%. Il commercio con l'estero ha così tolto 0,3 punti alla crescita.",
+      "Un aiuto di 0,3 punti è arrivato dalle scorte, cioè dalle merci prodotte o comprate dalle imprese e tenute in magazzino."
+     ]
+    },
+    {
+     "h": "I settori",
+     "p": [
+      "Il valore prodotto è salito nell'agricoltura (+0,6%) e nei servizi (+0,3%), mentre è sceso dello 0,8% nell'industria, che comprende fabbriche ed edilizia."
+     ]
+    },
+    {
+     "h": "Che cosa vuol dire per il 2026",
+     "p": [
+      "L'Istat calcola anche la crescita acquisita: quella che si avrebbe nell'intero 2026 se nel quarto trimestre il Pil restasse fermo. Con i nuovi dati è dello 0,9%, un decimale in più della stima precedente.",
+      "È una crescita debole, ma con il segno più. Per parlare di **recessione** di solito servono almeno due trimestri di fila in cui il Pil scende."
+     ]
+    }
+   ],
+   "perche": "Il Pil dice se nel Paese si produce e si guadagna di più o di meno. Da lì dipendono il lavoro, le entrate dello Stato e, alla fine, i redditi delle famiglie.",
+   "fonti": [
+    {
+     "nome": "Agenzia giornalistica Opinione",
+     "titolo": "Il testo del comunicato Istat sui conti del terzo trimestre (1° dicembre)",
+     "url": "https://www.agenziagiornalisticaopinione.it/opinionmix/pil-italiano-iii-trimestre-2026-crescita-01-su-trimestre-09-su-base-annua/"
+    },
+    {
+     "nome": "DiariodelWeb",
+     "titolo": "Pil rivisto, componenti della domanda e crescita acquisita (1° dicembre)",
+     "url": "https://diariodelweb.it/economia/istat-pil-terzo-trimestre-crescita-2026"
+    },
+    {
+     "nome": "Quotidiano Nazionale",
+     "titolo": "L'Istat rivede al rialzo il Pil del terzo trimestre (1° dicembre)",
+     "url": "https://www.quotidiano.net/economia/ultimaora/istat-pil-terzo-trimestre-rivisto-6b220129"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "La seduta in Borsa e la revisione del Pil (1° dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/01/piazza-affari-chiude-in-buon-rialzo-sostenuta-da-acquisti-su-banche-e-petroliferi-219.html"
+    }
+   ],
+   "data": "2026-12-02"
+  },
+  {
+   "id": "2026-12-02-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano +1,3%: vola Saipem",
+   "titolo": "Borsa, Milano sale dell'1,3% ed è la migliore in Europa: vola Saipem",
+   "evid": "la migliore in Europa",
+   "sommario": "Martedì 1° dicembre Piazza Affari ha chiuso in netto rialzo, meglio delle altre Borse europee. Hanno aiutato i titoli del petrolio, le banche e un'inflazione europea più bassa del previsto.",
+   "numero": "+1,30%",
+   "nota": "49.936 punti",
+   "didascalia": "La variazione del Ftse Mib, l'indice principale della Borsa di Milano, martedì 1° dicembre",
+   "breve": [
+    "Martedì 1° dicembre il Ftse Mib ha chiuso a 49.936 punti, in rialzo dell'1,30%: è stata la Borsa migliore d'Europa.",
+    "Il titolo migliore è stato Saipem (+7,89%), dopo il via libera dell'antitrust australiano alla fusione con Subsea7; bene anche Amplifon, Tenaris e STMicroelectronics.",
+    "Nello stesso giorno Eurostat ha stimato l'inflazione dell'area euro di novembre al 3,7%, in calo dal 4,0% di ottobre e sotto le attese."
+   ],
+   "corpo": [
+    {
+     "h": "Com'è andata",
+     "p": [
+      "Il Ftse Mib è l'**indice** che riassume l'andamento delle 40 società più grandi quotate alla Borsa di Milano, chiamata anche Piazza Affari.",
+      "Martedì 1° dicembre ha chiuso a 49.936 punti, con un aumento dell'1,30%, dopo la giornata quasi ferma di lunedì 30 novembre. Milano ha fatto meglio delle altre grandi Borse europee: Francoforte, per esempio, ha guadagnato lo 0,73%."
+     ]
+    },
+    {
+     "h": "Chi è salito e chi è sceso",
+     "p": [
+      "Il titolo migliore è stato Saipem, società che lavora nei servizi per l'industria del petrolio e del gas, con +7,89%. Ha pesato la notizia che l'autorità antitrust australiana ha approvato la sua fusione con la società Subsea7, e ha aiutato anche il forte rialzo del petrolio.",
+      "Bene anche Amplifon (+3,74%), che produce apparecchi acustici e ha completato l'acquisto della società GN Hearing, Tenaris (+3,33%), che fa tubi per l'industria energetica, e STMicroelectronics (+3,24%), che produce chip. In rialzo anche le banche.",
+      "In calo Brunello Cucinelli (−1,56%), Ferrari e Lottomatica (entrambe −1,14%) e Poste Italiane (−0,78%)."
+     ]
+    },
+    {
+     "h": "L'inflazione europea",
+     "p": [
+      "Nella stessa mattina Eurostat, l'ufficio statistico dell'Unione europea, ha diffuso la stima rapida dell'**inflazione** di novembre nell'area euro: 3,7%, contro il 4,0% di ottobre e il 3,8% atteso dagli analisti.",
+      "Scende anche l'**inflazione di fondo**, quella senza energia e alimentari, dal 2,6% al 2,4%. Il calo viene soprattutto dall'energia, salita del 18,1% in un anno contro il 21,0% di ottobre, grazie ai carburanti meno cari.",
+      "Il dato conta perché la Banca centrale europea decide i **tassi di riferimento** guardando proprio all'andamento dei prezzi. Secondo gli analisti di Intesa Sanpaolo, resta compatibile con un aumento dei tassi alla riunione di dicembre."
+     ]
+    },
+    {
+     "h": "I titoli di Stato",
+     "p": [
+      "Il rendimento del **Btp** a dieci anni, cioè l'interesse annuo che lo Stato italiano paga a chi gli presta soldi per dieci anni, ha chiuso al 4,35%."
+     ]
+    }
+   ],
+   "perche": "Chi ha risparmi in fondi o in un **ETF** che segue la Borsa vede il loro valore muoversi ogni giorno. L'inflazione europea, invece, pesa sulle decisioni della Bce e quindi, nel tempo, sui tassi di mutui e prestiti.",
+   "fonti": [
+    {
+     "nome": "Teleborsa",
+     "titolo": "Piazza Affari chiude in buon rialzo con banche e petroliferi (1° dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/01/piazza-affari-chiude-in-buon-rialzo-sostenuta-da-acquisti-su-banche-e-petroliferi-219.html"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Milano chiude in netto rialzo, vola Saipem (1° dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/01/borsa-milano-chiude-in-netto-rialzo-con-la-tecnologia-vola-saipem_a49219c6-b74c-48e4-b242-c88757bd3ca5.html"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "Chiusura del Ftse Mib, migliori e peggiori titoli (1° dicembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-01-12-2026"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Saipem in testa al Ftse Mib dopo il sì australiano alla fusione (1° dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/01/saipem-corre-in-vetta-al-ftse-mib-75.html"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Inflazione dell'area euro sotto le attese e le previsioni di Intesa Sanpaolo (1° dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/01/eurozona-intesa-inflazione-scende-piu-delle-attese-ma-resta-coerente-con-rialzo-bce-a-dicembre-131.html"
+    },
+    {
+     "nome": "Investing.com",
+     "titolo": "Inflazione dell'area euro al 3,7%, inflazione di fondo al 2,4% (1° dicembre)",
+     "url": "https://it.investing.com/news/economic-indicators/linflazione-della-zona-euro-rallenta-al-37-a-novembre-il-dato-core-scende-al-24-3670016"
+    }
+   ],
+   "data": "2026-12-02"
+  },
+  {
    "id": "2026-12-01-pensioni-dicembre",
    "cat": "Pensioni",
    "nastro": "Pensioni, a dicembre arriva la tredicesima",
