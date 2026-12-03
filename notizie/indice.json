@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-02",
+ "aggiornato": "2026-12-03",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-03-gas-vulnerabili",
+   "data": "2026-12-03",
+   "cat": "Bollette",
+   "titolo": "Gas, a novembre la bolletta dei clienti vulnerabili sale dell'1,2%",
+   "nastro": "Gas, a novembre +1,2% per i vulnerabili",
+   "numero": "+1,2%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-03-lavoro-ottobre",
+   "data": "2026-12-03",
+   "cat": "Lavoro",
+   "titolo": "Lavoro, a ottobre più occupati ma la disoccupazione sale al 6,5%",
+   "nastro": "Lavoro, disoccupazione al 6,5% a ottobre",
+   "numero": "6,5%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-03-borsa-milano",
+   "data": "2026-12-03",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano sale dello 0,98% e supera i 50.000 punti",
+   "nastro": "Borsa, Milano +0,98% oltre 50.000 punti",
+   "numero": "+0,98%",
+   "min": 2
+  },
   {
    "id": "2026-12-02-carburanti-dicembre",
    "data": "2026-12-02",

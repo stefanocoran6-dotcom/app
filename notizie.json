@@ -1,227 +1,228 @@
 {
  "v": 1,
- "data": "2026-12-02",
+ "data": "2026-12-03",
  "articoli": [
   {
-   "id": "2026-12-02-carburanti-dicembre",
-   "cat": "Prezzi",
-   "nastro": "Benzina e gasolio ancora in calo",
-   "titolo": "Carburanti, dicembre si apre con benzina e gasolio ancora in calo",
-   "evid": "ancora in calo",
-   "sommario": "Martedì 1° dicembre un litro di benzina al self service costa in media 1,912 €, uno di gasolio 2,182 €. I prezzi scendono da giorni, ma il gasolio resta molto più caro della benzina.",
-   "numero": "1,912 €",
-   "nota": "benzina self",
-   "didascalia": "Il prezzo medio di un litro di benzina al self service sulle strade italiane, martedì 1° dicembre, secondo i dati raccolti dal ministero delle Imprese",
+   "id": "2026-12-03-gas-vulnerabili",
+   "cat": "Bollette",
+   "nastro": "Gas, a novembre +1,2% per i vulnerabili",
+   "titolo": "Gas, a novembre la bolletta dei clienti vulnerabili sale dell'1,2%",
+   "evid": "sale dell'1,2%",
+   "sommario": "Mercoledì 2 dicembre l'Arera ha comunicato il prezzo del gas di novembre per i circa 2,3 milioni di clienti del servizio di tutela della vulnerabilità. L'aumento è molto più piccolo di quello di ottobre, ma si somma a quello.",
+   "numero": "+1,2%",
+   "nota": "ottobre +9,1%",
+   "didascalia": "La variazione della spesa del cliente tipo nel servizio di tutela della vulnerabilità a novembre 2026 rispetto a ottobre, secondo l'Arera",
    "breve": [
-    "Martedì 1° dicembre il prezzo medio al self service è di 1,912 € al litro per la benzina e di 2,182 € per il gasolio, entrambi in leggero calo sul giorno prima.",
-    "Lunedì 16 novembre gli stessi prezzi erano 1,958 € e 2,208 €: in poco più di due settimane la benzina è scesa di circa 4,6 centesimi, il gasolio di circa 2,6.",
-    "In autostrada si paga di più: 1,945 € la benzina e 2,221 € il gasolio. Al servito si spendono in media 13 o 14 centesimi in più al litro."
-   ],
-   "corpo": [
-    {
-     "h": "I prezzi alla pompa",
-     "p": [
-      "Ogni giorno i distributori comunicano i loro prezzi al ministero delle Imprese e del Made in Italy, che ne calcola la media nazionale. Martedì 1° dicembre, sulla rete stradale, un litro di benzina al self service costava in media 1,912 € e uno di gasolio 2,182 €.",
-      "Rispetto al giorno prima la benzina è scesa di mezzo centesimo e il gasolio di 4 millesimi. Il gpl, il gas per auto, è rimasto fermo a 0,844 € al litro."
-     ]
-    },
-    {
-     "h": "Il calo delle ultime settimane",
-     "p": [
-      "Lunedì 16 novembre la benzina self costava in media 1,958 € e il gasolio 2,208 €. Da allora la benzina è scesa di circa 4,6 centesimi al litro e il gasolio di circa 2,6.",
-      "Sono differenze piccole sul singolo litro, ma si vedono sul pieno: con 50 litri, a questi prezzi medi, un pieno di benzina costa circa 95,60 € e uno di gasolio circa 109,10 €."
-     ]
-    },
-    {
-     "h": "Perché il gasolio costa di più",
-     "p": [
-      "Martedì 1° dicembre il gasolio costava circa 27 centesimi al litro più della benzina. Le tasse fisse sul litro, le accise, sono le stesse per i due carburanti, quindi la differenza nasce dal prezzo del prodotto all'ingrosso, che per il gasolio è più alto.",
-      "Sopra a prezzo e accise si paga anche l'Iva del 22%. Per questo, quando il prezzo all'ingrosso sale o scende, alla pompa la variazione arriva un po' amplificata e di solito con qualche giorno di ritardo."
-     ]
-    },
-    {
-     "h": "Dove si paga di più",
-     "p": [
-      "In autostrada i prezzi medi al self service erano di 1,945 € per la benzina e di 2,221 € per il gasolio. Scegliere il servito, cioè farsi fare il pieno dal benzinaio, costa in media 13 o 14 centesimi in più al litro.",
-      "Martedì 1° dicembre, a New York, il prezzo del petrolio è salito con decisione. I prezzi alla pompa seguono quelli del petrolio con un certo ritardo, quindi i movimenti dei prossimi giorni sono ancora da vedere."
-     ]
-    }
-   ],
-   "perche": "Il carburante è una spesa che torna ogni settimana per chi usa l'auto. I prezzi di ogni distributore si possono confrontare sul sito Osservaprezzi carburanti del ministero delle Imprese e sulle app che usano gli stessi dati.",
-   "fonti": [
-    {
-     "nome": "Secolo d'Italia",
-     "titolo": "Prezzi medi del ministero al self, al servito e in autostrada (1° dicembre)",
-     "url": "https://www.secoloditalia.it/2026/12/benzina-e-diesel-i-prezzi-scendono-ancora-dicembre-si-apre-con-nuovi-ribassi-anche-in-autostrada/"
-    },
-    {
-     "nome": "Staffetta Quotidiana",
-     "titolo": "Proseguono i ribassi di benzina e gasolio (1° dicembre)",
-     "url": "https://www.staffettaonline.com/articolo.aspx?id=409531"
-    },
-    {
-     "nome": "Corriere Nazionale",
-     "titolo": "Prezzi del 1° dicembre, differenza tra self e servito e accise riallineate",
-     "url": "https://www.corrierenazionale.it/2026/12/01/carburanti-in-italia-il-gasolio-costa-48-centesimi-piu-di-un-anno-fa"
-    },
-    {
-     "nome": "BlogSicilia",
-     "titolo": "Medie nazionali, autostrade e dati settimanali del ministero dell'Ambiente (1° dicembre)",
-     "url": "https://www.blogsicilia.it/oltrelostretto/prezzi-carburanti-oggi-1-dicembre-benzina-gasolio/1330763/"
-    },
-    {
-     "nome": "Teleborsa (via Borsa Italiana)",
-     "titolo": "I prezzi medi del 16 novembre secondo il ministero",
-     "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/economia/carburanti-prezzo-medio-self-benzina-cala-a-1958-euro-e-diesel-a-2208-euro-47_2026-11-16_TLB.html?lang=it"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-02-pil-terzo-trimestre",
-   "cat": "Economia",
-   "nastro": "Pil, il terzo trimestre sale a +0,1%",
-   "titolo": "Pil, l'Istat rivede il terzo trimestre: l'economia cresce dello 0,1%",
-   "evid": "cresce dello 0,1%",
-   "sommario": "Martedì 1° dicembre l'Istat ha corretto al rialzo la prima stima: tra luglio e settembre l'economia italiana è cresciuta dello 0,1%, non era ferma. Spingono i consumi, frenano investimenti ed export.",
-   "numero": "+0,1%",
-   "nota": "prima stima 0,0%",
-   "didascalia": "La crescita del Pil italiano nel terzo trimestre 2026 rispetto al trimestre precedente, secondo i conti dell'Istat",
-   "breve": [
-    "Secondo l'Istat, nel terzo trimestre 2026 il Pil italiano è cresciuto dello 0,1% sul trimestre prima e dello 0,9% sullo stesso periodo del 2025; la stima di fine ottobre diceva 0,0% e 0,8%.",
-    "Sono saliti i consumi (+0,3%), mentre sono scesi gli investimenti (−0,7%) e le esportazioni (−0,8%).",
-    "Se nell'ultimo trimestre l'economia restasse ferma, il 2026 si chiuderebbe con una crescita dello 0,9%."
+    "Per novembre l'Arera ha fissato il prezzo della materia prima gas a 90,12 € per megawattora, contro gli 88,36 € di ottobre.",
+    "La spesa del cliente tipo, una famiglia che consuma 1.100 metri cubi di gas l'anno, sale dell'1,2% rispetto a ottobre, mese in cui era cresciuta del 9,1%.",
+    "Riguarda i circa 2,3 milioni di clienti rimasti nel servizio, riservato a chi ha più di 75 anni, riceve il bonus sociale gas, ha una disabilità riconosciuta o vive in un alloggio di emergenza dopo una calamità."
    ],
    "corpo": [
     {
      "h": "Il dato",
      "p": [
-      "Il **Pil**, prodotto interno lordo, misura il valore di tutto quello che un Paese produce in un certo periodo. Quando sale, l'economia cresce.",
-      "Martedì 1° dicembre l'Istat ha pubblicato i conti del terzo trimestre 2026, cioè dei mesi da luglio a settembre. Il Pil è cresciuto dello 0,1% rispetto al trimestre precedente e dello 0,9% rispetto allo stesso trimestre del 2025. La prima stima, diffusa venerdì 30 ottobre, indicava una crescita zero sul trimestre e dello 0,8% sull'anno: entrambi i dati sono stati alzati di un decimale."
+      "L'Arera è l'autorità pubblica che controlla i mercati di luce, gas e acqua. Ogni mese calcola il prezzo del gas per i clienti del servizio di tutela della vulnerabilità e lo comunica nei primi due giorni lavorativi del mese successivo.",
+      "Mercoledì 2 dicembre ha comunicato quello di novembre. La materia prima, cioè il gas vero e proprio senza trasporto, oneri e tasse, costa 90,12 € al **megawattora**, l'unità con cui si misura l'energia venduta all'ingrosso. A ottobre costava 88,36 €.",
+      "Per il cliente tipo, una famiglia che consuma 1.100 metri cubi di gas in un anno, la spesa complessiva sale dell'1,2% rispetto a ottobre."
      ]
     },
     {
-     "h": "Che cosa ha spinto e che cosa ha frenato",
+     "h": "Perché questa volta sale poco",
      "p": [
-      "I consumi, cioè la spesa di famiglie e pubblica amministrazione, sono saliti dello 0,3%. Gli **investimenti**, le spese delle imprese per macchinari, edifici e mezzi di produzione, sono scesi dello 0,7%.",
-      "Le esportazioni, cioè quello che l'Italia vende all'estero, sono calate dello 0,8%, mentre le importazioni sono salite dello 0,3%. Il commercio con l'estero ha così tolto 0,3 punti alla crescita.",
-      "Un aiuto di 0,3 punti è arrivato dalle scorte, cioè dalle merci prodotte o comprate dalle imprese e tenute in magazzino."
+      "Il prezzo per i clienti vulnerabili segue la media del mese del prezzo all'ingrosso del gas in Italia, quello pagato tra grandi aziende.",
+      "Secondo l'Arera, a novembre le quotazioni all'ingrosso sono rimaste quasi ferme, e così anche la bolletta si è mossa poco. A ottobre era andata diversamente: con il forte rialzo dei prezzi all'ingrosso, la spesa del cliente tipo era salita del 9,1% rispetto a settembre."
      ]
     },
     {
-     "h": "I settori",
+     "h": "Chi riguarda",
      "p": [
-      "Il valore prodotto è salito nell'agricoltura (+0,6%) e nei servizi (+0,3%), mentre è sceso dello 0,8% nell'industria, che comprende fabbriche ed edilizia."
+      "Il servizio di tutela della vulnerabilità è riservato ai clienti domestici che sono intestatari del contratto e hanno almeno uno di questi requisiti: più di 75 anni; il bonus sociale gas, che si ottiene in base all'ISEE; una disabilità riconosciuta dalla legge 104 del 1992; un'abitazione di emergenza dopo una calamità.",
+      "Nel servizio restano circa 2,3 milioni di clienti. Il prezzo comunicato dall'Arera vale solo per loro: gli altri hanno un contratto nel mercato libero, con il prezzo deciso dal venditore."
      ]
     },
     {
-     "h": "Che cosa vuol dire per il 2026",
+     "h": "Le reazioni",
      "p": [
-      "L'Istat calcola anche la crescita acquisita: quella che si avrebbe nell'intero 2026 se nel quarto trimestre il Pil restasse fermo. Con i nuovi dati è dello 0,9%, un decimale in più della stima precedente.",
-      "È una crescita debole, ma con il segno più. Per parlare di **recessione** di solito servono almeno due trimestri di fila in cui il Pil scende."
+      "Secondo l'Unione Nazionale Consumatori, l'aumento piccolo di novembre non va letto come una buona notizia: il prezzo di ottobre era già il più alto di sempre e quello di novembre lo supera. L'associazione chiede di alzare da 9.796 € a 25.000 € la soglia ISEE per avere il bonus sociale gas."
      ]
     }
    ],
-   "perche": "Il Pil dice se nel Paese si produce e si guadagna di più o di meno. Da lì dipendono il lavoro, le entrate dello Stato e, alla fine, i redditi delle famiglie.",
+   "perche": "Chi è nel servizio di tutela della vulnerabilità paga il gas a questo prezzo, che cambia ogni mese. In inverno, con il riscaldamento acceso, si consuma più gas e anche un aumento piccolo si sente di più in bolletta.",
    "fonti": [
     {
-     "nome": "Agenzia giornalistica Opinione",
-     "titolo": "Il testo del comunicato Istat sui conti del terzo trimestre (1° dicembre)",
-     "url": "https://www.agenziagiornalisticaopinione.it/opinionmix/pil-italiano-iii-trimestre-2026-crescita-01-su-trimestre-09-su-base-annua/"
+     "nome": "Arera",
+     "titolo": "Chi può stare nel servizio di tutela della vulnerabilità per il gas",
+     "url": "https://www.arera.it/consumatori/fine-tutela-gas-cosa-fare"
     },
     {
-     "nome": "DiariodelWeb",
-     "titolo": "Pil rivisto, componenti della domanda e crescita acquisita (1° dicembre)",
-     "url": "https://diariodelweb.it/economia/istat-pil-terzo-trimestre-crescita-2026"
+     "nome": "Arera",
+     "titolo": "Il prezzo della materia prima gas per i vulnerabili di ottobre (3 novembre)",
+     "url": "https://www.arera.it/comunicati-stampa/dettaglio/gas-valore-materia-prima-vulnerabilita-ottobre-2026"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Arera, il gas per i clienti vulnerabili sale dell'1,2% a novembre (2 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/02/arera-12-il-prezzo-del-gas-per-i-clienti-vulnerabili-a-novembre_89f70673-76d0-477b-827d-1ec7c00ed849.html"
+    },
+    {
+     "nome": "Help Consumatori",
+     "titolo": "Il dato di novembre e i commenti delle associazioni dei consumatori (2 dicembre)",
+     "url": "https://www.helpconsumatori.it/gas-arera-a-novembre-la-spesa-sale-del-12-per-i-vulnerabili/"
     },
     {
      "nome": "Quotidiano Nazionale",
-     "titolo": "L'Istat rivede al rialzo il Pil del terzo trimestre (1° dicembre)",
-     "url": "https://www.quotidiano.net/economia/ultimaora/istat-pil-terzo-trimestre-rivisto-6b220129"
+     "titolo": "Gas e luce, le reazioni al nuovo prezzo per i vulnerabili (2 dicembre)",
+     "url": "https://www.quotidiano.net/economia/gas-bollette-da-record-si-puo-arrivare-fino-a-2838-euro-tra-luce-e-riscaldamento-jrj9yhlw"
     },
     {
-     "nome": "Teleborsa",
-     "titolo": "La seduta in Borsa e la revisione del Pil (1° dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/01/piazza-affari-chiude-in-buon-rialzo-sostenuta-da-acquisti-su-banche-e-petroliferi-219.html"
+     "nome": "SoldiOnline",
+     "titolo": "Perché a novembre l'aumento del gas rallenta (2 dicembre)",
+     "url": "https://www.soldionline.it/notizie/macroeconomia/gas-bolletta-in-rialzo-12-a-novembre-cosa-ce-dietro-laumento"
     }
    ]
   },
   {
-   "id": "2026-12-02-borsa-milano",
-   "cat": "Borsa",
-   "nastro": "Borsa, Milano +1,3%: vola Saipem",
-   "titolo": "Borsa, Milano sale dell'1,3% ed è la migliore in Europa: vola Saipem",
-   "evid": "la migliore in Europa",
-   "sommario": "Martedì 1° dicembre Piazza Affari ha chiuso in netto rialzo, meglio delle altre Borse europee. Hanno aiutato i titoli del petrolio, le banche e un'inflazione europea più bassa del previsto.",
-   "numero": "+1,30%",
-   "nota": "49.936 punti",
-   "didascalia": "La variazione del Ftse Mib, l'indice principale della Borsa di Milano, martedì 1° dicembre",
+   "id": "2026-12-03-lavoro-ottobre",
+   "cat": "Lavoro",
+   "nastro": "Lavoro, disoccupazione al 6,5% a ottobre",
+   "titolo": "Lavoro, a ottobre più occupati ma la disoccupazione sale al 6,5%",
+   "evid": "sale al 6,5%",
+   "sommario": "Mercoledì 2 dicembre l'Istat ha diffuso i dati di ottobre: in un mese gli occupati crescono di 14mila, ma aumentano anche le persone che cercano lavoro. Scendono gli inattivi.",
+   "numero": "6,5%",
+   "nota": "+0,1 punti",
+   "didascalia": "Il tasso di disoccupazione in Italia a ottobre 2026, secondo le stime provvisorie dell'Istat",
    "breve": [
-    "Martedì 1° dicembre il Ftse Mib ha chiuso a 49.936 punti, in rialzo dell'1,30%: è stata la Borsa migliore d'Europa.",
-    "Il titolo migliore è stato Saipem (+7,89%), dopo il via libera dell'antitrust australiano alla fusione con Subsea7; bene anche Amplifon, Tenaris e STMicroelectronics.",
-    "Nello stesso giorno Eurostat ha stimato l'inflazione dell'area euro di novembre al 3,7%, in calo dal 4,0% di ottobre e sotto le attese."
+    "A ottobre in Italia lavorano 24 milioni 314mila persone: 14mila più di settembre e 152mila più di ottobre 2025.",
+    "Chi cerca lavoro sale a 1 milione 673mila persone, 22mila in più in un mese: il tasso di disoccupazione arriva al 6,5%, quello dei giovani tra 15 e 24 anni al 21,8%.",
+    "Gli inattivi tra 15 e 64 anni, cioè chi non lavora e non cerca lavoro, scendono di 53mila in un mese e di 400mila in un anno."
+   ],
+   "corpo": [
+    {
+     "h": "Il dato",
+     "p": [
+      "Il **tasso di disoccupazione** misura quante persone, su cento che lavorano o cercano lavoro, sono senza un impiego e lo stanno cercando.",
+      "Mercoledì 2 dicembre l'Istat ha diffuso le stime provvisorie di ottobre 2026. Il tasso di disoccupazione è salito al 6,5%, un decimale in più di settembre. Per i giovani tra 15 e 24 anni è al 21,8%, in aumento di 0,8 punti.",
+      "Allo stesso tempo gli occupati sono cresciuti di 14mila, arrivando a 24 milioni 314mila. Il **tasso di occupazione**, cioè la quota di persone tra 15 e 64 anni che lavorano, è fermo al 63,0%."
+     ]
+    },
+    {
+     "h": "Come possono crescere insieme",
+     "p": [
+      "Sembra strano che salgano sia gli occupati sia i disoccupati. La spiegazione sta negli **inattivi**, le persone che non lavorano e non cercano lavoro: a ottobre sono scesi di 53mila.",
+      "Quando gli inattivi calano, una parte di loro trova un impiego e una parte comincia a cercarlo senza trovarlo subito: chi cerca entra così tra i disoccupati."
+     ]
+    },
+    {
+     "h": "Chi ha trovato lavoro e chi no",
+     "p": [
+      "In un mese gli uomini occupati sono aumentati di 56mila, mentre le donne occupate sono diminuite di 42mila.",
+      "Sono cresciuti i dipendenti con contratto a tempo indeterminato e i lavoratori autonomi, mentre sono calati i dipendenti a termine. Per età, il lavoro è aumentato tra i 25 e i 49 anni, è sceso tra i giovani dai 15 ai 24 anni ed è rimasto stabile per chi ha più di 50 anni."
+     ]
+    },
+    {
+     "h": "Uno sguardo più lungo",
+     "p": [
+      "I dati di un solo mese possono cambiare molto. Per questo l'Istat confronta anche gli ultimi tre mesi, da agosto a ottobre, con i tre precedenti: gli occupati sono 15mila in meno, chi cerca lavoro è 109mila in più e gli inattivi sono 113mila in meno.",
+      "Rispetto a ottobre 2025, invece, gli occupati sono 152mila in più, i disoccupati 207mila in più e gli inattivi 400mila in meno.",
+      "Sono stime provvisorie: nei prossimi mesi l'Istat potrà correggerle."
+     ]
+    }
+   ],
+   "perche": "Il lavoro è la principale fonte di reddito delle famiglie. Questi dati dicono quante persone hanno un impiego e quanto è facile trovarne uno, soprattutto per i giovani.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "I dati Istat sul lavoro di ottobre: occupati, disoccupati e inattivi (2 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/02/i-dati-istat-a-ottobre-14mila-occupati-sul-mese-152mila-sullanno_f0ca35ff-b1df-467f-a216-b77079aaca36.html"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Disoccupazione in Italia al 6,5% a ottobre (2 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/02/italia-il-tasso-di-disoccupazione-sale-inaspettatamente-al-6-5percent-a-ottobre-53.html"
+    },
+    {
+     "nome": "Italpress",
+     "titolo": "Il comunicato Istat di ottobre per genere, contratto ed età (2 dicembre)",
+     "url": "https://www.italpress.com/istat-la-disoccupazione-sale-al-65-24-milioni-di-occupati-calano-gli-inattivi/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano +0,98% oltre 50.000 punti",
+   "titolo": "Borsa, Milano sale dello 0,98% e supera i 50.000 punti",
+   "evid": "supera i 50.000 punti",
+   "sommario": "Mercoledì 2 dicembre il Ftse Mib ha chiuso a 50.428 punti, con Campari e UniCredit in testa. Lo spread tra Btp e Bund è sceso a 98 punti base.",
+   "numero": "+0,98%",
+   "nota": "50.428 punti",
+   "didascalia": "La variazione del Ftse Mib, l'indice principale della Borsa di Milano, mercoledì 2 dicembre",
+   "breve": [
+    "Mercoledì 2 dicembre il Ftse Mib ha chiuso a 50.428 punti, in rialzo dello 0,98%; in Europa Francoforte ha guadagnato lo 0,95%.",
+    "I titoli migliori sono stati Campari (+2,86%) e UniCredit (+2,85%); in calo STMicroelectronics (−1,47%) e Stellantis (−0,96%).",
+    "Lo spread tra Btp e Bund ha chiuso a 98 punti base e il rendimento del Btp a dieci anni è sceso al 4,29%."
    ],
    "corpo": [
     {
      "h": "Com'è andata",
      "p": [
       "Il Ftse Mib è l'**indice** che riassume l'andamento delle 40 società più grandi quotate alla Borsa di Milano, chiamata anche Piazza Affari.",
-      "Martedì 1° dicembre ha chiuso a 49.936 punti, con un aumento dell'1,30%, dopo la giornata quasi ferma di lunedì 30 novembre. Milano ha fatto meglio delle altre grandi Borse europee: Francoforte, per esempio, ha guadagnato lo 0,73%."
+      "Mercoledì 2 dicembre ha chiuso a 50.428 punti, con un aumento dello 0,98%. Martedì 1° dicembre si era fermato a 49.936 punti: con questa seduta ha superato la soglia dei 50.000.",
+      "La giornata è stata positiva anche nel resto d'Europa: Francoforte, per esempio, ha guadagnato lo 0,95%."
      ]
     },
     {
      "h": "Chi è salito e chi è sceso",
      "p": [
-      "Il titolo migliore è stato Saipem, società che lavora nei servizi per l'industria del petrolio e del gas, con +7,89%. Ha pesato la notizia che l'autorità antitrust australiana ha approvato la sua fusione con la società Subsea7, e ha aiutato anche il forte rialzo del petrolio.",
-      "Bene anche Amplifon (+3,74%), che produce apparecchi acustici e ha completato l'acquisto della società GN Hearing, Tenaris (+3,33%), che fa tubi per l'industria energetica, e STMicroelectronics (+3,24%), che produce chip. In rialzo anche le banche.",
-      "In calo Brunello Cucinelli (−1,56%), Ferrari e Lottomatica (entrambe −1,14%) e Poste Italiane (−0,78%)."
-     ]
-    },
-    {
-     "h": "L'inflazione europea",
-     "p": [
-      "Nella stessa mattina Eurostat, l'ufficio statistico dell'Unione europea, ha diffuso la stima rapida dell'**inflazione** di novembre nell'area euro: 3,7%, contro il 4,0% di ottobre e il 3,8% atteso dagli analisti.",
-      "Scende anche l'**inflazione di fondo**, quella senza energia e alimentari, dal 2,6% al 2,4%. Il calo viene soprattutto dall'energia, salita del 18,1% in un anno contro il 21,0% di ottobre, grazie ai carburanti meno cari.",
-      "Il dato conta perché la Banca centrale europea decide i **tassi di riferimento** guardando proprio all'andamento dei prezzi. Secondo gli analisti di Intesa Sanpaolo, resta compatibile con un aumento dei tassi alla riunione di dicembre."
+      "Il titolo migliore è stato Campari, che produce bevande alcoliche, con +2,86%. Gli analisti della banca svizzera Ubs hanno alzato il loro prezzo obiettivo, cioè il valore a cui secondo loro le **azioni** possono arrivare, a 8 €.",
+      "Subito dietro la banca UniCredit (+2,85%). Bene anche la compagnia di assicurazioni Unipol (+2,14%), il gruppo di costruzioni navali Fincantieri (+2,07%) e Saipem (+1,90%), che lavora nei servizi per l'industria del petrolio e del gas.",
+      "In calo STMicroelectronics (−1,47%), che produce chip, in una giornata debole per i titoli tecnologici. Scende anche Stellantis (−0,96%), dopo i dati sulle auto vendute in Italia a novembre: le sue immatricolazioni, cioè le auto nuove targate, sono cresciute meno di quelle dell'intero mercato."
      ]
     },
     {
      "h": "I titoli di Stato",
      "p": [
-      "Il rendimento del **Btp** a dieci anni, cioè l'interesse annuo che lo Stato italiano paga a chi gli presta soldi per dieci anni, ha chiuso al 4,35%."
+      "Lo **spread** è la differenza tra il rendimento del **Btp** a dieci anni, il titolo con cui lo Stato italiano prende soldi in prestito, e quello del titolo tedesco della stessa durata, il Bund. Più è basso, meno chi presta soldi all'Italia chiede in cambio rispetto alla Germania.",
+      "Mercoledì 2 dicembre lo spread ha chiuso a 98 **punti base**, cioè 0,98 punti percentuali. Il rendimento del Btp a dieci anni è sceso di 6 punti base, al 4,29%."
      ]
     }
    ],
-   "perche": "Chi ha risparmi in fondi o in un **ETF** che segue la Borsa vede il loro valore muoversi ogni giorno. L'inflazione europea, invece, pesa sulle decisioni della Bce e quindi, nel tempo, sui tassi di mutui e prestiti.",
+   "perche": "Chi ha risparmi in fondi o in un ETF che segue la Borsa vede il loro valore muoversi ogni giorno. Il rendimento dei Btp, invece, dice quanto costa allo Stato il suo debito e quanto ricevono le famiglie che comprano titoli di Stato.",
    "fonti": [
     {
-     "nome": "Teleborsa",
-     "titolo": "Piazza Affari chiude in buon rialzo con banche e petroliferi (1° dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/01/piazza-affari-chiude-in-buon-rialzo-sostenuta-da-acquisti-su-banche-e-petroliferi-219.html"
+     "nome": "Money.it",
+     "titolo": "Chiusura del Ftse Mib, migliori e peggiori titoli (2 dicembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-ftse-mib-02-12-2026"
+    },
+    {
+     "nome": "Capitalist",
+     "titolo": "Piazza Affari chiude a 50.428 punti: i titoli e i motivi (2 dicembre)",
+     "url": "https://capitalist.it/piazza-affari-chiude-50428-punti-2-dicembre/"
+    },
+    {
+     "nome": "Traderlink",
+     "titolo": "Campari e UniCredit in testa, Stm tra i ribassi (2 dicembre)",
+     "url": "https://www.traderlink.it/notizie/news-traderlink/piazza-affari-chiude-in-rialzo-campari-e-unicredit-in-testa-stm-tra-i-ribassi-26336O6WXYZ2EQK"
     },
     {
      "nome": "ANSA",
-     "titolo": "Milano chiude in netto rialzo, vola Saipem (1° dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/01/borsa-milano-chiude-in-netto-rialzo-con-la-tecnologia-vola-saipem_a49219c6-b74c-48e4-b242-c88757bd3ca5.html"
+     "titolo": "La chiusura delle Borse europee (2 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/borsa-leuropa-chiude-positiva-slancio-di-parigi-a-172_b39b50db-1585-452b-8f2c-3860e4a86ab0.html"
     },
     {
-     "nome": "Money.it",
-     "titolo": "Chiusura del Ftse Mib, migliori e peggiori titoli (1° dicembre)",
-     "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-01-12-2026"
-    },
-    {
-     "nome": "Teleborsa",
-     "titolo": "Saipem in testa al Ftse Mib dopo il sì australiano alla fusione (1° dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/01/saipem-corre-in-vetta-al-ftse-mib-75.html"
+     "nome": "ANSA",
+     "titolo": "Lo spread chiude in calo a 98 punti base (2 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/lo-spread-tra-btp-e-bund-chiude-in-calo-a-98-punti-base_0d92752c-149f-463c-9512-218ff3a473f9.html"
     },
     {
      "nome": "Teleborsa",
-     "titolo": "Inflazione dell'area euro sotto le attese e le previsioni di Intesa Sanpaolo (1° dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/01/eurozona-intesa-inflazione-scende-piu-delle-attese-ma-resta-coerente-con-rialzo-bce-a-dicembre-131.html"
+     "titolo": "Lo spread Btp-Bund in chiusura (2 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/02/spread-btp-bund-chiude-a-98-64-punti-193_TLB-1LINER.html"
     },
     {
-     "nome": "Investing.com",
-     "titolo": "Inflazione dell'area euro al 3,7%, inflazione di fondo al 2,4% (1° dicembre)",
-     "url": "https://it.investing.com/news/economic-indicators/linflazione-della-zona-euro-rallenta-al-37-a-novembre-il-dato-core-scende-al-24-3670016"
+     "nome": "SoldiOnline",
+     "titolo": "Spread a 98 punti e rendimento del Btp al 4,29% (2 dicembre)",
+     "url": "https://www.soldionline.it/notizie/obbligazioni-italia/spread-btp-bund-scende-a-98-punti-cosa-segnala-sui-mercati"
     }
    ]
   }
