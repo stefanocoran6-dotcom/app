@@ -119,3 +119,9 @@ Alla registrazione si sceglie che cosa fare con l'app (da zero, investire, lavor
 - Quando un'unità "in arrivo" viene scritta: aggiungerla alle Basi in `basi_src.py`, poi sostituire il suo `+nome` in `stops` con l'id dell'unità.
 - La registrazione è in `dev/ordine/p60_start.js` (`OrdineWelcome`). Prima dell'accesso i dati dei percorsi arrivano da `app.js` con la proprietà `pre`.
 
+
+## Lo standard delle lezioni nuove: semplice, non banale (dalla versione 61)
+
+- Il metodo sta in `dev/SCRITTURA.md`: ogni lezione rovescia un'idea, con cinque mosse (`trappola`, `perche`, `rovescio`, `mondo`, `decisione`).
+- In `lezioni_lib.py`: `LF(..., idea=…)` dichiara l'idea; `P`, `G`, `LV`, `BK`, `Q` accettano `mossa=…`; `P(..., fonte='sigla')` lega un fatto vero a `dev/ordine/FONTI_AZIONI.md`; `Q(..., no=[…])` dà a ogni risposta sbagliata il suo «perché no». `controlla()` ferma il build se una lezione con `idea` salta una mossa, una fonte o un «perché no»; `bilancia()` sposta il «perché no» insieme alla sua risposta.
+- Nell'app la riga arriva come `note` nella domanda (`lessonQuestions` in `p10_data.js`). `conNota(q, sel)` in `p30_learn.js` la mette davanti alla spiegazione nel foglio «Non ancora», nella revisione della domanda sbagliata e nella revisione degli errori di una verifica (`p40_train.js`). Le domande generate dal motore avevano già la loro `note` (errori tipici), usata in «La serie» e nei laboratori.

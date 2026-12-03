@@ -143,3 +143,18 @@ In inglese la materia non c'è ancora: `compila.mjs` mette `AZIONI_UNITS = []` f
 - Margine di sicurezza e l'immagine della macchina che conta i voti e della bilancia: B. Graham, «The Intelligent Investor» (l'immagine è riportata a parole nostre, come la racconta W. Buffett nelle lettere agli azionisti di Berkshire Hathaway, per esempio in quella del 1993).
 - Valore equo, valore d'investimento, valore di liquidazione: sono le definizioni correnti nella pratica della valutazione (in Italia, i Principi Italiani di Valutazione).
 - Niente soglie di capitalizzazione per large, mid e small cap: cambiano da mercato a mercato, e nelle lezioni lo diciamo. Niente tassi del momento: il 3% del titolo senza rischio è dichiarato come ipotesi.
+
+## Dalla versione 61: lo standard «semplice, non banale»
+
+Le lezioni nuove, e quelle vecchie man mano che si riscrivono, seguono `dev/SCRITTURA.md`. Le prime sono le sei che aprono il capitolo, da `az-5-01` a `az-5-06`: ognuna si apre con una trappola, ha un fatto vero con le fonti in `FONTI_AZIONI.md` e un «perché no» per ogni risposta sbagliata.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-5-01` Prezzo e valore | Il prezzo dice quanto vale; se è sceso tanto è un affare | 19 ottobre 1987: il Dow Jones perde il 22,6% in un giorno |
+| `az-5-02` Di quale valore parliamo? | Un'azienda ha un solo valore | HP compra Autonomy nel 2011 e ne svaluta 8,8 miliardi nel 2012 |
+| `az-5-03` Tre strade | Esiste un metodo che dà il valore giusto | WeWork nel 2019: da 47 a 10-12 miliardi in otto mesi |
+| `az-5-04` La capitalizzazione | Un'azione da 4 € costa meno di una da 45 € | Il frazionamento dieci a uno di Nvidia, giugno 2024 |
+| `az-5-05` L'utile per azione | Se l'utile sale, sale anche la mia parte | Apple 2015-2023: utile +82%, utile per azione +165% |
+| `az-5-06` Il P/E | Un P/E basso è un affare | Cisco nel marzo 2000: P/E intorno a 200 |
+
+Il capitolo ora dura 170 minuti (prima 165). I «calcola tu» sono 25 e i «metti a posto» 13 (prima 27 e 12): due conti facili sono diventati righe di testo, e un elenco di difetti un esercizio di giudizio. Il numero di domande non è cambiato, lezione per lezione.

@@ -1,0 +1,100 @@
+# Scrivere una lezione: semplice, non banale
+
+La regola, in una riga: **ogni lezione rovescia un'idea.**
+
+Semplice è la lingua: parole di tutti i giorni, frasi brevi, un termine nuovo alla volta. Non semplice è l'idea: chi finisce la lezione deve pensare una cosa diversa da quando l'ha aperta, e saperla usare.
+
+Vale per i corsi nuovi (Azioni e i prossimi). Le prime lezioni scritte così sono le sei che aprono «Costa tanto o poco?», da `az-5-01` a `az-5-06`.
+
+## Perché una lezione sembra banale
+
+La diagnosi è stata fatta sulla prima stesura della lezione sul P/E. Era corretta e completa. Era anche piatta, per sei motivi.
+
+- **Si apriva con una divisione.** «240 milioni diviso 15: quanti anni di utili?» Nessuno poteva sbagliare, quindi nessuno imparava niente.
+- **Ogni pagina aveva la stessa forma:** definizione, formula, numero di Velonda, «si legge così».
+- **L'idea più importante era una frase tra le altre.** Che un P/E è una previsione stava scritto, ma non si provava.
+- **I difetti erano un elenco di quattro punti.** Letti, non vissuti.
+- **Le domande chiedevano di ricordare o di dividere.** «Che cosa dice il suo P/E?»
+- **Non c'era il mondo vero.** Solo l'azienda inventata.
+
+Banale non vuol dire facile. Vuol dire che chi legge non cambia idea su niente.
+
+## Le cinque mosse
+
+Ogni lezione le ha tutte: la trappola per prima, le altre nell'ordine che serve alla lezione. Si segnano con `mossa='…'` sul passo.
+
+| Mossa | Che cosa fa | Con quale passo | Nella lezione del P/E |
+|---|---|---|---|
+| `trappola` | Una domanda prima di leggere, dove l'istinto sbaglia | `G` con tre risposte, primo passo della lezione | «Quale delle tre è l'affare?» Quasi tutti dicono quella col P/E più basso |
+| `perche` | Il meccanismo si prova con le mani; la formula arriva dopo, come riassunto | `LV`, oppure `P` con un disegno | Prezzo fermo, utili che crescono: 5 anni col 15%, 10 con l'8% |
+| `rovescio` | Il caso in cui anche la regola appena imparata si rompe | `P`, seguita da `BK` o `OR` | Utili gonfiati, anno record: finto affare, finta cara, numero onesto |
+| `mondo` | Un fatto vero, con data e fonte | `P(..., mossa='mondo', fonte='sigla')` | Cisco, marzo 2000: P/E intorno a 200, 25 anni per rivedere il prezzo |
+| `decisione` | Una domanda da analista: tirare fuori dal numero quello che serve per decidere | `Q(..., mossa='decisione')` | «Compri solo se il P/E scende da 22 a 11 in cinque anni: di quanto devono crescere gli utili?» |
+
+Il titolo della lezione si dichiara insieme all'idea sbagliata che rovescia: `LF(..., idea="Un P/E basso vuol dire che l'azione costa poco: è un affare.")`. Se non si trova un'idea da rovesciare, la lezione non si scrive: si accorpa a un'altra.
+
+## Le domande
+
+- **Si risponde solo se si è capito il meccanismo.** Una situazione nuova, non una frase del testo.
+- **Ogni risposta sbagliata è un'idea sbagliata vera**, quella che una persona sveglia potrebbe avere. E ha il suo «perché no»: `Q(..., no=[riga, None, riga])`, nell'ordine delle risposte, `None` al posto di quella giusta. L'app lo mostra, prima della spiegazione, a chi ha scelto proprio quella risposta.
+- **Il «perché no» non nomina le lettere** A, B e C: il build cambia posto alle risposte (e porta con sé la riga giusta).
+- **Mai due «dipende» come risposta giusta** nella stessa lezione: si impara a scegliere sempre la risposta prudente.
+
+## Il test della frase banale
+
+Prima di tenere una frase, quattro domande.
+
+1. Chi legge poteva scriverla da solo? Allora si toglie o si affila.
+2. Dopo questa frase sa fare o decidere una cosa in più? Se la risposta a «e quindi?» non c'è, la frase è un'etichetta.
+3. Nella pagina c'è un numero che sorprende? (5 anni contro 10. Venticinque anni per rivedere un prezzo.)
+4. Dice che cos'è una cosa, o perché succede? Il perché vale di più.
+
+## Prima e dopo
+
+| | Prima | Dopo |
+|---|---|---|
+| L'apertura | «Se l'utile restasse uguale ogni anno, quanti anni di utili servirebbero per arrivare a 240 milioni?» | «Per ogni euro di utile il mercato chiede 10 € per Nordciclo, 16 per Velonda, 20 per Pedalta. Quale delle tre è l'affare?» |
+| Il concetto | «P/E alto: il mercato si aspetta molta crescita.» | «Chi paga un P/E di 20 non paga caro: paga in anticipo.» |
+| La domanda | «Un'azione costa 36 € e il suo utile per azione è 3 €. Che cosa dice il suo P/E?» | «Compri solo se tra cinque anni il P/E sarà sceso da 22 a 11. Di quanto devono crescere gli utili?» |
+| L'errore | Una spiegazione uguale per tutti | «Stai guardando solo il numero di oggi», a chi ha scelto proprio quella risposta |
+
+## I fatti veri
+
+- Uno per lezione, dove esiste. Non un aneddoto: un fatto che mostra il meccanismo della lezione.
+- Controllato su due fonti. Cifre arrotondate con «più di», «circa», «intorno a»: mai più precise di quanto dicono le fonti.
+- La sigla del fatto sta in `dev/ordine/FONTI_AZIONI.md`, con le fonti e la data del controllo. Senza sigla il build si ferma.
+
+## Che cosa controlla il build
+
+Una lezione che dichiara la sua `idea` deve avere:
+
+- come primo passo una trappola a tre risposte;
+- tutte e cinque le mosse;
+- la fonte di ogni fatto vero in `FONTI_AZIONI.md`;
+- un «perché no» per ogni risposta sbagliata di ogni domanda.
+
+Se manca qualcosa, `azioni_src.py` si ferma. A ogni build stampa quante lezioni sono già a questo standard: oggi 6 su 18.
+
+## Come si scrive un capitolo, in ordine
+
+1. Per ogni lezione, l'idea da rovesciare: una riga (le prime, capitolo per capitolo, stanno nella mappa dei percorsi).
+2. I numeri nel file del mondo (`azioni_dati.py`), con i loro controlli.
+3. La trappola e la decisione, prima del testo.
+4. Il fatto vero: cercato, controllato, scritto in `FONTI_AZIONI.md`.
+5. Il testo, mossa per mossa. Poi il test della frase banale su ogni pagina.
+6. Build, giro da studente nel browser, foto sul telefono.
+
+## Le accortezze quando si riscrive una lezione
+
+- **La chiave non cambia** (`az-5-06` resta `az-5-06`): chi l'ha già fatta la ritrova fatta.
+- **Lo stesso numero di domande di prima.** Il build distribuisce le risposte giuste tra A, B e C contando le domande in fila: se una lezione ne ha una in più, cambiano posto le risposte di tutte le lezioni dopo.
+- **Niente argomenti persi.** Quello che la vecchia lezione insegnava resta, anche se cambia posto: un conto facile può diventare una riga di testo, un elenco di difetti un esercizio.
+- **I numeri vengono dal file del mondo** (`azioni_dati.py`) e non contraddicono le altre lezioni: prima di citare una cifra che si calcola più avanti nel capitolo, si controlla là.
+- **I minuti si rifanno.** Una pagina in più vale circa un minuto: si aggiorna la lezione e il totale del capitolo dove è scritto (`AZIONI.md` e la mappa dei percorsi).
+- **Il testo dopo una leva è testo semplice**: niente grassetti e niente capoversi.
+- **Il giro da studente si rifà sempre**, anche su schermo stretto, sbagliando apposta una domanda per vedere il «perché no».
+
+## Le lezioni già scritte
+
+- **«Costa tanto o poco?»**: fatte le prime sei (da 01 a 06). Ne restano 12, da 07 a 18: si va avanti in ordine, una parte alla volta.
+- **Basi**: 69 lezioni. Per prima l'unità «I soldi nel tempo», che è la prima cosa che vede chi apre l'app. Ogni lezione delle Basi ha anche la versione inglese: va riscritta insieme.

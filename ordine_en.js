@@ -492,7 +492,7 @@ const fmtDur = min => { if (min < 60) return `${min} minutes`; const h = Math.fl
 // domande di una lezione (LOS: la domanda d'esame; basi: gli esercizi a scelta)
 function lessonQuestions(l) {
   if (l.kind === 'los') return l.los.question ? [{ key: l.key, q: l.los.question.q, options: l.los.question.options, ans: l.los.question.ans, exp: l.los.question.exp, lang: 'en', lesson: l }] : [];
-  return (l.ex || []).filter(e => e.type === 'mcq').map((e, i) => ({ key: l.key + (i ? '#' + i : ''), q: e.q, options: e.options, ans: e.ans, exp: e.exp, lesson: l }));
+  return (l.ex || []).filter(e => e.type === 'mcq').map((e, i) => ({ key: l.key + (i ? '#' + i : ''), q: e.q, options: e.options, ans: e.ans, exp: e.exp, note: e.note, lesson: l }));
 }
 const allQuestions = (list) => list.flatMap(lessonQuestions);
 // pagine di una lezione, in ordine
@@ -959,6 +959,8 @@ function QuestionBody({ q, label, sel, onSel, locked, tab, setTab, pose = 'pensa
     <div style=${{ marginTop: short ? 18 : 16, position: 'relative' }}><${Options} q=${q} sel=${sel} onSel=${onSel} locked=${locked}/></div>
   </div>`;
 }
+// Una risposta sbagliata può avere la sua riga ("note", una per risposta): dice quale idea c'è dietro quell'errore e viene prima della spiegazione.
+const conNota = (q, sel) => (q && q.note && sel != null && q.note[sel]) ? Object.assign({}, q, { exp: q.note[sel] + '\n\n' + (q.exp || '') }) : q;
 // foglio dopo la risposta: verde "Giusto!", rosa "Non ancora"
 function FeedbackSheet({ ok, q, xp, onNext, nav, left, next = 'Continue' }) {
   const [flagged, setFlagged] = useState(false);
@@ -1121,7 +1123,7 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
       ? html`<${Btn} cls="lg" onClick=${() => setTab('ask')}>Go to the question<//>` : html`<${Btn} cls="lg" disabled=${sel == null || locked} onClick=${check}>Check<//>`}</div></div>`;
   }
   const over = st.k !== 'q' ? null : fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${st.q} xp=${isDone(l.key) ? 5 : 10} onNext=${next}/>`
-    : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${st.q} left=${left} onNext=${next}/>`
+    : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(st.q, sel)} left=${left} onNext=${next}/>`
     : fb === 'limit' ? html`<${LimitSheet} onPro=${() => { startPro(); setLeft(null); setFb('ko'); }} onSkip=${next}/>` : null;
   const askBtn = st.k === 'page' || st.k === 'recap' || st.k === 'q' ? html`<${IBtn} icon=${PathIco(D_TABS.coach, 22, 2.4)} onClick=${askHere} label="Ask Rally"/>` : null;
   return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${steps.length} i=${i} right=${askBtn}/>`} foot=${foot} over=${over}>${body}<//>`;
@@ -1156,7 +1158,7 @@ function LessonDone({ nav, l, done, steps, res }) {
     ${rev && html`<${BSheet} onClose=${() => setRev(false)} label="Question you missed">
       <div class="o-scroll" style="flex:0 1 auto;max-height:70vh"><${Rich} text=${wq.q} cls="q" lang=${wq.lang}/>
         <div style="margin-top:14px"><${Options} q=${wq} sel=${wr ? wr.sel : null} onSel=${() => {}} locked=${true}/></div>
-        ${wq.exp && html`<div style="margin-top:14px;padding:12px 14px;background:${T_BG};border-radius:14px"><div style="font-size:18px;font-weight:800;margin-bottom:4px">Why</div><${Rich} text=${wq.exp} cls="sm"/></div>`}</div>
+        ${wq.exp && html`<div style="margin-top:14px;padding:12px 14px;background:${T_BG};border-radius:14px"><div style="font-size:18px;font-weight:800;margin-bottom:4px">Why</div><${Rich} text=${conNota(wq, wr ? wr.sel : null).exp} cls="sm"/></div>`}</div>
       <div style="margin-top:14px;flex:none"><${Btn} cls="lg" onClick=${() => setRev(false)}>Got it<//></div>
     <//>`}
   </div>`;
@@ -1995,7 +1997,7 @@ function TestReview({ nav, test, res, wrong }) {
       <${Rich} text=${q.q} cls="q" lang=${q.lang}/>
       <div style="margin-top:14px"><${Options} q=${q} sel=${r ? r.sel : null} onSel=${() => {}} locked=${true}/></div>
       ${!r && html`<p class="o-s" style="margin-top:8px">You hadn't answered this question.</p>`}
-      ${q.exp && html`<div style="margin-top:18px;padding:16px;background:${T_BG};border-radius:20px"><div style="font-size:18px;line-height:24px;font-weight:800;margin-bottom:6px">Why</div><${Rich} text=${q.exp} cls="sm"/></div>`}
+      ${q.exp && html`<div style="margin-top:18px;padding:16px;background:${T_BG};border-radius:20px"><div style="font-size:18px;line-height:24px;font-weight:800;margin-bottom:6px">Why</div><${Rich} text=${conNota(q, r ? r.sel : null).exp} cls="sm"/></div>`}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
         <button type="button" class="o-btn sm flat" style="background:#fff;font-size:15px;padding:6px 8px" onClick=${keys}>Show me the keys${!K.isPro && html`<span class="o-tag">Pro</span>`}</button>
         <button type="button" class="o-btn sm flat" style="background:#fff;font-size:15px" onClick=${() => nav.askAI(q, r ? L3[r.sel] : null)}>Ask Rally</button></div>
@@ -2061,7 +2063,7 @@ function PracticeQuiz({ nav, mode, section }) {
     foot = html`<div class="o-rowf" style="gap:12px"><${IBtn} lg=${true} icon=${Ico(Calculator, 24, 2.2)} onClick=${nav.openCalc} label="Calculator"/><div class="o-grow">${cs && tab === 'case'
       ? html`<${Btn} cls="lg" bg=${MENTA} onClick=${() => setTab('ask')}>Go to the question<//>` : html`<${Btn} cls="lg" bg=${MENTA} disabled=${sel == null || locked} onClick=${check}>Check<//>`}</div></div>`;
   }
-  const over = fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${q} xp=${5} onNext=${next}/>` : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${q} left=${left} onNext=${next}/>`
+  const over = fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${q} xp=${5} onNext=${next}/>` : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(q, sel)} left=${left} onNext=${next}/>`
     : fb === 'limit' ? html`<${LimitSheet} onPro=${() => { startPro(); setLeft(null); setFb('ko'); }} onSkip=${next}/>` : null;
   return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${items.length} i=${i}/>`} foot=${foot} over=${over}><div class="o-test">${body}</div><//>`;
 }

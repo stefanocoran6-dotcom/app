@@ -482,7 +482,7 @@ const fmtDur = min => { if (min < 60) return `${min} minuti`; const h = Math.flo
 // domande di una lezione (LOS: la domanda d'esame; basi: gli esercizi a scelta)
 function lessonQuestions(l) {
   if (l.kind === 'los') return l.los.question ? [{ key: l.key, q: l.los.question.q, options: l.los.question.options, ans: l.los.question.ans, exp: l.los.question.exp, lang: 'en', lesson: l }] : [];
-  return (l.ex || []).filter(e => e.type === 'mcq').map((e, i) => ({ key: l.key + (i ? '#' + i : ''), q: e.q, options: e.options, ans: e.ans, exp: e.exp, lesson: l }));
+  return (l.ex || []).filter(e => e.type === 'mcq').map((e, i) => ({ key: l.key + (i ? '#' + i : ''), q: e.q, options: e.options, ans: e.ans, exp: e.exp, note: e.note, lesson: l }));
 }
 const allQuestions = (list) => list.flatMap(lessonQuestions);
 // pagine di una lezione, in ordine

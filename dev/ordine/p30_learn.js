@@ -186,6 +186,8 @@ function QuestionBody({ q, label, sel, onSel, locked, tab, setTab, pose = 'pensa
     <div style=${{ marginTop: short ? 18 : 16, position: 'relative' }}><${Options} q=${q} sel=${sel} onSel=${onSel} locked=${locked}/></div>
   </div>`;
 }
+// Una risposta sbagliata può avere la sua riga ("note", una per risposta): dice quale idea c'è dietro quell'errore e viene prima della spiegazione.
+const conNota = (q, sel) => (q && q.note && sel != null && q.note[sel]) ? Object.assign({}, q, { exp: q.note[sel] + '\n\n' + (q.exp || '') }) : q;
 // foglio dopo la risposta: verde "Giusto!", rosa "Non ancora"
 function FeedbackSheet({ ok, q, xp, onNext, nav, left, next = 'Continua' }) {
   const [flagged, setFlagged] = useState(false);
@@ -348,7 +350,7 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
       ? html`<${Btn} cls="lg" onClick=${() => setTab('ask')}>Vai alla domanda<//>` : html`<${Btn} cls="lg" disabled=${sel == null || locked} onClick=${check}>Controlla<//>`}</div></div>`;
   }
   const over = st.k !== 'q' ? null : fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${st.q} xp=${isDone(l.key) ? 5 : 10} onNext=${next}/>`
-    : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${st.q} left=${left} onNext=${next}/>`
+    : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(st.q, sel)} left=${left} onNext=${next}/>`
     : fb === 'limit' ? html`<${LimitSheet} onPro=${() => { startPro(); setLeft(null); setFb('ko'); }} onSkip=${next}/>` : null;
   const askBtn = st.k === 'page' || st.k === 'recap' || st.k === 'q' ? html`<${IBtn} icon=${PathIco(D_TABS.coach, 22, 2.4)} onClick=${askHere} label="Chiedi a Rally"/>` : null;
   return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${steps.length} i=${i} right=${askBtn}/>`} foot=${foot} over=${over}>${body}<//>`;
@@ -383,7 +385,7 @@ function LessonDone({ nav, l, done, steps, res }) {
     ${rev && html`<${BSheet} onClose=${() => setRev(false)} label="Domanda sbagliata">
       <div class="o-scroll" style="flex:0 1 auto;max-height:70vh"><${Rich} text=${wq.q} cls="q" lang=${wq.lang}/>
         <div style="margin-top:14px"><${Options} q=${wq} sel=${wr ? wr.sel : null} onSel=${() => {}} locked=${true}/></div>
-        ${wq.exp && html`<div style="margin-top:14px;padding:12px 14px;background:${T_BG};border-radius:14px"><div style="font-size:18px;font-weight:800;margin-bottom:4px">Perché</div><${Rich} text=${wq.exp} cls="sm"/></div>`}</div>
+        ${wq.exp && html`<div style="margin-top:14px;padding:12px 14px;background:${T_BG};border-radius:14px"><div style="font-size:18px;font-weight:800;margin-bottom:4px">Perché</div><${Rich} text=${conNota(wq, wr ? wr.sel : null).exp} cls="sm"/></div>`}</div>
       <div style="margin-top:14px;flex:none"><${Btn} cls="lg" onClick=${() => setRev(false)}>Ho capito<//></div>
     <//>`}
   </div>`;

@@ -27,7 +27,8 @@ UNITS = [C5]
 LEVE = dict(pecresc=(('g', 'anni'), ('g', 'anni', 'pe10')), leva=(('D',), ('D', 'pe10')), unanno=(('p1', 'rr'), ('Vc', 'rr')),
             gordon=(('g', 'rr'), ('Vc', 'g10', 'r10')), sostenibile=(('pay', 'roe'), ('pay', 'roe10', 'g10', 'pe10')))
 bilancia(UNITS)
-r = controlla(UNITS, LEVE)
+r = controlla(UNITS, LEVE, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'FONTI_AZIONI.md'), encoding='utf-8').read())
+print('azioni: lezioni allo standard «semplice, non banale»:', len(r['nuove']), 'su', r['lezioni'], r['nuove'])
 assert [l['key'] for p in C5['parts'] for l in p['lessons']] == ['az-5-%02d' % k for k in range(1, 19)], 'le chiavi devono essere az-5-01 ... az-5-18, in ordine'
 # il caso deve stare sotto le due linguette: testo lungo, con la domanda nell'ultimo capoverso
 for e in F.LEZIONI[-1]['ex']: assert len(e['q']) > 260 and e['q'].startswith(F.CASO), 'domanda del caso senza i dati'

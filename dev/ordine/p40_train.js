@@ -192,7 +192,7 @@ function TestReview({ nav, test, res, wrong }) {
       <${Rich} text=${q.q} cls="q" lang=${q.lang}/>
       <div style="margin-top:14px"><${Options} q=${q} sel=${r ? r.sel : null} onSel=${() => {}} locked=${true}/></div>
       ${!r && html`<p class="o-s" style="margin-top:8px">Non avevi risposto a questa domanda.</p>`}
-      ${q.exp && html`<div style="margin-top:18px;padding:16px;background:${T_BG};border-radius:20px"><div style="font-size:18px;line-height:24px;font-weight:800;margin-bottom:6px">Perché</div><${Rich} text=${q.exp} cls="sm"/></div>`}
+      ${q.exp && html`<div style="margin-top:18px;padding:16px;background:${T_BG};border-radius:20px"><div style="font-size:18px;line-height:24px;font-weight:800;margin-bottom:6px">Perché</div><${Rich} text=${conNota(q, r ? r.sel : null).exp} cls="sm"/></div>`}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px">
         <button type="button" class="o-btn sm flat" style="background:#fff;font-size:15px;padding:6px 8px" onClick=${keys}>Mostrami i tasti${!K.isPro && html`<span class="o-tag">Pro</span>`}</button>
         <button type="button" class="o-btn sm flat" style="background:#fff;font-size:15px" onClick=${() => nav.askAI(q, r ? L3[r.sel] : null)}>Chiedi a Rally</button></div>
@@ -258,7 +258,7 @@ function PracticeQuiz({ nav, mode, section }) {
     foot = html`<div class="o-rowf" style="gap:12px"><${IBtn} lg=${true} icon=${Ico(Calculator, 24, 2.2)} onClick=${nav.openCalc} label="Calcolatrice"/><div class="o-grow">${cs && tab === 'case'
       ? html`<${Btn} cls="lg" bg=${MENTA} onClick=${() => setTab('ask')}>Vai alla domanda<//>` : html`<${Btn} cls="lg" bg=${MENTA} disabled=${sel == null || locked} onClick=${check}>Controlla<//>`}</div></div>`;
   }
-  const over = fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${q} xp=${5} onNext=${next}/>` : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${q} left=${left} onNext=${next}/>`
+  const over = fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${q} xp=${5} onNext=${next}/>` : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(q, sel)} left=${left} onNext=${next}/>`
     : fb === 'limit' ? html`<${LimitSheet} onPro=${() => { startPro(); setLeft(null); setFb('ko'); }} onSkip=${next}/>` : null;
   return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${items.length} i=${i}/>`} foot=${foot} over=${over}><div class="o-test">${body}</div><//>`;
 }

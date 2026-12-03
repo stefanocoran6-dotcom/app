@@ -3,11 +3,19 @@
 # Nel testo: **grassetto**, righe che iniziano con "• ", tabelle con |, formule tra $$ ... $$ (su una riga a sé) o \( ... \).
 import re, collections
 
-def Q(q, options, ans, exp): return dict(type='mcq', q=q.strip('\n'), options=options, ans=ans, exp=exp.strip('\n'))
+def Q(q, options, ans, exp, no=None, mossa=None):
+    # no = il «perché no»: una riga per ogni risposta sbagliata, nell'ordine delle risposte (None al posto di quella giusta).
+    # Dice quale idea c'è dietro quell'errore; l'app la mostra prima della spiegazione a chi ha scelto proprio quella risposta.
+    d = dict(type='mcq', q=q.strip('\n'), options=options, ans=ans, exp=exp.strip('\n'))
+    if no: d['note'] = list(no)
+    if mossa: d['mossa'] = mossa
+    return d
 def M(*pairs): return dict(type='match', pairs=[list(p) for p in pairs])
 
-def P(t, x, fig=None, deep=None):              # pagina di spiegazione; "[fig]" su una riga a sé dice dove va il disegno; deep = (titolo, testo) del riquadro «Per andare a fondo»
-    d = dict(type='page', t=t, x=x.strip('\n'))
+def P(t, x, fig=None, deep=None, mossa=None, fonte=None):   # pagina di spiegazione; "[fig]" su una riga a sé dice dove va il disegno; deep = (titolo, testo) del riquadro «Per andare a fondo»
+    d = dict(type='page', t=t, x=x.strip('\n'))   # mossa = che lavoro fa la pagina nello standard di dev/SCRITTURA.md; fonte = la sigla del fatto vero in FONTI_AZIONI.md
+    if mossa: d['mossa'] = mossa
+    if fonte: d['fonte'] = fonte
     if fig: d['fig'] = fig
     if deep: d['deep'] = dict(t=deep[0], x=deep[1].strip('\n'))
     return d
@@ -35,16 +43,20 @@ def CAMPO(rows, segno, cap=None):                # il campo delle stime: righe (
     if cap: d['cap'] = cap
     return d
 # ---- passi da fare ----
-def G(q, after, lo=None, hi=None, step=None, truth=None, near=None, unit='€', options=None, ans=None):   # stima prima di leggere: cursore, oppure scelta tra risposte
+def G(q, after, lo=None, hi=None, step=None, truth=None, near=None, unit='€', options=None, ans=None, mossa=None):   # stima prima di leggere: cursore, oppure scelta tra risposte
     d = dict(type='guess', q=q.strip('\n'), after=after.strip('\n'))
     if options: d.update(options=options, ans=ans)
     else: d.update(min=lo, max=hi, step=step, truth=truth, near=near, unit=unit)
+    if mossa: d['mossa'] = mossa
     return d
-def LV(t, x, model, params, sliders, goals, after):   # leve da muovere fino a un obiettivo; il conto sta nell'app (LEVERS in p35_steps.js)
-    return dict(type='lever', t=t, x=x, model=model, params=params, sliders=sliders, goals=goals, after=after)
-def BK(t, buckets, items, after=None):                # metti ogni voce al posto giusto: (testo, numero del contenitore, perché)
+def LV(t, x, model, params, sliders, goals, after, mossa=None):   # leve da muovere fino a un obiettivo; il conto sta nell'app (LEVERS in p35_steps.js)
+    d = dict(type='lever', t=t, x=x, model=model, params=params, sliders=sliders, goals=goals, after=after)
+    if mossa: d['mossa'] = mossa
+    return d
+def BK(t, buckets, items, after=None, mossa=None):    # metti ogni voce al posto giusto: (testo, numero del contenitore, perché)
     d = dict(type='bucket', t=t, buckets=buckets, items=[list(i) for i in items])
     if after: d['after'] = after
+    if mossa: d['mossa'] = mossa
     return d
 def OR(t, items, x=None, after=None):                 # metti in ordine: le voci sono scritte già nell'ordine giusto
     d = dict(type='order', t=t, items=items)
@@ -53,23 +65,28 @@ def OR(t, items, x=None, after=None):                 # metti in ordine: le voci
     return d
 def N(q, ans, unit, exp, tol=0.5, dec=0):             # calcola tu: risposta con il tastierino, entro una tolleranza
     return dict(type='num', q=q.strip('\n'), ans=ans, unit=unit, tol=tol, dec=dec, exp=exp.strip('\n'))
-def LF(key, sym, title, minutes, flow, note):         # lezione a passi: domande e abbinamenti finiscono anche in "ex", che serve a verifiche e allenamento
+def LF(key, sym, title, minutes, flow, note, idea=None):   # lezione a passi: domande e abbinamenti finiscono anche in "ex", che serve a verifiche e allenamento
+    # idea = l'idea sbagliata che la lezione rovescia. Chi la dichiara segue lo standard «semplice, non banale» (dev/SCRITTURA.md) e controlla() lo verifica.
     ex = []; fl = []
     for s in flow:
         if s['type'] in ('mcq', 'match'): fl.append(dict(type='ex', i=len(ex))); ex.append(s)
         else: fl.append(s)
-    return dict(key=key, sym=sym, title=title, minutes=minutes, flow=fl, note=note, ex=ex, pages=[])
+    d = dict(key=key, sym=sym, title=title, minutes=minutes, flow=fl, note=note, ex=ex, pages=[])
+    if idea: d['idea'] = idea
+    return d
 
 COLORI = ('az', 'pesca', 'menta', 'giallo', 'lilla', 'rosa', 'bianco')
 UNITA_NUM = ('€', '%', '', 'anni', 'mln €')
 PAGINA_MAX = 1000   # caratteri: una pagina si legge senza perdere il filo
+MOSSE = ('trappola', 'perche', 'rovescio', 'mondo', 'decisione')   # le cinque mosse di una lezione che non è banale (dev/SCRITTURA.md)
 FONDO_MAX = 900
 
 # ---- controlli di forma: stesse regole delle Basi, più i pezzi nuovi ----
 def lezioni(u):                                   # le lezioni di un capitolo, che sia diviso in parti oppure no
     return [l for p in u['parts'] for l in p['lessons']] if 'parts' in u else u['lessons']
-def controlla(units, leve):
-    """leve: { nome del modello: (id dei cursori, nomi dei risultati usabili negli obiettivi) }"""
+def controlla(units, leve, fonti=''):
+    """leve: { nome del modello: (id dei cursori, nomi dei risultati usabili negli obiettivi) }; fonti: il testo di FONTI_AZIONI.md"""
+    nuove = []
     keys = [l['key'] for u in units for l in lezioni(u)]
     assert len(keys) == len(set(keys)), 'chiavi doppie'
     pos = collections.Counter(); steps = collections.Counter(); nq = 0
@@ -132,12 +149,25 @@ def controlla(units, leve):
                     testo(e['q'], (K, 'domanda')); testo(e['exp'], (K, 'spiegazione')); [testo(o, (K, 'risposta')) for o in e['options']]
                     pos[e['ans']] += 1; nq += 1
                 else: assert len(e['pairs']) == 4, K
+                if e['type'] == 'mcq' and e.get('note') is not None:
+                    n = e['note']
+                    assert len(n) == 3 and n[e['ans']] is None and all(isinstance(x, str) and len(x) >= 30 for i, x in enumerate(n) if i != e['ans']), (K, 'perché no: una riga per ogni risposta sbagliata, niente per quella giusta', e['q'][:50])
+                    [testo(x, (K, 'perché no')) for x in n if x]
+            if l.get('idea'):   # lo standard «semplice, non banale»: le cinque mosse ci sono tutte
+                nuove.append(K); testo(l['idea'], (K, 'idea'))
+                assert fl[0]['type'] == 'guess' and 'options' in fl[0] and fl[0].get('mossa') == 'trappola', (K, "si apre con la trappola: una stima a scelta dove l'istinto sbaglia")
+                mosse = [s.get('mossa') for s in fl] + [e.get('mossa') for e in l['ex']]
+                assert all(m in MOSSE for m in mosse if m), (K, 'mossa sconosciuta', mosse)
+                for m in MOSSE: assert m in mosse, (K, 'manca la mossa', m)
+                for s in fl:
+                    if s.get('mossa') == 'mondo': assert s['type'] == 'page' and s.get('fonte') and ('`' + s['fonte'] + '`') in fonti, (K, 'un fatto vero vuole la sua fonte in FONTI_AZIONI.md', s.get('fonte'))
+                assert all(e.get('note') for e in l['ex'] if e['type'] == 'mcq'), (K, 'ogni domanda vuole i suoi perché no')
     def apici(o, dove=''):
         if isinstance(o, str): assert "\\'" not in o, ('barra rovesciata davanti a un apice', dove, o[:60])
         elif isinstance(o, list): [apici(x, dove) for x in o]
         elif isinstance(o, dict): [apici(v, o.get('key') or dove) for v in o.values()]
     apici(units)
-    return dict(lezioni=len(keys), domande=nq, giusta=[pos[i] for i in range(3)], minuti=sum(l['minutes'] for u in units for l in lezioni(u)), passi=dict((k, v) for k, v in steps.items() if k not in ('page', 'ex')))
+    return dict(nuove=nuove, lezioni=len(keys), domande=nq, giusta=[pos[i] for i in range(3)], minuti=sum(l['minutes'] for u in units for l in lezioni(u)), passi=dict((k, v) for k, v in steps.items() if k not in ('page', 'ex')))
 
 # La risposta giusta non deve stare sempre allo stesso posto: chi scrive le domande tende a metterla in mezzo.
 # Qui i posti si distribuiscono in parti uguali tra A, B e C, in un ordine che dipende solo dal seme: a ogni build esce la stessa cosa.
@@ -147,10 +177,12 @@ def bilancia(units, seme='finlearn'):
     posti = ([0, 1, 2] * (len(qs) // 3 + 1))[:len(qs)]; random.Random(seme).shuffle(posti)
     for e, k in zip(qs, posti):
         a = e['ans']
-        if a != k: e['options'][a], e['options'][k] = e['options'][k], e['options'][a]; e['ans'] = k
+        if a != k:
+            e['options'][a], e['options'][k] = e['options'][k], e['options'][a]; e['ans'] = k
+            if e.get('note'): e['note'][a], e['note'][k] = e['note'][k], e['note'][a]   # il «perché no» segue la sua risposta
 
 # spazio che non va a capo tra la cifra e la valuta ("150 €" resta sulla stessa riga)
-FERMI = ('key', 'id', 'sid', 'sym', 'type', 'widget', 'model', 'unit', 'cond', 'params', 'kind', 'lab', 'course')
+FERMI = ('key', 'id', 'sid', 'sym', 'type', 'widget', 'model', 'unit', 'cond', 'params', 'kind', 'lab', 'course', 'mossa', 'fonte')
 def nb(o):
     if isinstance(o, str): return re.sub(r'(?<=\\\)) (?=[€$])', ' ', re.sub(r'(?<=\d) (?=[€$])', ' ', o))
     if isinstance(o, list): return [nb(x) for x in o]
