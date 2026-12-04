@@ -1,228 +1,142 @@
 {
  "v": 1,
- "data": "2026-12-03",
+ "data": "2026-12-04",
  "articoli": [
   {
-   "id": "2026-12-03-gas-vulnerabili",
-   "cat": "Bollette",
-   "nastro": "Gas, a novembre +1,2% per i vulnerabili",
-   "titolo": "Gas, a novembre la bolletta dei clienti vulnerabili sale dell'1,2%",
-   "evid": "sale dell'1,2%",
-   "sommario": "Mercoledì 2 dicembre l'Arera ha comunicato il prezzo del gas di novembre per i circa 2,3 milioni di clienti del servizio di tutela della vulnerabilità. L'aumento è molto più piccolo di quello di ottobre, ma si somma a quello.",
-   "numero": "+1,2%",
-   "nota": "ottobre +9,1%",
-   "didascalia": "La variazione della spesa del cliente tipo nel servizio di tutela della vulnerabilità a novembre 2026 rispetto a ottobre, secondo l'Arera",
+   "id": "2026-12-04-prezzi-produzione",
+   "cat": "Europa",
+   "nastro": "Fabbriche, prezzi +13,1% nell'area euro",
+   "titolo": "Prezzi alla produzione, nell'area euro +13,1% in un anno",
+   "evid": "+13,1% in un anno",
+   "sommario": "Giovedì 3 dicembre Eurostat ha diffuso i prezzi alla produzione di ottobre: in un anno sono saliti del 13,1% nell'area euro, più di quanto si aspettassero gli analisti. A spingerli è soprattutto l'energia.",
+   "numero": "+13,1%",
+   "nota": "attese +12,6%",
+   "didascalia": "La variazione dei prezzi alla produzione industriale nell'area euro a ottobre 2026 rispetto a ottobre 2025, secondo Eurostat",
    "breve": [
-    "Per novembre l'Arera ha fissato il prezzo della materia prima gas a 90,12 € per megawattora, contro gli 88,36 € di ottobre.",
-    "La spesa del cliente tipo, una famiglia che consuma 1.100 metri cubi di gas l'anno, sale dell'1,2% rispetto a ottobre, mese in cui era cresciuta del 9,1%.",
-    "Riguarda i circa 2,3 milioni di clienti rimasti nel servizio, riservato a chi ha più di 75 anni, riceve il bonus sociale gas, ha una disabilità riconosciuta o vive in un alloggio di emergenza dopo una calamità."
+    "A ottobre i prezzi a cui le industrie dell'area euro vendono i loro prodotti sono più alti del 13,1% rispetto a un anno prima; a settembre l'aumento era dell'11,2%.",
+    "Quasi tutto viene dall'energia, salita del 36,7% in un anno: senza l'energia l'aumento si ferma al 3,9%.",
+    "In Italia, sul mercato interno, l'aumento in un anno è del 20,6%, il terzo più alto dell'Unione europea dopo Irlanda e Bulgaria."
    ],
    "corpo": [
     {
      "h": "Il dato",
      "p": [
-      "L'Arera è l'autorità pubblica che controlla i mercati di luce, gas e acqua. Ogni mese calcola il prezzo del gas per i clienti del servizio di tutela della vulnerabilità e lo comunica nei primi due giorni lavorativi del mese successivo.",
-      "Mercoledì 2 dicembre ha comunicato quello di novembre. La materia prima, cioè il gas vero e proprio senza trasporto, oneri e tasse, costa 90,12 € al **megawattora**, l'unità con cui si misura l'energia venduta all'ingrosso. A ottobre costava 88,36 €.",
-      "Per il cliente tipo, una famiglia che consuma 1.100 metri cubi di gas in un anno, la spesa complessiva sale dell'1,2% rispetto a ottobre."
+      "Eurostat è l'ufficio di statistica dell'Unione europea. Giovedì 3 dicembre ha pubblicato i prezzi alla produzione industriale di ottobre. Misurano quanto fanno pagare fabbriche, miniere e aziende dell'energia quando vendono i loro prodotti ad altre imprese, prima che arrivino nei negozi.",
+      "Nell'area euro, cioè nei Paesi che usano l'euro, questi prezzi sono saliti dell'1,7% in un mese e del 13,1% in un anno. A settembre l'aumento in un anno era stato dell'11,2%. Gli analisti si aspettavano +12,6%. In tutta l'Unione europea l'aumento in un anno è del 12,7%."
      ]
     },
     {
-     "h": "Perché questa volta sale poco",
+     "h": "Che cosa sale di più",
      "p": [
-      "Il prezzo per i clienti vulnerabili segue la media del mese del prezzo all'ingrosso del gas in Italia, quello pagato tra grandi aziende.",
-      "Secondo l'Arera, a novembre le quotazioni all'ingrosso sono rimaste quasi ferme, e così anche la bolletta si è mossa poco. A ottobre era andata diversamente: con il forte rialzo dei prezzi all'ingrosso, la spesa del cliente tipo era salita del 9,1% rispetto a settembre."
+      "La spinta arriva quasi tutta dall'energia. Nell'area euro i suoi prezzi alla produzione sono saliti del 4,6% in un mese e del 36,7% in un anno.",
+      "Se si toglie l'energia, il quadro cambia molto: l'aumento in un anno si ferma al 3,9%. I beni intermedi, cioè metalli, plastica e componenti che servono per fare altri prodotti, salgono del 7,4%. I macchinari salgono del 2,8%. I beni di consumo che si usano in fretta, come cibo e vestiti, sono invece quasi fermi: −0,4%."
      ]
     },
     {
-     "h": "Chi riguarda",
+     "h": "L'Italia",
      "p": [
-      "Il servizio di tutela della vulnerabilità è riservato ai clienti domestici che sono intestatari del contratto e hanno almeno uno di questi requisiti: più di 75 anni; il bonus sociale gas, che si ottiene in base all'ISEE; una disabilità riconosciuta dalla legge 104 del 1992; un'abitazione di emergenza dopo una calamità.",
-      "Nel servizio restano circa 2,3 milioni di clienti. Il prezzo comunicato dall'Arera vale solo per loro: gli altri hanno un contratto nel mercato libero, con il prezzo deciso dal venditore."
+      "In Italia i prezzi alla produzione sul mercato interno, cioè quelli dei prodotti venduti dentro il Paese, sono più alti del 20,6% rispetto a ottobre 2025. Nell'Unione europea solo l'Irlanda, con il 23,0%, e la Bulgaria, con il 21,8%, hanno avuto aumenti più forti.",
+      "L'Istat aveva già diffuso il dato italiano lunedì 30 novembre. Contando anche i prodotti venduti all'estero, l'aumento in un anno è del 16,0%."
      ]
     },
     {
-     "h": "Le reazioni",
+     "h": "Perché conta",
      "p": [
-      "Secondo l'Unione Nazionale Consumatori, l'aumento piccolo di novembre non va letto come una buona notizia: il prezzo di ottobre era già il più alto di sempre e quello di novembre lo supera. L'associazione chiede di alzare da 9.796 € a 25.000 € la soglia ISEE per avere il bonus sociale gas."
+      "I prezzi alla produzione sono i costi che le imprese affrontano prima di arrivare a noi. Quando salgono, le aziende possono decidere di passarne una parte sui prezzi di vendita: in quel caso, con il tempo, crescono anche i prezzi nei negozi, cioè l'**inflazione** che pagano le famiglie. Non succede sempre né tutto insieme.",
+      "Per questo il dato è seguito con attenzione anche dalla Bce, la **banca centrale** dei Paesi che usano l'euro, che ha il compito di tenere sotto controllo i prezzi."
      ]
     }
    ],
-   "perche": "Chi è nel servizio di tutela della vulnerabilità paga il gas a questo prezzo, che cambia ogni mese. In inverno, con il riscaldamento acceso, si consuma più gas e anche un aumento piccolo si sente di più in bolletta.",
+   "perche": "Questi prezzi dicono quanto costa produrre le cose prima che arrivino nei negozi. Se restano alti a lungo, possono pesare anche sui prezzi che pagano le famiglie: nei prossimi mesi conviene guardare se l'energia continua a salire o rallenta.",
    "fonti": [
-    {
-     "nome": "Arera",
-     "titolo": "Chi può stare nel servizio di tutela della vulnerabilità per il gas",
-     "url": "https://www.arera.it/consumatori/fine-tutela-gas-cosa-fare"
-    },
-    {
-     "nome": "Arera",
-     "titolo": "Il prezzo della materia prima gas per i vulnerabili di ottobre (3 novembre)",
-     "url": "https://www.arera.it/comunicati-stampa/dettaglio/gas-valore-materia-prima-vulnerabilita-ottobre-2026"
-    },
-    {
-     "nome": "ANSA",
-     "titolo": "Arera, il gas per i clienti vulnerabili sale dell'1,2% a novembre (2 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/02/arera-12-il-prezzo-del-gas-per-i-clienti-vulnerabili-a-novembre_89f70673-76d0-477b-827d-1ec7c00ed849.html"
-    },
-    {
-     "nome": "Help Consumatori",
-     "titolo": "Il dato di novembre e i commenti delle associazioni dei consumatori (2 dicembre)",
-     "url": "https://www.helpconsumatori.it/gas-arera-a-novembre-la-spesa-sale-del-12-per-i-vulnerabili/"
-    },
-    {
-     "nome": "Quotidiano Nazionale",
-     "titolo": "Gas e luce, le reazioni al nuovo prezzo per i vulnerabili (2 dicembre)",
-     "url": "https://www.quotidiano.net/economia/gas-bollette-da-record-si-puo-arrivare-fino-a-2838-euro-tra-luce-e-riscaldamento-jrj9yhlw"
-    },
-    {
-     "nome": "SoldiOnline",
-     "titolo": "Perché a novembre l'aumento del gas rallenta (2 dicembre)",
-     "url": "https://www.soldionline.it/notizie/macroeconomia/gas-bolletta-in-rialzo-12-a-novembre-cosa-ce-dietro-laumento"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-03-lavoro-ottobre",
-   "cat": "Lavoro",
-   "nastro": "Lavoro, disoccupazione al 6,5% a ottobre",
-   "titolo": "Lavoro, a ottobre più occupati ma la disoccupazione sale al 6,5%",
-   "evid": "sale al 6,5%",
-   "sommario": "Mercoledì 2 dicembre l'Istat ha diffuso i dati di ottobre: in un mese gli occupati crescono di 14mila, ma aumentano anche le persone che cercano lavoro. Scendono gli inattivi.",
-   "numero": "6,5%",
-   "nota": "+0,1 punti",
-   "didascalia": "Il tasso di disoccupazione in Italia a ottobre 2026, secondo le stime provvisorie dell'Istat",
-   "breve": [
-    "A ottobre in Italia lavorano 24 milioni 314mila persone: 14mila più di settembre e 152mila più di ottobre 2025.",
-    "Chi cerca lavoro sale a 1 milione 673mila persone, 22mila in più in un mese: il tasso di disoccupazione arriva al 6,5%, quello dei giovani tra 15 e 24 anni al 21,8%.",
-    "Gli inattivi tra 15 e 64 anni, cioè chi non lavora e non cerca lavoro, scendono di 53mila in un mese e di 400mila in un anno."
-   ],
-   "corpo": [
-    {
-     "h": "Il dato",
-     "p": [
-      "Il **tasso di disoccupazione** misura quante persone, su cento che lavorano o cercano lavoro, sono senza un impiego e lo stanno cercando.",
-      "Mercoledì 2 dicembre l'Istat ha diffuso le stime provvisorie di ottobre 2026. Il tasso di disoccupazione è salito al 6,5%, un decimale in più di settembre. Per i giovani tra 15 e 24 anni è al 21,8%, in aumento di 0,8 punti.",
-      "Allo stesso tempo gli occupati sono cresciuti di 14mila, arrivando a 24 milioni 314mila. Il **tasso di occupazione**, cioè la quota di persone tra 15 e 64 anni che lavorano, è fermo al 63,0%."
-     ]
-    },
-    {
-     "h": "Come possono crescere insieme",
-     "p": [
-      "Sembra strano che salgano sia gli occupati sia i disoccupati. La spiegazione sta negli **inattivi**, le persone che non lavorano e non cercano lavoro: a ottobre sono scesi di 53mila.",
-      "Quando gli inattivi calano, una parte di loro trova un impiego e una parte comincia a cercarlo senza trovarlo subito: chi cerca entra così tra i disoccupati."
-     ]
-    },
-    {
-     "h": "Chi ha trovato lavoro e chi no",
-     "p": [
-      "In un mese gli uomini occupati sono aumentati di 56mila, mentre le donne occupate sono diminuite di 42mila.",
-      "Sono cresciuti i dipendenti con contratto a tempo indeterminato e i lavoratori autonomi, mentre sono calati i dipendenti a termine. Per età, il lavoro è aumentato tra i 25 e i 49 anni, è sceso tra i giovani dai 15 ai 24 anni ed è rimasto stabile per chi ha più di 50 anni."
-     ]
-    },
-    {
-     "h": "Uno sguardo più lungo",
-     "p": [
-      "I dati di un solo mese possono cambiare molto. Per questo l'Istat confronta anche gli ultimi tre mesi, da agosto a ottobre, con i tre precedenti: gli occupati sono 15mila in meno, chi cerca lavoro è 109mila in più e gli inattivi sono 113mila in meno.",
-      "Rispetto a ottobre 2025, invece, gli occupati sono 152mila in più, i disoccupati 207mila in più e gli inattivi 400mila in meno.",
-      "Sono stime provvisorie: nei prossimi mesi l'Istat potrà correggerle."
-     ]
-    }
-   ],
-   "perche": "Il lavoro è la principale fonte di reddito delle famiglie. Questi dati dicono quante persone hanno un impiego e quanto è facile trovarne uno, soprattutto per i giovani.",
-   "fonti": [
-    {
-     "nome": "ANSA",
-     "titolo": "I dati Istat sul lavoro di ottobre: occupati, disoccupati e inattivi (2 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/02/i-dati-istat-a-ottobre-14mila-occupati-sul-mese-152mila-sullanno_f0ca35ff-b1df-467f-a216-b77079aaca36.html"
-    },
     {
      "nome": "Teleborsa",
-     "titolo": "Disoccupazione in Italia al 6,5% a ottobre (2 dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/02/italia-il-tasso-di-disoccupazione-sale-inaspettatamente-al-6-5percent-a-ottobre-53.html"
+     "titolo": "I prezzi alla produzione dell'area euro a ottobre e le attese (3 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/03/eurozona-prezzi-produzione-di-ottobre-rallentano-su-mese-ma-accelerano-su-anno-83.html"
     },
     {
-     "nome": "Italpress",
-     "titolo": "Il comunicato Istat di ottobre per genere, contratto ed età (2 dicembre)",
-     "url": "https://www.italpress.com/istat-la-disoccupazione-sale-al-65-24-milioni-di-occupati-calano-gli-inattivi/"
+     "nome": "Agenzia giornalistica Opinione",
+     "titolo": "Il comunicato Eurostat: dati per settore e per Paese (3 dicembre)",
+     "url": "https://www.agenziagiornalisticaopinione.it/opinionews/eurostat-produzione-industriale-a-ottobre-2026-i-prezzi-sono-aumentati-dell17-sia-nellarea-delleuro-che-nellue-italia-a-2-3/"
+    },
+    {
+     "nome": "Geagency",
+     "titolo": "Area euro, energia e prezzi senza energia a ottobre (3 dicembre)",
+     "url": "https://geagency.it/breaking-news/eurozona-eurostat-a-ottobre-17-mensile-e-131-annuo-prezzi-produzione/"
+    },
+    {
+     "nome": "Istat",
+     "titolo": "Prezzi alla produzione dell'industria in Italia, ottobre 2026 (30 novembre)",
+     "url": "https://www.istat.it/?p=142047"
     }
    ]
   },
   {
-   "id": "2026-12-03-borsa-milano",
+   "id": "2026-12-04-borsa-milano",
    "cat": "Borsa",
-   "nastro": "Borsa, Milano +0,98% oltre 50.000 punti",
-   "titolo": "Borsa, Milano sale dello 0,98% e supera i 50.000 punti",
-   "evid": "supera i 50.000 punti",
-   "sommario": "Mercoledì 2 dicembre il Ftse Mib ha chiuso a 50.428 punti, con Campari e UniCredit in testa. Lo spread tra Btp e Bund è sceso a 98 punti base.",
-   "numero": "+0,98%",
-   "nota": "50.428 punti",
-   "didascalia": "La variazione del Ftse Mib, l'indice principale della Borsa di Milano, mercoledì 2 dicembre",
+   "nastro": "Borsa, Milano −0,66%: giù Stellantis",
+   "titolo": "Borsa, Milano perde lo 0,66%: pesano Stellantis e le banche",
+   "evid": "perde lo 0,66%",
+   "sommario": "Giovedì 3 dicembre Piazza Affari ha chiuso in calo ed è stata la peggiore tra le principali Borse europee. Il Ftse Mib resta comunque sopra i 50.000 punti.",
+   "numero": "−0,66%",
+   "nota": "50.093 punti",
+   "didascalia": "La variazione del Ftse Mib, l'indice delle 40 maggiori società quotate a Milano, nella seduta di giovedì 3 dicembre 2026",
    "breve": [
-    "Mercoledì 2 dicembre il Ftse Mib ha chiuso a 50.428 punti, in rialzo dello 0,98%; in Europa Francoforte ha guadagnato lo 0,95%.",
-    "I titoli migliori sono stati Campari (+2,86%) e UniCredit (+2,85%); in calo STMicroelectronics (−1,47%) e Stellantis (−0,96%).",
-    "Lo spread tra Btp e Bund ha chiuso a 98 punti base e il rendimento del Btp a dieci anni è sceso al 4,29%."
+    "Il Ftse Mib ha chiuso a 50.093 punti, in calo dello 0,66%, dopo essere sceso per alcune ore sotto quota 50.000.",
+    "Il titolo peggiore è stato Stellantis, −6,04%, dopo un giudizio negativo della banca svizzera Ubs sulle sue azioni.",
+    "Sono scese anche banche e assicurazioni, mentre sono salite le società tecnologiche, come StMicroelectronics (+5,5%), e quelle della difesa, come Leonardo (+3,36%)."
    ],
    "corpo": [
     {
      "h": "Com'è andata",
      "p": [
-      "Il Ftse Mib è l'**indice** che riassume l'andamento delle 40 società più grandi quotate alla Borsa di Milano, chiamata anche Piazza Affari.",
-      "Mercoledì 2 dicembre ha chiuso a 50.428 punti, con un aumento dello 0,98%. Martedì 1° dicembre si era fermato a 49.936 punti: con questa seduta ha superato la soglia dei 50.000.",
-      "La giornata è stata positiva anche nel resto d'Europa: Francoforte, per esempio, ha guadagnato lo 0,95%."
+      "Giovedì 3 dicembre la Borsa di Milano ha chiuso in calo. Il Ftse Mib, l'**indice** che riassume l'andamento delle 40 società più grandi quotate a Piazza Affari, ha perso lo 0,66% e si è fermato a 50.093 punti. Durante la giornata era sceso anche sotto quota 50.000, per poi recuperare in parte.",
+      "Milano è stata la peggiore tra le principali Borse europee: Francoforte, Parigi e Londra hanno chiuso quasi ferme."
      ]
     },
     {
-     "h": "Chi è salito e chi è sceso",
+     "h": "Il calo di Stellantis",
      "p": [
-      "Il titolo migliore è stato Campari, che produce bevande alcoliche, con +2,86%. Gli analisti della banca svizzera Ubs hanno alzato il loro prezzo obiettivo, cioè il valore a cui secondo loro le **azioni** possono arrivare, a 8 €.",
-      "Subito dietro la banca UniCredit (+2,85%). Bene anche la compagnia di assicurazioni Unipol (+2,14%), il gruppo di costruzioni navali Fincantieri (+2,07%) e Saipem (+1,90%), che lavora nei servizi per l'industria del petrolio e del gas.",
-      "In calo STMicroelectronics (−1,47%), che produce chip, in una giornata debole per i titoli tecnologici. Scende anche Stellantis (−0,96%), dopo i dati sulle auto vendute in Italia a novembre: le sue immatricolazioni, cioè le auto nuove targate, sono cresciute meno di quelle dell'intero mercato."
+      "Il peso maggiore è arrivato da Stellantis, il gruppo che produce auto con marchi come Fiat, Peugeot e Jeep. Le sue **azioni** hanno perso il 6,04%.",
+      "A pesare è stato un rapporto della banca svizzera Ubs sul settore dell'auto, in cui gli analisti hanno abbassato il loro giudizio su Stellantis da neutrale a negativo.",
+      "Quando una grande banca cambia giudizio su un'azienda, molti investitori ne tengono conto e il prezzo delle azioni può muoversi molto in poche ore. Resta però un'opinione, non un fatto: altri analisti possono pensarla in modo diverso."
      ]
     },
     {
-     "h": "I titoli di Stato",
+     "h": "Banche giù, tecnologia e difesa su",
      "p": [
-      "Lo **spread** è la differenza tra il rendimento del **Btp** a dieci anni, il titolo con cui lo Stato italiano prende soldi in prestito, e quello del titolo tedesco della stessa durata, il Bund. Più è basso, meno chi presta soldi all'Italia chiede in cambio rispetto alla Germania.",
-      "Mercoledì 2 dicembre lo spread ha chiuso a 98 **punti base**, cioè 0,98 punti percentuali. Il rendimento del Btp a dieci anni è sceso di 6 punti base, al 4,29%."
+      "Sono scese anche diverse banche e assicurazioni, in calo in gran parte delle Borse europee. Tra i titoli peggiori di Milano ci sono Banca Generali (−2,98%), Nexi, che gestisce pagamenti con carta (−2,49%), e UniCredit (−2,48%).",
+      "Sono salite invece le società tecnologiche: StMicroelectronics, che produce chip, ha guadagnato il 5,5% e Technoprobe il 4,92%. Bene anche Prysmian (+3,49%), che produce cavi per l'energia e le telecomunicazioni, e i gruppi della difesa Leonardo (+3,36%) e Fincantieri (+2,11%)."
+     ]
+    },
+    {
+     "h": "Il bitcoin",
+     "p": [
+      "Sui mercati ha pesato anche il forte calo del bitcoin, la più nota delle criptovalute, cioè le monete digitali che non sono emesse da una banca centrale. Secondo l'ANSA, lo scivolone del bitcoin ha penalizzato le Borse e spinto gli investitori verso i titoli di Stato, considerati più tranquilli."
      ]
     }
    ],
-   "perche": "Chi ha risparmi in fondi o in un ETF che segue la Borsa vede il loro valore muoversi ogni giorno. Il rendimento dei Btp, invece, dice quanto costa allo Stato il suo debito e quanto ricevono le famiglie che comprano titoli di Stato.",
+   "perche": "Il Ftse Mib è il termometro della Borsa italiana: dentro ci sono le aziende più grandi, presenti in molti fondi e piani di risparmio. Una sola seduta dice poco: i movimenti di un giorno si leggono insieme a quelli delle settimane e dei mesi.",
    "fonti": [
     {
-     "nome": "Money.it",
-     "titolo": "Chiusura del Ftse Mib, migliori e peggiori titoli (2 dicembre)",
-     "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-ftse-mib-02-12-2026"
-    },
-    {
-     "nome": "Capitalist",
-     "titolo": "Piazza Affari chiude a 50.428 punti: i titoli e i motivi (2 dicembre)",
-     "url": "https://capitalist.it/piazza-affari-chiude-50428-punti-2-dicembre/"
-    },
-    {
-     "nome": "Traderlink",
-     "titolo": "Campari e UniCredit in testa, Stm tra i ribassi (2 dicembre)",
-     "url": "https://www.traderlink.it/notizie/news-traderlink/piazza-affari-chiude-in-rialzo-campari-e-unicredit-in-testa-stm-tra-i-ribassi-26336O6WXYZ2EQK"
+     "nome": "ANSA",
+     "titolo": "La chiusura di Piazza Affari (3 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/03/borsa-milano-chiude-in-calo-066_6f195802-ff23-4799-bec6-331be3882519.html"
     },
     {
      "nome": "ANSA",
-     "titolo": "La chiusura delle Borse europee (2 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/borsa-leuropa-chiude-positiva-slancio-di-parigi-a-172_b39b50db-1585-452b-8f2c-3860e4a86ab0.html"
-    },
-    {
-     "nome": "ANSA",
-     "titolo": "Lo spread chiude in calo a 98 punti base (2 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/02/lo-spread-tra-btp-e-bund-chiude-in-calo-a-98-punti-base_0d92752c-149f-463c-9512-218ff3a473f9.html"
+     "titolo": "Milano la peggiore in Europa: i titoli in calo e in rialzo (3 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/03/borsa-milano-la-peggiore-in-europa-con-stellantis-e-le-banche-in-luce-stm_02c2a81f-f2ca-4464-840e-49a5b7ae130b.html"
     },
     {
      "nome": "Teleborsa",
-     "titolo": "Lo spread Btp-Bund in chiusura (2 dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/02/spread-btp-bund-chiude-a-98-64-punti-193_TLB-1LINER.html"
+     "titolo": "La chiusura delle Borse europee e i titoli di Milano (3 dicembre)",
+     "url": "https://teleborsa.ansa.it/notiziario/finanza/europa-chiude-in-ordine-con-milano-maglia-nera/"
     },
     {
-     "nome": "SoldiOnline",
-     "titolo": "Spread a 98 punti e rendimento del Btp al 4,29% (2 dicembre)",
-     "url": "https://www.soldionline.it/notizie/obbligazioni-italia/spread-btp-bund-scende-a-98-punti-cosa-segnala-sui-mercati"
+     "nome": "Capitalist",
+     "titolo": "I punti di chiusura del Ftse Mib e il giudizio di Ubs su Stellantis (3 dicembre)",
+     "url": "https://capitalist.it/piazza-affari-chiude-50093-punti-3-dicembre/"
     }
    ]
   }
