@@ -3,6 +3,237 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-05-vendite-dettaglio",
+   "cat": "Consumi",
+   "nastro": "Spesa, a ottobre si compra di meno",
+   "titolo": "Vendite nei negozi, a ottobre si compra meno ma si spende di più",
+   "evid": "si compra meno",
+   "sommario": "Venerdì 4 dicembre l'Istat ha diffuso i dati sulle vendite al dettaglio di ottobre. Rispetto a un anno prima gli italiani hanno speso lo 0,9% in più, ma hanno portato a casa l'1,6% di merce in meno.",
+   "numero": "−1,6%",
+   "nota": "in un anno",
+   "didascalia": "La variazione delle vendite al dettaglio in volume, cioè della quantità di merce venduta, a ottobre 2026 rispetto a ottobre 2025, secondo l'Istat",
+   "breve": [
+    "A ottobre le vendite al dettaglio sono scese rispetto a settembre: −0,2% in valore e −0,7% in volume.",
+    "Rispetto a ottobre 2025 la spesa è salita dello 0,9%, ma le quantità comprate sono calate dell'1,6%: si paga di più per avere meno.",
+    "Il calo delle quantità tocca sia il cibo (−1,2% in un anno) sia gli altri prodotti (−1,9%). Solo le vendite online crescono anche in quantità."
+   ],
+   "corpo": [
+    {
+     "h": "Il dato",
+     "p": [
+      "L'Istat, l'istituto nazionale di statistica, venerdì 4 dicembre ha pubblicato i dati sulle vendite al dettaglio di ottobre. Le vendite al dettaglio sono quelle dei negozi, dei supermercati e dei siti online a chi compra per sé e per la famiglia.",
+      "Rispetto a settembre le vendite sono diminuite dello 0,2% in valore e dello 0,7% in volume. Il cibo è sceso dello 0,1% in valore e dello 0,9% in volume, gli altri prodotti dello 0,3% in valore e dello 0,6% in volume."
+     ]
+    },
+    {
+     "h": "Valore e volume: la differenza",
+     "p": [
+      "L'Istat misura le vendite in due modi. Il valore dice quanti soldi sono stati spesi. Il volume dice quanta merce è stata comprata, togliendo l'effetto dei prezzi.",
+      "Rispetto a ottobre 2025 il valore è salito dello 0,9%, mentre il volume è sceso dell'1,6%. Vuol dire che le famiglie hanno speso un po' di più, ma per comprare meno cose: i prezzi sono cresciuti più della spesa. È l'effetto dell'**inflazione**, che riduce il **potere d'acquisto**, cioè quante cose si possono comprare con gli stessi soldi.",
+      "Il fenomeno riguarda anche la spesa per mangiare: per il cibo il valore è salito dell'1,7%, ma il volume è sceso dell'1,2%. Per gli altri prodotti il valore è salito dello 0,3% e il volume è calato dell'1,9%."
+     ]
+    },
+    {
+     "h": "Dove e che cosa",
+     "p": [
+      "La grande distribuzione, cioè le catene di supermercati e ipermercati, ha visto il valore delle vendite salire del 2,0% in un anno. Il commercio online è cresciuto del 4,1% in valore ed è l'unico canale che cresce anche in volume, dello 0,8%.",
+      "Tra i prodotti diversi dal cibo, in un anno sono aumentate soprattutto le vendite di giochi, giocattoli e articoli per lo sport (+2,4%) e di computer e telefoni (+2,2%). Il calo più forte è quello di elettrodomestici, radio e televisori (−2,4%)."
+     ]
+    },
+    {
+     "h": "Che cosa guardare adesso",
+     "p": [
+      "Le vendite al dettaglio sono uno dei segnali più diretti di come stanno le famiglie: quando le quantità comprate calano, molti stanno stringendo la cinghia. I dati di novembre e dicembre diranno com'è andato il periodo dei regali di Natale."
+     ]
+    }
+   ],
+   "perche": "Questo dato racconta in numeri quello che molti vedono al supermercato: con gli stessi soldi si riempie meno il carrello. Nei prossimi mesi vale la pena guardare se la differenza tra spesa e quantità comprate si riduce.",
+   "fonti": [
+    {
+     "nome": "Teleborsa",
+     "titolo": "Le vendite al dettaglio di ottobre per prodotto e per canale (4 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/04/commercio-al-dettaglio-in-contrazione-resistono-gdo-e-e-commerce-61.html"
+    },
+    {
+     "nome": "Geagency",
+     "titolo": "I dati Istat su valore e volume delle vendite di ottobre (4 dicembre)",
+     "url": "https://geagency.it/breaking-news/consumi-istat-a-ottobre-02-mensile-ma-09-annuo-vendite-dettaglio/"
+    },
+    {
+     "nome": "Ore12",
+     "titolo": "Vendite al dettaglio: dati mensili, trimestrali e annui (4 dicembre)",
+     "url": "https://www.ore12.net/commercio-istat-a-ottobre-vendite-al-dettaglio-07-in-volume-16-su-anno/"
+    },
+    {
+     "nome": "Sky TG24",
+     "titolo": "A ottobre calano i consumi alimentari (4 dicembre)",
+     "url": "https://tg24.sky.it/economia/2026/12/04/istat-calo-consumi-alimentari-ottobre-2026"
+    }
+   ],
+   "data": "2026-12-05"
+  },
+  {
+   "id": "2026-12-05-lavoro-usa",
+   "cat": "Stati Uniti",
+   "nastro": "Usa, a novembre persi 6.000 posti",
+   "titolo": "Stati Uniti, a novembre persi 6.000 posti di lavoro",
+   "evid": "persi 6.000 posti",
+   "sommario": "Venerdì 4 dicembre il governo americano ha diffuso i dati sul lavoro di novembre: i posti sono calati di 6.000, mentre gli analisti si aspettavano un aumento. Il dato arriva pochi giorni prima della riunione della Fed.",
+   "numero": "−6.000",
+   "nota": "attese +90.000",
+   "didascalia": "La variazione dei posti di lavoro negli Stati Uniti, esclusa l'agricoltura, a novembre 2026 rispetto a ottobre, secondo l'ufficio di statistica del lavoro americano",
+   "breve": [
+    "A novembre negli Stati Uniti i posti di lavoro sono diminuiti di 6.000, contro un aumento di circa 90.000 atteso dagli analisti.",
+    "Anche i mesi precedenti sono stati rivisti al ribasso: settembre e ottobre insieme contano 78.000 posti in meno di quanto annunciato.",
+    "Il tasso di disoccupazione è sceso dal 4,1% al 4,0%, mentre è calata la quota di persone che lavorano o cercano lavoro."
+   ],
+   "corpo": [
+    {
+     "h": "Il dato",
+     "p": [
+      "Ogni mese l'ufficio di statistica del lavoro degli Stati Uniti pubblica il rapporto sull'occupazione. È uno dei dati economici più seguiti al mondo. Venerdì 4 dicembre ha diffuso quello di novembre.",
+      "I posti di lavoro fuori dall'agricoltura sono diminuiti di 6.000, un dato che l'ufficio definisce quasi invariato. Gli analisti, secondo le stime raccolte da Teleborsa e Altroconsumo, si aspettavano invece circa 90.000 posti in più.",
+      "Sono stati rivisti anche i mesi precedenti: settembre passa da +60.000 a +3.000 posti, ottobre da +165.000 a +144.000."
+     ]
+    },
+    {
+     "h": "Chi assume e chi no",
+     "p": [
+      "Hanno aggiunto posti la sanità (+17.000) e l'industria (+13.000). Ne hanno persi i trasporti e i magazzini (−13.000), soprattutto i corrieri, il commercio al dettaglio (−6.000) e le attività finanziarie (−5.000).",
+      "La paga oraria media nel settore privato è salita dello 0,2% in un mese, a 38,10 dollari, e del 3,0% in un anno."
+     ]
+    },
+    {
+     "h": "Meno posti ma meno disoccupati",
+     "p": [
+      "Il **tasso di disoccupazione**, cioè la quota di chi cerca lavoro senza trovarlo, è sceso al 4,0% dal 4,1% di ottobre. I disoccupati sono circa 6,9 milioni.",
+      "Sembra una contraddizione, ma i due numeri arrivano da indagini diverse: una chiede alle aziende, l'altra alle famiglie. Inoltre la quota di adulti che lavorano o cercano lavoro è scesa dal 61,9% al 61,8%: chi smette di cercare non viene più contato tra i disoccupati."
+     ]
+    },
+    {
+     "h": "Perché ci riguarda",
+     "p": [
+      "La **Fed**, la **banca centrale** degli Stati Uniti, decide il costo del denaro per il dollaro. Il suo **tasso** di riferimento è tra il 3,75% e il 4%: mercoledì 28 ottobre l'ha lasciato fermo. La prossima riunione è martedì 8 e mercoledì 9 dicembre.",
+      "Secondo gli operatori citati da Teleborsa e Altroconsumo, i mercati si aspettano ancora un aumento dei tassi. Nel comunicato di ottobre la Fed ha scritto che l'inflazione resta elevata e che vuole riportarla al suo obiettivo del 2%. Le scelte della Fed muovono il dollaro e le Borse di tutto il mondo, compresa quella di Milano."
+     ]
+    }
+   ],
+   "perche": "Gli Stati Uniti sono la prima economia del mondo: quando il lavoro rallenta lì, ne risentono anche i mercati europei. Mercoledì 9 dicembre conviene guardare che cosa decide la Fed sui tassi.",
+   "fonti": [
+    {
+     "nome": "U.S. Bureau of Labor Statistics",
+     "titolo": "Il rapporto ufficiale sull'occupazione di novembre (4 dicembre)",
+     "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+    },
+    {
+     "nome": "Federal Reserve",
+     "titolo": "La decisione sui tassi del 28 ottobre",
+     "url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    },
+    {
+     "nome": "Federal Reserve",
+     "titolo": "Il calendario delle riunioni sui tassi",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "Persi 6.000 posti di lavoro a novembre prima della Fed (4 dicembre)",
+     "url": "https://www.money.it/payroll-usa-novembre-persi-6000-posti-lavoro-prima-della-fed"
+    },
+    {
+     "nome": "Altroconsumo",
+     "titolo": "Mercato del lavoro Usa debole e attese sulla Fed (4 dicembre)",
+     "url": "https://www.altroconsumo.it/investi/investire/mercati-e-valute/news/2026/12/mercato-lavoro-usa-fed"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "La chiusura delle Borse e il dato sul lavoro americano (4 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/04/europa-chiude-mista-con-milano-sotto-la-parita-159.html"
+    }
+   ],
+   "data": "2026-12-05"
+  },
+  {
+   "id": "2026-12-05-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano −0,40%: giù i chip",
+   "titolo": "Borsa, Milano perde lo 0,40% e torna sotto i 50.000 punti",
+   "evid": "perde lo 0,40%",
+   "sommario": "Venerdì 4 dicembre Piazza Affari ha chiuso in calo, frenata dai titoli tecnologici. Lo spread tra Btp e Bund è sceso a circa 100 punti.",
+   "numero": "−0,40%",
+   "nota": "49.893 punti",
+   "didascalia": "La variazione del Ftse Mib, l'indice delle 40 maggiori società quotate a Milano, nella seduta di venerdì 4 dicembre 2026",
+   "breve": [
+    "Il Ftse Mib ha chiuso a 49.893 punti, in calo dello 0,40%, dopo essere salito per un momento sopra quota 50.000.",
+    "I titoli peggiori sono stati quelli legati alla tecnologia: Technoprobe (−3,95%), Prysmian (−3,91%) e StMicroelectronics (−3,64%).",
+    "Lo spread tra Btp e Bund è sceso intorno a 100 punti e il rendimento del Btp a dieci anni al 4,23%."
+   ],
+   "corpo": [
+    {
+     "h": "Com'è andata",
+     "p": [
+      "Venerdì 4 dicembre la Borsa di Milano ha chiuso in calo. Il Ftse Mib, l'**indice** che riassume l'andamento delle 40 società più grandi quotate a Piazza Affari, ha perso lo 0,40% e si è fermato a 49.893 punti. Durante la giornata era salito sopra i 50.000 punti, ma non è riuscito a restarci.",
+      "In Europa la giornata è stata mista: Parigi ha chiuso in leggero calo, mentre Francoforte e Londra sono salite."
+     ]
+    },
+    {
+     "h": "Giù la tecnologia",
+     "p": [
+      "A pesare sono state soprattutto le **azioni** delle società legate alla tecnologia e ai chip: Technoprobe, che produce strumenti per collaudare i chip, ha perso il 3,95%; Prysmian, che fa cavi per l'energia e le telecomunicazioni, il 3,91%; StMicroelectronics, che produce chip, il 3,64%.",
+      "Il calo è arrivato dagli Stati Uniti, dove i titoli tecnologici sono scesi con decisione. Anche **Wall Street**, la Borsa di New York, era in calo alla chiusura dei mercati europei.",
+      "Sono scese anche alcune banche, come Banco Bpm (−1,53%) e Mediobanca (−1,45%), e Saipem (−1,70%), che lavora per le compagnie petrolifere, in una giornata di calo del petrolio."
+     ]
+    },
+    {
+     "h": "Chi sale",
+     "p": [
+      "In controtendenza Fincantieri, che costruisce navi, salita del 4,18%. Bene anche Lottomatica, il gruppo di giochi e scommesse (+3,25%), e Ferrari (+2,07%)."
+     ]
+    },
+    {
+     "h": "Lo spread",
+     "p": [
+      "Lo **spread** è la differenza tra il rendimento dei **Btp**, i titoli di Stato italiani a dieci anni, e quello dei **Bund**, i titoli tedeschi. Venerdì 4 dicembre ha chiuso intorno a 100 punti, in calo rispetto alla vigilia. Il rendimento del Btp a dieci anni è sceso al 4,23%.",
+      "Quando lo spread scende, vuol dire che gli investitori chiedono all'Italia un interesse più basso per prestarle soldi: per lo Stato il debito costa un po' meno."
+     ]
+    }
+   ],
+   "perche": "Il Ftse Mib è il termometro della Borsa italiana e lo spread misura quanto costa allo Stato indebitarsi. Una sola seduta dice poco: i movimenti di un giorno si leggono insieme a quelli delle settimane e dei mesi.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "La chiusura di Piazza Affari e i titoli in calo e in rialzo (4 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/04/borsa-milano-chiude-debole-04-pesano-technoprobe-e-prysmian_bcb17084-1e94-436f-8685-be5221a8f1be.html"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "La chiusura delle Borse europee e dei titoli di Milano (4 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/04/europa-chiude-mista-con-milano-sotto-la-parita-159.html"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "Piazza Affari chiude in calo: migliori e peggiori (4 dicembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-in-calo-ftse-mib-04-12-2026"
+    },
+    {
+     "nome": "Capitalist",
+     "titolo": "I punti di chiusura del Ftse Mib (4 dicembre)",
+     "url": "https://capitalist.it/piazza-affari-chiude-49893-punti-4-dicembre/"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Lo spread chiude a 100,1 punti (4 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/04/lo-spread-tra-btp-e-bund-tedeschi-chiude-a-1001-punti_c2cccc45-9f7f-48b6-a110-01d5dbf7c373.html"
+    },
+    {
+     "nome": "Radiocor",
+     "titolo": "Spread a 100 punti e rendimento del Btp al 4,23% (4 dicembre)",
+     "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/commenti/dettaglio/btp-spread-chiude-in-calo-a-100-punti-rendimento-decennale-scende-al-423-nRC_04122026_1735_485107102.html"
+    }
+   ],
+   "data": "2026-12-05"
+  },
+  {
    "id": "2026-12-04-prezzi-produzione",
    "cat": "Europa",
    "nastro": "Fabbriche, prezzi +13,1% nell'area euro",

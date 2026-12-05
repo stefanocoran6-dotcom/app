@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-04",
+ "aggiornato": "2026-12-05",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-05-vendite-dettaglio",
+   "data": "2026-12-05",
+   "cat": "Consumi",
+   "titolo": "Vendite nei negozi, a ottobre si compra meno ma si spende di più",
+   "nastro": "Spesa, a ottobre si compra di meno",
+   "numero": "−1,6%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-05-lavoro-usa",
+   "data": "2026-12-05",
+   "cat": "Stati Uniti",
+   "titolo": "Stati Uniti, a novembre persi 6.000 posti di lavoro",
+   "nastro": "Usa, a novembre persi 6.000 posti",
+   "numero": "−6.000",
+   "min": 3
+  },
+  {
+   "id": "2026-12-05-borsa-milano",
+   "data": "2026-12-05",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano perde lo 0,40% e torna sotto i 50.000 punti",
+   "nastro": "Borsa, Milano −0,40%: giù i chip",
+   "numero": "−0,40%",
+   "min": 2
+  },
   {
    "id": "2026-12-04-prezzi-produzione",
    "data": "2026-12-04",
