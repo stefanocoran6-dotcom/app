@@ -3,6 +3,145 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-07-tredicesime",
+   "cat": "Stipendi",
+   "nastro": "Tredicesime, in arrivo 44,2 miliardi",
+   "titolo": "Tredicesime, 44,2 miliardi per 36,4 milioni di italiani",
+   "evid": "44,2 miliardi",
+   "sommario": "Sabato 5 dicembre la Cgia di Mestre ha stimato quanto valgono quest'anno le tredicesime di lavoratori dipendenti e pensionati: 44,2 miliardi di euro, al netto delle tasse. Per i regali di Natale, sempre secondo la Cgia, se ne spenderanno circa 10.",
+   "numero": "44,2 mld",
+   "nota": "netti, stima Cgia",
+   "didascalia": "La somma delle tredicesime che arrivano a dicembre a lavoratori dipendenti e pensionati, tolte le tasse, secondo la stima dell'ufficio studi della Cgia di Mestre",
+   "breve": [
+    "Secondo la Cgia di Mestre, a dicembre la tredicesima arriva a quasi 36,4 milioni di persone: 19,9 milioni di lavoratori dipendenti e 16,4 milioni di pensionati.",
+    "In tutto valgono 58,8 miliardi di euro lordi: 14,5 miliardi vanno allo Stato come Irpef e 44,2 miliardi finiscono in tasca a chi le riceve.",
+    "Per i regali di Natale la Cgia stima una spesa di circa 10 miliardi, simile al 2025 ma più bassa di circa un terzo rispetto a dieci anni fa."
+   ],
+   "corpo": [
+    {
+     "h": "Il dato",
+     "p": [
+      "Sabato 5 dicembre l'ufficio studi della Cgia di Mestre, un'associazione di artigiani e piccole imprese, ha pubblicato la sua stima annuale sulle tredicesime. La tredicesima è una mensilità in più che a dicembre ricevono i lavoratori dipendenti e i pensionati.",
+      "Secondo la Cgia la riceveranno quasi 36,4 milioni di persone: 19,9 milioni di lavoratori dipendenti e 16,4 milioni di pensionati. La somma che arriva sui conti, al **netto** delle tasse, è di 44,2 miliardi di euro."
+     ]
+    },
+    {
+     "h": "Lordo e netto",
+     "p": [
+      "Per pagare le tredicesime l'Inps, le amministrazioni pubbliche e le aziende private spendono in tutto 58,8 miliardi di euro. È l'importo **lordo**, cioè prima delle tasse.",
+      "Di questa somma, 14,5 miliardi restano allo Stato come **Irpef**, l'imposta sui redditi delle persone, che viene trattenuta direttamente in busta paga o sulla pensione. A chi riceve la tredicesima arrivano 44,2 miliardi."
+     ]
+    },
+    {
+     "h": "Chi la riceve e quando",
+     "p": [
+      "I pensionati l'hanno già ricevuta: la tredicesima era nella pensione di dicembre, pagata martedì 1° dicembre. Per i lavoratori dipendenti arriva a partire dalla settimana di lunedì 7 dicembre, con la data che cambia a seconda del contratto di lavoro.",
+      "La provincia con più persone che la ricevono è Roma, con 2,79 milioni, seguita da Milano con 2,5 milioni e da Napoli con 1,44 milioni."
+     ]
+    },
+    {
+     "h": "E i regali di Natale?",
+     "p": [
+      "Secondo la Cgia, per i regali di Natale gli italiani spenderanno circa 10 miliardi di euro: più o meno come nel 2025, ma circa un terzo in meno rispetto a dieci anni fa. Circa 6,5 miliardi, sempre secondo la stima, sono già stati spesi durante il Black Friday di fine novembre.",
+      "La Cgia spiega la frenata anche con i bilanci familiari più stretti, per via degli aumenti di mutui, carburanti e bollette. Per l'associazione la tredicesima dà un po' di respiro, ma senza misure per il **potere d'acquisto** rischia di essere solo una pausa."
+     ]
+    }
+   ],
+   "perche": "Per molte famiglie la tredicesima è una parte importante delle entrate di fine anno. Sapere quanto se ne prende lo Stato con l'Irpef aiuta a leggere la differenza tra lordo e netto anche nella propria busta paga o nel cedolino della pensione.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "La stima della Cgia sulle tredicesime 2026 (5 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/05/cgia-mestre-la-tredicesima-del-2026-vale-442-miliardi_164da832-5c30-4aa7-814d-3184ec6acf38.html"
+    },
+    {
+     "nome": "Milano Finanza",
+     "titolo": "Tredicesime: totali, beneficiari, province e regali (5 dicembre)",
+     "url": "https://www.milanofinanza.it/news/tredicesima-2026-44-2-miliardi-nelle-tasche-degli-italiani-ma-niente-beneficio-fiscale-202612051558308094"
+    },
+    {
+     "nome": "Agenzia Opinione",
+     "titolo": "Il comunicato della Cgia con i dati per provincia (5 dicembre)",
+     "url": "https://www.agenziagiornalisticaopinione.it/opinionews-tn-aa/cgia-mestre-tredicesime-in-arrivo-per-364-milioni-di-persone-roma-in-testa-con-279-milioni-di-beneficiari-poi-milano-25-milioni-e-napoli-144-milioni-trento-a-quota-368-421/"
+    }
+   ],
+   "data": "2026-12-07"
+  },
+  {
+   "id": "2026-12-07-wall-street-23-ore",
+   "cat": "Borsa",
+   "nastro": "Wall Street, ora si scambia 23 ore al giorno",
+   "titolo": "Wall Street, le azioni americane si scambiano 23 ore al giorno",
+   "evid": "23 ore al giorno",
+   "sommario": "Dalle 3 di notte di lunedì 7 dicembre, ora italiana, su Nasdaq e NYSE Arca si possono comprare e vendere azioni americane quasi senza interruzioni, dal lunedì al venerdì. La seduta principale e il prezzo di chiusura non cambiano.",
+   "numero": "23 ore",
+   "nota": "5 giorni su 7",
+   "didascalia": "Le ore al giorno in cui, dal lunedì al venerdì, si possono scambiare azioni americane su Nasdaq e NYSE Arca, con una sola ora di pausa",
+   "breve": [
+    "Nasdaq e NYSE Arca, due borse americane, hanno aggiunto una seduta notturna: in ora italiana va dalle 3 alle 10 del mattino.",
+    "Si scambia da domenica sera a venerdì sera ora di New York, con una pausa di un'ora ogni notte, dalle 2 alle 3 in Italia.",
+    "La seduta principale resta dalle 15.30 alle 22 italiane, ed è lì che si forma il prezzo di chiusura. Di notte si prevedono pochi scambi e i prezzi possono essere meno convenienti."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa cambia",
+     "p": [
+      "Domenica 6 dicembre alle 21 di New York, cioè alle 3 di notte di lunedì 7 dicembre in Italia, il Nasdaq e NYSE Arca hanno aperto per la prima volta una seduta notturna. Sono due borse di **Wall Street**, il mercato finanziario americano; NYSE Arca fa parte del gruppo della Borsa di New York.",
+      "Ora le **azioni** quotate negli Stati Uniti e gli **ETF**, i fondi che si comprano e vendono in borsa come un'azione, si possono scambiare 23 ore al giorno, da domenica sera a venerdì sera ora di New York. Si resta chiusi nel fine settimana e nelle feste americane."
+     ]
+    },
+    {
+     "h": "Gli orari in Italia",
+     "p": [
+      "La nuova seduta notturna va dalle 3 alle 10 del mattino, ora italiana. Poi ci sono le sedute che esistevano già: quella prima dell'apertura, dalle 10 alle 15.30, la seduta principale, dalle 15.30 alle 22, e quella dopo la chiusura, dalle 22 alle 2 di notte. Dalle 2 alle 3 c'è un'ora di pausa per i lavori tecnici.",
+      "La seduta principale non cambia: è lì che si concentra la gran parte degli scambi e si fissa il prezzo ufficiale di chiusura."
+     ]
+    },
+    {
+     "h": "Perché",
+     "p": [
+      "Il Nasdaq spiega la scelta con le nuove abitudini di chi investe dalle app e con l'esempio di mercati, come quello delle criptovalute, aperti a tutte le ore. Un altro obiettivo è attirare i piccoli investitori dell'Asia, che vivono con orari opposti a quelli di New York."
+     ]
+    },
+    {
+     "h": "I limiti della notte",
+     "p": [
+      "Di notte si aspettano molti meno scambi. Con poca **liquidità**, cioè con pochi compratori e venditori, la differenza tra il prezzo a cui si compra e quello a cui si vende tende ad allargarsi, e un ordine può essere eseguito a un prezzo peggiore del previsto.",
+      "Per evitare scambi a prezzi assurdi, nella seduta notturna gli ordini con un prezzo lontano più del 20% da un valore di riferimento vengono respinti. Per chi investe dall'Italia molto dipende dalla propria banca o dal proprio intermediario: non tutti offrono subito la seduta notturna, e orari e tipi di ordine accettati possono cambiare."
+     ]
+    }
+   ],
+   "perche": "Le azioni americane sono nei fondi e nei piani di investimento di molti italiani. Ora il loro prezzo può muoversi anche quando in Italia è notte o mattina presto.",
+   "fonti": [
+    {
+     "nome": "Nasdaq",
+     "titolo": "Che cos'è lo scambio 23 ore su 24, 5 giorni su 7 (6 dicembre)",
+     "url": "https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading"
+    },
+    {
+     "nome": "Euronews",
+     "titolo": "Le borse americane verso gli scambi a tutte le ore (7 dicembre)",
+     "url": "https://www.euronews.com/2026/12/07/us-stock-exchanges-take-major-step-toward-around-the-clock-trading"
+    },
+    {
+     "nome": "Milano Finanza",
+     "titolo": "Orari in Italia, titoli ammessi e rischi delle sedute notturne (4 dicembre)",
+     "url": "https://www.milanofinanza.it/mfnewswires/wall-street-da-lunedi-7-dicembre-scatta-il-trading-di-23-ore-su-nyse-e-nasdaq-202612041340014230"
+    },
+    {
+     "nome": "Morgan Lewis",
+     "titolo": "Le regole delle nuove sedute di Nasdaq e NYSE Arca (4 dicembre)",
+     "url": "https://www.morganlewis.com/pubs/2026/12/nyse-arca-and-nasdaq-to-launch-23-hour-trading-sessions"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Wall Street aperta anche di notte (6 dicembre)",
+     "url": "https://ansa.it/sito/notizie/topnews/2026/12/06/rivoluzione-a-wall-street-da-oggi-i-listini-aperti-tutta-la-notte_6a239296-cb32-4f08-8758-e30fb7b4df51.html"
+    }
+   ],
+   "data": "2026-12-07"
+  },
+  {
    "id": "2026-12-05-vendite-dettaglio",
    "cat": "Consumi",
    "nastro": "Spesa, a ottobre si compra di meno",

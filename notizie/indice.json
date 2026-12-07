@@ -1,11 +1,29 @@
 {
  "v": 1,
- "aggiornato": "2026-12-05",
+ "aggiornato": "2026-12-07",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-07-tredicesime",
+   "data": "2026-12-07",
+   "cat": "Stipendi",
+   "titolo": "Tredicesime, 44,2 miliardi per 36,4 milioni di italiani",
+   "nastro": "Tredicesime, in arrivo 44,2 miliardi",
+   "numero": "44,2 mld",
+   "min": 3
+  },
+  {
+   "id": "2026-12-07-wall-street-23-ore",
+   "data": "2026-12-07",
+   "cat": "Borsa",
+   "titolo": "Wall Street, le azioni americane si scambiano 23 ore al giorno",
+   "nastro": "Wall Street, ora si scambia 23 ore al giorno",
+   "numero": "23 ore",
+   "min": 3
+  },
   {
    "id": "2026-12-05-vendite-dettaglio",
    "data": "2026-12-05",
