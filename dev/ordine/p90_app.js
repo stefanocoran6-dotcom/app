@@ -84,6 +84,13 @@ export function OrdineApp({ kit }) {
   }, []);
   // link di una sfida dal vivo (…#sfida=CODICE): si apre direttamente la stanza
   useEffect(() => { const c = liveInvito(); if (c) { setStack([]); setTab('sfide'); nav.go('live', { codice: c }); } }, []);
+  // link di una sfida a distanza (…#gara=…): si apre la sfida. Vale anche se il link arriva quando l'app è già aperta.
+  useEffect(() => {
+    const apri = g => { if (!g) return; setStack([]); setTab('sfide'); nav.go('pratica', { mode: 'a_link', invito: g }); };
+    apri(garaInvito());
+    const h = () => { const g = garaLeggi(location.hash); if (!g) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* niente */ } apri(g); };
+    window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h);
+  }, []);
   // primo ingresso: nome per chi usava già l'app, test di livello per chi ha detto "so già qualcosa"
   useEffect(() => {
     const st = s2get(), u = kit.user || {};

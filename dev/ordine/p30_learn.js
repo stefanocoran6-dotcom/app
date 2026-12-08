@@ -30,7 +30,7 @@ function HomeScreen({ nav }) {
   const pill = isExam ? (ed != null && ed >= 0 ? (ed === 0 ? 'Esame oggi' : `Esame tra ${plural(ed, 'giorno', 'giorni')}`) : 'Metti la data dell\'esame') : (streak > 1 ? `${streak} giorni di fila` : 'Giorno ' + Math.max(1, streak));
   const others = misCourses().filter(c => c !== cur), stops = misStops(cur), known = misGet().known || [];
   const rest = isExam ? [] : misRest(cur), restN = rest.reduce((n, u) => n + unitLessons(u).length, 0);
-  const open = u => nav.go('percorso', { course: cur.id, unit: u.id });
+  const open = u => nav.go('percorso', { course: cur.id, unit: u.id }), giorno = giornoStato();
   return html`<${Room} color=${AZ} tab="home" go=${nav.tab}
     rally=${html`<${Rally} pose="saluta" alt="Rally saluta" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
     head=${html`<div style="position:absolute;right:20px;top:0"><${StatPill} streak=${streak} xp=${xp}/></div>
@@ -65,6 +65,7 @@ function HomeScreen({ nav }) {
       ${rest.length > 0 && html`<${Row} icon=${PathIco(D_PLUS, 20, 2.6)} title="Aggiungi altre unità" sub=${`${rest.length === 1 ? 'Un\'altra unità' : 'Altre ' + rest.length + ' unità'} delle Basi, ${plural(restN, 'lezione', 'lezioni')}`} chev=${true} onClick=${() => setAddOpen(true)}/>`}
       ${others.length > 0 && html`<h2 class="o-h2" style="margin:22px 0 4px">Gli altri tuoi percorsi</h2>`}
       ${others.map(c => { const ls = misLessons(c); return html`<${Row} key=${c.id} icon=${misIcon(c, 20)} title=${c.name} sub=${`${hadCount(ls)} di ${plural(ls.length, 'lezione', 'lezioni')}`} right=${html`<${Ring} pct=${coursePct(c)}/>`} onClick=${() => { s2set({ cur: c.id }); }}/>`; })}
+      <${Row} icon=${Ico(CalendarDays, 22)} ibg=${PESCA} title="La sfida del giorno" sub=${giorno.r.length >= GIORNO_N ? `Fatta oggi: ${giorno.r.filter(Boolean).length} su ${GIORNO_N}` : `Oggi tocca a te: ${GIORNO_N} domande uguali per tutti`} chev=${true} onClick=${() => nav.tab('sfide')}/>
       <${NewsHomeRow} nav=${nav}/>
       <${Row} icon=${Ico(LayoutGrid, 22)} ibg=${AZ} title="Scopri tutti i percorsi" sub="Da aggiungere e in arrivo" chev=${true} last=${true} onClick=${() => nav.go('catalogo')}/>
     <//>

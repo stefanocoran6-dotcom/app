@@ -15,8 +15,6 @@ export default [
   // ============================ p10_data: percorsi, dati, punteggi ============================
   [/  learn: \['Come lavorano interessi, inflazione e tempo'[^\n]*/, "  learn: ['How interest, inflation and time work', 'How to keep income, spending and savings in order', 'What loans and mortgages cost, and the math to do before buying a home', 'How to protect yourself from the unexpected', 'What stocks, funds and ETFs are, and how to invest a little at a time', 'What mistakes our brain makes when investing', 'How to read a company\\'s financial statements, and how the economy works'],"],
   ["const RIVALS = ['Giulia', 'Luca', 'Marco', 'Sara', 'Paolo', 'Elena', 'Davide', 'Chiara', 'Matteo'];", "const RIVALS = ['Emma', 'Liam', 'Noah', 'Olivia', 'Ethan', 'Mia', 'Lucas', 'Ava', 'Mason'];"],
-  // ============================ p50_more: la posizione in lega (in italiano 3°, in inglese #3) ============================
-  ["const ord = n => `${n}°`;", "const ord = n => `#${n}`;", 1],
   // la barra in basso: «Challenges» è più lunga di «Sfide», quindi in inglese ogni scheda è larga quanto la sua scritta (su 320 px altrimenti si taglia)
   ['.o-tab{flex:1 1 0;min-width:0;', '.o-tab{flex:1 1 auto;min-width:0;padding:0 3px;', 1],
   // il punteggio di una sfida: «3 a 2» diventa «3 to 2» (frase troppo corta per il dizionario)

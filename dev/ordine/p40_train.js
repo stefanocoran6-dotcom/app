@@ -18,33 +18,63 @@ function Sticker({ l, state, w = 92, onClick, big }) {
   return onClick ? html`<button type="button" onClick=${onClick} aria-label=${`${l.title}: ${state}`}>${inner}</button>` : inner;
 }
 
+// le quattro stanze della palestra dei conti, nell'ordine di PALESTRA (p45_serie.js): icona, colore, nome, cosa si allena
+const PALESTRA_VISTA = [
+  [Clock, AZ, 'Tassi e tempo', 'Interesse semplice e composto, valore di oggi'],
+  [TrendingUp, GIALLO, 'Rendimenti e rischio', 'Variazioni, dividendi, cedole, portafoglio'],
+  [Scale, LILLA, 'Multipli', 'P/E, valore d\'impresa, confronto tra aziende'],
+  [Coins, PESCA, 'Flussi e valore', 'Dividendi scontati, crescita, rendimento chiesto']
+];
+// le domande delle lezioni sbagliate l'ultima volta, dalla più recente: escono dall'elenco quando si fanno giuste
+function erroriDaRifare() {
+  const ans = s2get().ans || {}, out = [];
+  Object.keys(ans).forEach(key => {
+    const log = ans[key]; if (!Array.isArray(log) || !log.length) return;
+    const u = log[log.length - 1]; if (!Array.isArray(u) || u[1]) return;
+    const l = lessonByKey(String(key).split('#')[0]); if (!l) return;
+    const q = lessonQuestions(l).find(x => x.key === key); if (q) out.push({ q, t: +u[0] || 0 });
+  });
+  return out.sort((x, y) => y.t - x.t).map(x => x.q);
+}
 function AllenatiScreen({ nav }) {
   useS2(); useTick();
-  const album = K.albumLoad(), now = Date.now();
+  const album = K.albumLoad();
   const due = dueLessons(), have = Object.keys(album).length, streak = streakDays();
   const cur = currentCourse();
-  const weak = topicScores(cur)[0];
+  const weak = topicScores(cur)[0], err = erroriDaRifare().length;
   const mins = Math.max(2, Math.round(due.reduce((n, l) => n + (lessonQuestions(l).length ? 1.5 : 0.7), 0)));
+  const big = t => html`<div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">${t}</div>`;
+  const giro = k => nav.go('pratica', { mode: 'lab', lab: PALESTRA[k].id, palestra: true });
   return html`<${Room} color=${MENTA} tab="allenati" go=${nav.tab}
     rally=${html`<${Rally} pose="allena" alt="Rally con la fascia in fronte" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
     head=${html`<div style="margin-top:-2px"><${AllenaSwitch} on="allenati" nav=${nav}/></div>
       <div class="o-col" style="align-items:flex-start;gap:14px;margin-top:10px;max-width:210px"><h1 class="o-h1">Allenati</h1><${Pill}>${streak > 0 ? `${plural(streak, 'giorno', 'giorni')} di fila` : 'Comincia oggi'}<//></div>`}>
     <div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:14px">
       ${due.length > 0 ? html`<div style="display:flex;gap:10px;justify-content:center">${due.slice(0, 3).map(l => html`<${Sticker} key=${l.key} l=${l} state="sbiadisce" w=${96}/>`)}</div>
-          <div class="o-col" style="gap:4px"><div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">${due.length === 1 ? 'Una figurina sta sbiadendo' : `${due.length} figurine stanno sbiadendo`}</div><div class="o-body o-mut">${due.length === 1 ? 'La ravvivi' : 'Le ravvivi'} in circa ${plural(mins, 'minuto', 'minuti')}.</div></div>
+          <div class="o-col" style="gap:4px">${big(due.length === 1 ? 'Una figurina sta sbiadendo' : `${due.length} figurine stanno sbiadendo`)}<div class="o-body o-mut">${due.length === 1 ? 'La ravvivi' : 'Le ravvivi'} in circa ${plural(mins, 'minuto', 'minuti')}.</div></div>
           <${Btn} bg=${MENTA} onClick=${() => nav.go('pratica', { mode: 'ravviva' })}>${due.length === 1 ? 'Ravviva la figurina' : 'Ravviva le figurine'}<//>`
-        : have > 0 ? html`<div class="o-col" style="gap:4px"><div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">Le tue figurine sono tutte vive</div><div class="o-body o-mut">Nessun ripasso in scadenza. Se vuoi, tieniti in forma con un quiz misto.</div></div>
+        : err > 0 ? html`<div class="o-col" style="gap:4px">${big(err === 1 ? 'Hai un errore da sistemare' : `Hai ${err} errori da sistemare`)}<div class="o-body o-mut">Sono le domande delle lezioni che hai sbagliato l'ultima volta. Quando le fai giuste escono dalla lista.</div></div>
+          <${Btn} bg=${MENTA} onClick=${() => nav.go('pratica', { mode: 'a_errori' })}>Rifai i tuoi errori<//>`
+        : have > 0 ? html`<div class="o-col" style="gap:4px">${big('Le tue figurine sono tutte vive')}<div class="o-body o-mut">Nessun ripasso in scadenza e nessun errore in sospeso. Se vuoi, tieniti in forma con un quiz misto.</div></div>
           <${Btn} bg=${MENTA} onClick=${() => nav.go('pratica', { mode: 'mix' })}>Fai un quiz misto<//>`
-        : html`<div class="o-col" style="gap:4px"><div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">Qui ripassi quello che impari</div><div class="o-body o-mut">Ogni lezione finita diventa una figurina. Se non la ripassi sbiadisce, e la ravvivi da qui.</div></div>
-          <${Btn} bg=${MENTA} onClick=${() => nav.tab('home')}>Vai alle lezioni<//>`}
+        : html`<div class="o-col" style="gap:4px">${big('Scaldati con otto conti')}<div class="o-body o-mut">Interessi e tempo, con la spiegazione a ogni errore. Non serve aver fatto le lezioni: i numeri cambiano ogni volta.</div></div>
+          <${Btn} bg=${MENTA} onClick=${() => giro(0)}>Entra in palestra<//>
+          <div style="text-align:center;margin-top:-10px"><button type="button" class="o-link" onClick=${() => nav.tab('home')}>Vai alle lezioni</button></div>`}
     </div></div>
     <div style="height:24px;flex:none"></div>
     <${Sheet}>
-      <h2 class="o-h2" style="margin-bottom:4px">Oppure scegli tu</h2>
+      <h2 class="o-h2" style="margin-bottom:4px">Ripassa</h2>
+      <${Row} icon=${Ico(RotateCcw, 22)} title="Rifai i tuoi errori" sub=${err === 0 ? 'Nessun errore in sospeso' : err === 1 ? 'Una domanda da sistemare' : `${err} domande da sistemare`} tag=${err > 0 ? err : null} chev=${true}
+        onClick=${() => (err > 0 ? nav.go('pratica', { mode: 'a_errori' }) : nav.toast('Niente da rifare: quando sbagli una domanda delle lezioni la ritrovi qui.'))}/>
       <${Row} icon=${PathIco(D_TABS.allenati, 22, 2.4)} title="Quiz misto" sub=${misCourses().length > 1 ? '10 domande dai tuoi percorsi' : '10 domande dal tuo percorso'} chev=${true} onClick=${() => nav.go('pratica', { mode: 'mix' })}/>
-      <${Row} icon=${PathIco(D_SENZAFINE, 22, 2.4)} title="La serie" sub=${serieStato().best > 0 ? `Domande senza fine, il tuo record è ${serieStato().best}` : 'Domande senza fine: al terzo errore si chiude'} chev=${true} onClick=${() => nav.go('pratica', { mode: 'serie' })}/>
-      <${Row} icon=${Ico(Target, 22)} title="Punti deboli" sub=${weak ? weak.name : 'Rally li trova dalle tue risposte'} chev=${true} onClick=${() => nav.go('deboli')}/>
-      <${Row} icon=${Ico(Compass, 22)} title="Test di livello" sub="5 domande per capire a che punto sei" chev=${true} last=${true} onClick=${() => nav.go('testInizio', { kind: 'level', course: cur.id })}/>
+      <${Row} icon=${Ico(Target, 22)} title="Punti deboli" sub=${weak ? weak.name : 'Rally li trova dalle tue risposte'} chev=${true} last=${true} onClick=${() => nav.go('deboli')}/>
+      <h2 class="o-h2" style="margin-top:24px">Palestra dei conti</h2>
+      <p class="o-s" style="margin-top:2px">Otto conti per giro, con numeri sempre nuovi e la spiegazione a ogni errore.</p>
+      <div class="o-tiles" style="margin-top:12px">${PALESTRA.map((x, k) => { if (!x.id) return null; const v = PALESTRA_VISTA[k], lb = labStato(x.id);
+        return html`<${Tessera} key=${x.id} bg=${v[1]} icon=${Ico(v[0], 22)} title=${v[2]} sub=${v[3]} nota=${lb.best > 0 ? `Migliore: ${lb.best} su ${LAB_N}` : 'Da provare'} onClick=${() => giro(k)}/>`; })}</div>
+      <h2 class="o-h2" style="margin-top:26px;margin-bottom:4px">Misurati</h2>
+      <${Row} icon=${Ico(Compass, 22)} title="Test di livello" sub="5 domande per capire a che punto sei" chev=${true} onClick=${() => nav.go('testInizio', { kind: 'level', course: cur.id })}/>
+      <${Row} icon=${Ico(Flag, 22)} title="Verifiche" sub="Una per unità: se passi, le figurine diventano dorate" chev=${true} last=${true} onClick=${() => nav.sub('test')}/>
     <//>
   <//>`;
 }
@@ -209,6 +239,7 @@ function ReportLink({ q }) {
 // ---- allenamento con risposta subito: ravviva le figurine, quiz misto, punti deboli ----
 function buildPractice(mode, sectionId) {
   const sh = K.flShuffle, all = courses().flatMap(c => c.lessons);
+  if (mode === 'a_errori') return erroriDaRifare().slice(0, 10).map(q => ({ q, l: q.lesson }));
   if (mode === 'ravviva') return dueLessons().slice(0, 12).map(l => { const qs = lessonQuestions(l); return qs.length ? { q: qs[0], l } : { l, recap: true }; });
   if (mode === 'weak') { const sec = all.map(l => l.section).find(s => s.id === sectionId); const st = K.qStatsLoad(); const qs = allQuestions(sec ? sec.lessons : []);
     return sh(qs).sort((a, b) => ((st[a.key] && st[a.key].last === 0) ? 0 : 1) - ((st[b.key] && st[b.key].last === 0) ? 0 : 1)).slice(0, 8).map(q => ({ q, l: q.lesson })); }
@@ -218,19 +249,26 @@ function buildPractice(mode, sectionId) {
 }
 // 'serie' è il gioco delle domande generate (p45_serie.js): passa da qui per non aggiungere una schermata nuova all'elenco dell'app
 // 'lab' è il laboratorio di calcolo di un capitolo (stesso file)
-function PracticeRun(p) { return p.mode === 'serie' ? html`<${SerieRun} nav=${p.nav}/>` : p.mode === 'lab' ? html`<${LabRun} nav=${p.nav} lab=${p.lab}/>` : html`<${PracticeQuiz} ...${p}/>`; }
+// i giochi delle Sfide (p47_arena.js) e l'allenamento sugli errori hanno il nome che comincia con «a_»
+function PracticeRun(p) {
+  const m = p.mode, nav = p.nav;
+  return m === 'serie' ? html`<${SerieRun} nav=${nav}/>` : m === 'lab' ? html`<${LabRun} nav=${nav} lab=${p.lab} palestra=${!!p.palestra}/>`
+    : m === 'a_giorno' ? html`<${GiornoRun} nav=${nav}/>` : m === 'a_quiz' ? html`<${QuizzoneRun} nav=${nav}/>` : m === 'a_link' ? html`<${LinkRun} nav=${nav} invito=${p.invito}/>`
+    : m === 'a_scalata' ? html`<${ScalataRun} nav=${nav}/>` : m === 'a_tempo' ? html`<${TempoRun} nav=${nav}/>` : html`<${PracticeQuiz} ...${p}/>`;
+}
 function PracticeQuiz({ nav, mode, section }) {
   const items = useMemo(() => buildPractice(mode, section), [mode, section]);
   const [i, setI] = useState(0), [sel, setSel] = useState(null), [fb, setFb] = useState(null), [okN, setOkN] = useState(0), [left, setLeft] = useState(null), [tab, setTab] = useState('case'), [end, setEnd] = useState(false);
   const scrollRef = useRef(null);
   useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; setSel(null); setFb(null); setTab('case'); }, [i]);
-  const titles = { ravviva: 'Figurine ravvivate', mix: 'Quiz finito', weak: 'Allenamento finito' };
+  const titles = { ravviva: 'Figurine ravvivate', mix: 'Quiz finito', weak: 'Allenamento finito', a_errori: 'Errori ripassati' };
   if (!items.length || end) {
     const qn = items.filter(x => x.q).length;
     return html`<${Flow} bg=${MENTA} top=${html`<${TopBar} onClose=${nav.back} title=""/>`} foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${nav.back}>Continua<//>`}>
       <div class="o-col o-pad" style="align-items:center;text-align:center;padding-top:6px"><${Rally} pose=${items.length ? 'festeggia' : 'pensa'} w=${250} alt=""/>
         <h1 class="o-pop" style="font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.02em;margin-top:-6px">${items.length ? titles[mode] : 'Niente da ripassare'}</h1>
-        <p class="o-body" style="margin-top:8px;max-width:300px">${!items.length ? 'Qui non ci sono domande per ora. Finisci qualche lezione e torna.' : mode === 'ravviva' ? `${plural(items.length, 'figurina è tornata', 'figurine sono tornate')} a colori.` : 'Ogni risposta aggiorna i tuoi punti deboli.'}</p>
+        <p class="o-body" style="margin-top:8px;max-width:300px">${!items.length ? (mode === 'a_errori' ? 'Non hai errori da rifare. Quando sbagli una domanda delle lezioni, la ritrovi qui.' : 'Qui non ci sono domande per ora. Finisci qualche lezione e torna.') : mode === 'ravviva' ? `${plural(items.length, 'figurina è tornata', 'figurine sono tornate')} a colori.`
+          : mode === 'a_errori' ? (okN === qn ? 'Tutti sistemati: sono usciti dalla lista.' : 'Quelli fatti giusti sono usciti dalla lista. Gli altri restano lì: riprovali quando vuoi.') : 'Ogni risposta aggiorna i tuoi punti deboli.'}</p>
         ${items.length > 0 && html`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:24px">
           <div class="o-col" style="padding:10px 14px;background:${GIALLO};border:2.5px solid ${INK};border-radius:18px;text-align:left"><span style="font-size:13px;font-weight:700">Punti</span><span style="font-size:22px;line-height:26px;font-weight:800">+${okN * 5} XP</span></div>
           <div class="o-col" style="padding:10px 14px;background:#fff;border:2.5px solid ${INK};border-radius:18px;text-align:left"><span class="o-s">Risposte giuste</span><span style="font-size:22px;line-height:26px;font-weight:800">${okN} su ${qn}</span></div></div>`}

@@ -10,40 +10,54 @@ function startPro(plan) { s2set({ pro: { since: Date.now(), plan: plan || 'anno'
 function stopPro() { s2set({ pro: null }); try { K.setIsPro(false); } catch (e) {} }
 const Avatar = ({ ch, bg = '#fff', size = 40 }) => html`<span style=${{ width: size, height: size, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: bg, border: `2px solid ${INK}`, borderRadius: '50%', fontSize: size * 0.4, fontWeight: 800 }}>${ch}</span>`;
 
+// Le Sfide: in alto la sfida del giorno, poi i giochi con il loro record, le sfide uno contro uno, i trofei e la lega.
+// I giochi e le gare stanno in p47_arena.js; il duello di prova e la lega sono quelli di prima (avversari simulati, e c'è scritto).
 function SfideScreen({ nav }) {
   useS2(); useTick();
-  const [skip, setSkip] = useState(0);
-  const lg = league(), me = lg.me;
-  const rival = RIVALS[(RIVALS.indexOf(duelRival()) + skip) % RIVALS.length];
-  const above = lg.rows[me.pos - 2];
-  const ord = n => `${n}°`;
-  const init = (userName() || 'T')[0].toUpperCase();
+  const [vivo, setVivo] = useState(false);
+  const a = arenaGet(), g = giornoStato(), gFatta = g.r.length >= GIORNO_N, gOk = g.r.filter(Boolean).length, fila = filaGiorni();
+  const w = quizStato(), wFatto = w.r.length >= QUIZ_N, serie = serieStato().best;
+  const lg = league(), me = lg.me, above = lg.rows[me.pos - 2], rival = duelRival();
+  const init = (userName() || 'T')[0].toUpperCase(), tr = trofei(), presi = tr.filter(t => t.ok).length;
+  const oggi = (t => t.charAt(0).toUpperCase() + t.slice(1))(new Date().toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }));
+  const gioca = mode => nav.go('pratica', { mode });
   return html`<${Room} color=${PESCA} tab="sfide" go=${nav.tab}
     rally=${html`<${Rally} pose="sfida" alt="Rally con la maschera" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
-    head=${html`<div class="o-col" style="align-items:flex-start;gap:14px;padding-top:4px;max-width:210px"><h1 class="o-h1">Sfide</h1><${Pill}>Sei ${ord(me.pos)} in lega<//></div>`}>
-    <div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:14px;align-items:center;text-align:center">
-      <div class="o-rowf" style="gap:14px;align-items:flex-start">
-        <span class="o-col" style="align-items:center;gap:6px"><${Avatar} ch=${init} bg=${PESCA} size=${56}/><span class="o-s" style="color:${INK};font-weight:700">Tu</span></span>
-        <span style="margin-top:14px;padding:3px 12px;background:${INK};color:#fff;border-radius:999px;font-size:14px;font-weight:800;transform:rotate(-4deg)">contro</span>
-        <span class="o-col" style="align-items:center;gap:6px"><${Avatar} ch=${rival[0]} size=${56}/><span class="o-s" style="color:${INK};font-weight:700">${rival}</span></span></div>
-      <div class="o-col" style="gap:4px"><div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">${rival} ti ha sfidato</div><div class="o-body o-mut">5 domande dai tuoi percorsi.<br/>Vince chi ne fa giuste di più.</div></div>
-      <div class="o-rowf" style="gap:10px;width:100%"><div class="o-grow"><${Btn} bg=${PESCA} onClick=${() => nav.go('sfida', { rival })}>Accetta la sfida<//></div>
-        <button type="button" class="o-btn flat" style="width:auto;background:#fff" onClick=${() => setSkip(skip + 1)}>Dopo</button></div>
-    </div>
-    ${SFIDE_ON && html`<div class="o-card o-col" style="gap:10px;margin-top:16px">
-      <div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">Sfida un amico dal vivo</div>
-      <p class="o-body o-mut">Lampo: le stesse 5 domande sui due telefoni. Il punto va a chi risponde giusto per primo.</p>
-      <div class="o-col" style="gap:2px;width:100%;margin-top:4px;align-items:center"><${Btn} bg=${PESCA} onClick=${() => nav.go('live', { nuova: true })}>Crea una sfida<//>
-        <button type="button" class="o-link" onClick=${() => nav.go('live', {})}>Ho già un codice</button></div>
-    </div>`}</div>
+    head=${html`<div class="o-col" style="align-items:flex-start;gap:14px;padding-top:4px;max-width:210px"><h1 class="o-h1">Sfide</h1><${Pill}>${gFatta ? `Oggi: ${gOk} su ${GIORNO_N}` : 'Oggi tocca a te'}<//></div>`}>
+    <div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:14px">
+      <div class="o-col" style="gap:3px"><span class="o-s">${oggi}</span><div style="font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.01em">La sfida del giorno</div></div>
+      ${gFatta ? html`<${Quadri} r=${g.r} n=${GIORNO_N} lato=${30}/>
+          <p class="o-body o-mut">${gOk} su ${GIORNO_N} in ${fmtSpan(g.ms / 1000)}. Domani ce n'è una nuova.</p>
+          <${Btn} bg=${PESCA} onClick=${() => giornoCondividi(nav)}>${Ico(Share2, 20)} Condividi il risultato<//>`
+        : html`<p class="o-body o-mut">${g.r.length > 0 ? `Sei alla domanda ${g.r.length + 1} di ${GIORNO_N}: riprendi da lì.` : `${GIORNO_N} domande, le stesse per tutti. Hai un solo tentativo: poi mandi il risultato a chi vuoi.`}</p>
+          <${Btn} bg=${PESCA} onClick=${() => gioca('a_giorno')}>${g.r.length > 0 ? 'Riprendi la sfida' : 'Gioca la sfida di oggi'}<//>`}
+      ${a.rec.gn > 0 && html`<div class="o-rowf" style="gap:8px;flex-wrap:wrap"><span class="o-chip" style="height:30px;font-size:13px">Di fila: ${fila}</span><span class="o-chip" style="height:30px;font-size:13px">Record: ${a.rec.g} su ${GIORNO_N}</span></div>`}
+    </div></div>
     <div style="height:24px;flex:none"></div>
     <${Sheet}>
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px"><h2 class="o-h2">${lg.name}</h2><span class="o-lab">Finisce domenica</span></div>
+      <h2 class="o-h2">Giochi</h2>
+      <div class="o-tiles" style="margin-top:12px">
+        <${Tessera} bg=${GIALLO} icon=${Ico(Mountain, 22)} title="La scalata" sub="15 domande fino al milione finto" nota=${a.rec.scn > 0 ? `Record: ${eur0(a.rec.sc)}` : 'Da provare'} onClick=${() => gioca('a_scalata')}/>
+        <${Tessera} bg=${AZ} icon=${Ico(Timer, 22)} title="Contro il tempo" sub="60 secondi, un tocco per risposta" nota=${a.rec.tmn > 0 ? `Record: ${a.rec.tm}` : 'Da provare'} onClick=${() => gioca('a_tempo')}/>
+        <${Tessera} bg=${MENTA} icon=${PathIco(D_SENZAFINE, 22, 2.4)} title="La serie" sub="Senza fine: al terzo errore si chiude" nota=${serie > 0 ? `Record: ${serie}` : 'Da provare'} onClick=${() => gioca('serie')}/>
+        <${Tessera} bg=${LILLA} icon=${Ico(ListChecks, 22)} title="Il quizzone" sub="20 domande, cambia ogni lunedì" nota=${wFatto ? `Fatto: ${w.r.filter(Boolean).length} su ${QUIZ_N}` : w.r.length > 0 ? `Sei alla ${w.r.length + 1} di ${QUIZ_N}` : 'Da fare'} onClick=${() => gioca('a_quiz')}/>
+      </div>
+      <h2 class="o-h2" style="margin-top:26px;margin-bottom:4px">Uno contro uno</h2>
+      <${Row} icon=${Ico(Send, 22)} title="Sfida a distanza" sub="Mandi un link: l'altro gioca le stesse domande quando può" chev=${true} onClick=${() => gioca('a_link')}/>
+      ${SFIDE_ON && html`<${Row} icon=${Ico(Zap, 22)} title="Lampo dal vivo" sub="Due telefoni insieme: il punto va a chi risponde giusto per primo" chev=${true} onClick=${() => setVivo(true)}/>`}
+      <${Row} icon=${rival[0]} title="Duello di prova" sub=${`5 domande dai tuoi percorsi contro ${rival}, che è una simulazione`} chev=${true} last=${true} onClick=${() => nav.go('sfida', { rival })}/>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:26px"><h2 class="o-h2">Trofei</h2><span class="o-lab">${presi} su ${tr.length}</span></div>
+      <${Trofei} nav=${nav}/>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 8px"><h2 class="o-h2">${lg.name}</h2><span class="o-lab">Finisce domenica</span></div>
       ${lg.rows.map(r => html`<div key=${r.name} class="o-rowf" style=${Object.assign({ gap: 12, height: 54, padding: '0 10px', borderRadius: 16 }, r.me ? { background: T_PESCA, border: `2.5px solid ${INK}` } : { border: '2.5px solid transparent' })}>
         <span style="width:22px;font-size:15px;font-weight:800;text-align:center">${r.pos}</span><${Avatar} ch=${r.me ? init : r.name[0]} bg=${r.me ? PESCA : '#fff'} size=${36}/>
         <span class="o-grow" style="font-size:17px;font-weight:700">${r.name}</span><span style="font-size:16px;font-weight:800">${fmtInt(r.xp)} XP</span></div>`)}
-      <p class="o-s" style="margin-top:12px">${above ? `Ti mancano ${fmtInt(above.xp - me.xp + 1)} XP per superare ${above.name}.` : 'Sei in testa alla lega.'} Lega di prova: per ora gli altri sono avversari simulati.</p>
+      <p class="o-s" style="margin-top:12px">${above ? `Ti mancano ${fmtInt(above.xp - me.xp + 1)} XP per superare ${above.name}.` : 'Sei in testa alla lega.'} Lega di prova: per ora gli altri sono avversari simulati. I punti dei giochi contano.</p>
     <//>
+    ${vivo && html`<${BSheet} onClose=${() => setVivo(false)} label="Lampo dal vivo"><h2 class="o-big">Lampo dal vivo</h2>
+      <p class="o-body o-mut" style="margin-top:6px">Le stesse 5 domande sui due telefoni, nello stesso momento. Il punto va a chi risponde giusto per primo.</p>
+      <div class="o-col" style="gap:10px;margin-top:16px"><${Btn} cls="lg" bg=${PESCA} onClick=${() => { setVivo(false); nav.go('live', { nuova: true }); }}>Crea una sfida<//>
+        <button type="button" class="o-btn lg flat" style="background:#fff" onClick=${() => { setVivo(false); nav.go('live', {}); }}>Ho già un codice</button></div><//>`}
   <//>`;
 }
 function duelQuestions() { const st = startedCourses(); const pool = (st.length ? st : misCourses()).flatMap(misLessons); const done = pool.filter(l => isHad(l.key)); const src = allQuestions(done).length >= 5 ? done : pool; return K.flShuffle(allQuestions(src).filter(q => !splitCase(q))).slice(0, 5); }   // niente domande con un caso lungo da leggere: in una sfida a tempo non ci stanno

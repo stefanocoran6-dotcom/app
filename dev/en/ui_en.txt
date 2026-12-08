@@ -1308,3 +1308,253 @@ P/E giusto ⇒ Justified P/E
 non si può: cresce troppo ⇒ not possible: growth is too high
 Utile distribuito ⇒ Earnings paid out
 Utile trattenuto ⇒ Earnings retained
+# ---- v62: Sfide (sfida del giorno, giochi, sfida a distanza, trofei) e Allenati (errori, palestra dei conti) ----
+# nomi interni: non si traducono
+qn ⇒ =
+qok ⇒ =
+long ⇒ =
+re ⇒ =
+right ⇒ =
+hashchange ⇒ =
+inset 0 0 0 3px #fff ⇒ =
+width .1s linear ⇒ =
+# Allenati
+Sono le domande delle lezioni che hai sbagliato l'ultima volta. Quando le fai giuste escono dalla lista. ⇒ These are the lesson questions you got wrong last time. Once you get them right, they leave the list.
+Rifai i tuoi errori ⇒ Redo your mistakes
+Nessun ripasso in scadenza e nessun errore in sospeso. Se vuoi, tieniti in forma con un quiz misto. ⇒ No reviews due and no mistakes pending. If you like, stay in shape with a mixed quiz.
+Interessi e tempo, con la spiegazione a ogni errore. Non serve aver fatto le lezioni: i numeri cambiano ogni volta. ⇒ Interest and time, with an explanation for every mistake. You don't need to have done the lessons: the numbers change every time.
+Entra in palestra ⇒ Enter the gym
+Ripassa ⇒ Review
+Palestra dei conti ⇒ Math gym
+Otto conti per giro, con numeri sempre nuovi e la spiegazione a ogni errore. ⇒ Eight problems per round, with fresh numbers each time and an explanation for every mistake.
+Misurati ⇒ Test yourself
+Verifiche ⇒ Unit tests
+Una per unità: se passi, le figurine diventano dorate ⇒ One per unit: pass it and your stickers turn golden
+Tassi e tempo ⇒ Rates and time
+Interesse semplice e composto, valore di oggi ⇒ Simple and compound interest, present value
+Rendimenti e rischio ⇒ Returns and risk
+Variazioni, dividendi, cedole, portafoglio ⇒ Price changes, dividends, coupons, portfolio
+Multipli ⇒ Multiples
+P/E, valore d'impresa, confronto tra aziende ⇒ P/E, enterprise value, comparing companies
+Flussi e valore ⇒ Cash flows and value
+Dividendi scontati, crescita, rendimento chiesto ⇒ Discounted dividends, growth, required return
+Hai un errore da sistemare ⇒ You have one mistake to fix
+Hai {0} errori da sistemare ⇒ You have {0} mistakes to fix
+Scaldati con otto conti ⇒ Warm up with eight problems
+Nessun errore in sospeso ⇒ No mistakes pending
+Una domanda da sistemare ⇒ One question to fix
+{0} domande da sistemare ⇒ {0} questions to fix
+Niente da rifare: quando sbagli una domanda delle lezioni la ritrovi qui. ⇒ Nothing to redo: when you miss a lesson question, you'll find it here.
+Migliore: {0} su {1} ⇒ Best: {0} of {1}
+Da provare ⇒ Not tried yet
+Errori ripassati ⇒ Mistakes reviewed
+Non hai errori da rifare. Quando sbagli una domanda delle lezioni, la ritrovi qui. ⇒ You have no mistakes to redo. When you miss a lesson question, you'll find it here.
+Tutti sistemati: sono usciti dalla lista. ⇒ All fixed: they're off the list.
+Quelli fatti giusti sono usciti dalla lista. Gli altri restano lì: riprovali quando vuoi. ⇒ The ones you got right are off the list. The others stay there: try them again whenever you like.
+Giro superato ⇒ Round passed
+Giro finito ⇒ Round finished
+Questi conti li sai fare. Se vuoi, riprova per farli tutti giusti: i numeri cambiano ogni volta. ⇒ You can do these problems. If you like, try again to get them all right: the numbers change every time.
+# Sfide: la schermata
+Oggi: {0} su {1} ⇒ Today: {0} of {1}
+Oggi tocca a te ⇒ Your turn today
+La sfida del giorno ⇒ Daily challenge
+Sei alla domanda {0} di {1}: riprendi da lì. ⇒ You're on question {0} of {1}: pick up from there.
+{0} domande, le stesse per tutti. Hai un solo tentativo: poi mandi il risultato a chi vuoi. ⇒ {0} questions, the same for everyone. You get one try: then send your result to anyone you like.
+Riprendi la sfida ⇒ Resume the challenge
+Gioca la sfida di oggi ⇒ Play today's challenge
+{0} su {1} in {2}. Domani ce n'è una nuova. ⇒ {0} of {1} in {2}. A new one comes tomorrow.
+Di fila: {0} ⇒ Streak: {0}
+Record: {0} su {1} ⇒ Record: {0} of {1}
+Record: {0} ⇒ Record: {0}
+Fatto: {0} su {1} ⇒ Done: {0} of {1}
+Sei alla {0} di {1} ⇒ On {0} of {1}
+Giochi ⇒ Games
+15 domande fino al milione finto ⇒ 15 questions up to a play-money million
+60 secondi, un tocco per risposta ⇒ 60 seconds, one tap per answer
+Senza fine: al terzo errore si chiude ⇒ Endless: the third mistake ends it
+20 domande, cambia ogni lunedì ⇒ 20 questions, new every Monday
+Uno contro uno ⇒ One on one
+Mandi un link: l'altro gioca le stesse domande quando può ⇒ Send a link: your friend plays the same questions whenever they can
+Lampo dal vivo ⇒ Live Lightning
+Due telefoni insieme: il punto va a chi risponde giusto per primo ⇒ Two phones at once: the point goes to whoever answers correctly first
+Le stesse 5 domande sui due telefoni, nello stesso momento. Il punto va a chi risponde giusto per primo. ⇒ The same 5 questions on both phones, at the same time. The point goes to whoever answers correctly first.
+Duello di prova ⇒ Practice duel
+5 domande dai tuoi percorsi contro {0}, che è una simulazione ⇒ 5 questions from your paths against {0}, a simulated opponent
+Trofei ⇒ Trophies
+{0} Lega di prova: per ora gli altri sono avversari simulati. I punti dei giochi contano. ⇒ {0} Trial league: for now the others are simulated opponents. Points from games count.
+# pezzi comuni delle gare
+Questa sfida non si apre. Torna indietro e riprova. ⇒ This challenge won't open. Go back and try again.
+Tempo usato ⇒ Time used
+Copiato: incollalo dove vuoi ⇒ Copied: paste it wherever you like
+Su questo telefono non riesco a copiare ⇒ I can't copy on this phone
+Risposte giuste: {0} su {1} ⇒ Correct answers: {0} of {1}
+{0} su {1} in {2} ⇒ {0} of {1} in {2}
+{0} Condividi il risultato ⇒ {0} Share your result
+# la sfida del giorno
+FinLearn · Sfida del giorno, {0} ⇒ FinLearn · Daily challenge, {0}
+Le stesse sette domande per tutti: provala anche tu. ⇒ The same seven questions for everyone: give it a try.
+Perfetto! ⇒ Perfect!
+Bella prova ⇒ Nice work
+Ci sei quasi ⇒ Almost there
+Giornata storta ⇒ Off day
+Sette su sette: oggi non ti ha fermato niente. Adesso sfida qualcuno a fare lo stesso. ⇒ Seven out of seven: nothing stopped you today. Now dare someone to match it.
+Il tentativo di oggi è questo. Manda il risultato a chi vuoi e guarda chi fa meglio. ⇒ That's today's try. Send your result to anyone you like and see who does better.
+Capita. Le spiegazioni le hai lette: domani ce n'è una nuova. ⇒ It happens. You've read the explanations: a new one comes tomorrow.
+{0}{1}Domani ce n'è una nuova. ⇒ {0}{1}A new one comes tomorrow.
+Sei a {0} giorni di fila. ⇒ You're on a {0}-day streak.
+Il tuo record è {0} su {1}. ⇒ Your record is {0} of {1}.
+# il quizzone
+Il quizzone ⇒ The big quiz
+Uno nuovo ⇒ New one
+ogni lunedì ⇒ every Monday
+Tentativi ⇒ Tries
+uno solo ⇒ just one
+Una domanda per ogni tipo: interessi, azioni, rischio, monete, indici, storia. ⇒ One question of every kind: interest, stocks, risk, currencies, indexes, history.
+Dopo ogni risposta c'è la spiegazione. ⇒ After each answer you get the explanation.
+Se esci a metà, riprendi da dove eri. ⇒ If you leave halfway, you pick up where you left off.
+Riprendi dalla domanda {0} ⇒ Resume from question {0}
+Comincia il quizzone ⇒ Start the big quiz
+Servono circa dieci minuti. ⇒ It takes about ten minutes.
+FinLearn · Il quizzone della settimana ⇒ FinLearn · This week's big quiz
+Venti domande su soldi e mercati, uguali per tutti fino a domenica: provalo anche tu. ⇒ Twenty questions on money and markets, the same for everyone until Sunday: give it a try.
+Medaglia d'oro: di queste venti domande non te ne sfugge quasi nessuna. ⇒ Gold medal: hardly any of these twenty questions got past you.
+Medaglia d'argento: le basi ci sono tutte, mancano pochi dettagli. ⇒ Silver medal: the basics are all there, only a few details are missing.
+Medaglia di bronzo: più della metà è tua. Il resto è nelle spiegazioni che hai letto. ⇒ Bronze medal: more than half is yours. The rest is in the explanations you read.
+Niente medaglia, stavolta. Lunedì ne arriva uno nuovo: intanto la palestra dei conti è aperta. ⇒ No medal this time. A new one comes on Monday: meanwhile, the math gym is open.
+Medaglia ⇒ Medal
+Oro ⇒ Gold
+Argento ⇒ Silver
+Bronzo ⇒ Bronze
+Oro da 18 giuste, argento da 15, bronzo da 12. Lunedì ne arriva uno nuovo. ⇒ Gold from 18 correct, silver from 15, bronze from 12. A new one comes on Monday.
+# la sfida a distanza
+Sfida a distanza ⇒ Link challenge
+Comincia ⇒ Start
+Fai {0} domande. Poi mandi il link a chi vuoi: gioca le stesse domande quando può, nella lingua della sua app, e scoprite chi ha vinto. ⇒ Answer {0} questions. Then send the link to anyone you like: they play the same questions whenever they can, in their app's language, and you find out who won.
+Che domande vuoi? ⇒ Which questions do you want?
+Miste ⇒ Mixed
+Conti, monete, indici, storia ⇒ Math, currencies, indexes, history
+Solo conti ⇒ Math only
+Interessi, rendimenti, percentuali ⇒ Interest, returns, percentages
+Solo cultura ⇒ Trivia only
+Monete, indici, persone e fatti ⇒ Currencies, indexes, people and events
+Le tue ultime sfide ⇒ Your latest challenges
+Vinte {0}, perse {1}, pari {2}. ⇒ Won {0}, lost {1}, tied {2}.
+{0}, {1}: rimanda il link ⇒ {0}, {1}: send the link again
+chi ti ha sfidato ⇒ your challenger
+{0} ti sfida ⇒ {0} challenges you
+Ti hanno lanciato una sfida ⇒ You've been sent a challenge
+Tipo ⇒ Type
+Da battere ⇒ To beat
+Sono le stesse domande che ha fatto {0}: ognuno le legge nella lingua della sua app. ⇒ These are the same questions {0} answered: each of you reads them in your own app's language.
+A parità di risposte giuste vince chi ci ha messo meno. Il tempo gira solo mentre pensi, non mentre leggi le spiegazioni. ⇒ If you tie on correct answers, the faster one wins. The clock runs only while you think, not while you read the explanations.
+Sfida pronta ⇒ Challenge ready
+Hai fatto {0} su {1} in {2}. Adesso manda il link: chi lo apre gioca le stesse domande e prova a batterti. ⇒ You got {0} of {1} in {2}. Now send the link: whoever opens it plays the same questions and tries to beat you.
+Nel link ci sono il tuo nome ({0}) e il tuo risultato, nient'altro. ⇒ The link carries your name ({0}) and your result, nothing else.
+Nel link c'è il tuo risultato, nient'altro. ⇒ The link carries your result, nothing else.
+Ti sfido su FinLearn: {0} domande, le stesse che ho fatto io. Ho fatto {1} su {2} in {3}: riesci a battermi? ⇒ I challenge you on FinLearn: {0} questions, the same ones I answered. I got {1} of {2} in {3}: can you beat me?
+{0} Manda la sfida ⇒ {0} Send the challenge
+Fanne un'altra ⇒ Make another one
+Stesse risposte giuste, ma tu ci hai messo meno. Adesso tocca a te mandare il risultato. ⇒ Same number of correct answers, but you were faster. Now it's your turn to send the result.
+Più risposte giuste di {0}. Faglielo sapere. ⇒ More correct answers than {0}. Let them know.
+Stesse risposte giuste e stesso tempo: serve un'altra sfida per decidere. ⇒ Same correct answers and same time: it takes another challenge to settle it.
+Stesse risposte giuste, ma {0} ci ha messo meno. ⇒ Same number of correct answers, but {0} was faster.
+{0} ne ha fatte di più. Le spiegazioni le hai lette: alla prossima va meglio. ⇒ {0} got more right. You've read the explanations: next time will go better.
+{0} su {1} · {2} ⇒ {0} of {1} · {2}
+Ho giocato la tua sfida su FinLearn: {0} su {1} in {2}. Apri il link per vedere chi ha vinto. ⇒ I played your FinLearn challenge: {0} of {1} in {2}. Open the link to see who won.
+{0} Manda il tuo risultato ⇒ {0} Send your result
+Lancia tu una sfida nuova ⇒ Start a new challenge yourself
+# la scalata
+La scalata ⇒ The Climb
+Comincia la scalata ⇒ Start the climb
+In vetta ⇒ Summit
+Il tuo record ⇒ Your record
+Ancora nessuno ⇒ None yet
+Ogni risposta giusta vale di più. Dopo la quinta e la decima c'è un campo: se sbagli torni lì. ⇒ Each correct answer is worth more. After the fifth and the tenth there's a camp: if you miss, you fall back there.
+Prima di rispondere puoi fermarti e tenere quello che hai. ⇒ Before answering you can stop and keep what you have.
+Tre aiuti, una volta sola: togli una risposta sbagliata, cambi domanda, oppure ti copri (se sbagli hai un'altra risposta). ⇒ Three helps, once each: remove a wrong answer, swap the question, or hedge (if you miss, you get another try).
+I soldi sono finti: qui si porta a casa solo quello che si impara. ⇒ It's play money: all you take home here is what you learn.
+{0} I soldi sono finti. ⇒ {0} It's play money.
+Sei in vetta! ⇒ You're at the summit!
+Bottino al sicuro ⇒ Winnings locked in
+Scivolone ⇒ You slipped
+Quindici risposte giuste una dopo l'altra. Da quassù si vede tutto il mercato. ⇒ Fifteen correct answers in a row. From up here you can see the whole market.
+Hai messo al sicuro {0} dopo {1}. Fermarsi quando il rischio non vale il premio è una scelta, non una resa. ⇒ You locked in {0} after {1}. Stopping when the risk isn't worth the reward is a choice, not a surrender.
+una risposta giusta ⇒ one correct answer
+{0} risposte giuste ⇒ {0} correct answers
+Alla prima domanda. Hai letto la spiegazione: si riparte da lì. ⇒ On the very first question. You've read the explanation: start again from there.
+Alla domanda {0}. Avevi {1}: fermandoti prima li avresti tenuti, così torni {2}. ⇒ On question {0}. You had {1}: by stopping earlier you would have kept it. Now you go back {2}.
+al campo con {0} ⇒ to camp with {0}
+a mani vuote ⇒ empty-handed
+Alla domanda {0}, appena dopo il campo: quello che avevi è rimasto al sicuro. ⇒ On question {0}, right after the camp: what you had stayed safe.
+Porti a casa ⇒ You take home
+Nuovo record: prima era {0}. ⇒ New record: it was {0} before.
+È il tuo primo record: da adesso è la cifra da battere. ⇒ It's your first record: from now on it's the amount to beat.
+Riprova la scalata ⇒ Climb again
+Guarda dalla vetta ⇒ See the view from the top
+La copertura ha funzionato ⇒ The hedge worked
+La {0} era sbagliata. {1} ⇒ {0} was wrong. {1}
+Hai un'altra risposta: scegli tra quelle rimaste. ⇒ You get another try: pick from the ones left.
+Riprovo ⇒ Try again
+Ti fermi qui? ⇒ Stop here?
+Porti a casa {0} (finti). {1} ⇒ You take home {0} (play money). {1}
+Sei al campo: se vai avanti e sbagli questa, li tieni lo stesso. ⇒ You're at a camp: if you keep going and miss this one, you keep it anyway.
+Se vai avanti e sbagli, torni al campo, a {0}. ⇒ If you keep going and miss, you fall back to camp, at {0}.
+Se vai avanti e sbagli, non ti resta niente. ⇒ If you keep going and miss, you're left with nothing.
+Mi fermo con {0} ⇒ Stop with {0}
+Vado avanti ⇒ Keep going
+Vale {0} ⇒ Worth {0}
+Tolta ⇒ Out
+Tolta la {0}. {1} ⇒ {0} is out. {1}
+Non è quella giusta. ⇒ It's not the right one.
+Copertura attiva: se sbagli hai un'altra risposta. Vale solo per questa domanda e si consuma anche se non serve, come un'assicurazione. ⇒ Hedge on: if you miss, you get another try. It covers this question only and it's used up even if you don't need it, like insurance.
+Via una trappola ⇒ Remove a trap
+Cambia domanda ⇒ Swap question
+Copertura ⇒ Hedge
+Il primo campo è dopo la quinta risposta giusta. ⇒ The first camp comes after the fifth correct answer.
+Sei al campo con {0}: se sbagli questa li tieni. ⇒ You're at camp with {0}: miss this one and you still keep it.
+Hai {0}. Se sbagli torni al campo, a {1}. ⇒ You have {0}. If you miss, you fall back to camp, at {1}.
+Hai {0}. Se sbagli non ti resta niente: il primo campo è dopo la quinta. ⇒ You have {0}. If you miss, you're left with nothing: the first camp comes after the fifth.
+Mi fermo qui con {0} ⇒ Stop here with {0}
+# contro il tempo
+Contro il tempo ⇒ Beat the clock
+Ogni errore ⇒ Each mistake
+−{0} secondi ⇒ −{0} seconds
+Tocchi la risposta e passi subito alla prossima: niente «Controlla». ⇒ Tap an answer and you move straight to the next one: no ‘Check’ button.
+Gli errori li rivedi alla fine, con la spiegazione. ⇒ You review your mistakes at the end, with the explanation.
+È la tua prima partita: da adesso è il numero da battere. ⇒ It's your first game: from now on it's the number to beat.
+Nessuna risposta giusta: tirare a caso costa tre secondi ogni volta. Riprova con calma. ⇒ No correct answers: guessing costs three seconds every time. Try again, calmly.
+Errori ⇒ Mistakes
+Da rivedere ⇒ To review
+Perché? ⇒ Why?
+Secondi rimasti: {0} ⇒ Seconds left: {0}
+Risposte giuste: {0} ⇒ Correct answers: {0}
+# i trofei
+Primo giorno ⇒ First day
+Gioca una sfida del giorno. ⇒ Play a daily challenge.
+Sette di fila ⇒ Seven in a row
+Fai la sfida del giorno per sette giorni di fila. ⇒ Play the daily challenge seven days in a row.
+Giornata perfetta ⇒ Perfect day
+Fai sette su sette nella sfida del giorno. ⇒ Get seven out of seven in the daily challenge.
+Secondo campo ⇒ Second camp
+Nella scalata, porta a casa almeno {0}. ⇒ In The Climb, take home at least {0}.
+Arriva in cima alla scalata. ⇒ Reach the top of The Climb.
+Dieci al minuto ⇒ Ten a minute
+Fai 10 risposte giuste in Contro il tempo. ⇒ Get 10 correct answers in Beat the clock.
+Quindici al minuto ⇒ Fifteen a minute
+Fai 15 risposte giuste in Contro il tempo. ⇒ Get 15 correct answers in Beat the clock.
+Serie da 10 ⇒ Run of 10
+Arriva a 10 risposte giuste nella Serie. ⇒ Reach 10 correct answers in Endless run.
+Serie da 25 ⇒ Run of 25
+Arriva a 25 risposte giuste nella Serie. ⇒ Reach 25 correct answers in Endless run.
+Quizzone d'oro ⇒ Golden quiz
+Fai almeno 18 su 20 nel quizzone. ⇒ Get at least 18 of 20 in the big quiz.
+Sfida vinta ⇒ Challenge won
+Vinci una sfida a distanza. ⇒ Win a link challenge.
+Otto su otto ⇒ Eight of eight
+Fai tutti giusti un giro della palestra dei conti. ⇒ Get every answer right in one round of the math gym.
+{0}: preso. {1} ⇒ {0}: earned. {1}
+{0}: preso ⇒ {0}: earned
+{0}: da prendere ⇒ {0}: not earned yet
+# Impara: la riga che porta alla sfida del giorno
+Fatta oggi: {0} su {1} ⇒ Done today: {0} of {1}
+Oggi tocca a te: {0} domande uguali per tutti ⇒ Your turn today: {0} questions, the same for everyone

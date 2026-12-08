@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { X, ChevronLeft, ChevronRight, ChevronDown, Check, Calculator, Clock, Timer, Lock, Play, Flag, Crown, SlidersHorizontal, Target, Link2, EyeOff, Wallet, Sprout, Briefcase,
   GraduationCap, Compass, LayoutGrid, FileText, ArrowUp, Plus, TrendingUp, PieChart, Star, Zap, RotateCcw, Table2, Percent, BarChart3, Scale, Coins, Bell, Languages, Download,
-  Trash2, LogOut, Info, Shuffle, User, Palette, History, Lightbulb, Share2 } from 'lucide-react';
+  Trash2, LogOut, Info, Shuffle, User, Palette, History, Lightbulb, Share2, Mountain, CalendarDays, ListChecks, Send, Dumbbell, Shield, Tent, Eraser, Medal, Repeat } from 'lucide-react';
 
 // ---- lingua e paese ----
 // LANG: 'it' = app in italiano, 'en' = app in inglese americano. L'inglese si genera con dev/en/compila.mjs (ordine_en.js), che cambia solo questa riga e sostituisce i testi.
@@ -111,6 +111,9 @@ html.fl-fig .o-app .o-btn:active:not(:disabled){transform:translate(3px,3px);box
 .o-tag{display:inline-flex;align-items:center;padding:1px 9px;background:${GIALLO};border:2px solid ${INK};border-radius:999px;font-size:12px;line-height:16px;font-weight:800;white-space:nowrap}
 .o-card{background:#fff;border:2.5px solid ${INK};border-radius:28px;box-shadow:5px 5px 0 ${INK};padding:20px}
 .o-card.s{border-radius:24px;box-shadow:4px 4px 0 ${INK}}
+.o-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.o-tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:150px;padding:12px;border:2.5px solid ${INK};border-radius:20px;box-shadow:4px 4px 0 ${INK};color:${INK};text-align:left;transition:transform .06s ease,box-shadow .06s ease}
+html.fl-fig .o-app .o-tile:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 ${INK}}
 .o-hero{flex:1 1 0;min-height:300px;position:relative;display:flex;flex-direction:column;align-items:center}
 .o-hero-c{position:relative;flex:none;width:min(288px,70vw);aspect-ratio:1;margin-top:auto;margin-bottom:-8px;background:#fff;border:2.5px solid ${INK};border-radius:50%;box-shadow:5px 5px 0 ${INK};display:flex;align-items:flex-end;justify-content:center}
 .o-hero-p{position:absolute;left:min(-22px,calc(20.95% - 79.2px));top:clamp(-12px,calc(28.57% - 58px),20px)}
@@ -266,7 +269,7 @@ const LS = {
   raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 };
 const S2_KEY = 'fl2_state';
-const S2_DEF = { v: 1, name: '', onboard: null, mis: null, started: [], cur: null, basi: [], expl: { d: '', n: 0 }, tests: {}, ans: {}, duel: { w: 0, l: 0, last: null }, serie: { best: 0, n: 0, last: 0 }, labs: {}, xp: {}, gold: {}, seen: {},
+const S2_DEF = { v: 1, name: '', onboard: null, mis: null, started: [], cur: null, basi: [], expl: { d: '', n: 0 }, tests: {}, ans: {}, duel: { w: 0, l: 0, last: null }, serie: { best: 0, n: 0, last: 0 }, labs: {}, arena: {}, xp: {}, gold: {}, seen: {},
   settings: { goalMin: 10, remind: false, remindAt: '19:30', lang: 'Italiano', examEn: true } };
 let s2 = null; const s2subs = new Set();
 // dati salvati con una forma sbagliata (versioni vecchie, memoria rovinata): si torna al valore di partenza di quel campo
@@ -277,6 +280,10 @@ function s2get() {
     const clean = {}; for (const k in sv) { if (!(k in S2_DEF) || S2_DEF[k] === null || sameKind(sv[k], S2_DEF[k]) || (S2_DEF[k] === '' && typeof sv[k] === 'string')) clean[k] = sv[k]; }
     if (clean.duel && (typeof clean.duel.w !== 'number' || typeof clean.duel.l !== 'number')) delete clean.duel;
     if (clean.expl && typeof clean.expl.n !== 'number') delete clean.expl;
+    // le risposte date (ans): per ogni domanda un elenco di coppie [momento, 0 o 1]. Quello che ha un'altra forma si scarta,
+    // così un salvataggio rovinato (o scritto apposta) non blocca il ripasso né le lezioni
+    if (clean.ans) { const a = {}; Object.keys(clean.ans).slice(0, 6000).forEach(k => { const v = clean.ans[k]; if (k === '__proto__' || k.length > 90 || !Array.isArray(v)) return;
+      const r = v.filter(x => Array.isArray(x) && typeof x[0] === 'number' && isFinite(x[0])).slice(-8).map(x => [x[0], x[1] ? 1 : 0]); if (r.length) a[k] = r; }); clean.ans = a; }
     s2 = Object.assign({}, S2_DEF, clean, { settings: Object.assign({}, S2_DEF.settings, clean.settings || {}) });
   }
   return s2;

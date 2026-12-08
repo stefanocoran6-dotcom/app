@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { X, ChevronLeft, ChevronRight, ChevronDown, Check, Calculator, Clock, Timer, Lock, Play, Flag, Crown, SlidersHorizontal, Target, Link2, EyeOff, Wallet, Sprout, Briefcase,
   GraduationCap, Compass, LayoutGrid, FileText, ArrowUp, Plus, TrendingUp, PieChart, Star, Zap, RotateCcw, Table2, Percent, BarChart3, Scale, Coins, Bell, Languages, Download,
-  Trash2, LogOut, Info, Shuffle, User, Palette, History, Lightbulb, Share2 } from 'lucide-react';
+  Trash2, LogOut, Info, Shuffle, User, Palette, History, Lightbulb, Share2, Mountain, CalendarDays, ListChecks, Send, Dumbbell, Shield, Tent, Eraser, Medal, Repeat } from 'lucide-react';
 
 // ---- lingua e paese ----
 // LANG: 'it' = app in italiano, 'en' = app in inglese americano. L'inglese si genera con dev/en/compila.mjs (ordine_en.js), che cambia solo questa riga e sostituisce i testi.
@@ -111,6 +111,9 @@ html.fl-fig .o-app .o-btn:active:not(:disabled){transform:translate(3px,3px);box
 .o-tag{display:inline-flex;align-items:center;padding:1px 9px;background:${GIALLO};border:2px solid ${INK};border-radius:999px;font-size:12px;line-height:16px;font-weight:800;white-space:nowrap}
 .o-card{background:#fff;border:2.5px solid ${INK};border-radius:28px;box-shadow:5px 5px 0 ${INK};padding:20px}
 .o-card.s{border-radius:24px;box-shadow:4px 4px 0 ${INK}}
+.o-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.o-tile{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:150px;padding:12px;border:2.5px solid ${INK};border-radius:20px;box-shadow:4px 4px 0 ${INK};color:${INK};text-align:left;transition:transform .06s ease,box-shadow .06s ease}
+html.fl-fig .o-app .o-tile:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 ${INK}}
 .o-hero{flex:1 1 0;min-height:300px;position:relative;display:flex;flex-direction:column;align-items:center}
 .o-hero-c{position:relative;flex:none;width:min(288px,70vw);aspect-ratio:1;margin-top:auto;margin-bottom:-8px;background:#fff;border:2.5px solid ${INK};border-radius:50%;box-shadow:5px 5px 0 ${INK};display:flex;align-items:flex-end;justify-content:center}
 .o-hero-p{position:absolute;left:min(-22px,calc(20.95% - 79.2px));top:clamp(-12px,calc(28.57% - 58px),20px)}
@@ -266,7 +269,7 @@ const LS = {
   raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 };
 const S2_KEY = 'fl2_state';
-const S2_DEF = { v: 1, name: '', onboard: null, mis: null, started: [], cur: null, basi: [], expl: { d: '', n: 0 }, tests: {}, ans: {}, duel: { w: 0, l: 0, last: null }, serie: { best: 0, n: 0, last: 0 }, labs: {}, xp: {}, gold: {}, seen: {},
+const S2_DEF = { v: 1, name: '', onboard: null, mis: null, started: [], cur: null, basi: [], expl: { d: '', n: 0 }, tests: {}, ans: {}, duel: { w: 0, l: 0, last: null }, serie: { best: 0, n: 0, last: 0 }, labs: {}, arena: {}, xp: {}, gold: {}, seen: {},
   settings: { goalMin: 10, remind: false, remindAt: '19:30', lang: 'Italiano', examEn: true } };
 let s2 = null; const s2subs = new Set();
 // dati salvati con una forma sbagliata (versioni vecchie, memoria rovinata): si torna al valore di partenza di quel campo
@@ -277,6 +280,10 @@ function s2get() {
     const clean = {}; for (const k in sv) { if (!(k in S2_DEF) || S2_DEF[k] === null || sameKind(sv[k], S2_DEF[k]) || (S2_DEF[k] === '' && typeof sv[k] === 'string')) clean[k] = sv[k]; }
     if (clean.duel && (typeof clean.duel.w !== 'number' || typeof clean.duel.l !== 'number')) delete clean.duel;
     if (clean.expl && typeof clean.expl.n !== 'number') delete clean.expl;
+    // le risposte date (ans): per ogni domanda un elenco di coppie [momento, 0 o 1]. Quello che ha un'altra forma si scarta,
+    // così un salvataggio rovinato (o scritto apposta) non blocca il ripasso né le lezioni
+    if (clean.ans) { const a = {}; Object.keys(clean.ans).slice(0, 6000).forEach(k => { const v = clean.ans[k]; if (k === '__proto__' || k.length > 90 || !Array.isArray(v)) return;
+      const r = v.filter(x => Array.isArray(x) && typeof x[0] === 'number' && isFinite(x[0])).slice(-8).map(x => [x[0], x[1] ? 1 : 0]); if (r.length) a[k] = r; }); clean.ans = a; }
     s2 = Object.assign({}, S2_DEF, clean, { settings: Object.assign({}, S2_DEF.settings, clean.settings || {}) });
   }
   return s2;
@@ -838,7 +845,7 @@ function markSeen(l) { s2set(s => ({ cur: l.course.id, started: Array.from(new S
 
 // ---- punti, giorni di fila ----
 const weekKey = (d = new Date()) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dayKey(x); };
-function addXp(n) { if (!n) return; try { K.setStats(s => Object.assign({}, s, { xp: (s.xp || 0) + n })); } catch (e) {} const wk = weekKey(); s2set(s => ({ xp: { [wk]: ((s.xp || {})[wk] || 0) + n } })); }   // si tiene solo la settimana in corso (serve alla lega)
+function addXp(n) { if (!n) return; try { K.setStats(s => Object.assign({}, s, { xp: (s.xp || 0) + n })); } catch (e) {} const wk = weekKey(); s2set(s => { const x = (s.xp || {})[wk]; return { xp: { [wk]: (typeof x === 'number' && isFinite(x) && x > 0 ? x : 0) + n } }; }); }   // si tiene solo la settimana in corso (serve alla lega)
 function streakDays() {
   const a = K.flActLoad(); let n = 0; const d = new Date();
   if (!K.flStudied(a[dayKey(d)])) d.setDate(d.getDate() - 1);
@@ -928,7 +935,7 @@ const RIVALS = ['Giulia', 'Luca', 'Marco', 'Sara', 'Paolo', 'Elena', 'Davide', '
 const seedRnd = seed => { let x = 0; for (let i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; };
 function league() {
   const wk = weekKey(), start = new Date(wk + 'T00:00:00').getTime(), frac = clamp((Date.now() - start) / (7 * DAY), 0.02, 1);
-  const mine = (s2get().xp || {})[wk] || 0;
+  const miei = (s2get().xp || {})[wk], mine = typeof miei === 'number' && isFinite(miei) && miei > 0 ? Math.min(Math.round(miei), 1e7) : 0;   // i punti salvati si rileggono dentro i loro limiti
   const rows = RIVALS.map((name, i) => { const r = seedRnd(wk + name); const target = 180 + Math.round(r() * 640); return { name, xp: Math.round(target * Math.pow(frac, 0.85) / 2) * 2 }; });
   rows.push({ name: 'Tu', xp: mine, me: true });
   rows.sort((a, b) => b.xp - a.xp || (a.me ? -1 : 1));
@@ -1096,7 +1103,7 @@ function HomeScreen({ nav }) {
   const pill = isExam ? (ed != null && ed >= 0 ? (ed === 0 ? 'Esame oggi' : `Esame tra ${plural(ed, 'giorno', 'giorni')}`) : 'Metti la data dell\'esame') : (streak > 1 ? `${streak} giorni di fila` : 'Giorno ' + Math.max(1, streak));
   const others = misCourses().filter(c => c !== cur), stops = misStops(cur), known = misGet().known || [];
   const rest = isExam ? [] : misRest(cur), restN = rest.reduce((n, u) => n + unitLessons(u).length, 0);
-  const open = u => nav.go('percorso', { course: cur.id, unit: u.id });
+  const open = u => nav.go('percorso', { course: cur.id, unit: u.id }), giorno = giornoStato();
   return html`<${Room} color=${AZ} tab="home" go=${nav.tab}
     rally=${html`<${Rally} pose="saluta" alt="Rally saluta" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
     head=${html`<div style="position:absolute;right:20px;top:0"><${StatPill} streak=${streak} xp=${xp}/></div>
@@ -1131,6 +1138,7 @@ function HomeScreen({ nav }) {
       ${rest.length > 0 && html`<${Row} icon=${PathIco(D_PLUS, 20, 2.6)} title="Aggiungi altre unità" sub=${`${rest.length === 1 ? 'Un\'altra unità' : 'Altre ' + rest.length + ' unità'} delle Basi, ${plural(restN, 'lezione', 'lezioni')}`} chev=${true} onClick=${() => setAddOpen(true)}/>`}
       ${others.length > 0 && html`<h2 class="o-h2" style="margin:22px 0 4px">Gli altri tuoi percorsi</h2>`}
       ${others.map(c => { const ls = misLessons(c); return html`<${Row} key=${c.id} icon=${misIcon(c, 20)} title=${c.name} sub=${`${hadCount(ls)} di ${plural(ls.length, 'lezione', 'lezioni')}`} right=${html`<${Ring} pct=${coursePct(c)}/>`} onClick=${() => { s2set({ cur: c.id }); }}/>`; })}
+      <${Row} icon=${Ico(CalendarDays, 22)} ibg=${PESCA} title="La sfida del giorno" sub=${giorno.r.length >= GIORNO_N ? `Fatta oggi: ${giorno.r.filter(Boolean).length} su ${GIORNO_N}` : `Oggi tocca a te: ${GIORNO_N} domande uguali per tutti`} chev=${true} onClick=${() => nav.tab('sfide')}/>
       <${NewsHomeRow} nav=${nav}/>
       <${Row} icon=${Ico(LayoutGrid, 22)} ibg=${AZ} title="Scopri tutti i percorsi" sub="Da aggiungere e in arrivo" chev=${true} last=${true} onClick=${() => nav.go('catalogo')}/>
     <//>
@@ -2116,33 +2124,63 @@ function Sticker({ l, state, w = 92, onClick, big }) {
   return onClick ? html`<button type="button" onClick=${onClick} aria-label=${`${l.title}: ${state}`}>${inner}</button>` : inner;
 }
 
+// le quattro stanze della palestra dei conti, nell'ordine di PALESTRA (p45_serie.js): icona, colore, nome, cosa si allena
+const PALESTRA_VISTA = [
+  [Clock, AZ, 'Tassi e tempo', 'Interesse semplice e composto, valore di oggi'],
+  [TrendingUp, GIALLO, 'Rendimenti e rischio', 'Variazioni, dividendi, cedole, portafoglio'],
+  [Scale, LILLA, 'Multipli', 'P/E, valore d\'impresa, confronto tra aziende'],
+  [Coins, PESCA, 'Flussi e valore', 'Dividendi scontati, crescita, rendimento chiesto']
+];
+// le domande delle lezioni sbagliate l'ultima volta, dalla più recente: escono dall'elenco quando si fanno giuste
+function erroriDaRifare() {
+  const ans = s2get().ans || {}, out = [];
+  Object.keys(ans).forEach(key => {
+    const log = ans[key]; if (!Array.isArray(log) || !log.length) return;
+    const u = log[log.length - 1]; if (!Array.isArray(u) || u[1]) return;
+    const l = lessonByKey(String(key).split('#')[0]); if (!l) return;
+    const q = lessonQuestions(l).find(x => x.key === key); if (q) out.push({ q, t: +u[0] || 0 });
+  });
+  return out.sort((x, y) => y.t - x.t).map(x => x.q);
+}
 function AllenatiScreen({ nav }) {
   useS2(); useTick();
-  const album = K.albumLoad(), now = Date.now();
+  const album = K.albumLoad();
   const due = dueLessons(), have = Object.keys(album).length, streak = streakDays();
   const cur = currentCourse();
-  const weak = topicScores(cur)[0];
+  const weak = topicScores(cur)[0], err = erroriDaRifare().length;
   const mins = Math.max(2, Math.round(due.reduce((n, l) => n + (lessonQuestions(l).length ? 1.5 : 0.7), 0)));
+  const big = t => html`<div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">${t}</div>`;
+  const giro = k => nav.go('pratica', { mode: 'lab', lab: PALESTRA[k].id, palestra: true });
   return html`<${Room} color=${MENTA} tab="allenati" go=${nav.tab}
     rally=${html`<${Rally} pose="allena" alt="Rally con la fascia in fronte" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
     head=${html`<div style="margin-top:-2px"><${AllenaSwitch} on="allenati" nav=${nav}/></div>
       <div class="o-col" style="align-items:flex-start;gap:14px;margin-top:10px;max-width:210px"><h1 class="o-h1">Allenati</h1><${Pill}>${streak > 0 ? `${plural(streak, 'giorno', 'giorni')} di fila` : 'Comincia oggi'}<//></div>`}>
     <div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:14px">
       ${due.length > 0 ? html`<div style="display:flex;gap:10px;justify-content:center">${due.slice(0, 3).map(l => html`<${Sticker} key=${l.key} l=${l} state="sbiadisce" w=${96}/>`)}</div>
-          <div class="o-col" style="gap:4px"><div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">${due.length === 1 ? 'Una figurina sta sbiadendo' : `${due.length} figurine stanno sbiadendo`}</div><div class="o-body o-mut">${due.length === 1 ? 'La ravvivi' : 'Le ravvivi'} in circa ${plural(mins, 'minuto', 'minuti')}.</div></div>
+          <div class="o-col" style="gap:4px">${big(due.length === 1 ? 'Una figurina sta sbiadendo' : `${due.length} figurine stanno sbiadendo`)}<div class="o-body o-mut">${due.length === 1 ? 'La ravvivi' : 'Le ravvivi'} in circa ${plural(mins, 'minuto', 'minuti')}.</div></div>
           <${Btn} bg=${MENTA} onClick=${() => nav.go('pratica', { mode: 'ravviva' })}>${due.length === 1 ? 'Ravviva la figurina' : 'Ravviva le figurine'}<//>`
-        : have > 0 ? html`<div class="o-col" style="gap:4px"><div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">Le tue figurine sono tutte vive</div><div class="o-body o-mut">Nessun ripasso in scadenza. Se vuoi, tieniti in forma con un quiz misto.</div></div>
+        : err > 0 ? html`<div class="o-col" style="gap:4px">${big(err === 1 ? 'Hai un errore da sistemare' : `Hai ${err} errori da sistemare`)}<div class="o-body o-mut">Sono le domande delle lezioni che hai sbagliato l'ultima volta. Quando le fai giuste escono dalla lista.</div></div>
+          <${Btn} bg=${MENTA} onClick=${() => nav.go('pratica', { mode: 'a_errori' })}>Rifai i tuoi errori<//>`
+        : have > 0 ? html`<div class="o-col" style="gap:4px">${big('Le tue figurine sono tutte vive')}<div class="o-body o-mut">Nessun ripasso in scadenza e nessun errore in sospeso. Se vuoi, tieniti in forma con un quiz misto.</div></div>
           <${Btn} bg=${MENTA} onClick=${() => nav.go('pratica', { mode: 'mix' })}>Fai un quiz misto<//>`
-        : html`<div class="o-col" style="gap:4px"><div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">Qui ripassi quello che impari</div><div class="o-body o-mut">Ogni lezione finita diventa una figurina. Se non la ripassi sbiadisce, e la ravvivi da qui.</div></div>
-          <${Btn} bg=${MENTA} onClick=${() => nav.tab('home')}>Vai alle lezioni<//>`}
+        : html`<div class="o-col" style="gap:4px">${big('Scaldati con otto conti')}<div class="o-body o-mut">Interessi e tempo, con la spiegazione a ogni errore. Non serve aver fatto le lezioni: i numeri cambiano ogni volta.</div></div>
+          <${Btn} bg=${MENTA} onClick=${() => giro(0)}>Entra in palestra<//>
+          <div style="text-align:center;margin-top:-10px"><button type="button" class="o-link" onClick=${() => nav.tab('home')}>Vai alle lezioni</button></div>`}
     </div></div>
     <div style="height:24px;flex:none"></div>
     <${Sheet}>
-      <h2 class="o-h2" style="margin-bottom:4px">Oppure scegli tu</h2>
+      <h2 class="o-h2" style="margin-bottom:4px">Ripassa</h2>
+      <${Row} icon=${Ico(RotateCcw, 22)} title="Rifai i tuoi errori" sub=${err === 0 ? 'Nessun errore in sospeso' : err === 1 ? 'Una domanda da sistemare' : `${err} domande da sistemare`} tag=${err > 0 ? err : null} chev=${true}
+        onClick=${() => (err > 0 ? nav.go('pratica', { mode: 'a_errori' }) : nav.toast('Niente da rifare: quando sbagli una domanda delle lezioni la ritrovi qui.'))}/>
       <${Row} icon=${PathIco(D_TABS.allenati, 22, 2.4)} title="Quiz misto" sub=${misCourses().length > 1 ? '10 domande dai tuoi percorsi' : '10 domande dal tuo percorso'} chev=${true} onClick=${() => nav.go('pratica', { mode: 'mix' })}/>
-      <${Row} icon=${PathIco(D_SENZAFINE, 22, 2.4)} title="La serie" sub=${serieStato().best > 0 ? `Domande senza fine, il tuo record è ${serieStato().best}` : 'Domande senza fine: al terzo errore si chiude'} chev=${true} onClick=${() => nav.go('pratica', { mode: 'serie' })}/>
-      <${Row} icon=${Ico(Target, 22)} title="Punti deboli" sub=${weak ? weak.name : 'Rally li trova dalle tue risposte'} chev=${true} onClick=${() => nav.go('deboli')}/>
-      <${Row} icon=${Ico(Compass, 22)} title="Test di livello" sub="5 domande per capire a che punto sei" chev=${true} last=${true} onClick=${() => nav.go('testInizio', { kind: 'level', course: cur.id })}/>
+      <${Row} icon=${Ico(Target, 22)} title="Punti deboli" sub=${weak ? weak.name : 'Rally li trova dalle tue risposte'} chev=${true} last=${true} onClick=${() => nav.go('deboli')}/>
+      <h2 class="o-h2" style="margin-top:24px">Palestra dei conti</h2>
+      <p class="o-s" style="margin-top:2px">Otto conti per giro, con numeri sempre nuovi e la spiegazione a ogni errore.</p>
+      <div class="o-tiles" style="margin-top:12px">${PALESTRA.map((x, k) => { if (!x.id) return null; const v = PALESTRA_VISTA[k], lb = labStato(x.id);
+        return html`<${Tessera} key=${x.id} bg=${v[1]} icon=${Ico(v[0], 22)} title=${v[2]} sub=${v[3]} nota=${lb.best > 0 ? `Migliore: ${lb.best} su ${LAB_N}` : 'Da provare'} onClick=${() => giro(k)}/>`; })}</div>
+      <h2 class="o-h2" style="margin-top:26px;margin-bottom:4px">Misurati</h2>
+      <${Row} icon=${Ico(Compass, 22)} title="Test di livello" sub="5 domande per capire a che punto sei" chev=${true} onClick=${() => nav.go('testInizio', { kind: 'level', course: cur.id })}/>
+      <${Row} icon=${Ico(Flag, 22)} title="Verifiche" sub="Una per unità: se passi, le figurine diventano dorate" chev=${true} last=${true} onClick=${() => nav.sub('test')}/>
     <//>
   <//>`;
 }
@@ -2307,6 +2345,7 @@ function ReportLink({ q }) {
 // ---- allenamento con risposta subito: ravviva le figurine, quiz misto, punti deboli ----
 function buildPractice(mode, sectionId) {
   const sh = K.flShuffle, all = courses().flatMap(c => c.lessons);
+  if (mode === 'a_errori') return erroriDaRifare().slice(0, 10).map(q => ({ q, l: q.lesson }));
   if (mode === 'ravviva') return dueLessons().slice(0, 12).map(l => { const qs = lessonQuestions(l); return qs.length ? { q: qs[0], l } : { l, recap: true }; });
   if (mode === 'weak') { const sec = all.map(l => l.section).find(s => s.id === sectionId); const st = K.qStatsLoad(); const qs = allQuestions(sec ? sec.lessons : []);
     return sh(qs).sort((a, b) => ((st[a.key] && st[a.key].last === 0) ? 0 : 1) - ((st[b.key] && st[b.key].last === 0) ? 0 : 1)).slice(0, 8).map(q => ({ q, l: q.lesson })); }
@@ -2316,19 +2355,26 @@ function buildPractice(mode, sectionId) {
 }
 // 'serie' è il gioco delle domande generate (p45_serie.js): passa da qui per non aggiungere una schermata nuova all'elenco dell'app
 // 'lab' è il laboratorio di calcolo di un capitolo (stesso file)
-function PracticeRun(p) { return p.mode === 'serie' ? html`<${SerieRun} nav=${p.nav}/>` : p.mode === 'lab' ? html`<${LabRun} nav=${p.nav} lab=${p.lab}/>` : html`<${PracticeQuiz} ...${p}/>`; }
+// i giochi delle Sfide (p47_arena.js) e l'allenamento sugli errori hanno il nome che comincia con «a_»
+function PracticeRun(p) {
+  const m = p.mode, nav = p.nav;
+  return m === 'serie' ? html`<${SerieRun} nav=${nav}/>` : m === 'lab' ? html`<${LabRun} nav=${nav} lab=${p.lab} palestra=${!!p.palestra}/>`
+    : m === 'a_giorno' ? html`<${GiornoRun} nav=${nav}/>` : m === 'a_quiz' ? html`<${QuizzoneRun} nav=${nav}/>` : m === 'a_link' ? html`<${LinkRun} nav=${nav} invito=${p.invito}/>`
+    : m === 'a_scalata' ? html`<${ScalataRun} nav=${nav}/>` : m === 'a_tempo' ? html`<${TempoRun} nav=${nav}/>` : html`<${PracticeQuiz} ...${p}/>`;
+}
 function PracticeQuiz({ nav, mode, section }) {
   const items = useMemo(() => buildPractice(mode, section), [mode, section]);
   const [i, setI] = useState(0), [sel, setSel] = useState(null), [fb, setFb] = useState(null), [okN, setOkN] = useState(0), [left, setLeft] = useState(null), [tab, setTab] = useState('case'), [end, setEnd] = useState(false);
   const scrollRef = useRef(null);
   useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; setSel(null); setFb(null); setTab('case'); }, [i]);
-  const titles = { ravviva: 'Figurine ravvivate', mix: 'Quiz finito', weak: 'Allenamento finito' };
+  const titles = { ravviva: 'Figurine ravvivate', mix: 'Quiz finito', weak: 'Allenamento finito', a_errori: 'Errori ripassati' };
   if (!items.length || end) {
     const qn = items.filter(x => x.q).length;
     return html`<${Flow} bg=${MENTA} top=${html`<${TopBar} onClose=${nav.back} title=""/>`} foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${nav.back}>Continua<//>`}>
       <div class="o-col o-pad" style="align-items:center;text-align:center;padding-top:6px"><${Rally} pose=${items.length ? 'festeggia' : 'pensa'} w=${250} alt=""/>
         <h1 class="o-pop" style="font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.02em;margin-top:-6px">${items.length ? titles[mode] : 'Niente da ripassare'}</h1>
-        <p class="o-body" style="margin-top:8px;max-width:300px">${!items.length ? 'Qui non ci sono domande per ora. Finisci qualche lezione e torna.' : mode === 'ravviva' ? `${plural(items.length, 'figurina è tornata', 'figurine sono tornate')} a colori.` : 'Ogni risposta aggiorna i tuoi punti deboli.'}</p>
+        <p class="o-body" style="margin-top:8px;max-width:300px">${!items.length ? (mode === 'a_errori' ? 'Non hai errori da rifare. Quando sbagli una domanda delle lezioni, la ritrovi qui.' : 'Qui non ci sono domande per ora. Finisci qualche lezione e torna.') : mode === 'ravviva' ? `${plural(items.length, 'figurina è tornata', 'figurine sono tornate')} a colori.`
+          : mode === 'a_errori' ? (okN === qn ? 'Tutti sistemati: sono usciti dalla lista.' : 'Quelli fatti giusti sono usciti dalla lista. Gli altri restano lì: riprovali quando vuoi.') : 'Ogni risposta aggiorna i tuoi punti deboli.'}</p>
         ${items.length > 0 && html`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:24px">
           <div class="o-col" style="padding:10px 14px;background:${GIALLO};border:2.5px solid ${INK};border-radius:18px;text-align:left"><span style="font-size:13px;font-weight:700">Punti</span><span style="font-size:22px;line-height:26px;font-weight:800">+${okN * 5} XP</span></div>
           <div class="o-col" style="padding:10px 14px;background:#fff;border:2.5px solid ${INK};border-radius:18px;text-align:left"><span class="o-s">Risposte giuste</span><span style="font-size:22px;line-height:26px;font-weight:800">${okN} su ${qn}</span></div></div>`}
@@ -3387,7 +3433,9 @@ const SERIE_VITE = 3;
 const D_CUORE = 'M12 20.5s-7.5-4.7-7.5-10.4A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.7c0 5.7-7.5 10.4-7.5 10.4z';
 const D_SENZAFINE = 'M6.5 8.5C4.6 8.5 3 10.1 3 12s1.6 3.5 3.5 3.5c3.5 0 7.5-7 11-7 1.9 0 3.5 1.6 3.5 3.5s-1.6 3.5-3.5 3.5c-3.5 0-7.5-7-11-7z';
 const semeNuovo = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch (e) { return Math.floor(Math.random() * 4294967296); } };
-const serieStato = () => { const v = s2get().serie; return v && typeof v.best === 'number' ? v : { best: 0, n: 0, last: 0 }; };
+// i record salvati si rileggono sempre dentro i loro limiti: un numero assurdo in un salvataggio rovinato non deve finire sullo schermo
+const contoSano = (x, max) => (typeof x === 'number' && isFinite(x) && x > 0 ? Math.min(Math.round(x), max) : 0);
+const serieStato = () => { const v = s2get().serie; return v && typeof v.best === 'number' ? { best: contoSano(v.best, 1e5), n: contoSano(v.n, 1e7), last: contoSano(v.last, 1e5) } : { best: 0, n: 0, last: 0 }; };
 // la domanda numero n (da 0): prima le facili, poi entrano le medie e le difficili; mai due volte di fila lo stesso tipo, mai lo stesso fatto in una partita
 function serieDomanda(n, viste, ultimo) {
   const tetto = n < 4 ? 1 : n < 10 ? 2 : 3;
@@ -3412,7 +3460,7 @@ function SerieRun({ nav }) {
     const record = okN > partenza.current;
     const ancora = () => { viste.current.clear(); partenza.current = serieStato().best; setQ(serieDomanda(0, viste.current, null)); setN(0); setOkN(0); setVite(SERIE_VITE); setSel(null); setFb(null); setFine(false); };
     return html`<${Flow} bg=${MENTA} top=${html`<${TopBar} onClose=${nav.back} title=""/>`}
-      foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${ancora}>Gioca ancora<//><div style="text-align:center;margin-top:6px"><button type="button" class="o-link" onClick=${nav.back}>Torna ad Allenati</button></div>`}>
+      foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${ancora}>Gioca ancora<//><div style="text-align:center;margin-top:6px"><button type="button" class="o-link" onClick=${nav.back}>Torna alle sfide</button></div>`}>
       <div class="o-col o-pad" style="align-items:center;text-align:center;padding-top:6px"><${Rally} pose=${record ? 'festeggia' : 'pensa'} w=${250} alt=""/>
         <h1 class="o-pop" style="font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.02em;margin-top:-6px">${record ? 'Nuovo record!' : 'Serie finita'}</h1>
         <p class="o-body" style="margin-top:8px;max-width:300px">${record ? (partenza.current > 0 ? `Prima il tuo record era ${partenza.current}.` : 'È la tua prima serie: da adesso è il numero da battere.') : okN === 0 ? 'Tre errori prima di una risposta giusta. Le spiegazioni servono a questo: riprova.' : `Il tuo record resta ${best}.`}</p>
@@ -3427,6 +3475,7 @@ function SerieRun({ nav }) {
     const k = n + 1; setQ(serieDomanda(k, viste.current, q.tipo)); setN(k); setSel(null); setFb(null); setTab('case');
   };
   const check = () => {
+    giocata(sel === q.ans);
     if (sel === q.ans) {
       const tot = okN + 1; setOkN(tot); addXp(5);
       if (tot > serieStato().best) s2set(s => ({ serie: Object.assign({}, serieStato(), { best: tot }) }));
@@ -3450,16 +3499,24 @@ function SerieRun({ nav }) {
 // Niente vite e niente tempo: si arriva in fondo, si conta quante sono giuste e si può rifare con numeri nuovi.
 // Dopo un errore la spiegazione comincia dalla riga che dice quale errore è, come nella Serie. Il risultato migliore resta nei dati salvati (labs).
 const LAB_N = 8, LAB_OK = 6;   // conti per giro; da quanti giusti in su il laboratorio vale come superato
-const labStato = id => { const v = (s2get().labs || {})[id]; return v && typeof v.best === 'number' ? v : { best: 0, n: 0, last: 0 }; };
-// un giro: tipi diversi tra loro, pescati a caso tra quelli del laboratorio
+const labStato = id => { const v = (s2get().labs || {})[id]; return v && typeof v.best === 'number' ? { best: contoSano(v.best, LAB_N), n: contoSano(v.n, 1e7), last: contoSano(v.last, LAB_N) } : { best: 0, n: 0, last: 0 }; };
+// ---- la palestra dei conti (Allenati): gli stessi giri da otto conti, scelti per tema ----
+// I primi due temi pescano tra i conti di tutti (non servono lezioni); gli altri due sono i laboratori dei capitoli, aperti anche da lì.
+// I nomi interni del motore si cercano con un'espressione regolare, mai con una parola tra apici: la versione inglese traduce le stringhe.
+const labDi = re => { const t = GEN.tipi.find(x => x.lab && re.test(x.lab)); return t ? t.lab : null; };
+const PALESTRA = [{ id: 'p_tempo', temi: /^tempo$/ }, { id: 'p_resa', temi: /^(azioni|rischio|obbligazioni|azienda)$/ }, { id: labDi(/^multipli$/) }, { id: labDi(/^flussi$/) }];
+const labTipi = id => { const p = PALESTRA.find(x => x.id === id && x.temi); return GEN.tipi.filter(t => (p ? !t.lab && !!GEN.STAMPI[t.id] && p.temi.test(t.tema) : t.lab === id)); };
+// un giro: tipi diversi tra loro, pescati a caso tra quelli del laboratorio (o del tema)
 function labDomande(id) {
-  const out = [], viste = new Set();
-  K.flShuffle(GEN.tipi.filter(t => t.lab === id)).slice(0, LAB_N).forEach(t => {
+  const out = [], viste = new Set(); let giro = K.flShuffle(labTipi(id)).slice(0, LAB_N);
+  // un tema con pochi tipi: si ripetono con numeri diversi. In ogni caso si va dai conti più facili ai più difficili
+  if (giro.length && giro.length < LAB_N) { const base = giro; giro = Array.from({ length: LAB_N }, (_, k) => base[k % base.length]); }
+  giro.slice().sort((x, y) => x.liv - y.liv).forEach(t => {
     for (let giri = 0; giri < 40; giri++) { const N = GEN.crea(t.id, semeNuovo()); if (!N || viste.has(GEN.impronta(N))) continue; viste.add(GEN.impronta(N)); out.push(Object.assign(GEN.testo(N, LANG, CUR), { tipo: t.id })); break; }
   });
   return out;
 }
-function LabRun({ nav, lab }) {
+function LabRun({ nav, lab, palestra }) {
   useS2();
   const scrollRef = useRef(null), partenza = useRef(labStato(lab).best);
   const [qs, setQs] = useState(() => labDomande(lab));
@@ -3470,10 +3527,10 @@ function LabRun({ nav, lab }) {
     const record = okN > partenza.current, ok = okN >= Math.min(LAB_OK, n);
     const ancora = () => { partenza.current = labStato(lab).best; setQs(labDomande(lab)); setI(0); setOkN(0); setSel(null); setFb(null); setTab('case'); setFine(false); };
     return html`<${Flow} bg=${ok ? MENTA : T_AZ} top=${html`<${TopBar} onClose=${nav.back} title=""/>`}
-      foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${ancora}>Rifai con numeri nuovi<//><div style="text-align:center;margin-top:6px"><button type="button" class="o-link" onClick=${nav.back}>Torna al capitolo</button></div>`}>
+      foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${ancora}>Rifai con numeri nuovi<//><div style="text-align:center;margin-top:6px"><button type="button" class="o-link" onClick=${nav.back}>${palestra ? 'Torna ad Allenati' : 'Torna al capitolo'}</button></div>`}>
       <div class="o-col o-pad" style="align-items:center;text-align:center;padding-top:6px"><${Rally} pose=${ok ? 'festeggia' : 'pensa'} w=${250} alt=""/>
-        <h1 class="o-pop" style="font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.02em;margin-top:-6px">${okN === n ? 'Tutti giusti!' : ok ? 'Laboratorio superato' : 'Laboratorio finito'}</h1>
-        <p class="o-body" style="margin-top:8px;max-width:310px">${okN === n ? 'Nessun errore: questi conti ormai li fai a occhi chiusi.' : ok ? 'I conti del capitolo li sai fare. Se vuoi, riprova per farli tutti giusti: i numeri cambiano ogni volta.' : 'Qualche conto è ancora da sistemare. Rileggi le spiegazioni e riprova: i numeri cambiano, il metodo no.'}${record && partenza.current > 0 ? ` Prima il tuo risultato migliore era ${partenza.current}.` : ''}</p>
+        <h1 class="o-pop" style="font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.02em;margin-top:-6px">${okN === n ? 'Tutti giusti!' : ok ? (palestra ? 'Giro superato' : 'Laboratorio superato') : (palestra ? 'Giro finito' : 'Laboratorio finito')}</h1>
+        <p class="o-body" style="margin-top:8px;max-width:310px">${okN === n ? 'Nessun errore: questi conti ormai li fai a occhi chiusi.' : ok ? (palestra ? 'Questi conti li sai fare. Se vuoi, riprova per farli tutti giusti: i numeri cambiano ogni volta.' : 'I conti del capitolo li sai fare. Se vuoi, riprova per farli tutti giusti: i numeri cambiano ogni volta.') : 'Qualche conto è ancora da sistemare. Rileggi le spiegazioni e riprova: i numeri cambiano, il metodo no.'}${record && partenza.current > 0 ? ` Prima il tuo risultato migliore era ${partenza.current}.` : ''}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:24px">
           <div class="o-col" style="padding:10px 14px;background:${GIALLO};border:2.5px solid ${INK};border-radius:18px;text-align:left"><span style="font-size:13px;font-weight:700">Conti giusti</span><span style="font-size:22px;line-height:26px;font-weight:800">${okN} su ${n}</span></div>
           <div class="o-col" style="padding:10px 14px;background:#fff;border:2.5px solid ${INK};border-radius:18px;text-align:left"><span class="o-s">Punti</span><span style="font-size:22px;line-height:26px;font-weight:800">+${okN * 5} XP</span></div></div>
@@ -3485,12 +3542,525 @@ function LabRun({ nav, lab }) {
     const st = labStato(lab); s2set(s => ({ labs: Object.assign({}, s.labs, { [lab]: { best: Math.max(st.best, okN), n: (st.n || 0) + 1, last: okN, t: Date.now() } }) }));
     setFine(true);
   };
-  const check = () => { if (sel === q.ans) { setOkN(okN + 1); addXp(5); return setFb('ok'); } setFb('ko'); };   // come nella Serie, la spiegazione dopo un errore c'è sempre
+  const check = () => { giocata(sel === q.ans); if (sel === q.ans) { setOkN(okN + 1); addXp(5); return setFb('ok'); } setFb('ko'); };   // come nella Serie, la spiegazione dopo un errore c'è sempre
   const qFb = fb === 'ko' && q.note[sel] ? Object.assign({}, q, { exp: q.note[sel] + '\n\n' + q.exp }) : q;
   const over = fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${qFb} xp=${5} onNext=${next} next=${i < n - 1 ? 'Continua' : 'Vedi il risultato'}/>` : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${qFb} onNext=${next}/>` : null;
   return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${n} i=${i}/>`}
     foot=${html`<div class="o-rowf" style="gap:12px"><${IBtn} lg=${true} icon=${Ico(Calculator, 24, 2.2)} onClick=${nav.openCalc} label="Calcolatrice"/><div class="o-grow"><${Btn} cls="lg" bg=${MENTA} disabled=${sel == null || locked} onClick=${check}>Controlla<//></div></div>`} over=${over}>
     <div class="o-test"><${QuestionBody} key=${i} q=${q} label=${`Conto ${i + 1} di ${n}`} sel=${sel} onSel=${setSel} locked=${locked} tab=${tab} setTab=${setTab}/></div><//>`;
+}
+// =====================================================================================================
+// L'ARENA: i giochi delle Sfide, tutti con le domande del motore (p44_motore.js)
+// =====================================================================================================
+// Niente rete e niente arbitro: tutto sul telefono. Le domande nascono dal motore: sono infinite, la risposta giusta è calcolata
+// e sono uguali in ogni lingua (cambia solo il testo).
+//   · La sfida del giorno: 7 domande uguali per tutti (il seme è la data), un tentativo solo, risultato da condividere.
+//   · Il quizzone: 20 domande, una per ogni tipo; cambia ogni lunedì (il seme è la settimana), un tentativo solo.
+//   · La sfida a distanza: 7 domande da un seme a caso; il seme viaggia in un link (…#gara=…) con il risultato di chi sfida.
+//   · La scalata: 15 domande sempre più difficili, soldi finti, tre aiuti, due campi dove si torna se si cade.
+//   · Contro il tempo: 60 secondi, si risponde con un tocco, ogni errore toglie 3 secondi.
+// Quello che si salva sta in s2.arena (vedi arenaGet). Tutto ciò che si legge da lì, o da un link, si controlla prima di usarlo:
+// i dati salvati possono arrivare da un file ricaricato, il link lo scrive chiunque.
+// ATTENZIONE per la versione inglese (dev/en/compila.mjs traduce le stringhe): i nomi interni qui sono numeri, lettere singole,
+// parole con il trattino basso o espressioni regolari, mai parole italiane tra apici. Una parola tradotta per sbaglio
+// cambierebbe il seme o i filtri, e un telefono inglese non vedrebbe più le stesse domande di uno italiano.
+const ARENA_V = 1;   // cambia quando cambia il modo di scegliere le domande di una gara: due app con numeri diversi non danno la stessa gara dallo stesso seme
+const GIORNO_N = 7, QUIZ_N = 20, LINK_N = 7, TEMPO_S = 60, TEMPO_MULTA = 3, GARA_MS_MAX = 6e5, LINK_TIENI = 24;
+const GIORNO_LIV = [1, 1, 2, 2, 2, 3, 3];   // i livelli delle sette domande, dalla più facile alla più difficile
+const SCALATA = [100, 200, 500, 1000, 2500, 5000, 10000, 20000, 35000, 50000, 100000, 200000, 350000, 600000, 1000000];   // soldi finti
+const SCALATA_CAMPI = [5, 10];   // dopo la quinta e la decima risposta giusta c'è un campo: chi cade torna lì
+const V_REGOLE = 0, V_GIOCO = 1, V_FINE = 2;
+const E_VETTA = 1, E_FERMO = 2, E_CADUTA = 3;
+
+// ---- quello che resta salvato: sempre riletto e rimesso in forma ----
+const aNum = (x, lo, hi) => (typeof x === 'number' && isFinite(x) ? clamp(Math.round(x), lo, hi) : lo);
+const aObj = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+const RE_AGIORNO = /^\d{4}-\d{2}-\d{2}$/, RE_ALINK = /^[mcf][0-9a-z]{1,7}$/;
+// una gara con un tentativo solo: chiave (giorno o lunedì della settimana), risposte date (1 giusta, 0 sbagliata), millisecondi usati
+const aGara = (v, n) => { const o = aObj(v); return { k: typeof o.k === 'string' && RE_AGIORNO.test(o.k) ? o.k : '', r: Array.isArray(o.r) ? o.r.slice(0, n).map(x => (x ? 1 : 0)) : [], ms: aNum(o.ms, 0, 864e5) }; };
+// record e conteggi, ognuno con il suo tetto: g, w = risultato migliore di giorno e quizzone; sc = soldi portati a casa nella scalata, scq = risposte giuste, scv = volte in vetta;
+// tm = contro il tempo; lv, lp, lx = sfide a distanza vinte, perse, pari. Quelli con la n in fondo contano le partite.
+const AREC = { g: GIORNO_N, gn: 1e6, w: QUIZ_N, wn: 1e6, sc: 1e6, scq: 15, scn: 1e6, scv: 1e6, tm: 999, tmn: 1e6, lv: 1e6, lp: 1e6, lx: 1e6 };
+function arenaGet() {
+  const a = aObj(s2get().arena), f = aObj(a.fila), c = aObj(a.rec), l = aObj(a.ln), rec = {}, ln = {};
+  for (const k in AREC) rec[k] = aNum(c[k], 0, AREC[k]);
+  Object.keys(l).filter(id => RE_ALINK.test(id)).slice(-LINK_TIENI).forEach(id => { const x = aObj(l[id]); ln[id] = { ok: aNum(x.ok, 0, LINK_N), ms: aNum(x.ms, 0, 864e5), t: aNum(x.t, 0, 4e12), v: x.v ? 1 : 0, m: x.m ? 1 : 0 }; });   // v: confronto già contato · m: sfida lanciata da me
+  return { g: aGara(a.g, GIORNO_N), w: aGara(a.w, QUIZ_N), fila: { n: aNum(f.n, 0, 1e5), d: typeof f.d === 'string' && RE_AGIORNO.test(f.d) ? f.d : '', best: aNum(f.best, 0, 1e5) }, rec, ln };
+}
+const arenaSet = f => s2set(() => { const a = arenaGet(); return { arena: Object.assign({}, a, f(a)) }; });
+const ieriDi = k => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() - 1); return dayKey(d); };
+const giornoStato = () => { const k = dayKey(), g = arenaGet().g; return g.k === k ? g : { k, r: [], ms: 0 }; };
+const quizStato = () => { const k = weekKey(), w = arenaGet().w; return w.k === k ? w : { k, r: [], ms: 0 }; };
+// giorni di fila con la sfida del giorno fatta: vale se l'ultima è di oggi o di ieri
+function filaGiorni() { const f = arenaGet().fila, oggi = dayKey(); return f.d === oggi || f.d === ieriDi(oggi) ? f.n : 0; }
+// ogni risposta a una domanda del motore conta come studio del giorno (i giorni di fila dell'app), come le domande delle lezioni
+const giocata = ok => { try { K.flActLog('qn'); if (ok) K.flActLog('qok'); } catch (e) { /* niente */ } };
+
+// ---- le domande di una gara: dallo stesso seme escono le stesse domande su ogni telefono, ognuno nella sua lingua ----
+const semeDa = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const garaTesto = N => Object.assign(GEN.testo(N, LANG, CUR), { tipo: N.t });
+const eConto = t => !!GEN.STAMPI[t.id];   // un conto (stampo di calcolo) oppure un fatto
+// livelli: i livelli da pescare, in ordine. cosa: 'm' tutto · 'c' solo conti · 'f' solo fatti. Mai gli stampi dei laboratori: chiedono cose di un capitolo preciso.
+function garaDomande(seme, livelli, cosa) {
+  const R = GEN.caso(seme >>> 0), viste = new Set(), usati = new Set(), out = [];
+  const tutti = GEN.tipi.filter(t => !t.lab && (cosa === 'c' ? eConto(t) : cosa === 'f' ? !eConto(t) : true));
+  livelli.forEach(liv => {
+    for (let giri = 0; giri < 60; giri++) {
+      let rosa = tutti.filter(t => t.liv === liv && !usati.has(t.id)); if (!rosa.length) rosa = tutti.filter(t => t.liv === liv); if (!rosa.length) rosa = tutti;
+      const tipo = rosa[Math.floor(R() * rosa.length)], N = GEN.crea(tipo.id, Math.floor(R() * 4294967296));
+      if (!N || viste.has(GEN.impronta(N))) continue;
+      viste.add(GEN.impronta(N)); usati.add(tipo.id); out.push(N); return;
+    }
+  });
+  return out;
+}
+const giornoDomande = k => garaDomande(semeDa(ARENA_V + '|1|' + k), GIORNO_LIV, 'm');
+// il quizzone: una domanda per ogni tipo (venti, se i tipi sono di più si pescano), dalle facili alle difficili
+function quizDomande(k) {
+  const R = GEN.caso(semeDa(ARENA_V + '|2|' + k)), viste = new Set(), out = [];
+  const tipi = GEN.tipi.filter(t => !t.lab).map(t => ({ t, c: R() })).sort((a, b) => a.c - b.c).slice(0, QUIZ_N).sort((a, b) => a.t.liv - b.t.liv || a.c - b.c);
+  tipi.forEach(x => { for (let giri = 0; giri < 60; giri++) { const N = GEN.crea(x.t.id, Math.floor(R() * 4294967296)); if (!N || viste.has(GEN.impronta(N))) continue; viste.add(GEN.impronta(N)); out.push(N); return; } });
+  return out;
+}
+const linkDomande = (cosa, seme) => garaDomande((seme ^ 0x5bd1e995 ^ ARENA_V) >>> 0, GIORNO_LIV.slice(0, LINK_N), cosa);
+
+// ---- la sfida a distanza viaggia in un link: …/#gara=1m<seme in base 36>.<giuste>.<secondi>.<nome> ----
+// 1 = versione del formato; m, c, f = che domande. Il link lo può scrivere chiunque: passa solo quello che ha esattamente questa forma,
+// i numeri devono stare nei loro limiti e del nome restano lettere, cifre e spazi (16 al massimo). Il nome si mostra sempre come testo semplice.
+const GARA_INV = 'finlearn_gara_invito';
+const RE_GARA = /^#gara=1([mcf])([0-9a-z]{1,7})\.(\d{1,2})\.(\d{1,5})\.([^#?&\/\\\s]{0,144})$/;
+const nomePulito = t => String(t || '').normalize('NFC').replace(/[^\p{L}\p{N} '’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 16).trim();
+function garaLeggi(hash) {
+  const m = RE_GARA.exec(String(hash || '')); if (!m) return null;
+  const seme = parseInt(m[2], 36), ok = +m[3], secs = +m[4]; if (!(seme >= 0 && seme <= 4294967295) || ok > LINK_N || secs > 86400) return null;
+  let nome = ''; try { nome = decodeURIComponent(m[5]); } catch (e) { nome = ''; }
+  return { mix: m[1], seme, ok, secs, nome: nomePulito(nome) };
+}
+const garaId = (mix, seme) => mix + (seme >>> 0).toString(36);
+const casaApp = () => (VECCHIA_CASA ? NUOVA_CASA : location.origin + location.pathname);   // dal vecchio indirizzo su GitHub, che si spegne, si manda quello nuovo
+const garaLink = (mix, seme, ok, secs, nome) => casaApp() + '#gara=1' + garaId(mix, seme) + '.' + ok + '.' + secs + '.' + encodeURIComponent(nomePulito(nome));
+// il link apre l'app: l'invito si mette da parte (si rilegge e si ricontrolla quando serve) e si toglie subito dall'indirizzo
+try { if (garaLeggi(location.hash)) { sessionStorage.setItem(GARA_INV, location.hash); history.replaceState(null, '', location.pathname + location.search); } } catch (e) { /* niente */ }
+function garaInvito() { try { const h = sessionStorage.getItem(GARA_INV); sessionStorage.removeItem(GARA_INV); return h ? garaLeggi(h) : null; } catch (e) { return null; } }
+// chi ha vinto tra due risultati: prima le risposte giuste, a parità il tempo. 1 vince il primo, −1 il secondo, 0 pari
+const garaEsito = (ok1, s1, ok2, s2b) => (ok1 !== ok2 ? (ok1 > ok2 ? 1 : -1) : s1 !== s2b ? (s1 < s2b ? 1 : -1) : 0);
+
+// ---- condividere: il foglio del telefono se c'è, altrimenti si copia il testo ----
+async function condividi(nav, title, text, url) {
+  if (navigator.share) { try { await navigator.share(url ? { title, text, url } : { title, text }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url ? text + '\n' + url : text); nav.toast('Copiato: incollalo dove vuoi'); } catch (e) { nav.toast('Su questo telefono non riesco a copiare'); }
+}
+const dataBreve = k => new Date(k + 'T12:00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'long' });
+const quadriTesto = r => r.map(x => (x ? '🟩' : '🟥')).join('');
+function giornoCondividi(nav) {
+  const g = giornoStato(), ok = g.r.filter(Boolean).length;
+  condividi(nav, 'FinLearn', [`FinLearn · Sfida del giorno, ${dataBreve(g.k)}`, `${ok} su ${GIORNO_N} in ${fmtSpan(g.ms / 1000)}`, quadriTesto(g.r), 'Le stesse sette domande per tutti: provala anche tu.'].join('\n'), casaApp());
+}
+
+// ---- pezzi comuni ----
+// i quadretti di una gara: verde con la spunta, rosa con la croce, bianco se manca. Stanno su una riga (venti su due) e si stringono sugli schermi piccoli
+function Quadri({ r, n, lato = 26 }) {
+  const ok = r.filter(Boolean).length, col = Math.min(n, 10);
+  return html`<div role="img" aria-label=${`Risposte giuste: ${ok} su ${n}`} style=${{ display: 'grid', gridTemplateColumns: `repeat(${col}, minmax(0, ${lato}px))`, gap: 6, maxWidth: '100%' }}>${Array.from({ length: n }, (_, k) => html`<i key=${k} style=${{ aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center',
+    border: `2.5px solid ${INK}`, borderRadius: Math.round(lato / 3.2), background: r[k] === 1 ? MENTA : r[k] === 0 ? ROSA : '#fff' }}>${r[k] === 1 ? PathIco(D_CHECK, Math.round(lato * 0.5), 3.4) : r[k] === 0 ? PathIco(D_X, Math.round(lato * 0.42), 3.4) : null}</i>`)}</div>`;
+}
+// la tessera di un gioco: colore, icona, nome, una riga, e sotto il record
+function Tessera({ bg, icon, title, sub, nota, onClick }) {
+  return html`<button type="button" class="o-tile" style=${{ background: bg }} onClick=${onClick}>
+    <span class="o-ibox" style="width:40px;height:40px;border-radius:13px">${icon}</span>
+    <span class="o-col" style="gap:2px;width:100%"><span style="font-size:17px;line-height:21px;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere">${title}</span><span style="font-size:13px;line-height:17px;font-weight:600">${sub}</span></span>
+    <span style="margin-top:auto;max-width:100%;padding:2px 9px;background:#fff;border:2px solid ${INK};border-radius:999px;font-size:12px;line-height:16px;font-weight:800">${nota}</span></button>`;
+}
+// la schermata delle regole prima di un gioco: Rally, titolo, tre numeri, le regole in due o tre righe
+function RegoleGioco({ nav, bg = T_PESCA, pose = 'sfida', sopra, title, numeri, righe, vai, onVai, nota }) {
+  return html`<${Flow} top=${html`<${TopBar} onClose=${nav.back} title=""/>`}
+    foot=${html`${nota && html`<p class="o-s" style="text-align:center;margin-bottom:10px;font-size:14px;font-weight:700">${nota}</p>`}<${Btn} cls="lg" bg=${PESCA} onClick=${onVai}>${vai}<//>`}>
+    <div class="o-pad" style="position:relative;padding-top:22px;padding-bottom:20px">
+      <${Rally} pose=${pose} w=${196} alt="" style="position:absolute;right:-12px;top:-14px"/>
+      <div class="o-col" style="gap:6px;position:relative;min-height:150px;max-width:205px"><span class="o-lab">${sopra}</span><h1 class="o-big" style="overflow-wrap:anywhere">${title}</h1></div>
+      <div class="o-card s" style="position:relative;padding:6px 18px;margin-top:14px;background:${bg}">
+        ${numeri.map(([x, y], k) => html`<div key=${k} class="o-rowf" style=${{ minHeight: 48, justifyContent: 'space-between', gap: 12, borderBottom: k < numeri.length - 1 ? `2px solid ${INK}` : 0 }}><span style="font-size:15px;font-weight:600">${x}</span><span style="font-size:18px;font-weight:800;text-align:right">${y}</span></div>`)}
+      </div>
+      <div class="o-col" style="gap:14px;margin-top:20px">${righe.map(([I, tx], k) => html`<div key=${k} class="o-rowf" style="gap:14px;align-items:flex-start"><span class="o-ibox" style="width:36px;height:36px;border-radius:11px">${Ico(I, 18, 2.4)}</span><span class="o-t" style="font-size:15px;line-height:21px;font-weight:600;padding-top:7px">${tx}</span></div>`)}</div>
+    </div><//>`;
+}
+// la schermata alla fine di un gioco: Rally, titolo grande, una frase, due riquadri con i numeri, i tasti
+function FineGioco({ nav, bg = PESCA, pose, title, testo, sx, dx, mezzo, sotto, foot }) {
+  return html`<${Flow} bg=${bg} top=${html`<${TopBar} onClose=${nav.back} title=""/>`} foot=${foot}>
+    <div class="o-col o-pad" style="align-items:center;text-align:center;padding-top:6px;padding-bottom:16px"><${Rally} pose=${pose} w=${230} alt=""/>
+      <h1 class="o-pop" style="font-size:38px;line-height:42px;font-weight:800;letter-spacing:-.02em;margin-top:-6px;overflow-wrap:anywhere">${title}</h1>
+      <p class="o-body" style="margin-top:8px;max-width:310px">${testo}</p>
+      ${mezzo && html`<div style="display:flex;justify-content:center;width:100%;margin-top:16px">${mezzo}</div>`}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:20px">
+        <div class="o-col" style="padding:10px 14px;background:${GIALLO};border:2.5px solid ${INK};border-radius:18px;text-align:left"><span style="font-size:13px;font-weight:700">${sx[0]}</span><span style="font-size:22px;line-height:26px;font-weight:800;overflow-wrap:anywhere">${sx[1]}</span></div>
+        <div class="o-col" style="padding:10px 14px;background:#fff;border:2.5px solid ${INK};border-radius:18px;text-align:left"><span class="o-s">${dx[0]}</span><span style="font-size:22px;line-height:26px;font-weight:800;overflow-wrap:anywhere">${dx[1]}</span></div></div>
+      ${sotto || null}
+    </div><//>`;
+}
+const tornaSfide = nav => html`<div style="text-align:center;margin-top:6px"><button type="button" class="o-link" onClick=${nav.back}>Torna alle sfide</button></div>`;
+
+// ---- il cuore di una gara: le domande una dopo l'altra, con la spiegazione dopo ogni risposta e l'orologio che gira solo mentre si pensa ----
+// nuclei: le domande (senza parole: prendono la lingua qui). da, ms0: per riprendere una gara lasciata a metà.
+// onRisposta(giusta, millisecondi in tutto) parte al tocco di «Controlla»: chi la usa salva lì, così chiudere l'app non regala un secondo tentativo.
+function GaraGioco({ nav, nuclei, da = 0, ms0 = 0, xp = 5, onRisposta, onFine }) {
+  const n = nuclei.length, scrollRef = useRef(null), t0 = useRef(Date.now()), tot = useRef(ms0), data = useRef(false);   // data: la risposta a questa domanda è già partita (due tocchi veloci non la contano due volte)
+  const [i, setI] = useState(Math.max(0, Math.min(da, n - 1))), [sel, setSel] = useState(null), [fb, setFb] = useState(null), [tab, setTab] = useState('case'), [, tic] = useState(0);
+  const q = useMemo(() => (nuclei[i] ? garaTesto(nuclei[i]) : null), [i]);
+  useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; t0.current = Date.now(); data.current = false; }, [i]);
+  useEffect(() => { if (fb) return undefined; const h = setInterval(() => tic(x => x + 1), 1000); return () => clearInterval(h); }, [fb, i]);
+  if (!q) return html`<${Flow} top=${html`<${TopBar} onClose=${nav.back} title=""/>`}><p class="o-pad o-body" style="padding-top:20px">Questa sfida non si apre. Torna indietro e riprova.</p><//>`;
+  const locked = !!fb;
+  const check = () => {
+    if (locked || sel == null || data.current) return; data.current = true;
+    const ok = sel === q.ans; tot.current += clamp(Date.now() - t0.current, 0, GARA_MS_MAX);
+    if (ok) addXp(xp); giocata(ok); onRisposta(ok, tot.current); setFb(ok ? 'ok' : 'ko');
+  };
+  const next = () => { if (i < n - 1) { setI(i + 1); setSel(null); setFb(null); setTab('case'); } else onFine(); };
+  const ora = tot.current + (fb ? 0 : clamp(Date.now() - t0.current, 0, GARA_MS_MAX));
+  const over = fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${q} xp=${xp} onNext=${next} next=${i < n - 1 ? 'Continua' : 'Vedi il risultato'}/>` : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(q, sel)} onNext=${next}/>` : null;
+  return html`<${Flow} scrollRef=${scrollRef}
+    top=${html`<${TopBar} onClose=${nav.back} n=${n} i=${i} right=${html`<span class="o-mono" role="timer" aria-label="Tempo usato" style="flex:none;padding:2px 9px;background:${T_PESCA};border:2px solid ${INK};border-radius:999px;font-size:14px;line-height:18px;font-weight:600">${fmtClock(ora / 1000)}</span>`}/>`}
+    foot=${html`<div class="o-rowf" style="gap:12px"><${IBtn} lg=${true} icon=${Ico(Calculator, 24, 2.2)} onClick=${nav.openCalc} label="Calcolatrice"/><div class="o-grow"><${Btn} cls="lg" bg=${PESCA} disabled=${sel == null || locked} onClick=${check}>Controlla<//></div></div>`} over=${over}>
+    <div class="o-duel"><${QuestionBody} key=${i} q=${q} label=${`Domanda ${i + 1} di ${n}`} sel=${sel} onSel=${setSel} locked=${locked} tab=${tab} setTab=${setTab} pose="sfida"/></div><//>`;
+}
+
+// =====================================================================================================
+// LA SFIDA DEL GIORNO
+// =====================================================================================================
+function GiornoRun({ nav }) {
+  useS2();
+  const k = useRef(dayKey()).current, nuclei = useMemo(() => giornoDomande(k), [k]), n = nuclei.length;
+  const salvata = () => { const g = arenaGet().g; return g.k === k ? g : { k, r: [], ms: 0 }; };
+  const da = useRef(salvata().r.length).current, ms0 = useRef(salvata().ms).current;
+  const [fine, setFine] = useState(da >= n);
+  const risposta = (ok, ms) => arenaSet(a => {
+    const g = a.g.k === k ? a.g : { k, r: [], ms: 0 }; if (g.r.length >= n) return {};
+    const r = g.r.concat(ok ? 1 : 0), out = { g: { k, r, ms } };
+    if (r.length >= n) {   // finita: i giorni di fila e il record si aggiornano qui, non alla schermata dopo
+      const f = a.fila, fila = f.d === k ? f.n : f.d === ieriDi(k) ? f.n + 1 : 1, giuste = r.filter(Boolean).length;
+      out.fila = { n: fila, d: k, best: Math.max(f.best, fila) }; out.rec = Object.assign({}, a.rec, { g: Math.max(a.rec.g, giuste), gn: a.rec.gn + 1 });
+    }
+    return out;
+  });
+  if (!fine) return html`<${GaraGioco} nav=${nav} nuclei=${nuclei} da=${da} ms0=${ms0} xp=${10} onRisposta=${risposta} onFine=${() => setFine(true)}/>`;
+  const g = salvata(), ok = g.r.filter(Boolean).length, fila = filaGiorni(), rec = arenaGet().rec;
+  return html`<${FineGioco} nav=${nav} pose=${ok >= 5 ? 'festeggia' : ok >= 3 ? 'occhiolino' : 'pensa'}
+    title=${ok === n ? 'Perfetto!' : ok >= 5 ? 'Bella prova' : ok >= 3 ? 'Ci sei quasi' : 'Giornata storta'}
+    testo=${ok === n ? 'Sette su sette: oggi non ti ha fermato niente. Adesso sfida qualcuno a fare lo stesso.' : ok >= 3 ? 'Il tentativo di oggi è questo. Manda il risultato a chi vuoi e guarda chi fa meglio.' : 'Capita. Le spiegazioni le hai lette: domani ce n\'è una nuova.'}
+    mezzo=${html`<${Quadri} r=${g.r} n=${n} lato=${30}/>`}
+    sx=${['Risposte giuste', `${ok} su ${n}`]} dx=${['Tempo', fmtSpan(g.ms / 1000)]}
+    sotto=${html`<p class="o-s" style="margin-top:14px;color:${INK}">${fila > 1 ? `Sei a ${fila} giorni di fila. ` : ''}${rec.gn > 1 ? `Il tuo record è ${rec.g} su ${n}. ` : ''}Domani ce n'è una nuova.</p>`}
+    foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${() => giornoCondividi(nav)}>${Ico(Share2, 20)} Condividi il risultato<//>${tornaSfide(nav)}`}/>`;
+}
+
+// =====================================================================================================
+// IL QUIZZONE DELLA SETTIMANA
+// =====================================================================================================
+const quizMedaglia = ok => (ok >= 18 ? 3 : ok >= 15 ? 2 : ok >= 12 ? 1 : 0);
+function QuizzoneRun({ nav }) {
+  useS2();
+  const k = useRef(weekKey()).current, nuclei = useMemo(() => quizDomande(k), [k]), n = nuclei.length;
+  const salvata = () => { const w = arenaGet().w; return w.k === k ? w : { k, r: [], ms: 0 }; };
+  const da = useRef(salvata().r.length).current, ms0 = useRef(salvata().ms).current;
+  const [vista, setVista] = useState(da >= n ? V_FINE : V_REGOLE);
+  const risposta = (ok, ms) => arenaSet(a => {
+    const w = a.w.k === k ? a.w : { k, r: [], ms: 0 }; if (w.r.length >= n) return {};
+    const r = w.r.concat(ok ? 1 : 0), out = { w: { k, r, ms } };
+    if (r.length >= n) out.rec = Object.assign({}, a.rec, { w: Math.max(a.rec.w, r.filter(Boolean).length), wn: a.rec.wn + 1 });
+    return out;
+  });
+  if (vista === V_REGOLE) return html`<${RegoleGioco} nav=${nav} pose="insegna" sopra="Sfide" title="Il quizzone"
+    numeri=${[['Domande', n], ['Uno nuovo', 'ogni lunedì'], ['Tentativi', 'uno solo']]}
+    righe=${[[ListChecks, 'Una domanda per ogni tipo: interessi, azioni, rischio, monete, indici, storia.'], [Lightbulb, 'Dopo ogni risposta c\'è la spiegazione.'], [RotateCcw, 'Se esci a metà, riprendi da dove eri.']]}
+    vai=${da > 0 ? `Riprendi dalla domanda ${da + 1}` : 'Comincia il quizzone'} onVai=${() => setVista(V_GIOCO)} nota="Servono circa dieci minuti."/>`;
+  if (vista === V_GIOCO) return html`<${GaraGioco} nav=${nav} nuclei=${nuclei} da=${da} ms0=${ms0} xp=${5} onRisposta=${risposta} onFine=${() => setVista(V_FINE)}/>`;
+  const w = salvata(), ok = w.r.filter(Boolean).length, med = quizMedaglia(ok);
+  const condiv = () => condividi(nav, 'FinLearn', ['FinLearn · Il quizzone della settimana', `${ok} su ${n} in ${fmtSpan(w.ms / 1000)}`, 'Venti domande su soldi e mercati, uguali per tutti fino a domenica: provalo anche tu.'].join('\n'), casaApp());
+  return html`<${FineGioco} nav=${nav} bg=${LILLA} pose=${med >= 2 ? 'festa-grad' : med === 1 ? 'festeggia' : 'pensa'}
+    title=${`${ok} su ${n}`}
+    testo=${med === 3 ? 'Medaglia d\'oro: di queste venti domande non te ne sfugge quasi nessuna.' : med === 2 ? 'Medaglia d\'argento: le basi ci sono tutte, mancano pochi dettagli.' : med === 1 ? 'Medaglia di bronzo: più della metà è tua. Il resto è nelle spiegazioni che hai letto.' : 'Niente medaglia, stavolta. Lunedì ne arriva uno nuovo: intanto la palestra dei conti è aperta.'}
+    mezzo=${html`<${Quadri} r=${w.r} n=${n} lato=${22}/>`}
+    sx=${['Medaglia', med === 3 ? 'Oro' : med === 2 ? 'Argento' : med === 1 ? 'Bronzo' : 'Nessuna']} dx=${['Tempo', fmtSpan(w.ms / 1000)]}
+    sotto=${html`<p class="o-s" style="margin-top:14px;color:${INK}">Oro da 18 giuste, argento da 15, bronzo da 12. Lunedì ne arriva uno nuovo.</p>`}
+    foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${condiv}>${Ico(Share2, 20)} Condividi il risultato<//>${tornaSfide(nav)}`}/>`;
+}
+
+// =====================================================================================================
+// LA SFIDA A DISTANZA: un link, le stesse domande, ognuno quando può
+// =====================================================================================================
+// Chi lancia la sfida gioca per primo; il link porta il seme e il suo risultato. Chi lo apre gioca le stesse domande e vede chi ha vinto.
+// Poi può rimandare il proprio risultato: a chi ha lanciato la sfida il link apre direttamente il confronto.
+// Il risultato dentro il link lo dichiara chi lo manda: è un gioco tra amici, nessuno lo certifica.
+const LINK_COSA = [['m', 'Miste', 'Conti, monete, indici, storia'], ['c', 'Solo conti', 'Interessi, rendimenti, percentuali'], ['f', 'Solo cultura', 'Monete, indici, persone e fatti']];
+function LinkRun({ nav, invito }) {
+  useS2();
+  const [inv, setInv] = useState(invito && typeof invito === 'object' ? invito : null);
+  const [mix, setMix] = useState(inv ? inv.mix : 'm'), [seme, setSeme] = useState(inv ? inv.seme : null);
+  const id = seme != null ? garaId(mix, seme) : null, mia = id ? arenaGet().ln[id] : null;
+  const [vista, setVista] = useState(inv && mia ? V_FINE : V_REGOLE);
+  const nuclei = useMemo(() => (seme != null ? linkDomande(mix, seme) : []), [mix, seme]), n = nuclei.length;
+  const giuste = useRef(0), risposte = useRef(0), mioNome = nomePulito(userName());
+  // chi ha mandato il link: il suo nome, oppure un giro di parole che va bene per chiunque (Lui: a inizio frase)
+  const lui = inv ? (inv.nome || 'chi ti ha sfidato') : '', Lui = lui.charAt(0).toUpperCase() + lui.slice(1);
+  const eMio = x => !!inv && !!x.m && inv.ok === x.ok && inv.secs === Math.round(x.ms / 1000) && inv.nome === mioNome;   // il link aperto è quello che ho mandato io
+  // il risultato si salva una volta; il confronto con chi ha mandato il link si conta una volta sola per sfida (v), anche se il link si riapre
+  const conta = (ok, ms) => arenaSet(a => {
+    const x = a.ln[id] || { ok, ms, t: Date.now(), v: 0, m: inv ? 0 : 1 }, vale = !!inv && !eMio(x), out = { ln: Object.assign({}, a.ln, { [id]: Object.assign({}, x, vale ? { v: 1 } : {}) }) };
+    if (vale && !x.v) { const e = garaEsito(x.ok, Math.round(x.ms / 1000), inv.ok, inv.secs); out.rec = Object.assign({}, a.rec, e > 0 ? { lv: a.rec.lv + 1 } : e < 0 ? { lp: a.rec.lp + 1 } : { lx: a.rec.lx + 1 }); }
+    return out;
+  });
+  useEffect(() => { if (vista === V_FINE && inv && mia && !mia.v && !eMio(mia)) conta(mia.ok, mia.ms); }, [vista]);
+  const risposta = (ok, ms) => { if (ok) giuste.current++; risposte.current++; if (risposte.current >= n) conta(giuste.current, ms); };
+  const parti = () => { giuste.current = 0; risposte.current = 0; if (!inv) setSeme(semeNuovo()); setVista(V_GIOCO); };
+  const nuova = () => { setInv(null); setSeme(null); setVista(V_REGOLE); };
+  // le sfide già giocate restano qui: il link si può rimandare anche dopo aver chiuso
+  const ar = arenaGet(), passate = Object.keys(ar.ln).map(x => Object.assign({ id: x }, ar.ln[x])).sort((x, y) => y.t - x.t).slice(0, 4);
+  const riapri = x => { setInv(null); setMix(x.id.charAt(0)); setSeme(parseInt(x.id.slice(1), 36)); setVista(V_FINE); };
+
+  if (vista === V_REGOLE && inv) return html`<${RegoleGioco} nav=${nav} sopra="Sfida a distanza" title=${inv.nome ? `${inv.nome} ti sfida` : 'Ti hanno lanciato una sfida'}
+    numeri=${[['Domande', LINK_N], ['Tipo', (LINK_COSA.find(x => x[0] === inv.mix) || LINK_COSA[0])[1]], ['Da battere', `${inv.ok} su ${LINK_N} in ${fmtSpan(inv.secs)}`]]}
+    righe=${[[Repeat, `Sono le stesse domande che ha fatto ${lui}: ognuno le legge nella lingua della sua app.`], [Timer, 'A parità di risposte giuste vince chi ci ha messo meno. Il tempo gira solo mentre pensi, non mentre leggi le spiegazioni.']]}
+    vai="Accetta la sfida" onVai=${parti}/>`;
+  if (vista === V_REGOLE) return html`<${Flow} top=${html`<${TopBar} onClose=${nav.back} title=""/>`} foot=${html`<${Btn} cls="lg" bg=${PESCA} onClick=${parti}>Comincia<//>`}>
+    <div class="o-pad" style="position:relative;padding-top:22px;padding-bottom:20px">
+      <${Rally} pose="telefono" w=${196} alt="" style="position:absolute;right:-12px;top:-14px"/>
+      <div class="o-col" style="gap:6px;position:relative;min-height:150px;max-width:205px"><span class="o-lab">Sfide</span><h1 class="o-big">Sfida a distanza</h1></div>
+      <p class="o-body" style="position:relative;margin-top:10px">Fai ${LINK_N} domande. Poi mandi il link a chi vuoi: gioca le stesse domande quando può, nella lingua della sua app, e scoprite chi ha vinto.</p>
+      <h2 class="o-h2" style="margin-top:20px;margin-bottom:10px">Che domande vuoi?</h2>
+      <div class="o-col" role="radiogroup" style="gap:10px">${LINK_COSA.map(([c, t, s]) => html`<button key=${c} type="button" role="radio" aria-checked=${mix === c ? 'true' : 'false'} onClick=${() => setMix(c)} class="o-rowf"
+        style=${{ gap: 12, minHeight: 62, padding: '8px 14px', border: `2.5px solid ${INK}`, borderRadius: 18, background: mix === c ? T_PESCA : '#fff', boxShadow: mix === c ? `3px 3px 0 ${INK}` : 'none' }}>
+        <span style=${{ width: 22, height: 22, flex: 'none', border: `2.5px solid ${INK}`, borderRadius: '50%', background: mix === c ? INK : '#fff', boxShadow: mix === c ? 'inset 0 0 0 3px #fff' : 'none' }}></span>
+        <span class="o-grow o-col" style="gap:1px"><span class="o-t">${t}</span><span class="o-s">${s}</span></span></button>`)}</div>
+      ${passate.length > 0 && html`<h2 class="o-h2" style="margin-top:24px;margin-bottom:2px">Le tue ultime sfide</h2>
+        ${ar.rec.lv + ar.rec.lp + ar.rec.lx > 0 && html`<p class="o-s">Vinte ${ar.rec.lv}, perse ${ar.rec.lp}, pari ${ar.rec.lx}.</p>`}
+        ${passate.map((x, k) => html`<${Row} key=${x.id} icon=${Ico(Send, 20)} title=${`${x.ok} su ${LINK_N} in ${fmtSpan(Math.round(x.ms / 1000))}`} sub=${`${(LINK_COSA.find(y => y[0] === x.id.charAt(0)) || LINK_COSA[0])[1]}, ${dataBreve(dayKey(new Date(x.t)))}: rimanda il link`} chev=${true} last=${k === passate.length - 1} onClick=${() => riapri(x)}/>`)}`}
+    </div><//>`;
+  if (vista === V_GIOCO) return html`<${GaraGioco} key=${id} nav=${nav} nuclei=${nuclei} xp=${5} onRisposta=${risposta} onFine=${() => setVista(V_FINE)}/>`;
+  const io = mia || { ok: 0, ms: 0 }, secs = Math.round(io.ms / 1000);
+  const manda = (text) => condividi(nav, 'FinLearn', text, garaLink(mix, seme, io.ok, secs, mioNome));
+  // senza invito, oppure il link aperto è proprio il mio: la sfida è pronta da mandare
+  if (!inv || eMio(io)) return html`<${FineGioco} nav=${nav} pose="telefono" title="Sfida pronta"
+    testo=${`Hai fatto ${io.ok} su ${LINK_N} in ${fmtSpan(secs)}. Adesso manda il link: chi lo apre gioca le stesse domande e prova a batterti.`}
+    sx=${['Risposte giuste', `${io.ok} su ${LINK_N}`]} dx=${['Tempo', fmtSpan(secs)]}
+    sotto=${html`<p class="o-s" style="margin-top:14px;color:${INK}">${mioNome ? `Nel link ci sono il tuo nome (${mioNome}) e il tuo risultato, nient'altro.` : 'Nel link c\'è il tuo risultato, nient\'altro.'}</p>`}
+    foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${() => manda(`Ti sfido su FinLearn: ${LINK_N} domande, le stesse che ho fatto io. Ho fatto ${io.ok} su ${LINK_N} in ${fmtSpan(secs)}: riesci a battermi?`)}>${Ico(Send, 20)} Manda la sfida<//>
+      <div style="text-align:center;margin-top:6px"><button type="button" class="o-link" onClick=${nuova}>Fanne un'altra</button></div>`}/>`;
+  const e = garaEsito(io.ok, secs, inv.ok, inv.secs);
+  return html`<${FineGioco} nav=${nav} pose=${e > 0 ? 'festeggia' : e === 0 ? 'occhiolino' : 'triste'} title=${e > 0 ? 'Hai vinto!' : e === 0 ? 'Pareggio' : 'Stavolta no'}
+    testo=${e > 0 ? (io.ok === inv.ok ? 'Stesse risposte giuste, ma tu ci hai messo meno. Adesso tocca a te mandare il risultato.' : `Più risposte giuste di ${lui}. Faglielo sapere.`) : e === 0 ? 'Stesse risposte giuste e stesso tempo: serve un\'altra sfida per decidere.' : (io.ok === inv.ok ? `Stesse risposte giuste, ma ${lui} ci ha messo meno.` : `${Lui} ne ha fatte di più. Le spiegazioni le hai lette: alla prossima va meglio.`)}
+    sx=${['Tu', `${io.ok} su ${LINK_N} · ${fmtSpan(secs)}`]} dx=${[Lui, `${inv.ok} su ${LINK_N} · ${fmtSpan(inv.secs)}`]}
+    foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${() => manda(`Ho giocato la tua sfida su FinLearn: ${io.ok} su ${LINK_N} in ${fmtSpan(secs)}. Apri il link per vedere chi ha vinto.`)}>${Ico(Send, 20)} Manda il tuo risultato<//>
+      <div style="text-align:center;margin-top:6px"><button type="button" class="o-link" onClick=${nuova}>Lancia tu una sfida nuova</button></div>`}/>`;
+}
+
+// =====================================================================================================
+// LA SCALATA: quindici domande, un milione finto, tre aiuti
+// =====================================================================================================
+// Le prime cinque sono facili, poi medie, poi difficili. Chi ha già fatto un laboratorio di calcolo trova ogni tanto anche quei conti.
+// Chi sbaglia torna all'ultimo campo (dopo la quinta e la decima); ci si può fermare prima di rispondere e tenere quello che si ha.
+// I tre aiuti, una volta sola ciascuno: «via una trappola» toglie una risposta sbagliata e dice perché lo era; «cambia domanda»;
+// «copertura» si accende prima di rispondere e, se la risposta è sbagliata, ne lascia dare un'altra (si consuma comunque).
+const labFatto = id => labStato(id).n > 0;
+function scalataDomanda(passo, viste, ultimo) {
+  const liv = passo < 5 ? 1 : passo < 10 ? 2 : 3, base = GEN.tipi.filter(t => t.liv === liv && t.id !== ultimo), lab = base.filter(t => t.lab && labFatto(t.lab)), senza = base.filter(t => !t.lab);
+  for (let giri = 0; giri < 80; giri++) {
+    const rosa = lab.length && Math.random() < 0.35 ? lab : senza, tipo = rosa[Math.floor(Math.random() * rosa.length)], N = GEN.crea(tipo.id, semeNuovo());
+    if (!N || viste.has(GEN.impronta(N))) continue;
+    viste.add(GEN.impronta(N)); return garaTesto(N);
+  }
+  viste.clear(); return scalataDomanda(passo, viste, null);
+}
+const scalataSicuro = i => (i >= SCALATA_CAMPI[1] ? SCALATA[SCALATA_CAMPI[1] - 1] : i >= SCALATA_CAMPI[0] ? SCALATA[SCALATA_CAMPI[0] - 1] : 0);   // quello che resta a chi cade alla domanda i (da 0)
+// il sentiero: quindici tacche, più alte quelle dei due campi e della vetta
+function Sentiero({ i }) {
+  return html`<div class="o-grow" role="img" aria-label=${`Domanda ${Math.min(i + 1, SCALATA.length)} di ${SCALATA.length}`} style=${{ display: 'grid', gridTemplateColumns: `repeat(${SCALATA.length}, minmax(0, 1fr))`, gap: 3, alignItems: 'center' }}>
+    ${SCALATA.map((_, k) => { const campo = SCALATA_CAMPI.indexOf(k + 1) >= 0 || k === SCALATA.length - 1;
+      return html`<i key=${k} style=${{ height: campo ? 18 : 10, border: `2px solid ${INK}`, borderRadius: campo ? 6 : 99, background: k < i ? INK : k === i ? GIALLO : '#fff' }}></i>`; })}</div>`;
+}
+// le risposte di un gioco: come nelle lezioni, ma alcune possono essere state tolte
+function OpzioniGioco({ q, sel, onSel, locked, fermo, tolte }) {
+  const rich = q.options.some(o => /\\\(|\*\*|\$\$/.test(o)), big = q.options.every(o => String(o).length <= 14);
+  return html`<div class="o-col" style="gap:10px">${q.options.map((o, k) => { const via = tolte.indexOf(k) >= 0;
+    return html`<${Opt} key=${k} letter=${L3[k]} text=${o} rich=${rich} big=${big} lang=${q.lang} state=${via ? 'dim' : optState(q, k, sel, locked)} note=${via ? 'Tolta' : optNote(q, k, sel, locked)} disabled=${locked || fermo || via} onClick=${() => onSel(k)}/>`; })}</div>`;
+}
+function ScalataRun({ nav }) {
+  useS2();
+  const viste = useRef(new Set()), scrollRef = useRef(null), prima = useRef(arenaGet().rec.sc);
+  const [vista, setVista] = useState(V_REGOLE), [i, setI] = useState(0), [q, setQ] = useState(null), [sel, setSel] = useState(null), [fb, setFb] = useState(null);
+  const [aiuti, setAiuti] = useState({ t: true, c: true, k: true });   // trappola, cambio, copertura: quelli ancora da usare
+  const [tolte, setTolte] = useState([]), [detto, setDetto] = useState(null), [coperta, setCoperta] = useState(false), [salvo, setSalvo] = useState(null), [chiedi, setChiedi] = useState(false), [fine, setFine] = useState(null);
+  useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; }, [i, q]);
+  const rec = arenaGet().rec;
+  const parti = () => { viste.current.clear(); prima.current = arenaGet().rec.sc; setI(0); setQ(scalataDomanda(0, viste.current, null)); setSel(null); setFb(null); setAiuti({ t: true, c: true, k: true }); setTolte([]); setDetto(null); setCoperta(false); setSalvo(null); setChiedi(false); setFine(null); setVista(V_GIOCO); };
+  const chiudi = (esito, premio, giuste) => {
+    arenaSet(a => ({ rec: Object.assign({}, a.rec, { sc: Math.max(a.rec.sc, premio), scq: Math.max(a.rec.scq, giuste), scn: a.rec.scn + 1, scv: a.rec.scv + (esito === E_VETTA ? 1 : 0) }) }));
+    if (esito === E_VETTA) addXp(50);
+    setChiedi(false); setFine({ esito, premio, giuste }); setVista(V_FINE);
+  };
+  if (vista === V_REGOLE) return html`<${RegoleGioco} nav=${nav} bg=${T_GIALLO} pose="indica" sopra="Sfide" title="La scalata"
+    numeri=${[['Domande', SCALATA.length], ['In vetta', eur0(SCALATA[SCALATA.length - 1])], ['Il tuo record', rec.scn ? eur0(rec.sc) : 'Ancora nessuno']]}
+    righe=${[[Tent, `Ogni risposta giusta vale di più. Dopo la quinta e la decima c'è un campo: se sbagli torni lì.`], [Flag, 'Prima di rispondere puoi fermarti e tenere quello che hai.'], [Shield, 'Tre aiuti, una volta sola: togli una risposta sbagliata, cambi domanda, oppure ti copri (se sbagli hai un\'altra risposta).']]}
+    vai="Comincia la scalata" onVai=${parti} nota="I soldi sono finti: qui si porta a casa solo quello che si impara."/>`;
+  if (vista === V_FINE && fine) {
+    const record = fine.premio > prima.current, sicuro = scalataSicuro(fine.giuste), inTasca = fine.giuste > 0 ? SCALATA[fine.giuste - 1] : 0;
+    return html`<${FineGioco} nav=${nav} bg=${fine.esito === E_VETTA ? GIALLO : PESCA} pose=${fine.esito === E_VETTA ? 're' : fine.esito === E_FERMO ? 'occhiolino' : 'triste'}
+      title=${fine.esito === E_VETTA ? 'Sei in vetta!' : fine.esito === E_FERMO ? 'Bottino al sicuro' : 'Scivolone'}
+      testo=${fine.esito === E_VETTA ? 'Quindici risposte giuste una dopo l\'altra. Da quassù si vede tutto il mercato.'
+        : fine.esito === E_FERMO ? `Hai messo al sicuro ${eur0(fine.premio)} dopo ${fine.giuste === 1 ? 'una risposta giusta' : `${fine.giuste} risposte giuste`}. Fermarsi quando il rischio non vale il premio è una scelta, non una resa.`
+        : fine.giuste === 0 ? 'Alla prima domanda. Hai letto la spiegazione: si riparte da lì.'
+        : inTasca > sicuro ? `Alla domanda ${fine.giuste + 1}. Avevi ${eur0(inTasca)}: fermandoti prima li avresti tenuti, così torni ${sicuro ? `al campo con ${eur0(sicuro)}` : 'a mani vuote'}.`
+        : `Alla domanda ${fine.giuste + 1}, appena dopo il campo: quello che avevi è rimasto al sicuro.`}
+      sx=${['Porti a casa', eur0(fine.premio)]} dx=${['Risposte giuste', fine.giuste]}
+      sotto=${html`<p class="o-s" style="margin-top:14px;color:${INK}">${record && prima.current > 0 ? `Nuovo record: prima era ${eur0(prima.current)}.` : record ? 'È il tuo primo record: da adesso è la cifra da battere.' : `Il tuo record resta ${eur0(arenaGet().rec.sc)}.`} I soldi sono finti.</p>`}
+      foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${parti}>Riprova la scalata<//>${tornaSfide(nav)}`}/>`;
+  }
+  if (!q) return null;
+  // locked: la risposta è data e si vede qual era quella giusta. fermo: c'è un foglio aperto, non si tocca niente ma la giusta resta coperta
+  const locked = !!fb, fermo = !!salvo || chiedi, inTasca = i > 0 ? SCALATA[i - 1] : 0, sicuro = scalataSicuro(i);
+  const sbagliate = q.options.map((_, k) => k).filter(k => k !== q.ans && tolte.indexOf(k) < 0);
+  const next = () => {
+    if (i >= SCALATA.length - 1) return chiudi(E_VETTA, SCALATA[SCALATA.length - 1], SCALATA.length);
+    const k = i + 1; setI(k); setQ(scalataDomanda(k, viste.current, q.tipo)); setSel(null); setFb(null); setTolte([]); setDetto(null); setCoperta(false);
+  };
+  const check = () => {
+    if (locked || fermo || sel == null) return;
+    const ok = sel === q.ans; giocata(ok);
+    if (ok) { addXp(5); return setFb('ok'); }
+    if (coperta) { setCoperta(false); setTolte(t => t.concat(sel)); setSalvo({ k: sel, nota: q.note[sel] || null }); return; }
+    setFb('ko');
+  };
+  const esci = () => { if (fb === 'ok') return chiudi(E_FERMO, SCALATA[i], i + 1); if (fb === 'ko') return chiudi(E_CADUTA, sicuro, i); if (i > 0) return setChiedi(true); nav.back(); };
+  const trappola = () => { if (!aiuti.t || locked || fermo || sbagliate.length < 2) return; const con = sbagliate.filter(k => q.note[k]), rosa = con.length ? con : sbagliate, k = rosa[Math.floor(Math.random() * rosa.length)];
+    setTolte(t => t.concat(k)); setDetto({ k, nota: q.note[k] || null }); if (sel === k) setSel(null); setAiuti(a => Object.assign({}, a, { t: false })); };
+  const cambio = () => { if (!aiuti.c || locked || fermo) return; setQ(scalataDomanda(i, viste.current, q.tipo)); setSel(null); setTolte([]); setDetto(null); setAiuti(a => Object.assign({}, a, { c: false })); };
+  const copri = () => { if (!aiuti.k || locked || fermo) return; setCoperta(true); setAiuti(a => Object.assign({}, a, { k: false })); };
+  const aiuto = (I, nome, ancora, fuori, onClick) => html`<button type="button" class="o-chip" disabled=${!ancora || fuori || locked || fermo} onClick=${onClick}
+    style=${{ gap: 6, height: 40, padding: '0 12px', background: ancora ? '#fff' : T_GR, borderColor: ancora ? INK : DIM, color: ancora ? INK : DIMT, textDecoration: ancora ? 'none' : 'line-through', opacity: ancora && fuori ? 0.5 : 1 }}>${Ico(I, 16, 2.4)}${nome}</button>`;
+  const corta = q.q.length <= 90 && q.q.indexOf('\n') < 0 && !/\\\(|\$\$/.test(q.q);
+  const over = fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${q} xp=${5} onNext=${next} next=${i < SCALATA.length - 1 ? 'Continua' : 'Guarda dalla vetta'}/>`
+    : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(q, sel)} onNext=${() => chiudi(E_CADUTA, sicuro, i)}/>`
+    : salvo ? html`<${BSheet} dim=${false} bg=${GIALLO} label="La copertura ha funzionato"><h2 style="font-size:28px;line-height:34px;font-weight:800;letter-spacing:-.02em">La copertura ha funzionato</h2>
+        <p class="o-body" style="margin-top:6px">La ${L3[salvo.k]} era sbagliata. ${salvo.nota || ''}</p><p class="o-body" style="margin-top:6px;font-weight:700">Hai un'altra risposta: scegli tra quelle rimaste.</p>
+        <div style="margin-top:14px"><${Btn} cls="lg" bg="#fff" onClick=${() => { setSalvo(null); setSel(null); }}>Riprovo<//></div><//>`
+    : chiedi ? html`<${BSheet} onClose=${() => setChiedi(false)} label="Ti fermi qui?"><h2 class="o-big">Ti fermi qui?</h2>
+        <p class="o-body o-mut" style="margin-top:6px">Porti a casa ${eur0(inTasca)} (finti). ${sicuro === inTasca ? 'Sei al campo: se vai avanti e sbagli questa, li tieni lo stesso.' : sicuro ? `Se vai avanti e sbagli, torni al campo, a ${eur0(sicuro)}.` : 'Se vai avanti e sbagli, non ti resta niente.'}</p>
+        <div class="o-col" style="gap:10px;margin-top:16px"><${Btn} cls="lg" bg=${PESCA} onClick=${() => chiudi(E_FERMO, inTasca, i)}>Mi fermo con ${eur0(inTasca)}<//>
+          <button type="button" class="o-btn lg flat" style="background:#fff" onClick=${() => setChiedi(false)}>Vado avanti</button></div><//>` : null;
+  return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${esci} mid=${html`<${Sentiero} i=${i}/>`}/>`}
+    foot=${html`<div class="o-rowf" style="gap:12px"><${IBtn} lg=${true} icon=${Ico(Calculator, 24, 2.2)} onClick=${nav.openCalc} label="Calcolatrice"/><div class="o-grow"><${Btn} cls="lg" bg=${GIALLO} disabled=${sel == null || locked || fermo} onClick=${check}>Controlla<//></div></div>`} over=${over}>
+    <div class="o-pad" style="padding-top:14px;padding-bottom:20px">
+      <div class="o-rowf" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="o-lab">Domanda ${i + 1} di ${SCALATA.length}</span><${Pill} bg=${GIALLO} rot=${2}>Vale ${eur0(SCALATA[i])}<//></div>
+      <div style="margin-top:12px">${corta ? html`<h1 class="o-q" lang=${q.lang}>${q.q}</h1>` : html`<${Rich} text=${q.q} cls="q" lang=${q.lang}/>`}</div>
+      <div style="margin-top:16px"><${OpzioniGioco} q=${q} sel=${sel} onSel=${setSel} locked=${locked} fermo=${fermo} tolte=${tolte}/></div>
+      ${detto && html`<p class="o-note o-fade" style="margin-top:12px">Tolta la ${L3[detto.k]}. ${detto.nota || 'Non è quella giusta.'}</p>`}
+      ${coperta && html`<p class="o-note o-fade" role="status" style="margin-top:12px;background:${T_GIALLO}">Copertura attiva: se sbagli hai un'altra risposta. Vale solo per questa domanda e si consuma anche se non serve, come un'assicurazione.</p>`}
+      <div class="o-rowf" style="gap:8px;flex-wrap:wrap;margin-top:16px">
+        ${aiuto(Eraser, 'Via una trappola', aiuti.t, sbagliate.length < 2, trappola)}${aiuto(Shuffle, 'Cambia domanda', aiuti.c, false, cambio)}${aiuto(Shield, 'Copertura', aiuti.k, false, copri)}</div>
+      <p class="o-s" style="margin-top:12px">${i === 0 ? 'Il primo campo è dopo la quinta risposta giusta.' : sicuro && sicuro === inTasca ? `Sei al campo con ${eur0(inTasca)}: se sbagli questa li tieni.` : sicuro ? `Hai ${eur0(inTasca)}. Se sbagli torni al campo, a ${eur0(sicuro)}.` : `Hai ${eur0(inTasca)}. Se sbagli non ti resta niente: il primo campo è dopo la quinta.`}</p>
+      ${i > 0 && inTasca > sicuro && html`<div style="text-align:center;margin-top:2px"><button type="button" class="o-link" disabled=${locked || fermo} onClick=${() => setChiedi(true)}>Mi fermo qui con ${eur0(inTasca)}</button></div>`}
+    </div><//>`;
+}
+
+// =====================================================================================================
+// CONTRO IL TEMPO: sessanta secondi, un tocco per risposta
+// =====================================================================================================
+// Domande corte: i fatti (monete, indici, persone, date) e i tre conti che si fanno a mente. Niente «Controlla»: il tocco è la risposta.
+// Ogni errore toglie tre secondi, così tirare a caso non conviene. Gli errori si rivedono alla fine, con la spiegazione.
+const TEMPO_CONTI = /^(variazione|dividendo|margine)$/;
+function tempoDomanda(viste, ultimo) {
+  const rosa = GEN.tipi.filter(t => !t.lab && t.id !== ultimo && (!eConto(t) || TEMPO_CONTI.test(t.id)));
+  for (let giri = 0; giri < 80; giri++) { const tipo = rosa[Math.floor(Math.random() * rosa.length)], N = GEN.crea(tipo.id, semeNuovo()); if (!N || viste.has(GEN.impronta(N))) continue; viste.add(GEN.impronta(N)); return garaTesto(N); }
+  viste.clear(); return tempoDomanda(viste, null);
+}
+function ErroreVisto({ x }) {
+  const [open, setOpen] = useState(false);
+  return html`<div class="o-card s o-col" style="gap:8px;padding:14px 16px;text-align:left;box-shadow:none">
+    <${Rich} text=${x.q.q} cls="sm" lang=${x.q.lang} style=${{ fontWeight: 700 }}/>
+    <div class="o-col" style="gap:4px"><span class="o-rowf" style="gap:8px;font-size:14px;line-height:19px;font-weight:700"><span style="flex:none;display:flex">${PathIco(D_X, 14, 3.4)}</span><span style="text-decoration:line-through">${x.q.options[x.sel]}</span></span>
+      <span class="o-rowf" style="gap:8px;font-size:15px;line-height:20px;font-weight:800"><span style="flex:none;display:flex;background:${MENTA};border-radius:50%;padding:2px">${PathIco(D_CHECK, 12, 3.6)}</span><span>${x.q.options[x.q.ans]}</span></span></div>
+    ${open ? html`<div style="padding:10px 12px;background:${T_BG};border-radius:12px"><${Rich} text=${x.q.exp} cls="sm" lang=${x.q.lang}/></div>` : html`<button type="button" class="o-link" style="padding:4px 0;align-self:flex-start" onClick=${() => setOpen(true)}>Perché?</button>`}
+  </div>`;
+}
+function TempoRun({ nav }) {
+  useS2();
+  const viste = useRef(new Set()), fineA = useRef(0), fermoA = useRef(null), sbagli = useRef([]), blocco = useRef(false), finito = useRef(false), giuste = useRef(0), dopo = useRef(null), prima = useRef(arenaGet().rec.tm);
+  const [vista, setVista] = useState(V_REGOLE), [q, setQ] = useState(null), [okN, setOkN] = useState(0), [colpo, setColpo] = useState(null), [resta, setResta] = useState(TEMPO_S * 1000);
+  const rec = arenaGet().rec;
+  const finisci = () => {
+    if (finito.current) return; finito.current = true; clearTimeout(dopo.current);
+    arenaSet(a => ({ rec: Object.assign({}, a.rec, { tm: Math.max(a.rec.tm, giuste.current), tmn: a.rec.tmn + 1 }) }));
+    setColpo(null); setVista(V_FINE);
+  };
+  useEffect(() => {
+    if (vista !== V_GIOCO) return undefined;
+    const h = setInterval(() => { if (fermoA.current != null) return; const r = fineA.current - Date.now(); setResta(Math.max(0, r)); if (r <= 0) finisci(); }, 100);
+    // app in secondo piano: il tempo si ferma e riparte al ritorno
+    const vis = () => { if (document.hidden) { if (fermoA.current == null) fermoA.current = fineA.current - Date.now(); } else if (fermoA.current != null) { fineA.current = Date.now() + fermoA.current; fermoA.current = null; } };
+    document.addEventListener('visibilitychange', vis);
+    return () => { clearInterval(h); document.removeEventListener('visibilitychange', vis); };
+  }, [vista]);
+  useEffect(() => () => clearTimeout(dopo.current), []);
+  const parti = () => { viste.current.clear(); sbagli.current = []; giuste.current = 0; blocco.current = false; finito.current = false; fermoA.current = null; prima.current = arenaGet().rec.tm;
+    setOkN(0); setColpo(null); setResta(TEMPO_S * 1000); setQ(tempoDomanda(viste.current, null)); fineA.current = Date.now() + TEMPO_S * 1000; setVista(V_GIOCO); };
+  const tocco = k => {
+    if (blocco.current || finito.current || !q) return; blocco.current = true;
+    const ok = k === q.ans; giocata(ok); setColpo({ k, ok });
+    if (ok) { giuste.current++; setOkN(giuste.current); addXp(2); } else { fineA.current -= TEMPO_MULTA * 1000; sbagli.current.push({ q, sel: k }); }
+    dopo.current = setTimeout(() => { if (finito.current) return; blocco.current = false; setColpo(null); setQ(tempoDomanda(viste.current, q.tipo)); }, ok ? 240 : 700);
+  };
+  if (vista === V_REGOLE) return html`<${RegoleGioco} nav=${nav} bg=${T_AZ} pose="sfida" sopra="Sfide" title="Contro il tempo"
+    numeri=${[['Tempo', `${TEMPO_S} secondi`], ['Ogni errore', `−${TEMPO_MULTA} secondi`], ['Il tuo record', rec.tmn ? rec.tm : 'Ancora nessuno']]}
+    righe=${[[Zap, 'Tocchi la risposta e passi subito alla prossima: niente «Controlla».'], [Lightbulb, 'Gli errori li rivedi alla fine, con la spiegazione.']]}
+    vai="Via!" onVai=${parti} nota="Il tempo parte subito."/>`;
+  if (vista === V_FINE) {
+    const record = giuste.current > prima.current, err = sbagli.current;
+    return html`<${FineGioco} nav=${nav} bg=${AZ} pose=${record ? 'festeggia' : giuste.current >= 5 ? 'occhiolino' : 'pensa'} title=${record ? 'Nuovo record!' : 'Tempo scaduto'}
+      testo=${record ? (prima.current > 0 ? `Prima il tuo record era ${prima.current}.` : 'È la tua prima partita: da adesso è il numero da battere.') : giuste.current === 0 ? 'Nessuna risposta giusta: tirare a caso costa tre secondi ogni volta. Riprova con calma.' : `Il tuo record resta ${arenaGet().rec.tm}.`}
+      sx=${['Risposte giuste', giuste.current]} dx=${['Errori', err.length]}
+      sotto=${err.length > 0 && html`<div class="o-col" style="gap:10px;width:100%;margin-top:20px"><h2 class="o-h2" style="text-align:left">Da rivedere</h2>${err.slice(0, 12).map((x, k) => html`<${ErroreVisto} key=${k} x=${x}/>`)}</div>`}
+      foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${parti}>Gioca ancora<//>${tornaSfide(nav)}`}/>`;
+  }
+  if (!q) return null;
+  const secs = Math.ceil(resta / 1000), poco = resta <= 10000, corta = q.q.length <= 90 && q.q.indexOf('\n') < 0 && !/\\\(|\$\$/.test(q.q);
+  const big = q.options.every(o => String(o).length <= 14);
+  return html`<${Flow} top=${html`<${TopBar} onClose=${finisci}
+      mid=${html`<div class="o-grow o-rowf" style="gap:10px"><div class="o-bar o-grow" role="timer" aria-label=${`Secondi rimasti: ${secs}`} style="height:14px"><i style=${{ width: clamp(resta / (TEMPO_S * 10), 0, 100) + '%', background: poco ? ROSA : MENTA, transition: 'width .1s linear' }}></i></div>
+        <span class="o-mono" style=${{ flex: 'none', minWidth: 34, textAlign: 'right', fontSize: 17, fontWeight: 600, color: INK }}>${secs}</span></div>`}
+      right=${html`<span style="flex:none;padding:2px 10px;background:${GIALLO};border:2px solid ${INK};border-radius:999px;font-size:15px;line-height:20px;font-weight:800" aria-label=${`Risposte giuste: ${okN}`}>${okN}</span>`}/>`}>
+    <div class="o-pad" style="padding-top:18px;padding-bottom:24px">
+      <div style="min-height:24px">${colpo && !colpo.ok && html`<span class="o-pop" style="display:inline-block;padding:1px 10px;background:${ROSA};border:2px solid ${INK};border-radius:999px;font-size:13px;line-height:18px;font-weight:800">−${TEMPO_MULTA} secondi</span>`}</div>
+      <div style="margin-top:6px;min-height:96px">${corta ? html`<h1 class="o-q" lang=${q.lang}>${q.q}</h1>` : html`<${Rich} text=${q.q} cls="q" lang=${q.lang}/>`}</div>
+      <div class="o-col" style="gap:10px;margin-top:16px">${q.options.map((o, k) => html`<${Opt} key=${k} letter=${L3[k]} text=${o} big=${big} lang=${q.lang}
+        state=${colpo ? (k === q.ans ? 'ok' : k === colpo.k ? 'ko' : 'dim') : ''} disabled=${!!colpo} onClick=${() => tocco(k)}/>`)}</div>
+    </div><//>`;
+}
+
+// =====================================================================================================
+// I TROFEI: dodici traguardi, calcolati da quello che è già salvato
+// =====================================================================================================
+function trofei() {
+  const a = arenaGet(), r = a.rec, serie = serieStato().best, labs = aObj(s2get().labs);
+  const pieno = Object.keys(labs).some(k => labStato(k).best >= LAB_N);
+  return [
+    { I: CalendarDays, n: 'Primo giorno', come: 'Gioca una sfida del giorno.', ok: r.gn >= 1 },
+    { I: Repeat, n: 'Sette di fila', come: 'Fai la sfida del giorno per sette giorni di fila.', ok: a.fila.best >= 7 },
+    { I: Star, n: 'Giornata perfetta', come: 'Fai sette su sette nella sfida del giorno.', ok: r.g >= GIORNO_N },
+    { I: Tent, n: 'Secondo campo', come: `Nella scalata, porta a casa almeno ${eur0(SCALATA[SCALATA_CAMPI[1] - 1])}.`, ok: r.sc >= SCALATA[SCALATA_CAMPI[1] - 1] },
+    { I: Mountain, n: 'In vetta', come: 'Arriva in cima alla scalata.', ok: r.scv >= 1 },
+    { I: Timer, n: 'Dieci al minuto', come: 'Fai 10 risposte giuste in Contro il tempo.', ok: r.tm >= 10 },
+    { I: Zap, n: 'Quindici al minuto', come: 'Fai 15 risposte giuste in Contro il tempo.', ok: r.tm >= 15 },
+    { I: TrendingUp, n: 'Serie da 10', come: 'Arriva a 10 risposte giuste nella Serie.', ok: serie >= 10 },
+    { I: Crown, n: 'Serie da 25', come: 'Arriva a 25 risposte giuste nella Serie.', ok: serie >= 25 },
+    { I: Medal, n: 'Quizzone d\'oro', come: 'Fai almeno 18 su 20 nel quizzone.', ok: r.w >= 18 },
+    { I: Send, n: 'Sfida vinta', come: 'Vinci una sfida a distanza.', ok: r.lv >= 1 },
+    { I: Dumbbell, n: 'Otto su otto', come: 'Fai tutti giusti un giro della palestra dei conti.', ok: pieno }
+  ];
+}
+function Trofei({ nav }) {
+  const tr = trofei();
+  return html`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;margin-top:12px">${tr.map(t => html`<button key=${t.n} type="button" class="o-col" style="align-items:center;gap:6px" onClick=${() => nav.toast(t.ok ? `${t.n}: preso. ${t.come}` : `${t.n}. ${t.come}`)} aria-label=${t.ok ? `${t.n}: preso` : `${t.n}: da prendere`}>
+    <span style=${{ width: 58, height: 58, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', border: t.ok ? `2.5px solid ${INK}` : `2.5px dashed ${DIM}`, background: t.ok ? GIALLO : '#fff', boxShadow: t.ok ? `3px 3px 0 ${INK}` : 'none', color: t.ok ? INK : DIM }}>${Ico(t.I, 26, 2.2)}</span>
+    <span style=${{ fontSize: 12, lineHeight: '15px', fontWeight: 700, textAlign: 'center', color: t.ok ? INK : DIMT, overflowWrap: 'anywhere' }}>${t.n}</span></button>`)}</div>`;
 }
 
 // =====================================================================================================
@@ -3504,40 +4074,54 @@ function startPro(plan) { s2set({ pro: { since: Date.now(), plan: plan || 'anno'
 function stopPro() { s2set({ pro: null }); try { K.setIsPro(false); } catch (e) {} }
 const Avatar = ({ ch, bg = '#fff', size = 40 }) => html`<span style=${{ width: size, height: size, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: bg, border: `2px solid ${INK}`, borderRadius: '50%', fontSize: size * 0.4, fontWeight: 800 }}>${ch}</span>`;
 
+// Le Sfide: in alto la sfida del giorno, poi i giochi con il loro record, le sfide uno contro uno, i trofei e la lega.
+// I giochi e le gare stanno in p47_arena.js; il duello di prova e la lega sono quelli di prima (avversari simulati, e c'è scritto).
 function SfideScreen({ nav }) {
   useS2(); useTick();
-  const [skip, setSkip] = useState(0);
-  const lg = league(), me = lg.me;
-  const rival = RIVALS[(RIVALS.indexOf(duelRival()) + skip) % RIVALS.length];
-  const above = lg.rows[me.pos - 2];
-  const ord = n => `${n}°`;
-  const init = (userName() || 'T')[0].toUpperCase();
+  const [vivo, setVivo] = useState(false);
+  const a = arenaGet(), g = giornoStato(), gFatta = g.r.length >= GIORNO_N, gOk = g.r.filter(Boolean).length, fila = filaGiorni();
+  const w = quizStato(), wFatto = w.r.length >= QUIZ_N, serie = serieStato().best;
+  const lg = league(), me = lg.me, above = lg.rows[me.pos - 2], rival = duelRival();
+  const init = (userName() || 'T')[0].toUpperCase(), tr = trofei(), presi = tr.filter(t => t.ok).length;
+  const oggi = (t => t.charAt(0).toUpperCase() + t.slice(1))(new Date().toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' }));
+  const gioca = mode => nav.go('pratica', { mode });
   return html`<${Room} color=${PESCA} tab="sfide" go=${nav.tab}
     rally=${html`<${Rally} pose="sfida" alt="Rally con la maschera" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
-    head=${html`<div class="o-col" style="align-items:flex-start;gap:14px;padding-top:4px;max-width:210px"><h1 class="o-h1">Sfide</h1><${Pill}>Sei ${ord(me.pos)} in lega<//></div>`}>
-    <div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:14px;align-items:center;text-align:center">
-      <div class="o-rowf" style="gap:14px;align-items:flex-start">
-        <span class="o-col" style="align-items:center;gap:6px"><${Avatar} ch=${init} bg=${PESCA} size=${56}/><span class="o-s" style="color:${INK};font-weight:700">Tu</span></span>
-        <span style="margin-top:14px;padding:3px 12px;background:${INK};color:#fff;border-radius:999px;font-size:14px;font-weight:800;transform:rotate(-4deg)">contro</span>
-        <span class="o-col" style="align-items:center;gap:6px"><${Avatar} ch=${rival[0]} size=${56}/><span class="o-s" style="color:${INK};font-weight:700">${rival}</span></span></div>
-      <div class="o-col" style="gap:4px"><div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">${rival} ti ha sfidato</div><div class="o-body o-mut">5 domande dai tuoi percorsi.<br/>Vince chi ne fa giuste di più.</div></div>
-      <div class="o-rowf" style="gap:10px;width:100%"><div class="o-grow"><${Btn} bg=${PESCA} onClick=${() => nav.go('sfida', { rival })}>Accetta la sfida<//></div>
-        <button type="button" class="o-btn flat" style="width:auto;background:#fff" onClick=${() => setSkip(skip + 1)}>Dopo</button></div>
-    </div>
-    ${SFIDE_ON && html`<div class="o-card o-col" style="gap:10px;margin-top:16px">
-      <div style="font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.01em">Sfida un amico dal vivo</div>
-      <p class="o-body o-mut">Lampo: le stesse 5 domande sui due telefoni. Il punto va a chi risponde giusto per primo.</p>
-      <div class="o-col" style="gap:2px;width:100%;margin-top:4px;align-items:center"><${Btn} bg=${PESCA} onClick=${() => nav.go('live', { nuova: true })}>Crea una sfida<//>
-        <button type="button" class="o-link" onClick=${() => nav.go('live', {})}>Ho già un codice</button></div>
-    </div>`}</div>
+    head=${html`<div class="o-col" style="align-items:flex-start;gap:14px;padding-top:4px;max-width:210px"><h1 class="o-h1">Sfide</h1><${Pill}>${gFatta ? `Oggi: ${gOk} su ${GIORNO_N}` : 'Oggi tocca a te'}<//></div>`}>
+    <div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:14px">
+      <div class="o-col" style="gap:3px"><span class="o-s">${oggi}</span><div style="font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.01em">La sfida del giorno</div></div>
+      ${gFatta ? html`<${Quadri} r=${g.r} n=${GIORNO_N} lato=${30}/>
+          <p class="o-body o-mut">${gOk} su ${GIORNO_N} in ${fmtSpan(g.ms / 1000)}. Domani ce n'è una nuova.</p>
+          <${Btn} bg=${PESCA} onClick=${() => giornoCondividi(nav)}>${Ico(Share2, 20)} Condividi il risultato<//>`
+        : html`<p class="o-body o-mut">${g.r.length > 0 ? `Sei alla domanda ${g.r.length + 1} di ${GIORNO_N}: riprendi da lì.` : `${GIORNO_N} domande, le stesse per tutti. Hai un solo tentativo: poi mandi il risultato a chi vuoi.`}</p>
+          <${Btn} bg=${PESCA} onClick=${() => gioca('a_giorno')}>${g.r.length > 0 ? 'Riprendi la sfida' : 'Gioca la sfida di oggi'}<//>`}
+      ${a.rec.gn > 0 && html`<div class="o-rowf" style="gap:8px;flex-wrap:wrap"><span class="o-chip" style="height:30px;font-size:13px">Di fila: ${fila}</span><span class="o-chip" style="height:30px;font-size:13px">Record: ${a.rec.g} su ${GIORNO_N}</span></div>`}
+    </div></div>
     <div style="height:24px;flex:none"></div>
     <${Sheet}>
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px"><h2 class="o-h2">${lg.name}</h2><span class="o-lab">Finisce domenica</span></div>
+      <h2 class="o-h2">Giochi</h2>
+      <div class="o-tiles" style="margin-top:12px">
+        <${Tessera} bg=${GIALLO} icon=${Ico(Mountain, 22)} title="La scalata" sub="15 domande fino al milione finto" nota=${a.rec.scn > 0 ? `Record: ${eur0(a.rec.sc)}` : 'Da provare'} onClick=${() => gioca('a_scalata')}/>
+        <${Tessera} bg=${AZ} icon=${Ico(Timer, 22)} title="Contro il tempo" sub="60 secondi, un tocco per risposta" nota=${a.rec.tmn > 0 ? `Record: ${a.rec.tm}` : 'Da provare'} onClick=${() => gioca('a_tempo')}/>
+        <${Tessera} bg=${MENTA} icon=${PathIco(D_SENZAFINE, 22, 2.4)} title="La serie" sub="Senza fine: al terzo errore si chiude" nota=${serie > 0 ? `Record: ${serie}` : 'Da provare'} onClick=${() => gioca('serie')}/>
+        <${Tessera} bg=${LILLA} icon=${Ico(ListChecks, 22)} title="Il quizzone" sub="20 domande, cambia ogni lunedì" nota=${wFatto ? `Fatto: ${w.r.filter(Boolean).length} su ${QUIZ_N}` : w.r.length > 0 ? `Sei alla ${w.r.length + 1} di ${QUIZ_N}` : 'Da fare'} onClick=${() => gioca('a_quiz')}/>
+      </div>
+      <h2 class="o-h2" style="margin-top:26px;margin-bottom:4px">Uno contro uno</h2>
+      <${Row} icon=${Ico(Send, 22)} title="Sfida a distanza" sub="Mandi un link: l'altro gioca le stesse domande quando può" chev=${true} onClick=${() => gioca('a_link')}/>
+      ${SFIDE_ON && html`<${Row} icon=${Ico(Zap, 22)} title="Lampo dal vivo" sub="Due telefoni insieme: il punto va a chi risponde giusto per primo" chev=${true} onClick=${() => setVivo(true)}/>`}
+      <${Row} icon=${rival[0]} title="Duello di prova" sub=${`5 domande dai tuoi percorsi contro ${rival}, che è una simulazione`} chev=${true} last=${true} onClick=${() => nav.go('sfida', { rival })}/>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:26px"><h2 class="o-h2">Trofei</h2><span class="o-lab">${presi} su ${tr.length}</span></div>
+      <${Trofei} nav=${nav}/>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 8px"><h2 class="o-h2">${lg.name}</h2><span class="o-lab">Finisce domenica</span></div>
       ${lg.rows.map(r => html`<div key=${r.name} class="o-rowf" style=${Object.assign({ gap: 12, height: 54, padding: '0 10px', borderRadius: 16 }, r.me ? { background: T_PESCA, border: `2.5px solid ${INK}` } : { border: '2.5px solid transparent' })}>
         <span style="width:22px;font-size:15px;font-weight:800;text-align:center">${r.pos}</span><${Avatar} ch=${r.me ? init : r.name[0]} bg=${r.me ? PESCA : '#fff'} size=${36}/>
         <span class="o-grow" style="font-size:17px;font-weight:700">${r.name}</span><span style="font-size:16px;font-weight:800">${fmtInt(r.xp)} XP</span></div>`)}
-      <p class="o-s" style="margin-top:12px">${above ? `Ti mancano ${fmtInt(above.xp - me.xp + 1)} XP per superare ${above.name}.` : 'Sei in testa alla lega.'} Lega di prova: per ora gli altri sono avversari simulati.</p>
+      <p class="o-s" style="margin-top:12px">${above ? `Ti mancano ${fmtInt(above.xp - me.xp + 1)} XP per superare ${above.name}.` : 'Sei in testa alla lega.'} Lega di prova: per ora gli altri sono avversari simulati. I punti dei giochi contano.</p>
     <//>
+    ${vivo && html`<${BSheet} onClose=${() => setVivo(false)} label="Lampo dal vivo"><h2 class="o-big">Lampo dal vivo</h2>
+      <p class="o-body o-mut" style="margin-top:6px">Le stesse 5 domande sui due telefoni, nello stesso momento. Il punto va a chi risponde giusto per primo.</p>
+      <div class="o-col" style="gap:10px;margin-top:16px"><${Btn} cls="lg" bg=${PESCA} onClick=${() => { setVivo(false); nav.go('live', { nuova: true }); }}>Crea una sfida<//>
+        <button type="button" class="o-btn lg flat" style="background:#fff" onClick=${() => { setVivo(false); nav.go('live', {}); }}>Ho già un codice</button></div><//>`}
   <//>`;
 }
 function duelQuestions() { const st = startedCourses(); const pool = (st.length ? st : misCourses()).flatMap(misLessons); const done = pool.filter(l => isHad(l.key)); const src = allQuestions(done).length >= 5 ? done : pool; return K.flShuffle(allQuestions(src).filter(q => !splitCase(q))).slice(0, 5); }   // niente domande con un caso lungo da leggere: in una sfida a tempo non ci stanno
@@ -4642,6 +5226,13 @@ export function OrdineApp({ kit }) {
   }, []);
   // link di una sfida dal vivo (…#sfida=CODICE): si apre direttamente la stanza
   useEffect(() => { const c = liveInvito(); if (c) { setStack([]); setTab('sfide'); nav.go('live', { codice: c }); } }, []);
+  // link di una sfida a distanza (…#gara=…): si apre la sfida. Vale anche se il link arriva quando l'app è già aperta.
+  useEffect(() => {
+    const apri = g => { if (!g) return; setStack([]); setTab('sfide'); nav.go('pratica', { mode: 'a_link', invito: g }); };
+    apri(garaInvito());
+    const h = () => { const g = garaLeggi(location.hash); if (!g) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* niente */ } apri(g); };
+    window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h);
+  }, []);
   // primo ingresso: nome per chi usava già l'app, test di livello per chi ha detto "so già qualcosa"
   useEffect(() => {
     const st = s2get(), u = kit.user || {};

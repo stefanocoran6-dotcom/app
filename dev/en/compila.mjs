@@ -25,7 +25,7 @@ const IO = process.argv[1] && process.argv[1].endsWith('compila.mjs');   // fals
 const srcOrig = fs.readFileSync(SRC, 'utf8');
 
 // ---------- le parti, nell'ordine di build.sh (servono solo per dire dove sta una frase) ----------
-const PARTI = ['p00_base.js', null, 'p10_data.js', 'p20_ui.js', 'p30_learn.js', 'p35_steps.js', 'p37_news.js', 'p40_train.js', 'p44_motore.js', 'p45_serie.js', 'p50_more.js', 'p55_live.js', 'p60_start.js', 'p90_app.js'];
+const PARTI = ['p00_base.js', null, 'p10_data.js', 'p20_ui.js', 'p30_learn.js', 'p35_steps.js', 'p37_news.js', 'p40_train.js', 'p44_motore.js', 'p45_serie.js', 'p47_arena.js', 'p50_more.js', 'p55_live.js', 'p60_start.js', 'p90_app.js'];
 // Le parti si ritrovano nel testo (anche dopo le correzioni) cercando l'inizio di ciascuna.
 function offsetParti(testo) {
   const D = path.join(ROOT, 'dev', 'ordine'), out = []; let cur = 0;

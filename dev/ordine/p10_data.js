@@ -535,7 +535,7 @@ function markSeen(l) { s2set(s => ({ cur: l.course.id, started: Array.from(new S
 
 // ---- punti, giorni di fila ----
 const weekKey = (d = new Date()) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return dayKey(x); };
-function addXp(n) { if (!n) return; try { K.setStats(s => Object.assign({}, s, { xp: (s.xp || 0) + n })); } catch (e) {} const wk = weekKey(); s2set(s => ({ xp: { [wk]: ((s.xp || {})[wk] || 0) + n } })); }   // si tiene solo la settimana in corso (serve alla lega)
+function addXp(n) { if (!n) return; try { K.setStats(s => Object.assign({}, s, { xp: (s.xp || 0) + n })); } catch (e) {} const wk = weekKey(); s2set(s => { const x = (s.xp || {})[wk]; return { xp: { [wk]: (typeof x === 'number' && isFinite(x) && x > 0 ? x : 0) + n } }; }); }   // si tiene solo la settimana in corso (serve alla lega)
 function streakDays() {
   const a = K.flActLoad(); let n = 0; const d = new Date();
   if (!K.flStudied(a[dayKey(d)])) d.setDate(d.getDate() - 1);
@@ -625,7 +625,7 @@ const RIVALS = ['Giulia', 'Luca', 'Marco', 'Sara', 'Paolo', 'Elena', 'Davide', '
 const seedRnd = seed => { let x = 0; for (let i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; };
 function league() {
   const wk = weekKey(), start = new Date(wk + 'T00:00:00').getTime(), frac = clamp((Date.now() - start) / (7 * DAY), 0.02, 1);
-  const mine = (s2get().xp || {})[wk] || 0;
+  const miei = (s2get().xp || {})[wk], mine = typeof miei === 'number' && isFinite(miei) && miei > 0 ? Math.min(Math.round(miei), 1e7) : 0;   // i punti salvati si rileggono dentro i loro limiti
   const rows = RIVALS.map((name, i) => { const r = seedRnd(wk + name); const target = 180 + Math.round(r() * 640); return { name, xp: Math.round(target * Math.pow(frac, 0.85) / 2) * 2 }; });
   rows.push({ name: 'Tu', xp: mine, me: true });
   rows.sort((a, b) => b.xp - a.xp || (a.me ? -1 : 1));

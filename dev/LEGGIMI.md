@@ -45,7 +45,7 @@ Non ci sono account: tutto resta sul telefono, nella memoria del browser (voci `
 - Stampi di calcolo (`STAMPI`): `par` sceglie i numeri, `ok` calcola la risposta giusta, `err` sono gli errori tipici da cui nascono le risposte sbagliate, ognuno con la sua riga di spiegazione. Le risposte troppo vicine tra loro vengono scartate (`FORMA`).
 - Fatti (`PERSONE`, `EVENTI`, `MONETE`, `INDICI`): ogni riga è scritta in tutte le lingue e ha la fonte in `ordine/FONTI_GIOCHI.md`.
 - Uno stampo o un fatto nuovo si aggiunge lì, in tutte le lingue; per uno stampo va aggiunto anche il secondo conto in `giochi/ricalcola.py`. Poi `node dev/giochi/collauda.mjs && python3 dev/giochi/ricalcola.py`: genera 10.000 domande per tipo, controlla che la giusta sia una sola, che le risposte siano diverse e distanti, che italiano e inglese abbiano gli stessi numeri, e rifà i conti con un programma scritto a parte. Devono finire tutti e due con zero guai.
-- `ordine/p45_serie.js`: il gioco «La serie» (Allenati): domande senza fine, tre errori e si chiude; il record sta in `serie.best` dei dati salvati. Si apre con `nav.go('pratica', { mode: 'serie' })`.
+- `ordine/p45_serie.js`: il gioco «La serie» (dalla versione 62 sta nelle Sfide): domande senza fine, tre errori e si chiude; il record sta in `serie.best` dei dati salvati. Si apre con `nav.go('pratica', { mode: 'serie' })`. Nello stesso file i laboratori di calcolo dei capitoli e i giri della palestra dei conti (`LabRun`).
 - In inglese i testi del motore non passano dal dizionario `en/ui_en.txt`: `compila.mjs` salta `GEN`, che ha già dentro le sue lingue.
 
 ## Notizie
@@ -85,6 +85,32 @@ Ogni studente collega il suo account OpenRouter: nell'app non c'è nessuna chiav
 - Errori: `flOrMsg` li spiega in italiano (limite dei modelli gratis, crediti, privacy, modello non disponibile); con una chiave non più valida (401) l'app la toglie e torna "Collega OpenRouter".
 - Nelle lezioni il tasto in alto a destra apre la chat sulla pagina che si sta leggendo (una chat per pagina, che si riapre). Nel file di "Scarica i miei dati" la chiave non c'è.
 - `sw.js` non mette mai in cache le richieste a openrouter.ai, né le pagine con parametri (il ritorno con `?code=`).
+
+## Sfide e Allenati dalla versione 62: l'arena e la palestra
+
+Tutto quello che segue gira sul telefono, senza rete e senza arbitro, con le domande del motore (`GEN`): infinite, con la risposta giusta calcolata, uguali in ogni lingua. Il codice è in `ordine/p47_arena.js`; le due schermate sono `SfideScreen` (`p50_more.js`) e `AllenatiScreen` (`p40_train.js`). I giochi si aprono con `nav.go('pratica', { mode })`: `a_giorno`, `a_quiz`, `a_link`, `a_scalata`, `a_tempo`, `serie`; l'allenamento con `a_errori` e con `{ mode: 'lab', lab, palestra: true }`.
+
+**Sfide**
+
+- **La sfida del giorno** (`GiornoRun`): 7 domande uguali per tutti, livelli 1-1-2-2-2-3-3. Il seme è la data del telefono (`giornoDomande`). Un tentativo solo: ogni risposta si salva al tocco di «Controlla», quindi chi esce a metà riprende dalla domanda dopo e non ricomincia. Alla fine i sette quadretti, il tempo (gira solo mentre si pensa, non durante le spiegazioni), i giorni di fila e il testo da condividere. Vale 10 punti a risposta giusta.
+- **Il quizzone** (`QuizzoneRun`): 20 domande, una per ogni tipo del motore che non appartiene a un laboratorio; il seme è il lunedì della settimana. Un tentativo solo, si riprende se si esce. Medaglie: oro da 18, argento da 15, bronzo da 12.
+- **La sfida a distanza** (`LinkRun`): chi la lancia sceglie le domande (miste, solo conti, solo cultura), gioca e manda un link `…/#gara=1<tipo><seme in base 36>.<giuste>.<secondi>.<nome>`. Chi lo apre gioca le stesse 7 domande nella lingua della sua app e vede chi ha vinto (prima le risposte giuste, a parità il tempo); può rimandare il suo risultato, e a chi ha lanciato la sfida quel link apre direttamente il confronto. Il link si può scrivere a mano, quindi `garaLeggi` fa passare solo la forma esatta, con i numeri nei loro limiti; del nome restano lettere, cifre e spazi (16 al massimo) e si mostra sempre come testo semplice. Nel link ci sono solo nome e risultato. Il risultato lo dichiara chi manda il link: è un gioco tra amici, non una classifica.
+- **La scalata** (`ScalataRun`): 15 domande (cinque per livello), soldi finti fino a un milione, due campi dopo la quinta e la decima. Chi sbaglia torna all'ultimo campo; prima di rispondere ci si può fermare e tenere quello che si ha. Tre aiuti, una volta sola: «via una trappola» (toglie una risposta sbagliata e dice perché lo era), «cambia domanda», «copertura» (si accende prima di rispondere; se la risposta è sbagliata ne lascia dare un'altra, e si consuma comunque). Chi ha già fatto un laboratorio di calcolo trova ogni tanto anche quei conti. Il nome e i premi sono nostri: niente nomi, scale o aiuti di programmi televisivi.
+- **Contro il tempo** (`TempoRun`): 60 secondi, un tocco per risposta, ogni errore toglie 3 secondi. Solo domande corte: i fatti e tre conti a mente (`TEMPO_CONTI`). Con l'app in secondo piano il tempo si ferma. Gli errori si rivedono alla fine con la spiegazione.
+- **Trofei** (`trofei()`): dodici traguardi calcolati da quello che è già salvato, niente dati in più.
+- Restano come prima il Lampo dal vivo (ora dentro la riga «Lampo dal vivo»), il duello di prova e la lega, che hanno avversari simulati: c'è scritto.
+
+**Allenati**
+
+- **Rifai i tuoi errori** (`erroriDaRifare`, modo `a_errori`): le domande delle lezioni la cui ultima risposta è sbagliata (`ans` nei dati salvati), dalla più recente, dieci per volta. Quando si fanno giuste escono dall'elenco. Qui valgono le spiegazioni gratis del giorno, come nel resto del ripasso.
+- **Palestra dei conti** (`PALESTRA`, `PALESTRA_VISTA`): quattro stanze da otto conti per giro, dal più facile al più difficile. «Tassi e tempo» e «Rendimenti e rischio» pescano tra i conti di tutti e non chiedono lezioni; «Multipli» e «Flussi e valore» sono i laboratori del capitolo di Azioni, aperti anche da lì (stesso record). Il risultato migliore sta in `labs`.
+- La scheda in alto propone la cosa più utile: figurine che sbiadiscono, poi errori da sistemare, poi quiz misto; a chi non ha ancora fatto lezioni propone la palestra.
+
+**Dati salvati** (`arena` dentro `fl2_state`, vedi `arenaGet`): `g` e `w` (sfida del giorno e quizzone in corso: chiave, risposte, millisecondi), `fila` (giorni di fila), `rec` (record e conteggi), `ln` (le ultime 24 sfide a distanza). Tutto si rilegge e si rimette in forma a ogni lettura: i dati possono arrivare da un file ricaricato. Nei giochi la spiegazione dopo un errore c'è sempre e ogni risposta conta come studio del giorno. Dalla 62 si rileggono dentro i loro limiti anche le risposte date (`ans`, ripulite in `s2get`), i record di Serie e laboratori (`serieStato`, `labStato`) e i punti della settimana: prima un salvataggio rovinato poteva bloccare Allenati.
+
+**Versione inglese: attenzione.** `compila.mjs` traduce le stringhe del codice. I nomi interni dei giochi sono numeri, lettere singole, parole con il trattino basso (`a_giorno`, `p_tempo`) o espressioni regolari (`/^tempo$/`), mai parole italiane tra apici: una parola tradotta per sbaglio cambierebbe il seme o i filtri e un telefono inglese non vedrebbe più le stesse domande di uno italiano. Chi aggiunge un gioco tiene la stessa regola. Se cambia il modo di scegliere le domande di una gara va alzato `ARENA_V`. Il controllo è `node dev/giochi/arena.mjs`, che `build.sh` lancia a ogni costruzione: prende le funzioni dai due file costruiti (`ordine.js`, `ordine_en.js`) e verifica che per due anni di date, 160 settimane e 4.500 sfide a distanza escano le stesse domande nelle due lingue, con la forma giusta, e che i link scritti male siano respinti. Deve finire con «guai 0».
+
+**Che cosa manca, e perché.** Classifica mondiale e avversario a caso in tempo reale chiedono account veri e un server che controlli i punteggi: con i conti fatti sul telefono chiunque potrebbe scrivere il punteggio che vuole, e i nomi liberi vanno moderati. Si fanno quando ci sono gli account.
 
 ## Sfide dal vivo (Lampo)
 
