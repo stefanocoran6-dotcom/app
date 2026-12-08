@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-07",
+ "aggiornato": "2026-12-08",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-08-carburanti",
+   "data": "2026-12-08",
+   "cat": "Prezzi",
+   "titolo": "Carburanti, il gasolio costa quasi 28 centesimi più della benzina",
+   "nastro": "Carburanti, il gasolio a 2,17 € al litro",
+   "numero": "2,171 €",
+   "min": 3
+  },
+  {
+   "id": "2026-12-08-pil-eurozona",
+   "data": "2026-12-08",
+   "cat": "Europa",
+   "titolo": "Eurozona, il Pil cresce dello 0,4% ma i posti di lavoro si fermano",
+   "nastro": "Eurozona, Pil +0,4% ma il lavoro si ferma",
+   "numero": "+0,4%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-08-borsa-spread",
+   "data": "2026-12-08",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano perde lo 0,26% e lo spread torna sotto i 100 punti",
+   "nastro": "Borsa, Milano −0,26%. Spread sotto 100",
+   "numero": "99,4",
+   "min": 2
+  },
   {
    "id": "2026-12-07-tredicesime",
    "data": "2026-12-07",

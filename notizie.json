@@ -1,141 +1,226 @@
 {
  "v": 1,
- "data": "2026-12-07",
+ "data": "2026-12-08",
  "articoli": [
   {
-   "id": "2026-12-07-tredicesime",
-   "cat": "Stipendi",
-   "nastro": "Tredicesime, in arrivo 44,2 miliardi",
-   "titolo": "Tredicesime, 44,2 miliardi per 36,4 milioni di italiani",
-   "evid": "44,2 miliardi",
-   "sommario": "Sabato 5 dicembre la Cgia di Mestre ha stimato quanto valgono quest'anno le tredicesime di lavoratori dipendenti e pensionati: 44,2 miliardi di euro, al netto delle tasse. Per i regali di Natale, sempre secondo la Cgia, se ne spenderanno circa 10.",
-   "numero": "44,2 mld",
-   "nota": "netti, stima Cgia",
-   "didascalia": "La somma delle tredicesime che arrivano a dicembre a lavoratori dipendenti e pensionati, tolte le tasse, secondo la stima dell'ufficio studi della Cgia di Mestre",
+   "id": "2026-12-08-carburanti",
+   "cat": "Prezzi",
+   "nastro": "Carburanti, il gasolio a 2,17 € al litro",
+   "titolo": "Carburanti, il gasolio costa quasi 28 centesimi più della benzina",
+   "evid": "quasi 28 centesimi",
+   "sommario": "Lunedì 7 dicembre il ministero delle Imprese ha diffuso i prezzi medi dei carburanti: al self service un litro di gasolio costa 2,171 €, uno di benzina 1,895 €. Rispetto alla rilevazione precedente i prezzi sono scesi di pochissimo.",
+   "numero": "2,171 €",
+   "nota": "gasolio self, al litro",
+   "didascalia": "Il prezzo medio di un litro di gasolio al self service sulle strade normali, lunedì 7 dicembre, secondo il ministero delle Imprese e del Made in Italy",
    "breve": [
-    "Secondo la Cgia di Mestre, a dicembre la tredicesima arriva a quasi 36,4 milioni di persone: 19,9 milioni di lavoratori dipendenti e 16,4 milioni di pensionati.",
-    "In tutto valgono 58,8 miliardi di euro lordi: 14,5 miliardi vanno allo Stato come Irpef e 44,2 miliardi finiscono in tasca a chi le riceve.",
-    "Per i regali di Natale la Cgia stima una spesa di circa 10 miliardi, simile al 2025 ma più bassa di circa un terzo rispetto a dieci anni fa."
+    "Al self service, fuori dalle autostrade, un litro di gasolio costa in media 2,171 € e uno di benzina 1,895 €: la differenza è di quasi 28 centesimi.",
+    "In autostrada si paga di più: in media 2,210 € il gasolio e 1,930 € la benzina.",
+    "Dal 1° gennaio 2026 le accise, le tasse fisse su ogni litro, sono uguali per benzina e gasolio: la differenza di prezzo quindi non dipende da queste tasse."
+   ],
+   "corpo": [
+    {
+     "h": "I prezzi di lunedì",
+     "p": [
+      "Ogni giorno il ministero delle Imprese e del Made in Italy (Mimit) calcola il prezzo medio dei carburanti in Italia, a partire dai prezzi comunicati dai distributori. Lunedì 7 dicembre, al self service sulla rete stradale, cioè fuori dalle autostrade, la benzina costava in media 1,895 € al litro e il gasolio 2,171 €.",
+      "Il ministero ha segnalato un nuovo calo, molto piccolo: rispetto alla rilevazione precedente, uno o due millesimi di euro al litro in meno."
+     ]
+    },
+    {
+     "h": "In autostrada e nelle regioni",
+     "p": [
+      "Sulle autostrade i prezzi sono più alti: in media 1,930 € al litro per la benzina e 2,210 € per il gasolio, sempre al self service.",
+      "Tra una regione e l'altra le differenze sono di pochi centesimi. La benzina costa meno in Veneto, 1,883 €, e di più in Basilicata, 1,918 €. Il gasolio costa meno in Campania, 2,163 €, e di più in provincia di Bolzano, 2,189 €."
+     ]
+    },
+    {
+     "h": "Perché il gasolio costa di più",
+     "p": [
+      "Per molti anni il gasolio è costato meno della benzina, soprattutto perché aveva accise più basse. Le accise sono tasse fisse: si pagano in centesimi per ogni litro, qualunque sia il prezzo del carburante.",
+      "Dal 1° gennaio 2026 le accise dei due carburanti sono state rese uguali: quelle sul gasolio sono salite e quelle sulla benzina sono scese. Lo sconto sul gasolio era considerato un sussidio dannoso per l'ambiente.",
+      "Da allora le accise sono le stesse. La distanza di quasi 28 centesimi viene quindi dal prezzo del carburante prima delle tasse, a cui poi si aggiunge l'Iva, che si calcola in percentuale e per questo pesa un po' di più sul carburante che costa di più."
+     ]
+    },
+    {
+     "h": "Che cosa guardare",
+     "p": [
+      "I numeri del ministero sono medie: il prezzo cambia da un distributore all'altro, anche nella stessa città. Per chi fa molti chilometri, la differenza tra due distributori vicini può contare più del piccolo calo dei prezzi medi."
+     ]
+    }
+   ],
+   "perche": "Il costo del pieno pesa sui conti di chi usa l'auto per lavorare o per spostarsi ogni giorno. Sapere che cosa c'è dentro il prezzo di un litro aiuta a capire perché il gasolio, per anni il più economico, adesso costa più della benzina.",
+   "fonti": [
+    {
+     "nome": "Agenzia Opinione",
+     "titolo": "Il comunicato del Mimit sui prezzi medi di benzina e gasolio (7 dicembre)",
+     "url": "https://www.agenziagiornalisticaopinione.it/opinionews/mimit-carburanti-lunedi-7-dicembre-2026-rezzo-medio-self-in-calo-benzina-a-1895-e-l-e-gasolio-a-2171-e-l/"
+    },
+    {
+     "nome": "Auto.it",
+     "titolo": "I prezzi di benzina e gasolio, con le variazioni regione per regione (7 dicembre)",
+     "url": "https://www.auto.it/news/attualita/caro-benzina-costi-carburante/2026/12/07-9365491/carburanti_i_prezzi_di_benzina_e_diesel_luned_7_dicembre"
+    },
+    {
+     "nome": "Automoto.it",
+     "titolo": "I prezzi medi regionali dei carburanti secondo il Mimit (7 dicembre)",
+     "url": "https://www.automoto.it/news/prezzi-carburanti-oggi-7-dicembre-gasolio-vicino-a-2-20-euro-ecco-le-regioni-piu-care-e-dove-si-risparmia.html"
+    },
+    {
+     "nome": "Il Post",
+     "titolo": "Perché dal 2026 le accise di benzina e gasolio sono uguali (31 dicembre 2025)",
+     "url": "https://www.ilpost.it/2025/12/31/aumento-prezzo-diesel-allineamento-accise/"
+    },
+    {
+     "nome": "ItaliaOggi",
+     "titolo": "L'allineamento delle accise e il gasolio più caro della benzina (5 gennaio 2026)",
+     "url": "https://www.italiaoggi.it/economia-e-politica/attualita/carburanti-gasolio-piu-caro-della-benzina-per-effetto-delle-nuove-accise-k7q18xzc"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-08-pil-eurozona",
+   "cat": "Europa",
+   "nastro": "Eurozona, Pil +0,4% ma il lavoro si ferma",
+   "titolo": "Eurozona, il Pil cresce dello 0,4% ma i posti di lavoro si fermano",
+   "evid": "i posti di lavoro si fermano",
+   "sommario": "Lunedì 7 dicembre Eurostat ha confermato che tra luglio e settembre l'economia dei paesi dell'euro è cresciuta dello 0,4%. Il numero delle persone che lavorano, invece, è rimasto fermo.",
+   "numero": "+0,4%",
+   "nota": "sul trimestre prima",
+   "didascalia": "La crescita del Pil dei paesi dell'euro nel terzo trimestre 2026 rispetto ai tre mesi precedenti, secondo Eurostat",
+   "breve": [
+    "Nel terzo trimestre 2026 il Pil dei paesi dell'euro è cresciuto dello 0,4% rispetto ai tre mesi prima e dell'1,3% in un anno. Nell'Unione europea: +0,5% e +1,5%.",
+    "L'Italia e la Germania sono cresciute dello 0,1%, la Spagna dello 0,6%; la Francia è scesa dello 0,2%.",
+    "Gli occupati nei paesi dell'euro sono 176,6 milioni: tanti quanti nel trimestre precedente, lo 0,4% in più di un anno prima."
    ],
    "corpo": [
     {
      "h": "Il dato",
      "p": [
-      "Sabato 5 dicembre l'ufficio studi della Cgia di Mestre, un'associazione di artigiani e piccole imprese, ha pubblicato la sua stima annuale sulle tredicesime. La tredicesima è una mensilità in più che a dicembre ricevono i lavoratori dipendenti e i pensionati.",
-      "Secondo la Cgia la riceveranno quasi 36,4 milioni di persone: 19,9 milioni di lavoratori dipendenti e 16,4 milioni di pensionati. La somma che arriva sui conti, al **netto** delle tasse, è di 44,2 miliardi di euro."
+      "Lunedì 7 dicembre Eurostat, l'ufficio statistico dell'Unione europea, ha pubblicato una nuova stima, più completa, dei conti del terzo trimestre 2026, cioè dei mesi da luglio a settembre.",
+      "Il **Pil**, il prodotto interno lordo, è il valore di tutti i beni e i servizi prodotti in un certo periodo. Nei paesi che usano l'euro è cresciuto dello 0,4% rispetto ai tre mesi precedenti e dell'1,3% rispetto allo stesso trimestre del 2025. Lo 0,4% conferma il numero già diffuso da Eurostat a fine ottobre. Nell'intera Unione europea la crescita è stata dello 0,5% sul trimestre e dell'1,5% sull'anno."
      ]
     },
     {
-     "h": "Lordo e netto",
+     "h": "Da dove viene la crescita",
      "p": [
-      "Per pagare le tredicesime l'Inps, le amministrazioni pubbliche e le aziende private spendono in tutto 58,8 miliardi di euro. È l'importo **lordo**, cioè prima delle tasse.",
-      "Di questa somma, 14,5 miliardi restano allo Stato come **Irpef**, l'imposta sui redditi delle persone, che viene trattenuta direttamente in busta paga o sulla pensione. A chi riceve la tredicesima arrivano 44,2 miliardi."
+      "Eurostat divide la crescita nelle sue parti. Nei paesi dell'euro la spinta più grande, 0,4 punti, è venuta dalle scorte: i prodotti che le imprese hanno fabbricato o comprato e tengono in magazzino.",
+      "I consumi delle famiglie e la spesa pubblica hanno aggiunto 0,1 punti ciascuno. Gli **investimenti** sono scesi dello 0,2% e hanno pesato quasi zero. Il commercio con l'estero ha tolto 0,2 punti: le esportazioni sono calate dello 0,2%, le importazioni sono salite dello 0,2%."
      ]
     },
     {
-     "h": "Chi la riceve e quando",
+     "h": "I singoli paesi",
      "p": [
-      "I pensionati l'hanno già ricevuta: la tredicesima era nella pensione di dicembre, pagata martedì 1° dicembre. Per i lavoratori dipendenti arriva a partire dalla settimana di lunedì 7 dicembre, con la data che cambia a seconda del contratto di lavoro.",
-      "La provincia con più persone che la ricevono è Roma, con 2,79 milioni, seguita da Milano con 2,5 milioni e da Napoli con 1,44 milioni."
+      "L'Italia è cresciuta dello 0,1% sul trimestre precedente, come la Germania. La Spagna ha fatto meglio, con lo 0,6%, mentre la Francia è scesa dello 0,2%.",
+      "La crescita più forte è quella dell'Irlanda, +5,9%, seguita da Romania e Malta. Il calo più forte è quello della Lituania, −0,8%."
      ]
     },
     {
-     "h": "E i regali di Natale?",
+     "h": "Il lavoro",
      "p": [
-      "Secondo la Cgia, per i regali di Natale gli italiani spenderanno circa 10 miliardi di euro: più o meno come nel 2025, ma circa un terzo in meno rispetto a dieci anni fa. Circa 6,5 miliardi, sempre secondo la stima, sono già stati spesi durante il Black Friday di fine novembre.",
-      "La Cgia spiega la frenata anche con i bilanci familiari più stretti, per via degli aumenti di mutui, carburanti e bollette. Per l'associazione la tredicesima dà un po' di respiro, ma senza misure per il **potere d'acquisto** rischia di essere solo una pausa."
+      "Nel terzo trimestre nei paesi dell'euro lavoravano 176,6 milioni di persone, e 221,7 milioni in tutta l'Unione. Nei paesi dell'euro il numero degli occupati non è cambiato rispetto al trimestre precedente; nell'Unione è salito dello 0,1%. In un anno l'aumento è stato dello 0,4% in entrambe le aree.",
+      "Le ore lavorate sono cresciute dello 0,1% sul trimestre. In Italia gli occupati sono aumentati dello 0,1% rispetto ai tre mesi prima e dell'1,1% in un anno."
      ]
     }
    ],
-   "perche": "Per molte famiglie la tredicesima è una parte importante delle entrate di fine anno. Sapere quanto se ne prende lo Stato con l'Irpef aiuta a leggere la differenza tra lordo e netto anche nella propria busta paga o nel cedolino della pensione.",
+   "perche": "Il Pil dice se l'economia si allarga o si restringe, e da questo dipendono lavoro e redditi. Nei prossimi dati conta guardare se consumi delle famiglie e posti di lavoro riprendono a crescere: sono le parti dell'economia più vicine alla vita di tutti i giorni.",
    "fonti": [
     {
-     "nome": "ANSA",
-     "titolo": "La stima della Cgia sulle tredicesime 2026 (5 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/05/cgia-mestre-la-tredicesima-del-2026-vale-442-miliardi_164da832-5c30-4aa7-814d-3184ec6acf38.html"
+     "nome": "Teleborsa",
+     "titolo": "I dati Eurostat su Pil e occupazione del terzo trimestre (7 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/07/eurozona-pil-in-crescita-dello-0-4percent-e-occupazione-stabile-nel-terzo-trimestre-47.html"
     },
     {
-     "nome": "Milano Finanza",
-     "titolo": "Tredicesime: totali, beneficiari, province e regali (5 dicembre)",
-     "url": "https://www.milanofinanza.it/news/tredicesima-2026-44-2-miliardi-nelle-tasche-degli-italiani-ma-niente-beneficio-fiscale-202612051558308094"
+     "nome": "Quotidiano Nazionale",
+     "titolo": "Pil dell'eurozona, componenti della crescita e paesi (7 dicembre)",
+     "url": "https://www.quotidiano.net/economia/eurozona-pil-0-4-nel-terzo-trimestre-m2tdqki2"
     },
     {
-     "nome": "Agenzia Opinione",
-     "titolo": "Il comunicato della Cgia con i dati per provincia (5 dicembre)",
-     "url": "https://www.agenziagiornalisticaopinione.it/opinionews-tn-aa/cgia-mestre-tredicesime-in-arrivo-per-364-milioni-di-persone-roma-in-testa-con-279-milioni-di-beneficiari-poi-milano-25-milioni-e-napoli-144-milioni-trento-a-quota-368-421/"
+     "nome": "La Discussione",
+     "titolo": "Pil e occupati paese per paese secondo Eurostat (7 dicembre)",
+     "url": "https://ladiscussione.com/476244/economia/pil-eurozona-crescita/"
+    },
+    {
+     "nome": "RTTNews",
+     "titolo": "La seconda stima del Pil, uguale a quella di fine ottobre (13 novembre)",
+     "url": "https://www.rttnews.com/3714472/eurozone-gdp-growth-confirmed-at-0-4.aspx"
     }
    ]
   },
   {
-   "id": "2026-12-07-wall-street-23-ore",
+   "id": "2026-12-08-borsa-spread",
    "cat": "Borsa",
-   "nastro": "Wall Street, ora si scambia 23 ore al giorno",
-   "titolo": "Wall Street, le azioni americane si scambiano 23 ore al giorno",
-   "evid": "23 ore al giorno",
-   "sommario": "Dalle 3 di notte di lunedì 7 dicembre, ora italiana, su Nasdaq e NYSE Arca si possono comprare e vendere azioni americane quasi senza interruzioni, dal lunedì al venerdì. La seduta principale e il prezzo di chiusura non cambiano.",
-   "numero": "23 ore",
-   "nota": "5 giorni su 7",
-   "didascalia": "Le ore al giorno in cui, dal lunedì al venerdì, si possono scambiare azioni americane su Nasdaq e NYSE Arca, con una sola ora di pausa",
+   "nastro": "Borsa, Milano −0,26%. Spread sotto 100",
+   "titolo": "Borsa, Milano perde lo 0,26% e lo spread torna sotto i 100 punti",
+   "evid": "sotto i 100 punti",
+   "sommario": "Lunedì 7 dicembre la Borsa di Milano ha chiuso in leggero calo, frenata dalle aziende legate ai chip. Lo spread tra Btp e Bund è sceso a 99,4 punti base.",
+   "numero": "99,4",
+   "nota": "punti base di spread",
+   "didascalia": "La differenza tra il rendimento dei titoli di Stato italiani e tedeschi a dieci anni, alla chiusura di lunedì 7 dicembre",
    "breve": [
-    "Nasdaq e NYSE Arca, due borse americane, hanno aggiunto una seduta notturna: in ora italiana va dalle 3 alle 10 del mattino.",
-    "Si scambia da domenica sera a venerdì sera ora di New York, con una pausa di un'ora ogni notte, dalle 2 alle 3 in Italia.",
-    "La seduta principale resta dalle 15.30 alle 22 italiane, ed è lì che si forma il prezzo di chiusura. Di notte si prevedono pochi scambi e i prezzi possono essere meno convenienti."
+    "Il Ftse Mib, l'indice delle 40 società più grandi della Borsa di Milano, ha perso lo 0,26% e ha chiuso a 49.763 punti.",
+    "Sono scese soprattutto StMicroelectronics (−4,7%) e Technoprobe (−3,9%), due aziende del settore dei chip. Lottomatica è salita del 3,7%.",
+    "Lo spread ha chiuso a 99,4 punti base: il Btp a dieci anni rende il 4,2%, il Bund tedesco il 3,2%."
    ],
    "corpo": [
     {
-     "h": "Che cosa cambia",
+     "h": "La seduta",
      "p": [
-      "Domenica 6 dicembre alle 21 di New York, cioè alle 3 di notte di lunedì 7 dicembre in Italia, il Nasdaq e NYSE Arca hanno aperto per la prima volta una seduta notturna. Sono due borse di **Wall Street**, il mercato finanziario americano; NYSE Arca fa parte del gruppo della Borsa di New York.",
-      "Ora le **azioni** quotate negli Stati Uniti e gli **ETF**, i fondi che si comprano e vendono in borsa come un'azione, si possono scambiare 23 ore al giorno, da domenica sera a venerdì sera ora di New York. Si resta chiusi nel fine settimana e nelle feste americane."
+      "Lunedì 7 dicembre il Ftse Mib, l'**indice** che riunisce le 40 società più grandi quotate a Milano, ha chiuso in calo dello 0,26%, a 49.763 punti. È rimasto quindi sotto i 50.000 punti.",
+      "Anche le altre borse europee si sono mosse poco: Francoforte ha perso lo 0,45%, Parigi lo 0,01%, mentre Londra ha guadagnato lo 0,01%."
      ]
     },
     {
-     "h": "Gli orari in Italia",
+     "h": "Chi è sceso e chi è salito",
      "p": [
-      "La nuova seduta notturna va dalle 3 alle 10 del mattino, ora italiana. Poi ci sono le sedute che esistevano già: quella prima dell'apertura, dalle 10 alle 15.30, la seduta principale, dalle 15.30 alle 22, e quella dopo la chiusura, dalle 22 alle 2 di notte. Dalle 2 alle 3 c'è un'ora di pausa per i lavori tecnici.",
-      "La seduta principale non cambia: è lì che si concentra la gran parte degli scambi e si fissa il prezzo ufficiale di chiusura."
+      "Tra le grandi società di Milano i cali più forti sono stati quelli di StMicroelectronics, −4,7%, e Technoprobe, −3,9%. La prima produce chip, la seconda strumenti per controllarli. Il rialzo più forte è stato quello di Lottomatica, +3,7%.",
+      "In tutta Europa i titoli tecnologici sono stati deboli. Gli investitori guardavano agli Stati Uniti, dove Nvidia, il grande produttore americano di chip, ha comunicato all'autorità di controllo della borsa di non riuscire a presentare in tempo i suoi conti trimestrali."
      ]
     },
     {
-     "h": "Perché",
+     "h": "Lo spread sotto quota 100",
      "p": [
-      "Il Nasdaq spiega la scelta con le nuove abitudini di chi investe dalle app e con l'esempio di mercati, come quello delle criptovalute, aperti a tutte le ore. Un altro obiettivo è attirare i piccoli investitori dell'Asia, che vivono con orari opposti a quelli di New York."
+      "Lo **spread** è la differenza tra il rendimento dei **Btp**, i titoli di Stato italiani a dieci anni, e quello dei **Bund**, i titoli tedeschi della stessa durata. Si misura in **punti base**: 100 punti base fanno un punto percentuale.",
+      "Alla chiusura di lunedì 7 dicembre lo spread era a 99,4 punti base, di nuovo sotto quota 100. Il Btp a dieci anni rendeva il 4,2% e il Bund il 3,2%."
      ]
     },
     {
-     "h": "I limiti della notte",
+     "h": "Che cosa vuol dire",
      "p": [
-      "Di notte si aspettano molti meno scambi. Con poca **liquidità**, cioè con pochi compratori e venditori, la differenza tra il prezzo a cui si compra e quello a cui si vende tende ad allargarsi, e un ordine può essere eseguito a un prezzo peggiore del previsto.",
-      "Per evitare scambi a prezzi assurdi, nella seduta notturna gli ordini con un prezzo lontano più del 20% da un valore di riferimento vengono respinti. Per chi investe dall'Italia molto dipende dalla propria banca o dal proprio intermediario: non tutti offrono subito la seduta notturna, e orari e tipi di ordine accettati possono cambiare."
+      "Il rendimento è, in pratica, l'interesse che lo Stato paga a chi gli presta soldi comprando i suoi titoli. Lo spread misura quanto l'Italia paga in più della Germania per farsi prestare denaro per dieci anni.",
+      "Quando lo spread scende, gli investitori chiedono un extra più piccolo per prestare all'Italia. Sono movimenti che si leggono su più giorni: una sola seduta dice poco."
      ]
     }
    ],
-   "perche": "Le azioni americane sono nei fondi e nei piani di investimento di molti italiani. Ora il loro prezzo può muoversi anche quando in Italia è notte o mattina presto.",
+   "perche": "Le azioni italiane ed europee sono dentro i fondi e i piani di investimento di molti risparmiatori. Lo spread conta per i conti pubblici: quando è più basso, lo Stato paga meno interessi sui nuovi titoli che emette.",
    "fonti": [
     {
-     "nome": "Nasdaq",
-     "titolo": "Che cos'è lo scambio 23 ore su 24, 5 giorni su 7 (6 dicembre)",
-     "url": "https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading"
+     "nome": "Teleborsa",
+     "titolo": "La chiusura di Piazza Affari, spread e titoli (7 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/07/male-piazza-affari-in-sintonia-con-la-debolezza-degli-altri-listini-europei-111.html"
     },
     {
-     "nome": "Euronews",
-     "titolo": "Le borse americane verso gli scambi a tutte le ore (7 dicembre)",
-     "url": "https://www.euronews.com/2026/12/07/us-stock-exchanges-take-major-step-toward-around-the-clock-trading"
+     "nome": "ANSA (su L'Adige)",
+     "titolo": "Milano chiude in calo: i titoli migliori e peggiori (7 dicembre)",
+     "url": "https://www.ladige.it/attualita/borsa-milano-chiude-in-calo-ftse-mib-0-26-wsbp5922"
     },
     {
-     "nome": "Milano Finanza",
-     "titolo": "Orari in Italia, titoli ammessi e rischi delle sedute notturne (4 dicembre)",
-     "url": "https://www.milanofinanza.it/mfnewswires/wall-street-da-lunedi-7-dicembre-scatta-il-trading-di-23-ore-su-nyse-e-nasdaq-202612041340014230"
-    },
-    {
-     "nome": "Morgan Lewis",
-     "titolo": "Le regole delle nuove sedute di Nasdaq e NYSE Arca (4 dicembre)",
-     "url": "https://www.morganlewis.com/pubs/2026/12/nyse-arca-and-nasdaq-to-launch-23-hour-trading-sessions"
+     "nome": "ANSA (su L'Adige)",
+     "titolo": "La chiusura delle borse europee (7 dicembre)",
+     "url": "https://www.ladige.it/attualita/borsa-europa-volatile-in-chiusura-arretra-con-tecnologici-e-industria-c1qqyxl7"
     },
     {
      "nome": "ANSA",
-     "titolo": "Wall Street aperta anche di notte (6 dicembre)",
-     "url": "https://ansa.it/sito/notizie/topnews/2026/12/06/rivoluzione-a-wall-street-da-oggi-i-listini-aperti-tutta-la-notte_6a239296-cb32-4f08-8758-e30fb7b4df51.html"
+     "titolo": "Lo spread Btp-Bund in chiusura (7 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/07/lo-spread-btp-bund-a-994-punti_6a0ba9d9-07e5-4283-be9c-fa84db19d00f.html"
+    },
+    {
+     "nome": "SoldiOnline",
+     "titolo": "Lo spread torna sotto quota 100 (7 dicembre)",
+     "url": "https://www.soldionline.it/notizie/obbligazioni-italia/spread-btp-bund-torna-sotto-quota-100-cosa-segnala-il-994"
+    },
+    {
+     "nome": "Milano Finanza",
+     "titolo": "Le borse in diretta e il caso Nvidia (7 dicembre)",
+     "url": "https://www.milanofinanza.it/news/borse-oggi-diretta-07-dicembre-2026-chiusura-apertura-europee-borsa-milano-ftse-mib-piazza-affari-202612070734228473"
     }
    ]
   }
