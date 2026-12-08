@@ -28,8 +28,8 @@ const BASI = {
   units: BASI_LIST.map(u => ({ id: u.id, name: u.name, sections: [{ id: u.sid, name: u.name, lessons: u.lessons.filter(lessonOk) }] })).filter(u => u.sections[0].lessons.length)
 };
 // "Azioni": la prima materia a capitoli. Ogni capitolo (un'unità del corso) è una domanda; le lezioni stanno in azioni_src.py e arrivano qui come AZIONI_UNITS.
-// I capitoli escono uno alla volta: quelli non ancora scritti si vedono "in arrivo" (i nomi stanno in AZIONI_L, più sotto).
-// Nella versione inglese AZIONI_UNITS è vuoto finché i capitoli non sono tradotti: il corso non c'è, e in Scopri la materia resta "in arrivo".
+// I capitoli escono uno alla volta: quelli non ancora scritti si vedono "in arrivo" (i nomi stanno nella mappa, più sotto: è il corso Az1).
+// Nella versione inglese AZIONI_UNITS è vuoto finché i capitoli non sono tradotti: il corso non c'è, e nella mappa tutta la materia resta "in arrivo".
 const AZIONI = AZIONI_UNITS.length ? {
   id: 'azioni', name: 'Azioni', badge: 'Az', ico: TrendingUp, color: PESCA, group: 'mercati', ready: true, pace: 75, chapters: true,
   tagline: 'Dall\'idea all\'acquisto',
@@ -339,36 +339,40 @@ const GLOSS_ALIAS = { indice: 'indice di borsa', interesse: 'interessi', rate: '
 const glossKey = t => { const k = String(t || '').toLowerCase().replace(/[.,;:!?()«»“”]/g, '').replace(/\s+/g, ' ').trim(); return GLOSS_DEF[k] ? k : GLOSS_ALIAS[k] || null; };
 const hasTerms = text => (String(text || '').match(/\*\*[^*]+\*\*/g) || []).some(m => glossKey(m.slice(2, -2)));
 
-// Percorsi non ancora pronti: compaiono nel catalogo come "in arrivo".
-// ---- Scopri: le materie divise in cinque categorie ----
-// Una voce è un corso che c'è già ({ course }), una materia in arrivo ({ name, sub }) oppure una materia a capitoli con la sua scheda ({ id, levels, corso }).
-// La scheda mostra i livelli e i capitoli (ogni capitolo è una domanda). I capitoli scritti stanno nel corso `corso`, come unità con il loro numero (num).
-const AZIONI_L = [
-  { tab: 'Come funziona', name: 'Dall\'idea all\'acquisto', learn: ['Capire cosa fa un\'azienda, come guadagna e in che settore gioca', 'Leggere prezzo, P/E e gli altri multipli', 'Comprare e vendere: ordini, costi, dividendi, leva'],
-    parts: [['Conoscere', ['Cos\'è un pezzo di azienda?', 'Cosa fa e come guadagna?', 'In che campo gioca?', 'È più forte delle altre?']], ['Decidere e comprare', ['Costa tanto o poco?', 'Come la compro?']], ['Possedere', ['Cosa mi spetta da socio?', 'Come misuro com\'è andata?', 'A leva e al ribasso: perché fa male', 'Posso battere il mercato?']]] },
-  { tab: 'Come si valuta', name: 'Quanto vale davvero', learn: ['Scontare dividendi e flussi di cassa', 'Trovare il tasso giusto: CAPM, beta, WACC', 'Confrontare con i multipli e con l\'utile residuo'],
-    parts: [['', ['Che valore sto cercando?', 'Quanto vale una cosa che paga per sempre?', 'Da dove viene il tasso?', 'Come prevedo i numeri?', 'Dividendi che crescono a fasi', 'La cassa che l\'azienda produce', 'Il valore finale, e quanto pesa un errore', 'Il confronto con le altre', 'Crea valore o lo distrugge?', 'E se guardo solo quello che possiede?', 'E se non è quotata?', 'Il caso finale']]] }
-];
-const MATERIE = [
-  { id: 'basi', name: 'Basi', sub: 'Da dove si parte', color: AZ, ico: Sprout, items: [
-    { course: 'basi' },
-    { name: 'Numeri e statistica', sub: 'Valore del denaro nel tempo, probabilità, dati' } ] },
-  { id: 'mercati', name: 'Mercati', sub: 'Cosa compri', color: PESCA, ico: TrendingUp, items: [
-    { id: 'azioni', name: 'Azioni', sub: 'Due livelli: come funzionano, quanto valgono', color: PESCA, levels: AZIONI_L, corso: 'azioni' },
-    { name: 'Obbligazioni', sub: 'Prezzo, rendimento, tassi, credito' },
-    { name: 'Derivati', sub: 'Opzioni, future, forward, swap' },
-    { name: 'Altri investimenti', sub: 'Immobili, private equity, hedge fund, materie prime' } ] },
-  { id: 'aziende', name: 'Aziende', sub: 'Cosa c\'è dietro a un titolo', color: MENTA, ico: Briefcase, items: [
-    { name: 'Bilancio', sub: 'Leggere i tre prospetti, capire se i numeri reggono' },
-    { name: 'Finanza d\'impresa', sub: 'Investimenti, debito o capitale, dividendi, fusioni' } ] },
-  { id: 'portafoglio', name: 'Portafoglio', sub: 'Come metti insieme i pezzi', color: LILLA, ico: PieChart, items: [
-    { name: 'Costruire un portafoglio', sub: 'Diversificare, rischio e rendimento, ETF' },
-    { name: 'Misurare rischio e risultati', sub: 'Sharpe, alfa, VaR, fattori' } ] },
-  { id: 'economia', name: 'Economia e regole', sub: 'Il mondo intorno', color: GIALLO, ico: Scale, items: [
-    { name: 'Economia per investire', sub: 'Ciclo, inflazione, Stato, commercio' },
-    { name: 'Cambi e banche centrali', sub: 'Tassi, moneta, valute' },
-    { name: 'Etica e regole', sub: 'I doveri di chi gestisce soldi altrui' } ] }
-];
+// ---- La mappa: tutte le materie, sui quattro gradini ----
+// MAPPA (dev/ordine/mappa.json, che build.sh mette qui sopra) dice tutto quello che FinLearn insegnerà: cinque categorie, le materie, e per ogni materia
+// i suoi corsi, al massimo uno per gradino (Risparmio, Investo, Valuto, Gestisco). Un corso è una fila di capitoli e ogni capitolo è una domanda.
+// Quello che c'è già sta nei corsi veri dell'app; MAPPA_APP dice quale corso della mappa è quale corso dell'app:
+//   - corso a capitoli (Azioni): il capitolo N della mappa è pronto se nel corso c'è l'unità con num N; gli altri sono «in arrivo»;
+//   - corso a unità (le Basi): i capitoli sono le sue unità, con i nomi e l'ordine che hanno lì (così valgono anche in inglese e per paese).
+// Una materia con un paese (p) si vede solo a chi ha scelto quel paese: «Investire in Italia» non si traduce, si riscrive paese per paese.
+const MAPPA_APP = { Ba1: 'basi', Az1: 'azioni' };
+const CAT_STILE = { basi: [AZ, Sprout], mercati: [PESCA, TrendingUp], aziende: [MENTA, Briefcase], portafoglio: [LILLA, PieChart], economia: [GIALLO, Scale] };
+let MAPPA_MEMO = null;
+function mappa() {
+  if (MAPPA_MEMO) return MAPPA_MEMO;
+  const corsi = {}, mat = [];
+  MAPPA.mat.forEach(m => {
+    if (m.p && m.p !== COUNTRY) return;
+    const M = { sig: m.s, nome: m.n, frase: m.f, cat: m.c, color: (CAT_STILE[m.c] || [AZ])[0], corsi: [] };
+    m.corsi.forEach((c, k) => {
+      const app = courseById(MAPPA_APP[c.k]) || null, C = { code: c.k, g: c.g, title: c.t, fine: c.fine, pre: c.pre, mat: M, num: k + 1, app };
+      C.caps = app && !app.chapters ? app.units.map((u, i) => ({ n: i + 1, q: u.name, parte: '', u, corso: C }))
+        : c.ch.map((x, i) => ({ n: i + 1, q: x[0], parte: x[1] || '', u: (app && app.units.find(u => u.num === i + 1)) || null, corso: C }));
+      M.corsi.push(C); corsi[c.k] = C;
+    });
+    mat.push(M);
+  });
+  const cats = MAPPA.cats.map(c => { const st = CAT_STILE[c.id] || [AZ, Sprout]; return { id: c.id, nome: c.n, frase: c.f, color: st[0], ico: st[1], mat: mat.filter(m => m.cat === c.id) }; }).filter(c => c.mat.length);
+  MAPPA_MEMO = { cats, mat, corsi, caps: mat.flatMap(m => m.corsi.flatMap(c => c.caps)), gradini: MAPPA.gradini.map((g, k) => ({ k, nome: g.n, frase: g.f })) };
+  return MAPPA_MEMO;
+}
+// il nome di un corso della mappa: «Azioni 2»; se la materia ha un corso solo basta il nome della materia
+const corsoNome = C => (C.mat.corsi.length > 1 ? `${C.mat.nome} ${C.num}` : C.mat.nome);
+// un capitolo è fatto quando sono fatte (o segnate «la sai già») tutte le sue lezioni; se non è ancora scritto non può esserlo
+const capFatto = x => { const ls = x.u ? unitLessons(x.u) : []; return ls.length > 0 && ls.every(l => isHad(l.key)); };
+// il gradino che si sta salendo: il primo con un capitolo ancora da fare. Contano anche i capitoli non ancora scritti: un gradino finisce quando è finito davvero.
+function gradinoQui() { const M = mappa(); for (let g = 0; g < M.gradini.length; g++) if (M.caps.some(x => x.corso.g === g && !capFatto(x))) return g; return M.gradini.length - 1; }
 
 let COURSES_MEMO = null;
 const losMinutes = l => { const c = l.content || {}; const n = (c.introduction || '').length + (c.sections || []).reduce((s, x) => s + (x.content || '').length, 0); return clamp(Math.round(n / 900) + (l.question ? 2 : 1), 2, 20); };
@@ -438,10 +442,10 @@ function misUnits(c) {
   return [...ids, ...c.units.map(u => u.id).filter(x => more.includes(x) && !ids.includes(x))].map(id => c.units.find(u => u.id === id)).filter(Boolean);
 }
 const misLessons = c => misUnits(c).flatMap(unitLessons);
-// i capitoli di una materia in ordine (per ora quelli del primo livello), con quelli ancora da scrivere al loro posto: [{ u }] oppure [{ soon: { id, name, num } }]
+// i capitoli di un corso a capitoli in ordine, come li dice la mappa, con quelli ancora da scrivere al loro posto: [{ u }] oppure [{ soon: { id, name, num } }]
 function chapterStops(c) {
-  const M = MATERIE.flatMap(g => g.items).find(x => x.corso === c.id), names = M ? M.levels[0].parts.flatMap(p => p[1]) : [];
-  const out = names.map((name, k) => { const u = c.units.find(x => x.num === k + 1); return u ? { u } : { soon: { id: c.id + '-c' + (k + 1), name, num: k + 1 } }; });
+  const C = Object.values(mappa().corsi).find(x => x.app === c);
+  const out = C ? C.caps.map(x => (x.u ? { u: x.u } : { soon: { id: c.id + '-c' + x.n, name: x.q, num: x.n } })) : [];
   c.units.forEach(u => { if (!out.some(x => x.u === u)) out.push({ u }); });
   return out;
 }

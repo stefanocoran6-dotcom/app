@@ -16,3 +16,5 @@ dev/en/lavoro/da_tradurre.txt
 dev/en/lavoro/t_*.txt
 dev/giochi/conti.jsonl
 dev/ordine/azioni.json
+dev/en/mappa_en.json
+dev/en/lavoro/mappa_da_tradurre.txt

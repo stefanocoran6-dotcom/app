@@ -731,7 +731,7 @@ Adesso il tuo percorso è ⇒ Right now your path is
 Il percorso diventa ⇒ Your path becomes
 La lezione che hai già fatto resta fatta, con la sua figurina. ⇒ The lesson you've already done stays done, with its sticker.
 Le {0} che hai già fatto restano fatte, con le loro figurine. ⇒ The {0} you've already done stay done, with their stickers.
-{0} esce dall'app: si riaggiunge quando vuoi da Scopri, con i progressi. ⇒ {0} leaves the app: you can add it back anytime from Discover, with your progress.
+{0} esce dall'app: si riaggiunge quando vuoi dalla mappa, con i progressi. ⇒ {0} leaves the app: you can add it back anytime from the map, with your progress.
 nota un'unità ⇒ =
 note ⇒ =
 unità ⇒ units
@@ -1575,3 +1575,41 @@ Tocca per scrivere il numero ⇒ Tap to type the number
 Scrivi un numero tra {0} e {1}. ⇒ Type a number between {0} and {1}.
 Un numero tra {0} e {1} ⇒ A number between {0} and {1}
 alert ⇒ =
+
+# la mappa (v64): la scala a quattro gradini, la griglia delle materie, la scheda di ogni materia. I nomi di materie, corsi e capitoli stanno in dev/en/mappa_en.txt
+La mappa ⇒ The map
+Sei qui ⇒ You are here
+Tutta la finanza in {0} domande. ⇒ All of finance in {0} questions.
+Tutta la finanza in {0} domande ⇒ All of finance in {0} questions
+Ogni quadratino è un capitolo: una domanda che prima o poi si fa chi investe. Le materie stanno in riga, i gradini in colonna: si sale da sinistra a destra. ⇒ Each little square is a chapter: a question every investor asks sooner or later. Subjects run in rows, steps in columns: you climb from left to right.
+I quattro gradini ⇒ The four steps
+Capitoli: {0} · Pronti oggi: {1} · Fatti da te: {2} ⇒ Chapters: {0} · Ready today: {1} · Done by you: {2}
+Tocca un gradino per leggere cosa vuol dire e mettere in luce la sua colonna. ⇒ Tap a step to read what it means and highlight its column.
+I corsi della materia ⇒ Courses in this subject
+Serve prima: ⇒ First you need:
+{0} · gradino {1} ⇒ {0} · {1} step
+Alla fine ⇒ By the end
+I corsi di questa materia sono ancora da disegnare. ⇒ The courses for this subject are still being planned.
+Tutte le materie e i tuoi percorsi ⇒ All subjects and your paths
+capitolo ⇒ chapter
+pronto oggi ⇒ ready today
+pronti oggi ⇒ ready today
+fatto da te ⇒ done by you
+fatti da te ⇒ done by you
+{0}, gradino {1}. Capitoli: {2}. Pronti: {3}. Fatti: {4}. ⇒ {0}, {1} step. Chapters: {2}. Ready: {3}. Done: {4}.
+{0}. Capitoli: {1} ⇒ {0}. Chapters: {1}
+{0}. In arrivo ⇒ {0}. Coming soon
+Gradino {0}: {1} ⇒ Step {0}: {1}
+Gradino {0} ⇒ {0} step
+Gradino {0} · capitoli fatti: {1} su {2} ⇒ {0} step · chapters done: {1} of {2}
+Da {0} a {1} ⇒ From {0} to {1}
+, capitolo {0} ⇒ , chapter {0}
+, capitoli {0}-{1} ⇒ , chapters {0}-{1}
+Questo corso è ancora da scrivere: i capitoli arrivano uno alla volta. ⇒ This course is still to be written: chapters arrive one at a time.
+Gli altri capitoli arrivano uno alla volta. ⇒ The other chapters arrive one at a time.
+Tutti i capitoli sono pronti. ⇒ All chapters are ready.
+1.5px solid {0} ⇒ =
+2px dotted {0} ⇒ =
+wrap ⇒ =
+opacity .15s ⇒ =
+inset 0 -3px 0 {0} ⇒ =

@@ -67,7 +67,7 @@ function HomeScreen({ nav }) {
       ${others.map(c => { const ls = misLessons(c); return html`<${Row} key=${c.id} icon=${misIcon(c, 20)} title=${c.name} sub=${`${hadCount(ls)} di ${plural(ls.length, 'lezione', 'lezioni')}`} right=${html`<${Ring} pct=${coursePct(c)}/>`} onClick=${() => { s2set({ cur: c.id }); }}/>`; })}
       <${Row} icon=${Ico(CalendarDays, 22)} ibg=${PESCA} title="La sfida del giorno" sub=${giorno.r.length >= GIORNO_N ? `Fatta oggi: ${giorno.r.filter(Boolean).length} su ${GIORNO_N}` : `Oggi tocca a te: ${GIORNO_N} domande uguali per tutti`} chev=${true} onClick=${() => nav.tab('sfide')}/>
       <${NewsHomeRow} nav=${nav}/>
-      <${Row} icon=${Ico(LayoutGrid, 22)} ibg=${AZ} title="Scopri tutti i percorsi" sub="Da aggiungere e in arrivo" chev=${true} last=${true} onClick=${() => nav.go('catalogo')}/>
+      <${Row} icon=${Ico(LayoutGrid, 22)} ibg=${AZ} title="La mappa" sub=${`Tutta la finanza in ${mappa().caps.length} domande`} chev=${true} last=${true} onClick=${() => nav.go('catalogo')}/>
     <//>
     ${dateOpen && html`<${ExamDateSheet} onClose=${() => setDateOpen(false)}/>`}
     ${addOpen && html`<${BSheet} onClose=${() => setAddOpen(false)} label="Aggiungi altre unità">

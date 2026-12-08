@@ -1,0 +1,414 @@
+# La mappa in inglese: una frase per riga, «italiano ⇒ English». La legge dev/en/mappa_en.py (vedi lì le regole).
+# Inglese americano, del tu, parole di tutti i giorni; i termini sono quelli del glossario (stock, bond, fund, yield per le obbligazioni, return per il resto).
+# Le frasi «alla fine» cominciano con la minuscola: nell'app seguono «By the end».
+# Dove in italiano c'è «un euro» in senso generico, in inglese si dice «money» o si lascia solo la cifra: la versione inglese vale sia in dollari sia in euro.
+
+# ---- i quattro gradini ----
+Risparmio ⇒ Save
+Tengo in ordine i miei soldi. ⇒ I keep my money in order.
+Investo ⇒ Invest
+So cosa compro e perché. ⇒ I know what I'm buying and why.
+Valuto ⇒ Value
+So dire quanto vale una cosa. ⇒ I can say what something is worth.
+Gestisco ⇒ Manage
+So costruire e difendere un portafoglio, mio o di altri. ⇒ I can build and defend a portfolio, mine or someone else's.
+
+# ---- le categorie ----
+Basi ⇒ Basics
+Da dove si parte ⇒ Where you start
+Mercati ⇒ Markets
+Cosa compri ⇒ What you buy
+Aziende ⇒ Companies
+Cosa c'è dietro a un titolo ⇒ What's behind a security
+Portafoglio ⇒ Portfolio
+Come metti insieme i pezzi ⇒ How you put the pieces together
+Economia e regole ⇒ Economy and rules
+Il mondo intorno ⇒ The world around you
+
+# ---- Basi della finanza (i capitoli sono le unità del corso: li traduce il corso) ----
+Basi della finanza ⇒ Finance basics
+Dai primi interessi alla pensione: quello che serve a chiunque. ⇒ From your first interest to retirement: what everyone needs.
+tieni in ordine i tuoi soldi, capisci un prestito e sai cosa sono azioni, obbligazioni e fondi. ⇒ you keep your money in order, understand a loan and know what stocks, bonds and funds are.
+
+# ---- Numeri e statistica ----
+Numeri e statistica ⇒ Numbers and statistics
+I conti che stanno sotto a tutto il resto: tempo, rendimento, rischio, prove. ⇒ The math underneath everything else: time, return, risk, evidence.
+I conti che servono ⇒ The math you need
+sconti un flusso, misuri un rendimento e un rischio, e sai quando un numero è una prova e quando è un caso. ⇒ you can discount a cash flow, measure a return and a risk, and tell when a number is evidence and when it's chance.
+Quanto vale oggi un euro di domani? ⇒ What is tomorrow's money worth today?
+Il tempo ⇒ Time
+Quanto vale una fila di pagamenti? ⇒ What is a stream of payments worth?
+Quanto ho guadagnato davvero? ⇒ How much did I really earn?
+Il risultato ⇒ The result
+Come racconto mille numeri con tre? ⇒ How do I sum up a thousand numbers with three?
+Il rischio ⇒ Risk
+Due cose si muovono insieme? ⇒ Do two things move together?
+Quanto è probabile? ⇒ How likely is it?
+Che forma ha il caso? ⇒ What shape does chance have?
+Posso fidarmi di un campione? ⇒ Can I trust a sample?
+La prova ⇒ The evidence
+È bravura o fortuna? ⇒ Is it skill or luck?
+Una retta tra due variabili ⇒ A line between two variables
+Modelli e dati ⇒ Models and data
+costruisci e smonti un modello statistico, e riconosci un risultato troppo bello per essere vero. ⇒ you can build a statistical model and take it apart, and spot a result that's too good to be true.
+Cosa spiega un rendimento? ⇒ What explains a return?
+Quando il modello mente ⇒ When the model lies
+Sì o no? ⇒ Yes or no?
+Il passato dice qualcosa del futuro? ⇒ Does the past say anything about the future?
+Le macchine imparano? ⇒ Do machines learn?
+Dai dati grezzi a un segnale ⇒ From raw data to a signal
+E se provo la strategia sul passato? ⇒ What if I test the strategy on the past?
+
+# ---- Azioni ----
+Azioni ⇒ Stocks
+Dal primo «cos'è un'azione» al valore di un'azienda, fino a gestirne cento. ⇒ From your first “what is a stock?” to valuing a company, all the way to managing a hundred of them.
+Dall'idea all'acquisto ⇒ From idea to purchase
+sai cosa compri, se costa tanto o poco, come si compra e come si misura com'è andata. ⇒ you know what you're buying, whether it's expensive or cheap, how to buy it and how to measure how it went.
+Cos'è un pezzo di azienda? ⇒ What is a piece of a company?
+Conoscere ⇒ Get to know it
+Cosa fa e come guadagna? ⇒ What does it do and how does it make money?
+In che campo gioca? ⇒ What field does it play in?
+È più forte delle altre? ⇒ Is it stronger than the others?
+Costa tanto o poco? ⇒ Is it expensive or cheap?
+Decidere e comprare ⇒ Decide and buy
+Come la compro? ⇒ How do I buy it?
+Cosa mi spetta da socio? ⇒ What am I entitled to as a shareholder?
+Possedere ⇒ Own it
+Come misuro com'è andata? ⇒ How do I measure how it went?
+A leva e al ribasso: perché fa male ⇒ Leverage and short selling: why it hurts
+Posso battere il mercato? ⇒ Can I beat the market?
+Quanto vale davvero ⇒ What it's really worth
+valuti un'azienda con tutti i metodi di un analista e difendi un intervallo di valore. ⇒ you can value a company with every method an analyst uses and defend a range of values.
+Che valore sto cercando? ⇒ What value am I looking for?
+Quanto vale una cosa che paga per sempre? ⇒ What is something that pays forever worth?
+Da dove viene il tasso? ⇒ Where does the rate come from?
+Come prevedo i numeri? ⇒ How do I forecast the numbers?
+Dividendi che crescono a fasi ⇒ Dividends that grow in stages
+La cassa che l'azienda produce ⇒ The cash the company generates
+Il valore finale, e quanto pesa un errore ⇒ Terminal value, and how much a mistake costs
+Il confronto con le altre ⇒ Comparing it with the others
+Crea valore o lo distrugge? ⇒ Does it create value or destroy it?
+E se guardo solo quello che possiede? ⇒ What if I only look at what it owns?
+E se non è quotata? ⇒ What if it isn't publicly traded?
+Il caso finale ⇒ The final case
+Un portafoglio di azioni ⇒ A portfolio of stocks
+sai costruire e difendere un portafoglio di azioni, passivo o attivo. ⇒ you can build and defend a stock portfolio, passive or active.
+A cosa servono le azioni in un portafoglio? ⇒ What are stocks for in a portfolio?
+Copio il mercato: come? ⇒ I'll copy the market: how?
+Provo a batterlo: con quale idea? ⇒ I'll try to beat it: with what idea?
+Come si costruisce un portafoglio attivo? ⇒ How do you build an active portfolio?
+Il caso: tre mandati ⇒ The case: three mandates
+
+# ---- Obbligazioni ----
+Obbligazioni ⇒ Bonds
+Prestare soldi: quanto rende, quanto rischia, come si gestisce. ⇒ Lending money: what it pays, what it risks, how to manage it.
+Prestare soldi ⇒ Lending money
+leggi un'obbligazione, ne calcoli prezzo e rendimento, e sai cosa rischi con i tassi e con chi l'ha emessa. ⇒ you can read a bond, work out its price and yield, and know what you're risking on rates and on the issuer.
+Presto mille euro: cosa mi torna? ⇒ I lend a thousand: what do I get back?
+Perché oggi costa 96? ⇒ Why does it cost 96 today?
+Quanto mi rende davvero? ⇒ What does it really pay me?
+E se i tassi salgono mentre ce l'ho? ⇒ What if rates rise while I hold it?
+E se non mi ripaga? ⇒ What if it doesn't pay me back?
+Perché due anni rendono meno di dieci? ⇒ Why do two years pay less than ten?
+Non tutte pagano allo stesso modo ⇒ They don't all pay the same way
+Dove nasce e dove si scambia? ⇒ Where is it born and where does it trade?
+Cosa c'è dentro un titolo «impacchettato»? ⇒ What's inside a “packaged” security?
+Il caso: tre obbligazioni per Nora ⇒ The case: three bonds for Nora
+Quanto vale, quanto rischia ⇒ What it's worth, what it risks
+valuti un'obbligazione con opzioni e con rischio di credito, senza arbitraggio. ⇒ you can value a bond with options and credit risk, with no arbitrage.
+Perché un solo tasso non basta più? ⇒ Why isn't one rate enough anymore?
+Un albero dei tassi senza arbitraggio ⇒ An arbitrage-free rate tree
+Quanto vale il diritto di rimborsare prima? ⇒ What is the right to repay early worth?
+Tetti, pavimenti e convertibili ⇒ Caps, floors and convertibles
+Da dove viene la forma della curva? ⇒ Where does the shape of the curve come from?
+Quanto vale il rischio di non essere ripagati? ⇒ What is the risk of not being repaid worth?
+Comprare protezione contro un'insolvenza ⇒ Buying protection against a default
+Il caso: l'obbligazione richiamabile di Velonda ⇒ The case: Velonda's callable bond
+Un portafoglio di obbligazioni ⇒ A portfolio of bonds
+gestisci un portafoglio di obbligazioni contro un impegno o contro un indice. ⇒ you can manage a bond portfolio against a liability or against an index.
+A cosa servono le obbligazioni in un portafoglio? ⇒ What are bonds for in a portfolio?
+Ho impegni da pagare: come li copro? ⇒ I have payments to make: how do I cover them?
+Copiare un indice di obbligazioni ⇒ Copying a bond index
+Scommettere sulla curva ⇒ Betting on the curve
+Scommettere sul credito ⇒ Betting on credit
+Il caso: un mandato obbligazionario dall'inizio alla fine ⇒ The case: a bond mandate from start to finish
+
+# ---- Fondi ed ETF ----
+Fondi ed ETF ⇒ Funds and ETFs
+Comprare il mercato in un colpo solo, sapendo cosa c'è dentro e quanto costa. ⇒ Buying the market in one go, knowing what's inside and what it costs.
+Comprare il mercato in un colpo ⇒ Buying the market in one go
+scegli un fondo o un ETF sapendo cosa copia, quanto costa e cosa può andare storto. ⇒ you can pick a fund or an ETF knowing what it tracks, what it costs and what can go wrong.
+Perché comprare tutto insieme? ⇒ Why buy everything at once?
+Chi sceglie i titoli: una persona o un indice? ⇒ Who picks the securities: a person or an index?
+Che cos'è un ETF? ⇒ What is an ETF?
+Quanto mi costa davvero? ⇒ What does it really cost me?
+Come lo scelgo? ⇒ How do I choose one?
+Come li metto insieme? ⇒ How do I put them together?
+Cosa può andare storto? ⇒ What can go wrong?
+Il caso: il primo portafoglio di Nora ⇒ The case: Nora's first portfolio
+Dentro la macchina ⇒ Inside the machine
+sai come funziona un ETF da dentro e come lo usa un gestore. ⇒ you know how an ETF works on the inside and how a manager uses it.
+Chi crea le quote di un ETF? ⇒ Who creates an ETF's shares?
+Da dove nasce lo scarto dall'indice? ⇒ Where does the gap from the index come from?
+Quanto costa scambiarlo e tenerlo? ⇒ What does it cost to trade it and to hold it?
+A cosa serve a un gestore? ⇒ What does a manager use it for?
+Chi lavora nel risparmio gestito? ⇒ Who works in asset management?
+
+# ---- Derivati ----
+Derivati ⇒ Derivatives
+Contratti sul futuro: a cosa servono, quanto valgono, come si usano. ⇒ Contracts on the future: what they're for, what they're worth, how to use them.
+A cosa servono ⇒ What they're for
+sai cosa sono forward, future, swap e opzioni, a cosa servono e perché hanno quel prezzo. ⇒ you know what forwards, futures, swaps and options are, what they're for and why they're priced the way they are.
+Posso bloccare oggi il prezzo di domani? ⇒ Can I lock in tomorrow's price today?
+E se l'altro non paga? ⇒ What if the other side doesn't pay?
+Voglio proteggermi ma tenermi il bello ⇒ I want protection but I want to keep the upside
+Il mio debito è a tasso variabile: posso cambiarlo? ⇒ My debt has a floating rate: can I change that?
+Qual è il prezzo giusto di un forward? ⇒ What is the right price for a forward?
+Qual è il prezzo giusto di un'opzione? ⇒ What is the right price for an option?
+Assicurarsi contro un fallimento ⇒ Insuring against a default
+Chi c'è dall'altra parte? ⇒ Who is on the other side?
+Il caso: Velonda copre alluminio, dollari e tasso ⇒ The case: Velonda hedges aluminum, dollars and interest rates
+Quanto valgono ⇒ What they're worth
+prezzi un'opzione e uno swap, e sai coprire una posizione. ⇒ you can price an option and a swap, and hedge a position.
+L'albero a più passi ⇒ The multi-step tree
+La formula più famosa ⇒ The most famous formula
+Come si muove il prezzo di un'opzione? ⇒ How does an option's price move?
+Che volatilità si aspetta il mercato? ⇒ How much volatility does the market expect?
+Opzioni su future e su tassi ⇒ Options on futures and on interest rates
+Un forward su qualunque cosa ⇒ A forward on anything
+Quanto vale uno swap oggi? ⇒ What is a swap worth today?
+Il caso: prezzare e coprire una put su Velonda ⇒ The case: pricing and hedging a put on Velonda
+Come si usano ⇒ How to use them
+scegli la strategia giusta per un'idea di mercato o per un rischio da togliere. ⇒ you can pick the right strategy for a market view or for a risk you want to remove.
+Costruire un profilo di guadagno ⇒ Building a payoff profile
+Scommettere sulla direzione o sulla calma ⇒ Betting on direction or on calm
+Cambiare il rischio di tasso senza vendere i titoli ⇒ Changing interest rate risk without selling the securities
+Cambiare il rischio azionario ⇒ Changing stock market risk
+Gestire il rischio di cambio ⇒ Managing currency risk
+Comprare e vendere volatilità ⇒ Buying and selling volatility
+Il caso: tre clienti, tre coperture ⇒ The case: three clients, three hedges
+
+# ---- Altri investimenti ----
+Altri investimenti ⇒ Alternative investments
+Immobili, materie prime, aziende non quotate, fondi speculativi, cripto: cosa sono davvero. ⇒ Real estate, commodities, private companies, hedge funds, crypto: what they really are.
+Oltre azioni e obbligazioni ⇒ Beyond stocks and bonds
+sai cosa c'è dentro ogni investimento «alternativo», come si entra, quanto costa e cosa promette davvero. ⇒ you know what's inside every “alternative” investment, how you get in, what it costs and what it really promises.
+Mattoni: conviene investire in immobili? ⇒ Bricks and mortar: is real estate worth investing in?
+Oro, petrolio, grano ⇒ Gold, oil, wheat
+Strade, reti, energia ⇒ Roads, networks, energy
+Aziende non quotate: comprarle o prestar loro soldi ⇒ Private companies: buying them or lending to them
+Fondi speculativi: cosa fanno davvero? ⇒ Hedge funds: what do they really do?
+Cripto e attività digitali ⇒ Crypto and digital assets
+Come si entra, e quanto costa? ⇒ How do you get in, and what does it cost?
+Come misuro una cosa che non ha un prezzo ogni giorno? ⇒ How do I measure something that has no daily price?
+Il caso: quanto «altro» mettere ⇒ The case: how much “other stuff” to hold
+Valutarli a fondo ⇒ Valuing them in depth
+valuti un immobile, una startup, un'acquisizione a debito e una strategia speculativa. ⇒ you can value a property, a startup, a leveraged buyout and a hedge fund strategy.
+Quanto vale un immobile? ⇒ What is a property worth?
+Quanto vale una società immobiliare quotata? ⇒ What is a listed real estate company worth?
+Quanto vale una startup, e un'acquisizione a debito? ⇒ What is a startup worth, and a leveraged buyout?
+Materie prime a fondo ⇒ Commodities in depth
+Fondi speculativi a fondo ⇒ Hedge funds in depth
+Il caso: un fondo compra Pedalta ⇒ The case: a fund buys Pedalta
+
+# ---- Bilancio ----
+Bilancio ⇒ Financial statements
+Leggere i conti di un'azienda, e capire se reggono. ⇒ Reading a company's accounts, and telling whether they hold up.
+Leggere un bilancio ⇒ Reading financial statements
+leggi i tre prospetti, calcoli gli indici e sai dove guardare quando qualcosa non torna. ⇒ you can read the three statements, work out the ratios and know where to look when something doesn't add up.
+Guadagna davvero? ⇒ Does it really make money?
+Gli utili diventano cassa? ⇒ Do earnings turn into cash?
+Cosa possiede, cosa deve? ⇒ What does it own, what does it owe?
+Sta meglio o peggio delle altre? ⇒ Is it doing better or worse than the others?
+Quanto vale il magazzino? ⇒ What is the inventory worth?
+Quanto valgono impianti e marchi? ⇒ What are plants and brands worth?
+Tasse: quelle pagate e quelle a bilancio ⇒ Taxes: the ones paid and the ones on the books
+Debiti, affitti e pensioni ⇒ Debt, leases and pensions
+Posso fidarmi di questi numeri? ⇒ Can I trust these numbers?
+Il caso: il bilancio di Velonda dalla prima all'ultima pagina ⇒ The case: Velonda's annual report from the first page to the last
+Bilancio a fondo ⇒ Financial statements in depth
+rimetti a posto i numeri di un gruppo complicato e costruisci un modello a tre prospetti. ⇒ you can straighten out the numbers of a complicated group and build a three-statement model.
+Quando un'azienda ne possiede un'altra ⇒ When one company owns another
+Quanto costano davvero i dipendenti? ⇒ What do employees really cost?
+Un gruppo, molte valute ⇒ One group, many currencies
+Leggere una banca e un'assicurazione ⇒ Reading a bank and an insurer
+Scoprire i trucchi ⇒ Spotting the tricks
+Rimettere a posto i numeri ⇒ Straightening out the numbers
+Il caso: due aziende che sembrano uguali e non lo sono ⇒ The case: two companies that look the same and aren't
+
+# ---- Finanza d'impresa ----
+Finanza d'impresa ⇒ Corporate finance
+Le decisioni di chi guida un'azienda: investire, finanziarsi, restituire, comprare. ⇒ The decisions of those who run a company: investing, raising money, paying it back, buying.
+Le decisioni di un'azienda ⇒ A company's decisions
+giudichi un investimento, una scelta tra debito e azioni e una politica dei dividendi. ⇒ you can judge an investment, a choice between debt and equity, and a dividend policy.
+Conviene costruire lo stabilimento? ⇒ Is building the plant worth it?
+Con che soldi lo pago? ⇒ What money do I pay for it with?
+Quanto costa quel denaro? ⇒ What does that money cost?
+E la cassa di tutti i giorni? ⇒ And the day-to-day cash?
+Quanto restituire ai soci? ⇒ How much to give back to shareholders?
+Chi comanda, e per chi lavora? ⇒ Who is in charge, and who do they work for?
+Il caso: lo stabilimento delle bici elettriche ⇒ The case: the e-bike plant
+Operazioni straordinarie ⇒ Mergers and restructurings
+stimi il costo del capitale di un'azienda vera e giudichi una fusione o una ristrutturazione. ⇒ you can estimate a real company's cost of capital and judge a merger or a restructuring.
+Quanto costa davvero il capitale? ⇒ What does capital really cost?
+Comprare un'altra azienda ⇒ Buying another company
+Dividere, vendere, ristrutturare ⇒ Splitting, selling, restructuring
+Investimenti difficili ⇒ Hard investment decisions
+Proprietà, consiglio e sostenibilità nell'analisi ⇒ Ownership, the board and sustainability in the analysis
+Il caso: Velonda compra Pedalta? ⇒ The case: should Velonda buy Pedalta?
+
+# ---- Costruire un portafoglio ----
+Costruire un portafoglio ⇒ Building a portfolio
+Dal singolo titolo all'insieme: quanto di ogni cosa, e perché. ⇒ From a single security to the whole: how much of each thing, and why.
+Dai titoli al portafoglio ⇒ From securities to a portfolio
+sai perché si diversifica, quanto rischio prendere e come dividere i soldi tra le classi. ⇒ you know why you diversify, how much risk to take and how to split your money across asset classes.
+Perché due titoli rischiano meno di uno? ⇒ Why are two securities less risky than one?
+Qual è la combinazione migliore? ⇒ What is the best mix?
+Quanto dovrebbe rendere un titolo? ⇒ How much should a security return?
+Quanto rischio posso e voglio prendere? ⇒ How much risk can I take, and how much do I want to?
+Come divido tra le classi? ⇒ How do I split across asset classes?
+Come lo tengo in ordine? ⇒ How do I keep it in order?
+Il caso: il portafoglio di Nora ⇒ The case: Nora's portfolio
+L'allocazione di mestiere ⇒ Asset allocation, the professional way
+costruisci l'allocazione di una famiglia o di un fondo con i vincoli del mondo vero. ⇒ you can build the asset allocation of a family or a fund with real-world constraints.
+Da dove parto? ⇒ Where do I start?
+Ottimizzare, e i suoi difetti ⇒ Optimizing, and its flaws
+Coprire impegni e obiettivi ⇒ Covering liabilities and goals
+I vincoli del mondo vero ⇒ Real-world constraints
+Quanto «altro» metterci? ⇒ How much “other stuff” to add?
+Il caso: un fondo pensione e una famiglia ⇒ The case: a pension fund and a family
+
+# ---- Misurare rischio e risultati ----
+Misurare rischio e risultati ⇒ Measuring risk and results
+Com'è andata, perché, e quanto si può perdere. ⇒ How it went, why, and how much you can lose.
+Com'è andata, e perché ⇒ How it went, and why
+giudichi un gestore: rendimento, rischio, da dove viene il risultato, bravura o fortuna. ⇒ you can judge a manager: return, risk, where the result comes from, skill or luck.
+Com'è andata davvero? ⇒ How did it really go?
+Ne è valsa la pena, per il rischio preso? ⇒ Was it worth it, for the risk taken?
+Da dove viene il risultato? ⇒ Where does the result come from?
+Cosa spiega i rendimenti? ⇒ What explains the returns?
+Quanto vale un gestore attivo? ⇒ What is an active manager worth?
+Bravura o fortuna? Come scelgo un gestore? ⇒ Skill or luck? How do I choose a manager?
+Il caso: due fondi con lo stesso rendimento ⇒ The case: two funds with the same return
+Rischio e controllo ⇒ Risk and control
+misuri e limiti il rischio di un portafoglio, e sai quanto costa muoverlo. ⇒ you can measure and limit a portfolio's risk, and you know what it costs to move it.
+Che cos'è il rischio, per chi gestisce? ⇒ What is risk, to a manager?
+Quanto posso perdere in un giorno brutto? ⇒ How much can I lose on a bad day?
+E in un giorno pessimo? ⇒ And on a terrible day?
+Mettere limiti ⇒ Setting limits
+Quanto costa comprare e vendere? ⇒ What does it cost to buy and sell?
+Il caso: un anno nell'ufficio rischi ⇒ The case: a year in the risk office
+
+# ---- I soldi degli altri ----
+I soldi degli altri ⇒ Other people's money
+Gestire il patrimonio di una persona o di un'istituzione. ⇒ Managing the wealth of a person or an institution.
+Persone e istituzioni ⇒ People and institutions
+scrivi la politica d'investimento di una famiglia e di un'istituzione, e la difendi. ⇒ you can write the investment policy for a family and for an institution, and defend it.
+Chi ho davanti? ⇒ Who am I dealing with?
+Una persona, una famiglia ⇒ A person, a family
+Basteranno i soldi? ⇒ Will the money be enough?
+Quanto vale il lavoro di una vita? ⇒ What is a lifetime of work worth?
+Le tasse cambiano tutto ⇒ Taxes change everything
+Troppo di una cosa sola ⇒ Too much of one thing
+Passare il patrimonio ⇒ Passing on wealth
+La testa del cliente, e la mia ⇒ The client's mind, and mine
+Fondi pensione ⇒ Pension funds
+Un'istituzione ⇒ An institution
+Fondazioni, fondi di dotazione, fondi sovrani ⇒ Foundations, endowments, sovereign wealth funds
+Banche e assicurazioni ⇒ Banks and insurers
+Il caso: una famiglia e una fondazione ⇒ The case: a family and a foundation
+
+# ---- Economia per investire ----
+Economia per investire ⇒ Economics for investors
+Capire il mondo in cui i mercati si muovono, fino a farci una previsione. ⇒ Understanding the world markets move in, all the way to making a forecast.
+Come gira l'economia ⇒ How the economy turns
+leggi una notizia di economia e capisci cosa vuol dire per chi investe. ⇒ you can read an economic news story and understand what it means for investors.
+Il PIL è salito dello 0,1%: e quindi? ⇒ GDP rose 0.1%: so what?
+Perché l'economia va a onde? ⇒ Why does the economy move in waves?
+Perché i prezzi salgono? ⇒ Why do prices rise?
+Cosa può fare la banca centrale? ⇒ What can the central bank do?
+Cosa può fare lo Stato? ⇒ What can the government do?
+Chi decide il prezzo di una cosa? ⇒ Who decides the price of something?
+Quanta concorrenza c'è? ⇒ How much competition is there?
+Perché i paesi commerciano, e litigano? ⇒ Why do countries trade, and fight?
+Il caso: leggere un anno di notizie ⇒ The case: reading a year of news
+Dall'economia ai rendimenti ⇒ From the economy to returns
+passi da uno scenario economico al rendimento atteso di ogni classe di investimento. ⇒ you can go from an economic scenario to the expected return of each asset class.
+Perché alcuni paesi crescono e altri no? ⇒ Why do some countries grow and others don't?
+Regole: a cosa servono e quanto costano ⇒ Regulation: what it's for and what it costs
+Come si costruisce una previsione? ⇒ How do you build a forecast?
+Dal ciclo ai mercati ⇒ From the cycle to the markets
+Che rendimento aspettarsi da ogni classe? ⇒ What return to expect from each asset class?
+Il caso: le ipotesi di mercato per i prossimi dieci anni ⇒ The case: market assumptions for the next ten years
+
+# ---- Cambi e banche centrali ----
+Cambi e banche centrali ⇒ Currencies and central banks
+Come nasce un cambio, cosa lo muove, cosa c'entrano le banche centrali. ⇒ How an exchange rate comes about, what moves it, and where central banks come in.
+Come funziona un cambio ⇒ How an exchange rate works
+leggi una quotazione, calcoli un cambio incrociato e sai cosa succede a un investimento in un'altra valuta. ⇒ you can read a quote, work out a cross rate and know what happens to an investment in another currency.
+Quanto vale un euro in dollari? ⇒ How many dollars is one euro worth?
+Chi scambia valute, e come? ⇒ Who trades currencies, and how?
+Cosa decide una banca centrale sul cambio? ⇒ What does a central bank decide about the exchange rate?
+Un cambio debole aiuta? ⇒ Does a weak currency help?
+Cosa succede al mio investimento all'estero? ⇒ What happens to my investment abroad?
+Cosa muove un cambio ⇒ What moves an exchange rate
+spieghi un cambio a termine, giudichi una parità e riconosci i segni di una crisi valutaria. ⇒ you can explain a forward exchange rate, judge a parity condition and recognize the signs of a currency crisis.
+Da dove viene il cambio a termine? ⇒ Where does the forward rate come from?
+Le parità funzionano? ⇒ Do the parity conditions work?
+Guadagnare sulla differenza dei tassi ⇒ Earning from the interest rate gap
+Cosa muove un cambio nel lungo periodo? ⇒ What moves an exchange rate in the long run?
+Controlli, interventi, crisi ⇒ Controls, interventions, crises
+Il caso: Velonda vende in dollari ⇒ The case: Velonda sells in dollars
+
+# ---- Assicurazioni ----
+Assicurazioni ⇒ Insurance
+Chi si prende i tuoi rischi, quanto ti costa e come fa a mantenere la promessa. ⇒ Who takes on your risks, what it costs you and how they keep the promise.
+Passare un rischio a un altro ⇒ Handing a risk to someone else
+leggi una polizza, capisci come nasce il premio e sai quali rischi conviene assicurare e quali tenerti. ⇒ you can read a policy, understand where the premium comes from and know which risks are worth insuring and which to keep.
+Perché pagare per un guaio che forse non arriva? ⇒ Why pay for trouble that may never come?
+Cosa c'è scritto in una polizza? ⇒ What does a policy actually say?
+Come nasce il prezzo di una polizza? ⇒ Where does the price of a policy come from?
+Perché la compagnia vuole sapere tutto di me? ⇒ Why does the insurer want to know everything about me?
+Casa, auto, danni agli altri ⇒ Home, car, harm to others
+Proteggere chi resta, o risparmiare? ⇒ Protecting those left behind, or saving?
+Salute, infortuni, non autosufficienza ⇒ Health, accidents, long-term care
+È successo: e adesso chi paga? ⇒ It happened: now who pays?
+Il caso: cosa assicura Nora, e cosa no ⇒ The case: what Nora insures, and what she doesn't
+Dentro una compagnia ⇒ Inside an insurer
+leggi i conti di una compagnia, capisci da dove guadagna e sai dire se quello che ha messo da parte basta. ⇒ you can read an insurer's accounts, understand where it makes money and say whether what it has set aside is enough.
+Come guadagna chi incassa prima e paga dopo? ⇒ How do you make money by collecting first and paying later?
+I premi bastano a pagare i sinistri? ⇒ Do premiums cover the claims?
+Quanto mettere da parte per i sinistri di domani? ⇒ How much to set aside for tomorrow's claims?
+Una promessa a quarant'anni: quanto vale oggi? ⇒ A forty-year promise: what is it worth today?
+Dove investe una compagnia, e perché? ⇒ Where does an insurer invest, and why?
+E se il guaio è troppo grosso per una sola? ⇒ What if the trouble is too big for one insurer?
+Come si legge il bilancio di una compagnia? ⇒ How do you read an insurer's financial statements?
+Quanto vale una compagnia? ⇒ What is an insurer worth?
+Il caso: due compagnie a confronto ⇒ The case: two insurers compared
+Restare solvibili ⇒ Staying solvent
+sai quanto capitale deve avere una compagnia, cosa lo fa salire e scendere e come si tiene sotto controllo. ⇒ you know how much capital an insurer must hold, what makes it go up and down and how it's kept under control.
+Quanto capitale serve per reggere un anno nero? ⇒ How much capital does it take to survive a terrible year?
+Quanto valgono gli impegni, ai prezzi di oggi? ⇒ What are the liabilities worth, at today's prices?
+Quali rischi contano, e quanto? ⇒ Which risks count, and how much?
+Formula uguale per tutti o modello fatto in casa? ⇒ One formula for everyone, or a home-built model?
+Con quale capitale si copre il requisito? ⇒ What capital covers the requirement?
+Cosa fa muovere l'indice di solvibilità? ⇒ What moves the solvency ratio?
+Chi controlla, e cosa si racconta fuori? ⇒ Who checks, and what gets reported to the outside?
+Solvibile non vuol dire liquida: e la cassa? ⇒ Solvent doesn't mean liquid: what about cash?
+Il caso: un anno nel comitato rischi ⇒ The case: a year on the risk committee
+
+# ---- Investire in Italia (si vede solo a chi ha scelto l'Italia: sono solo i titoli, il corso si scrive paese per paese) ----
+Investire in Italia ⇒ Investing in Italy
+Tasse, strumenti e tutele che cambiano da paese a paese. ⇒ Taxes, products and protections that change from country to country.
+Tasse, strumenti e tutele ⇒ Taxes, products and protections
+sai quante tasse paghi su quello che guadagni, quali strumenti esistono solo qui e chi ti tutela. ⇒ you know how much tax you pay on what you earn, which products exist only here and who protects you.
+Quante tasse pago su quello che guadagno? ⇒ How much tax do I pay on what I earn?
+Quali strumenti esistono solo qui? ⇒ Which products exist only here?
+Come mi costruisco una pensione di scorta? ⇒ How do I build a backup pension?
+Cosa cambia se compro casa? ⇒ What changes if I buy a home?
+Chi mi tutela, e a chi mi rivolgo? ⇒ Who protects me, and who do I turn to?
+Come passo i soldi a chi viene dopo? ⇒ How do I pass my money on to those who come after me?
+
+# ---- Etica e regole ----
+Etica e regole ⇒ Ethics and rules
+I doveri di chi gestisce soldi altrui, i conflitti d'interesse e come si presentano i risultati di una gestione. ⇒ The duties of those who manage other people's money, conflicts of interest and how investment results are presented.

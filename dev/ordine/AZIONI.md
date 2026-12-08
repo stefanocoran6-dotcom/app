@@ -15,7 +15,7 @@ Tutto quello che serve per scrivere un capitolo nuovo senza perdere il filo.
 - **Fine capitolo**: una lezione-caso (domande con gli stessi dati, sotto la linguetta «Il caso») che si chiude con il campo delle stime e il verdetto.
 - **Laboratorio di calcolo**: numeri sempre diversi (stampi con `lab` in `p44_motore.js`). Sta in fondo a una parte (`lab=` della parte).
 - **Capitoli indipendenti**: ognuno dice quali unità delle Basi dà per scontate (`pre=` del capitolo) e ripresenta in due righe Nora e Velonda.
-- I capitoli escono uno alla volta. Quelli non scritti si vedono «in arrivo»: i nomi stanno in `AZIONI_L` (`p10_data.js`).
+- I capitoli escono uno alla volta. Quelli non scritti si vedono «in arrivo»: i nomi stanno nella mappa (`dev/ordine/mappa.json`, corso `Az1`).
 
 ## Che cosa è nostro
 

@@ -47,5 +47,4 @@ export default [
   ["const leg = [[AZ, 'solid', 'Viva'], [T_GR, 'solid', 'Sbiadisce'], [GIALLO, 'solid', 'Dorata'], ['transparent', 'dashed', 'Manca']];", "const leg = [[AZ, 'solid', 'Alive'], [T_GR, 'solid', 'Fading'], [GIALLO, 'solid', 'Golden'], ['transparent', 'dashed', 'Missing']];"],
   ["nk === 1 ? 'nota un\\'unità' : 'note ' + (NUM_IT[nk] || nk) + ' unità'", "nk === 1 ? 'one unit' : (NUM_IT[nk] || nk) + ' units'"],
   ["${d} ${d === 1 ? 'lezione fatta' : 'lezioni fatte'} su ${ls.length}", "${d} of ${ls.length} lessons done"],
-  ["[[c.lessons.length, 'lezioni'], [c.units.length, c.group === 'cert' ? 'argomenti' : 'unità'], [mins < 90 ? mins + ' min' : Math.round(mins / 60) + ' ore', 'in tutto']]", "[[c.lessons.length, 'lessons'], [c.units.length, c.group === 'cert' ? 'topics' : 'units'], [mins < 90 ? mins + ' min' : Math.round(mins / 60) + ' hours', 'in total']]"],
 ];

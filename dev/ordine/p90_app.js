@@ -21,7 +21,6 @@ const SCREENS = {
   pro: p => html`<${ProScreen} ...${p}/>`,
   catalogo: p => html`<${CatalogScreen} ...${p}/>`,
   livello: p => html`<${LevelScreen} ...${p}/>`,
-  scheda: p => html`<${CourseSheetScreen} ...${p}/>`,
   schedaMateria: p => html`<${MateriaScreen} ...${p}/>`
 };
 // ---- trasloco ----

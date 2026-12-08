@@ -175,6 +175,7 @@ function ProfiloScreen({ nav }) {
     <${Sheet}>
       <${Stats3} items=${[[streakDays(), 'giorni di fila'], [fmtInt((K.stats && K.stats.xp) || 0), 'punti XP'], [(cur ? coursePct(cur) : 0) + '%', cur ? 'di ' + misName(cur) : 'del percorso']]}/>
       <div style="height:2px;background:${SEP};margin:18px 0 0"></div>
+      <${Row} icon=${Ico(LayoutGrid, 22)} ibg=${AZ} title="La mappa" sub=${`Gradino ${mappa().gradini[gradinoQui()].nome} · capitoli fatti: ${mappa().caps.filter(capFatto).length} su ${mappa().caps.length}`} chev=${true} onClick=${() => nav.go('catalogo')}/>
       <${Row} icon=${Ico(Crown, 22)} ibg=${GIALLO} title="FinLearn Pro" sub=${K.isPro ? 'Attivo' : 'Provalo gratis per 7 giorni'} chev=${true} onClick=${() => nav.go('pro')}/>
       <${Row} icon=${Ico(SlidersHorizontal, 22)} title="Impostazioni" sub="Il tuo percorso, la lingua e i tuoi dati" chev=${true} last=${true} onClick=${() => nav.go('impostazioni')}/>
     <//>
@@ -337,7 +338,7 @@ function SettingsScreen({ nav, sheet: sheet0 }) {
         <h2 class="o-h2" style="margin-bottom:2px">Il tuo percorso</h2>
         ${R('Obiettivo', P.goal, () => { setPick(m.goal); setSheet('obiettivo'); })}
         ${R('Livello', nk ? 'So già qualcosa' : 'Parto da zero', () => setSheet('livello'))}
-        ${R('I tuoi percorsi', misCourses().map(misName).join(', '), () => nav.go('catalogo'))}
+        ${R('La mappa', 'Tutte le materie e i tuoi percorsi', () => nav.go('catalogo'))}
         ${R('Minuti al giorno', `${set.goalMin} minuti`, () => setSheet('goal'), null, true)}
         <p style="margin-top:4px;padding:10px 14px;background:${T_GR};border-radius:14px;font-size:13px;line-height:18px;font-weight:600">Da qui dipende cosa trovi in Impara, Allenati, Sfide e AI Coach. Se cambi, i progressi restano.</p></div>
       ${H('Studio')}
@@ -366,7 +367,7 @@ function SettingsScreen({ nav, sheet: sheet0 }) {
           <span class="o-ibox" style="width:36px;height:36px;border-radius:11px">${Ico(I, 20)}</span><span class="o-grow" style="font-size:16px;line-height:20px;font-weight:800">${t}</span>
           ${id === m.goal && pick !== id ? html`<span class="o-tag" style="background:${T_GR}">Adesso</span>`
             : html`<span style=${{ width: 26, height: 26, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', border: `2.5px solid ${INK}`, background: pick === id ? INK : '#fff', color: '#fff' }}>${pick === id && PathIco(D_CHECK, 14, 3.6)}</span>`}</button>`)}</div>
-        <p style="margin:14px 0 16px;padding:12px 16px;background:${T_GR};border-radius:16px;font-size:14px;line-height:20px;font-weight:600">${same ? 'Adesso il tuo percorso è ' : 'Il percorso diventa '}<b style="font-weight:800">${tp.name}</b>, ${plural(tn, 'lezione', 'lezioni')}.${!same && dn ? (dn === 1 ? ' La lezione che hai già fatto resta fatta, con la sua figurina.' : ` Le ${dn} che hai già fatto restano fatte, con le loro figurine.`) : ''}${!same && tp.course !== P.course ? ` ${courseById(P.course).name} esce dall'app: si riaggiunge quando vuoi da Scopri, con i progressi.` : ''}</p>
+        <p style="margin:14px 0 16px;padding:12px 16px;background:${T_GR};border-radius:16px;font-size:14px;line-height:20px;font-weight:600">${same ? 'Adesso il tuo percorso è ' : 'Il percorso diventa '}<b style="font-weight:800">${tp.name}</b>, ${plural(tn, 'lezione', 'lezioni')}.${!same && dn ? (dn === 1 ? ' La lezione che hai già fatto resta fatta, con la sua figurina.' : ` Le ${dn} che hai già fatto restano fatte, con le loro figurine.`) : ''}${!same && tp.course !== P.course ? ` ${courseById(P.course).name} esce dall'app: si riaggiunge quando vuoi dalla mappa, con i progressi.` : ''}</p>
         <div class="o-col" style="gap:10px"><${Btn} cls="lg" disabled=${same} onClick=${() => { misSetGoal(pick); setSheet(null); nav.toast(`Fatto: adesso il tuo percorso è ${tp.name}.`); }}>Cambia obiettivo<//><${Btn} cls="lg flat" bg="#fff" onClick=${() => setSheet(null)}>Annulla<//></div><//>`; })()}
     ${sheet === 'livello' && html`<${BSheet} onClose=${() => setSheet(null)} label="Livello"><h2 class="o-big">Da dove parti?</h2>
       <p class="o-body o-mut" style="margin:6px 0 16px">${nk ? `Rally ti ha segnato come già ${nk === 1 ? 'nota un\'unità' : 'note ' + (NUM_IT[nk] || nk) + ' unità'}. Con le 5 domande ricalcola da dove parti.` : 'Stai seguendo il percorso dalla prima unità. Con 5 domande Rally ti fa saltare quello che sai già.'}</p>
@@ -426,68 +427,104 @@ function ProScreen({ nav }) {
     </div></div></div></div>`;
 }
 
-// ---- Scopri: i percorsi della propria app e tutte le materie, divise in categorie che si aprono (MATERIE) ----
+// ---- La mappa: tutto quello che FinLearn insegnerà, in una schermata (i dati: mappa() in p10_data.js) ----
+// In alto la scala a quattro gradini: Rally sta su quello che stai salendo; toccandone uno si legge cosa vuol dire e si mette in luce la sua colonna.
+// Sotto, una riga per materia con quattro caselle, una per gradino. Dentro una casella c'è un quadratino per ogni capitolo del corso:
+// nero se l'hai fatto, colorato se è pronto, vuoto se deve ancora arrivare. La casella apre la scheda della materia su quel corso.
+// (Il bordo va scritto tutto insieme, «border: 1.5px solid …»: la grafica vecchia di app.js ha regole che si attaccano a chi scrive il colore del bordo da solo.)
+const quadStile = (x, color) => (capFatto(x) ? { background: INK, border: `1.5px solid ${INK}` } : x.u ? { background: color, border: `1.5px solid ${INK}` } : { background: '#fff', border: `1.5px solid ${DIM}` });
+const QUAD = { width: 9, height: 9, flex: 'none', borderRadius: 3 };
+const conta3 = (n, pronti, fatti) => [[n, n === 1 ? 'capitolo' : 'capitoli'], [pronti, pronti === 1 ? 'pronto oggi' : 'pronti oggi'], [fatti, fatti === 1 ? 'fatto da te' : 'fatti da te']];
 function CatalogScreen({ nav }) {
   useS2();
-  const [open, setOpen] = useState(null);
-  const mine = misCourses();
-  const H = (t, s) => html`<h2 class="o-h2" style="font-size:18px;margin:24px 0 ${s ? 2 : 10}px">${t}</h2>${s && html`<p class="o-s" style="margin-bottom:10px">${s}</p>`}`;
+  const M = mappa(), qui = gradinoQui(), [sel, setSel] = useState(null), mine = misCourses();
+  const tot = M.caps.length, pronte = M.caps.filter(x => x.u).length, fatte = M.caps.filter(capFatto).length;
+  const g = sel == null ? qui : sel, G = M.gradini[g], gc = M.caps.filter(x => x.corso.g === g);
+  const tocca = k => setSel(sel === k ? null : k);
   const tile = c => html`<span class="o-ibox" style=${{ width: 48, height: 48, borderWidth: 2.5, borderRadius: 15, fontSize: 22, background: c.id === misP().course ? misP().color : c.color || AZ }}>${misIcon(c, 24)}</span>`;
-  const two = (t, s, mut) => html`<span class="o-grow o-col" style="gap:1px"><span style="font-size:16px;line-height:21px;font-weight:800;color:${mut ? MUT : INK}">${t}</span><span class="o-s">${s}</span></span>`;
-  const box = 'gap:10px;width:100%;min-height:60px;padding:8px 12px 8px 14px;border-radius:16px;text-align:left;';
-  const item = (x, k) => { const c = x.course && courseById(x.course);
-    if (c) return html`<button key=${k} type="button" class="o-rowf" onClick=${() => nav.go(inMyApp(c.id) ? 'percorso' : 'scheda', { course: c.id })} style="${box}border:2px solid ${INK};background:#fff">${two(c.name, plural(c.lessons.length, 'lezione breve', 'lezioni brevi'))}${inMyApp(c.id) && html`<span class="o-tag" style="background:${MENTA}">Nella tua app</span>`}${PathIco(D_NEXT, 20, 2.6)}</button>`;
-    if (x.levels) { const mc = x.corso ? courseById(x.corso) : null, mio = mc && inMyApp(mc.id); return html`<button key=${k} type="button" class="o-rowf" onClick=${() => nav.go('schedaMateria', { id: x.id })} style="${box}border:2px solid ${INK};background:#fff"><span class="o-grow o-col" style="gap:2px"><span class="o-rowf" style="gap:8px"><span style="font-size:16px;line-height:21px;font-weight:800">${x.name}</span><span class="o-tag" style=${mio ? { background: MENTA } : null}>${mio ? 'Nella tua app' : mc ? 'Nuovo' : 'La prossima'}</span></span><span class="o-s">${x.sub}</span></span>${PathIco(D_NEXT, 20, 2.6)}</button>`; }
-    return html`<div key=${k} class="o-rowf" style="${box}border:2px dashed ${INK};background:${T_BG}">${two(x.name, x.sub, true)}<span style="flex:none;font-size:12px;line-height:16px;font-weight:800;color:${MUT}">In arrivo</span></div>`; };
-  return html`<${Flow} top=${html`<${TopBar} onBack=${nav.back} mid=${html`<h1 class="o-grow" style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.02em">Percorsi</h1>`}/>`}>
-    <div class="o-pad" style="padding-top:2px;padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 14px))">
-      ${mine.length > 0 && html`${H('Nella tua app')}<div class="o-col" style="gap:12px">${mine.map(c => { const ls = misLessons(c), d = hadCount(ls), pct = coursePct(c);
+  const casella = (m, C, k) => { const spento = sel != null && sel !== k;
+    if (!C) return html`<span key=${k} aria-hidden="true" style=${{ height: 0, marginTop: 16, borderTop: `2px dotted ${DIM}`, opacity: spento ? .3 : 1 }}></span>`;
+    const pr = C.caps.filter(x => x.u).length, fa = C.caps.filter(capFatto).length;
+    return html`<button key=${k} type="button" onClick=${() => nav.go('schedaMateria', { id: m.sig, corso: C.code })} aria-label=${`${corsoNome(C)}, gradino ${M.gradini[k].nome}. Capitoli: ${C.caps.length}. Pronti: ${pr}. Fatti: ${fa}.`}
+      style=${{ display: 'flex', flexWrap: 'wrap', alignContent: 'flex-start', gap: 3, minHeight: 34, padding: 5, background: T_BG, borderRadius: 9, opacity: spento ? .3 : 1, transition: 'opacity .15s' }}>
+      ${C.caps.map(x => html`<i key=${x.n} style=${Object.assign({}, QUAD, quadStile(x, m.color))}></i>`)}</button>`; };
+  const riga = (m, last) => { const n = m.corsi.reduce((t, C) => t + C.caps.length, 0);
+    return html`<div key=${m.sig} style=${{ padding: '10px 0 12px', borderBottom: last ? 0 : `2px solid ${SEP}` }}>
+      <button type="button" class="o-rowf" onClick=${() => nav.go('schedaMateria', { id: m.sig })} aria-label=${n > 0 ? `${m.nome}. Capitoli: ${n}` : `${m.nome}. In arrivo`} style="gap:8px;width:100%;min-height:30px;text-align:left">
+        <span class="o-grow" style="font-size:16px;line-height:21px;font-weight:800">${m.nome}</span>
+        ${n > 0 ? html`<span style="flex:none;min-width:28px;height:24px;padding:0 7px;display:flex;align-items:center;justify-content:center;border:2px solid ${INK};border-radius:999px;font-size:12px;font-weight:800">${n}</span>`
+          : html`<span class="o-s" style="flex:none;font-weight:800">In arrivo</span>`}${PathIco(D_NEXT, 18, 2.6)}</button>
+      ${n > 0 && html`<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px">${[0, 1, 2, 3].map(k => casella(m, m.corsi.find(C => C.g === k) || null, k))}</div>`}</div>`; };
+  return html`<${Flow} top=${html`<${TopBar} onBack=${nav.back} mid=${html`<h1 class="o-grow" style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.02em">La mappa</h1>`}/>`}>
+    <div class="o-pad" style="padding-top:6px;padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 14px))">
+      <h2 style="font-size:24px;line-height:29px;font-weight:800;letter-spacing:-.02em;text-wrap:balance">Tutta la finanza in ${tot} domande.</h2>
+      <p class="o-body o-mut" style="margin-top:6px">Ogni quadratino è un capitolo: una domanda che prima o poi si fa chi investe. Le materie stanno in riga, i gradini in colonna: si sale da sinistra a destra.</p>
+      <div style="margin-top:14px"><${Stats3} items=${conta3(tot, pronte, fatte)}/></div>
+      <div role="group" aria-label="I quattro gradini" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end;margin-top:14px">${M.gradini.map(x => html`
+        <button key=${x.k} type="button" class="o-col" aria-pressed=${sel === x.k ? 'true' : 'false'} aria-label=${`Gradino ${x.k + 1}: ${x.nome}`} onClick=${() => tocca(x.k)} style="align-items:center;gap:0">
+          ${x.k === qui && html`<${Rally} pose="saluta" w=${46} alt="Sei qui" style="position:relative;z-index:1;margin-bottom:-5px"/>`}
+          <span style=${{ width: '100%', height: 18 + x.k * 13, display: 'flex', alignItems: 'center', justifyContent: 'center', background: x.k < qui ? MENTA : x.k === qui ? GIALLO : '#fff', border: `2.5px solid ${INK}`, borderRadius: '10px 10px 3px 3px', boxShadow: g === x.k ? `3px 3px 0 ${INK}` : 'none' }}>${x.k < qui && PathIco(D_CHECK, 16, 3)}</span></button>`)}</div>
+      <div aria-hidden="true" style="position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:7px 0;background:#fff;border-bottom:2px solid ${SEP}">${M.gradini.map(x => html`
+        <button key=${x.k} type="button" tabindex="-1" onClick=${() => tocca(x.k)} style=${{ padding: '0 0 3px', fontSize: 12, lineHeight: '16px', fontWeight: 800, textAlign: 'center', color: g === x.k ? INK : MUT, boxShadow: g === x.k ? `inset 0 -3px 0 ${INK}` : 'none', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>${x.nome}</button>`)}</div>
+      <div aria-live="polite" style="margin-top:10px;padding:12px 14px;background:${T_BG};border-radius:16px">
+        <div class="o-rowf" style="gap:8px;flex-wrap:wrap"><span style="font-size:17px;line-height:22px;font-weight:800">${G.nome}</span>${g === qui ? html`<span class="o-tag">Sei qui</span>` : g < qui ? html`<span class="o-tag" style="background:${MENTA}">Fatto</span>` : null}</div>
+        <p class="o-body" style="margin-top:2px">${G.frase}</p>
+        <p class="o-s" style="margin-top:4px">Capitoli: ${gc.length} · Pronti oggi: ${gc.filter(x => x.u).length} · Fatti da te: ${gc.filter(capFatto).length}</p></div>
+      <p class="o-s" style="margin-top:8px">Tocca un gradino per leggere cosa vuol dire e mettere in luce la sua colonna.</p>
+      <div class="o-rowf" aria-hidden="true" style="gap:14px;flex-wrap:wrap;margin-top:16px">${[[{ background: INK, border: `1.5px solid ${INK}` }, 'Fatto'], [{ background: AZ, border: `1.5px solid ${INK}` }, 'Pronto'], [{ background: '#fff', border: `1.5px solid ${DIM}` }, 'In arrivo']].map(([st, t]) => html`<span key=${t} class="o-rowf" style="gap:6px">
+        <i style=${Object.assign({}, QUAD, { width: 11, height: 11 }, st)}></i><span class="o-s">${t}</span></span>`)}</div>
+      ${M.cats.map(c => html`<section key=${c.id} style="margin-top:22px">
+        <div class="o-rowf" style="gap:10px"><span class="o-ibox" style=${{ width: 36, height: 36, borderRadius: 11, background: c.color }}>${Ico(c.ico, 18)}</span>
+          <span class="o-grow o-col" style="gap:0"><h3 style="font-size:17px;line-height:22px;font-weight:800">${c.nome}</h3><span class="o-s">${c.frase}</span></span></div>
+        <div class="o-col" style="margin-top:2px">${c.mat.map((m, k) => riga(m, k === c.mat.length - 1))}</div></section>`)}
+      ${mine.length > 0 && html`<h2 class="o-h2" style="font-size:18px;margin:26px 0 10px">Nella tua app</h2><div class="o-col" style="gap:12px">${mine.map(c => { const ls = misLessons(c), d = hadCount(ls), pct = coursePct(c);
         return html`<button key=${c.id} type="button" class="o-col" onClick=${() => { s2set({ cur: c.id }); nav.go('percorso', { course: c.id }); }} style="gap:10px;width:100%;padding:14px 16px;border:2.5px solid ${INK};border-radius:22px;box-shadow:4px 4px 0 ${INK};text-align:left">
           <span class="o-rowf" style="gap:12px;width:100%">${tile(c)}<span class="o-grow o-col" style="gap:1px"><span style="font-size:17px;line-height:22px;font-weight:800">${misName(c)}</span><span class="o-s">${d} ${d === 1 ? 'lezione fatta' : 'lezioni fatte'} su ${ls.length}</span></span><span style="font-size:15px;font-weight:800">${pct}%</span></span>
           <span style="display:block;width:100%"><${Bar} pct=${pct} label=${`${pct} per cento del percorso`}/></span></button>`; })}</div>`}
-      ${H('Tutte le materie', 'Tocca una categoria per vedere cosa c\'è dentro.')}
-      <div class="o-col" style="gap:10px">${MATERIE.map(g => { const on = open === g.id;
-        return html`<div key=${g.id} style="border:2.5px solid ${INK};border-radius:22px;background:#fff;box-shadow:${on ? '4px 4px 0 ' + INK : 'none'}">
-          <button type="button" class="o-rowf" aria-expanded=${on ? 'true' : 'false'} onClick=${() => setOpen(on ? null : g.id)} style="gap:12px;width:100%;padding:12px 12px 12px 14px;text-align:left">
-            <span class="o-ibox" style=${{ width: 48, height: 48, borderWidth: 2.5, borderRadius: 15, background: g.color }}>${Ico(g.ico, 24)}</span>
-            <span class="o-grow o-col" style="gap:1px"><span style="font-size:17px;line-height:22px;font-weight:800">${g.name}</span><span class="o-s">${g.sub}</span></span>
-            <span aria-label=${plural(g.items.length, 'materia', 'materie')} style="flex:none;min-width:26px;height:26px;padding:0 7px;display:flex;align-items:center;justify-content:center;border:2px solid ${INK};border-radius:999px;font-size:13px;font-weight:800">${g.items.length}</span>
-            <span style=${{ flex: 'none', display: 'flex', transform: on ? 'rotate(90deg)' : 'none' }}>${PathIco(D_NEXT, 22, 2.6)}</span></button>
-          ${on && html`<div class="o-col" style="gap:8px;padding:0 12px 14px">${g.items.map(item)}</div>`}</div>`; })}</div>
       <button type="button" class="o-rowf" onClick=${() => nav.tab('coach')} style="gap:12px;width:100%;padding:14px 16px;margin-top:22px;background:${T_GR};border-radius:16px;text-align:left"><span class="o-grow o-t">Non trovi un argomento? Chiedilo a Rally.</span>${PathIco(D_NEXT, 22, 2.6)}</button>
     </div>
   <//>`;
 }
-// scheda di una materia a capitoli: i livelli (uno per volta) e i capitoli, che sono domande.
-// I capitoli già scritti (le unità del corso della materia, con il loro numero) si aprono; gli altri restano "in arrivo".
-function MateriaScreen({ nav, id }) {
+// La scheda di una materia: i suoi corsi (uno per gradino) e, del corso scelto, dove porta, cosa serve prima e i capitoli, che sono domande.
+// I capitoli già scritti si aprono (e la materia entra tra i propri percorsi); gli altri restano «in arrivo».
+function MateriaScreen({ nav, id, corso }) {
   useS2();
-  const M = MATERIE.flatMap(g => g.items).find(x => x.levels && x.id === id) || MATERIE.flatMap(g => g.items).find(x => x.levels);
-  const c = M.corso ? courseById(M.corso) : null, mine = !!c && inMyApp(c.id), begun = !!c && doneCount(c.lessons) > 0, pronti = c ? c.units.length : 0;
-  const [lv, setLv] = useState(0); const L = M.levels[lv], tot = L.parts.reduce((s, p) => s + p[1].length, 0); let n = 0;
-  const ready = k => (c && lv === 0 ? c.units.find(u => u.num === k) : null);
-  // aggiunge la materia ai propri percorsi (se non c'è già) e apre il capitolo
+  const M = mappa(), m = M.mat.find(x => x.sig === id) || M.mat[0];
+  // il corso da cui partire: quello chiesto, altrimenti il primo che ha ancora un capitolo pronto da fare
+  const [ci, setCi] = useState(() => { const k = m.corsi.findIndex(x => x.code === corso); return k >= 0 ? k : Math.max(0, m.corsi.findIndex(x => x.caps.some(y => y.u && !capFatto(y)))); });
+  const C = m.corsi[ci] || null, c = C ? C.app : null, mine = !!c && inMyApp(c.id), begun = !!c && doneCount(c.lessons) > 0;
+  const pronti = C ? C.caps.filter(x => x.u).length : 0, fatti = C ? C.caps.filter(capFatto).length : 0;
+  // aggiunge il corso ai propri percorsi (se non c'è già) e apre il capitolo
   const open = u => { misAddCourse(c.id); s2set(x => ({ cur: c.id, started: Array.from(new Set([...(x.started || []), c.id])) })); nav.replace('percorso', { course: c.id, unit: u ? u.id : null }); };
-  return html`<${Room} color=${M.color || AZ} tabs=${false} headH=${176}
+  const vai = P => (P.mat === m ? setCi(m.corsi.indexOf(P)) : nav.go('schedaMateria', { id: P.mat.sig, corso: P.code }));
+  const gg = m.corsi.map(x => M.gradini[x.g].nome), pill = !gg.length ? 'In arrivo' : gg.length === 1 ? `Gradino ${gg[0]}` : `Da ${gg[0]} a ${gg[gg.length - 1]}`;
+  const pre = C ? C.pre.map(x => ({ P: M.corsi[x[0]], da: x[1], a: x[2] })).filter(x => x.P) : [];
+  const parti = C ? C.caps.reduce((out, x) => { const t = out[out.length - 1]; if (t && t[0] === x.parte) t[1].push(x); else out.push([x.parte, [x]]); return out; }, []) : [];
+  return html`<${Room} color=${m.color || AZ} tabs=${false} headH=${176}
     rally=${html`<${Rally} pose="insegna" alt="" style="position:absolute;right:-14px;top:calc(var(--otop) + 27px)"/>`}
     head=${html`<div class="o-rowf" style="height:44px"><${IBtn} d=${D_BACK} onClick=${nav.back} label="Indietro"/></div>
-      <div class="o-col" style="align-items:flex-start;gap:12px;margin-top:22px;max-width:190px"><h1 class="o-h1m">${M.name}</h1><${Pill}>${pronti ? plural(pronti, 'capitolo pronto', 'capitoli pronti') : M.levels.length === 2 ? 'Due livelli' : 'In arrivo'}<//></div>`}>
+      <div class="o-col" style="align-items:flex-start;gap:12px;margin-top:22px;max-width:200px"><h1 class="o-h1m" style=${m.nome.length > 14 ? { fontSize: 26, lineHeight: '28px' } : m.nome.length > 9 ? { fontSize: 28, lineHeight: '32px' } : null}>${m.nome}</h1><${Pill}>${pill}<//></div>`}>
     <${Sheet} pad=${false} style=${{ paddingTop: 22 }}>
-      <div class="o-rowf" style="gap:8px;flex-wrap:wrap">${M.levels.map((x, k) => html`<button key=${k} type="button" class=${'o-chip' + (lv === k ? ' on' : '')} aria-pressed=${lv === k ? 'true' : 'false'} onClick=${() => setLv(k)}>${k + 1} · ${x.tab}</button>`)}</div>
-      <h2 class="o-h2" style="font-size:22px;line-height:26px;margin:18px 0 14px">${L.name}</h2>
-      <${Stats3} items=${[[tot, 'capitoli'], ['6-12', 'minuti a lezione'], [tot, 'laboratori']]}/>
-      <div style="height:2px;background:${SEP};margin:18px 0"></div>
-      <h2 class="o-h2" style="font-size:18px;margin-bottom:10px">Cosa impari</h2>
-      <ul class="o-col" style="gap:8px;list-style:none">${L.learn.map(t => html`<li key=${t} class="o-rowf" style="gap:12px;align-items:flex-start">${PathIco(D_CHECK, 20, 3)}<span class="o-t" style="font-size:15px;font-weight:600">${t}</span></li>`)}</ul>
-      <h2 class="o-h2" style="font-size:18px;margin:22px 0 4px">I capitoli</h2>
-      <p class="o-s" style="margin-bottom:4px">Ogni capitolo risponde a una domanda.</p>
-      ${L.parts.map(([t, qs]) => html`<div key=${t}>${t && html`<p class="o-lab" style="margin:12px 0 6px">${t}</p>`}<ol class="o-col" style="gap:8px;list-style:none;padding:0;margin-top:${t ? 0 : 10}px">${qs.map(q => { n++; const u = ready(n), num = n;
-        const dot = html`<span style="width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid ${INK};border-radius:999px;background:${u ? M.color || AZ : '#fff'};font-size:13px;font-weight:800">${num}</span>`;
-        return u ? html`<li key=${q}><button type="button" class="o-rowf" onClick=${() => open(u)} style="gap:12px;width:100%;min-height:56px;padding:6px 10px 6px 10px;border:2.5px solid ${INK};border-radius:14px;background:#fff;box-shadow:3px 3px 0 ${INK};text-align:left">${dot}
-            <span class="o-grow o-col" style="gap:1px"><span style="font-size:15px;line-height:20px;font-weight:800">${q}</span><span class="o-s">${plural(unitLessons(u).length, 'lezione', 'lezioni')}, con ${u.sections.filter(x => x.lab).length > 1 ? 'laboratori' : 'laboratorio'} e caso</span></span><span class="o-tag" style="background:${MENTA}">Pronto</span>${PathIco(D_NEXT, 18, 2.6)}</button></li>`
-          : html`<li key=${q} class="o-rowf" style="gap:12px;min-height:48px;padding:6px 14px 6px 10px;border:2px dashed ${INK};border-radius:14px;background:${T_BG}">${dot}<span style="font-size:15px;line-height:20px;font-weight:700">${q}</span></li>`; })}</ol></div>`)}
-      <p class="o-s" style="text-align:center;font-size:14px;font-weight:700;color:${INK};margin-top:22px">${pronti === 1 ? `Per ora c'è il capitolo ${c.units[0].num}. Gli altri arrivano uno alla volta.` : 'I capitoli arrivano uno alla volta.'}</p>
-      <div style="padding:12px 0 max(30px,calc(env(safe-area-inset-bottom) + 12px))">${c ? html`<${Btn} cls="lg" onClick=${() => open(null)}>${!mine ? 'Aggiungi alla mia app e inizia' : begun ? 'Continua il percorso' : 'Inizia il percorso'}<//>` : html`<${Btn} cls="lg" disabled=${true}>In arrivo<//>`}</div>
+      <p class="o-body">${m.frase}</p>
+      ${m.corsi.length > 1 && html`<div class="o-rowf" role="group" aria-label="I corsi della materia" style="gap:8px;flex-wrap:wrap;margin-top:16px">${m.corsi.map((x, k) => html`<button key=${x.code} type="button" class=${'o-chip' + (ci === k ? ' on' : '')} aria-pressed=${ci === k ? 'true' : 'false'} onClick=${() => setCi(k)}>${x.num} · ${M.gradini[x.g].nome}</button>`)}</div>`}
+      ${C ? html`<div key=${C.code}>
+        <p class="o-lab" style="margin-top:18px">${corsoNome(C)} · gradino ${M.gradini[C.g].nome}</p>
+        <h2 class="o-h2" style="font-size:22px;line-height:26px;margin:2px 0 14px">${C.title}</h2>
+        <${Stats3} items=${conta3(C.caps.length, pronti, fatti)}/>
+        <div style="margin-top:16px;padding:12px 14px;background:${T_BG};border-radius:16px"><p class="o-body"><b style="font-weight:800">Alla fine</b> ${C.fine}</p></div>
+        ${pre.length > 0 && html`<div class="o-rowf" style="gap:8px;flex-wrap:wrap;margin-top:12px"><span class="o-lab">Serve prima:</span>${pre.map(x => { const ok = x.P.caps.length > 0 && x.P.caps.every(capFatto);
+          return html`<button key=${x.P.code} type="button" class="o-chip2" onClick=${() => vai(x.P)} style="display:inline-flex;align-items:center;gap:6px">${ok && PathIco(D_CHECK, 14, 3.2)}${corsoNome(x.P)}${x.da ? (x.da === x.a ? `, capitolo ${x.da}` : `, capitoli ${x.da}-${x.a}`) : ''}</button>`; })}</div>`}
+        <h2 class="o-h2" style="font-size:18px;margin:22px 0 4px">I capitoli</h2>
+        ${!(c && !c.chapters) && html`<p class="o-s" style="margin-bottom:4px">Ogni capitolo risponde a una domanda.</p>`}
+        ${parti.map(([t, caps], pk) => html`<div key=${pk}>${t && html`<p class="o-lab" style="margin:12px 0 6px">${t}</p>`}<ol class="o-col" style="gap:8px;list-style:none;padding:0;margin-top:${t ? 0 : 10}px">${caps.map(x => { const u = x.u, fatto = capFatto(x), ls = u ? unitLessons(u) : [], d = hadCount(ls);
+          const dot = html`<span style="width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid ${INK};border-radius:999px;background:${fatto ? INK : u ? m.color || AZ : '#fff'};color:${fatto ? '#fff' : INK};font-size:13px;font-weight:800">${fatto ? PathIco(D_CHECK, 14, 3.4) : x.n}</span>`;
+          return u ? html`<li key=${x.n}><button type="button" class="o-rowf" onClick=${() => open(u)} style="gap:12px;width:100%;min-height:56px;padding:6px 10px 6px 10px;border:2.5px solid ${INK};border-radius:14px;background:#fff;box-shadow:3px 3px 0 ${INK};text-align:left">${dot}
+              <span class="o-grow o-col" style="gap:1px"><span style="font-size:15px;line-height:20px;font-weight:800">${x.q}</span><span class="o-s">${fatto ? 'Fatto' : d > 0 ? `${d} di ${plural(ls.length, 'lezione', 'lezioni')}` : plural(ls.length, 'lezione', 'lezioni')}</span></span>${!fatto && d === 0 && html`<span class="o-tag" style="background:${MENTA}">Pronto</span>`}${PathIco(D_NEXT, 18, 2.6)}</button></li>`
+            : html`<li key=${x.n} class="o-rowf" style="gap:12px;min-height:48px;padding:6px 14px 6px 10px;border:2px dashed ${INK};border-radius:14px;background:${T_BG}">${dot}<span style="font-size:15px;line-height:20px;font-weight:700">${x.q}</span></li>`; })}</ol></div>`)}
+        <p class="o-s" style="text-align:center;font-size:14px;font-weight:700;color:${INK};margin-top:22px">${pronti === 0 ? 'Questo corso è ancora da scrivere: i capitoli arrivano uno alla volta.' : pronti < C.caps.length ? 'Gli altri capitoli arrivano uno alla volta.' : 'Tutti i capitoli sono pronti.'}</p>
+        <div style="padding:12px 0 max(30px,calc(env(safe-area-inset-bottom) + 12px))">${c ? html`<${Btn} cls="lg" onClick=${() => open(null)}>${!mine ? 'Aggiungi alla mia app e inizia' : begun ? 'Continua il percorso' : 'Inizia il percorso'}<//>` : html`<${Btn} cls="lg" disabled=${true}>In arrivo<//>`}</div></div>`
+      : html`<p class="o-s" style="text-align:center;font-size:14px;font-weight:700;color:${INK};margin-top:22px">I corsi di questa materia sono ancora da disegnare.</p>
+        <div style="padding:12px 0 max(30px,calc(env(safe-area-inset-bottom) + 12px))"><${Btn} cls="lg" disabled=${true}>In arrivo<//></div>`}
     <//>
   <//>`;
 }
@@ -511,28 +548,4 @@ function LevelScreen({ nav }) {
     <div class="o-test"><div class="o-pad" style="padding-top:18px;padding-bottom:20px"><span class="o-lab">Domanda ${qi + 1} di ${n}</span>
       <div style="margin-top:6px"><${Rich} key=${'q' + qi} text=${q.q} cls="q" lang=${q.lang}/></div>
       <div style="margin-top:14px"><${Options} key=${'o' + qi} q=${q} sel=${sel} onSel=${setSel} locked=${false}/></div></div></div><//>`;
-}
-// ---- scheda di un percorso ----
-function CourseSheetScreen({ nav, course }) {
-  useS2(); useTick();
-  const c = courseById(course) || currentCourse(), album = K.albumLoad(), now = Date.now(), mineC = inMyApp(c.id);
-  const mins = c.lessons.reduce((n, l) => n + l.minutes, 0), started = doneCount(c.lessons) > 0, nx = nextLesson(c);
-  const go = () => { misAddCourse(c.id); s2set(x => ({ cur: c.id, started: Array.from(new Set([...(x.started || []), c.id])) })); if (nx) nav.replace('lezione', { key: nx.key }); else nav.replace('percorso', { course: c.id }); };
-  return html`<${Room} color=${c.color || AZ} tabs=${false} headH=${176}
-    rally=${html`<${Rally} pose="insegna" alt="" style="position:absolute;right:-14px;top:calc(var(--otop) + 27px)"/>`}
-    head=${html`<div class="o-rowf" style="height:44px"><${IBtn} d=${D_BACK} onClick=${nav.back} label="Indietro"/></div>
-      <div class="o-col" style="align-items:flex-start;gap:12px;margin-top:22px;max-width:190px"><h1 class="o-h1m">${c.name}</h1><${Pill}>${c.tagline}<//></div>`}>
-    <${Sheet} pad=${false} style=${{ paddingTop: 24 }}>
-      <${Stats3} items=${[[c.lessons.length, 'lezioni'], [c.units.length, c.group === 'cert' ? 'argomenti' : 'unità'], [mins < 90 ? mins + ' min' : Math.round(mins / 60) + ' ore', 'in tutto']]}/>
-      <div style="height:2px;background:${SEP};margin:18px 0"></div>
-      <h2 class="o-h2" style="font-size:18px;margin-bottom:10px">Cosa impari</h2>
-      <ul class="o-col" style="gap:8px;list-style:none">${c.learn.map(t => html`<li key=${t} class="o-rowf" style="gap:12px;align-items:flex-start">${PathIco(D_CHECK, 20, 3)}<span class="o-t" style="font-size:15px;font-weight:600">${t}</span></li>`)}</ul>
-      <h2 class="o-h2" style="font-size:18px;margin:22px 0 12px">Le figurine da vincere</h2>
-      <div class="o-scroll" style="display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;margin:0 -23px;padding:2px 23px 6px;flex:none">${c.lessons.slice(0, 8).map((l, k) => { const st = stickerState(l, album, now), em = lessonEmoji(l);
-        return html`<span key=${l.key} style=${{ width: 50, height: 50, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 14, fontSize: em ? 22 : 16, fontWeight: 800, background: st !== 'manca' || k === 0 ? (c.color || AZ) : 'transparent', border: st !== 'manca' || k === 0 ? `2.5px solid ${INK}` : `2px dashed ${INK}`, boxShadow: st !== 'manca' || k === 0 ? `3px 3px 0 ${INK}` : 'none', transform: k === 0 ? 'rotate(-4deg)' : 'none' }}>${st !== 'manca' || k < 2 ? (em || stickerSym(l)) : '?'}</span>`; })}</div>
-      <div style="flex:1 1 20px;min-height:20px"></div>
-      <p class="o-s" style="text-align:center;font-size:14px;font-weight:700;color:${INK};margin-top:22px">Tutte le lezioni sono gratis.</p>
-      <div style="padding:12px 0 max(30px,calc(env(safe-area-inset-bottom) + 12px))"><${Btn} cls="lg" onClick=${go}>${!mineC ? 'Aggiungi alla mia app e inizia' : started ? 'Continua il percorso' : 'Inizia il percorso'}<//></div>
-    <//>
-  <//>`;
 }
