@@ -98,7 +98,9 @@ function classifica(key, u) {
   if (!haLettere(key)) return 'codice';
   if (/^#[0-9a-fA-F]{3,8}$/.test(k) || /^https?:/.test(k) || (/^[MmLlHhVvCcSsQqTtAaZz0-9 ,.\-]+$/.test(k) && /[0-9]/.test(k))) return 'codice';   // i dati di un tracciato svg hanno cifre ("Salva" no)
   if (u.kind === 'attr' && ATTR_CODICE.has(u.dove)) return 'codice';
-  if (/[;]/.test(k) && /:/.test(k)) return 'codice';
+  // dichiarazioni di stile ("gap:10px;margin-top:6px"): ogni pezzo tra i punti e virgola comincia con il nome di una proprietà e i due punti.
+  // Non basta che ci siano un «;» e un «:»: anche una frase li può avere, e presa per codice resterebbe in italiano senza nessun avviso.
+  if (/[;]/.test(k) && /:/.test(k) && k.split(';').every(x => !x.trim() || /^\s*[-\w]+\s*:/.test(x))) return 'codice';
   if (CSS_RE.test(k) || /^[.#]?[\w-]+[{(]/.test(k) || /^[.#][\w-]+\s*\{/.test(k) || /\)\s*$/.test(k) && /^[a-z-]+\(/.test(k)) return 'codice';   // translate(…), .classe {…}: "Automatico (gratis)" invece è testo
   const toks = k.split(/\s+/);
   if (toks.every(t => CODICE_TOK.test(t)) && toks.some(t => /[-_0-9]/.test(t)) && !toks.some(w => PAROLE_IT.has(w))) return 'codice';   // elenchi di classi tipo "o-btn lg"

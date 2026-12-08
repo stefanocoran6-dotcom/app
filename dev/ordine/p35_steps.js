@@ -14,13 +14,16 @@ const eur0 = x => (LANG === 'en' ? CUR + fmtN(Math.round(x)) : fmtN(Math.round(x
 const mesiTxt = m => { const a = Math.floor(m / 12), r = m % 12; return a ? plural(a, 'anno', 'anni') + (r ? (LANG === 'en' ? ' and ' : ' e ') + plural(r, 'mese', 'mesi') : '') : plural(r, 'mese', 'mesi'); };
 
 // cursore con i due tasti meno e più: il dito lo trascina, i tasti servono per il passo fine
-function Slider({ value, min, max, step, onChange, label, disabled }) {
+function Slider({ value, min, max, step, fine, onChange, label, vtext, disabled }) {
   const p = clamp((value - min) / (max - min) * 100, 0, 100);
   const set = x => onChange(clamp(Math.round(Math.round(x / step) * step * 100) / 100, min, max));
+  // Meno e più spostano di uno scatto; dove serve più precisione (fine) spostano di un passo più piccolo: il cursore porta vicino, i tasti rifiniscono.
+  // Si conta sempre da min: così anche da un numero scritto a mano, che può stare tra due passi, si arriva al valore tondo subito sotto o subito sopra.
+  const g = fine || step, passo = su => onChange(clamp(Math.round((min + (su ? Math.floor((value - min) / g + 1e-9) + 1 : Math.ceil((value - min) / g - 1e-9) - 1) * g) * 100) / 100, min, max));
   return html`<div class="o-rowf" style="gap:10px">
-    <button type="button" class="o-stepb" aria-label=${'Meno: ' + label} disabled=${!!disabled || value <= min} onClick=${() => set(value - step)}>${PathIco('M5 12h14', 18, 3.2)}</button>
-    <input type="range" class="o-range o-grow" aria-label=${label} min=${min} max=${max} step=${step} value=${value} disabled=${!!disabled} style=${{ '--p': p + '%' }} onInput=${e => set(+e.target.value)} onChange=${e => set(+e.target.value)}/>
-    <button type="button" class="o-stepb" aria-label=${'Più: ' + label} disabled=${!!disabled || value >= max} onClick=${() => set(value + step)}>${PathIco(D_PLUS, 18, 3.2)}</button></div>`;
+    <button type="button" class="o-stepb" aria-label=${'Meno: ' + label} disabled=${!!disabled || value <= min} onClick=${() => passo(false)}>${PathIco('M5 12h14', 18, 3.2)}</button>
+    <input type="range" class="o-range o-grow" aria-label=${label} aria-valuetext=${vtext || null} min=${min} max=${max} step=${step} value=${value} disabled=${!!disabled} style=${{ '--p': p + '%' }} onInput=${e => set(+e.target.value)} onChange=${e => set(+e.target.value)}/>
+    <button type="button" class="o-stepb" aria-label=${'Più: ' + label} disabled=${!!disabled || value >= max} onClick=${() => passo(true)}>${PathIco(D_PLUS, 18, 3.2)}</button></div>`;
 }
 
 // figura che accompagna una spiegazione: una o più barre divise in pezzi colorati, con la legenda sotto. Le barre crescono quando la pagina compare.
@@ -113,11 +116,35 @@ function FigBars({ fig }) {
     ${fig.cap && html`<figcaption class="o-s" style="margin-top:2px">${fig.cap}</figcaption>`}</figure>`;
 }
 
+// Il tastierino dei numeri (quello di «Calcola tu», usato anche per scrivere una stima precisa): niente tastiera del telefono, che copre mezza pagina.
+// tastoNum dice come cambia il numero scritto a ogni tasto: al massimo cifre cifre (8 se non si dice) e dec decimali; «±» cambia il segno (c'è solo dove il numero può essere negativo).
+const tastoNum = (x, k, dec, cifre = 8) => { const neg = x.charAt(0) === '-', n = neg ? x.slice(1) : x; if (k === '±') return (neg ? '' : '-') + n; if (k === 'del') return n ? (neg ? '-' : '') + n.slice(0, -1) : '';
+  return (neg ? '-' : '') + (k === DEC ? (dec && n && n.indexOf(DEC) < 0 ? n + DEC : n) : (n.replace(DEC, '').length >= cifre || (n.indexOf(DEC) >= 0 && n.split(DEC)[1].length >= dec)) ? n : n === '0' ? k : n + k); };
+const valoreNum = s => parseFloat(s.replace(DEC, '.'));   // NaN finché non c'è almeno una cifra
+const scrittoNum = s => { const neg = s.charAt(0) === '-', n = neg ? s.slice(1) : s; return (neg ? '−' : '') + (n ? grp(n.split(DEC)[0]) + (n.indexOf(DEC) >= 0 ? DEC + (n.split(DEC)[1] || '') : '') : ''); };
+// il riquadro con il numero che si sta scrivendo; vuoto = che cosa mostrare, in grigio, finché non si è scritto niente. In inglese il simbolo dei soldi va davanti
+function NumScritto({ s, unit, vuoto = '?' }) {
+  const x = scrittoNum(s), davanti = LANG === 'en' && isMoney(unit), un = unit ? html`<span style="font-size:22px;line-height:28px;font-weight:800">${unit}</span>` : null;
+  return html`<div class="o-numd" aria-live="polite" aria-label=${x ? `Hai scritto ${x} ${unit}` : 'Scrivi il numero'}>${davanti && un}<span style=${{ color: x ? INK : DIM }}>${x || vuoto}</span>${!davanti && un}</div>`;
+}
+function Tastierino({ dec, segno, onKey }) {
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', dec ? DEC : segno ? '±' : null, '0', 'del'];
+  return html`<div class="o-keys">${keys.map((k, j) => k == null ? html`<span key=${j}></span>` : html`<button key=${j} type="button" class="o-key" aria-label=${k === 'del' ? 'Cancella' : k === DEC ? 'Virgola' : k === '±' ? 'Cambia segno' : k} onClick=${() => onKey(k)}>${k === 'del' ? PathIco('M20 6H9l-6 6 6 6h11zM12 10l4 4M16 10l-4 4', 24, 2.2) : k}</button>`)}</div>`;
+}
+const D_MATITA = 'M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5zM15 5l4 4';
+
 // "Prima di leggere": una stima (cursore) o una scelta, senza voto. La spiegazione parte da quello che hai risposto.
+// La stima si dà in tre modi, dal più svelto al più preciso: si trascina il cursore (va a scatti larghi), si ritocca con meno e più (passi più piccoli),
+// oppure si tocca il numero e lo si scrive con il tastierino. Il numero scritto deve stare dentro la scala del cursore.
+const passoFine = step => (step % 10 === 0 ? step / 10 : step % 5 === 0 ? step / 5 : step % 2 === 0 ? step / 2 : step);
 function GuessStep({ st, top, onNext, scrollRef }) {
   const choice = Array.isArray(st.options);
   const [v, setV] = useState(choice ? null : st.min), [moved, setMoved] = useState(false), [locked, setLocked] = useState(false);
-  const rev = useRef(null);
+  const [scrivi, setScrivi] = useState(false), [testo, setTesto] = useState('');
+  // quante cifre si possono scrivere: quelle del numero più lungo della scala (su una scala fino a 800 non serve scriverne sei)
+  const rev = useRef(null), dec = st.dec || 0, cifre = choice ? 8 : String(Math.floor(Math.max(Math.abs(st.min), Math.abs(st.max)))).length + dec;
+  const scritto = valoreNum(testo), fuori = !isNaN(scritto) && (scritto < st.min || scritto > st.max);
+  const conferma = () => { if (isNaN(scritto) || fuori) return; setV(scritto); setMoved(true); setScrivi(false); };
   useEffect(() => { if (locked && rev.current && rev.current.scrollIntoView) { try { rev.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* niente */ } } }, [locked]);
   const u = x => withUnit(x, st.unit, st.dec || 0);
   const right = choice ? v === st.ans : Math.abs(v - st.truth) <= st.near;
@@ -132,9 +159,13 @@ function GuessStep({ st, top, onNext, scrollRef }) {
     ${choice ? html`<div class="o-col" style="gap:10px;margin-top:16px">${st.options.map((o, k) => html`<${Opt} key=${k} letter=${L3[k]} text=${o}
         state=${!locked ? (v === k ? 'sel' : '') : k === st.ans ? 'ok' : k === v ? 'sel' : 'dim'} note=${k === v ? 'La tua scelta' : locked && k === st.ans ? 'Quella giusta' : null} disabled=${locked} onClick=${() => setV(k)}/>`)}</div>`
     : !locked ? html`<div class="o-card s o-col" style="margin-top:18px;padding:16px 16px 18px;gap:12px">
-        <div class="o-col" style="align-items:center"><span class="o-s">La tua stima</span><span class="o-bign" aria-live="polite">${moved ? u(v) : '?'}</span></div>
-        <${Slider} value=${v} min=${st.min} max=${st.max} step=${st.step} label="La tua stima" onChange=${x => { setV(x); setMoved(true); }}/>
-        <div class="o-rowf" style="justify-content:space-between;padding:0 50px"><span class="o-s">${u(st.min)}</span><span class="o-s">${u(st.max)}</span></div></div>`
+        <button type="button" class="o-col" style="align-items:center;align-self:center;gap:2px;max-width:100%" aria-label=${moved ? `La tua stima è ${u(v)}: tocca per scrivere il numero` : 'Tocca per scrivere il numero'} onClick=${() => { setTesto(''); setScrivi(true); }}>
+          <span class="o-s">La tua stima</span>
+          <span class="o-rowf" style="gap:10px;padding-left:42px"><span class="o-bign" aria-live="polite" style="font-size:min(44px,11vw);white-space:nowrap">${moved ? u(v) : '?'}</span>
+            <i style="flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:${GIALLO};border:2px solid ${INK};border-radius:50%">${PathIco(D_MATITA, 15, 2.4)}</i></span></button>
+        <${Slider} value=${v} min=${st.min} max=${st.max} step=${st.step} fine=${passoFine(st.step)} label="La tua stima" vtext=${moved ? u(v) : null} onChange=${x => { setV(x); setMoved(true); }}/>
+        <div class="o-rowf" style="justify-content:space-between;padding:0 50px"><span class="o-s">${u(st.min)}</span><span class="o-s">${u(st.max)}</span></div>
+        <p class="o-s" style="text-align:center">Trascina, oppure tocca il numero per scriverlo.</p></div>`
     : html`<div class="o-card s o-col" style="margin-top:18px;padding:16px 16px 14px;gap:12px">
         <div class="o-rowf" style="gap:10px;align-items:stretch">${box('La tua stima', u(v), '#fff')}${box('Il conto', u(st.truth), MENTA)}</div>
         <div role="img" aria-label=${`La tua stima è ${u(v)}, il conto dà ${u(st.truth)}`} style="position:relative;height:30px;margin:2px 14px 0">
@@ -143,7 +174,14 @@ function GuessStep({ st, top, onNext, scrollRef }) {
     ${locked && html`<div ref=${rev} class="o-in" style="margin-top:20px"><h2 style="font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.02em">${verdict}</h2><div style="margin-top:6px"><${Rich} text=${st.after} cls="sm"/></div></div>`}
   </div>`;
   const foot = !locked ? html`<${Btn} cls="lg" disabled=${choice ? v == null : !moved} onClick=${() => setLocked(true)}>${choice ? 'Blocca la risposta' : 'Blocca la stima'}<//>` : html`<${Btn} cls="lg" onClick=${() => onNext()}>Continua<//>`;
-  return html`<${Flow} scrollRef=${scrollRef} top=${top} foot=${foot}>${body}<//>`;
+  // il foglio per scrivere il numero: accetta solo valori dentro la scala del cursore
+  const over = scrivi && !locked && !choice ? html`<${BSheet} onClose=${() => setScrivi(false)} label="Scrivi la tua stima"><div class="o-col" style="gap:10px">
+      <h2 class="o-big">Scrivi la tua stima</h2>
+      <${NumScritto} s=${testo} unit=${st.unit} vuoto=${moved ? fmtN(v, dec) : '?'}/>
+      <p class="o-s" role=${fuori ? 'alert' : null} style=${{ textAlign: 'center', color: fuori ? INK : MUT, fontWeight: fuori ? 800 : 600 }}>${fuori ? `Scrivi un numero tra ${u(st.min)} e ${u(st.max)}.` : `Un numero tra ${u(st.min)} e ${u(st.max)}`}</p>
+      <${Tastierino} dec=${dec} segno=${st.min < 0} onKey=${k => setTesto(x => tastoNum(x, k, dec, cifre))}/>
+      <${Btn} cls="lg" disabled=${isNaN(scritto) || fuori} onClick=${conferma}>Fatto<//></div><//>` : null;
+  return html`<${Flow} scrollRef=${scrollRef} top=${top} foot=${foot} over=${over}>${body}<//>`;
 }
 
 // i conti dietro le leve: ogni modello dice come si calcola e che cosa mostrare
@@ -433,17 +471,14 @@ function OrderStep({ st, top, onNext, scrollRef }) {
 function NumStep({ st, l, top, onNext, repeat, scrollRef }) {
   const [s, setS] = useState(''), [fb, setFb] = useState(null);
   const dec = st.dec || 0;
-  const press = k => { if (fb) return; setS(x => k === 'del' ? x.slice(0, -1) : k === DEC ? (dec && x && x.indexOf(DEC) < 0 ? x + DEC : x)
-    : (x.replace(DEC, '').length >= 8 || (x.indexOf(DEC) >= 0 && x.split(DEC)[1].length >= dec)) ? x : x === '0' ? k : x + k); };
-  const val = s ? parseFloat(s.replace(DEC, '.')) : NaN;
-  const shown = s ? grp(s.split(DEC)[0]) + (s.indexOf(DEC) >= 0 ? DEC + (s.split(DEC)[1] || '') : '') : '';
+  const press = k => { if (fb) return; setS(x => tastoNum(x, k, dec)); };
+  const val = valoreNum(s);
   const ok = fb === 'ok', ansDec = (String(st.ans).split('.')[1] || '').length;
   const q = { key: l.key + '~' + st.n, exp: ok ? st.exp : `La risposta è **${withUnit(st.ans, st.unit, ansDec)}**.\n\n${st.exp || ''}` };
-  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', dec ? DEC : null, '0', 'del'];
   const body = html`<div class="o-pad" style="padding-top:18px;padding-bottom:20px"><div class="o-col" style="gap:6px"><span class="o-lab">Calcola tu</span><${Rich} text=${st.q} cls="q"/></div></div>`;
   const foot = html`<div class="o-col" style="gap:10px">
-    <div class="o-numd" aria-live="polite" aria-label=${s ? `Hai scritto ${shown} ${st.unit}` : 'Scrivi il numero'}><span style=${{ color: s ? INK : DIM }}>${shown || '?'}</span><span style="font-size:22px;line-height:28px;font-weight:800">${st.unit}</span></div>
-    <div class="o-keys">${keys.map((k, j) => k == null ? html`<span key=${j}></span>` : html`<button key=${j} type="button" class="o-key" aria-label=${k === 'del' ? 'Cancella' : k === DEC ? 'Virgola' : k} onClick=${() => press(k)}>${k === 'del' ? PathIco('M20 6H9l-6 6 6 6h11zM12 10l4 4M16 10l-4 4', 24, 2.2) : k}</button>`)}</div>
+    <${NumScritto} s=${s} unit=${st.unit}/>
+    <${Tastierino} dec=${dec} onKey=${press}/>
     <${Btn} cls="lg" disabled=${isNaN(val) || !!fb} onClick=${() => setFb(Math.abs(val - st.ans) <= (st.tol || 0) + 1e-9 ? 'ok' : 'ko')}>Controlla<//></div>`;
   const over = fb ? html`<${FeedbackSheet} ok=${ok} q=${q} xp=${repeat ? 5 : 10} onNext=${() => onNext({ ok })}/>` : null;
   return html`<${Flow} scrollRef=${scrollRef} top=${top} foot=${foot} over=${over}>${body}<//>`;

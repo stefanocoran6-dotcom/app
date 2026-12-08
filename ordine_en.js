@@ -4,7 +4,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { X, ChevronLeft, ChevronRight, ChevronDown, Check, Calculator, Clock, Timer, Lock, Play, Flag, Crown, SlidersHorizontal, Target, Link2, EyeOff, Wallet, Sprout, Briefcase,
   GraduationCap, Compass, LayoutGrid, FileText, ArrowUp, Plus, TrendingUp, PieChart, Star, Zap, RotateCcw, Table2, Percent, BarChart3, Scale, Coins, Bell, Languages, Download,
-  Trash2, LogOut, Info, Shuffle, User, Palette, History, Lightbulb, Share2, Mountain, CalendarDays, ListChecks, Send, Dumbbell, Shield, Tent, Eraser, Medal, Repeat } from 'lucide-react';
+  Trash2, LogOut, Info, Shuffle, User, Palette, History, Lightbulb, Share2, Mountain, CalendarDays, ListChecks, Send, Dumbbell, Shield, Tent, Medal, Repeat } from 'lucide-react';
 
 // ---- lingua e paese ----
 // LANG: 'it' = app in italiano, 'en' = app in inglese americano. L'inglese si genera con dev/en/compila.mjs (ordine_en.js), che cambia solo questa riga e sostituisce i testi.
@@ -1187,13 +1187,16 @@ const eur0 = x => (LANG === 'en' ? CUR + fmtN(Math.round(x)) : fmtN(Math.round(x
 const mesiTxt = m => { const a = Math.floor(m / 12), r = m % 12; return a ? plural(a, 'year', 'years') + (r ? (LANG === 'en' ? ' and ' : ' e ') + plural(r, 'month', 'months') : '') : plural(r, 'month', 'months'); };
 
 // cursore con i due tasti meno e più: il dito lo trascina, i tasti servono per il passo fine
-function Slider({ value, min, max, step, onChange, label, disabled }) {
+function Slider({ value, min, max, step, fine, onChange, label, vtext, disabled }) {
   const p = clamp((value - min) / (max - min) * 100, 0, 100);
   const set = x => onChange(clamp(Math.round(Math.round(x / step) * step * 100) / 100, min, max));
+  // Meno e più spostano di uno scatto; dove serve più precisione (fine) spostano di un passo più piccolo: il cursore porta vicino, i tasti rifiniscono.
+  // Si conta sempre da min: così anche da un numero scritto a mano, che può stare tra due passi, si arriva al valore tondo subito sotto o subito sopra.
+  const g = fine || step, passo = su => onChange(clamp(Math.round((min + (su ? Math.floor((value - min) / g + 1e-9) + 1 : Math.ceil((value - min) / g - 1e-9) - 1) * g) * 100) / 100, min, max));
   return html`<div class="o-rowf" style="gap:10px">
-    <button type="button" class="o-stepb" aria-label=${'Decrease: ' + label} disabled=${!!disabled || value <= min} onClick=${() => set(value - step)}>${PathIco('M5 12h14', 18, 3.2)}</button>
-    <input type="range" class="o-range o-grow" aria-label=${label} min=${min} max=${max} step=${step} value=${value} disabled=${!!disabled} style=${{ '--p': p + '%' }} onInput=${e => set(+e.target.value)} onChange=${e => set(+e.target.value)}/>
-    <button type="button" class="o-stepb" aria-label=${'Increase: ' + label} disabled=${!!disabled || value >= max} onClick=${() => set(value + step)}>${PathIco(D_PLUS, 18, 3.2)}</button></div>`;
+    <button type="button" class="o-stepb" aria-label=${'Decrease: ' + label} disabled=${!!disabled || value <= min} onClick=${() => passo(false)}>${PathIco('M5 12h14', 18, 3.2)}</button>
+    <input type="range" class="o-range o-grow" aria-label=${label} aria-valuetext=${vtext || null} min=${min} max=${max} step=${step} value=${value} disabled=${!!disabled} style=${{ '--p': p + '%' }} onInput=${e => set(+e.target.value)} onChange=${e => set(+e.target.value)}/>
+    <button type="button" class="o-stepb" aria-label=${'Increase: ' + label} disabled=${!!disabled || value >= max} onClick=${() => passo(true)}>${PathIco(D_PLUS, 18, 3.2)}</button></div>`;
 }
 
 // figura che accompagna una spiegazione: una o più barre divise in pezzi colorati, con la legenda sotto. Le barre crescono quando la pagina compare.
@@ -1286,11 +1289,35 @@ function FigBars({ fig }) {
     ${fig.cap && html`<figcaption class="o-s" style="margin-top:2px">${fig.cap}</figcaption>`}</figure>`;
 }
 
+// Il tastierino dei numeri (quello di «Calcola tu», usato anche per scrivere una stima precisa): niente tastiera del telefono, che copre mezza pagina.
+// tastoNum dice come cambia il numero scritto a ogni tasto: al massimo cifre cifre (8 se non si dice) e dec decimali; «±» cambia il segno (c'è solo dove il numero può essere negativo).
+const tastoNum = (x, k, dec, cifre = 8) => { const neg = x.charAt(0) === '-', n = neg ? x.slice(1) : x; if (k === '±') return (neg ? '' : '-') + n; if (k === 'del') return n ? (neg ? '-' : '') + n.slice(0, -1) : '';
+  return (neg ? '-' : '') + (k === DEC ? (dec && n && n.indexOf(DEC) < 0 ? n + DEC : n) : (n.replace(DEC, '').length >= cifre || (n.indexOf(DEC) >= 0 && n.split(DEC)[1].length >= dec)) ? n : n === '0' ? k : n + k); };
+const valoreNum = s => parseFloat(s.replace(DEC, '.'));   // NaN finché non c'è almeno una cifra
+const scrittoNum = s => { const neg = s.charAt(0) === '-', n = neg ? s.slice(1) : s; return (neg ? '−' : '') + (n ? grp(n.split(DEC)[0]) + (n.indexOf(DEC) >= 0 ? DEC + (n.split(DEC)[1] || '') : '') : ''); };
+// il riquadro con il numero che si sta scrivendo; vuoto = che cosa mostrare, in grigio, finché non si è scritto niente. In inglese il simbolo dei soldi va davanti
+function NumScritto({ s, unit, vuoto = '?' }) {
+  const x = scrittoNum(s), davanti = LANG === 'en' && isMoney(unit), un = unit ? html`<span style="font-size:22px;line-height:28px;font-weight:800">${unit}</span>` : null;
+  return html`<div class="o-numd" aria-live="polite" aria-label=${x ? `You wrote ${x} ${unit}` : 'Type the number'}>${davanti && un}<span style=${{ color: x ? INK : DIM }}>${x || vuoto}</span>${!davanti && un}</div>`;
+}
+function Tastierino({ dec, segno, onKey }) {
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', dec ? DEC : segno ? '±' : null, '0', 'del'];
+  return html`<div class="o-keys">${keys.map((k, j) => k == null ? html`<span key=${j}></span>` : html`<button key=${j} type="button" class="o-key" aria-label=${k === 'del' ? 'Delete' : k === DEC ? 'Decimal point' : k === '±' ? 'Change sign' : k} onClick=${() => onKey(k)}>${k === 'del' ? PathIco('M20 6H9l-6 6 6 6h11zM12 10l4 4M16 10l-4 4', 24, 2.2) : k}</button>`)}</div>`;
+}
+const D_MATITA = 'M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5zM15 5l4 4';
+
 // "Prima di leggere": una stima (cursore) o una scelta, senza voto. La spiegazione parte da quello che hai risposto.
+// La stima si dà in tre modi, dal più svelto al più preciso: si trascina il cursore (va a scatti larghi), si ritocca con meno e più (passi più piccoli),
+// oppure si tocca il numero e lo si scrive con il tastierino. Il numero scritto deve stare dentro la scala del cursore.
+const passoFine = step => (step % 10 === 0 ? step / 10 : step % 5 === 0 ? step / 5 : step % 2 === 0 ? step / 2 : step);
 function GuessStep({ st, top, onNext, scrollRef }) {
   const choice = Array.isArray(st.options);
   const [v, setV] = useState(choice ? null : st.min), [moved, setMoved] = useState(false), [locked, setLocked] = useState(false);
-  const rev = useRef(null);
+  const [scrivi, setScrivi] = useState(false), [testo, setTesto] = useState('');
+  // quante cifre si possono scrivere: quelle del numero più lungo della scala (su una scala fino a 800 non serve scriverne sei)
+  const rev = useRef(null), dec = st.dec || 0, cifre = choice ? 8 : String(Math.floor(Math.max(Math.abs(st.min), Math.abs(st.max)))).length + dec;
+  const scritto = valoreNum(testo), fuori = !isNaN(scritto) && (scritto < st.min || scritto > st.max);
+  const conferma = () => { if (isNaN(scritto) || fuori) return; setV(scritto); setMoved(true); setScrivi(false); };
   useEffect(() => { if (locked && rev.current && rev.current.scrollIntoView) { try { rev.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* niente */ } } }, [locked]);
   const u = x => withUnit(x, st.unit, st.dec || 0);
   const right = choice ? v === st.ans : Math.abs(v - st.truth) <= st.near;
@@ -1305,9 +1332,13 @@ function GuessStep({ st, top, onNext, scrollRef }) {
     ${choice ? html`<div class="o-col" style="gap:10px;margin-top:16px">${st.options.map((o, k) => html`<${Opt} key=${k} letter=${L3[k]} text=${o}
         state=${!locked ? (v === k ? 'sel' : '') : k === st.ans ? 'ok' : k === v ? 'sel' : 'dim'} note=${k === v ? 'Your choice' : locked && k === st.ans ? 'The right one' : null} disabled=${locked} onClick=${() => setV(k)}/>`)}</div>`
     : !locked ? html`<div class="o-card s o-col" style="margin-top:18px;padding:16px 16px 18px;gap:12px">
-        <div class="o-col" style="align-items:center"><span class="o-s">Your estimate</span><span class="o-bign" aria-live="polite">${moved ? u(v) : '?'}</span></div>
-        <${Slider} value=${v} min=${st.min} max=${st.max} step=${st.step} label="Your estimate" onChange=${x => { setV(x); setMoved(true); }}/>
-        <div class="o-rowf" style="justify-content:space-between;padding:0 50px"><span class="o-s">${u(st.min)}</span><span class="o-s">${u(st.max)}</span></div></div>`
+        <button type="button" class="o-col" style="align-items:center;align-self:center;gap:2px;max-width:100%" aria-label=${moved ? `Your estimate is ${u(v)}: tap to type the number` : 'Tap to type the number'} onClick=${() => { setTesto(''); setScrivi(true); }}>
+          <span class="o-s">Your estimate</span>
+          <span class="o-rowf" style="gap:10px;padding-left:42px"><span class="o-bign" aria-live="polite" style="font-size:min(44px,11vw);white-space:nowrap">${moved ? u(v) : '?'}</span>
+            <i style="flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;background:${GIALLO};border:2px solid ${INK};border-radius:50%">${PathIco(D_MATITA, 15, 2.4)}</i></span></button>
+        <${Slider} value=${v} min=${st.min} max=${st.max} step=${st.step} fine=${passoFine(st.step)} label="Your estimate" vtext=${moved ? u(v) : null} onChange=${x => { setV(x); setMoved(true); }}/>
+        <div class="o-rowf" style="justify-content:space-between;padding:0 50px"><span class="o-s">${u(st.min)}</span><span class="o-s">${u(st.max)}</span></div>
+        <p class="o-s" style="text-align:center">Drag, or tap the number to type it.</p></div>`
     : html`<div class="o-card s o-col" style="margin-top:18px;padding:16px 16px 14px;gap:12px">
         <div class="o-rowf" style="gap:10px;align-items:stretch">${box('Your estimate', u(v), '#fff')}${box('The math', u(st.truth), MENTA)}</div>
         <div role="img" aria-label=${`Your estimate is ${u(v)}, the math gives ${u(st.truth)}`} style="position:relative;height:30px;margin:2px 14px 0">
@@ -1316,7 +1347,14 @@ function GuessStep({ st, top, onNext, scrollRef }) {
     ${locked && html`<div ref=${rev} class="o-in" style="margin-top:20px"><h2 style="font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.02em">${verdict}</h2><div style="margin-top:6px"><${Rich} text=${st.after} cls="sm"/></div></div>`}
   </div>`;
   const foot = !locked ? html`<${Btn} cls="lg" disabled=${choice ? v == null : !moved} onClick=${() => setLocked(true)}>${choice ? 'Lock in your answer' : 'Lock in your estimate'}<//>` : html`<${Btn} cls="lg" onClick=${() => onNext()}>Continue<//>`;
-  return html`<${Flow} scrollRef=${scrollRef} top=${top} foot=${foot}>${body}<//>`;
+  // il foglio per scrivere il numero: accetta solo valori dentro la scala del cursore
+  const over = scrivi && !locked && !choice ? html`<${BSheet} onClose=${() => setScrivi(false)} label="Type your estimate"><div class="o-col" style="gap:10px">
+      <h2 class="o-big">Type your estimate</h2>
+      <${NumScritto} s=${testo} unit=${st.unit} vuoto=${moved ? fmtN(v, dec) : '?'}/>
+      <p class="o-s" role=${fuori ? 'alert' : null} style=${{ textAlign: 'center', color: fuori ? INK : MUT, fontWeight: fuori ? 800 : 600 }}>${fuori ? `Type a number between ${u(st.min)} and ${u(st.max)}.` : `A number between ${u(st.min)} and ${u(st.max)}`}</p>
+      <${Tastierino} dec=${dec} segno=${st.min < 0} onKey=${k => setTesto(x => tastoNum(x, k, dec, cifre))}/>
+      <${Btn} cls="lg" disabled=${isNaN(scritto) || fuori} onClick=${conferma}>Done<//></div><//>` : null;
+  return html`<${Flow} scrollRef=${scrollRef} top=${top} foot=${foot} over=${over}>${body}<//>`;
 }
 
 // i conti dietro le leve: ogni modello dice come si calcola e che cosa mostrare
@@ -1606,17 +1644,14 @@ function OrderStep({ st, top, onNext, scrollRef }) {
 function NumStep({ st, l, top, onNext, repeat, scrollRef }) {
   const [s, setS] = useState(''), [fb, setFb] = useState(null);
   const dec = st.dec || 0;
-  const press = k => { if (fb) return; setS(x => k === 'del' ? x.slice(0, -1) : k === DEC ? (dec && x && x.indexOf(DEC) < 0 ? x + DEC : x)
-    : (x.replace(DEC, '').length >= 8 || (x.indexOf(DEC) >= 0 && x.split(DEC)[1].length >= dec)) ? x : x === '0' ? k : x + k); };
-  const val = s ? parseFloat(s.replace(DEC, '.')) : NaN;
-  const shown = s ? grp(s.split(DEC)[0]) + (s.indexOf(DEC) >= 0 ? DEC + (s.split(DEC)[1] || '') : '') : '';
+  const press = k => { if (fb) return; setS(x => tastoNum(x, k, dec)); };
+  const val = valoreNum(s);
   const ok = fb === 'ok', ansDec = (String(st.ans).split('.')[1] || '').length;
   const q = { key: l.key + '~' + st.n, exp: ok ? st.exp : `The answer is **${withUnit(st.ans, st.unit, ansDec)}**.\n\n${st.exp || ''}` };
-  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', dec ? DEC : null, '0', 'del'];
   const body = html`<div class="o-pad" style="padding-top:18px;padding-bottom:20px"><div class="o-col" style="gap:6px"><span class="o-lab">Calculate it yourself</span><${Rich} text=${st.q} cls="q"/></div></div>`;
   const foot = html`<div class="o-col" style="gap:10px">
-    <div class="o-numd" aria-live="polite" aria-label=${s ? `You wrote ${shown} ${st.unit}` : 'Type the number'}><span style=${{ color: s ? INK : DIM }}>${shown || '?'}</span><span style="font-size:22px;line-height:28px;font-weight:800">${st.unit}</span></div>
-    <div class="o-keys">${keys.map((k, j) => k == null ? html`<span key=${j}></span>` : html`<button key=${j} type="button" class="o-key" aria-label=${k === 'del' ? 'Delete' : k === DEC ? 'Decimal point' : k} onClick=${() => press(k)}>${k === 'del' ? PathIco('M20 6H9l-6 6 6 6h11zM12 10l4 4M16 10l-4 4', 24, 2.2) : k}</button>`)}</div>
+    <${NumScritto} s=${s} unit=${st.unit}/>
+    <${Tastierino} dec=${dec} onKey=${press}/>
     <${Btn} cls="lg" disabled=${isNaN(val) || !!fb} onClick=${() => setFb(Math.abs(val - st.ans) <= (st.tol || 0) + 1e-9 ? 'ok' : 'ko')}>Check<//></div>`;
   const over = fb ? html`<${FeedbackSheet} ok=${ok} q=${q} xp=${repeat ? 5 : 10} onNext=${() => onNext({ ok })}/>` : null;
   return html`<${Flow} scrollRef=${scrollRef} top=${top} foot=${foot} over=${over}>${body}<//>`;
@@ -3264,7 +3299,7 @@ function LabRun({ nav, lab, palestra }) {
 //   · La sfida del giorno: 7 domande uguali per tutti (il seme è la data), un tentativo solo, risultato da condividere.
 //   · Il quizzone: 20 domande, una per ogni tipo; cambia ogni lunedì (il seme è la settimana), un tentativo solo.
 //   · La sfida a distanza: 7 domande da un seme a caso; il seme viaggia in un link (…#gara=…) con il risultato di chi sfida.
-//   · La scalata: 15 domande sempre più difficili, soldi finti, tre aiuti, due campi dove si torna se si cade.
+//   · La scalata: 27 domande sempre più difficili e un capitale (finto) che cresce a ogni risposta; un campo ogni tre, due strumenti che si pagano.
 //   · Contro il tempo: 60 secondi, si risponde con un tocco, ogni errore toglie 3 secondi.
 // Quello che si salva sta in s2.arena (vedi arenaGet). Tutto ciò che si legge da lì, o da un link, si controlla prima di usarlo:
 // i dati salvati possono arrivare da un file ricaricato, il link lo scrive chiunque.
@@ -3274,8 +3309,8 @@ function LabRun({ nav, lab, palestra }) {
 const ARENA_V = 1;   // cambia quando cambia il modo di scegliere le domande di una gara: due app con numeri diversi non danno la stessa gara dallo stesso seme
 const GIORNO_N = 7, QUIZ_N = 20, LINK_N = 7, TEMPO_S = 60, TEMPO_MULTA = 3, GARA_MS_MAX = 6e5, LINK_TIENI = 24;
 const GIORNO_LIV = [1, 1, 2, 2, 2, 3, 3];   // i livelli delle sette domande, dalla più facile alla più difficile
-const SCALATA = [100, 200, 500, 1000, 2500, 5000, 10000, 20000, 35000, 50000, 100000, 200000, 350000, 600000, 1000000];   // soldi finti
-const SCALATA_CAMPI = [5, 10];   // dopo la quinta e la decima risposta giusta c'è un campo: chi cade torna lì
+// la scalata: capitale di partenza (soldi finti), quanto cresce a ogni risposta giusta nei tre blocchi da nove domande, ogni quante risposte c'è un campo, quanto costa la copertura
+const SCALATA_C0 = 1000, SCALATA_RESA = [0.1, 0.2, 0.3], SCALATA_BLOCCO = 9, SCALATA_CAMPO = 3, SCALATA_N = SCALATA_RESA.length * SCALATA_BLOCCO, SCALATA_PREMIO = 0.1;
 const V_REGOLE = 0, V_GIOCO = 1, V_FINE = 2;
 const E_VETTA = 1, E_FERMO = 2, E_CADUTA = 3;
 
@@ -3285,14 +3320,24 @@ const aObj = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
 const RE_AGIORNO = /^\d{4}-\d{2}-\d{2}$/, RE_ALINK = /^[mcf][0-9a-z]{1,7}$/;
 // una gara con un tentativo solo: chiave (giorno o lunedì della settimana), risposte date (1 giusta, 0 sbagliata), millisecondi usati
 const aGara = (v, n) => { const o = aObj(v); return { k: typeof o.k === 'string' && RE_AGIORNO.test(o.k) ? o.k : '', r: Array.isArray(o.r) ? o.r.slice(0, n).map(x => (x ? 1 : 0)) : [], ms: aNum(o.ms, 0, 864e5) }; };
-// record e conteggi, ognuno con il suo tetto: g, w = risultato migliore di giorno e quizzone; sc = soldi portati a casa nella scalata, scq = risposte giuste, scv = volte in vetta;
+// record e conteggi, ognuno con il suo tetto: g, w = risultato migliore di giorno e quizzone; ca = capitale portato a casa nella scalata, caq = risposte giuste, cav = volte in vetta;
 // tm = contro il tempo; lv, lp, lx = sfide a distanza vinte, perse, pari. Quelli con la n in fondo contano le partite.
-const AREC = { g: GIORNO_N, gn: 1e6, w: QUIZ_N, wn: 1e6, sc: 1e6, scq: 15, scn: 1e6, scv: 1e6, tm: 999, tmn: 1e6, lv: 1e6, lp: 1e6, lx: 1e6 };
+// la scalata: quanto rende la risposta giusta alla domanda i (da 0) e il capitale di chi arriva alla domanda n senza strumenti, cioè il massimo possibile lì (gli strumenti costano e basta)
+const scalataResa = i => SCALATA_RESA[Math.min(SCALATA_RESA.length - 1, Math.floor(i / SCALATA_BLOCCO))];
+const scalataPieno = n => { let c = SCALATA_C0; for (let k = 0; k < n; k++) c = Math.round(c * (1 + scalataResa(k))); return c; };
+const AREC = { g: GIORNO_N, gn: 1e6, w: QUIZ_N, wn: 1e6, ca: scalataPieno(SCALATA_N), caq: SCALATA_N, can: 1e6, cav: 1e6, tm: 999, tmn: 1e6, lv: 1e6, lp: 1e6, lx: 1e6 };
+// la scalata lasciata a metà: a che domanda si è (da 0), capitale, capitale al sicuro, strumenti già usati nel blocco (uk copertura, ud diversifica), copertura accesa (cp),
+// capitale all'inizio dell'ultimo blocco (m), e la domanda che si aveva davanti (tipo e seme: alla riapertura è la stessa, non una più comoda)
+function aSal(v) {
+  const o = aObj(v); if (typeof o.t !== 'string' || typeof o.i !== 'number' || !GEN.tipi.some(x => x.id === o.t)) return null;
+  const i = aNum(o.i, 0, SCALATA_N - 1), cap = Math.min(aNum(o.cap, 0, 1e9), scalataPieno(i));
+  return { i, cap, sic: Math.min(aNum(o.sic, 0, 1e9), cap), uk: o.uk || o.cp ? 1 : 0, ud: o.ud ? 1 : 0, cp: o.cp ? 1 : 0, m: Math.min(aNum(o.m, 0, 1e9), cap), t: o.t, s: aNum(o.s, 0, 4294967295) };
+}
 function arenaGet() {
   const a = aObj(s2get().arena), f = aObj(a.fila), c = aObj(a.rec), l = aObj(a.ln), rec = {}, ln = {};
   for (const k in AREC) rec[k] = aNum(c[k], 0, AREC[k]);
   Object.keys(l).filter(id => RE_ALINK.test(id)).slice(-LINK_TIENI).forEach(id => { const x = aObj(l[id]); ln[id] = { ok: aNum(x.ok, 0, LINK_N), ms: aNum(x.ms, 0, 864e5), t: aNum(x.t, 0, 4e12), v: x.v ? 1 : 0, m: x.m ? 1 : 0 }; });   // v: confronto già contato · m: sfida lanciata da me
-  return { g: aGara(a.g, GIORNO_N), w: aGara(a.w, QUIZ_N), fila: { n: aNum(f.n, 0, 1e5), d: typeof f.d === 'string' && RE_AGIORNO.test(f.d) ? f.d : '', best: aNum(f.best, 0, 1e5) }, rec, ln };
+  return { g: aGara(a.g, GIORNO_N), w: aGara(a.w, QUIZ_N), fila: { n: aNum(f.n, 0, 1e5), d: typeof f.d === 'string' && RE_AGIORNO.test(f.d) ? f.d : '', best: aNum(f.best, 0, 1e5) }, rec, ln, sal: aSal(a.sal) };
 }
 const arenaSet = f => s2set(() => { const a = arenaGet(); return { arena: Object.assign({}, a, f(a)) }; });
 const ieriDi = k => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() - 1); return dayKey(d); };
@@ -3305,7 +3350,7 @@ const giocata = ok => { try { K.flActLog('qn'); if (ok) K.flActLog('qok'); } cat
 
 // ---- le domande di una gara: dallo stesso seme escono le stesse domande su ogni telefono, ognuno nella sua lingua ----
 const semeDa = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-const garaTesto = N => Object.assign(GEN.testo(N, LANG, CUR), { tipo: N.t });
+const garaTesto = N => Object.assign(GEN.testo(N, LANG, CUR), { tipo: N.t, seme: N.s });
 const eConto = t => !!GEN.STAMPI[t.id];   // un conto (stampo di calcolo) oppure un fatto
 // livelli: i livelli da pescare, in ordine. cosa: 'm' tutto · 'c' solo conti · 'f' solo fatti. Mai gli stampi dei laboratori: chiedono cose di un capitolo preciso.
 function garaDomande(seme, livelli, cosa) {
@@ -3379,9 +3424,9 @@ function Tessera({ bg, icon, title, sub, nota, onClick }) {
     <span style="margin-top:auto;max-width:100%;padding:2px 9px;background:#fff;border:2px solid ${INK};border-radius:999px;font-size:12px;line-height:16px;font-weight:800">${nota}</span></button>`;
 }
 // la schermata delle regole prima di un gioco: Rally, titolo, tre numeri, le regole in due o tre righe
-function RegoleGioco({ nav, bg = T_PESCA, pose = 'sfida', sopra, title, numeri, righe, vai, onVai, nota }) {
+function RegoleGioco({ nav, bg = T_PESCA, pose = 'sfida', sopra, title, numeri, righe, vai, onVai, nota, sotto }) {
   return html`<${Flow} top=${html`<${TopBar} onClose=${nav.back} title=""/>`}
-    foot=${html`${nota && html`<p class="o-s" style="text-align:center;margin-bottom:10px;font-size:14px;font-weight:700">${nota}</p>`}<${Btn} cls="lg" bg=${PESCA} onClick=${onVai}>${vai}<//>`}>
+    foot=${html`${nota && html`<p class="o-s" style="text-align:center;margin-bottom:10px;font-size:14px;font-weight:700">${nota}</p>`}<${Btn} cls="lg" bg=${PESCA} onClick=${onVai}>${vai}<//>${sotto || null}`}>
     <div class="o-pad" style="position:relative;padding-top:22px;padding-bottom:20px">
       <${Rally} pose=${pose} w=${196} alt="" style="position:absolute;right:-12px;top:-14px"/>
       <div class="o-col" style="gap:6px;position:relative;min-height:150px;max-width:205px"><span class="o-lab">${sopra}</span><h1 class="o-big" style="overflow-wrap:anywhere">${title}</h1></div>
@@ -3561,110 +3606,132 @@ function LinkRun({ nav, invito }) {
 }
 
 // =====================================================================================================
-// LA SCALATA: quindici domande, un milione finto, tre aiuti
+// LA SCALATA: ventisette domande, un capitale che cresce, due strumenti che si pagano
 // =====================================================================================================
-// Le prime cinque sono facili, poi medie, poi difficili. Chi ha già fatto un laboratorio di calcolo trova ogni tanto anche quei conti.
-// Chi sbaglia torna all'ultimo campo (dopo la quinta e la decima); ci si può fermare prima di rispondere e tenere quello che si ha.
-// I tre aiuti, una volta sola ciascuno: «via una trappola» toglie una risposta sbagliata e dice perché lo era; «cambia domanda»;
-// «copertura» si accende prima di rispondere e, se la risposta è sbagliata, ne lascia dare un'altra (si consuma comunque).
+// Regole nostre, costruite sulla finanza: rendimento composto, più rischio più rendimento, copertura, diversificazione.
+//   · Si parte con 1.000 € finti. Ogni risposta giusta fa crescere il capitale: +10% nelle prime nove domande (facili), +20% nelle nove di mezzo,
+//     +30% nelle ultime nove (difficili). Chi ha già fatto un laboratorio di calcolo trova ogni tanto anche quei conti.
+//   · Ogni tre risposte giuste c'è un campo che mette al sicuro il capitale: chi sbaglia torna lì (prima del primo campo non resta niente).
+//   · Prima di rispondere ci si può fermare e tenere tutto.
+//   · Due strumenti, una volta ogni nove domande e mai insieme. La «copertura» costa il 10% del capitale (pagato subito, comunque vada): se la risposta
+//     è sbagliata non si cade, si resta dove si è con una domanda nuova. Con «diversifica» si scelgono due risposte: se una è giusta il capitale cresce la metà.
+//   · La partita si salva a ogni passo (arena.sal): chi chiude l'app la riprende dalla stessa domanda. L'esito si registra al tocco di «Controlla»,
+//     non alla schermata dopo, così uscire a metà di una spiegazione non cambia niente.
+// Niente scale di premi fisse, niente cifre tonde da raggiungere: quanto si porta a casa dipende dalle scelte di chi gioca.
 const labFatto = id => labStato(id).n > 0;
-function scalataDomanda(passo, viste, ultimo) {
-  const liv = passo < 5 ? 1 : passo < 10 ? 2 : 3, base = GEN.tipi.filter(t => t.liv === liv && t.id !== ultimo), lab = base.filter(t => t.lab && labFatto(t.lab)), senza = base.filter(t => !t.lab);
+// La domanda del passo: il livello è quello del blocco. usi conta quante volte è già uscito ogni tipo in questa partita: si pesca tra i meno usati
+// (mai lo stesso tipo due volte di fila), così in nove domande i tipi si alternano invece di ripetersi a caso.
+function scalataDomanda(passo, viste, ultimo, usi) {
+  const liv = Math.min(3, Math.floor(passo / SCALATA_BLOCCO) + 1), base = GEN.tipi.filter(t => t.liv === liv && t.id !== ultimo), lab = base.filter(t => t.lab && labFatto(t.lab)), senza = base.filter(t => !t.lab);
   for (let giri = 0; giri < 80; giri++) {
-    const rosa = lab.length && Math.random() < 0.35 ? lab : senza, tipo = rosa[Math.floor(Math.random() * rosa.length)], N = GEN.crea(tipo.id, semeNuovo());
+    const rosa = lab.length && Math.random() < 0.35 ? lab : senza, meno = Math.min.apply(null, rosa.map(t => usi.get(t.id) || 0)), scelte = rosa.filter(t => (usi.get(t.id) || 0) === meno);
+    const tipo = scelte[Math.floor(Math.random() * scelte.length)], N = GEN.crea(tipo.id, semeNuovo());
     if (!N || viste.has(GEN.impronta(N))) continue;
-    viste.add(GEN.impronta(N)); return garaTesto(N);
+    viste.add(GEN.impronta(N)); usi.set(tipo.id, (usi.get(tipo.id) || 0) + 1); return garaTesto(N);
   }
-  viste.clear(); return scalataDomanda(passo, viste, null);
+  viste.clear(); return scalataDomanda(passo, viste, null, usi);
 }
-const scalataSicuro = i => (i >= SCALATA_CAMPI[1] ? SCALATA[SCALATA_CAMPI[1] - 1] : i >= SCALATA_CAMPI[0] ? SCALATA[SCALATA_CAMPI[0] - 1] : 0);   // quello che resta a chi cade alla domanda i (da 0)
-// il sentiero: quindici tacche, più alte quelle dei due campi e della vetta
+const pct = x => fmtC(x * 100, 1) + '%';
+// il sentiero: ventisette tacche a gruppi di tre; l'ultima di ogni gruppo, più alta, è il campo
 function Sentiero({ i }) {
-  return html`<div class="o-grow" role="img" aria-label=${`Question ${Math.min(i + 1, SCALATA.length)} of ${SCALATA.length}`} style=${{ display: 'grid', gridTemplateColumns: `repeat(${SCALATA.length}, minmax(0, 1fr))`, gap: 3, alignItems: 'center' }}>
-    ${SCALATA.map((_, k) => { const campo = SCALATA_CAMPI.indexOf(k + 1) >= 0 || k === SCALATA.length - 1;
-      return html`<i key=${k} style=${{ height: campo ? 18 : 10, border: `2px solid ${INK}`, borderRadius: campo ? 6 : 99, background: k < i ? INK : k === i ? GIALLO : '#fff' }}></i>`; })}</div>`;
+  return html`<div class="o-grow" role="img" aria-label=${`Question ${Math.min(i + 1, SCALATA_N)} of ${SCALATA_N}`} style="display:flex;gap:5px;align-items:center;min-width:0">${Array.from({ length: SCALATA_N / SCALATA_CAMPO }, (_, g) => html`<span key=${g} style="flex:1 1 0;display:flex;gap:2px;align-items:center;min-width:0">
+    ${Array.from({ length: SCALATA_CAMPO }, (_, j) => { const k = g * SCALATA_CAMPO + j, campo = j === SCALATA_CAMPO - 1;
+      return html`<i key=${j} style=${{ flex: '1 1 0', minWidth: 0, height: campo ? 16 : 9, border: `2px solid ${INK}`, borderRadius: campo ? 5 : 99, background: k < i ? INK : k === i ? GIALLO : '#fff' }}></i>`; })}</span>`)}</div>`;
 }
-// le risposte di un gioco: come nelle lezioni, ma alcune possono essere state tolte
-function OpzioniGioco({ q, sel, onSel, locked, fermo, tolte }) {
+// le risposte della scalata: di solito se ne sceglie una, con «diversifica» due
+function OpzioniScalata({ q, sel, due, onSel, locked, fermo }) {
   const rich = q.options.some(o => /\\\(|\*\*|\$\$/.test(o)), big = q.options.every(o => String(o).length <= 14);
-  return html`<div class="o-col" style="gap:10px">${q.options.map((o, k) => { const via = tolte.indexOf(k) >= 0;
-    return html`<${Opt} key=${k} letter=${L3[k]} text=${o} rich=${rich} big=${big} lang=${q.lang} state=${via ? 'dim' : optState(q, k, sel, locked)} note=${via ? 'Out' : optNote(q, k, sel, locked)} disabled=${locked || fermo || via} onClick=${() => onSel(k)}/>`; })}</div>`;
+  return html`<div class="o-col" style="gap:10px">${q.options.map((o, k) => { const mia = sel.indexOf(k) >= 0;
+    return html`<${Opt} key=${k} letter=${L3[k]} text=${o} rich=${rich} big=${big} lang=${q.lang} state=${!locked ? (mia ? 'sel' : '') : k === q.ans ? 'ok' : mia ? 'ko' : 'dim'}
+      note=${mia ? (due ? 'One of your picks' : !locked || k === q.ans ? 'Your choice' : 'Your answer') : locked && k === q.ans ? 'The right one' : null} disabled=${locked || fermo} onClick=${() => onSel(k)}/>`; })}</div>`;
 }
 function ScalataRun({ nav }) {
   useS2();
-  const viste = useRef(new Set()), scrollRef = useRef(null), prima = useRef(arenaGet().rec.sc);
-  const [vista, setVista] = useState(V_REGOLE), [i, setI] = useState(0), [q, setQ] = useState(null), [sel, setSel] = useState(null), [fb, setFb] = useState(null);
-  const [aiuti, setAiuti] = useState({ t: true, c: true, k: true });   // trappola, cambio, copertura: quelli ancora da usare
-  const [tolte, setTolte] = useState([]), [detto, setDetto] = useState(null), [coperta, setCoperta] = useState(false), [salvo, setSalvo] = useState(null), [chiedi, setChiedi] = useState(false), [fine, setFine] = useState(null);
-  useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; }, [i, q]);
-  const rec = arenaGet().rec;
-  const parti = () => { viste.current.clear(); prima.current = arenaGet().rec.sc; setI(0); setQ(scalataDomanda(0, viste.current, null)); setSel(null); setFb(null); setAiuti({ t: true, c: true, k: true }); setTolte([]); setDetto(null); setCoperta(false); setSalvo(null); setChiedi(false); setFine(null); setVista(V_GIOCO); };
-  const chiudi = (esito, premio, giuste) => {
-    arenaSet(a => ({ rec: Object.assign({}, a.rec, { sc: Math.max(a.rec.sc, premio), scq: Math.max(a.rec.scq, giuste), scn: a.rec.scn + 1, scv: a.rec.scv + (esito === E_VETTA ? 1 : 0) }) }));
-    if (esito === E_VETTA) addXp(50);
-    setChiedi(false); setFine({ esito, premio, giuste }); setVista(V_FINE);
-  };
+  const viste = useRef(new Set()), usi = useRef(new Map()), scrollRef = useRef(null), prima = useRef(arenaGet().rec.ca), dato = useRef(false);   // dato: la risposta a questa domanda è già stata contata (due tocchi veloci non valgono doppio)
+  const [vista, setVista] = useState(V_REGOLE), [run, setRun] = useState(null), [q, setQ] = useState(null), [sel, setSel] = useState([]), [diversa, setDiversa] = useState(false);
+  const [fb, setFb] = useState(null), [dopo, setDopo] = useState(null), [chiedi, setChiedi] = useState(false), [fine, setFine] = useState(null);
+  useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; }, [q]);
+  const ar = arenaGet(), rec = ar.rec, sospesa = ar.sal;
+  const salva = r => arenaSet(() => ({ sal: r }));
+  const mostra = (r, d) => { dato.current = false; setRun(r); setQ(d); setSel([]); setDiversa(false); setFb(null); setDopo(null); setChiedi(false); setFine(null); setVista(V_GIOCO); };
+  const parti = () => { viste.current.clear(); usi.current.clear(); prima.current = arenaGet().rec.ca; const d = scalataDomanda(0, viste.current, null, usi.current), r = { i: 0, cap: SCALATA_C0, sic: 0, uk: 0, ud: 0, cp: 0, m: 0, t: d.tipo, s: d.seme }; salva(r); mostra(r, d); };
+  // si riprende la partita salvata: la domanda è quella che si aveva davanti (stesso tipo, stesso seme)
+  const riprendi = () => { const r0 = arenaGet().sal; if (!r0) return parti(); prima.current = arenaGet().rec.ca;
+    const N = GEN.crea(r0.t, r0.s); if (N) { viste.current.add(GEN.impronta(N)); usi.current.set(r0.t, (usi.current.get(r0.t) || 0) + 1); return mostra(r0, garaTesto(N)); }
+    const d = scalataDomanda(r0.i, viste.current, null, usi.current), r = Object.assign({}, r0, { t: d.tipo, s: d.seme }); salva(r); mostra(r, d); };
+  // la partita è finita: si registra subito (record, partite, vette) e si toglie quella salvata
+  const registra = (esito, premio, giuste) => { arenaSet(a => ({ sal: null, rec: Object.assign({}, a.rec, { ca: Math.max(a.rec.ca, premio), caq: Math.max(a.rec.caq, giuste), can: a.rec.can + 1, cav: a.rec.cav + (esito === E_VETTA ? 1 : 0) }) })); if (esito === E_VETTA) addXp(50); };
+  // «Ricomincia da capo» con una partita a metà: vale come fermarsi lì (il capitale che si aveva entra nel record), poi si riparte
+  const ricomincia = () => { const r0 = arenaGet().sal; if (r0 && r0.i > 0) { registra(E_FERMO, r0.cap, r0.i); nav.toast(`Previous game closed with ${eur0(r0.cap)}.`); } parti(); };
   if (vista === V_REGOLE) return html`<${RegoleGioco} nav=${nav} bg=${T_GIALLO} pose="indica" sopra="Challenges" title="The Climb"
-    numeri=${[['Questions', SCALATA.length], ['Summit', eur0(SCALATA[SCALATA.length - 1])], ['Your record', rec.scn ? eur0(rec.sc) : 'None yet']]}
-    righe=${[[Tent, `Each correct answer is worth more. After the fifth and the tenth there's a camp: if you miss, you fall back there.`], [Flag, 'Before answering you can stop and keep what you have.'], [Shield, 'Three helps, once each: remove a wrong answer, swap the question, or hedge (if you miss, you get another try).']]}
-    vai="Start the climb" onVai=${parti} nota="It's play money: all you take home here is what you learn."/>`;
+    numeri=${[['Questions', SCALATA_N], ['You start with', eur0(SCALATA_C0)], ['At the summit, at most', eur0(scalataPieno(SCALATA_N))], ['Your record', rec.can ? eur0(rec.ca) : 'None yet']]}
+    righe=${[[TrendingUp, `Every correct answer grows your capital: by ${pct(SCALATA_RESA[0])} in the first nine questions, ${pct(SCALATA_RESA[1])} in the middle nine, ${pct(SCALATA_RESA[2])} in the last nine. The harder it gets, the more it pays.`],
+      [Tent, 'Every three correct answers there\'s a camp that locks in what you have. If you miss, you fall back there; before answering you can stop and keep everything.'],
+      [Shield, `Two tools, each once every nine questions. The hedge costs ${pct(SCALATA_PREMIO)} of your capital and saves you from one mistake. With ‘diversify’ you pick two answers, but your capital grows half as much.`]]}
+    vai=${sospesa ? `Resume from question ${sospesa.i + 1}` : 'Start the climb'} onVai=${sospesa ? riprendi : parti} nota="It's play money: all you take home here is what you learn."
+    sotto=${sospesa && html`<div style="text-align:center;margin-top:6px"><button type="button" class="o-link" onClick=${ricomincia}>Start over</button></div>`}/>`;
   if (vista === V_FINE && fine) {
-    const record = fine.premio > prima.current, sicuro = scalataSicuro(fine.giuste), inTasca = fine.giuste > 0 ? SCALATA[fine.giuste - 1] : 0;
+    const record = fine.premio > prima.current, quota = fine.premio > 0 && fine.m > 0 ? Math.round((fine.premio - fine.m) / fine.premio * 100) : 0;
     return html`<${FineGioco} nav=${nav} bg=${fine.esito === E_VETTA ? GIALLO : PESCA} pose=${fine.esito === E_VETTA ? 're' : fine.esito === E_FERMO ? 'occhiolino' : 'triste'}
       title=${fine.esito === E_VETTA ? 'You\'re at the summit!' : fine.esito === E_FERMO ? 'Winnings locked in' : 'You slipped'}
-      testo=${fine.esito === E_VETTA ? 'Fifteen correct answers in a row. From up here you can see the whole market.'
+      testo=${fine.esito === E_VETTA ? (quota > 0 ? `Twenty-seven correct answers. Look at the numbers: ${quota}% of your capital came in the last nine questions. That's how compound returns work: most of it arrives at the end.` : 'Twenty-seven correct answers, one after another. From up here you can see the whole market.')
         : fine.esito === E_FERMO ? `You locked in ${eur0(fine.premio)} after ${fine.giuste === 1 ? 'one correct answer' : `${fine.giuste} correct answers`}. Stopping when the risk isn't worth the reward is a choice, not a surrender.`
         : fine.giuste === 0 ? 'On the very first question. You\'ve read the explanation: start again from there.'
-        : inTasca > sicuro ? `On question ${fine.giuste + 1}. You had ${eur0(inTasca)}: by stopping earlier you would have kept it. Now you go back ${sicuro ? `to camp with ${eur0(sicuro)}` : 'empty-handed'}.`
+        : fine.avevo > fine.premio ? `On question ${fine.giuste + 1}. You had ${eur0(fine.avevo)}: by stopping earlier you would have kept it. Now you go back ${fine.premio ? `to camp with ${eur0(fine.premio)}` : 'empty-handed'}.`
         : `On question ${fine.giuste + 1}, right after the camp: what you had stayed safe.`}
       sx=${['You take home', eur0(fine.premio)]} dx=${['Correct answers', fine.giuste]}
-      sotto=${html`<p class="o-s" style="margin-top:14px;color:${INK}">${record && prima.current > 0 ? `New record: it was ${eur0(prima.current)} before.` : record ? 'It\'s your first record: from now on it\'s the amount to beat.' : `Your record is still ${eur0(arenaGet().rec.sc)}.`} It's play money.</p>`}
+      sotto=${html`<p class="o-s" style="margin-top:14px;color:${INK}">${record && prima.current > 0 ? `New record: it was ${eur0(prima.current)} before.` : record ? 'It\'s your first record: from now on it\'s the amount to beat.' : `Your record is still ${eur0(arenaGet().rec.ca)}.`} It's play money.</p>`}
       foot=${html`<${Btn} cls="lg" bg="#fff" onClick=${parti}>Climb again<//>${tornaSfide(nav)}`}/>`;
   }
-  if (!q) return null;
+  if (!q || !run) return null;
   // locked: la risposta è data e si vede qual era quella giusta. fermo: c'è un foglio aperto, non si tocca niente ma la giusta resta coperta
-  const locked = !!fb, fermo = !!salvo || chiedi, inTasca = i > 0 ? SCALATA[i - 1] : 0, sicuro = scalataSicuro(i);
-  const sbagliate = q.options.map((_, k) => k).filter(k => k !== q.ans && tolte.indexOf(k) < 0);
-  const next = () => {
-    if (i >= SCALATA.length - 1) return chiudi(E_VETTA, SCALATA[SCALATA.length - 1], SCALATA.length);
-    const k = i + 1; setI(k); setQ(scalataDomanda(k, viste.current, q.tipo)); setSel(null); setFb(null); setTolte([]); setDetto(null); setCoperta(false);
-  };
+  const locked = !!fb, fermo = chiedi, resa = scalataResa(run.i) / (diversa ? 2 : 1), su = Math.round(run.cap * (1 + resa)), pronta = sel.length === (diversa ? 2 : 1);
   const check = () => {
-    if (locked || fermo || sel == null) return;
-    const ok = sel === q.ans; giocata(ok);
-    if (ok) { addXp(5); return setFb('ok'); }
-    if (coperta) { setCoperta(false); setTolte(t => t.concat(sel)); setSalvo({ k: sel, nota: q.note[sel] || null }); return; }
-    setFb('ko');
+    if (locked || fermo || !pronta || dato.current) return;
+    dato.current = true;
+    const ok = sel.indexOf(q.ans) >= 0, ud = diversa ? 1 : run.ud; giocata(ok);
+    if (ok) {
+      addXp(5); const k = run.i + 1;
+      if (k >= SCALATA_N) { registra(E_VETTA, su, k); setDopo({ fine: { esito: E_VETTA, premio: su, giuste: k, avevo: su, m: run.m } }); return setFb('ok'); }
+      // ogni tre risposte un campo (il capitale va al sicuro), ogni nove gli strumenti tornano disponibili
+      const campo = k % SCALATA_CAMPO === 0, blocco = k % SCALATA_BLOCCO === 0, d = scalataDomanda(k, viste.current, q.tipo, usi.current);
+      const r = { i: k, cap: su, sic: campo ? su : run.sic, uk: blocco ? 0 : run.uk, ud: blocco ? 0 : ud, cp: 0, m: k === SCALATA_N - SCALATA_BLOCCO ? su : run.m, t: d.tipo, s: d.seme };
+      salva(r); setDopo({ run: r, q: d }); return setFb('ok');
+    }
+    // sbagliata con la copertura accesa: si resta dove si è, con una domanda nuova (il premio è già pagato)
+    if (run.cp) { const d = scalataDomanda(run.i, viste.current, q.tipo, usi.current), r = Object.assign({}, run, { ud, cp: 0, t: d.tipo, s: d.seme }); salva(r); setDopo({ run: r, q: d, coperto: true }); return setFb('ko'); }
+    registra(E_CADUTA, run.sic, run.i); setDopo({ fine: { esito: E_CADUTA, premio: run.sic, giuste: run.i, avevo: run.cap, m: run.m } }); setFb('ko');
   };
-  const esci = () => { if (fb === 'ok') return chiudi(E_FERMO, SCALATA[i], i + 1); if (fb === 'ko') return chiudi(E_CADUTA, sicuro, i); if (i > 0) return setChiedi(true); nav.back(); };
-  const trappola = () => { if (!aiuti.t || locked || fermo || sbagliate.length < 2) return; const con = sbagliate.filter(k => q.note[k]), rosa = con.length ? con : sbagliate, k = rosa[Math.floor(Math.random() * rosa.length)];
-    setTolte(t => t.concat(k)); setDetto({ k, nota: q.note[k] || null }); if (sel === k) setSel(null); setAiuti(a => Object.assign({}, a, { t: false })); };
-  const cambio = () => { if (!aiuti.c || locked || fermo) return; setQ(scalataDomanda(i, viste.current, q.tipo)); setSel(null); setTolte([]); setDetto(null); setAiuti(a => Object.assign({}, a, { c: false })); };
-  const copri = () => { if (!aiuti.k || locked || fermo) return; setCoperta(true); setAiuti(a => Object.assign({}, a, { k: false })); };
-  const aiuto = (I, nome, ancora, fuori, onClick) => html`<button type="button" class="o-chip" disabled=${!ancora || fuori || locked || fermo} onClick=${onClick}
-    style=${{ gap: 6, height: 40, padding: '0 12px', background: ancora ? '#fff' : T_GR, borderColor: ancora ? INK : DIM, color: ancora ? INK : DIMT, textDecoration: ancora ? 'none' : 'line-through', opacity: ancora && fuori ? 0.5 : 1 }}>${Ico(I, 16, 2.4)}${nome}</button>`;
+  const avanti = () => { if (!dopo) return; if (dopo.fine) { setFine(dopo.fine); setFb(null); setDopo(null); return setVista(V_FINE); } mostra(dopo.run, dopo.q); };
+  const fermati = () => { if (dato.current) return; dato.current = true; registra(E_FERMO, run.cap, run.i); setChiedi(false); setFine({ esito: E_FERMO, premio: run.cap, giuste: run.i, avevo: run.cap, m: run.m }); setVista(V_FINE); };
+  // la copertura si paga subito, e quello che si paga esce anche dal capitale al sicuro
+  const copri = () => { if (locked || fermo || run.uk || run.cp || diversa) return; const cap = run.cap - Math.round(run.cap * SCALATA_PREMIO), r = Object.assign({}, run, { cap, sic: Math.min(run.sic, cap), uk: 1, cp: 1 }); salva(r); setRun(r); };
+  const dividi = () => { if (locked || fermo || run.ud || run.cp) return; setSel(x => x.slice(0, 1)); setDiversa(!diversa); };
+  const tocca = k => setSel(x => (diversa ? (x.indexOf(k) >= 0 ? x.filter(y => y !== k) : x.concat(k).slice(-2)) : [k]));
+  const strumento = (I, nome, usato, acceso, spento, onClick) => html`<button type="button" class="o-chip" aria-pressed=${acceso ? 'true' : 'false'} disabled=${usato || spento || locked || fermo} onClick=${onClick}
+    style=${{ gap: 6, height: 'auto', minHeight: 40, padding: '6px 12px', textAlign: 'left', whiteSpace: 'normal', background: acceso ? GIALLO : usato ? T_GR : '#fff', borderColor: usato && !acceso ? DIM : INK, color: usato && !acceso ? DIMT : INK, textDecoration: usato && !acceso ? 'line-through' : 'none', opacity: spento && !usato ? 0.5 : 1 }}>${Ico(I, 16, 2.4)}${nome}</button>`;
   const corta = q.q.length <= 90 && q.q.indexOf('\n') < 0 && !/\\\(|\$\$/.test(q.q);
-  const over = fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${q} xp=${5} onNext=${next} next=${i < SCALATA.length - 1 ? 'Continue' : 'See the view from the top'}/>`
-    : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(q, sel)} onNext=${() => chiudi(E_CADUTA, sicuro, i)}/>`
-    : salvo ? html`<${BSheet} dim=${false} bg=${GIALLO} label="The hedge worked"><h2 style="font-size:28px;line-height:34px;font-weight:800;letter-spacing:-.02em">The hedge worked</h2>
-        <p class="o-body" style="margin-top:6px">${L3[salvo.k]} was wrong. ${salvo.nota || ''}</p><p class="o-body" style="margin-top:6px;font-weight:700">You get another try: pick from the ones left.</p>
-        <div style="margin-top:14px"><${Btn} cls="lg" bg="#fff" onClick=${() => { setSalvo(null); setSel(null); }}>Try again<//></div><//>`
+  const errore = locked && fb === 'ko' ? conNota(q, sel.filter(k => k !== q.ans)[0]) : null;
+  const over = fb === 'ok' ? html`<${FeedbackSheet} ok=${true} q=${q} xp=${5} onNext=${avanti} next=${dopo && dopo.fine ? 'See the view from the top' : dopo && dopo.run.i % SCALATA_CAMPO === 0 ? `To camp with ${eur0(dopo.run.cap)}` : `Keep going with ${eur0(dopo ? dopo.run.cap : su)}`}/>`
+    : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${dopo && dopo.coperto ? Object.assign({}, errore, { exp: 'The hedge worked: you don\'t fall, you stay where you are and a new question comes up.' + '\n\n' + (errore.exp || '') }) : errore} onNext=${avanti}/>`
     : chiedi ? html`<${BSheet} onClose=${() => setChiedi(false)} label="Stop here?"><h2 class="o-big">Stop here?</h2>
-        <p class="o-body o-mut" style="margin-top:6px">You take home ${eur0(inTasca)} (play money). ${sicuro === inTasca ? 'You\'re at a camp: if you keep going and miss this one, you keep it anyway.' : sicuro ? `If you keep going and miss, you fall back to camp, at ${eur0(sicuro)}.` : 'If you keep going and miss, you\'re left with nothing.'}</p>
-        <div class="o-col" style="gap:10px;margin-top:16px"><${Btn} cls="lg" bg=${PESCA} onClick=${() => chiudi(E_FERMO, inTasca, i)}>Stop with ${eur0(inTasca)}<//>
+        <p class="o-body o-mut" style="margin-top:6px">You take home ${eur0(run.cap)} (play money). ${run.cp ? 'Your hedge is on: if you keep going and miss, you stay where you are.' : run.sic ? `If you keep going and miss, you fall back to camp, at ${eur0(run.sic)}.` : 'If you keep going and miss, you\'re left with nothing.'}</p>
+        <div class="o-col" style="gap:10px;margin-top:16px"><${Btn} cls="lg" bg=${PESCA} onClick=${fermati}>Stop with ${eur0(run.cap)}<//>
           <button type="button" class="o-btn lg flat" style="background:#fff" onClick=${() => setChiedi(false)}>Keep going</button></div><//>` : null;
-  return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${esci} mid=${html`<${Sentiero} i=${i}/>`}/>`}
-    foot=${html`<div class="o-rowf" style="gap:12px"><${IBtn} lg=${true} icon=${Ico(Calculator, 24, 2.2)} onClick=${nav.openCalc} label="Calculator"/><div class="o-grow"><${Btn} cls="lg" bg=${GIALLO} disabled=${sel == null || locked || fermo} onClick=${check}>Check<//></div></div>`} over=${over}>
+  const scatola = (lab, val, bg) => html`<div class="o-col o-grow" style=${{ minWidth: 0, padding: '7px 12px', border: `2px solid ${INK}`, borderRadius: 14, background: bg }}><span class="o-s" style=${{ color: INK, fontSize: 12, lineHeight: '16px' }}>${lab}</span><span style="font-size:20px;line-height:25px;font-weight:800;white-space:nowrap">${val}</span></div>`;
+  return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} mid=${html`<${Sentiero} i=${run.i}/>`}/>`}
+    foot=${html`<div class="o-rowf" style="gap:12px"><${IBtn} lg=${true} icon=${Ico(Calculator, 24, 2.2)} onClick=${nav.openCalc} label="Calculator"/><div class="o-grow"><${Btn} cls="lg" bg=${GIALLO} disabled=${!pronta || locked || fermo} onClick=${check}>Check<//></div></div>`} over=${over}>
     <div class="o-pad" style="padding-top:14px;padding-bottom:20px">
-      <div class="o-rowf" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="o-lab">Question ${i + 1} of ${SCALATA.length}</span><${Pill} bg=${GIALLO} rot=${2}>Worth ${eur0(SCALATA[i])}<//></div>
-      <div style="margin-top:12px">${corta ? html`<h1 class="o-q" lang=${q.lang}>${q.q}</h1>` : html`<${Rich} text=${q.q} cls="q" lang=${q.lang}/>`}</div>
-      <div style="margin-top:16px"><${OpzioniGioco} q=${q} sel=${sel} onSel=${setSel} locked=${locked} fermo=${fermo} tolte=${tolte}/></div>
-      ${detto && html`<p class="o-note o-fade" style="margin-top:12px">${L3[detto.k]} is out. ${detto.nota || 'It\'s not the right one.'}</p>`}
-      ${coperta && html`<p class="o-note o-fade" role="status" style="margin-top:12px;background:${T_GIALLO}">Hedge on: if you miss, you get another try. It covers this question only and it's used up even if you don't need it, like insurance.</p>`}
+      <div class="o-rowf" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="o-lab">Question ${run.i + 1} of ${SCALATA_N}</span><${Pill} bg=${GIALLO} rot=${2}>If you're right: +${pct(resa)}<//></div>
+      <div class="o-rowf" style="gap:8px;align-items:stretch;margin-top:10px">${scatola('Your capital', eur0(run.cap), T_GIALLO)}${scatola('Locked in', eur0(run.sic), '#fff')}</div>
+      <div style="margin-top:14px">${corta ? html`<h1 class="o-q" lang=${q.lang}>${q.q}</h1>` : html`<${Rich} text=${q.q} cls="q" lang=${q.lang}/>`}</div>
+      <div style="margin-top:16px"><${OpzioniScalata} q=${q} sel=${sel} due=${diversa} onSel=${tocca} locked=${locked} fermo=${fermo}/></div>
+      ${run.cp > 0 && html`<p class="o-note o-fade" role="status" style="margin-top:12px;background:${T_GIALLO}">Hedge on: you paid ${pct(SCALATA_PREMIO)} of your capital. If you miss, you don't fall: you stay here, with a new question. You pay the premium even if you end up not needing it, just like insurance.</p>`}
+      ${diversa && html`<p class="o-note o-fade" role="status" style="margin-top:12px;background:${T_GIALLO}">Diversify: pick two answers. If one is right you move on, but your capital grows ${pct(resa)} instead of ${pct(resa * 2)}. Less risk, less return.</p>`}
       <div class="o-rowf" style="gap:8px;flex-wrap:wrap;margin-top:16px">
-        ${aiuto(Eraser, 'Remove a trap', aiuti.t, sbagliate.length < 2, trappola)}${aiuto(Shuffle, 'Swap question', aiuti.c, false, cambio)}${aiuto(Shield, 'Hedge', aiuti.k, false, copri)}</div>
-      <p class="o-s" style="margin-top:12px">${i === 0 ? 'The first camp comes after the fifth correct answer.' : sicuro && sicuro === inTasca ? `You're at camp with ${eur0(inTasca)}: miss this one and you still keep it.` : sicuro ? `You have ${eur0(inTasca)}. If you miss, you fall back to camp, at ${eur0(sicuro)}.` : `You have ${eur0(inTasca)}. If you miss, you're left with nothing: the first camp comes after the fifth.`}</p>
-      ${i > 0 && inTasca > sicuro && html`<div style="text-align:center;margin-top:2px"><button type="button" class="o-link" disabled=${locked || fermo} onClick=${() => setChiedi(true)}>Stop here with ${eur0(inTasca)}</button></div>`}
+        ${strumento(Shield, `Hedge: costs ${pct(SCALATA_PREMIO)}`, !!run.uk, !!run.cp, diversa, copri)}${strumento(PieChart, 'Diversify: half the return', !!run.ud, diversa, !!run.cp, dividi)}</div>
+      <p class="o-s" style="margin-top:12px">Right: your capital rises to ${eur0(su)}. Wrong: ${run.cp ? 'you stay here, with a new question' : run.sic ? `you fall back to camp, at ${eur0(run.sic)}` : 'you\'re left with nothing'}.</p>
+      ${run.i > 0 && run.cap > run.sic && html`<div style="text-align:center;margin-top:2px"><button type="button" class="o-link" disabled=${locked || fermo} onClick=${() => setChiedi(true)}>Stop here and keep ${eur0(run.cap)}</button></div>`}
     </div><//>`;
 }
 
@@ -3752,8 +3819,8 @@ function trofei() {
     { I: CalendarDays, n: 'First day', come: 'Play a daily challenge.', ok: r.gn >= 1 },
     { I: Repeat, n: 'Seven in a row', come: 'Play the daily challenge seven days in a row.', ok: a.fila.best >= 7 },
     { I: Star, n: 'Perfect day', come: 'Get seven out of seven in the daily challenge.', ok: r.g >= GIORNO_N },
-    { I: Tent, n: 'Second camp', come: `In The Climb, take home at least ${eur0(SCALATA[SCALATA_CAMPI[1] - 1])}.`, ok: r.sc >= SCALATA[SCALATA_CAMPI[1] - 1] },
-    { I: Mountain, n: 'Summit', come: 'Reach the top of The Climb.', ok: r.scv >= 1 },
+    { I: Tent, n: 'High camp', come: `In The Climb, take home at least ${eur0(10000)}.`, ok: r.ca >= 10000 },
+    { I: Mountain, n: 'Summit', come: 'Reach the top of The Climb.', ok: r.cav >= 1 },
     { I: Timer, n: 'Ten a minute', come: 'Get 10 correct answers in Beat the clock.', ok: r.tm >= 10 },
     { I: Zap, n: 'Fifteen a minute', come: 'Get 15 correct answers in Beat the clock.', ok: r.tm >= 15 },
     { I: TrendingUp, n: 'Run of 10', come: 'Reach 10 correct answers in Endless run.', ok: serie >= 10 },
@@ -3808,7 +3875,7 @@ function SfideScreen({ nav }) {
     <${Sheet}>
       <h2 class="o-h2">Games</h2>
       <div class="o-tiles" style="margin-top:12px">
-        <${Tessera} bg=${GIALLO} icon=${Ico(Mountain, 22)} title="The Climb" sub="15 questions up to a play-money million" nota=${a.rec.scn > 0 ? `Record: ${eur0(a.rec.sc)}` : 'Not tried yet'} onClick=${() => gioca('a_scalata')}/>
+        <${Tessera} bg=${GIALLO} icon=${Ico(Mountain, 22)} title="The Climb" sub="27 questions, your capital grows" nota=${a.sal ? `On ${a.sal.i + 1} of ${SCALATA_N}` : a.rec.can > 0 ? `Record: ${eur0(a.rec.ca)}` : 'Not tried yet'} onClick=${() => gioca('a_scalata')}/>
         <${Tessera} bg=${AZ} icon=${Ico(Timer, 22)} title="Beat the clock" sub="60 seconds, one tap per answer" nota=${a.rec.tmn > 0 ? `Record: ${a.rec.tm}` : 'Not tried yet'} onClick=${() => gioca('a_tempo')}/>
         <${Tessera} bg=${MENTA} icon=${PathIco(D_SENZAFINE, 22, 2.4)} title="Endless run" sub="Endless: the third mistake ends it" nota=${serie > 0 ? `Record: ${serie}` : 'Not tried yet'} onClick=${() => gioca('serie')}/>
         <${Tessera} bg=${LILLA} icon=${Ico(ListChecks, 22)} title="The big quiz" sub="20 questions, new every Monday" nota=${wFatto ? `Done: ${w.r.filter(Boolean).length} of ${QUIZ_N}` : w.r.length > 0 ? `On ${w.r.length + 1} of ${QUIZ_N}` : 'To do'} onClick=${() => gioca('a_quiz')}/>

@@ -37,7 +37,7 @@ function SfideScreen({ nav }) {
     <${Sheet}>
       <h2 class="o-h2">Giochi</h2>
       <div class="o-tiles" style="margin-top:12px">
-        <${Tessera} bg=${GIALLO} icon=${Ico(Mountain, 22)} title="La scalata" sub="15 domande fino al milione finto" nota=${a.rec.scn > 0 ? `Record: ${eur0(a.rec.sc)}` : 'Da provare'} onClick=${() => gioca('a_scalata')}/>
+        <${Tessera} bg=${GIALLO} icon=${Ico(Mountain, 22)} title="La scalata" sub="27 domande, un capitale che cresce" nota=${a.sal ? `Sei alla ${a.sal.i + 1} di ${SCALATA_N}` : a.rec.can > 0 ? `Record: ${eur0(a.rec.ca)}` : 'Da provare'} onClick=${() => gioca('a_scalata')}/>
         <${Tessera} bg=${AZ} icon=${Ico(Timer, 22)} title="Contro il tempo" sub="60 secondi, un tocco per risposta" nota=${a.rec.tmn > 0 ? `Record: ${a.rec.tm}` : 'Da provare'} onClick=${() => gioca('a_tempo')}/>
         <${Tessera} bg=${MENTA} icon=${PathIco(D_SENZAFINE, 22, 2.4)} title="La serie" sub="Senza fine: al terzo errore si chiude" nota=${serie > 0 ? `Record: ${serie}` : 'Da provare'} onClick=${() => gioca('serie')}/>
         <${Tessera} bg=${LILLA} icon=${Ico(ListChecks, 22)} title="Il quizzone" sub="20 domande, cambia ogni lunedì" nota=${wFatto ? `Fatto: ${w.r.filter(Boolean).length} su ${QUIZ_N}` : w.r.length > 0 ? `Sei alla ${w.r.length + 1} di ${QUIZ_N}` : 'Da fare'} onClick=${() => gioca('a_quiz')}/>
