@@ -84,6 +84,36 @@ assert vicino((15 + 20 * 0.05 * 0.75) / (20 + 2.5), 0.70)                       
 assert vicino(3 - 3 * 8 / 12, 1) and round(15 / 21, 2) == 0.71                          # 3 milioni di opzioni a 8 euro, con l'azione a 12
 assert vicino(15 / 22, 0.6818181818181818)                                              # media pesata: 20 milioni per sei mesi, 24 per gli altri sei
 
+# =====================================================================================================
+# CAPITOLO 1 · COS'È UN PEZZO DI AZIENDA?  La storia di Velonda in Borsa e i conti di Nora
+# Dodici anni fa: 15 milioni di azioni, tutte della famiglia Rinaldi. Alla quotazione, a 8 €, 5 milioni di azioni nuove e 3 milioni vendute dalla famiglia.
+# =====================================================================================================
+QUOT = dict(anni=12, prezzo=8, prima=15, nuove=5, vendute=3)
+assert QUOT['prima'] + QUOT['nuove'] == AZ['velonda']['N'] == 20
+assert QUOT['nuove'] * QUOT['prezzo'] == 40 and QUOT['vendute'] * QUOT['prezzo'] == 24 and (QUOT['nuove'] + QUOT['vendute']) * QUOT['prezzo'] == 64
+FAMIGLIA = QUOT['prima'] - QUOT['vendute']                                              # i Rinaldi hanno 12 milioni di azioni: il 60%. Il flottante è il 40%, 8 milioni (come nel capitolo 5)
+assert FAMIGLIA == 12 and vicino(FAMIGLIA / 20, 0.6) and 20 - FAMIGLIA == QUOT['nuove'] + QUOT['vendute'] == 8
+NORA = 3000 / AZ['velonda']['P']                                                        # 250 azioni: lo 0,00125% di Velonda
+assert NORA == 250 and vicino(NORA / 20e6 * 100, 0.00125)
+assert (NORA * V['eps'], NORA * V['dps'], NORA * (V['eps'] - V['dps'])) == (187.5, 112.5, 75)
+# chi presta e chi è socio: interessi 4 in ogni caso; ai soci quello che resta dopo il 25% di imposte
+assert [(x - 4) * 0.75 for x in (6, 24, 48)] == [1.5, 15, 33] and vicino(1 - 1.5 / 15, 0.9) and vicino(1 - 6 / 24, 0.75)
+assert AZ['velonda']['EBIT'] - AZ['velonda']['INT'] - 5 == AZ['velonda']['U']            # il ponte: 24 - 4 di interessi - 5 di imposte = 15
+assert vicino((200 - 130) / 20, 3.5) and (90 - 60) / 10 == 3                             # in liquidazione: prima i debiti (130 in tutto), poi i soci
+# le classi di azioni: 14 azioni su 100 con dieci voti l'una
+assert round(140 / 226 * 100) == 62 and round(100 / 190 * 100) == 53
+# aumento di capitale (ipotesi di scuola): 4 milioni di azioni nuove, una ogni cinque
+assert vicino(250 / 24e6 * 100, 0.00104, 1e-5) and vicino(300 / 24e6, 250 / 20e6) and vicino(1 - 20 / 24, 1 / 6)
+assert (36 / 12, 36 / 6) == (3, 6) and round(3 / 23 * 100) == 13 and round(6 / 26 * 100) == 23
+# i fatti veri del capitolo: i conti fatti sulle cifre delle fonti (FONTI_AZIONI.md)
+assert round(0.906 * (130.38 / 140.66), 3) == 0.840 and round((130.38 / 140.66 - 1) * 100, 1) == -7.3     # Tokyo 2022 vista in euro
+assert [round(1.052 ** 125), round(1.017 ** 125, 1), round(1.005 ** 125, 2)] == [565, 8.2, 1.87]           # 125 anni di interesse composto
+assert round((7054.98 / 38915.87 - 1) * 100) == -82                                                       # il Nikkei dal 1989 al 2009
+assert round(180 * 38) == 6840 and round(241.233615 * 38) == 9167 and 17 < 38 * 0.47 < 18                  # Facebook: a chi sono andati i soldi
+assert round((551 + 1126) / 17.25, 1) == 97.2 and round(347.51 / 17.25, 1) == 20.1 and (round(551 / 3.5), round(1126 / 5)) == (157, 225)   # GameStop
+assert round((141000 + 342606985) / (2181270402 + 343179151) * 100, 1) == 13.6                             # Meta: le azioni del fondatore
+assert round(18400 / AZ['velonda']['R']) == 61                                                             # Ferrero contro Velonda
+
 # la scheda di Velonda: in ogni pagina si mettono in evidenza le voci che servono lì
 RIGHE = [("Prezzo di un'azione", '12 €'), ('Numero di azioni', '20 milioni'), ('Ricavi', '300 milioni'), ('Risultato operativo', '24 milioni'), ('Utile netto', '15 milioni'),
          ('Patrimonio netto', '120 milioni'), ('Debiti finanziari', '80 milioni'), ('Cassa', '20 milioni')]

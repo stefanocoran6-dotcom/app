@@ -73,7 +73,7 @@ Una lezione che dichiara la sua `idea` deve avere:
 - la fonte di ogni fatto vero in `FONTI_AZIONI.md`;
 - un «perché no» per ogni risposta sbagliata di ogni domanda.
 
-Se manca qualcosa, `azioni_src.py` si ferma. A ogni build stampa quante lezioni sono già a questo standard: oggi 6 su 18.
+Se manca qualcosa, `azioni_src.py` si ferma. A ogni build stampa quante lezioni sono già a questo standard: oggi 14 su 26.
 
 ## Come si scrive un capitolo, in ordine
 
@@ -96,5 +96,6 @@ Se manca qualcosa, `azioni_src.py` si ferma. A ogni build stampa quante lezioni 
 
 ## Le lezioni già scritte
 
+- **«Cos'è un pezzo di azienda?»**: tutte e otto, nate con questo standard.
 - **«Costa tanto o poco?»**: fatte le prime sei (da 01 a 06). Ne restano 12, da 07 a 18: si va avanti in ordine, una parte alla volta.
 - **Basi**: 69 lezioni. Per prima l'unità «I soldi nel tempo», che è la prima cosa che vede chi apre l'app. Ogni lezione delle Basi ha anche la versione inglese: va riscritta insieme.

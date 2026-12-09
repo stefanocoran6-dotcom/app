@@ -2,7 +2,7 @@
 
 Tutto quello che serve per scrivere un capitolo nuovo senza perdere il filo.
 
-- Le lezioni: `azioni_c5a.py` … `azioni_c5f.py` (una parte del capitolo per file).
+- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`.
 - I numeri della storia, con i controlli: `azioni_dati.py`.
 - Il montaggio: `azioni_src.py`. Gli attrezzi comuni (pagine, disegni, passi da fare, controlli): `lezioni_lib.py`.
 
@@ -27,7 +27,11 @@ Non si copiano né si traducono testi, esempi o domande di altri (manuali, dispe
 - **Nora**, 29 anni, va al lavoro in bici elettrica. Ha 3.000 € da parte e vuole capire se comprare azioni dell'azienda che ha fatto la sua bici. Ogni capitolo è una sua domanda.
 - **Velonda**: azienda italiana **inventata**, produce bici da città ed elettriche, quotata in Borsa. È la protagonista di tutti i capitoli. Sta nel mezzo su tutto: cresce e rende più di Nordciclo, meno di Pedalta.
 - **Pedalta** e **Nordciclo**: i due concorrenti quotati, **inventati**. Pedalta è piccola, cresce in fretta, rende molto, trattiene tre quarti degli utili e costa cara. Nordciclo è grande e matura, rende poco, è piena di debiti, distribuisce quasi tutto e costa poco.
-- Nelle lezioni va detto che sono aziende inventate (lo dice la prima pagina del capitolo 5).
+- Nelle lezioni va detto che sono aziende inventate (lo dice la prima pagina di ogni capitolo: ogni capitolo si può cominciare da solo).
+- **La famiglia Rinaldi** ha fondato Velonda e ne ha ancora il 60% (12 milioni di azioni su 20): decide da sola in assemblea. Il flottante è il 40%, 8 milioni di azioni.
+- **La quotazione**, dodici anni fa (sempre «dodici anni fa», mai una data): prima 15 milioni di azioni, tutte della famiglia; a 8 € sono state vendute 5 milioni di azioni nuove (40 milioni entrati in Velonda, per lo stabilimento delle bici elettriche) e 3 milioni di azioni della famiglia (24 milioni alla famiglia).
+- **Nora** con 3.000 € compra 250 azioni: lo 0,00125% di Velonda. La sua parte di utile è 187,50 €, il suo dividendo 112,50 €.
+- Velonda vende soprattutto in Europa e compra motori e batterie in Asia. Ha solo azioni ordinarie.
 - Il capitolo 5 finisce così: per Nora 12 € è un prezzo onesto ma pieno, senza margine di sicurezza; le va bene. Il capitolo 6 riparte da «come la compro?».
 
 ## I numeri (milioni di euro, tranne prezzo, azioni e cifre per azione)
@@ -85,7 +89,7 @@ Cifre del capitolo 5, da non contraddire nei prossimi:
 - P/E giusto di Velonda: 60% / (9% − 5%) = 15, contro un P/E atteso di 14,8. Di Nordciclo: 8,9 contro 9,8. Nordciclo con Gordon: 3,83 €;
 - metodo dei simili: P/E medio 15 → 11,25 €; P/CF medio 12,5 → 12,50 €; EV/EBITDA medio 9,67 → 11,50 €; P/B medio 2,35 → 14,10 € e P/S medio 0,95 → 14,25 € (gonfiati da Pedalta);
 - contro la sua storia: P/E medio degli ultimi dieci anni 14 → 10,50 €;
-- **ipotesi di scuola, che non sono fatti della storia**: il flottante («se la famiglia fondatrice tenesse il 60%»), l'aumento di capitale a metà anno, il prestito convertibile da 20 milioni e i 3 milioni di opzioni dell'utile diluito, il magazzino venduto con 5 milioni di guadagno. Velonda non ha azioni proprie, privilegiate, opzioni né convertibili: utile base e diluito coincidono.
+- **ipotesi di scuola, che non sono fatti della storia**: l'aumento di capitale (a metà anno nel capitolo 5; 4 milioni di azioni nuove, una ogni cinque, nel capitolo 1), la fabbrica di batterie da 36 milioni, gli anni «magro» e «ottimo» (risultato operativo 6 e 48), il prestito convertibile da 20 milioni e i 3 milioni di opzioni dell'utile diluito, il magazzino venduto con 5 milioni di guadagno. Velonda non ha azioni proprie, privilegiate, opzioni né convertibili: utile base e diluito coincidono.
 
 ## Le lettere delle formule
 
@@ -118,9 +122,27 @@ Sempre le stesse in tutta la materia, con la legenda sotto ogni formula:
 
 La prima stesura (v59) aveva 8 lezioni con le chiavi `az-5-1` … `az-5-8`: sono state ritirate, e non vanno riusate.
 
+## Il capitolo 1, lezione per lezione
+
+«Cos'è un pezzo di azienda?»: 8 lezioni in 3 parti, 71 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontata l'unità «Gli strumenti» delle Basi.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-1-01` Che cosa compri quando compri un'azione | Chi ha un'azione è padrone di un pezzetto delle cose dell'azienda | City of Glasgow Bank, 1878: i soci pagano 2.750 sterline per ogni azione da 100 |
+| `az-1-02` Che cosa ti spetta, e che cosa no | Se l'azienda guadagna, il dividendo mi spetta | Berkshire Hathaway: un solo dividendo, nel 1967 |
+| `az-1-03` Non tutte le azioni sono uguali | Un'azione, un voto | Meta, 2025: meno del 14% delle azioni, 61% dei voti |
+| `az-1-04` Come un'azienda arriva in Borsa | Alla quotazione i soldi entrano tutti in azienda | Facebook, 2012: 180 milioni di azioni nuove su 421; sotto i 18 dollari dopo quattro mesi |
+| `az-1-05` A chi vanno i tuoi soldi | Chi compra in Borsa finanzia l'azienda | GameStop, 2021: da 17 a 347 dollari, poi 1,7 miliardi raccolti con 8,5 milioni di azioni |
+| `az-1-06` Le aziende che in Borsa non ci sono | Le aziende che contano sono tutte quotate | Ferrero: 18,4 miliardi di ricavi, non quotata |
+| `az-1-07` Comprare un'azienda straniera | Se pago in euro, il cambio non mi riguarda | Tokyo 2022: −9,4% in yen, −16% in euro |
+| `az-1-08` Quanto rendono, e quanto fanno male | Nel lungo periodo le azioni salgono sempre | 125 anni di rendimenti; il Nikkei, 34 anni per rivedere il 1989; più di metà delle azioni rende meno dei titoli di Stato |
+
+Parti: 1 «Che cosa compri» (01-03), 2 «Come nascono e dove si scambiano» (04-06), 3 «Lontano da casa, e nel tempo» (07-08).
+Dal capitolo 1 ogni capitolo ha il suo seme per distribuire le risposte giuste (`CAPITOLI` in `azioni_src.py`): un capitolo nuovo non sposta le risposte degli altri. Nel file i capitoli stanno in ordine di numero.
+
 ## Aggiungere un capitolo
 
-1. Un file per parte (`azioni_c6a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C6 = dict(id='az-c6', name=<la domanda>, num=6, pre=[...], parts=[dict(sid='az-6-p1', name=..., lab=<nome o niente>, lessons=...)])` e `UNITS = [C5, C6]`. Le chiavi delle lezioni (`az-6-01` …) non cambiano mai più: i progressi sono legati a quelle.
+1. Un file per parte (`azioni_c6a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C6 = dict(id='az-c6', name=<la domanda, uguale a quella della mappa>, num=6, pre=[...], parts=[dict(sid='az-6-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-6-01` …) non cambiano mai più: i progressi sono legati a quelle.
 2. I numeri nuovi della storia in `azioni_dati.py`, con il loro controllo.
 3. Se servono leve nuove: il conto in `LEVERS` (`p35_steps.js`) e i nomi dei cursori e dei risultati in `LEVE` (in fondo ad `azioni_src.py`).
 4. Se c'è un laboratorio: gli stampi in `p44_motore.js` con `lab: '<nome>'`, in italiano e in inglese, e il secondo conto in `dev/giochi/ricalcola.py`.

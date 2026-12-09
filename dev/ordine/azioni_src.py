@@ -7,6 +7,7 @@ import json, os
 from lezioni_lib import controlla, bilancia, nb
 import azioni_dati   # all'import controlla che tutti i numeri della storia tornino
 import azioni_c5a as A, azioni_c5b as B, azioni_c5c as C, azioni_c5d as D, azioni_c5e as E, azioni_c5f as F
+import azioni_c1a as A1, azioni_c1b as B1, azioni_c1c as C1c
 H = os.path.dirname(os.path.abspath(__file__))
 
 # =====================================================================================================
@@ -22,14 +23,30 @@ C5 = dict(id='az-c5', name='Costa tanto o poco?', num=5,
     dict(sid='az-5-p4', name='I soldi che arriveranno', lab='flussi', lessons=E.LEZIONI),
     dict(sid='az-5-p5', name='I pezzi, e il verdetto', lessons=F.LEZIONI)])
 
-UNITS = [C5]
+# =====================================================================================================
+# CAPITOLO 1 · COS'È UN PEZZO DI AZIENDA?  (8 lezioni in 3 parti, tutte allo standard di dev/SCRITTURA.md; nessun laboratorio)
+# Le chiavi (az-1-01 ... az-1-08) non cambiano più.
+# =====================================================================================================
+C1 = dict(id='az-c1', name="Cos'è un pezzo di azienda?", num=1,
+  pre=[dict(course='basi', unit='basi-u2', name='Gli strumenti')],
+  parts=[
+    dict(sid='az-1-p1', name='Che cosa compri', lessons=A1.LEZIONI),
+    dict(sid='az-1-p2', name='Come nascono e dove si scambiano', lessons=B1.LEZIONI),
+    dict(sid='az-1-p3', name='Lontano da casa, e nel tempo', lessons=C1c.LEZIONI)])
+
+# Ogni capitolo distribuisce le sue risposte giuste tra A, B e C per conto suo, con il suo seme: aggiungere un capitolo non sposta le risposte degli altri.
+# Nel file i capitoli stanno in ordine di numero: è l'ordine in cui l'app li propone.
+CAPITOLI = [(C5, 'finlearn'), (C1, 'finlearn-az-c1')]
+UNITS = sorted([c for c, _ in CAPITOLI], key=lambda c: c['num'])
 # cursori e risultati dei modelli delle leve (il conto è in LEVERS, dentro p35_steps.js)
 LEVE = dict(pecresc=(('g', 'anni'), ('g', 'anni', 'pe10')), leva=(('D',), ('D', 'pe10')), unanno=(('p1', 'rr'), ('Vc', 'rr')),
             gordon=(('g', 'rr'), ('Vc', 'g10', 'r10')), sostenibile=(('pay', 'roe'), ('pay', 'roe10', 'g10', 'pe10')))
-bilancia(UNITS)
+for c, seme in CAPITOLI: bilancia([c], seme)
 r = controlla(UNITS, LEVE, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'FONTI_AZIONI.md'), encoding='utf-8').read())
 print('azioni: lezioni allo standard «semplice, non banale»:', len(r['nuove']), 'su', r['lezioni'], r['nuove'])
 assert [l['key'] for p in C5['parts'] for l in p['lessons']] == ['az-5-%02d' % k for k in range(1, 19)], 'le chiavi devono essere az-5-01 ... az-5-18, in ordine'
+assert [l['key'] for p in C1['parts'] for l in p['lessons']] == ['az-1-%02d' % k for k in range(1, 9)], 'le chiavi devono essere az-1-01 ... az-1-08, in ordine'
+assert all(l.get('idea') for p in C1['parts'] for l in p['lessons']), 'il capitolo 1 è tutto allo standard nuovo'
 # il caso deve stare sotto le due linguette: testo lungo, con la domanda nell'ultimo capoverso
 for e in F.LEZIONI[-1]['ex']: assert len(e['q']) > 260 and e['q'].startswith(F.CASO), 'domanda del caso senza i dati'
 with open(H + '/azioni.json', 'w', encoding='utf-8') as f: json.dump(nb(UNITS), f, ensure_ascii=False, separators=(',', ':'))

@@ -83,7 +83,7 @@ Un'azienda ha emesso 100 milioni di azioni e ne ha ricomprate 5: in circolazione
 
 C'è poi un'altra distinzione. Non tutte le azioni in circolazione cambiano mano in Borsa: una parte sta ferma per anni nelle mani dei fondatori, di una famiglia o dello Stato. Le azioni che circolano davvero si chiamano **flottante**.
 
-Se la famiglia fondatrice tenesse il 60% di Velonda, il flottante sarebbe il 40%: 8 milioni di azioni, che a 12 € valgono 96 milioni. La capitalizzazione resterebbe 240 milioni. Ma molti indici di Borsa, per decidere quanto pesa un'azienda, contano solo il flottante.'''),
+La famiglia Rinaldi, che ha fondato Velonda, tiene fermo il 60% delle azioni. Il flottante è il 40%: 8 milioni di azioni, che a 12 € valgono 96 milioni. La capitalizzazione resta 240 milioni. Ma molti indici di Borsa, per decidere quanto pesa un'azienda, contano solo il flottante.'''),
     P('Grandi, medie e piccole', r'''
 In base alla capitalizzazione le aziende quotate si dividono in tre taglie, che troverai scritte in inglese:
 
