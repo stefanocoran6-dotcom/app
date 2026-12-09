@@ -2,7 +2,7 @@
 
 Tutto quello che serve per scrivere un capitolo nuovo senza perdere il filo.
 
-- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`. Capitolo 7: `azioni_c7a.py`, `azioni_c7b.py`, `azioni_c7c.py`.
+- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`. Capitolo 7: `azioni_c7a.py`, `azioni_c7b.py`, `azioni_c7c.py`. Capitolo 8: `azioni_c8a.py`, `azioni_c8b.py`.
 - I numeri della storia, con i controlli: `azioni_dati.py`.
 - Il montaggio: `azioni_src.py`. Gli attrezzi comuni (pagine, disegni, passi da fare, controlli): `lezioni_lib.py`.
 
@@ -35,6 +35,7 @@ Non si copiano né si traducono testi, esempi o domande di altri (manuali, dispe
 - Il capitolo 5 finisce così: per Nora 12 € è un prezzo onesto ma pieno, senza margine di sicurezza; le va bene. Il capitolo 6 riparte da «come la compro?».
 - **Il capitolo 6 finisce così**: Nora compra le sue 250 azioni con un ordine con limite a 12,10 €, valido un giorno, a mattina avviata. Spende 3.012 € più 5 € di commissione: in tutto 17 € di costi, lo 0,57%. Due giorni lavorativi dopo è socia di Velonda. Il capitolo 7 riparte da «cosa mi spetta da socio?».
 - **Il capitolo 7** non ha una scena finale: Nora è socia, e il capitolo spiega che cosa le spetta (dividendo, riacquisti, frazionamenti, aumenti di capitale, voto). Il capitolo 8 riparte da «come misuro com'è andata?».
+- **Il capitolo 8 finisce così**: un anno dopo l'acquisto Velonda vale 12,10 €; con il dividendo di 0,45 € ha reso il 4,6%, a Nora è rimasto il 3,0% (costi e imposte), il suo paragone (le piccole aziende italiane, con i dividendi) ha fatto il 14%. L'utile è cresciuto del 5% come previsto e il P/E è sceso da 16 a 15,4: Nora tiene Velonda. Il prossimo capitolo scritto, il 2, riparte da qui.
 - **Il consiglio di amministrazione di Velonda** ha 9 membri. La famiglia Rinaldi, con il 60%, sceglie la lista che vince; almeno un consigliere viene dalla lista di minoranza (la regola italiana delle quotate).
 - **La banca di Nora** chiede 5 € per ogni ordine. Nora non usa ordini stop: decide guardando il valore, non il prezzo.
 - **Il libro degli ordini di Velonda** (una fotografia, sempre la stessa in tutto il capitolo 6): chi compra, 150 azioni a 11,98 €, 200 a 11,95 €, 400 a 11,90 €; chi vende, 100 a 12,02 €, 100 a 12,05 €, 300 a 12,10 €. Prezzo di mezzo 12,00 €, differenza denaro-lettera 4 centesimi (0,33%). Velonda è un'azienda media con un libro sottile: 250 azioni a mercato salgono di tre livelli (1.202 + 1.205 + 605 = 3.012 €, in media 12,048 €).
@@ -193,9 +194,33 @@ Già detto in altri capitoli, e qui solo richiamato: il dividendo non è dovuto 
 
 Che cosa è italiano, da segnalare quando si tradurrà: l'imposta del 26% sui dividendi (az-7-01, az-7-03), i diritti non usati venduti dall'azienda e il periodo di almeno quattordici giorni (az-7-05), la lista di minoranza, la record date a sette giorni di Borsa, il rappresentante designato, i risultati entro cinque giorni e il dato Consob sul primo socio (az-7-06).
 
+## Il capitolo 8, lezione per lezione
+
+«Come misuro com'è andata?»: 5 lezioni in 2 parti, 49 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontata l'unità «Gli strumenti» delle Basi.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-8-01` Il prezzo non è tutto | Se un indice è fermo da anni, chi ha quelle azioni non ha guadagnato niente | FTSE MIB: 26 anni per tornare al record del 6 marzo 2000; con i dividendi, nell'agosto 2025, più del doppio |
+| `az-8-02` Come si pesa un indice | Un indice è la media delle sue azioni: ogni azienda conta allo stesso modo | S&P 500 nel 2023: 26,3% per capitalizzazione, circa 13,9% a pesi uguali; il Dow e il frazionamento di Apple nel 2020 |
+| `az-8-03` Chi entra, chi esce | Un indice è sempre lo stesso gruppo di aziende | Tesla nell'S&P 500, 21 dicembre 2020: la più grande mai entrata; General Electric fuori dal Dow nel 2018 |
+| `az-8-04` Il confronto giusto | Per sapere se è andata bene, basta guardare quanto ho guadagnato | FTSE MIB +28% nel 2023; MSCI World a fine novembre 2026, più del 70% americano |
+| `az-8-05` Un anno da socia | Se un'azione ha fatto peggio del suo indice, è stata un errore: va venduta | Berkshire Hathaway, 1999: −19,9% contro +21% dell'S&P 500; nei tre anni dopo meglio ogni anno |
+
+Parti: 1 «Che cosa misura un indice» (01-03), 2 «Il confronto giusto» (04-05).
+
+Già detto in altri capitoli, e qui solo richiamato: la formula del rendimento totale e l'esempio da 12 a 12,60 € (az-1-08), il cambio che si moltiplica (az-1-07), il frazionamento (az-5-04 e az-7-04), il flottante e le dimensioni (az-5-04), l'asta di chiusura (az-6-05), il P/E (az-5-06), l'imposta del 26% sui dividendi (az-7-01).
+
+Le parole. «Indice di prezzo» vuol dire che non conta i dividendi; il modo di pesare si dice «per capitalizzazione», «a pesi uguali», «pesato sul prezzo» (mai «a prezzo», che si confonde con il primo). Il termine di base è «paragone»; «benchmark» si dice una volta, come sinonimo.
+
+Ipotesi del capitolo, che non sono fatti della storia: il prezzo che sale del 5% l'anno con un dividendo del 4% per trent'anni, l'indice di due aziende (A e B), Velonda a 12,10 € dopo un anno, l'indice delle piccole aziende italiane a +14%, l'anno di Nordciclo (−15%, utile da 21 a 12 milioni), Marco (22% nel 2023; 30% contro 42% in tre anni) e Ivo (+30% e −25%).
+
+Che cosa è italiano, da segnalare quando si tradurrà: il FTSE MIB come esempio di indice (az-8-01, az-8-03, az-8-04), l'imposta del 26% sui dividendi nei conti di Nora (az-8-05).
+
+Da aggiornare a data fissa: i pesi dell'MSCI World sono quelli di fine novembre 2026 (az-8-04): si ricontrollano una volta l'anno.
+
 ## Aggiungere un capitolo
 
-1. Un file per parte (`azioni_c8a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C8 = dict(id='az-c8', name=<la domanda, uguale a quella della mappa>, num=8, pre=[...], parts=[dict(sid='az-8-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-8-01` …) non cambiano mai più: i progressi sono legati a quelle.
+1. Un file per parte (`azioni_c2a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C2 = dict(id='az-c2', name=<la domanda, uguale a quella della mappa>, num=2, pre=[...], parts=[dict(sid='az-2-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-2-01` …) non cambiano mai più: i progressi sono legati a quelle.
 2. I numeri nuovi della storia in `azioni_dati.py`, con il loro controllo.
 3. Se servono leve nuove: il conto in `LEVERS` (`p35_steps.js`) e i nomi dei cursori e dei risultati in `LEVE` (in fondo ad `azioni_src.py`).
 4. Se c'è un laboratorio: gli stampi in `p44_motore.js` con `lab: '<nome>'`, in italiano e in inglese, e il secondo conto in `dev/giochi/ricalcola.py`.

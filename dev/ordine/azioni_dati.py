@@ -198,6 +198,42 @@ assert (4 * 20 + 10) / 5 == 18 and round((20 - 18) / 20 * 100) == 10
 assert round(5 / 18 * 100, 1) == 27.8 and round(1 - 5 / (5 + 13 * 0.38), 3) == 0.497    # UniCredit 2017: la fetta di chi non fa niente, e il valore del diritto con lo sconto del 38%
 assert 1606876817 * 809 == 1299963344953                                                   # UniCredit: azioni nuove per 8,09 € = l'importo massimo del comunicato, in centesimi
 
+# =====================================================================================================
+# CAPITOLO 8 · COME MISURO COM'È ANDATA?  Prezzo e rendimento totale, pesi degli indici, chi entra e chi esce, il paragone, l'anno di Nora
+# Ipotesi di scuola del capitolo: i trent'anni al 5% e al 9%, l'indice di due aziende, Velonda a 12,10 € dopo un anno, l'indice delle piccole
+# aziende italiane a +14%, l'anno di Nordciclo (−15%, utile da 21 a 12 milioni), Marco, Ivo e il portafoglio metà e metà.
+# =====================================================================================================
+# 8-01 · prezzo e rendimento totale: 4 punti l'anno di dividendi, reinvestiti, fanno tre volte tanto
+assert round(1000 * 1.05 ** 30) == 4322 and round(1000 * 1.09 ** 30) == 13268 and 13268 - 4322 == 8946 and round(13268 / 4322, 1) == 3.1
+assert round(0.48 / AZ['velonda']['P'] * 100) == 4                                           # il dividendo dell'anno prossimo è il 4% del prezzo (capitolo 5)
+assert round(111445 / 50850, 2) == 2.19 and 2026 - 2000 == 26                                # FTSE MIB Total Return, agosto 2025 contro luglio 2000; il record del 2000 superato nel 2026
+assert round((42000 / 40000 - 1) * 100) == 5 and round((109000 / 100000 - 1) * 100) == 9      # calcola tu: 4 punti di dividendi
+assert round(12 + 4 - 0.3, 1) == 15.7                                                        # il fondo che copia il FTSE MIB: prezzo, più dividendi, meno costi
+# 8-02 · tre modi di pesare lo stesso giorno: +8%, 0%, −8,2%
+assert round(0.9 * 10 + 0.1 * -10, 6) == 8 and (10 + -10) / 2 == 0 and 900 / 100 == 9
+assert 50 + 500 == 550 and round(50 * 1.1 + 500 * 0.9, 6) == 505 and round((505 / 550 - 1) * 100, 1) == -8.2
+assert V['cap'] * (20 - FAMIGLIA) / 20 == 96                                                 # Velonda a flottante: 96 milioni su 240
+assert round(26.3 - 13.9, 1) == 12.4                                                         # S&P 500 nel 2023: capitalizzazione contro pesi uguali, «12 punti»
+assert round(0.6 * 5 + 0.3 * -10 + 0.1 * 20, 6) == 2 and (5 - 10 + 20) / 3 == 5               # calcola tu
+# 8-03 · Tesla: quanto devono comprare i fondi che copiano l'S&P 500
+assert round(4600 * 0.016, 1) == 73.6
+# 8-04 · il paragone
+assert round(100 - 72.85 - 5.67 - 3.52, 2) == 17.96 and round(100 - 72.09 - 5.68 - 3.63, 2) == 18.6   # MSCI World: «tutti gli altri», meno del 20%
+assert round((1.30 * 0.75 - 1) * 100, 1) == -2.5 and round((1.20 * 0.90 - 1) * 100) == 8              # Ivo contro l'indice, in due anni
+assert 0.5 * 10 + 0.5 * 4 == 7 and 42 - 30 == 12 and 28 - 22 == 6                                     # il paragone metà e metà; Marco
+# 8-05 · l'anno di Nora: Velonda da 12 € a 12,10 €, con il dividendo di 0,45 € del capitolo 7
+P1 = 12.10
+assert SPESA + 5 == 3017 and NORA * P1 == 3025 and round(NORA * DPS * (1 - IMP), 2) == 83.25
+assert round((P1 / 12 - 1) * 100, 1) == 0.8 and round((P1 - 12 + DPS) / 12 * 100, 1) == 4.6
+assert round((NORA * P1 + 83.25 - 3017) / 3017 * 100, 1) == 3.0 and round(NORA * P1 + 83.25 - 3017, 2) == 91.25
+assert round((COSTO + 29.25) / 3000 * 100, 1) == 1.5                                       # il punto e mezzo che manca: costi dell'acquisto e imposte sul dividendo
+assert round(V['eps'] * 1.05, 4) == 0.7875 and round(P1 / (V['eps'] * 1.05), 1) == 15.4 and round(V['pe']) == 16   # il P/E scende da 16 a 15,4
+assert round(4.6 - 14, 1) == -9.4                                                          # «9 punti» sotto l'indice
+assert round(21.0 - -19.9, 1) == 40.9                                                      # Berkshire 1999 contro l'S&P 500: «40 punti»
+assert round(15 / 12 * 100) == 125                                                         # Nordciclo con 12 milioni di utile: darebbe più di quanto guadagna
+assert 100 * 20 + 10 == 2010 and 100 * 20.60 == 2060 and round(100 * 1 * (1 - IMP)) == 74 and round(2060 + 74 - 2010) == 124   # calcola tu
+assert round(124 / 2010 * 100, 1) == 6.2 and round((20.60 - 20) / 20 * 100) == 3 and 1 / 20 * 100 == 5
+
 # la scheda di Velonda: in ogni pagina si mettono in evidenza le voci che servono lì
 RIGHE = [("Prezzo di un'azione", '12 €'), ('Numero di azioni', '20 milioni'), ('Ricavi', '300 milioni'), ('Risultato operativo', '24 milioni'), ('Utile netto', '15 milioni'),
          ('Patrimonio netto', '120 milioni'), ('Debiti finanziari', '80 milioni'), ('Cassa', '20 milioni')]

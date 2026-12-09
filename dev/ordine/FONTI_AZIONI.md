@@ -426,3 +426,137 @@ La lezione dice «più della metà» e «il 4% migliore», senza cifre più prec
   https://www.teleborsa.it/News/2026/07/02/consob-meno-donne-al-vertice-di-societa-quotate-in-calo-gli-investitori-istituzionali-161.html
   https://www.consob.it/web/area-pubblica/rapporto-sulla-corporate-governance
 - Frazionamento e raggruppamento: richiamano la lezione az-5-04 (Nvidia, giugno 2024, fonte `nvidia-frazionamento-2024`).
+
+# Capitolo 8 · «Come misuro com'è andata?» (tutti i fatti controllati il 9 dicembre 2026)
+
+## `ftse-mib-2000-2026` (lezione az-8-01: la trappola e «È successo davvero»)
+
+- Il record del FTSE MIB: 50.109 punti, fissato «il 6 marzo del 2000»; il 25 maggio 2026 l'indice li supera in giornata («al momento sopra a 50.200 punti»), dopo 26 anni.
+  Teleborsa, 25 maggio 2026, ore 16.44.
+  https://www.teleborsa.it/AMP/News/2026/05/25/ftse-mib-da-record-sopra-i-50-200-punti-amplifon-nexi-e-avio-guidano-piazza-affari-119.html
+- Lo stesso giorno: il FTSE MIB viola il record di «50.109 punti che risaliva all'ormai lontanissimo marzo 2000»; la versione Total Return è «già da tempo su livelli record».
+  websim, 25 maggio 2026.
+  https://www.websim.it/etf/notizie-etf/indici/il-ftsemib-viola-il-record-storico-che-risaliva-al-lontano-2000/
+- 6 maggio 2026: oltre 49mila punti «per la prima volta dal 2000»; «Nella versione "totale return" (ovvero comprensiva dei dividendi staccati negli anni) è già il nuovo record storico».
+  websim, 6 maggio 2026.
+  https://www.websim.it/etf/notizie-etf/indici/ftsemib-sui-massimi-dal-2000-e-record-per-la-versione-total-return/
+- Agosto 2025: FTSE MIB a 42.640 punti, sotto il record del 2000 (l'articolo cita 51.093 punti «toccato», cifra in giornata, e scrive «-20%»: il conto fa −16,5%, e la lezione non usa né l'una né l'altra cifra); FTSE MIB Total Return a 111.445 punti il 13 agosto 2025, contro «50.850 punti circa» a luglio 2000, «più che raddoppiando il valore rispetto al 2000»; tornato sopra il livello del 2000 a marzo 2021.
+  MilanoFinanza, 15 agosto 2025, «Piazza Affari in realtà vale oltre il doppio del 2000».
+  https://www.milanofinanza.it/news/piazza-affari-in-realta-vale-oltre-il-doppio-del-2000-202508142031285803
+- Il FTSE MIB è un indice «price return» e ignora «l'effetto dei dividendi»; con i dividendi i massimi di prima della crisi del 2008 erano stati superati già nel 2022.
+  money.it, 19 novembre 2025.
+  https://www.money.it/la-verita-sul-ritorno-ai-massimi-del-ftse-mib-c-e-un-dettaglio-che-nessuno-considera
+- I conti della lezione: 111.445 / 50.850 = 2,19, «più del doppio»; dal 2000 al 2026, 26 anni. Le cifre del Total Return vengono da una fonte sola (MilanoFinanza): la lezione dice solo «più del doppio» e «sopra il suo vecchio record da anni», che confermano anche websim e money.it.
+
+## `sp500-pesi-uguali-2023` (lezione az-8-02)
+
+- 2023: «the S&P 500 posted a 24.23% return» di prezzo, 26,29% con i dividendi; i Magnifici Sette hanno fatto il 62,2% del rendimento totale.
+  S&P Dow Jones Indices, «U.S. Equities Market Attributes December 2023».
+  https://spglobal.com/spdji/en/commentary/article/us-equities-market-attributes-december-2023
+- «a 26% total return in 2023»; l'S&P 500 Equal Weight ha fatto 12 punti meno, «the largest underperformance» dalla nascita dell'indice, nel 2003; i Magnifici Sette «surged 112% on average over the year, contributing 58% of the S&P 500's return».
+  Indexology (S&P Dow Jones Indices), 22 gennaio 2024.
+  https://www.indexologyblog.com/2024/01/22/2023-market-review-for-asian-investors/
+- «the S&P 500 Index returned approximately 26.3% in 2023»; «the S&P 500 Equal Weight Index returned approximately 13.9%»; i Magnifici Sette, «nearly one-third of the index», «accounted for roughly two-thirds of the calendar year return».
+  Marquette Associates, 10 gennaio 2024, «A Case of Bad Breadth».
+  https://www.marquetteassociates.com/case-of-bad-breadth/
+- 26,3% con i dividendi (24,2% di prezzo); i sette grandi «rose 105 percent on average»; pesavano circa il 26% della capitalizzazione dell'indice.
+  RBC Wealth Management, «The 2023 investment story: Elements of surprise».
+  https://www.rbcwealthmanagement.com/en-ca/insights/the-2023-investment-story-elements-of-surprise
+- Nella lezione: «più di metà» del guadagno (58%, 62,2% e due terzi, secondo la fonte); «più del 100% in media» (112% e 105%); «più di un quarto» dei soldi in sette aziende (26% e quasi un terzo); 26,3% − 13,9% = 12,4, «12 punti».
+
+## `dow-apple-2020` (lezione az-8-02: «il rovescio»)
+
+- «The index changes were prompted by DJIA constituent Apple Inc.'s decision to split its stock 4:1, which will reduce the index's weight in the GICS Information Technology sector»; Salesforce al posto di Exxon Mobil, Amgen al posto di Pfizer, Honeywell al posto di Raytheon, dal 31 agosto 2020.
+  S&P Dow Jones Indices, comunicato del 24 agosto 2020.
+  https://press.spglobal.com/2020-08-24-Salesforce-com-Amgen-and-Honeywell-International-Set-to-Join-Dow-Jones-Industrial-Average
+- «The 124-year-old blue-chip average is price-weighted, meaning stocks with higher share prices are given greater weighting»; la tecnologia nel Dow sarebbe scesa «from 27.6% to 20.3%»; Exxon era entrata nel 1928, come Standard Oil of New Jersey.
+  CNBC, 24 agosto 2020.
+  https://www.cnbc.com/amp/2020/08/24/salesforce-amgen-and-honeywell-added-to-dow-in-major-shakeup-to-the-average.html
+- «Apple's four-to-one stock split would have reduced the Dow's weighting of tech stocks from 27.6% to 20.3%»; il Dow è «a stock-price-weighed index».
+  Axios, agosto 2020.
+  https://www.axios.com/dow-jones-changes-members-pfizer-exxon-raytheon-6ab831cd-a9bf-47f2-9788-10f8c59d1998.html
+- «The Dow is price-weighted»; «The S&P 500 is a float-adjusted market-cap-weighted index».
+  S&P Dow Jones Indices, «Icons: The S&P 500 and The Dow».
+  https://www.spglobal.com/spdji/en/index-literacy/the-sp-500-and-the-dow/
+- Il peso di Apple «a circa un quarto»: è il conto di un indice pesato sul prezzo (un'azione costa un quarto, l'azienda vale uguale). L'anno di Exxon (1928) viene da una fonte sola.
+
+## `tesla-sp500-2020` (lezione az-8-03)
+
+- Luglio 2020: per entrare nell'S&P 500 servono «four straight quarters of profit» secondo le regole contabili americane, ma decide «the Index Committee» e l'ingresso non è garantito; Tesla vale 304 miliardi di dollari; sarebbe «the largest company ever added to the index» (Baird).
+  CNBC, 21 luglio 2020.
+  https://www.cnbc.com/2020/07/21/tesla-isnt-a-gurantee-for-the-sp-500-even-with-year-of-profits.html
+- Secondo trimestre 2020: 104 milioni di dollari di utile, la prima volta con quattro trimestri di fila in utile; il comitato «meets once a month».
+  Fortune, 22 luglio 2020.
+  https://fortune.com/2020/07/22/tesla-earnings-q2-2020-profit-tsla-stock-sp-500/
+- 8 settembre 2020 (prima seduta dopo la decisione del venerdì): Tesla «fell 21%»; nell'indice entrano invece Etsy, Teradyne e Catalent; pesano anche il calo dei titoli tecnologici e altre notizie.
+  CBS News, 8 settembre 2020; Fortune, 8 settembre 2020 («worst daily decline ever»).
+  https://www.cbsnews.com/amp/news/tech-stock-tanks-s-p-500-rebuff
+  https://fortune.com/2020/09/08/teslas-stock-drop-tech-sp-500-share
+- 16 novembre 2020: l'annuncio; «Tesla shares spiked more than 13% in extended trading»; circa 11.200 miliardi di dollari usano l'S&P 500 come riferimento, «roughly $4.6 trillion» in fondi indicizzati.
+  CNBC, 16 novembre 2020.
+  https://www.cnbc.com/amp/2020/11/16/tesla-stock-jumps-on-news-company-is-joining-sp-500.html
+- Lo stesso giorno: «surged 12 percent on Monday in extended trade»; i fondi dovranno vendere circa 51 miliardi di dollari di altre azioni dell'indice per fare posto a Tesla; ingresso «prior to the opening of trading on December 21».
+  Al Jazeera, 16 novembre 2020.
+  https://www.aljazeera.com/economy/2020/11/16/tesla-shares-up-12-after-announcement-it-will-zoom-onto-sp-500
+- Venerdì 18 dicembre: «Almost $60 billion worth of stock changed hands at $695 a share», gran parte in un solo scambio negli ultimi secondi; più di 150 miliardi in tutta la giornata. Lunedì 21: «fell as much as 6.3%»; peso «1.6% of the index»; «the biggest company ever to be added to the benchmark»; «Tesla soared 731% this year through Friday».
+  Fortune, 21 dicembre 2020.
+  https://fortune.com/2020/12/21/tesla-shares-trading-on-sp-500-index/
+- Il 18 dicembre il prezzo più alto mai toccato fino ad allora: City A.M., «Tesla shares jump to record high ahead of S&P 500 debut».
+  https://www.cityam.com/tesla-shares-jump-to-record-high-ahead-of-sp-500-debut/
+- Nella lezione: «più del 12%» (13% e 12%); «circa 300 miliardi»; 4.600 × 1,6% = 73,6 miliardi, nell'esercizio, con le cifre di CNBC e Fortune.
+
+## `ge-dow-2018` (lezione az-8-03: «il rovescio»)
+
+- «Of the 12 stocks that originally made up the Dow Jones Industrial Average in 1896, only General Electric remains»; al suo posto Walgreens; in due anni l'azione aveva perso il 57%, mentre il Dow saliva del 44%.
+  Fortune, 19 giugno 2018.
+  https://fortune.com/2018/06/19/ge-last-original-dow-industrial-stock-out-walgreens-in/
+- «an original member of the Dow» nel 1896, «a continuous member of the Dow since 1907»; l'azione chiude a 12,95 dollari, «down 78 percent from their high of $60 a share in August 2000»; per il prezzo basso pesava nell'indice «less than one-half of one percentage point».
+  ABC13 (Associated Press), 19 giugno 2018.
+  https://abc13.com/ge-stock-general-electric-walgreens-wba/3627202/
+- GE nel Dow dal 1896, con due uscite nei primi anni e «a regular in the index since 1907»; Walgreens Boots Alliance entra il 26 giugno 2018.
+  CBS News, giugno 2018.
+  https://www.cbsnews.com/amp/news/ge-booted-from-the-blue-chip-dow-jones-index
+- Tesla nel 2020: +731% fino al 18 dicembre (Fortune, sopra); +743% nell'anno (24/7 Wall St., 1 gennaio 2021; «over 740%», London Loves Business). Nella lezione: «oltre il 700%».
+  https://247wallst.com/investing/2021/01/01/tesla-stock-up-743-in-2020/
+  https://londonlovesbusiness.com/tesla-stock-skyrocketed-by-over-740-in-2020/
+
+## `msci-world-2026` (lezione az-8-04)
+
+- Scheda dell'indice MSCI World (USD) al 30 novembre 2026: «United States 72.85%», «Japan 5.67%», «United Kingdom 3.52%»; «Number of Constituents 1,249»; le prime 10 aziende pesano il 26,40%.
+  https://www.msci.com/documents/10199/178e6643-6ae6-47b9-82be-e1fc565ededb
+- Il fondo iShares MSCI World ETF, che copia l'indice, al 7 dicembre 2026: Stati Uniti 72,09%, Giappone 5,68%, Regno Unito 3,63%; 1.213 titoli.
+  https://www.ishares.com/us/products/239696/ishares-msci-world-etf-urth
+- Lo stesso fondo al 16 novembre 2026: Stati Uniti 71,27%, Giappone 5,66%, Regno Unito 3,64% (MarketXLS).
+  https://marketxls.com/etfs/urth/geography
+- Nella lezione: «più del 70%», «meno del 6%», «meno del 4%», «tutti gli altri meno del 20%» (17,96% e 18,6%), «più di 1.200 aziende», «più di un quarto» per le prime dieci (una fonte sola, chi calcola l'indice).
+
+## `berkshire-1999` (lezione az-8-05)
+
+- 1999: l'azione Berkshire Hathaway «lost 19.9% while the S&P 500 rose around 21%»; Barron's, 27 dicembre 1999, «What's Wrong, Warren?», si chiede se Buffett stia «losing his magic touch»; 2000: Berkshire +26,6%, S&P 500 −9,1%.
+  Money, «Warren Buffett and the dot-com boom».
+  https://money.com/warren-buffett-dot-com-boom-sp500/
+- La tabella anno per anno dalle lettere di Berkshire: 1999, Berkshire −19,9%, S&P 500 con i dividendi +21,0%; nel 2000, 2001 e 2002 l'indice scende e Berkshire fa meglio ogni anno.
+  Dave Manuel, 5 dicembre 2026, «Warren Buffett: Berkshire vs S&P 500 every year since 1965».
+  https://www.davemanuel.com/2026/12/05/warren-buffett-berkshire-vs-sp-500-every-year-since-1965/
+- La lettera di Buffett sul 1999: «the worst absolute performance of my tenure and, compared to the S&P, the worst relative performance as well»; «This explains, by the way, why we don't own stocks of tech companies»: non sa riconoscere quali aziende tecnologiche avranno un vantaggio che dura.
+  Berkshire Hathaway, lettera ai soci del 1999.
+  https://www.berkshirehathaway.com/letters/1999htm.html
+- I conti della lezione: 21,0 − (−19,9) = 40,9, «40 punti».
+
+## Le definizioni e le regole del capitolo 8
+
+- FTSE MIB: «Indice relativo alle 40 azioni più liquide e capitalizzate quotate sui mercati Euronext Milan e Euronext MIV Milan»; pesi per capitalizzazione corretta per il flottante; nessun titolo oltre il 15%; è un indice di prezzo, che non tiene conto dei dividendi.
+  Borsa Italiana, glossario, «Indice FTSE MIB».
+  https://www.borsaitaliana.it/borsa/glossario/indice-ftse-mib.html
+- Revisioni del FTSE MIB: Pirelli e Banca Generali entrano il 12 e il 13 novembre 2026 al posto di Iveco Group e Recordati; «Le variazioni non arrivano con una revisione trimestrale ordinaria, ma come conseguenza delle OPA» (le offerte di Tata Motors e di CVC e GBL oltre il 90%); «La prossima revisione trimestrale del FTSE MIB è attesa a dicembre».
+  Teleborsa su Borsa Italiana, 11 novembre 2026.
+  https://www.borsaitaliana.it/borsa/notizie/teleborsa/finanza/pirelli-e-banca-generali-entrano-nel-ftse-mib-al-posto-di-iveco-e-recordati-269_2026-11-11_TLB.html?lang=it
+- DAX (az-8-01, «il rovescio»): «DAX is usually considered a performance index» (i dividendi reinvestiti); 40 aziende; tetto del 15%.
+  Deutsche Börse, «DAX – Benchmark and Barometer».
+  https://deutsche-boerse.com/dbg-en/media/news-stories/explainers/financial-market-know-how/explainer-dax
+- DAX e CAC 40: «The German DAX is accounted for in such a way that dividends are systematically factored into performance»; per un confronto si usa il CAC 40 con i dividendi (Gross Return): dall'inizio del 2024 al 29 ottobre, DAX +16,2%, CAC 40 con i dividendi +2,3%.
+  MarketScreener, 29 ottobre 2024, «Indices: DAX vs CAC 40».
+  https://uk.marketscreener.com/news/latest/Indices-DAX-vs-CAC-40-48192984/
+- FTSE MIB nel 2023 (az-8-04, la trappola): «in rialzo del 28% a oltre 30mila punti» (We Wealth, 29 dicembre 2023); «aumento del 28%» (ANSA, 29 dicembre 2023, ripresa da La Voce di New York).
+  https://www.we-wealth.com/news/borsa-italiana-il-bilancio-del-2023
+  https://lavocedinewyork.com/ansa/2023/12/29/nel-2023-borsa-di-milano-28-capitalizzazione-a-761-miliardi/

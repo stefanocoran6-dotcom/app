@@ -306,6 +306,15 @@ const GLOSS_DEF = {
   consob: ['Consob', 'L\'autorità italiana che vigila su mercati, società quotate e intermediari: controlla che siano trasparenti e corretti. Non dice se un investimento conviene.'],
   stacco: ['Stacco del dividendo', 'Il giorno da cui chi compra un\'azione non riceve più il dividendo appena deciso. Quel giorno il prezzo parte più basso, più o meno dell\'importo.'],
   'record date': ['Record date', 'Il giorno in cui si fotografa chi è socio. Per il dividendo è di norma il giorno lavorativo dopo lo stacco; per votare in assemblea, il settimo giorno di Borsa prima.'],
+  // ---- azioni: come misuro com'è andata? ----
+  'indice di prezzo': ['Indice di prezzo', 'Un indice di Borsa che segue solo i prezzi delle azioni e lascia fuori i dividendi: il giorno in cui un\'azione stacca il dividendo, l\'indice scende con lei. Sono di prezzo il FTSE MIB e l\'S&P 500 che si citano di solito.'],
+  'indice a rendimento totale': ['Indice a rendimento totale', 'La versione di un indice che fa come se ogni dividendo venisse subito reinvestito nelle stesse azioni. Dice quanto avrebbe avuto chi teneva tutte le azioni dell\'indice, prima di costi e imposte.'],
+  'per capitalizzazione': ['Per capitalizzazione', 'Un modo di pesare le aziende di un indice: ognuna conta quanto vale in Borsa, quindi le più grandi contano di più. Quasi sempre si conta solo il flottante.'],
+  'pesi uguali': ['Pesi uguali', 'Un modo di pesare le aziende di un indice: ognuna conta allo stesso modo, piccola o grande. Ogni tanto l\'indice va rimesso in pari, perché i prezzi cambiano i pesi.'],
+  'pesato sul prezzo': ['Pesato sul prezzo', 'Un indice in cui conta il prezzo di una singola azione, non quanto vale l\'azienda. È il caso del Dow Jones: un\'azione da 500 dollari pesa dieci volte una da 50.'],
+  revisione: ['Revisione', 'Il controllo periodico in cui chi calcola un indice decide, secondo le sue regole, chi entra e chi esce. Il FTSE MIB si rivede ogni tre mesi.'],
+  ribilanciamento: ['Ribilanciamento', 'Rimettere i pesi di un indice o di un portafoglio come stabilito: si vende un po\' di quello che è salito e si compra un po\' di quello che è sceso.'],
+  paragone: ['Paragone (benchmark)', 'Il rendimento di tutto il mercato in cui hai scelto: quello che avresti avuto senza scegliere. Per essere onesto deve avere lo stesso mercato, le stesse dimensioni, i dividendi e la stessa moneta.'],
   // ---- azioni: cosa mi spetta da socio? ----
   'dividendo straordinario': ['Dividendo straordinario', 'Un dividendo pagato una volta sola, quando l\'azienda ha cassa in più. Non si ripete: non va contato nel rendimento degli anni dopo.'],
   acconto: ['Acconto sul dividendo', 'Una parte del dividendo pagata durante l\'anno, prima che i conti siano approvati. Il resto, il saldo, arriva dopo.'],
@@ -385,6 +394,7 @@ const GLOSS_DEF = {
   nav: ['NAV', 'Il valore netto di quello che una società possiede: attività al valore di oggi meno debiti. In inglese net asset value.']
 };
 const GLOSS_ALIAS = { ordinarie: 'azioni ordinarie', azionista: 'socio', quotarsi: 'quotazione',
+  'total return': 'indice a rendimento totale', 'a pesi uguali': 'pesi uguali', 'indici di prezzo': 'indice di prezzo', benchmark: 'paragone', revisioni: 'revisione',
   straordinario: 'dividendo straordinario', 'in azioni': 'dividendo in azioni', riacquisti: 'riacquisto', 'riacquisto di azioni': 'riacquisto', 'acconto sul dividendo': 'acconto', deleghe: 'delega', resto: 'resti', 'azione gratuita': 'azioni gratuite',
   intermediari: 'intermediario', broker: 'intermediario', '1 l\'intermediario': 'intermediario', 'cassa di compensazione': 'controparte centrale', '3 la controparte centrale': 'controparte centrale', '4 il depositario centrale': 'depositario centrale',
   'il regolamento': 'regolamento', margini: 'garanzie', libro: 'libro degli ordini', 'ordine a mercato': 'a mercato', 'ordine con limite': 'con limite', stop: 'ordine stop', gap: 'salto di prezzo', aste: 'asta', 'asta di chiusura': 'asta',
