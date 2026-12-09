@@ -1,13 +1,14 @@
 # Contenuti della materia "Azioni". Scrive azioni.json, che build.sh inserisce in ordine.js come AZIONI_UNITS.
 # Ogni capitolo è una domanda che si fa Nora, che vuole investire in Velonda (azienda inventata): la storia, i numeri e le regole di scrittura stanno in AZIONI.md.
 # I testi sono scritti da zero. Gli argomenti sono quelli di ogni manuale di valutazione; esempi, numeri, ordine e parole sono nostri.
-# Un capitolo è diviso in parti, e ogni parte ha il suo file: azioni_c1a.py ... azioni_c1c.py, azioni_c5a.py ... azioni_c5f.py, azioni_c6a.py ... azioni_c6c.py, azioni_c7a.py ... azioni_c7c.py, azioni_c8a.py e azioni_c8b.py. I numeri della storia e i loro controlli sono in azioni_dati.py.
+# Un capitolo è diviso in parti, e ogni parte ha il suo file: azioni_c1a.py ... azioni_c1c.py, azioni_c2a.py e azioni_c2b.py, azioni_c5a.py ... azioni_c5f.py, azioni_c6a.py ... azioni_c6c.py, azioni_c7a.py ... azioni_c7c.py, azioni_c8a.py e azioni_c8b.py. I numeri della storia e i loro controlli sono in azioni_dati.py.
 # Uso: python3 dev/ordine/azioni_src.py   (lo lancia build.sh)
 import json, os
 from lezioni_lib import controlla, bilancia, nb
 import azioni_dati   # all'import controlla che tutti i numeri della storia tornino
 import azioni_c5a as A, azioni_c5b as B, azioni_c5c as C, azioni_c5d as D, azioni_c5e as E, azioni_c5f as F
 import azioni_c1a as A1, azioni_c1b as B1, azioni_c1c as C1c
+import azioni_c2a as A2, azioni_c2b as B2
 import azioni_c6a as A6, azioni_c6b as B6, azioni_c6c as C6c
 import azioni_c7a as A7, azioni_c7b as B7, azioni_c7c as C7c
 import azioni_c8a as A8, azioni_c8b as B8
@@ -36,6 +37,16 @@ C1 = dict(id='az-c1', name="Cos'è un pezzo di azienda?", num=1,
     dict(sid='az-1-p1', name='Che cosa compri', lessons=A1.LEZIONI),
     dict(sid='az-1-p2', name='Come nascono e dove si scambiano', lessons=B1.LEZIONI),
     dict(sid='az-1-p3', name='Lontano da casa, e nel tempo', lessons=C1c.LEZIONI)])
+
+# =====================================================================================================
+# CAPITOLO 2 · COSA FA E COME GUADAGNA?  (5 lezioni in 2 parti, tutte allo standard di dev/SCRITTURA.md; nessun laboratorio)
+# Le chiavi (az-2-01 ... az-2-05) non cambiano più.
+# =====================================================================================================
+C2 = dict(id='az-c2', name='Cosa fa e come guadagna?', num=2,
+  pre=[dict(course='basi', unit='basi-u5', name="Leggere un'azienda")],
+  parts=[
+    dict(sid='az-2-p1', name='Chi paga, e quanto resta', lessons=A2.LEZIONI),
+    dict(sid='az-2-p2', name='Vendere di più, o di meno', lessons=B2.LEZIONI)])
 
 # =====================================================================================================
 # CAPITOLO 6 · COME LA COMPRO?  (8 lezioni in 3 parti, tutte allo standard di dev/SCRITTURA.md; nessun laboratorio)
@@ -71,7 +82,7 @@ C8 = dict(id='az-c8', name="Come misuro com'è andata?", num=8,
 
 # Ogni capitolo distribuisce le sue risposte giuste tra A, B e C per conto suo, con il suo seme: aggiungere un capitolo non sposta le risposte degli altri.
 # Nel file i capitoli stanno in ordine di numero: è l'ordine in cui l'app li propone.
-CAPITOLI = [(C5, 'finlearn'), (C1, 'finlearn-az-c1'), (C6, 'finlearn-az-c6'), (C7, 'finlearn-az-c7'), (C8, 'finlearn-az-c8')]
+CAPITOLI = [(C5, 'finlearn'), (C1, 'finlearn-az-c1'), (C2, 'finlearn-az-c2'), (C6, 'finlearn-az-c6'), (C7, 'finlearn-az-c7'), (C8, 'finlearn-az-c8')]
 UNITS = sorted([c for c, _ in CAPITOLI], key=lambda c: c['num'])
 # cursori e risultati dei modelli delle leve (il conto è in LEVERS, dentro p35_steps.js)
 LEVE = dict(pecresc=(('g', 'anni'), ('g', 'anni', 'pe10')), leva=(('D',), ('D', 'pe10')), unanno=(('p1', 'rr'), ('Vc', 'rr')),
@@ -82,6 +93,8 @@ print('azioni: lezioni allo standard «semplice, non banale»:', len(r['nuove'])
 assert [l['key'] for p in C5['parts'] for l in p['lessons']] == ['az-5-%02d' % k for k in range(1, 19)], 'le chiavi devono essere az-5-01 ... az-5-18, in ordine'
 assert [l['key'] for p in C1['parts'] for l in p['lessons']] == ['az-1-%02d' % k for k in range(1, 9)], 'le chiavi devono essere az-1-01 ... az-1-08, in ordine'
 assert all(l.get('idea') for p in C1['parts'] for l in p['lessons']), 'il capitolo 1 è tutto allo standard nuovo'
+assert [l['key'] for p in C2['parts'] for l in p['lessons']] == ['az-2-%02d' % k for k in range(1, 6)], 'le chiavi devono essere az-2-01 ... az-2-05, in ordine'
+assert all(l.get('idea') for p in C2['parts'] for l in p['lessons']), 'il capitolo 2 è tutto allo standard nuovo'
 assert [l['key'] for p in C6['parts'] for l in p['lessons']] == ['az-6-%02d' % k for k in range(1, 9)], 'le chiavi devono essere az-6-01 ... az-6-08, in ordine'
 assert all(l.get('idea') for p in C6['parts'] for l in p['lessons']), 'il capitolo 6 è tutto allo standard nuovo'
 assert [l['key'] for p in C7['parts'] for l in p['lessons']] == ['az-7-%02d' % k for k in range(1, 7)], 'le chiavi devono essere az-7-01 ... az-7-06, in ordine'

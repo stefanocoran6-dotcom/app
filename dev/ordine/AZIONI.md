@@ -2,7 +2,7 @@
 
 Tutto quello che serve per scrivere un capitolo nuovo senza perdere il filo.
 
-- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`. Capitolo 7: `azioni_c7a.py`, `azioni_c7b.py`, `azioni_c7c.py`. Capitolo 8: `azioni_c8a.py`, `azioni_c8b.py`.
+- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 2: `azioni_c2a.py`, `azioni_c2b.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`. Capitolo 7: `azioni_c7a.py`, `azioni_c7b.py`, `azioni_c7c.py`. Capitolo 8: `azioni_c8a.py`, `azioni_c8b.py`.
 - I numeri della storia, con i controlli: `azioni_dati.py`.
 - Il montaggio: `azioni_src.py`. Gli attrezzi comuni (pagine, disegni, passi da fare, controlli): `lezioni_lib.py`.
 
@@ -32,6 +32,7 @@ Non si copiano né si traducono testi, esempi o domande di altri (manuali, dispe
 - **La quotazione**, dodici anni fa (sempre «dodici anni fa», mai una data): prima 15 milioni di azioni, tutte della famiglia; a 8 € sono state vendute 5 milioni di azioni nuove (40 milioni entrati in Velonda, per lo stabilimento delle bici elettriche) e 3 milioni di azioni della famiglia (24 milioni alla famiglia).
 - **Nora** con 3.000 € compra 250 azioni: lo 0,00125% di Velonda. La sua parte di utile è 187,50 €, il suo dividendo 112,50 €.
 - Velonda vende soprattutto in Europa e compra motori e batterie in Asia. Ha solo azioni ordinarie.
+- **Come guadagna Velonda** (dal capitolo 2): vende ai negozi di bici e, sempre di più, online. 80.000 bici l'anno a 3.000 € in media (240 milioni), con 2.100 € di pezzi e montaggio a bici: restano 900 €, il 30%. Batterie, ricambi e riparazioni fanno 60 milioni e costano il 20%: restano 48. Margine di contribuzione 120 milioni, il 40%. Costi fissi 96 milioni: 54 di persone, 20 di fabbrica e uffici, 16 di pubblicità e negozi, 6 di ammortamenti. Leva operativa 5; punto di pareggio a 240 milioni di ricavi. Gli anni «magro» e «ottimo» del capitolo 1 (risultato operativo 6 e 48) sono vendite −15% e +20%.
 - Il capitolo 5 finisce così: per Nora 12 € è un prezzo onesto ma pieno, senza margine di sicurezza; le va bene. Il capitolo 6 riparte da «come la compro?».
 - **Il capitolo 6 finisce così**: Nora compra le sue 250 azioni con un ordine con limite a 12,10 €, valido un giorno, a mattina avviata. Spende 3.012 € più 5 € di commissione: in tutto 17 € di costi, lo 0,57%. Due giorni lavorativi dopo è socia di Velonda. Il capitolo 7 riparte da «cosa mi spetta da socio?».
 - **Il capitolo 7** non ha una scena finale: Nora è socia, e il capitolo spiega che cosa le spetta (dividendo, riacquisti, frazionamenti, aumenti di capitale, voto). Il capitolo 8 riparte da «come misuro com'è andata?».
@@ -149,6 +150,24 @@ La prima stesura (v59) aveva 8 lezioni con le chiavi `az-5-1` … `az-5-8`: sono
 Parti: 1 «Che cosa compri» (01-03), 2 «Come nascono e dove si scambiano» (04-06), 3 «Lontano da casa, e nel tempo» (07-08).
 Dal capitolo 1 ogni capitolo ha il suo seme per distribuire le risposte giuste (`CAPITOLI` in `azioni_src.py`): un capitolo nuovo non sposta le risposte degli altri. Nel file i capitoli stanno in ordine di numero.
 
+## Il capitolo 2, lezione per lezione
+
+«Cosa fa e come guadagna?»: 5 lezioni in 2 parti, 48 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontata l'unità «Leggere un'azienda» delle Basi.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-2-01` Chi paga, e per che cosa | Un'azienda guadagna vendendo i suoi prodotti | Costco, anno fiscale 2025: tessere per 5,3 miliardi di dollari, circa metà del risultato operativo |
+| `az-2-02` Vendere tanto, guadagnare poco | Chi vende di più guadagna di più | Ferrari e Stellantis nel 2025: 13.640 auto contro 5,5 milioni, margine operativo 29,5% contro −0,5% |
+| `az-2-03` Costi fissi, costi variabili | Se le vendite calano del 10%, l'utile cala del 10% | Lufthansa 2020: ricavi −63%, risultato operativo da +2,0 a −5,5 miliardi |
+| `az-2-04` Il punto di pareggio | Se su ogni bici guadagno, l'azienda guadagna | Uber, primo utile operativo nel 2023 (1,1 miliardi); MoviePass 2018, più abbonati e più perdite |
+| `az-2-05` Una prima previsione | Prevedere i conti di un'azienda vuol dire indovinare un numero | Stellantis 2024: previsione «a doppia cifra», tagliata il 30 settembre, margine finale 5,5% |
+
+Parti: 1 «Chi paga, e quanto resta» (01-02), 2 «Vendere di più, o di meno» (03-05).
+
+Ipotesi del capitolo, che non sono fatti della storia: la bici da corsa di Pedalta (4.000 €, 2.400 € di pezzi, un reparto da 8 milioni, 3.000 bici il primo anno), il montaggio fatto fuori (costi fissi 66, margine 30%), i tre scenari (−10%, +5%, +15%), le batterie compatibili di un produttore cinese, le aziende A e B della guerra dei prezzi.
+
+Che cosa è italiano, da segnalare quando si tradurrà: niente di normativo; Stellantis e Ferrari sono esempi vicini a chi legge in italiano.
+
 ## Il capitolo 6, lezione per lezione
 
 «Come la compro?»: 8 lezioni in 3 parti, 73 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontata l'unità «Gli strumenti» delle Basi.
@@ -220,7 +239,7 @@ Da aggiornare a data fissa: i pesi dell'MSCI World sono quelli di fine novembre 
 
 ## Aggiungere un capitolo
 
-1. Un file per parte (`azioni_c2a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C2 = dict(id='az-c2', name=<la domanda, uguale a quella della mappa>, num=2, pre=[...], parts=[dict(sid='az-2-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-2-01` …) non cambiano mai più: i progressi sono legati a quelle.
+1. Un file per parte (`azioni_c3a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C3 = dict(id='az-c3', name=<la domanda, uguale a quella della mappa>, num=3, pre=[...], parts=[dict(sid='az-3-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-3-01` …) non cambiano mai più: i progressi sono legati a quelle.
 2. I numeri nuovi della storia in `azioni_dati.py`, con il loro controllo.
 3. Se servono leve nuove: il conto in `LEVERS` (`p35_steps.js`) e i nomi dei cursori e dei risultati in `LEVE` (in fondo ad `azioni_src.py`).
 4. Se c'è un laboratorio: gli stampi in `p44_motore.js` con `lab: '<nome>'`, in italiano e in inglese, e il secondo conto in `dev/giochi/ricalcola.py`.

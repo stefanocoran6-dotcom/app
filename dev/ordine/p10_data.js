@@ -306,6 +306,17 @@ const GLOSS_DEF = {
   consob: ['Consob', 'L\'autorità italiana che vigila su mercati, società quotate e intermediari: controlla che siano trasparenti e corretti. Non dice se un investimento conviene.'],
   stacco: ['Stacco del dividendo', 'Il giorno da cui chi compra un\'azione non riceve più il dividendo appena deciso. Quel giorno il prezzo parte più basso, più o meno dell\'importo.'],
   'record date': ['Record date', 'Il giorno in cui si fotografa chi è socio. Per il dividendo è di norma il giorno lavorativo dopo lo stacco; per votare in assemblea, il settimo giorno di Borsa prima.'],
+  // ---- azioni: cosa fa e come guadagna? ----
+  "modello d'impresa": ['Modello d\'impresa', 'Il modo in cui un\'azienda trasforma quello che fa in soldi: chi paga, per che cosa, quante volte, e quanto resta.'],
+  'ricavi ricorrenti': ['Ricavi ricorrenti', 'Ricavi che tornano negli anni dagli stessi clienti, senza doverne trovare di nuovi: abbonamenti, ricambi, assistenza, capsule e cartucce.'],
+  'margine di contribuzione': ['Margine di contribuzione', 'I ricavi meno i costi variabili. È quello che resta per pagare i costi fissi, e poi per fare utili.'],
+  margine: ['Margine', 'Quanto resta ogni 100 € venduti, a un certo punto del conto: tolti i pezzi, tolti anche i costi fissi, o alla fine, come utile.'],
+  'margine operativo': ['Margine operativo', 'Il risultato operativo diviso i ricavi: quanto resta dall\'attività ogni 100 € venduti, prima di interessi e imposte.'],
+  'costi variabili': ['Costi variabili', 'I costi che salgono e scendono con le vendite: i pezzi, il montaggio, il trasporto di ogni prodotto.'],
+  'costi fissi': ['Costi fissi', 'I costi che si pagano comunque, qualunque sia la quantità venduta: stipendi degli impiegati, affitti, pubblicità, ammortamenti.'],
+  'leva operativa': ['Leva operativa', 'Quanto il risultato operativo amplifica le vendite: margine di contribuzione diviso risultato operativo. Con una leva di 5, vendite −10% vuol dire risultato −50%.'],
+  'punto di pareggio': ['Punto di pareggio', 'La quantità da vendere perché il margine di contribuzione paghi esattamente i costi fissi: costi fissi diviso quello che resta su ogni pezzo. Sotto si perde, sopra si guadagna.'],
+  scenari: ['Scenari', 'Più versioni di una previsione, ognuna con le sue ipotesi: un caso difficile, uno normale, uno buono. Insieme danno una forbice invece di un numero solo.'],
   // ---- azioni: come misuro com'è andata? ----
   'indice di prezzo': ['Indice di prezzo', 'Un indice di Borsa che segue solo i prezzi delle azioni e lascia fuori i dividendi: il giorno in cui un\'azione stacca il dividendo, l\'indice scende con lei. Sono di prezzo il FTSE MIB e l\'S&P 500 che si citano di solito.'],
   'indice a rendimento totale': ['Indice a rendimento totale', 'La versione di un indice che fa come se ogni dividendo venisse subito reinvestito nelle stesse azioni. Dice quanto avrebbe avuto chi teneva tutte le azioni dell\'indice, prima di costi e imposte.'],
@@ -394,6 +405,7 @@ const GLOSS_DEF = {
   nav: ['NAV', 'Il valore netto di quello che una società possiede: attività al valore di oggi meno debiti. In inglese net asset value.']
 };
 const GLOSS_ALIAS = { ordinarie: 'azioni ordinarie', azionista: 'socio', quotarsi: 'quotazione',
+  'costo variabile': 'costi variabili', 'costo fisso': 'costi fissi', scenario: 'scenari', margini: 'margine', 'ricavo ricorrente': 'ricavi ricorrenti', pareggio: 'punto di pareggio',
   'total return': 'indice a rendimento totale', 'a pesi uguali': 'pesi uguali', 'indici di prezzo': 'indice di prezzo', benchmark: 'paragone', revisioni: 'revisione',
   straordinario: 'dividendo straordinario', 'in azioni': 'dividendo in azioni', riacquisti: 'riacquisto', 'riacquisto di azioni': 'riacquisto', 'acconto sul dividendo': 'acconto', deleghe: 'delega', resto: 'resti', 'azione gratuita': 'azioni gratuite',
   intermediari: 'intermediario', broker: 'intermediario', '1 l\'intermediario': 'intermediario', 'cassa di compensazione': 'controparte centrale', '3 la controparte centrale': 'controparte centrale', '4 il depositario centrale': 'depositario centrale',

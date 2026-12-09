@@ -234,6 +234,40 @@ assert round(15 / 12 * 100) == 125                                              
 assert 100 * 20 + 10 == 2010 and 100 * 20.60 == 2060 and round(100 * 1 * (1 - IMP)) == 74 and round(2060 + 74 - 2010) == 124   # calcola tu
 assert round(124 / 2010 * 100, 1) == 6.2 and round((20.60 - 20) / 20 * 100) == 3 and 1 / 20 * 100 == 5
 
+# =====================================================================================================
+# CAPITOLO 2 · COSA FA E COME GUADAGNA?  Modello d'impresa, margini, costi fissi e variabili, punto di pareggio, una prima previsione
+# I costi di Velonda divisi in variabili e fissi (sono i numeri della storia, da qui in avanti): 80.000 bici a 3.000 €, con 2.100 € di pezzi
+# e montaggio; 60 milioni di ricambi, batterie e riparazioni, che costano il 20%; 96 milioni di costi fissi (54 persone, 20 fabbrica e uffici,
+# 16 pubblicità e negozi, 6 ammortamenti). Ipotesi di scuola: la bici da corsa di Pedalta, gli scenari, il montaggio fatto fuori, le aziende A e B.
+# =====================================================================================================
+BICI, PREZZO_BICI, CV_BICI, RICAMBI = 80000, 3000, 2100, 60
+CF = 54 + 20 + 16 + AZ['velonda']['AMM']
+assert CF == 96 and BICI * PREZZO_BICI / 1e6 + RICAMBI == AZ['velonda']['R'] == 300
+MC_BICI = BICI * (PREZZO_BICI - CV_BICI) / 1e6; MC_RIC = RICAMBI * 0.8; MC = MC_BICI + MC_RIC
+assert (MC_BICI, MC_RIC, MC) == (72, 48, 120) and MC / 300 == 0.4 and MC - CF == AZ['velonda']['EBIT'] == 24
+assert BICI * CV_BICI / 1e6 + RICAMBI * 0.2 == 180 and (PREZZO_BICI - CV_BICI) / PREZZO_BICI == 0.3
+assert MC_RIC / MC == 0.4 and RICAMBI / 300 == 0.2                                         # un quinto dei ricavi, due quinti del margine
+assert 900 + round(750 * 0.8) == 1500                                                     # calcola tu: quanto vale una bici venduta
+assert round(5323 / 10383 * 100) == 51 and round((269912 - 239886) / 269912 * 100, 1) == 11.1   # Costco, anno fiscale 2025
+ro = lambda r, m=0.4, cf=CF: round(r * m - cf, 6)
+# 2-02 · margini e utile
+assert 300 - 180 - 96 - 4 - 5 == 15 == AZ['velonda']['U'] and round(24 / 300 * 100) == 8 and round(15 / 300 * 100) == 5
+assert [round(AZ[k]['U'] / AZ[k]['R'] * 100, 1) for k in ('pedalta', 'velonda', 'nordciclo')] == [7.5, 5.0, 4.0]
+assert round(153508 / 7146, 1) == 21.5 and round(5484000 / 13640) == 402                   # Stellantis contro Ferrari, 2025
+assert 200 * 0.06 == 12 and 50 * 0.20 == 10 and round(200 * 0.01, 6) == 2                  # calcola tu
+assert 500 * 0.03 - 500 * 0.05 == -10 and round(150 * 0.15 - 150 * 0.05, 6) == 15           # la guerra dei prezzi
+# 2-03 · leva operativa
+assert [ro(r) for r in (270, 300, 330, 360, 255, 240)] == [12, 24, 36, 48, 6, 0] and MC / 24 == 5
+assert ro(300, 0.3, 66) == 24 and 90 / 24 == 3.75 and ro(270, 0.3, 66) == 15 and round((15 / 24 - 1) * 100, 1) == -37.5   # il montaggio fatto fuori
+assert ro(200, 0.3, 50) == 10 and ro(220, 0.3, 50) == 16 and 60 / 10 == 6                   # calcola tu: +60%
+assert round(24 * (1 - 0.15 * 1.5), 1) == 18.6 and round(0.15 * 1.5 * 100, 1) == 22.5       # il concorrente con la leva corta
+assert round(13.6 / 36.4 - 1, 2) == -0.63                                                   # Lufthansa 2020
+# 2-04 · punto di pareggio
+assert 8_000_000 / (4000 - 2400) == 5000 and 3000 * 1600 - 8_000_000 == -3_200_000 and round(8_000_000 / (3600 - 2400)) == 6667
+assert CF / 0.4 == 240 and round(1 - 240 / 300, 6) == 0.2 and 12_000_000 / (50 - 30) == 600000
+# 2-05 · la prima previsione
+assert [ro(r) for r in (270, 315, 345)] == [12, 30, 42] and 30 / 24 == 1.25 and round(300 * 0.1 * 0.4, 6) == 12
+
 # la scheda di Velonda: in ogni pagina si mettono in evidenza le voci che servono lì
 RIGHE = [("Prezzo di un'azione", '12 €'), ('Numero di azioni', '20 milioni'), ('Ricavi', '300 milioni'), ('Risultato operativo', '24 milioni'), ('Utile netto', '15 milioni'),
          ('Patrimonio netto', '120 milioni'), ('Debiti finanziari', '80 milioni'), ('Cassa', '20 milioni')]

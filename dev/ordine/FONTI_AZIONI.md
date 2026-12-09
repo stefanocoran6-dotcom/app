@@ -560,3 +560,69 @@ La lezione dice «più della metà» e «il 4% migliore», senza cifre più prec
 - FTSE MIB nel 2023 (az-8-04, la trappola): «in rialzo del 28% a oltre 30mila punti» (We Wealth, 29 dicembre 2023); «aumento del 28%» (ANSA, 29 dicembre 2023, ripresa da La Voce di New York).
   https://www.we-wealth.com/news/borsa-italiana-il-bilancio-del-2023
   https://lavocedinewyork.com/ansa/2023/12/29/nel-2023-borsa-di-milano-28-capitalizzazione-a-761-miliardi/
+
+# Capitolo 2 · «Cosa fa e come guadagna?» (tutti i fatti controllati il 9 dicembre 2026)
+
+## `costco-tessere-2025` (lezione az-2-01)
+
+- Anno fiscale 2025 (52 settimane al 31 agosto 2025), in milioni di dollari: vendite nette 269.912, quote delle tessere 5.323, ricavi totali 275.235, costo della merce 239.886, risultato operativo 10.383, utile 8.099. Anno fiscale 2024: vendite 249.625, tessere 4.828, risultato operativo 9.285.
+  Costco, comunicato sui risultati del quarto trimestre e dell'anno fiscale 2025.
+  https://investor.costco.com/news/news-details/2025/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Operating-Results/default.aspx
+- Anno fiscale 2024: tessere per 4,8 miliardi su un risultato operativo di 9,3; «its membership fee revenue provided over half of this profit»; la merce è un'attività «low-margin»; rinnovi nel quarto trimestre, Stati Uniti e Canada, 92,9%.
+  The Motley Fool, 1 dicembre 2024.
+  https://www.fool.com/investing/2024/12/01/costco-sales-250-billion-fiscal-2024-member-fee
+- I conti della lezione: (269.912 − 239.886) / 269.912 = 11,1%, «circa l'11%»; 5.323 / 10.383 = 51%, «circa la metà»; 92,9%, «più di 9 soci su 10».
+
+## `ferrari-stellantis-2025` (lezione az-2-02)
+
+- Ferrari, esercizio 2025: consegne 13.640 (13.752 nel 2024); ricavi netti 7.146 milioni di euro (+7%); EBIT 2.110 milioni, margine 29,5% (28,3% nel 2024); utile netto 1.600 milioni. Risultati preliminari, non revisionati.
+  Ferrari, comunicato del 10 febbraio 2026.
+  https://cdn.ferrari.com/cms/network/media/pdf/2026_02_10%20-%20Ferrari%20FY%202025%20Risultati%20Comunicato%20Stampa.pdf
+- Stellantis, esercizio 2025: ricavi netti 153.508 milioni di euro (−2%); utile operativo rettificato −842 milioni, margine −0,5% (8.648 milioni e 5,5% nel 2024); perdita netta 22.332 milioni, «dovuta a 25,4 miliardi di euro di oneri straordinari»; spedizioni consolidate 5,484 milioni di veicoli. Dati non revisionati.
+  Stellantis, comunicato «Risultati dell'esercizio 2025».
+  https://www.stellantis.com/it/news/comunicati-stampa/2026/febbraio/risultati-dell-esercizio-2025
+- Seconde fonti: Teleborsa, 10 febbraio 2026 (Ferrari: ricavi 7.146 milioni, EBIT 2.110, margine 29,5%) e 26 febbraio 2026 (Stellantis: ricavi 153,5 miliardi, AOI −842 milioni e −0,5%, perdita 22,3 miliardi, oneri straordinari 25,4 miliardi, dividendo 2026 sospeso).
+  https://www.teleborsa.it/AMP/News/2026/02/10/ferrari-punta-a-7-5-miliardi-di-euro-di-ricavi-nel-2026-con-margini-in-leggera-crescita-101.html
+  https://www.teleborsa.it/AMP/News/2026/02/26/stellantis-nel-2025-perdita-di-22-3-miliardi-e-sospensione-del-dividendo-45.html
+- I conti della lezione: 153.508 / 7.146 = 21,5, «più di 21 volte»; 5.484.000 / 13.640 = 402, «400 auto per ogni Ferrari». Il margine di Ferrari è l'EBIT, quello di Stellantis l'utile operativo rettificato: la lezione dice che il secondo è calcolato senza gli oneri straordinari.
+
+## `lufthansa-2020` (lezione az-2-03)
+
+- «Revenue at the Lufthansa Group fell to 13.6 billion euros in 2020 (previous year: 36.4 billion euros)», −63%; «Adjusted EBIT of minus 5.5 billion euros (previous year: profit of 2.0 billion euros)»; utile netto −6,7 miliardi; 36,4 milioni di passeggeri, «25 percent of the previous year's figure»; «Despite rapid and extensive cost reductions»; costi del personale ridotti.
+  Lufthansa Group, comunicato del 4 marzo 2021.
+  https://investor-relations.lufthansagroup.com/en/news/financial-news/investor-relations-financial-news/date/2021/03/04/lufthansa-group-prepares-for-strong-demand-growth-in-2021-after-operating-loss-of-5-5-billion-euros.html
+- Ricavi −63% a 13,6 miliardi da 36,4; perdita operativa di 5,5 miliardi, contro 2,0 miliardi di utile nel 2019; perdita record di 6,7 miliardi.
+  The Jakarta Post (agenzie), 4 marzo 2021, «Lufthansa posts record annual loss, sees long recovery».
+  https://www.thejakartapost.com/news/2021/03/04/lufthansa-posts-record-annual-loss-sees-long-recovery-.html
+
+## `uber-2023` (lezione az-2-04)
+
+- 2023: «Income from its operations hit $1.1bn», il «first ever full-year operating profit», contro una perdita di 1,8 miliardi nel 2022; «years and billions worth of losses».
+  City A.M., 7 febbraio 2024.
+  https://www.cityam.com/uber-reports-first-ever-full-year-operating-profit-as-chief-hails-an-inflection-point/
+- «Uber posted its first full-year profit since going public in 2019»: utile di 1,89 miliardi di dollari su ricavi di 37,28 miliardi; «nearly 26 million daily trips».
+  CBS News San Francisco, febbraio 2024.
+  https://www.cbsnews.com/sanfrancisco/news/uber-first-annual-profit-as-public-company-inflection-point/
+- Nella lezione si usa il risultato operativo (1,1 miliardi), non l'utile netto (1,89), che comprende guadagni su partecipazioni.
+
+## `moviepass-2018` (lezione az-2-04: «il rovescio»)
+
+- 9,95 dollari al mese per vedere un film in sala ogni giorno; MoviePass «continued to pay the full ticket price to the theater»; consumava in media 21,7 milioni di dollari al mese.
+  Fortune, 9 maggio 2018.
+  https://fortune.com/2018/05/09/moviepass-sec-filing-dwindling-cash-on-hand/
+- Secondo trimestre 2018: la società che controlla MoviePass, Helios and Matheson, perde 126,6 milioni di dollari; stima di Quartz: «average loss of $34.92 per subscriber for the quarter»; 3,2 milioni di abbonati al 10 agosto.
+  Quartz, agosto 2018.
+  https://qz.com/1356702/moviepass-subscribers-lost-the-company-about-35-each-in-q2-2018
+
+## `stellantis-previsione-2024` (lezione az-2-05)
+
+- 30 settembre 2024: margine dell'utile operativo rettificato 2024 «tra il 5,5% e il 7,0%», contro il precedente «double digit»; flusso di cassa industriale tra −5 e −10 miliardi, contro «Positive»; motivi: scorte negli Stati Uniti da ridurre, oltre 200.000 consegne in meno alla rete nel secondo semestre, più incentivi, peggioramento del mercato mondiale e più concorrenza, anche cinese.
+  Teleborsa, 30 settembre 2024.
+  https://www.teleborsa.it/AMP/News/2024/09/30/stellantis-taglia-guidance-2024-su-margine-operativo-e-free-cash-flow-9.html
+- La stessa revisione: «between 5.5% and 7%», «down from its previous "double-digit" estimate».
+  ANSA, 30 settembre 2024.
+  https://ansa.it/english/news/2024/09/30/stellantis-revises-2024-financial-guidance_0df6b1bd-6be1-4ff4-a07a-d9e6d092c05e.html
+- Il titolo in giornata: «crolla del 14% a quota 12,522 euro» (AGI); «sta cedendo poco più del 14%» (Forbes Italia).
+  https://agi.it/economia/news/2024-09-30/stellantis-taglia-stime-crolla-in-borsa-costa-sta-accadendo-all-automotive-28054370
+  https://forbes.it/2024/09/30/stellantis-taglia-stime-per-il-2024-e-crolla-in-borsa
+- Il margine vero del 2024: 5,5% (comunicato «Risultati dell'esercizio 2025», tabella con il confronto 2024, sopra).
