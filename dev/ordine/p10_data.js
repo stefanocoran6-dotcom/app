@@ -306,6 +306,19 @@ const GLOSS_DEF = {
   consob: ['Consob', 'L\'autorità italiana che vigila su mercati, società quotate e intermediari: controlla che siano trasparenti e corretti. Non dice se un investimento conviene.'],
   stacco: ['Stacco del dividendo', 'Il giorno da cui chi compra un\'azione non riceve più il dividendo appena deciso. Quel giorno il prezzo parte più basso, più o meno dell\'importo.'],
   'record date': ['Record date', 'Il giorno in cui si fotografa chi è socio. Per il dividendo è di norma il giorno lavorativo dopo lo stacco; per votare in assemblea, il settimo giorno di Borsa prima.'],
+  // ---- azioni: è più forte delle altre? ----
+  'vantaggio competitivo': ['Vantaggio competitivo', 'Quello che permette a un\'azienda di guadagnare più dei concorrenti, per anni, perché loro non riescono a copiarlo in fretta: costi più bassi, un marchio, clienti legati, l\'effetto rete, brevetti.'],
+  'effetto rete': ['Effetto rete', 'Quando un prodotto vale di più per ognuno man mano che lo usano altre persone, come un social o un sistema di pagamento. Chi è già grande attira ancora di più.'],
+  differenziazione: ['Differenziazione', 'La strada di chi fa qualcosa che i clienti considerano diverso, per qualità, design, marchio o servizio, e lo fa pagare di più. L\'altra strada è avere costi più bassi.'],
+  rotazione: ['Rotazione delle attività', 'I ricavi divisi per le attività: quanti euro vende l\'azienda in un anno per ogni euro che possiede. Un supermercato ce l\'ha alta, un\'acciaieria bassa.'],
+  leva: ['Leva', 'Le attività divise per il patrimonio netto: quanto un\'azienda lavora anche con soldi non suoi, come i debiti. Più è alta, più il ROE sale negli anni buoni e scende in quelli cattivi.'],
+  // ---- azioni: in che campo gioca? ----
+  settori: ['Settori', 'I gruppi in cui si dividono le aziende quotate secondo quello che fanno. La classificazione più usata ne conta undici, dall\'energia all\'immobiliare.'],
+  'beni di consumo non essenziali': ['Beni di consumo non essenziali', 'Il settore delle cose che le famiglie comprano quando possono e rimandano quando non possono: auto, vestiti, viaggi, bici.'],
+  cicliche: ['Cicliche', 'Aziende le cui vendite seguono l\'economia: salgono quando va bene, scendono quando va male. Auto, case, viaggi, macchinari, banche.'],
+  difensive: ['Difensive', 'Aziende che vendono cose di cui si ha bisogno comunque, come cibo, farmaci, luce e acqua: nelle crisi le loro vendite tengono.'],
+  "barriere all'ingresso": ['Barriere all\'ingresso', 'Quello che impedisce a nuovi concorrenti di entrare in un settore: brevetti e licenze, grandezza, capitali, marchio, costi per cambiare fornitore.'],
+  concentrato: ['Concentrato', 'Un settore in cui poche aziende si dividono quasi tutto il mercato. Con pochi concorrenti la guerra dei prezzi è più rara.'],
   // ---- azioni: cosa fa e come guadagna? ----
   "modello d'impresa": ['Modello d\'impresa', 'Il modo in cui un\'azienda trasforma quello che fa in soldi: chi paga, per che cosa, quante volte, e quanto resta.'],
   'ricavi ricorrenti': ['Ricavi ricorrenti', 'Ricavi che tornano negli anni dagli stessi clienti, senza doverne trovare di nuovi: abbonamenti, ricambi, assistenza, capsule e cartucce.'],
@@ -405,6 +418,8 @@ const GLOSS_DEF = {
   nav: ['NAV', 'Il valore netto di quello che una società possiede: attività al valore di oggi meno debiti. In inglese net asset value.']
 };
 const GLOSS_ALIAS = { ordinarie: 'azioni ordinarie', azionista: 'socio', quotarsi: 'quotazione',
+  'vantaggi competitivi': 'vantaggio competitivo', 'rotazione delle attività': 'rotazione', 'leva finanziaria': 'leva',
+  settore: 'settori', ciclica: 'cicliche', difensiva: 'difensive', concentrazione: 'concentrato', 'barriera all\'ingresso': "barriere all'ingresso",
   'costo variabile': 'costi variabili', 'costo fisso': 'costi fissi', scenario: 'scenari', margini: 'margine', 'ricavo ricorrente': 'ricavi ricorrenti', pareggio: 'punto di pareggio',
   'total return': 'indice a rendimento totale', 'a pesi uguali': 'pesi uguali', 'indici di prezzo': 'indice di prezzo', benchmark: 'paragone', revisioni: 'revisione',
   straordinario: 'dividendo straordinario', 'in azioni': 'dividendo in azioni', riacquisti: 'riacquisto', 'riacquisto di azioni': 'riacquisto', 'acconto sul dividendo': 'acconto', deleghe: 'delega', resto: 'resti', 'azione gratuita': 'azioni gratuite',

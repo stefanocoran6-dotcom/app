@@ -626,3 +626,153 @@ La lezione dice «più della metà» e «il 4% migliore», senza cifre più prec
   https://agi.it/economia/news/2024-09-30/stellantis-taglia-stime-crolla-in-borsa-costa-sta-accadendo-all-automotive-28054370
   https://forbes.it/2024/09/30/stellantis-taglia-stime-per-il-2024-e-crolla-in-borsa
 - Il margine vero del 2024: 5,5% (comunicato «Risultati dell'esercizio 2025», tabella con il confronto 2024, sopra).
+
+# Capitolo 3 · «In che campo gioca?» (tutti i fatti controllati il 9 dicembre 2026)
+
+## `settori-2008` (lezione az-3-01)
+
+- 2008: l'S&P 500 «is down nearly 38.5%» dall'inizio dell'anno; finanza «a staggering 58% retreat», materiali −47,8%, tecnologia −44,2%, beni non essenziali −35,7%, beni di prima necessità «a comparatively benign 18.3%»; tutti i settori in calo a due cifre.
+  CNN Money, 31 dicembre 2008, «S&P 500: The lucky 25».
+  https://money.cnn.com/2008/12/31/markets/SP500_year_end/index.htm
+- I fondi di settore nel 2008: finanza oltre −55%, beni di prima necessità circa −15%, servizi pubblici −23%.
+  Seeking Alpha, «U.S. Sector Periodic Table of Returns 2001 to 2011».
+  https://seekingalpha.com/article/1034581-u-s-sector-periodic-table-of-returns-2001-to-2011
+- Nella lezione: «più di −55%» per la finanza, «tra −15% e −18%» per i beni di prima necessità (le due fonti); «circa» per materiali, tecnologia e beni non essenziali, che vengono da una fonte sola.
+- La classificazione dei settori: «The new GICS structure will consist of 11 Sectors, 25 Industry Groups, 74 Industries and 163 Sub-Industries» (S&P Dow Jones Indices e MSCI, 31 marzo 2022, in vigore dal 2023).
+  https://press.spglobal.com/2022-03-31-S-P-DOW-JONES-INDICES-AND-MSCI-ANNOUNCE-REVISIONS-TO-THE-GLOBAL-INDUSTRY-CLASSIFICATION-STANDARD-GICS-R-STRUCTURE-IN-2023?asPDF=1
+
+## `vanmoof-bici-2023` (lezione az-3-02)
+
+- VanMoof triplica le vendite nel 2020; un anno dopo raccoglie 128 milioni di dollari e si presenta come «the world's fastest-growing and most well-funded e-bike brand»; secondo Het Financieele Dagblad i costi di produzione e riparazione dei suoi pezzi brevettati superano i ricavi: «The more bicycles VanMoof sells, the greater the loss».
+  Dezeen, 19 luglio 2023.
+  https://www.dezeen.com/2023/07/19/vanmoof-bankrupcy-netherlands-news/amp/
+- «On 17 July 2023, the court of Amsterdam ... declared these entities bankrupt».
+  TechCrunch, 18 luglio 2023.
+  https://techcrunch.com/2023/07/18/vanmoof-goes-vanpoof-bankruptcy
+- Fallita in luglio; «repairs under warranty have bled the company of money».
+  NPR, 23 agosto 2023.
+  https://www.npr.org/2023/08/23/1195201692/vanmoof-ebikes-bankrupt-netherlands
+- Bloomberg, 18 luglio 2023: VanMoof «saw a surge in demand during Covid lockdowns».
+  https://www.bloomberg.com/news/articles/2023-07-18/dutch-e-bike-maker-vanmoof-goes-bankrupt-after-thriving-during-pandemic
+- Italia, dati ANCMA: 2020, «2.010.000 biciclette», +17% sul 2019, di cui 280.000 e-bike, +44% (Motorbox; anche Quotidiano Motori, «Bici da record nel 2020 con 2.010.000 pezzi venduti»). 2023: «un calo delle vendite del 23%», «appena oltre 1,3 milioni di unità»; e-bike 273.000, −19% (Affaritaliani; Motorionline).
+  https://www.motorbox.com/moto/magazine-moto/vivere-moto/mercato-bici-dati-ancma-2020-record-ebike
+  https://motori.quotidiano.net/news/bici-record-nel-2020-2-010-000-pezzi-venduti.htm
+  https://www.affaritaliani.it/motori/mercato-biciclette-in-italia-vendite-giu-del-23-nel-2023-908339.html
+  https://moto.motorionline.com/en/mercato-bici-ancma-il-2023-chiude-con-calo-del-23/
+- Il buono mobilità 2020: «fino a 500 euro», «fino al 60% della spesa», per gli acquisti dal 4 maggio 2020, per chi vive nei capoluoghi e nei comuni con più di 50.000 abitanti (Ministero delle infrastrutture e dei trasporti, 16 maggio 2020); «60% of the price, for up to EUR 500» (IEA).
+  https://www.mit.gov.it/comunicazione/news/sostenibilita-fino-500-euro-per-buono-mobilita
+  https://www.iea.org/policies/11499-green-mobility-bonus
+- I conti della lezione: 1,3 / 2,01 = 0,65, «un terzo in meno»; e-bike 273.000 contro 280.000, «calano meno».
+
+## `buffett-compagnie-aeree` (lezione az-3-03)
+
+- Lettera del 2007: le compagnie aeree crescono ma «require enormous invested capital and often provide little or no return on that capital»; un «bottomless pit»; «if a farsighted capitalist had been present at Kitty Hawk, he would have done his successors a huge favor by shooting Orville down».
+  The Motley Fool, 7 marzo 2008, «Buffett's Gruesome Grab Bag».
+  https://www.fool.com/investing/general/2008/03/07/buffetts-gruesome-grab-bag.aspx
+- Lo stesso giudizio, «bottomless pit»; Berkshire investe «more than $1.3 billion into the four largest U.S. carriers».
+  CNBC (Breakingviews), 15 novembre 2016.
+  https://www.cnbc.com/2016/11/15/breakingviews-warren-buffetts-love-for-moats-trumps-fear-of-flying.html
+- 2 maggio 2020: venduto tutto; «The world has changed for the airlines»; a dicembre 2019 le quote valevano «north of $4 billion dollars»: American 10%, Delta 9,2%, Southwest 10,1%, United 7,6%; nel 2020 le azioni −62,9%, −58,7%, −45,8%, −69,7%; l'investimento era stato rivelato nel 2016.
+  CNBC, 2 maggio 2020.
+  https://www.cnbc.com/2020/05/02/warren-buffett-says-berkshire-sold-its-entire-position-in-airlines-because-of-the-coronavirus.html
+- Seconda fonte sulla vendita: Fortune, 2 maggio 2020.
+  https://fortune.com/2020/05/02/warren-buffett-berkshire-airline-industry/
+
+## `ryanair-2025` (lezione az-3-03: «il rovescio» e l'esercizio)
+
+- Anno chiuso a marzo 2025: utile dopo le imposte 1,61 miliardi di euro (1,92 l'anno prima); «Traffic grew 9% to a record 200m»; «Ave. fare down 7%»; «Cost per pax flat as the cost gap widens over competitor EU airlines».
+  Ryanair, comunicato del 19 maggio 2025.
+  https://corporate.ryanair.com/news/ryanair-reports-pat-of-e1-61bn-despite-7-lower-fares-1st-eu-airline-to-carry-200m-guests-in-one-year/?market=en
+- Utile 1,61 miliardi, −16%; 200 milioni di passeggeri, +9%; biglietti in media il 7% più bassi; ricavi 13,95 miliardi.
+  The Irish Times, 19 maggio 2025.
+  https://www.irishtimes.com/business/2025/05/19/ryanair-blames-lower-air-fares-as-full-year-profits-fall-16-to-16bn
+- Il conto dell'esercizio: 1.610 / 200 = 8,05 € a passeggero.
+
+## `lipitor-2011` (lezione az-3-04: la trappola)
+
+- «sales of more than $100 billion since it was introduced in 1997»; il brevetto «expires on November 30».
+  Scientific American, 29 novembre 2011.
+  https://www.scientificamerican.com/article/generics-genesis-patent-expires/
+- Lipitor «got generic competition on Nov. 30, 2011»; nel terzo trimestre del 2012 le vendite «nosedived 87 percent in the U.S.»; Lipitor «once brought in as much as $13 billion a year».
+  CBS News (Associated Press), 1 novembre 2012.
+  https://www.cbsnews.com/news/pfizers-profit-falls-14-pct-on-generic-lipitor
+
+## `airbus-boeing-2024` (lezione az-3-04)
+
+- «the Airbus-Boeing duopoly»; la cinese COMAC ha più di 1.000 ordini per il C919, ma è «at least a decade or two» dall'essere un concorrente forte (Alton Aviation Consultancy).
+  Fortune (Associated Press), 6 maggio 2024; lo stesso testo su Britannica.
+  https://fortune.com/europe/2024/05/06/airbus-lead-boeing-biggest-rival-stumbles/
+  https://www.britannica.com/news/10916/8a7c361e379285c87c9a84638faf9302
+- Consegne 2024: Airbus 766, Boeing 348.
+  Airbus, comunicato di gennaio 2025; NBC News, gennaio 2025.
+  https://www.airbus.com/en/newsroom/press-releases/2025-01-airbus-reports-766-commercial-aircraft-deliveries-in-2024
+  https://www.nbcnews.com/business/business-news/boeing-delivered-30-airplanes-december-gap-airbus-widened-2024-rcna187615
+
+## `boeing-perdite-2024` (lezione az-3-04: «il rovescio»)
+
+- 2024: perdita di 11,8 miliardi di dollari; perdite totali dal 2019, con il blocco del 737 Max, «to $36 billion»; cause: il blocco, la pandemia, problemi di qualità, mancanza di personale, forniture, lo sciopero dei macchinisti.
+  FlightGlobal, gennaio 2025.
+  https://flightglobal.com/airframers/boeings-2024-results-bring-six-year-losses-to-36bn-as-ceo-eyes-streamlining-of-portfolio/161549.article
+- 2024: perdita netta di 11,8 miliardi, seconda solo al 2020 (11,9); il blocco del 737 Max dopo due incidenti mortali; nel 2024 un pannello staccato in volo, i controlli, uno sciopero di sei settimane.
+  The Irish Times, 28 gennaio 2025.
+  https://www.irishtimes.com/business/2025/01/28/boeing-reports-second-biggest-annual-loss-after-tough-2024
+- Nella lezione: «circa 36 miliardi», cifra di una fonte sola (FlightGlobal); 11,8 miliardi, due fonti.
+
+# Capitolo 4 · «È più forte delle altre?» (tutti i fatti controllati il 9 dicembre 2026)
+
+## `google-apple-2022` (lezione az-4-01)
+
+- Nel 2022 Google ha pagato ad Apple 20 miliardi di dollari per essere il motore di ricerca predefinito di Safari; la cifra viene da documenti del processo antitrust del Dipartimento della Giustizia americano contro Google.
+  Bloomberg, 1° maggio 2024, «Google's Payments to Apple Reached $20 Billion in 2022, Antitrust Court Documents Show».
+  https://www.bloomberg.com/news/articles/2024-05-01/google-s-payments-to-apple-reached-20-billion-in-2022-cue-says
+- La stessa cifra, e la quota del 36% dei ricavi delle ricerche fatte da Safari che Google dà ad Apple.
+  MacRumors, 1° maggio 2024, «Google Paid Apple $20 Billion in 2022 to Be Default Safari Search Engine».
+  https://www.macrumors.com/2024/05/01/google-default-search-engine-safari-20-billion/
+- Nella lezione: l'esercizio che divide 20 per il 36% è un'ipotesi dichiarata («Supponi che i 20 miliardi del 2022 siano tutti quella quota»), non un dato dei documenti. La lezione non dice perché Apple abbia scelto Google.
+
+## `hermes-kering-2025` (lezione az-4-02; i laboratori di Hermès in az-4-04)
+
+- Hermès 2025: ricavi oltre 16 miliardi di euro, +8,9% a cambi costanti (+5,5% a cambi correnti); risultato operativo ricorrente 6,6 miliardi, il 41% dei ricavi.
+  Il Sole 24 Ore English, 12 febbraio 2026.
+  https://en.ilsole24ore.com/art/hermes-runs-stock-market-results-2025-exceed-market-estimates-AIRJnxNB
+  Fashionbi, «Hermès 2025 Revenue Grew 9% as Operating Margin Rose to 41%».
+  https://www.fashionbi.com/insights/hermes-2025-revenue-grew-9-as-operating-margin-rose-to-41
+- Kering 2025: ricavi 14,7 miliardi di euro (−13%); risultato operativo ricorrente 1,6 miliardi, l'11,1% dei ricavi, contro il 14,5% del 2024; Gucci 6 miliardi, −22%.
+  Comunicato di Kering, 10 febbraio 2026.
+  https://www.nasdaq.com/press-release/kering-2025-results-sequential-improvement-unlocking-next-phase-sustainable
+  Il Sole 24 Ore English, 10 febbraio 2026.
+  https://en.ilsole24ore.com/art/kering-beats-market-estimates-and-runs-stock-market-AIheUNLB
+- I laboratori: il 26 settembre 2025 Hermès inaugura «sa 24ème maroquinerie», a L'Isle-d'Espagnac (Charente), vicino ad Angoulême, e lavora ad altri tre progetti: Loupes (Gironde), Charleville-Mézières (Ardennes), Colombelles (Calvados).
+  Tradingsat (Cercle Finance), 26 settembre 2025.
+  https://www.tradingsat.com/hermes-intl-FR0000052292/actualites/hermes-intl-hermes-inaugure-une-24eme-maroquinerie-non-loin-d-angouleme-1147230.html
+  FashionUnited, 26 settembre 2025, «New Hermès workshop in France to produce Kelly and Birkin bags».
+  https://fashionunited.uk/news/business/new-hermes-workshop-in-france-to-produce-kelly-and-birkin-bags/2025092684126
+- Borse fatte a mano e vendute meno di quanto si potrebbe: «A Birkin bag isn't produced on an assembly line», «one of the most difficult to mass-produce without altering the way it is made», «the tension between demand and capacity»; titolo: «The Maison That Grows by Selling Less Than It Could».
+  Modaes, «Hermès and the Luxury of Saying No», 2026.
+  https://www.modaes.com/global/companies/hermes-and-the-luxury-of-saying-no-the-maison-that-grows-by-selling-less-than-it-could
+- Nella lezione non ci sono l'anno di apertura dei tre nuovi laboratori (una sola fonte dà il 2028 per Colombelles) né il numero di persone assunte (non trovato in due fonti).
+
+## `apple-roe-2025` (lezione az-4-03)
+
+- Anno fiscale chiuso il 27 settembre 2025: utile netto 112.010 milioni di dollari; patrimonio netto 73.733 milioni al 27 settembre 2025 e 56.950 milioni al 28 settembre 2024.
+  Comunicato di Apple, 30 ottobre 2025.
+  https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/
+- Riacquisti autorizzati: 100 miliardi nel 2018, 75 nel 2019, 50 nel 2020, 90 nel 2021, nel 2022 e nel 2023; 110 nel 2024, «the largest in U.S. company history».
+  Fast Company, 3 maggio 2024.
+  https://www.fastcompany.com/91118042/apple-stock-share-buyback-largest-us-history-meaning
+  Bloomberg, 2 maggio 2024, «Apple's $110 Billion Stock Buyback Plan Is Largest in US History».
+  https://www.bloomberg.com/news/articles/2024-05-02/apple-s-110-billion-stock-buyback-plan-is-largest-in-us-history
+- 2025: un nuovo programma di riacquisti fino a 100 miliardi.
+  Comunicato di Apple, 1° maggio 2025.
+  https://www.apple.com/newsroom/2025/05/apple-reports-second-quarter-results/
+- Nella lezione: 112,0 / 73,7 = 152%; «più di 700 miliardi» è la somma 100 + 75 + 50 + 90 × 3 + 110 + 100 = 705.
+
+## `nokia-2013` (lezione az-4-04)
+
+- 1998, «Nokia becomes the world leader in the mobile phone market»; 2007, «Apple launches the iPhone»; 2011, l'accordo con Microsoft e «Nokia is overtaken by Samsung and Apple in the smartphone sector»; 2013, «Microsoft buys Nokia's handset business for €5.44 billion».
+  The Irish Times, «Nokia timeline», 2013.
+  https://www.irishtimes.com/business/technology/nokia-timeline-1.1514981
+- «Nokia, which had 40 percent of the handset market in 2007, now has just 15 percent, and only 3 percent in smartphones»; il ramo dei telefoni venduto «for 5.44 billion euros», con un accordo per una licenza di dieci anni sui brevetti di Nokia (senza la licenza, il ramo «would have been worth about 3.7 billion euros»); le azioni, dal «2000 peak of 65 euros» al «decade-low of 1.33 euros» del 2012; nel 2011 Windows Phone di Microsoft «rather than Nokia's own software»; il vantaggio di Apple e Samsung negli smartphone.
+  Reuters, ripreso da Voice of America, 3 settembre 2013.
+  https://www.voanews.com/a/reu-microsoft-swallows-nokia-handset-business-for-7-point-2-billion-dollars/1742333.html
+- Nella lezione: 1,33 / 65 = −98%; «da quasi dieci anni» sono gli anni dal 1998 al 2007.

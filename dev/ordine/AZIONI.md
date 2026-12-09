@@ -2,7 +2,7 @@
 
 Tutto quello che serve per scrivere un capitolo nuovo senza perdere il filo.
 
-- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 2: `azioni_c2a.py`, `azioni_c2b.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`. Capitolo 7: `azioni_c7a.py`, `azioni_c7b.py`, `azioni_c7c.py`. Capitolo 8: `azioni_c8a.py`, `azioni_c8b.py`.
+- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 2: `azioni_c2a.py`, `azioni_c2b.py`. Capitolo 3: `azioni_c3a.py`, `azioni_c3b.py`. Capitolo 4: `azioni_c4a.py`, `azioni_c4b.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`. Capitolo 7: `azioni_c7a.py`, `azioni_c7b.py`, `azioni_c7c.py`. Capitolo 8: `azioni_c8a.py`, `azioni_c8b.py`.
 - I numeri della storia, con i controlli: `azioni_dati.py`.
 - Il montaggio: `azioni_src.py`. Gli attrezzi comuni (pagine, disegni, passi da fare, controlli): `lezioni_lib.py`.
 
@@ -33,6 +33,8 @@ Non si copiano né si traducono testi, esempi o domande di altri (manuali, dispe
 - **Nora** con 3.000 € compra 250 azioni: lo 0,00125% di Velonda. La sua parte di utile è 187,50 €, il suo dividendo 112,50 €.
 - Velonda vende soprattutto in Europa e compra motori e batterie in Asia. Ha solo azioni ordinarie.
 - **Come guadagna Velonda** (dal capitolo 2): vende ai negozi di bici e, sempre di più, online. 80.000 bici l'anno a 3.000 € in media (240 milioni), con 2.100 € di pezzi e montaggio a bici: restano 900 €, il 30%. Batterie, ricambi e riparazioni fanno 60 milioni e costano il 20%: restano 48. Margine di contribuzione 120 milioni, il 40%. Costi fissi 96 milioni: 54 di persone, 20 di fabbrica e uffici, 16 di pubblicità e negozi, 6 di ammortamenti. Leva operativa 5; punto di pareggio a 240 milioni di ricavi. Gli anni «magro» e «ottimo» del capitolo 1 (risultato operativo 6 e 48) sono vendite −15% e +20%.
+- **Il settore di Velonda** (dal capitolo 3): beni di consumo non essenziali; è ciclica, ma ricambi e riparazioni si comportano quasi da difensivi. Compra motori e batterie in Asia da pochi fornitori: è la forza che la minaccia di più. Le barriere sono medie sulle bici, alte sui ricambi.
+- **Il vantaggio di Velonda e le attività** (dal capitolo 4): sulle bici nuove Velonda è «nel mezzo», né la più economica né la più desiderata; il suo vantaggio vero sono i ricambi. Attività: Velonda 250 milioni (120 dei soci, 80 di debiti finanziari, 50 di fornitori e altri), Pedalta 80, Nordciclo 600. Rotazione 1,2 · 1,5 · 0,875; leva 2,08 · 1,78 · 2; ROE 12,5% · 20% · 7%.
 - Il capitolo 5 finisce così: per Nora 12 € è un prezzo onesto ma pieno, senza margine di sicurezza; le va bene. Il capitolo 6 riparte da «come la compro?».
 - **Il capitolo 6 finisce così**: Nora compra le sue 250 azioni con un ordine con limite a 12,10 €, valido un giorno, a mattina avviata. Spende 3.012 € più 5 € di commissione: in tutto 17 € di costi, lo 0,57%. Due giorni lavorativi dopo è socia di Velonda. Il capitolo 7 riparte da «cosa mi spetta da socio?».
 - **Il capitolo 7** non ha una scena finale: Nora è socia, e il capitolo spiega che cosa le spetta (dividendo, riacquisti, frazionamenti, aumenti di capitale, voto). Il capitolo 8 riparte da «come misuro com'è andata?».
@@ -168,6 +170,44 @@ Ipotesi del capitolo, che non sono fatti della storia: la bici da corsa di Pedal
 
 Che cosa è italiano, da segnalare quando si tradurrà: niente di normativo; Stellantis e Ferrari sono esempi vicini a chi legge in italiano.
 
+## Il capitolo 3, lezione per lezione
+
+«In che campo gioca?»: 4 lezioni in 2 parti, 39 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontata l'unità «Leggere un'azienda» delle Basi.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-3-01` Cicliche e difensive | In una crisi, tutte le azioni scendono allo stesso modo | 2008: S&P 500 −38%, finanza più di −55%, beni di prima necessità tra −15% e −18% |
+| `az-3-02` Il settore che cresce | Un settore che cresce fa ricchi i suoi soci | VanMoof: vendite triplicate nel 2020, 128 milioni raccolti, fallita il 17 luglio 2023; in Italia le bici vendute da 2 milioni (2020) a 1,3 (2023) |
+| `az-3-03` Le cinque forze | Se il prodotto piace a tutti, l'azienda guadagna | Buffett e le compagnie aeree: la lettera del 2007, le azioni comprate nel 2016 e vendute tutte il 2 maggio 2020; Ryanair, 1,61 miliardi con biglietti più bassi |
+| `az-3-04` Chi può entrare | Se un'azienda guadagna tanto, continuerà a guadagnare tanto | Lipitor, brevetto scaduto il 30 novembre 2011: −87% negli Stati Uniti; il duopolio Airbus-Boeing; Boeing, circa 36 miliardi persi dal 2019 al 2024 |
+
+Parti: 1 «Il campo da gioco» (01-02), 2 «Chi vince, e chi può entrare» (03-04).
+
+Gli argomenti della mappa «cosa muove un settore» (economia, tecnologia, persone, regole) stanno in `az-3-02`, con il buono mobilità del 2020 come esempio di regola.
+
+Ipotesi del capitolo, che non sono fatti della storia: l'azienda ciclica con leva 4, il paese con 2,4 milioni di bici preparate e 1,8 vendute, i monopattini al 30% l'anno, le due aziende con il 12% di margine, il prodotto da 50 € dopo il brevetto, il settore a tre aziende, il farmaco con il brevetto che scade tra tre anni.
+
+Che cosa è italiano, da segnalare quando si tradurrà: il buono mobilità del 2020 e i dati ANCMA sulle bici vendute in Italia (az-3-02).
+
+## Il capitolo 4, lezione per lezione
+
+«È più forte delle altre?»: 4 lezioni in 2 parti, 39 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontata l'unità «Leggere un'azienda» delle Basi.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-4-01` Che cos'è un vantaggio | Un'azienda forte è quella che ha il prodotto migliore | Google ha pagato ad Apple 20 miliardi di dollari nel 2022 per essere il motore già impostato in Safari, il 36% dei ricavi di quelle ricerche |
+| `az-4-02` Costare meno, o valere di più | Per vincere bisogna costare meno degli altri | 2025: Hermès con il 41% di margine operativo, Kering con l'11,1% (14,5% nel 2024), Gucci −22% |
+| `az-4-03` Il vantaggio nei conti | Se un'azienda ha un ROE più alto, è più brava | Apple 2025: ROE del 152% (112,0 su 73,7 miliardi), con più di 700 miliardi di riacquisti autorizzati dal 2018 |
+| `az-4-04` Quanto dura un vantaggio | Un vantaggio, una volta conquistato, dura per sempre | Nokia: 40% dei telefoni nel 2007, ramo dei telefoni venduto a Microsoft nel 2013 per 5,44 miliardi di euro; Hermès e il suo 24° laboratorio |
+
+Parti: 1 «Da dove viene la forza» (01-02), 2 «Nei conti, e nel tempo» (03-04).
+
+Gli argomenti della mappa: vantaggio competitivo (az-4-01), costi bassi o differenziazione (az-4-02), confronto di margini e ROE con i concorrenti (az-4-03), quanto dura un vantaggio (az-4-04).
+
+Ipotesi del capitolo, che non sono fatti della storia: le attività di Velonda, Pedalta e Nordciclo; il telaio di Pedalta più leggero del 20%; le bici «Costi bassi» e «Diversa»; Velonda che prende 60 milioni in prestito per ricomprare azioni; le due aziende con lo stesso ROE del 20%; l'azienda al 30% che i concorrenti copiano. Nell'esercizio di az-4-01 i 20 miliardi sono trattati, per ipotesi dichiarata, come tutta la quota del 36%.
+
+Che cosa è italiano, da segnalare quando si tradurrà: niente; le cifre sono in euro (Hermès, Kering, Nokia) e in dollari (Google, Apple), come nelle fonti.
+
 ## Il capitolo 6, lezione per lezione
 
 «Come la compro?»: 8 lezioni in 3 parti, 73 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontata l'unità «Gli strumenti» delle Basi.
@@ -239,7 +279,7 @@ Da aggiornare a data fissa: i pesi dell'MSCI World sono quelli di fine novembre 
 
 ## Aggiungere un capitolo
 
-1. Un file per parte (`azioni_c3a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C3 = dict(id='az-c3', name=<la domanda, uguale a quella della mappa>, num=3, pre=[...], parts=[dict(sid='az-3-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-3-01` …) non cambiano mai più: i progressi sono legati a quelle.
+1. Un file per parte (`azioni_c9a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C9 = dict(id='az-c9', name=<la domanda, uguale a quella della mappa>, num=9, pre=[...], parts=[dict(sid='az-9-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-9-01` …) non cambiano mai più: i progressi sono legati a quelle.
 2. I numeri nuovi della storia in `azioni_dati.py`, con il loro controllo.
 3. Se servono leve nuove: il conto in `LEVERS` (`p35_steps.js`) e i nomi dei cursori e dei risultati in `LEVE` (in fondo ad `azioni_src.py`).
 4. Se c'è un laboratorio: gli stampi in `p44_motore.js` con `lab: '<nome>'`, in italiano e in inglese, e il secondo conto in `dev/giochi/ricalcola.py`.

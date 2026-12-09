@@ -268,6 +268,44 @@ assert CF / 0.4 == 240 and round(1 - 240 / 300, 6) == 0.2 and 12_000_000 / (50 -
 # 2-05 · la prima previsione
 assert [ro(r) for r in (270, 315, 345)] == [12, 30, 42] and 30 / 24 == 1.25 and round(300 * 0.1 * 0.4, 6) == 12
 
+# =====================================================================================================
+# CAPITOLO 3 · IN CHE CAMPO GIOCA?  Settori, cicliche e difensive, la vita di un settore, le cinque forze, le barriere
+# Ipotesi di scuola: l'azienda ciclica con leva 4, il paese con 2,4 milioni di bici preparate, il prodotto da 50 € dopo il brevetto,
+# il settore a tre aziende, il farmaco che perde il brevetto tra tre anni. Velonda compra i motori da pochi fornitori asiatici.
+# =====================================================================================================
+assert 20 * 4 == 80 and 3 * 4 == 12 and 20 * 5 == 100                                       # la leva nelle crisi; Velonda con vendite −20%
+assert round(2.4 - 1.8, 6) == 0.6 and round(1.20 * 0.85, 6) == 1.02                          # i magazzini pieni; il settore che cresce con i prezzi che scendono
+assert round((1.3 / 2.01 - 1) * 100) == -35 and round((273 / 280 - 1) * 100, 1) == -2.5       # Italia, bici vendute: 2023 contro 2020
+assert round(1610 / 200, 2) == 8.05 and 8.05 < 9                                              # Ryanair: utile per passeggero
+assert (35 - 20) / (50 - 20) - 1 == -0.5 and round(1 - 35 / 50, 6) == 0.3                     # il brevetto scaduto: prezzo −30%, guadagno a pezzo −50%
+assert round(766 / 348, 1) == 2.2                                                             # Airbus contro Boeing, consegne 2024
+
+# =====================================================================================================
+# CAPITOLO 4 · È PIÙ FORTE DELLE ALTRE?  Vantaggio competitivo, costi bassi o differenziazione, il ROE in tre pezzi, quanto dura un vantaggio
+# Ipotesi di scuola: le attività di Velonda (250), Pedalta (80) e Nordciclo (600); il telaio di Pedalta; Velonda che prende 60 milioni
+# in prestito per ricomprare azioni; le due aziende con lo stesso ROE; l'azienda al 30% che i concorrenti copiano.
+# =====================================================================================================
+ATT = dict(velonda=250, pedalta=80, nordciclo=600)                                            # le attività, in milioni
+for k, att in ATT.items():                                                                    # ROE = margine netto x rotazione x leva
+    a = AZ[k]
+    assert vicino((a['U'] / a['R']) * (a['R'] / att) * (att / a['PN']), a['U'] / a['PN']), k
+assert [round(AZ[k]['R'] / ATT[k], 3) for k in ('velonda', 'pedalta', 'nordciclo')] == [1.2, 1.5, 0.875]     # rotazione
+assert [round(ATT[k] / AZ[k]['PN'], 2) for k in ('velonda', 'pedalta', 'nordciclo')] == [2.08, 1.78, 2.0]    # leva
+assert ATT['velonda'] - AZ['velonda']['PN'] - AZ['velonda']['D'] == 50                        # 120 dei soci, 80 delle banche, 50 di fornitori e altri
+# 4-01 · i documenti del processo: 20 miliardi = 36% dei ricavi da Safari (ipotesi dichiarata nell'esercizio)
+assert round(20 / 0.36, 1) == 55.6 and round(20 / 0.36 - 20, 1) == 35.6
+# 4-02 · due strade; il 10% in meno su pezzi e montaggio
+assert (3000 - 2100, 3000 - 1800, 4000 - 2400) == (900, 1200, 1600)
+assert round(2100 * 0.9) == 1890 and 3000 - 1890 == 1110 and round(1110 / 900 - 1, 2) == 0.23
+# 4-03 · Apple: 112,0 su 73,7; riacquisti autorizzati dal 2018 al 2025
+assert round(112.010 / 73.733 * 100) == 152 and 100 + 75 + 50 + 90 * 3 + 110 + 100 == 705
+# il rovescio: 60 milioni di debiti in più al 5% = 3 di interessi; utile (24 - 4 - 3) x 0,75 = 12,75; patrimonio 60; nell'anno magro 6 < 7
+assert vicino(0.05 * 60, 3) and vicino((AZ['velonda']['EBIT'] - AZ['velonda']['INT'] - 3) * 0.75, 12.75) and vicino(12.75 / 60, 0.2125)
+assert 6 < AZ['velonda']['INT'] + 3
+assert vicino(0.06 * 1.5 * 2, 0.18) and vicino(0.06 * 1.5, 0.09) and vicino(0.20 * 1 * 1, 0.04 * 1 * 5)   # l'esercizio e le due aziende al 20%
+# 4-04 · la distanza dai concorrenti che si dimezza ogni anno; Nokia da 65 a 1,33 euro
+assert 10 + 20 / 2 ** 3 == 12.5 and round((1 - 1.33 / 65) * 100) == 98
+
 # la scheda di Velonda: in ogni pagina si mettono in evidenza le voci che servono lì
 RIGHE = [("Prezzo di un'azione", '12 €'), ('Numero di azioni', '20 milioni'), ('Ricavi', '300 milioni'), ('Risultato operativo', '24 milioni'), ('Utile netto', '15 milioni'),
          ('Patrimonio netto', '120 milioni'), ('Debiti finanziari', '80 milioni'), ('Cassa', '20 milioni')]

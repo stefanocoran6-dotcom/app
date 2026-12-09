@@ -1,7 +1,7 @@
 # Contenuti della materia "Azioni". Scrive azioni.json, che build.sh inserisce in ordine.js come AZIONI_UNITS.
 # Ogni capitolo è una domanda che si fa Nora, che vuole investire in Velonda (azienda inventata): la storia, i numeri e le regole di scrittura stanno in AZIONI.md.
 # I testi sono scritti da zero. Gli argomenti sono quelli di ogni manuale di valutazione; esempi, numeri, ordine e parole sono nostri.
-# Un capitolo è diviso in parti, e ogni parte ha il suo file: azioni_c1a.py ... azioni_c1c.py, azioni_c2a.py e azioni_c2b.py, azioni_c5a.py ... azioni_c5f.py, azioni_c6a.py ... azioni_c6c.py, azioni_c7a.py ... azioni_c7c.py, azioni_c8a.py e azioni_c8b.py. I numeri della storia e i loro controlli sono in azioni_dati.py.
+# Un capitolo è diviso in parti, e ogni parte ha il suo file: azioni_c1a.py ... azioni_c1c.py, azioni_c2a.py e azioni_c2b.py, azioni_c3a.py e azioni_c3b.py, azioni_c4a.py e azioni_c4b.py, azioni_c5a.py ... azioni_c5f.py, azioni_c6a.py ... azioni_c6c.py, azioni_c7a.py ... azioni_c7c.py, azioni_c8a.py e azioni_c8b.py. I numeri della storia e i loro controlli sono in azioni_dati.py.
 # Uso: python3 dev/ordine/azioni_src.py   (lo lancia build.sh)
 import json, os
 from lezioni_lib import controlla, bilancia, nb
@@ -9,6 +9,8 @@ import azioni_dati   # all'import controlla che tutti i numeri della storia torn
 import azioni_c5a as A, azioni_c5b as B, azioni_c5c as C, azioni_c5d as D, azioni_c5e as E, azioni_c5f as F
 import azioni_c1a as A1, azioni_c1b as B1, azioni_c1c as C1c
 import azioni_c2a as A2, azioni_c2b as B2
+import azioni_c3a as A3, azioni_c3b as B3
+import azioni_c4a as A4, azioni_c4b as B4
 import azioni_c6a as A6, azioni_c6b as B6, azioni_c6c as C6c
 import azioni_c7a as A7, azioni_c7b as B7, azioni_c7c as C7c
 import azioni_c8a as A8, azioni_c8b as B8
@@ -49,6 +51,26 @@ C2 = dict(id='az-c2', name='Cosa fa e come guadagna?', num=2,
     dict(sid='az-2-p2', name='Vendere di più, o di meno', lessons=B2.LEZIONI)])
 
 # =====================================================================================================
+# CAPITOLO 3 · IN CHE CAMPO GIOCA?  (4 lezioni in 2 parti, tutte allo standard di dev/SCRITTURA.md; nessun laboratorio)
+# Le chiavi (az-3-01 ... az-3-04) non cambiano più.
+# =====================================================================================================
+C3 = dict(id='az-c3', name='In che campo gioca?', num=3,
+  pre=[dict(course='basi', unit='basi-u5', name="Leggere un'azienda")],
+  parts=[
+    dict(sid='az-3-p1', name='Il campo da gioco', lessons=A3.LEZIONI),
+    dict(sid='az-3-p2', name='Chi vince, e chi può entrare', lessons=B3.LEZIONI)])
+
+# =====================================================================================================
+# CAPITOLO 4 · È PIÙ FORTE DELLE ALTRE?  (4 lezioni in 2 parti, tutte allo standard di dev/SCRITTURA.md; nessun laboratorio)
+# Le chiavi (az-4-01 ... az-4-04) non cambiano più.
+# =====================================================================================================
+C4 = dict(id='az-c4', name='È più forte delle altre?', num=4,
+  pre=[dict(course='basi', unit='basi-u5', name="Leggere un'azienda")],
+  parts=[
+    dict(sid='az-4-p1', name='Da dove viene la forza', lessons=A4.LEZIONI),
+    dict(sid='az-4-p2', name='Nei conti, e nel tempo', lessons=B4.LEZIONI)])
+
+# =====================================================================================================
 # CAPITOLO 6 · COME LA COMPRO?  (8 lezioni in 3 parti, tutte allo standard di dev/SCRITTURA.md; nessun laboratorio)
 # Le chiavi (az-6-01 ... az-6-08) non cambiano più.
 # =====================================================================================================
@@ -82,7 +104,7 @@ C8 = dict(id='az-c8', name="Come misuro com'è andata?", num=8,
 
 # Ogni capitolo distribuisce le sue risposte giuste tra A, B e C per conto suo, con il suo seme: aggiungere un capitolo non sposta le risposte degli altri.
 # Nel file i capitoli stanno in ordine di numero: è l'ordine in cui l'app li propone.
-CAPITOLI = [(C5, 'finlearn'), (C1, 'finlearn-az-c1'), (C2, 'finlearn-az-c2'), (C6, 'finlearn-az-c6'), (C7, 'finlearn-az-c7'), (C8, 'finlearn-az-c8')]
+CAPITOLI = [(C5, 'finlearn'), (C1, 'finlearn-az-c1'), (C2, 'finlearn-az-c2'), (C3, 'finlearn-az-c3'), (C4, 'finlearn-az-c4'), (C6, 'finlearn-az-c6'), (C7, 'finlearn-az-c7'), (C8, 'finlearn-az-c8')]
 UNITS = sorted([c for c, _ in CAPITOLI], key=lambda c: c['num'])
 # cursori e risultati dei modelli delle leve (il conto è in LEVERS, dentro p35_steps.js)
 LEVE = dict(pecresc=(('g', 'anni'), ('g', 'anni', 'pe10')), leva=(('D',), ('D', 'pe10')), unanno=(('p1', 'rr'), ('Vc', 'rr')),
@@ -95,6 +117,10 @@ assert [l['key'] for p in C1['parts'] for l in p['lessons']] == ['az-1-%02d' % k
 assert all(l.get('idea') for p in C1['parts'] for l in p['lessons']), 'il capitolo 1 è tutto allo standard nuovo'
 assert [l['key'] for p in C2['parts'] for l in p['lessons']] == ['az-2-%02d' % k for k in range(1, 6)], 'le chiavi devono essere az-2-01 ... az-2-05, in ordine'
 assert all(l.get('idea') for p in C2['parts'] for l in p['lessons']), 'il capitolo 2 è tutto allo standard nuovo'
+assert [l['key'] for p in C3['parts'] for l in p['lessons']] == ['az-3-%02d' % k for k in range(1, 5)], 'le chiavi devono essere az-3-01 ... az-3-04, in ordine'
+assert all(l.get('idea') for p in C3['parts'] for l in p['lessons']), 'il capitolo 3 è tutto allo standard nuovo'
+assert [l['key'] for p in C4['parts'] for l in p['lessons']] == ['az-4-%02d' % k for k in range(1, 5)], 'le chiavi devono essere az-4-01 ... az-4-04, in ordine'
+assert all(l.get('idea') for p in C4['parts'] for l in p['lessons']), 'il capitolo 4 è tutto allo standard nuovo'
 assert [l['key'] for p in C6['parts'] for l in p['lessons']] == ['az-6-%02d' % k for k in range(1, 9)], 'le chiavi devono essere az-6-01 ... az-6-08, in ordine'
 assert all(l.get('idea') for p in C6['parts'] for l in p['lessons']), 'il capitolo 6 è tutto allo standard nuovo'
 assert [l['key'] for p in C7['parts'] for l in p['lessons']] == ['az-7-%02d' % k for k in range(1, 7)], 'le chiavi devono essere az-7-01 ... az-7-06, in ordine'
