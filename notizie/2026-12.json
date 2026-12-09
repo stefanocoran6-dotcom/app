@@ -3,6 +3,181 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-09-germania-produzione",
+   "cat": "Europa",
+   "nastro": "Germania, produzione industriale −2,8%",
+   "titolo": "Germania, a ottobre le fabbriche producono il 2,8% in meno",
+   "evid": "il 2,8% in meno",
+   "sommario": "Martedì 8 dicembre l'ufficio statistico tedesco ha comunicato che a ottobre la produzione industriale della Germania è calata del 2,8% rispetto a settembre. Gli analisti si aspettavano un calo molto più piccolo. Pesa soprattutto l'industria dell'auto.",
+   "numero": "−2,8%",
+   "nota": "attese −0,1%",
+   "didascalia": "La variazione della produzione industriale tedesca a ottobre 2026 rispetto a settembre, secondo l'ufficio statistico federale Destatis",
+   "breve": [
+    "A ottobre la produzione industriale tedesca è scesa del 2,8% rispetto a settembre e del 2,4% rispetto a ottobre 2025. Gli analisti sentiti dall'agenzia Reuters si aspettavano un calo dello 0,1%.",
+    "La produzione di auto è crollata del 12,3% in un mese, dopo essere salita del 16,6% a settembre.",
+    "Il giorno prima lo stesso ufficio aveva comunicato che a ottobre anche i nuovi ordini ricevuti dalle fabbriche erano scesi del 3,1%."
+   ],
+   "corpo": [
+    {
+     "h": "Il dato",
+     "p": [
+      "Martedì 8 dicembre Destatis, l'ufficio statistico federale della Germania, ha pubblicato la prima stima della produzione industriale di ottobre. La produzione industriale misura quanto producono le fabbriche, le centrali che producono energia e i cantieri delle costruzioni.",
+      "A ottobre è scesa del 2,8% rispetto a settembre. Il dato tiene conto delle stagioni e del numero di giorni lavorativi, così due mesi diversi si possono confrontare. Rispetto a ottobre 2025 il calo è del 2,4%. Gli analisti interpellati dall'agenzia Reuters si aspettavano un calo di appena lo 0,1%.",
+      "Destatis ha anche rivisto il numero di settembre: la crescita di quel mese è stata dell'1,2%, più dello 0,7% indicato all'inizio."
+     ]
+    },
+    {
+     "h": "Dove si è prodotto meno",
+     "p": [
+      "Il calo più forte riguarda l'industria dell'auto: −12,3% in un mese. A settembre però era salita del 16,6%, quindi una parte del calo di ottobre cancella un rialzo molto forte.",
+      "Sono scese anche la produzione di energia, del 5,3%, e le costruzioni, dell'1,2%. Tra i prodotti delle fabbriche, i macchinari e gli altri beni che servono alle imprese per lavorare sono calati del 4,4%, i beni per le famiglie del 3,1%, i materiali e i pezzi da usare in altre produzioni dell'1,0%."
+     ]
+    },
+    {
+     "h": "Uno sguardo più lungo",
+     "p": [
+      "Destatis confronta anche periodi di tre mesi: da agosto a ottobre la produzione è stata dello 0,1% più bassa rispetto ai tre mesi precedenti. Nello stesso periodo le industrie che consumano molta energia hanno prodotto il 2,3% in meno.",
+      "Lunedì 7 dicembre Destatis aveva già comunicato che a ottobre i nuovi ordini ricevuti dalle fabbriche erano scesi del 3,1% rispetto a settembre. Gli ordini dicono quanto lavoro ci sarà nei mesi successivi."
+     ]
+    },
+    {
+     "h": "Perché conta anche per l'Italia",
+     "p": [
+      "La Germania è la più grande economia dell'area euro. Nel terzo trimestre il suo **Pil** è cresciuto solo dello 0,1%. Secondo l'Agenzia ICE, l'ente pubblico che sostiene le imprese italiane all'estero, la Germania è il primo mercato per le esportazioni italiane.",
+      "Per questo un rallentamento dell'industria tedesca si può sentire anche sulle imprese italiane che vendono in Germania."
+     ]
+    }
+   ],
+   "perche": "La Germania è il primo mercato per le esportazioni italiane: quello che succede alle sue fabbriche può arrivare anche qui. Nei prossimi mesi conta guardare se il calo di ottobre resta un episodio o se continua, perché da questo dipendono anche ordini e lavoro in Italia.",
+   "fonti": [
+    {
+     "nome": "Reuters (su WIFC)",
+     "titolo": "La produzione industriale tedesca di ottobre, peggio delle attese (8 dicembre)",
+     "url": "https://wifc.com/2026/12/08/german-industrial-output-falls-more-than-expected-in-october/"
+    },
+    {
+     "nome": "Investinglive",
+     "titolo": "I numeri della produzione tedesca, settore per settore (8 dicembre)",
+     "url": "https://investinglive.com/news/german-industry-struggles-to-turn-the-corner-as-output-slumps-in-october/"
+    },
+    {
+     "nome": "Investing.com",
+     "titolo": "Il calo della produzione tedesca guidato dalle auto (8 dicembre)",
+     "url": "https://www.investing.com/news/economic-indicators/german-factory-output-drops-28-in-october-led-by-auto-sector-93CH-5072683"
+    },
+    {
+     "nome": "Milano Finanza",
+     "titolo": "Il commento di chiusura delle borse con il dato tedesco (8 dicembre)",
+     "url": "https://www.milanofinanza.it/news/borsa-commento-di-chiusura-202612081836020002"
+    },
+    {
+     "nome": "Destatis",
+     "titolo": "Gli ordini all'industria tedesca di ottobre, in tedesco (7 dicembre)",
+     "url": "https://destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_423_421.html"
+    },
+    {
+     "nome": "Agenzia ICE",
+     "titolo": "La Germania primo mercato per le esportazioni italiane",
+     "url": "https://www.ice.it/it/node/11180"
+    }
+   ],
+   "data": "2026-12-09"
+  },
+  {
+   "id": "2026-12-09-borsa-stellantis",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano ferma. Stellantis −5,6%",
+   "titolo": "Borsa, Milano chiude ferma e Stellantis scende sotto i 3 euro",
+   "evid": "sotto i 3 euro",
+   "sommario": "Martedì 8 dicembre il Ftse Mib ha chiuso a 49.765 punti, praticamente come il giorno prima. Le azioni Stellantis hanno perso il 5,6% e sono scese a 2,97 €, dopo il giudizio più negativo di Moody's e il taglio dei turni a Mirafiori.",
+   "numero": "2,97 €",
+   "nota": "−5,6% in un giorno",
+   "didascalia": "Il prezzo di un'azione Stellantis alla chiusura della Borsa di Milano di martedì 8 dicembre",
+   "breve": [
+    "Il Ftse Mib, l'indice delle 40 società più grandi di Piazza Affari, ha chiuso a 49.765 punti, senza variazioni. Le altre principali borse europee hanno chiuso in leggero calo.",
+    "Stellantis ha perso il 5,6% e ha chiuso a 2,97 €. Lunedì 7 dicembre Moody's aveva peggiorato le prospettive del suo giudizio sul gruppo e l'azienda aveva annunciato un solo turno a Mirafiori da gennaio.",
+    "Mercoledì 9 dicembre la Fed, la banca centrale degli Stati Uniti, decide sui tassi di interesse."
+   ],
+   "corpo": [
+    {
+     "h": "La seduta",
+     "p": [
+      "Martedì 8 dicembre il Ftse Mib, l'**indice** che riunisce le 40 società più grandi quotate alla Borsa di Milano, ha chiuso a 49.765 punti, con una variazione dello 0,00%: quasi esattamente come lunedì.",
+      "Le altre principali borse europee, come Francoforte, Parigi e Londra, hanno chiuso in leggero calo, alla vigilia della decisione della Fed sui tassi di interesse."
+     ]
+    },
+    {
+     "h": "Stellantis sotto i 3 euro",
+     "p": [
+      "Tra le grandi società di Milano il calo più forte è stato quello di Stellantis, il gruppo che produce tra l'altro Fiat, Peugeot e Jeep. Le sue **azioni** hanno perso il 5,6% e hanno chiuso a 2,97 €.",
+      "Lunedì 7 dicembre l'agenzia Moody's ha cambiato l'**outlook** di Stellantis da stabile a negativo. Il **rating** è il giudizio di un'agenzia sulla capacità di un'azienda di pagare i suoi debiti. L'outlook dice in che direzione quel giudizio potrebbe muoversi: negativo vuol dire che potrebbe peggiorare. Moody's ha motivato la scelta con i dubbi sui conti del gruppo nei prossimi anni.",
+      "Lo stesso giorno Stellantis ha annunciato che da gennaio la carrozzeria di Mirafiori, a Torino, lavorerà su un solo turno e che i contratti di 330 lavoratori interinali, cioè assunti tramite un'agenzia, non saranno rinnovati. Nella carrozzeria si producono la Fiat 500 elettrica e la 500 ibrida. L'azienda ha spiegato la scelta con la necessità di adeguare la produzione alla domanda del mercato."
+     ]
+    },
+    {
+     "h": "Chi è salito",
+     "p": [
+      "Tra i rialzi, Saipem, che costruisce impianti per l'energia, ha guadagnato il 2,27% e ha chiuso a 5,10 €, dopo un giudizio positivo della banca d'affari Berenberg. Fincantieri, che costruisce navi, è salita dell'1,54%."
+     ]
+    },
+    {
+     "h": "Che cosa guardare",
+     "p": [
+      "La **Fed**, la banca centrale degli Stati Uniti, annuncia la sua decisione sui tassi mercoledì 9 dicembre. Secondo gli operatori dei mercati è molto probabile un aumento dei tassi di 0,25 punti percentuali. Le decisioni della banca centrale americana influenzano anche le borse europee."
+     ]
+    }
+   ],
+   "perche": "Le scelte di un grande gruppo dell'auto come Stellantis toccano chi lavora nei suoi stabilimenti, come a Mirafiori. Il giudizio delle agenzie di rating conta perché da questo dipende anche quanto costa a un'azienda farsi prestare soldi.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "Milano chiude la seduta invariata (8 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/08/borsa-milano-chiude-la-seduta-invariata_fd7f82bf-e8ae-4012-8169-9d09b87f821d.html"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "L'Europa chiude debole alla vigilia della Fed (8 dicembre)",
+     "url": "https://ansa.it/sito/notizie/topnews/2026/12/08/borsa-leuropa-chiude-debole-alla-vigilia-della-fed_39527604-0b24-4d1b-8cef-0caa120679c1.html"
+    },
+    {
+     "nome": "Capitalist",
+     "titolo": "La chiusura di Piazza Affari con i titoli migliori e peggiori (8 dicembre)",
+     "url": "https://capitalist.it/piazza-affari-chiusura-8-dicembre-2026-ftse-mib-parita/"
+    },
+    {
+     "nome": "Milano Finanza",
+     "titolo": "Il commento di chiusura: Saipem, Fincantieri e l'attesa per la Fed (8 dicembre)",
+     "url": "https://www.milanofinanza.it/news/borsa-commento-di-chiusura-202612081836020002"
+    },
+    {
+     "nome": "Milano Finanza",
+     "titolo": "Le borse in diretta: Moody's su Stellantis e la riunione della Fed (8 dicembre)",
+     "url": "https://www.milanofinanza.it/news/borse-oggi-diretta-08-dicembre-2026-chiusura-apertura-europee-borsa-milano-ftse-mib-piazza-affari-202612080736301978"
+    },
+    {
+     "nome": "Reuters (su WTBX)",
+     "titolo": "Le azioni Stellantis sotto i 3 euro e il giudizio di Moody's (8 dicembre)",
+     "url": "https://wtbx.com/2026/12/08/stellantis-shares-fall-below-e3-their-lowest-since-carmakers-inception-in-2021/"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Mirafiori a turno unico da gennaio, stop a 330 interinali (7 dicembre)",
+     "url": "https://teleborsa.it/News/2026/12/07/stellantis-a-mirafiori-turno-unico-da-gennaio-stop-a-330-interinali-79.html"
+    },
+    {
+     "nome": "SoldiOnline (ANSA)",
+     "titolo": "Mirafiori torna a un solo turno (7 dicembre)",
+     "url": "https://www.soldionline.it/notizie/azioni-italia/mirafiori-torna-a-un-solo-turno-perche-stellantis-ferma-330-interinali"
+    },
+    {
+     "nome": "SoldiOnline",
+     "titolo": "Ftse Mib invariato a 49.765 punti (8 dicembre)",
+     "url": "https://www.soldionline.it/notizie/azioni-italia/piazza-affari-si-ferma-ftse-mib-invariato-a-49765-punti"
+    }
+   ],
+   "data": "2026-12-09"
+  },
+  {
    "id": "2026-12-08-carburanti",
    "cat": "Prezzi",
    "nastro": "Carburanti, il gasolio a 2,17 € al litro",

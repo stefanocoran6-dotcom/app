@@ -1,11 +1,29 @@
 {
  "v": 1,
- "aggiornato": "2026-12-08",
+ "aggiornato": "2026-12-09",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-09-germania-produzione",
+   "data": "2026-12-09",
+   "cat": "Europa",
+   "titolo": "Germania, a ottobre le fabbriche producono il 2,8% in meno",
+   "nastro": "Germania, produzione industriale −2,8%",
+   "numero": "−2,8%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-09-borsa-stellantis",
+   "data": "2026-12-09",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano chiude ferma e Stellantis scende sotto i 3 euro",
+   "nastro": "Borsa, Milano ferma. Stellantis −5,6%",
+   "numero": "2,97 €",
+   "min": 3
+  },
   {
    "id": "2026-12-08-carburanti",
    "data": "2026-12-08",
