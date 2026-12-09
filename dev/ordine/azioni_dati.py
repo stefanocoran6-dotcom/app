@@ -306,6 +306,51 @@ assert vicino(0.06 * 1.5 * 2, 0.18) and vicino(0.06 * 1.5, 0.09) and vicino(0.20
 # 4-04 · la distanza dai concorrenti che si dimezza ogni anno; Nokia da 65 a 1,33 euro
 assert 10 + 20 / 2 ** 3 == 12.5 and round((1 - 1.33 / 65) * 100) == 98
 
+# =====================================================================================================
+# CAPITOLO 9 · A LEVA E AL RIBASSO: PERCHÉ FA MALE  Lungo e corto, prestito titoli, margine e richiamo, la leva nei due sensi
+# Ipotesi di scuola: Ivo corto su 1.000 Nordciclo a 4,20 €; Nora che compra 1.000 Velonda a 12 € metà a debito (50% iniziale,
+# 25% di mantenimento, prestito al 5%); il fondo lungo Velonda e corto Nordciclo; Ugo, Lia, la casa da 200.000 €.
+# =====================================================================================================
+assert AZ['nordciclo']['P'] == 4.2 and round(K['nordciclo']['dps'], 2) == 0.30 and AZ['velonda']['P'] == 12       # i prezzi e il dividendo della storia
+# 9-01 · lungo e corto: Ivo vende a 4,20 €
+assert [round(1000 * (4.20 - p)) for p in (0, 3, 8.40, 12)] == [4200, 1200, -4200, -7800]
+assert round(1000 * (4.20 - 3.50)) == 700 and round(700 / 4200 * 100) == 17 and (25 - 10) / 10 == 1.5
+assert round(1005 / 211, 1) == 4.8 and 12 / 6 == 2                                                # Volkswagen: da 211 a 1.005 euro; corti al 12%, sul mercato meno del 6%
+# 9-02 · stare corti costa: commissione 1% su 4.200 e dividendo 0,30 su 1.000 azioni; l'esercizio di Ugo
+assert round(0.01 * 4200) == 42 and round(1000 * 0.30) == 300 and 42 + 300 == 342
+assert round(0.02 * 2000 * 5 + 2000 * 0.20) == 600
+# 9-03 · il margine: P* = P0 (1 - mi) / (1 - mm)
+pstar = lambda p0, mi, mm: p0 * (1 - mi) / (1 - mm)
+assert vicino(pstar(12, 0.5, 0.25), 8) and vicino(pstar(12, 0.5, 0.40), 10) and round(1 - pstar(1, 0.2, 0.15), 3) == 0.059
+quota = lambda p: (1000 * p - 6000) / (1000 * p)                                                   # i soldi di Nora sul valore delle azioni
+assert [round(quota(p), 3) for p in (10, 8.5, 7.5)] == [0.4, 0.294, 0.2] and 1000 * 5 - 6000 == -1000
+assert round(7000 * 0.25 - 1000) == 750 and round(7500 * 0.25 - 1500) == 375 and 6000 - (7000 - 6000) == 5000
+assert round(36 / 160 * 100, 1) == 22.5                                                            # Archegos: 36 miliardi propri, 160 di posizioni
+# 9-04 · la leva nei due sensi: 6.000 propri, 6.000 al 5%
+lev = lambda r: (12000 * r - 0.05 * 6000) / 6000
+assert [round(lev(r) * 100) for r in (0.20, 0.10, 0, -0.10, -0.20)] == [35, 15, -5, -25, -45]
+assert round(lev(-0.25) * 100) == -55 and 12000 * 0.25 == 3000                                     # leva 2: più della metà; leva 4 (3.000 propri): tutto
+assert round((1 / 0.75 - 1) * 100) == 33 and round((1 / 0.5 - 1) * 100) == 100                     # per tornare pari
+assert round((20000 * 0.15 + 10000 * 0.04) / 10000 * 100) == 34 and round(2 * 0.06 * 100) == 12     # Ugo; leva 3 al 6%
+assert 5000 * 0.10 == 500 and 5000 * 0.20 * 0.5 == 500 and 40000 + 160000 == 200000                 # CFD con leva 5: chiusura a metà del margine; la casa
+
+# =====================================================================================================
+# CAPITOLO 10 · POSSO BATTERE IL MERCATO?  Efficienza, fondi attivi e costi, anomalie, errori della testa, analisi tecnica
+# Ipotesi di scuola: la notizia da 0,60 € per azione; i due fondi al 7% con costi del 2% e dello 0,2%; la regola al 6% l'anno;
+# il mese a −30%; gli ultimi cinque prezzi di Velonda; il programma di Ivo da dieci operazioni al mese.
+# =====================================================================================================
+# 10-01 · la notizia nel prezzo; Velonda +8%; il Nasdaq dal record del 2000 al minimo del 2002
+assert round(12 + 0.60, 2) == 12.6 and round(12 * 1.08, 2) == 12.96 and round((1 - 1114.11 / 5048.62) * 100) == 78 and 2015 - 2000 == 15
+# 10-02 · costi: 7% prima dei costi, 2% contro 0,2%, 10.000 € per 10 anni; i dati di S&P arrotondati
+assert round(10000 * 1.068 ** 10) == 19307 and round(10000 * 1.05 ** 10) == 16289 and round(10000 * 1.068 ** 10 - 10000 * 1.05 ** 10) == 3018
+assert [round(x) for x in (81.83, 97.02, 70.55, 98.44, 89.58, 93.48)] == [82, 97, 71, 98, 90, 93] and round(2 - 0.2, 1) == 1.8
+# 10-03 · le 97 regole: −26% fuori dal campione, −58% dopo la pubblicazione; la regola al 6%
+assert (100 - 26, 100 - 58) == (74, 42) and round(6 * (1 - 0.58), 2) == 2.52
+# 10-04 · Barber e Odean: 17,9% contro 11,4% l'anno, 10.000 € per 5 anni
+assert round(10000 * 1.179 ** 5) == 22781 and round(10000 * 1.114 ** 5) == 17156 and round(10000 * 1.179 ** 5 - 10000 * 1.114 ** 5) == 5624
+# 10-05 · la media mobile a 5 giorni; il programma di Ivo
+assert round((11.80 + 12.00 + 12.20 + 12.10 + 12.40) / 5, 2) == 12.10 and 10 * 12 * 5 == 600
+
 # la scheda di Velonda: in ogni pagina si mettono in evidenza le voci che servono lì
 RIGHE = [("Prezzo di un'azione", '12 €'), ('Numero di azioni', '20 milioni'), ('Ricavi', '300 milioni'), ('Risultato operativo', '24 milioni'), ('Utile netto', '15 milioni'),
          ('Patrimonio netto', '120 milioni'), ('Debiti finanziari', '80 milioni'), ('Cassa', '20 milioni')]

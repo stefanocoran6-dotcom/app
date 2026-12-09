@@ -306,12 +306,30 @@ const GLOSS_DEF = {
   consob: ['Consob', 'L\'autorità italiana che vigila su mercati, società quotate e intermediari: controlla che siano trasparenti e corretti. Non dice se un investimento conviene.'],
   stacco: ['Stacco del dividendo', 'Il giorno da cui chi compra un\'azione non riceve più il dividendo appena deciso. Quel giorno il prezzo parte più basso, più o meno dell\'importo.'],
   'record date': ['Record date', 'Il giorno in cui si fotografa chi è socio. Per il dividendo è di norma il giorno lavorativo dopo lo stacco; per votare in assemblea, il settimo giorno di Borsa prima.'],
+  // ---- azioni: posso battere il mercato? ----
+  'mercato efficiente': ['Mercato efficiente', 'Un mercato in cui i prezzi contengono già quello che si sa. Nel grado debole i prezzi passati, nel semi-forte tutto ciò che è pubblico, nel forte anche ciò che è riservato.'],
+  'fondo attivo': ['Fondo attivo', 'Un fondo con un gestore che sceglie i titoli per battere un indice. Costa più di un fondo che segue l\'indice, e deve batterlo di più dei suoi costi solo per pareggiare.'],
+  'effetto gennaio': ['Effetto gennaio', 'Un\'anomalia studiata negli anni Ottanta: gran parte del guadagno in più delle aziende piccole arrivava a gennaio, soprattutto nei primi giorni.'],
+  momentum: ['Momentum', 'Un\'anomalia: le azioni salite di più negli ultimi mesi tendono a salire ancora per qualche mese, quelle scese a scendere.'],
+  'effetto disposizione': ['Effetto disposizione', 'L\'abitudine di vendere in fretta le azioni in guadagno e tenere quelle in perdita, sperando che tornino su.'],
+  'analisi tecnica': ['Analisi tecnica', 'Lo studio dei grafici dei prezzi e degli scambi passati, con tendenze, supporti, figure, medie mobili e indicatori, per cercare di prevedere i prezzi futuri.'],
+  'media mobile': ['Media mobile', 'La media dei prezzi degli ultimi giorni, per esempio 50 o 200, rifatta ogni giorno: il prezzo più vecchio esce dal conto ed entra il nuovo.'],
+  // ---- azioni: a leva e al ribasso ----
+  'posizione lunga': ['Posizione lunga', 'Avere comprato un\'azione e tenerla: si guadagna se il prezzo sale. Al massimo si perde quello che si è pagato.'],
+  'posizione corta': ['Posizione corta', 'Avere venduto azioni prese in prestito, da ricomprare più avanti: si guadagna se il prezzo scende. La perdita non ha un limite.'],
+  'vendita allo scoperto': ['Vendita allo scoperto', 'Vendere azioni prese in prestito, per ricomprarle più tardi e restituirle. Chi lo fa scommette sul ribasso, e intanto paga una commissione e i dividendi a chi le ha prestate.'],
+  'prestito titoli': ['Prestito titoli', 'Il contratto con cui chi possiede azioni le presta a un altro, in cambio di una commissione e di garanzie. Chi le riceve deve restituirle, e versa i dividendi pagati nel frattempo.'],
+  'a margine': ['A margine', 'Comprare a margine vuol dire comprare azioni in parte con soldi prestati dall\'intermediario, che le tiene in garanzia.'],
+  'margine iniziale': ['Margine iniziale', 'Quando si compra a margine, la parte del prezzo da pagare con soldi propri. Negli Stati Uniti la legge chiede almeno il 50%.'],
+  'margine di mantenimento': ['Margine di mantenimento', 'Quando si compra a margine, la parte del valore delle azioni che i soldi propri devono coprire sempre. Sotto quella soglia arriva il richiamo di margine.'],
+  'richiamo di margine': ['Richiamo di margine', 'La richiesta dell\'intermediario di versare altri soldi quando quelli propri scendono sotto il margine di mantenimento. Se non si versa, può vendere le azioni anche senza chiedere.'],
+  cfd: ['CFD', 'Contratto per differenza: fa guadagnare o perdere sulle variazioni di un prezzo versando solo una parte del valore. In Europa, per chi non è professionista, la leva ha dei limiti.'],
   // ---- azioni: è più forte delle altre? ----
   'vantaggio competitivo': ['Vantaggio competitivo', 'Quello che permette a un\'azienda di guadagnare più dei concorrenti, per anni, perché loro non riescono a copiarlo in fretta: costi più bassi, un marchio, clienti legati, l\'effetto rete, brevetti.'],
   'effetto rete': ['Effetto rete', 'Quando un prodotto vale di più per ognuno man mano che lo usano altre persone, come un social o un sistema di pagamento. Chi è già grande attira ancora di più.'],
   differenziazione: ['Differenziazione', 'La strada di chi fa qualcosa che i clienti considerano diverso, per qualità, design, marchio o servizio, e lo fa pagare di più. L\'altra strada è avere costi più bassi.'],
   rotazione: ['Rotazione delle attività', 'I ricavi divisi per le attività: quanti euro vende l\'azienda in un anno per ogni euro che possiede. Un supermercato ce l\'ha alta, un\'acciaieria bassa.'],
-  leva: ['Leva', 'Le attività divise per il patrimonio netto: quanto un\'azienda lavora anche con soldi non suoi, come i debiti. Più è alta, più il ROE sale negli anni buoni e scende in quelli cattivi.'],
+  leva: ['Leva', 'Quanto si investe in tutto rispetto ai soldi propri. Per un\'azienda: le attività divise per il patrimonio netto. Per chi investe: il valore di quello che compra diviso i soldi suoi. Più è alta, più guadagni e perdite si moltiplicano.'],
   // ---- azioni: in che campo gioca? ----
   settori: ['Settori', 'I gruppi in cui si dividono le aziende quotate secondo quello che fanno. La classificazione più usata ne conta undici, dall\'energia all\'immobiliare.'],
   'beni di consumo non essenziali': ['Beni di consumo non essenziali', 'Il settore delle cose che le famiglie comprano quando possono e rimandano quando non possono: auto, vestiti, viaggi, bici.'],
@@ -418,6 +436,9 @@ const GLOSS_DEF = {
   nav: ['NAV', 'Il valore netto di quello che una società possiede: attività al valore di oggi meno debiti. In inglese net asset value.']
 };
 const GLOSS_ALIAS = { ordinarie: 'azioni ordinarie', azionista: 'socio', quotarsi: 'quotazione',
+  efficiente: 'mercato efficiente', 'mercati efficienti': 'mercato efficiente', attivo: 'fondo attivo', 'fondi attivi': 'fondo attivo', 'medie mobili': 'media mobile',
+  'posizioni lunghe': 'posizione lunga', 'posizioni corte': 'posizione corta', 'vendere allo scoperto': 'vendita allo scoperto', 'vendite allo scoperto': 'vendita allo scoperto',
+  'prestito di titoli': 'prestito titoli', 'comprare a margine': 'a margine', 'richiami di margine': 'richiamo di margine',
   'vantaggi competitivi': 'vantaggio competitivo', 'rotazione delle attività': 'rotazione', 'leva finanziaria': 'leva',
   settore: 'settori', ciclica: 'cicliche', difensiva: 'difensive', concentrazione: 'concentrato', 'barriera all\'ingresso': "barriere all'ingresso",
   'costo variabile': 'costi variabili', 'costo fisso': 'costi fissi', scenario: 'scenari', margini: 'margine', 'ricavo ricorrente': 'ricavi ricorrenti', pareggio: 'punto di pareggio',

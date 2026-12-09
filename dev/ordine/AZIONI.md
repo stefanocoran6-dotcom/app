@@ -2,7 +2,7 @@
 
 Tutto quello che serve per scrivere un capitolo nuovo senza perdere il filo.
 
-- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 2: `azioni_c2a.py`, `azioni_c2b.py`. Capitolo 3: `azioni_c3a.py`, `azioni_c3b.py`. Capitolo 4: `azioni_c4a.py`, `azioni_c4b.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`. Capitolo 7: `azioni_c7a.py`, `azioni_c7b.py`, `azioni_c7c.py`. Capitolo 8: `azioni_c8a.py`, `azioni_c8b.py`.
+- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 2: `azioni_c2a.py`, `azioni_c2b.py`. Capitolo 3: `azioni_c3a.py`, `azioni_c3b.py`. Capitolo 4: `azioni_c4a.py`, `azioni_c4b.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`. Capitolo 7: `azioni_c7a.py`, `azioni_c7b.py`, `azioni_c7c.py`. Capitolo 8: `azioni_c8a.py`, `azioni_c8b.py`. Capitolo 9: `azioni_c9a.py`, `azioni_c9b.py`. Capitolo 10: `azioni_c10a.py`, `azioni_c10b.py`.
 - I numeri della storia, con i controlli: `azioni_dati.py`.
 - Il montaggio: `azioni_src.py`. Gli attrezzi comuni (pagine, disegni, passi da fare, controlli): `lezioni_lib.py`.
 
@@ -277,9 +277,48 @@ Che cosa è italiano, da segnalare quando si tradurrà: il FTSE MIB come esempio
 
 Da aggiornare a data fissa: i pesi dell'MSCI World sono quelli di fine novembre 2026 (az-8-04): si ricontrollano una volta l'anno.
 
+## Il capitolo 9, lezione per lezione
+
+«A leva e al ribasso: perché fa male»: 4 lezioni in 2 parti, 40 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontate le unità «Debiti e prestiti» e «Rischio, tempo e costi» delle Basi.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-9-01` Lungo e corto | Per guadagnare in Borsa, i prezzi devono salire | Volkswagen, ottobre 2008: Porsche al 74,1%, corti al 12% con meno del 6% sul mercato; da 211 a più di 1.000 euro in due giorni, più di 20 miliardi persi |
+| `az-9-02` Il prestito dei titoli | Chi vende allo scoperto vende azioni che non esistono | Wirecard: il divieto della BaFin nel 2019, il buco di 1,9 miliardi e l'insolvenza del 25 giugno 2020; le regole europee (0,1% e 0,5%); GameStop corta al 123% |
+| `az-9-03` Comprare a margine | Se compro con soldi prestati e l'azione scende, posso aspettare che risalga | Archegos: da 1,5 a 36 miliardi propri, posizioni da 10 a 160; i richiami di fine marzo 2021, circa 10 miliardi persi dalle banche |
+| `az-9-04` La leva nei due sensi | Con la leva 2 guadagno il doppio di chi non ha debiti | ESMA, 2018: tra il 74% e l'89% dei piccoli investitori perde con i CFD; leva massima 30, 5 sulle azioni, 2 sulle criptovalute |
+
+Parti: 1 «Al ribasso» (01-02), 2 «A leva» (03-04).
+
+Le parole. «Posizione lunga» e «posizione corta»; «vendita allo scoperto»; «prestito titoli»; «comprare a margine», «margine iniziale», «margine di mantenimento», «richiamo di margine». Mai «scoperto» da solo: nel glossario è la parola delle assicurazioni.
+
+Ipotesi del capitolo, che non sono fatti della storia: Ivo corto su 1.000 Nordciclo a 4,20 €; la commissione del prestito all'1%; Nora che compra 1.000 Velonda a 12 €, metà a debito, con il 50% iniziale, il 25% di mantenimento e il prestito al 5%; il fondo lungo Velonda e corto Nordciclo; Ugo, Lia, l'intermediario con il 20% e il 15%; la casa da 200.000 € con 160.000 di mutuo.
+
+Che cosa è nazionale, da segnalare quando si tradurrà: le soglie americane del margine (50% e 25%, az-9-03); le regole europee sulle vendite allo scoperto (az-9-02) e sui CFD (az-9-04); il mutuo che la banca non richiama finché si pagano le rate (az-9-04).
+
+## Il capitolo 10, lezione per lezione
+
+«Posso battere il mercato?»: 5 lezioni in 2 parti, 50 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontate le unità «La testa dell'investitore» e «Investire passo passo» delle Basi. Con questo capitolo il corso Azioni 1 ha tutti e dieci i capitoli.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-10-01` Quanto sa il mercato | Se leggo per primo una buona notizia su un'azienda, faccio in tempo a guadagnarci | Challenger, 28 gennaio 1986: Thiokol −12% in giornata, la commissione arriva a giugno; il Nasdaq −78% dal 2000 al 2002, di nuovo al record nel 2015 |
+| `az-10-02` Chi batte il mercato | I professionisti, con tutte le loro informazioni, battono il mercato | S&P, fine 2025: il 97% dei fondi di azioni europee in euro peggio dell'indice in dieci anni; la scommessa di Buffett, 7,1% contro 2,2% l'anno; Berkshire 19,9% contro 10,4% dal 1965 |
+| `az-10-03` Le anomalie | Se una regola ha battuto il mercato per decenni, continuerà a batterlo | McLean e Pontiff, 97 regole: −26% fuori dagli anni studiati, −58% dopo la pubblicazione |
+| `az-10-04` Gli errori che costano | Chi perde in Borsa sbaglia perché sa poco | Barber e Odean, 66.465 famiglie dal 1991 al 1996: 11,4% contro 17,9% del mercato; l'effetto disposizione su 10.000 conti |
+| `az-10-05` E i grafici? | Le figure dei grafici dicono dove andrà il prezzo | Sullivan, Timmermann e White: 7.846 regole sul Dow Jones, la migliore funziona fino al 1986 e non dal 1987 al 1996 |
+
+Parti: 1 «Il mercato sa già?» (01-02), 2 «Regole, errori e grafici» (03-05).
+
+Già detto nelle Basi, e qui solo richiamato: avversione alle perdite, effetto gregge, eccesso di fiducia (unità «La testa dell'investitore»); la differenza tra fondi attivi ed ETF (unità «Gli strumenti»).
+
+Ipotesi del capitolo, che non sono fatti della storia: la notizia da 0,60 € per azione e il +8% di Velonda; i due fondi al 7% con costi del 2% e dello 0,2%; la regola al 6% l'anno; la strategia da 300 € l'anno; il mese a −30%; gli ultimi cinque prezzi di Velonda; il programma di Ivo.
+
+Che cosa è nazionale, da segnalare quando si tradurrà: il reato di abuso di informazioni privilegiate (az-10-01); i dati di S&P sui fondi in euro, europei e italiani (az-10-02).
+
 ## Aggiungere un capitolo
 
-1. Un file per parte (`azioni_c9a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C9 = dict(id='az-c9', name=<la domanda, uguale a quella della mappa>, num=9, pre=[...], parts=[dict(sid='az-9-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-9-01` …) non cambiano mai più: i progressi sono legati a quelle.
+1. Un file per parte (`azioni_c10a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C10 = dict(id='az-c10', name=<la domanda, uguale a quella della mappa>, num=10, pre=[...], parts=[dict(sid='az-10-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-10-01` …) non cambiano mai più: i progressi sono legati a quelle.
 2. I numeri nuovi della storia in `azioni_dati.py`, con il loro controllo.
 3. Se servono leve nuove: il conto in `LEVERS` (`p35_steps.js`) e i nomi dei cursori e dei risultati in `LEVE` (in fondo ad `azioni_src.py`).
 4. Se c'è un laboratorio: gli stampi in `p44_motore.js` con `lab: '<nome>'`, in italiano e in inglese, e il secondo conto in `dev/giochi/ricalcola.py`.

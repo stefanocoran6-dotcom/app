@@ -776,3 +776,159 @@ La lezione dice «più della metà» e «il 4% migliore», senza cifre più prec
   Reuters, ripreso da Voice of America, 3 settembre 2013.
   https://www.voanews.com/a/reu-microsoft-swallows-nokia-handset-business-for-7-point-2-billion-dollars/1742333.html
 - Nella lezione: 1,33 / 65 = −98%; «da quasi dieci anni» sono gli anni dal 1998 al 2007.
+
+# Capitolo 9 · «A leva e al ribasso: perché fa male» (tutti i fatti controllati il 9 dicembre 2026)
+
+## `volkswagen-2008` (lezione az-9-01)
+
+- Il 26 ottobre 2008 Porsche annuncia di avere «42.6 percent of the Volkswagen ordinary shares and in addition 31.5 percent in so called cash settled options», in tutto il 74,1%; la Bassa Sassonia «owns 20 percent»; sul mercato resta «less than 6 percent»; «around 12 percent of VW's outstanding shares sold short»; il prezzo passa «from €210.85 to more than €1,000 in less than two days», fino a 1.005 euro; il 28 ottobre Volkswagen vale 296 miliardi di euro, più di ExxonMobil; il giorno dopo Porsche mette a disposizione circa il 5% delle azioni «to the suffering short sellers».
+  International Banker, «The Volkswagen Short Squeeze (2008)».
+  https://internationalbanker.com/history-of-financial-crises/the-volkswagen-short-squeeze-2008/
+- La chiusura del venerdì prima, «EUR 211 per share»; martedì 28 ottobre il prezzo «surged past EUR 1,005 per share»; Volkswagen per poco tempo «the most valuable listed company globally»; perdite di chi era corto stimate in «more than EUR 20 billion».
+  Harvard Law School Forum on Corporate Governance, 15 settembre 2021, «Market Efficiency and Limits to Arbitrage: Evidence from the Volkswagen Short Squeeze».
+  https://corpgov.law.harvard.edu/2021/09/15/market-efficiency-and-limits-to-arbitrage-evidence-from-the-volkswagen-short-squeeze/
+- Il titolo «more than doubled on Monday and nearly doubled again on Tuesday», e superò per poco Exxon Mobil come azienda di maggior valore.
+  CNN Money, 31 ottobre 2008, «A painful squeeze on short sellers».
+  https://money.cnn.com/2008/10/31/markets/thebuzz/index.htm
+- Nella lezione: «più di 20 miliardi di euro» è la stima più bassa (un'altra fonte dice 30 miliardi di dollari); «quasi cinque volte» è 1.005 / 211 = 4,8; «il doppio» è il 12% corto contro meno del 6% sul mercato.
+
+## `gamestop-scoperto-2021` (domanda di az-9-02)
+
+- «GME short interest (as a percent of float) in January 2021 reached 122.97%».
+  SEC, «Staff Report on Equity and Options Market Structure Conditions in Early 2021», ottobre 2021.
+  https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf
+- Che il totale corto superi il 100% perché un'azione prestata può essere prestata di nuovo è il funzionamento del prestito titoli, non un dato del rapporto.
+
+## `wirecard-2020` (lezione az-9-02)
+
+- Fraser Perring «bet on a fall in Wirecard's shares and co-authored a 2016 report that alleged fraud»; Wirecard «is the first member of Germany's prestigious DAX stock index to go bust»; le azioni «have lost 97 percent since auditor EY questioned its accounts last Thursday».
+  Al Jazeera, 25 giugno 2020.
+  https://www.aljazeera.com/economy/2020/6/25/in-swift-spectacular-implosion-wirecard-officially-goes-bust
+- La BaFin vieta nuove posizioni corte su Wirecard fino al 18 aprile 2019: «the first time it has banned short-selling on a single stock».
+  Bloomberg, 18 febbraio 2019.
+  https://www.bloomberg.com/news/articles/2019-02-18/bafin-bans-new-wirecard-net-short-positions-and-increases
+- La denuncia contro «two Financial Times journalists who had reported the whistleblower allegations»; il buco di 1,9 miliardi di euro.
+  The Irish Times, giugno 2020.
+  https://www.irishtimes.com/business/financial-services/wirecard-scandal-leaves-german-regulators-under-fire-1.4287230
+- La richiesta di insolvenza del 25 giugno 2020.
+  Fortune, 25 giugno 2020.
+  https://fortune.com/2020/06/25/wirecard-insolvency-accounting-scandal/
+- Le regole europee del rovescio: vendite allo scoperto solo con azioni prese in prestito, con un accordo per prenderle o con la conferma che sono state trovate (regolamento UE 236/2012, articolo 12); posizioni corte pubbliche dallo 0,5% del capitale (articolo 6); divieti temporanei in situazioni eccezionali (articolo 20).
+  ESMA, «Interactive single rulebook», regolamento sulle vendite allo scoperto.
+  https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ssr/article-12-restrictions-uncovered-short-sales
+  https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ssr/article-6-public-disclosure-significant-net
+  https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ssr/article-20-restrictions-short-selling-and
+- La soglia per comunicare una posizione corta all'autorità: «From 31 January 2022 … permanently lowered from 0.2 per cent to 0.1 per cent».
+  Finansinspektionen (Svezia), 27 gennaio 2022.
+  https://fi.se/en/published/news/2022/the-threshold-for-notifing-net-short-positions-is-lowered/
+  ESMA, gennaio 2022, «ESMA requires to report net short positions between 0.1% and 0.2% during transition».
+  https://www.esma.europa.eu/node/99246
+
+## `archegos-2021` (lezione az-9-03)
+
+- Archegos cresce «from approximately $1.5 billion with $10 billion in exposure in March 2020» a più di 36 miliardi con 160 miliardi di esposizione a marzo 2021, con total return swap comprati a margine, che «allow investors to take on huge positions … by posting limited funds up front»; i cali delle posizioni più concentrate portano a «significant margin calls that Archegos was unable to meet».
+  SEC, comunicato 2022-70, 27 aprile 2022.
+  https://www.sec.gov/newsroom/press-releases/2022-70
+- La vendita forzata di «more than $20 billion in holdings» legate ad Archegos.
+  Fortune, 29 marzo 2021.
+  https://fortune.com/2021/03/29/massive-bet-highly-secretive-derivatives-sunk-archegos-hedge-fund/
+- Le perdite delle banche, «roughly $10 billion»: Credit Suisse 5 miliardi di franchi (5,5 miliardi di dollari), Nomura, Morgan Stanley, UBS, Mitsubishi UFJ.
+  Fortune, 27 aprile 2021.
+  https://fortune.com/2021/04/27/heres-how-much-big-banks-have-lost-so-far-from-the-archegos-collapse/
+- La condanna di Bill Hwang a 18 anni per frode; il portafoglio da 10 a 160 miliardi; più di 9 miliardi persi dalle banche secondo la giudice.
+  Fortune, 21 novembre 2024.
+  https://fortune.com/2024/11/21/archegos-founder-bill-hwang-sentenced-18-years-fraud-cost-investment-banks-billions/
+  Dipartimento della Giustizia americano, procura di New York Sud.
+  https://www.justice.gov/usao-sdny/pr/founder-and-head-archegos-capital-management-bill-hwang-sentenced-18-years-prison
+- Le soglie americane della pagina «Comprare con soldi prestati»: si può prendere in prestito «up to 50 percent of the purchase price» (Regulation T); il mantenimento è almeno il 25%, e molti intermediari chiedono di più; l'intermediario può vendere «without consulting you»; «You can lose more money than you have invested».
+  SEC, «Margin: Borrowing Money to Pay for Stocks».
+  https://www.sec.gov/investor/pubs/margin.htm
+  Investor.gov (SEC), «Investor Bulletin: Understanding Margin Accounts».
+  https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-29
+- Nella lezione: 36 / 160 = 22,5%; «circa 10 miliardi» persi dalle banche (le due fonti dicono «roughly $10 billion» e «over $9 billion»).
+
+## `esma-cfd-2018` (lezione az-9-04)
+
+- Leva massima per i clienti al dettaglio: «30:1 for major currency pairs», «5:1 for individual equities», «2:1 for cryptocurrencies»; chiusura delle posizioni «at 50% of minimum required margin»; un limite garantito alle perdite del cliente; un'avvertenza standard con la percentuale di conti che perdono; «74-89% of retail accounts typically lose money on their investments».
+  ESMA, comunicato del 27 marzo 2018, «ESMA agrees to prohibit binary options and restrict CFDs to protect retail investors».
+  https://www.esma.europa.eu/node/84933
+  La decisione: ESMA, decisione (UE) 2018/796.
+  https://eur-lex.europa.eu/eli/dec/2018/796/oj
+- Nella lezione si parla delle misure del 2018 per quello che erano; non si dice da quando né come siano state riprese dalle autorità nazionali.
+
+# Capitolo 10 · «Posso battere il mercato?» (tutti i fatti controllati il 9 dicembre 2026)
+
+## `challenger-1986` (lezione az-10-01)
+
+- L'esplosione «occurred at 11:39 a.m. ET on Jan. 28, 1986», «73 seconds after launch»; gli scambi di Morton Thiokol sospesi «because of excessive sell orders»; dopo 20 minuti Martin Marietta −3%, Lockheed −5%, Rockwell −6%; «By day's end, Thiokol was down 12 percent», gli altri «had regained much of their losses»; lo studio di Michael Maloney e Harold Mulherin.
+  Daniel Sutter, Alabama Today, «The space shuttle and the stock market».
+  https://altoday.com/?p=8464
+- Thiokol «down 11.86 percent» a fine giornata; nei 21 minuti dopo l'esplosione le quattro azioni perdono «anywhere from 2.83 percent to 6.12 percent», le altre tre chiudono tra −2% e −3%; «trading was halted only on the stock of Morton Thiokol»; a giugno 1986 la commissione Rogers dà la colpa alle guarnizioni (O-ring) dei razzi di Thiokol.
+  Slate, agosto 2003, «The disaster market».
+  https://slate.com/business/2003/08/the-disaster-market.html
+- Lo studio: M. Maloney e J. H. Mulherin, «The complexity of price discovery in an efficient market: the stock market reaction to the Challenger crash», Journal of Corporate Finance, 2003.
+  https://econpapers.repec.org/RePEc:eee:corfin:v:9:y:2003:i:4:p:453-479
+- Il rovescio, il Nasdaq: massimo di 5.048,62 il 10 marzo 2000; «lost 78.4% of its value from the 2000 peak to its 2002 low 31 months later»; nuovo record, 5.056,06, il 23 aprile 2015.
+  Fortune, 23 aprile 2015.
+  https://fortune.com/2015/04/23/nasdaq-supasses-internet-bubble-peak-to-set-new-record/
+  NPR, 10 marzo 2010: dieci anni dopo il Nasdaq è ancora «50 percent below».
+  https://www.npr.org/2010/03/10/124537450/a-decade-later-nasdaq-is-half-its-all-time-high
+- Nella lezione: «tra il 3 e il 6%» nei primi venti minuti (le due fonti: 2,83-6,12% e 3-6%); «le altre recuperano buona parte del calo». Che usare informazioni riservate sia un reato è la regola italiana ed europea sull'abuso di informazioni privilegiate, da segnalare quando si tradurrà.
+
+## `spiva-europa-2025` (lezione az-10-02)
+
+- Percentuale di fondi attivi in euro che hanno fatto peggio del loro indice: azioni europee (S&P Europe 350) 81,83% a 1 anno e 97,02% a 10 anni; azioni del mondo (S&P World) 70,55% e 98,44%; azioni italiane (S&P Italy BMI) 89,58% e 93,48%.
+  S&P Dow Jones Indices, «SPIVA Europe Year-End 2025», 19 marzo 2026 (articolo e rapporto completo).
+  https://www.spglobal.com/spdji/en/spiva/article/spiva-europe-year-end-2025/
+  https://www.spglobal.com/spdji/en/documents/spiva/spiva-europe-year-end-2025.pdf
+- La persistenza: «persistence in outperformance was hard to find»; «active management outperformance is typically relatively short lived»; i risultati peggiori si accompagnano a più chiusure di fondi.
+  S&P Dow Jones Indices, «Europe Persistence Scorecard Year-End 2024», 13 maggio 2025.
+  https://www.spglobal.com/spdji/en/spiva/article/europe-persistence-scorecard-year-end-2024/
+- La scommessa di Buffett, dal 1° gennaio 2008 al 31 dicembre 2017: il fondo Vanguard sull'S&P 500 «returned 7.1% compounded annually», i cinque fondi di fondi scelti da Protégé Partners «an average of only 2.2% net of all fees»; la vincita a Girls Inc. di Omaha.
+  Long Now Foundation, «Warren Buffett wins million-dollar Long Bet».
+  https://longnow.org/ideas/warren-buffett-wins-million-dollar-long-bet/
+  CNN Money, 24 febbraio 2018: l'S&P 500 «gained 125.8% over ten years», i cinque fondi «about 36%».
+  https://money.cnn.com/2018/02/24/investing/warren-buffett-annual-letter-hedge-fund-bet/index.html
+- Berkshire Hathaway, «Compounded Annual Gain – 1965-2024»: 19,9% contro il 10,4% dell'S&P 500 con i dividendi.
+  Berkshire Hathaway, lettera agli azionisti 2024 (febbraio 2025).
+  https://files-scs.pstatic.net/2025/02/24/T0kiy51wcp/2024ltr.pdf
+  Statista, «How Berkshire Hathaway outperformed the market over 60 years».
+  https://www.statista.com/chart/amp/34413/how-berkshire-hathaway-outperformed-the-market-over-60-years
+- Nella lezione: le percentuali arrotondate all'unità; «ogni sei mesi» sono i rapporti di metà e fine anno. Che il conto includa i fondi chiusi è il metodo dei rapporti SPIVA, che correggono l'errore di guardare solo i fondi sopravvissuti. I costi del 2% e dello 0,2% sono un'ipotesi della lezione.
+
+## `mclean-pontiff-2016` (lezione az-10-03)
+
+- «We study the out-of-sample and post-publication return predictability of 97 variables»; «Portfolio returns are 26% lower out-of-sample and 58% lower post-publication»; dopo la pubblicazione aumentano gli scambi sulle azioni indicate.
+  R. D. McLean e J. Pontiff, «Does Academic Research Destroy Stock Return Predictability?», Journal of Finance, 2016.
+  https://Www.Gwern.net/doc/economics/2016-mclean.pdf
+  CFA Institute, sintesi dell'articolo, giugno 2016: «investors learn about mispricing from academic publications».
+  https://rpc.cfainstitute.org/research/cfa-digest/2016/06/does-academic-research-destroy-stock-return-predictability-digest-summary
+- Le anomalie della pagina «Le anomalie più famose»:
+  l'effetto gennaio, «Approximately 50 per cent of the return difference» delle aziende piccole «is concentrated in January», e «50 per cent of this January effect is concentrated in the first five trading days» (D. Keim, Financial Analysts Journal, 1986);
+  https://faculty.wharton.upenn.edu/wp-content/uploads/2014/03/Keim-FAJ1986b.pdf
+  il momentum, comprare chi è salito e vendere chi è sceso rende su orizzonti da 3 a 12 mesi (N. Jegadeesh e S. Titman, Journal of Finance, 1993);
+  https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html
+  valore e dimensione, la dimensione e il rapporto tra patrimonio e prezzo spiegano le differenze di rendimento medio (E. Fama e K. French, Journal of Finance, 1992).
+  https://ideas.repec.org/a/bla/jfinan/v47y1992i2p427-65.html
+- Nella lezione: la tabella 100, 74, 42 è il guadagno medio fatto 100 negli anni studiati. La regola al 6% è un'ipotesi.
+
+## `barber-odean-2000` (lezione az-10-04)
+
+- «Of 66,465 households with accounts at a large discount broker during 1991 to 1996, those that trade most earn an annual return of 11.4 percent, while the market returns 17.9 percent»; «The average household earns an annual return of 16.4 percent»; «Overconfidence can explain high trading levels».
+  B. Barber e T. Odean, «Trading Is Hazardous to Your Wealth», Journal of Finance, 2000.
+  https://ideas.repec.org/a/bla/jfinan/v55y2000i2p773-806.html
+  https://faculty.haas.berkeley.edu/odean/papers/returns/Returns.html
+- L'effetto disposizione: su «10,000 accounts at a large discount brokerage house» chi investe mostra «a strong preference for realizing winners rather than losers»; «Subsequent portfolio performance does not justify this behavior».
+  T. Odean, «Are Investors Reluctant to Realize Their Losses?», Journal of Finance, 1998.
+  https://faculty.haas.berkeley.edu/odean/papers/disposition/disposition.html
+  CFA Institute, sintesi dell'articolo, maggio 1999.
+  https://rpc.cfainstitute.org/research/cfa-digest/1999/05/are-investors-reluctant-to-realize-their-losses-digest-summary
+- Nella lezione: il mese a −30% della domanda finale è un'ipotesi.
+
+## `regole-tecniche-1999` (lezione az-10-05)
+
+- Lo studio di Brock, Lakonishok e LeBaron (1992) con 26 regole; Sullivan, Timmermann e White le allargano a 7.846 e le provano su 100 anni di dati giornalieri del Dow Jones, correggendo per l'effetto della ricerca tra tante regole: fino al 1986 «certain trading rules did indeed outperform the benchmark, even after adjustment is made for data-snooping»; dal 1987 al 1996 «there is scant evidence that technical trading rules were of any economic value»; «the superior performance of the best technical trading rule is not repeated in the out-of-sample experiment».
+  R. Sullivan, A. Timmermann e H. White, «Data-Snooping, Technical Trading Rule Performance, and the Bootstrap», Journal of Finance, 1999.
+  https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf
+  https://econpapers.repec.org/RePEc:bla:jfinan:v:54:y:1999:i:5:p:1647-1691
+- Nella lezione: «quasi un secolo di dati» per lo studio del 1992 (1897-1986). La media mobile a 5 giorni e il programma di Ivo sono ipotesi.
