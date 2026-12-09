@@ -435,7 +435,7 @@ La mediana non si fa trascinare dai casi estremi. Per questo, quando le aziende 
     P('Più multipli, più risposte', r'''
 Lo stesso metodo si può fare con ogni multiplo. Per Velonda, usando la media dei due concorrenti:
 
-| Multiplo | Media dei simili | Valore di un'azione |
+| Multiplo | Media dei simili | Valore |
 |---|---|---|
 | P/E | 15 | 11,25 € |
 | P/CF | 12,5 | 12,50 € |

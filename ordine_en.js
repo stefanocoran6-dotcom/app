@@ -196,7 +196,7 @@ html .o-app .o-coach div[style*="position: fixed"]{bottom:calc(max(92px, env(saf
 .o-bucket.ok{background:${MENTA}}
 .o-bucket.ko{background:${ROSA}}
 .o-bucket:disabled{box-shadow:none}
-.o-chip2{display:block;padding:5px 9px;background:${T_GR};border-radius:10px;font-size:13px;line-height:17px;font-weight:700;text-align:left;overflow-wrap:anywhere}
+.o-chip2{display:block;padding:5px 9px;background:${T_GR};border-radius:10px;font-size:13px;line-height:17px;font-weight:700;text-align:left;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
 .o-goal{display:flex;align-items:center;gap:12px;padding:12px 14px;background:${T_GIALLO};border:2.5px solid ${INK};border-radius:18px}
 .o-goal.ok{background:${MENTA}}
 .o-term{text-decoration:underline dotted ${INK};text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
@@ -1622,8 +1622,8 @@ function BucketStep({ st, top, onNext, scrollRef }) {
       : html`<div class="o-col o-pop" style=${Object.assign({ background: MENTA }, card)}><span style="font-size:22px;line-height:28px;font-weight:800">All sorted</span><span class="o-s" style=${{ color: INK }}>${N - miss} of ${N} on the first try</span></div>`}
     <div aria-live="polite" style=${Object.assign({ minHeight: 44, marginTop: 10, fontSize: 14, lineHeight: '20px', fontWeight: 700 }, why ? { padding: '10px 14px', background: T_ROSA, borderRadius: 14, color: INK } : { padding: '10px 2px', color: MUT })}><${Rich} text=${why || (cur ? 'Tap the right bucket.' : (st.after || ''))} cls="sm" style=${{ fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 'inherit', color: 'inherit' }}/></div>
     <div style=${{ display: 'grid', gridTemplateColumns: `repeat(${nb}, minmax(0, 1fr))`, gap: 10, marginTop: 8 }}>
-      ${st.buckets.map((name, b) => html`<button key=${b} type="button" class=${'o-bucket' + (flash && flash.b === b ? (flash.ok ? ' ok' : ' ko') : '')} disabled=${!cur} aria-label=${'Put in: ' + name} onClick=${() => tap(b)}>
-        <span style=${{ fontSize: nb > 2 ? 15 : 16, lineHeight: '20px', fontWeight: 800, textAlign: 'center', padding: '2px 0 4px' }}>${name}</span>
+      ${st.buckets.map((name, b) => html`<button key=${b} type="button" class=${'o-bucket' + (flash && flash.b === b ? (flash.ok ? ' ok' : ' ko') : '')} style=${nb > 2 ? { padding: '10px 7px' } : null} disabled=${!cur} aria-label=${'Put in: ' + name} onClick=${() => tap(b)}>
+        <span style=${{ fontSize: nb > 2 ? 'clamp(13px, 3.85vw, 15px)' : 16, lineHeight: '20px', fontWeight: 800, textAlign: 'center', padding: '2px 0 4px', overflowWrap: 'anywhere', hyphens: 'auto', WebkitHyphens: 'auto', hyphenateLimitChars: '9 4 4' }}>${name}</span>
         ${put.filter(i => st.items[i][1] === b).map(i => html`<span key=${i} class="o-chip2 o-pop" style=${nb > 2 ? { padding: '5px 6px', fontSize: 12, lineHeight: '16px' } : null}>${st.items[i][0]}</span>`)}</button>`)}
     </div>
   </div>`;

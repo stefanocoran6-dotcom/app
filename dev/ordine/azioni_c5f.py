@@ -200,14 +200,14 @@ A Nora va bene così. Resta da capire come si compra, in pratica, un'azione: è 
       deep=('Il formulario: i soldi che arriveranno', r'''
 | Che cosa | Formula |
 |---|---|
-| Valore a un anno | \((\text{Div}_1 + P_1) / (1 + r)\) |
+| A un anno | \((\text{Div}_1 + P_1) / (1 + r)\) |
 | Gordon | \(\text{Div}_1 / (r - g)\) |
-| Rendimento offerto | \(\text{Div}_1 / P + g\) |
-| Crescita sostenibile | \((1 - \text{payout}) \times \text{ROE}\) |
+| Rendimento | \(\text{Div}_1 / P + g\) |
+| Crescita | \((1 - \text{payout}) \times \text{ROE}\) |
 | P/E giusto | \(\text{payout} / (r - g)\) |
 | Privilegiata | \(\text{Div} / r\) |
-| Cassa per i soci | \(CF - I + \Delta D\) |
-| Metodo patrimoniale | \(A - D_{\text{tot}}\) |
+| Cassa ai soci | \(CF - I + \Delta D\) |
+| Patrimoniale | \(A - D_{\text{tot}}\) |
 
 \(\text{Div}_1\) e \(P_1\) = dividendo e prezzo tra un anno, \(r\) = rendimento richiesto, \(g\) = crescita, \(I\) = investimenti, \(\Delta D\) = debiti nuovi, \(A\) = attività al valore di oggi, \(D_{\text{tot}}\) = tutti i debiti.''')),
   ], "Per dire se un'azione è cara: calcola i multipli, confrontali con quelli di aziende simili, chiediti perché sono diversi, controlla con i soldi che arriveranno e concludi con un intervallo."),

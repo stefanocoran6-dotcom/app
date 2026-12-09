@@ -2,7 +2,7 @@
 
 Tutto quello che serve per scrivere un capitolo nuovo senza perdere il filo.
 
-- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`.
+- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`.
 - I numeri della storia, con i controlli: `azioni_dati.py`.
 - Il montaggio: `azioni_src.py`. Gli attrezzi comuni (pagine, disegni, passi da fare, controlli): `lezioni_lib.py`.
 
@@ -33,6 +33,10 @@ Non si copiano né si traducono testi, esempi o domande di altri (manuali, dispe
 - **Nora** con 3.000 € compra 250 azioni: lo 0,00125% di Velonda. La sua parte di utile è 187,50 €, il suo dividendo 112,50 €.
 - Velonda vende soprattutto in Europa e compra motori e batterie in Asia. Ha solo azioni ordinarie.
 - Il capitolo 5 finisce così: per Nora 12 € è un prezzo onesto ma pieno, senza margine di sicurezza; le va bene. Il capitolo 6 riparte da «come la compro?».
+- **Il capitolo 6 finisce così**: Nora compra le sue 250 azioni con un ordine con limite a 12,10 €, valido un giorno, a mattina avviata. Spende 3.012 € più 5 € di commissione: in tutto 17 € di costi, lo 0,57%. Due giorni lavorativi dopo è socia di Velonda. Il capitolo 7 riparte da «cosa mi spetta da socio?».
+- **La banca di Nora** chiede 5 € per ogni ordine. Nora non usa ordini stop: decide guardando il valore, non il prezzo.
+- **Il libro degli ordini di Velonda** (una fotografia, sempre la stessa in tutto il capitolo 6): chi compra, 150 azioni a 11,98 €, 200 a 11,95 €, 400 a 11,90 €; chi vende, 100 a 12,02 €, 100 a 12,05 €, 300 a 12,10 €. Prezzo di mezzo 12,00 €, differenza denaro-lettera 4 centesimi (0,33%). Velonda è un'azienda media con un libro sottile: 250 azioni a mercato salgono di tre livelli (1.202 + 1.205 + 605 = 3.012 €, in media 12,048 €).
+- Velonda vale 240 milioni: sta sotto la soglia di 500 milioni dell'imposta italiana sugli acquisti di azioni, quindi Nora non la paga.
 
 ## I numeri (milioni di euro, tranne prezzo, azioni e cifre per azione)
 
@@ -89,7 +93,7 @@ Cifre del capitolo 5, da non contraddire nei prossimi:
 - P/E giusto di Velonda: 60% / (9% − 5%) = 15, contro un P/E atteso di 14,8. Di Nordciclo: 8,9 contro 9,8. Nordciclo con Gordon: 3,83 €;
 - metodo dei simili: P/E medio 15 → 11,25 €; P/CF medio 12,5 → 12,50 €; EV/EBITDA medio 9,67 → 11,50 €; P/B medio 2,35 → 14,10 € e P/S medio 0,95 → 14,25 € (gonfiati da Pedalta);
 - contro la sua storia: P/E medio degli ultimi dieci anni 14 → 10,50 €;
-- **ipotesi di scuola, che non sono fatti della storia**: l'aumento di capitale (a metà anno nel capitolo 5; 4 milioni di azioni nuove, una ogni cinque, nel capitolo 1), la fabbrica di batterie da 36 milioni, gli anni «magro» e «ottimo» (risultato operativo 6 e 48), il prestito convertibile da 20 milioni e i 3 milioni di opzioni dell'utile diluito, il magazzino venduto con 5 milioni di guadagno. Velonda non ha azioni proprie, privilegiate, opzioni né convertibili: utile base e diluito coincidono.
+- **ipotesi di scuola, che non sono fatti della storia**: l'aumento di capitale (a metà anno nel capitolo 5; 4 milioni di azioni nuove, una ogni cinque, nel capitolo 1), la fabbrica di batterie da 36 milioni, gli anni «magro» e «ottimo» (risultato operativo 6 e 48), il prestito convertibile da 20 milioni e i 3 milioni di opzioni dell'utile diluito, il magazzino venduto con 5 milioni di guadagno; nel capitolo 6 il richiamo di bici difettose con apertura a 8,50 € (lezione sugli stop), la commessa di un Comune con l'asta di apertura a 12,20 € (700 azioni scambiate), e le persone di contorno Luca, Marta, Giulia e Marco, che servono solo a fare i conti dei costi. Velonda non ha azioni proprie, privilegiate, opzioni né convertibili: utile base e diluito coincidono.
 
 ## Le lettere delle formule
 
@@ -105,7 +109,9 @@ Sempre le stesse in tutta la materia, con la legenda sotto ogni formula:
 - Le ipotesi si dichiarano («Ipotesi: un titolo sicuro rende il 3%»).
 - Ogni misura ha la sua pagina «Pregi e difetti».
 - Quando due cifre arrotondate non sommano al centesimo, si scrivono con una cifra in più (1,287 + 10,946 = 12,23).
-- Tabelle: con quattro colonne la prima deve stare in 14 caratteri (su un telefono stretto altrimenti esce di lato).
+- **Tabelle che stanno nel telefono.** Su uno schermo stretto (320 px) la tabella ha 276 px. Una cella fino a 18 caratteri non va mai a capo; oltre i 18 va a capo, ma chiede almeno 132 px. Quindi: tre o quattro colonne solo con celle corte (numeri, una o due parole); se serve una frase, due colonne, con la frase nella seconda; se servono due frasi per riga, niente tabella: un elenco. Con quattro colonne la prima deve stare in 14 caratteri. Una tabella troppo larga non si rompe, scorre dentro la sua cornice: ma sul telefono si vede tagliata. Nei capitoli 1 e 6 non ce ne sono a nessuna larghezza; nel capitolo 5 nessuna dai 390 px in su, e sotto i 360 px ne restano una quindicina da stringere (le tabelle con le tre aziende in colonna).
+- **Formule corte.** Una formula in riga a sé sta in 272 px: se è una catena di tre passaggi, si spezza in due righe o un passaggio va nel testo.
+- **«Metti al posto giusto» con tre contenitori:** i nomi stanno in colonne di 60-90 px. Una o due parole corte per nome; nelle voci niente parole lunghissime (dalla versione 67 nomi e voci vanno a capo con il trattino invece di uscire dal bordo, ma è meglio non contarci).
 - Le parole in grassetto che stanno nel glossario (`GLOSS_DEF` in `p10_data.js`) si aprono con un tocco: quando nasce un termine nuovo, va aggiunto lì.
 - La scheda di Velonda (`scheda(...)`) accompagna le pagine con i conti: si mettono in evidenza le voci che servono in quella pagina.
 - La risposta giusta si scrive dove viene: `bilancia` la distribuisce poi tra A, B e C. Le spiegazioni quindi non dicono mai «la prima risposta».
@@ -140,9 +146,35 @@ La prima stesura (v59) aveva 8 lezioni con le chiavi `az-5-1` … `az-5-8`: sono
 Parti: 1 «Che cosa compri» (01-03), 2 «Come nascono e dove si scambiano» (04-06), 3 «Lontano da casa, e nel tempo» (07-08).
 Dal capitolo 1 ogni capitolo ha il suo seme per distribuire le risposte giuste (`CAPITOLI` in `azioni_src.py`): un capitolo nuovo non sposta le risposte degli altri. Nel file i capitoli stanno in ordine di numero.
 
+## Il capitolo 6, lezione per lezione
+
+«Come la compro?»: 8 lezioni in 3 parti, 73 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontata l'unità «Gli strumenti» delle Basi.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-6-01` Chi c'è tra te e la Borsa | Quando compro un'azione, me la vende la mia banca, o la Borsa | GameStop, 27-28 gennaio 2021: 6,9 miliardi di garanzie chiesti a 36 intermediari; il giorno dopo, su quel titolo, si può solo vendere |
+| `az-6-02` Due prezzi, non uno | Un'azione ha un prezzo solo: quello sullo schermo | Stati Uniti, 2001: dai sedicesimi di dollaro ai centesimi, e gli spread scendono |
+| `az-6-03` A mercato o con limite | Premo «Compra» e pago il prezzo che vedo | 6 maggio 2010: più di 20.000 scambi a prezzi lontani oltre il 60%, alcuni a un centesimo |
+| `az-6-04` Lo stop non è un paracadute | Con uno stop a 10 € non posso perdere più di 2 € per azione | 24 agosto 2015: più di 650 titoli a −20%; dal 2016 la Borsa di New York non accetta più ordini stop |
+| `az-6-05` Come nasce il prezzo | Il prezzo lo fissa la Borsa, e ogni mattina riparte da dove si era fermato | Parigi: l'asta di chiusura passa dal 36% (2018) al 53% (2025) degli scambi sulle 40 maggiori aziende |
+| `az-6-06` Quanto costa comprare | Se le commissioni sono zero, comprare non mi costa niente | Robinhood, 2020: 34,1 milioni di dollari tolti ai clienti da prezzi peggiori; 65 milioni per chiudere il caso |
+| `az-6-07` Un mercato fatto bene, e chi vigila | La Borsa è un casinò: vince chi sa le cose prima | Galleon, 2011: 11 anni di carcere e più di 156 milioni di dollari; marzo 2020: quattro pause in dieci giorni |
+| `az-6-08` Dopo il clic | Appena premo «Compra», le azioni sono mie | Regolamento a un giorno negli Stati Uniti dal 28 maggio 2024; nell'Unione Europea dall'11 ottobre 2027 |
+
+Parti: 1 «La strada di un ordine» (01-03), 2 «Ordini, orari e costi» (04-06), 3 «Le regole, e dopo il clic» (07-08).
+
+Le parole. Il termine di base è «differenza denaro-lettera» (nel glossario); «spread» si usa come sinonimo corto solo nella lezione 02, perché nel glossario delle Basi «spread» è già la differenza tra due tassi. Ordine «a mercato» e «con limite»; «libro degli ordini»; «controparte centrale» (o cassa di compensazione); «regolamento»; «market maker» (si dice anche dealer).
+
+Che cosa è italiano o europeo, da segnalare quando si tradurrà: gli orari di Borsa Italiana (az-6-05), l'imposta sugli acquisti di azioni (az-6-06), Consob e Banca d'Italia (az-6-07), le date del dividendo (az-6-08), il divieto europeo di farsi pagare per gli ordini (az-6-06), il regolamento a due giorni (az-6-01 e az-6-08).
+
+**Da aggiornare a data fissa:**
+
+- **gennaio 2027**: l'aliquota dell'imposta sugli acquisti di azioni (az-6-06 dice «0,1% fino al 2025, 0,2% nel 2026»; il disegno di legge di bilancio 2027 propone un altro raddoppio);
+- **11 ottobre 2027**: l'Unione Europea passa al regolamento a un giorno. Vanno riscritte le tabelle dei giorni, le date del dividendo e le domande di az-6-08, e i «due giorni» di az-6-01.
+
 ## Aggiungere un capitolo
 
-1. Un file per parte (`azioni_c6a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C6 = dict(id='az-c6', name=<la domanda, uguale a quella della mappa>, num=6, pre=[...], parts=[dict(sid='az-6-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-6-01` …) non cambiano mai più: i progressi sono legati a quelle.
+1. Un file per parte (`azioni_c7a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C7 = dict(id='az-c7', name=<la domanda, uguale a quella della mappa>, num=7, pre=[...], parts=[dict(sid='az-7-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-7-01` …) non cambiano mai più: i progressi sono legati a quelle.
 2. I numeri nuovi della storia in `azioni_dati.py`, con il loro controllo.
 3. Se servono leve nuove: il conto in `LEVERS` (`p35_steps.js`) e i nomi dei cursori e dei risultati in `LEVE` (in fondo ad `azioni_src.py`).
 4. Se c'è un laboratorio: gli stampi in `p44_motore.js` con `lab: '<nome>'`, in italiano e in inglese, e il secondo conto in `dev/giochi/ricalcola.py`.

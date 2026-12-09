@@ -114,6 +114,50 @@ assert round((551 + 1126) / 17.25, 1) == 97.2 and round(347.51 / 17.25, 1) == 20
 assert round((141000 + 342606985) / (2181270402 + 343179151) * 100, 1) == 13.6                             # Meta: le azioni del fondatore
 assert round(18400 / AZ['velonda']['R']) == 61                                                             # Ferrero contro Velonda
 
+# =====================================================================================================
+# CAPITOLO 6 · COME LA COMPRO?  Il libro degli ordini di Velonda, l'asta di apertura, i costi di Nora
+# Il libro è una fotografia di scuola: tre livelli per parte, intorno a un prezzo di mezzo di 12,00 €.
+# =====================================================================================================
+LETTERA = [(12.02, 100), (12.05, 100), (12.10, 300)]                                     # chi vende: prezzo, azioni in attesa
+DENARO = [(11.98, 150), (11.95, 200), (11.90, 400)]                                      # chi compra
+def a_mercato(q, lato):                                                                  # un ordine a mercato sale (o scende) nel libro, un livello dopo l'altro
+    pezzi = []
+    for p, n in lato:
+        k = min(q, n); q -= k
+        if k: pezzi.append((p, k, round(p * k, 2)))
+    assert q == 0, 'il libro non basta'
+    return round(sum(x[2] for x in pezzi), 2), pezzi
+SPESA, PEZZI = a_mercato(int(NORA), LETTERA)
+assert SPESA == 3012 and [x[1:] for x in PEZZI] == [(100, 1202), (100, 1205), (50, 605)] and round(SPESA / NORA, 3) == 12.048
+assert round(LETTERA[0][0] - DENARO[0][0], 2) == 0.04 and round(0.04 / 12 * 100, 2) == 0.33 and round(0.04 * NORA, 2) == 10    # la differenza denaro-lettera; i 10 € di chi compra e rivende subito
+assert round((20.10 - 19.90) / 20 * 100, 6) == 1 and (round(0.02 * 500), round(0.20 * 500)) == (10, 100) and round(90 / 5000 * 100, 1) == 1.8
+assert 200 * 5.00 + 200 * 5.10 == 2020 and 2020 / 400 == 5.05                                                                 # l'esercizio sull'ordine a mercato
+assert round(300 * 3.00 + 500 * 3.20 + 1200 * 3.60) == 6820 and round(6820 / 2000, 2) == 3.41 and round((3.41 / 3 - 1) * 100) == 14 and round((3.60 / 3 - 1) * 100) == 20
+assert round(0.02 * NORA) == 5 and round((12.30 - 12.02) * NORA) == 70                                                         # il limite troppo stretto: 5 € da risparmiare, 70 € persi
+# lo stop: 2 € messi in conto, 3,50 € persi
+assert (NORA * 2, NORA * 3.5) == (500, 875) and (400 * (25 - 22), 400 * (25 - 18)) == (1200, 2800) and (300 * 9, 300 * 7) == (2700, 2100)
+# l'asta di apertura: gli ordini con limite arrivati prima delle 9:00 (ipotesi di scuola: una buona notizia nella notte)
+ASTA_C = {12.40: 200, 12.30: 300, 12.20: 300, 12.10: 400}                                # comprano, fino a questo prezzo
+ASTA_V = {12.00: 100, 12.10: 300, 12.20: 300, 12.30: 500}                                # vendono, da questo prezzo
+def asta(p):
+    c = sum(n for q, n in ASTA_C.items() if q >= p - 1e-9); v = sum(n for q, n in ASTA_V.items() if q <= p + 1e-9)
+    return c, v, min(c, v)
+assert [asta(p) for p in (12.00, 12.10, 12.20, 12.30, 12.40)] == [(1200, 100, 100), (1200, 400, 400), (800, 700, 700), (500, 1200, 500), (200, 1200, 200)]
+assert max((asta(p)[2], p) for p in (12.00, 12.10, 12.20, 12.30, 12.40)) == (700, 12.20)   # vince 12,20 €: 700 azioni, e 100 richieste restano senza venditore
+# i costi di Nora: 5 € di commissione (la sua banca) + 12 € tra differenza denaro-lettera e impatto = 17 €
+COSTO = 5 + (SPESA - 3000)
+assert COSTO == 17 and round(COSTO / 3000 * 100, 2) == 0.57 and round(2 * COSTO / 3000 * 100, 1) == 1.1 and round(1.1 * 12) == 13 and round(1.1 / 10, 1) == 0.1
+assert V['cap'] == 240 < 500                                                            # Velonda sta sotto la soglia dell'imposta italiana sugli acquisti di azioni
+assert [round(0.03 * n, 2) for n in (10, 250, 2000)] == [0.3, 7.5, 60] and 8 + round(0.03 * 200, 2) == 14
+assert (12 * 2.50, round(30 / 1200 * 100, 1), round(5 / 1200 * 100, 1)) == (30, 2.5, 0.4) and round(1.2 / 6, 1) == 0.2 and round(1.2 * 6, 1) == 7.2
+assert (24 * 16, round(384 / 2000 * 100), 24 * 2 * 1, 384 // 2) == (384, 19, 48, 192) and round(16 / 2000 * 100, 1) == 0.8
+# dopo il clic: il dividendo di Nora e il prezzo dopo lo stacco
+assert NORA * V['dps'] == 112.5 and round(20 - 0.80, 2) == 19.2 and round(0.80 / 20 * 100) == 4 and 10000 - 9200 == 800
+# i fatti veri del capitolo: i conti fatti sulle cifre delle fonti (FONTI_AZIONI.md)
+assert 100 / 16 == 6.25                                                                 # un sedicesimo di dollaro, in centesimi
+assert round(7.8 / 4.2, 1) == 1.9                                                       # 24 agosto 2015: il punto più basso contro la chiusura
+assert round(53.8 + 10 + 92.805705, 1) == 156.6                                         # Galleon: confisca, multa e sanzione
+
 # la scheda di Velonda: in ogni pagina si mettono in evidenza le voci che servono lì
 RIGHE = [("Prezzo di un'azione", '12 €'), ('Numero di azioni', '20 milioni'), ('Ricavi', '300 milioni'), ('Risultato operativo', '24 milioni'), ('Utile netto', '15 milioni'),
          ('Patrimonio netto', '120 milioni'), ('Debiti finanziari', '80 milioni'), ('Cassa', '20 milioni')]

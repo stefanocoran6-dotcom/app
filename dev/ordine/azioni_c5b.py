@@ -56,8 +56,8 @@ Per convincerti, immagina che Pedalta decida di dividere ogni sua azione in diec
 
 | | Prima | Dopo |
 |---|---|---|
-| Numero di azioni | 4 milioni | 40 milioni |
-| Prezzo di un'azione | 45 € | 4,50 € |
+| Azioni | 4 milioni | 40 milioni |
+| Prezzo | 45 € | 4,50 € |
 | Capitalizzazione | 180 milioni | 180 milioni |
 
 L'azienda è la stessa: stesse fabbriche, stessi utili. Chi aveva un'azione da 45 € ora ne ha dieci da 4,50 €, che insieme valgono sempre 45 €. Nessuno è diventato più ricco o più povero.

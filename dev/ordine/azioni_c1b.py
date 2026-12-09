@@ -36,10 +36,10 @@ Velonda aveva 15 milioni di azioni, tutte della famiglia.
 
 [fig]
 
-| | Azioni | A 8 € l'una | A chi |
+| Azioni | Quante | A 8 € | A chi |
 |---|---|---|---|
 | Nuove | 5 milioni | 40 milioni | Velonda |
-| Della famiglia | 3 milioni | 24 milioni | Famiglia |
+| Vecchie | 3 milioni | 24 milioni | Famiglia |
 
 Dopo: 20 milioni di azioni. La famiglia ne ha 12, il **60%**: ha incassato 24 milioni e comanda ancora. Velonda ha i 40 milioni per lo stabilimento. Il pubblico ha il 40% dell'azienda.
 
@@ -124,9 +124,9 @@ Nel **mercato secondario** gli investitori si scambiano azioni che **esistono gi
 
 | | Primario | Secondario |
 |---|---|---|
-| Azioni | Nuove | Già esistenti |
-| Chi vende | L'azienda | Un investitore |
-| Chi incassa | L'azienda | Un investitore |
+| Azioni | Nuove | Esistenti |
+| Vende | L'azienda | Un socio |
+| Incassa | L'azienda | Un socio |
 | Quando | Poche volte | Ogni giorno |
 
 La Borsa che vedi nei telegiornali è quasi tutta mercato secondario. Quando senti che un'azione è salita del 5%, nessun euro in più è entrato nell'azienda.'''),
@@ -135,7 +135,7 @@ Per tre motivi.
 
 **1. Il prezzo di oggi decide quanto costeranno i soldi di domani.** Metti che Velonda voglia raccogliere 36 milioni vendendo azioni nuove:
 
-| Prezzo | Azioni nuove | Fetta ai nuovi soci |
+| Prezzo | Azioni | Ai nuovi soci |
 |---|---|---|
 | 12 € | 3 milioni | 13% |
 | 6 € | 6 milioni | 23% |
@@ -239,12 +239,10 @@ Velonda, prima della quotazione, era così: 15 milioni di azioni, tutte della fa
     P('Perché restare fuori', r'''
 Quotarsi è uno scambio: si ricevono soldi e un mercato per le proprie azioni, si cedono riservatezza e una parte del comando.
 
-| | Quotata | Non quotata |
-|---|---|---|
-| Soldi nuovi | Dal pubblico | Da banche e soci |
-| Comando | Da dividere | Resta in casa |
-| Conti | Pubblici, spesso | Una volta l'anno |
-| Vendere | In un minuto | Trovando qualcuno |
+• **Soldi nuovi.** Quotata: dal pubblico. Non quotata: da banche e soci.
+• **Comando.** Quotata: da dividere. Non quotata: resta in casa.
+• **Conti.** Quotata: pubblici, e spesso. Non quotata: una volta l'anno.
+• **Vendere le azioni.** Quotata: in un minuto. Non quotata: bisogna trovare qualcuno.
 
 Chi sta dall'altra parte dello scambio non sempre ci guadagna. Un'azienda che fa utili e si finanzia da sola **non ha bisogno** dei soldi del pubblico. E i suoi soci possono non avere nessuna voglia di spiegare ogni tre mesi le loro scelte, o di rischiare che un concorrente compri le azioni in Borsa.
 

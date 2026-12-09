@@ -45,7 +45,7 @@ Chi **presta** ha una promessa scritta: tanto di interessi ogni anno, e il capit
 
 Guarda che cosa succede se l'anno va diversamente (milioni di euro):
 
-| Anno | Risultato | A chi presta | Ai soci |
+| Anno | Risultato | Interessi | Soci |
 |---|---|---|---|
 | Magro | 6 | 4 | 1,5 |
 | Normale | 24 | 4 | 15 |
@@ -152,7 +152,7 @@ Per Nora, con 250 azioni:
 |---|---|---|
 | Utile | 0,75 € | 187,50 € |
 | Dividendo | 0,45 € | 112,50 € |
-| Resta in Velonda | 0,30 € | 75 € |
+| Trattenuto | 0,30 € | 75 € |
 
 Quei 75 € non sono persi. Sono dentro Velonda, che li usa per comprare macchine, aprire negozi, progettare bici nuove. Se li investe bene, l'anno prossimo guadagnerà di più, e ogni azione varrà di più.
 
@@ -236,11 +236,9 @@ Perché crearle? Per raccogliere soldi da chi vuole un'entrata più sicura senza
     P('Più soldi, meno voce', r'''
 Le **azioni privilegiate** scambiano il voto con una precedenza sui soldi.
 
-| | Ordinarie | Privilegiate |
-|---|---|---|
-| Voto | Pieno | Limitato o assente |
-| Dividendo | Quello che avanza | Per prime, spesso fisso |
-| Se si chiude | Ultime | Prima delle ordinarie |
+• Voto: pieno per le ordinarie; limitato o assente per le privilegiate.
+• Dividendo: alle ordinarie quello che avanza; alle privilegiate prima, e spesso in misura fissa.
+• Se l'azienda chiude: le ordinarie sono ultime; le privilegiate vengono prima.
 
 In Italia esistono anche le **azioni di risparmio**: non votano mai e in cambio hanno un dividendo più alto di quello delle ordinarie. Le possono emettere solo le società quotate.
 
@@ -273,7 +271,9 @@ Metti che su 100 azioni il fondatore ne abbia 14, tutte di classe B:
 
 [fig]
 
-$$\text{quota dei voti} = \frac{14 \times 10}{14 \times 10 + 86 \times 1} = \frac{140}{226} = 62\%$$
+La sua quota dei voti:
+
+$$\frac{14 \times 10}{14 \times 10 + 86 \times 1} = \frac{140}{226} = 62\%$$
 
 Con 14 azioni su 100 ha 62 voti su 100. Gli altri soci hanno messo l'86% dei soldi e non possono decidere niente.
 

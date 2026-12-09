@@ -442,8 +442,8 @@ function BucketStep({ st, top, onNext, scrollRef }) {
       : html`<div class="o-col o-pop" style=${Object.assign({ background: MENTA }, card)}><span style="font-size:22px;line-height:28px;font-weight:800">Tutto a posto</span><span class="o-s" style=${{ color: INK }}>${N - miss} su ${N} al primo colpo</span></div>`}
     <div aria-live="polite" style=${Object.assign({ minHeight: 44, marginTop: 10, fontSize: 14, lineHeight: '20px', fontWeight: 700 }, why ? { padding: '10px 14px', background: T_ROSA, borderRadius: 14, color: INK } : { padding: '10px 2px', color: MUT })}><${Rich} text=${why || (cur ? 'Tocca il contenitore giusto.' : (st.after || ''))} cls="sm" style=${{ fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 'inherit', color: 'inherit' }}/></div>
     <div style=${{ display: 'grid', gridTemplateColumns: `repeat(${nb}, minmax(0, 1fr))`, gap: 10, marginTop: 8 }}>
-      ${st.buckets.map((name, b) => html`<button key=${b} type="button" class=${'o-bucket' + (flash && flash.b === b ? (flash.ok ? ' ok' : ' ko') : '')} disabled=${!cur} aria-label=${'Metti in: ' + name} onClick=${() => tap(b)}>
-        <span style=${{ fontSize: nb > 2 ? 15 : 16, lineHeight: '20px', fontWeight: 800, textAlign: 'center', padding: '2px 0 4px' }}>${name}</span>
+      ${st.buckets.map((name, b) => html`<button key=${b} type="button" class=${'o-bucket' + (flash && flash.b === b ? (flash.ok ? ' ok' : ' ko') : '')} style=${nb > 2 ? { padding: '10px 7px' } : null} disabled=${!cur} aria-label=${'Metti in: ' + name} onClick=${() => tap(b)}>
+        <span style=${{ fontSize: nb > 2 ? 'clamp(13px, 3.85vw, 15px)' : 16, lineHeight: '20px', fontWeight: 800, textAlign: 'center', padding: '2px 0 4px', overflowWrap: 'anywhere', hyphens: 'auto', WebkitHyphens: 'auto', hyphenateLimitChars: '9 4 4' }}>${name}</span>
         ${put.filter(i => st.items[i][1] === b).map(i => html`<span key=${i} class="o-chip2 o-pop" style=${nb > 2 ? { padding: '5px 6px', fontSize: 12, lineHeight: '16px' } : null}>${st.items[i][0]}</span>`)}</button>`)}
     </div>
   </div>`;

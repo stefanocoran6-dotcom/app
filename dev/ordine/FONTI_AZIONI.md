@@ -199,3 +199,143 @@ La lezione dice «più della metà» e «il 4% migliore», senza cifre più prec
   https://www.borsaitaliana.it/borsa/glossario/azione-di-risparmio.html
 - Il prospetto di una quotazione in Italia è approvato dalla Consob (Testo unico della finanza, articolo 94).
 - Il resto (chi presta e chi è socio, mercato primario e secondario, diluizione, rendimento in un'altra moneta) sta in ogni manuale; i conti sono nei controlli di `azioni_dati.py`.
+
+# Capitolo 6 · «Come la compro?» (tutti i fatti controllati il 9 dicembre 2026)
+
+## `gamestop-garanzie-2021` (lezione az-6-01)
+
+- Il 27 gennaio 2021 la cassa di compensazione americana (NSCC) «made intraday margin calls from 36 clearing members totaling $6.9 billion». Quel giorno GameStop «closed at a high of $347.51 per share»; il 28 gennaio tocca 483,00 dollari e chiude a 193,60.
+  Alcuni intermediari limitarono gli acquisti e «maintained that the trading restrictions were a reaction to margin calls and capital charges imposed by NSCC». La cassa «does not instruct its member firms to stop trading or clearing individual symbols»: la scelta fu degli intermediari.
+  La controparte centrale lavora «functionally serving as the buyer to every seller and the seller to every buyer to lessen the risks» che una delle due parti non mantenga.
+  SEC, «Staff Report on Equity and Options Market Structure Conditions in Early 2021», 14 ottobre 2021.
+  https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf
+  Comunicato: https://www.sec.gov/news/press-release/2021-212
+- A inizio gennaio 2021 l'azione valeva meno di 20 dollari (17,25 alla chiusura del 4 gennaio): è la fonte di `gamestop-2021`, più sopra.
+- Nella lezione non si dice quanti intermediari limitarono gli acquisti, e la ragione è riportata come la diedero loro («spiegheranno la scelta con le garanzie da versare»).
+
+## `decimali-2001` (lezione az-6-02)
+
+- Prima dei decimali: «Prior to implementing decimal pricing in April 2001, the U.S. equity market used fractions as pricing increments». NYSE e Nasdaq avevano adottato il sedicesimo di dollaro nel 1997 (al Nasdaq: 1/16 per i titoli da 10 dollari in su, 1/32 sotto). Le Borse «finished implementing decimalization by April 2001» (termine fissato dalla SEC: «no later than April 9, 2001»).
+- Dopo: «Numerous studies have found that, on average, both quoted and effective spreads declined with the advent of decimalization». Ma «Quoted depth, on average, declined after decimalization, but cumulative depth at competitive prices did not change», e per gli ordini grandi degli investitori istituzionali l'effetto sui costi è «mixed».
+  SEC, «Report to Congress on Decimalization», luglio 2012.
+  https://www.sec.gov/files/decimalization-072012.pdf
+- Il conto della lezione: 1/16 di dollaro = 6,25 centesimi.
+- Seconda fonte, sul calo degli spread: H. Bessembinder, «Trade Execution Costs and Market Quality after Decimalization», Journal of Financial and Quantitative Analysis, 2003, pp. 747-777.
+  https://ideas.repec.org/a/cup/jfinqa/v38y2003i04p747-777_00.html
+
+## `flash-crash-2010` (lezione az-6-03)
+
+- Giovedì 6 maggio 2010 gli indici americani, già in calo di oltre il 4%, «suddenly plummeted a further 5-6% in a matter of minutes before rebounding almost as quickly».
+- «Over 20,000 trades across more than 300 securities were executed at prices more than 60% away from their values just moments before»; «many of these trades were executed at prices of a penny or less, or as high as $100,000». Quegli scambi furono poi annullati.
+  SEC e CFTC, «Findings Regarding the Market Events of May 6, 2010», 30 settembre 2010.
+  https://www.sec.gov/files/marketevents-report.pdf
+- Seconda fonte: la presidente della SEC al Senato, 20 maggio 2010: le Borse hanno annullato gli scambi fatti tra le 14:40 e le 15:00 a «prices 60 percent away from the last trade at or before 2:40 p.m.»; «Transactions in 326 individual securities were canceled in this manner»; «one stock which opened above $40, was traded at one point at a penny». Sugli ordini stop: «These orders turn into market orders when the stop price of the order is reached».
+  https://www.sec.gov/news/testimony/2010/ts052010mls.htm
+
+## `stop-agosto-2015` (lezione az-6-04)
+
+- Lunedì 24 agosto 2015 il fondo quotato sull'indice S&P 500 (SPY) «opened for regular trading hours at 5.2% below its previous day's close», tocca «a daily low of 7.8% by 9:35» (la Borsa apre alle 9:30) e «By 9:40, SPY recovered past its opening price and eventually closed down 4.2%». Quel giorno «1,278 LULD halts were triggered in 471 securities».
+  SEC, Office of Analytics and Research, «Research Note: Equity Market Volatility on August 24, 2015», dicembre 2015.
+  https://www.sec.gov/marketstructure/research/equity_market_volatility.pdf
+- «657 securities (including 320 ETPs) experienced price declines of more than 20%»; «NYSE also saw a significant increase in stop-loss orders, which converted to market orders»; «NYSE will no longer accept stop-loss orders on its systems as of February 26, 2016», perché «stop-loss orders have a higher risk profile than they historically had, especially during volatile periods».
+  NYSE, «Strengthening U.S. equity market structure».
+  https://www.nyse.com/publicdocs/Strengthening_US_equity_market_structure.pdf
+- L'avviso ai clienti, del 16 novembre 2015: «NYSE and NYSE MKT will no longer accept new Stop Orders and Good Till Cancelled (“GTC”) Orders» «beginning February 26, 2016».
+  https://www.nyse.com/publicdocs/NYSE_Client_Notice_Removal_of_Stop_and_GTC_orders_112015.pdf
+- La motivazione citata nella lezione: «Many retail investors use stop orders as a potential method of protection but don't fully understand the risk profile».
+  CNBC, 18 novembre 2015, «Why will the NYSE stop accepting stop orders?».
+  https://www.cnbc.com/2015/11/18/why-will-the-nyse-stop-accepting-stop-orders.html
+- Il conto della lezione: 7,8 / 4,2 = 1,9 («quasi il doppio»). È un confronto tra il punto più basso e la chiusura del fondo: la lezione lo dice al condizionale («chi avesse venduto nel punto più basso»), perché le fonti non dicono a che prezzi furono eseguiti i singoli ordini stop.
+
+## `asta-chiusura-parigi` (lezione az-6-05)
+
+- Azioni dell'indice CAC 40, periodo 2018-2025: «the share of turnover executed during the closing auction increased from 36% to 53%»; «the closing auction now accounts for more than half of turnover executed on the regulated market»; contando tutte le sedi di esecuzione, «approximately one third of total turnover in CAC 40 equities».
+  AMF (Autorité des marchés financiers), 29 luglio 2026, «The AMF analyses the rise in closing auction trading activity on the French equity market».
+  https://www.amf-france.org/en/news-publications/news/amf-analyses-rise-closing-auction-trading-activity-french-equity-market
+- Prima: «After fluctuating for a long time between 20% and 28% through to 2015», nel giugno 2019 l'asta di chiusura pesava «41% of amounts traded on Euronext Paris for CAC 40 stocks» (negli Stati Uniti il 12-14%). Tra le ragioni: «the expansion of passive management», perché quote di fondi create e annullate al valore di fine giornata chiedono di scambiare al prezzo di chiusura; la voglia di evitare gli operatori ad alta frequenza; «liquidity attracts liquidity». Il rischio segnalato: «reduced liquidity for the rest of the session».
+  AMF, 9 ottobre 2019, «Closing auctions: the AMF analyses their importance in trading and the explanatory factors».
+  https://www.amf-france.org/en/news-publications/news-releases/amf-news-releases/closing-auctions-amf-analyses-their-importance-trading-and-explanatory-factors
+  Lo studio: https://www.amf-france.org/en/news-publications/publications/reports-research-and-analysis/growing-importance-closing-auction-share-trading-volumes
+
+## `robinhood-sec-2020` (lezione az-6-06)
+
+- 17 dicembre 2020: «Robinhood agreed to pay $65 million to settle the charges», «Without admitting or denying the SEC's findings». Uno dei punti di forza dichiarati era il trading «commission free»; la prima fonte di ricavi erano i pagamenti delle società a cui girava gli ordini («payment for order flow»).
+- «Robinhood customers' orders were executed at prices that were inferior to other brokers' prices»; in tutto questo ha tolto ai clienti «$34.1 million even after taking into account the savings from not paying a commission». Periodo: «between 2015 and late 2018».
+  SEC, comunicato 2020-321.
+  https://www.sec.gov/news/press-release/2020-321
+- Seconda fonte: CNBC, 17 dicembre 2020, «SEC charges Robinhood with misleading customers about how it makes money»; Reuters, stesso giorno, «Robinhood to pay $65 million fine to settle SEC charges of misleading customers».
+  https://www.cnbc.com/2020/12/17/sec-charges-robinhood-with-misleading-customers-about-how-it-makes-money.html
+  https://investing.com/news/economy/robinhood-to-pay-65-million-fine-to-settle-sec-charges-of-misleading-customers-2370913
+- Nell'Unione Europea: le imprese di investimento «shall not receive any fee, commission or non-monetary benefit from any third party for executing orders from those clients»; gli Stati membri potevano esentare le proprie imprese «until 30 June 2026».
+  Regolamento (UE) 600/2014 (MiFIR), art. 39 bis, nel testo dell'ESMA.
+  https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mifir/article-39a-prohibition-receiving-payment
+  In Germania l'esenzione è finita il 1° luglio 2026: PwC Legal, 28 luglio 2026.
+  https://legal.pwc.de/en/news/articles/germanys-pfof-ban-is-now-fully-in-force
+
+## `galleon-2011` (lezione az-6-07)
+
+- 8 novembre 2011: a Raj Rajaratnam (Galleon Management) «a civil monetary penalty of $92,805,705», la più alta mai inflitta a una persona in un caso SEC di insider trading. Nel processo penale «was sentenced to a term of imprisonment of 11 years», con 53,8 milioni di dollari confiscati e 10 milioni di multa. «The total amount of monetary sanctions imposed on Rajaratnam in the civil and criminal cases is more than $156.6 million».
+- Secondo la SEC: insider trading sulle azioni di più di 15 società quotate, per più di 90 milioni di dollari di profitti illeciti o perdite evitate; un consigliere (Rajat Gupta) gli passava notizie «while serving on the boards of Goldman Sachs and Procter & Gamble». Nella lezione questa parte è riportata come accusa dell'autorità («secondo l'autorità»).
+  SEC, comunicato 2011-233.
+  https://www.sec.gov/news/press/2011/2011-233.htm
+- Seconda fonte: Al Jazeera, 9 novembre 2011, «Rogue US insider trader fined record $92.8m».
+  https://www.aljazeera.com/economy/2011/11/9/rogue-us-insider-trader-fined-record-92-8m
+- Il conto della lezione: 53,8 + 10 + 92,8 = 156,6 milioni.
+
+## `pause-marzo-2020` (lezione az-6-07)
+
+- Le soglie: indice S&P 500 a −7% e a −13% prima delle 15:25: pausa di 15 minuti; a −20%: scambi chiusi per il resto della giornata. Le pause sono scattate il 9, il 12, il 16 e il 18 marzo 2020.
+  Charles Schwab, «What Are Stock Market Circuit Breakers?».
+  https://www.schwab.com/learn/story/what-are-stock-market-circuit-breakers
+- 9 marzo 2020: l'S&P 500 perde il 7% nei primi minuti, «triggering a 15-minute trading halt of all stocks»; «it was only the second time they kicked in since 1997».
+  CNBC, 9 marzo 2020, «Circuit breakers, triggered for the first time in 20 years, pass a crucial test».
+  https://www.cnbc.com/2020/03/09/circuit-breakers-triggered-for-the-first-time-in-20-years-pass-a-crucial-test.html
+- A Borsa Italiana: se in negoziazione continua il prezzo di un contratto supera i limiti rispetto al prezzo statico o dinamico, «viene attivata l'asta di volatilità» (per i fondi quotati dura 2 minuti più un intervallo casuale).
+  https://www.borsaitaliana.it/etf/perintermediari/prezzodiriferimentoeiparametriperilcontrollodellenegoziazioni/prezzodiriferimentoecontrollodellenegoziazioni.htm
+  https://www.borsaitaliana.it/borsa/glossario/asta-di-volatilita.html
+
+## `regolamento-un-giorno` (lezione az-6-08)
+
+- Regolamento («settlement») = «the official transfer of securities to the buyer's account and the cash to seller's account». «Since 2017, the settlement cycle … has been two business days»; il ciclo a un giorno vale per gli scambi «occurring on or after May 28, 2024». Per chi investe: «you may need to pay for your securities transactions one business day earlier».
+  SEC, Investor Bulletin, «New “T+1” Settlement Cycle: What Investors Need To Know».
+  https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/new-t1-settlement-cycle-what-investors-need-know-investor-bulletin
+- «The European Union (EU) will switch to T+1 settlement on 11 October 2027.»
+  ESMA, 16 ottobre 2026, «One year to go to T+1 settlement».
+  https://www.esma.europa.eu/press-news/esma-news/one-year-go-t1-settlement-regulatory-framework-complete-now-lets-make-it
+- **Da aggiornare l'11 ottobre 2027**: le lezioni az-6-01 e az-6-08 (tabelle dei giorni, date del dividendo, domande) sono scritte con il regolamento a due giorni.
+
+## Le definizioni e le regole del capitolo 6
+
+- Orari di Euronext Milan: asta di apertura 7:30-9:00, negoziazione continua 9:00-17:30, asta di chiusura 17:30-17:35, poi scambi al prezzo di chiusura fino alle 17:40.
+  https://www.borsaitaliana.it/azioni/mercati/negoziazioni/negoziazioni/negoziazioni.htm
+- Asta e prezzo d'asta: Borsa Italiana, glossario, «Asta di apertura» e «Prezzo teorico d'asta» (il prezzo «al quale è negoziabile il maggior quantitativo di strumenti finanziari»; in asta gli ordini senza limite passano davanti a quelli con limite; le proposte sono ordinate per prezzo e, a parità, per orario di immissione).
+  https://www.borsaitaliana.it/borsa/glossario/asta-di-apertura.html
+  https://www.borsaitaliana.it/borsa/glossario/prezzo-teorico-d-asta.html
+- Libro, priorità di prezzo e di tempo, ordini con limite e al meglio: glossario, «Mercato order driven». Market maker e differenza denaro-lettera: glossario, «Mercato quote driven» e «Market maker».
+  https://www.borsaitaliana.it/borsa/glossario/mercato-order-driven.html
+  https://www.borsaitaliana.it/borsa/glossario/mercato-quote-driven.html
+  https://www.borsaitaliana.it/borsa/glossario/market-maker.html
+- Ordine stop: resta inattivo finché il prezzo non raggiunge la soglia scelta; in asta di apertura gli stop non partecipano, si attivano in negoziazione continua (glossario, «Stop loss» e «Asta di apertura»). Validità: glossario, «Valida fino alla cancellazione» e «Valida sino alla data specificata».
+  https://www.borsaitaliana.it/borsa/glossario/stop-loss.html
+- La differenza denaro-lettera è più larga in apertura: T. McInish e R. Wood, «An Analysis of Intraday Patterns in Bid/Ask Spreads for NYSE Stocks», Journal of Finance, 1992 (durante il giorno gli spread disegnano una J rovesciata).
+  https://ideas.repec.org/a/bla/jfinan/v47y1992i2p753-64.html
+- Controparte centrale: «si interpone tra due contraenti evitando che questi siano esposti al rischio di inadempienza», raccoglie margini; in Italia è la Cassa di Compensazione e Garanzia, vigilata da Banca d'Italia e Consob.
+  https://www.bancaditalia.it/compiti/sispaga-mercati/controparte-centrale/index.html
+- Compensazione: il calcolo degli obblighi reciproci, di solito su base netta, per «determinare un'unica posizione a saldo» (glossario, «Clearing»).
+  https://www.borsaitaliana.it/borsa/glossario/clearing.html
+- Titoli come scritture nei registri: Banca d'Italia, «Gestione accentrata dei titoli»; Testo unico della finanza (d.lgs. 58/1998), artt. 83-bis e seguenti. Titoli dei clienti separati dal patrimonio dell'intermediario: TUF, art. 22.
+  https://www.bancaditalia.it/compiti/sispaga-mercati/gestione-accentrata/index.html
+- Imposta sugli acquisti di azioni (la «Tobin tax» italiana, legge 228/2012): dal 1° gennaio 2026 lo 0,2% sui mercati regolamentati (0,1% fino al 2025), con la legge 199/2025, art. 1, commi 28-30; sono esclusi i titoli delle società con capitalizzazione media, nel novembre dell'anno prima, «inferiore a 500 milioni di euro».
+  https://www.ecnews.it/fiscale/fisco-e-patrimonio/imposte-indirette/legge-di-bilancio-2026-raddoppio-delle-aliquote-di-applicazione-della-tobin-tax/
+  https://www.teleborsa.it/News/2026/11/02/tobin-tax-nessun-crollo-dopo-il-primo-raddoppio-ma-il-secondo-e-una-scommessa-117.html
+  Il disegno di legge di bilancio 2027 propone un altro raddoppio: per questo la lezione dà le aliquote con l'anno e rimanda ai costi dell'intermediario. **Da ricontrollare a gennaio 2027.**
+- Abuso di informazioni privilegiate: regolamento (UE) 596/2014, artt. 8, 10, 14 (divieti), 12 e 15 (manipolazione), 17 (la società comunica al pubblico «as soon as possible» le informazioni privilegiate); TUF, art. 184: «reclusione da due a dodici anni» per chi ha l'informazione per il suo ruolo (anche se la comunica ad altri), da un anno e sei mesi a dieci anni per chi la possiede per altre ragioni «conoscendone il carattere privilegiato».
+  https://www.brocardi.it/testo-unico-intermediazione-finanziaria/parte-v/titolo-i-bis/capo-ii/art184.html
+- Chi vigila: TUF, art. 5 (Banca d'Italia: contenimento del rischio, stabilità, sana e prudente gestione; Consob: trasparenza e correttezza dei comportamenti). Approvazione del prospetto: regolamento (UE) 2017/1129, art. 2, lettera r) (completezza, coerenza e comprensibilità delle informazioni).
+- Elenchi degli autorizzati: Banca d'Italia, «Consultazione albi ed elenchi di banche e altri intermediari»; «si deve sempre verificare che questo sia autorizzato» (i consigli della Consob riportati da ItaliaOggi, 5 dicembre 2025).
+  https://www.bancaditalia.it/servizi-cittadino/servizi/albi-elenchi/index.html
+  https://www.italiaoggi.it/economia-e-politica/economia-e-finanza/consob-attenzione-alle-truffe-i-consigli-per-non-cadere-nellabusivismo-finanziario-p34e1n2v
+- Date del dividendo: data di stacco = il giorno in cui l'azione «inizia a essere negoziata senza il diritto al dividendo»; record date il giorno lavorativo successivo; pagamento di norma il giorno dopo; il giorno dello stacco, «ribasso tecnico pari all'importo distribuito»; per le società dell'indice principale lo stacco è «il primo giorno di mercato aperto successivo al terzo venerdì del mese».
+  https://www.borsaitaliana.it/notizie/sotto-la-lente/calendario-societario-dividendi.htm
+  https://www.borsaitaliana.it/borsa/glossario/data-ex-dividendo.html
+- Rendimento delle azioni nel mondo, circa il 5% l'anno oltre l'inflazione (az-6-06): è la fonte `rendimenti-1900-2024` del capitolo 1.
