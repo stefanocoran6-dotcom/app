@@ -158,6 +158,46 @@ assert 100 / 16 == 6.25                                                         
 assert round(7.8 / 4.2, 1) == 1.9                                                       # 24 agosto 2015: il punto più basso contro la chiusura
 assert round(53.8 + 10 + 92.805705, 1) == 156.6                                         # Galleon: confisca, multa e sanzione
 
+# =====================================================================================================
+# CAPITOLO 7 · COSA MI SPETTA DA SOCIO?  Dividendo, riacquisto, frazionamenti, aumento di capitale, voto
+# Ipotesi di scuola del capitolo: il dividendo straordinario da 0,50 €, il riacquisto da 9 milioni, il raggruppamento e il frazionamento,
+# l'aumento di capitale da 36 milioni (una azione nuova ogni cinque, a 9 €: le stesse 4 milioni di azioni del capitolo 1), il consiglio di 9 membri.
+# =====================================================================================================
+DPS = V['dps']
+IMP = 0.26                                                                                # l'imposta italiana sui dividendi di oggi (FONTI_AZIONI.md, capitolo 7)
+assert DPS == 0.45 and round(12 - DPS, 2) == 11.55 and NORA * 11.55 + NORA * DPS == 3000   # lo stacco: il valore passa dalle azioni al conto
+assert AZ['velonda']['C'] - AZ['velonda']['DIV'] == 11 and V['cap'] - AZ['velonda']['DIV'] == 231 and round(231 / 20, 2) == 11.55
+assert round(NORA * DPS * IMP, 2) == 29.25 and round(NORA * DPS * (1 - IMP), 2) == 83.25 and round(NORA * 11.55 + 83.25, 2) == 2970.75
+assert 400 * 24 + round(400 * 1 * (1 - IMP)) == 9896 and 10000 - 9896 == 104
+assert 0.50 * 20 == 10 and NORA * 0.50 == 125 and round(125 * IMP, 2) == 32.5              # lo straordinario da 0,50 €: metà della cassa
+assert round(29.97 - 27.45, 2) == 2.52 and round(2.52 / 29.97 * 100, 1) == 8.4 and round(2.52 / 3.08 * 100) == 82   # Microsoft 2004
+# rendimento del dividendo e payout
+assert round(V['dy'] * 100, 2) == 3.75 and round(NC['dy'] * 100, 1) == 7.1 and round(0.30 / 3 * 100) == 10
+assert round(AZ['nordciclo']['DIV'] / AZ['nordciclo']['U'] * 100) == 71 and round(15 / 12 * 100) == 125 and round(12 / 10 * 100) == 120
+assert AZ['nordciclo']['INT'] == 10 and AZ['nordciclo']['D'] == 200 and round(1 - PD['pay'], 2) == 0.75   # Nordciclo: interessi e debiti; Pedalta tiene tre quarti
+assert round(2.60 / 20 * 100) == 13 and round(0.60 / 20 * 100) == 3 and round(0.50 / 25 * 100) == 2 and round(2.50 / 25 * 100) == 10
+assert round((47 - 16) / 47 * 100) == 66                                                  # Shell 2020: due terzi in meno
+# il riacquisto: gli stessi 9 milioni, a 12 €
+RIA = AZ['velonda']['DIV'] / 12                                                           # 0,75 milioni di azioni
+assert RIA == 0.75 and 20 - RIA == 19.25 and round(231 / 19.25, 2) == 12.0 and round(15 / 19.25, 2) == 0.78
+assert round(RIA / 20 * 100, 2) == 3.75 and round((20 / 19.25 - 1) * 100, 1) == 3.9
+assert round((200 - 9) / 19.25, 2) == 9.92 and round((200 - 9) / 20, 2) == 9.55 and round((200 - 9) / 20 + 0.45, 2) == 10.0   # ricomprare caro
+assert round((280 - 9) / 19.25, 2) == 14.08 and round((280 - 9) / 20 + 0.45, 2) == 14.0     # ricomprare a buon prezzo: il contrario
+assert round(100 / 45, 2) == 2.22 and round((100 / 45) / (100 / 50) * 100 - 100, 1) == 11.1
+assert round(1020 / 665, 2) == 1.53 and 1020 + 665 == 1685                               # S&P 500: riacquisti e dividendi
+# frazionamenti, raggruppamenti, azioni gratuite: la torta resta 240
+assert [240 / n for n in (20, 40, 2, 24)] == [12, 6, 120, 10] and [NORA * 2, NORA // 10, NORA + NORA // 5] == [500, 25, 300]
+assert 500 * 6 == 25 * 120 == 300 * 10 == 3000 and 360 // 20 == 18 and 18 * 60 == 360 * 3 == 1080
+assert 5 * 12 / 6 == 10 and round(12 * 1.2, 2) == 14.4 and 40 * 5 == 200
+# l'aumento di capitale: una azione nuova ogni cinque, a 9 €
+TERP = (5 * 12 + 9) / 6
+assert TERP == 11.5 and (240 + 36) / 24 == 11.5 and 4 * 9 == 36 and 12 - TERP == 0.5 and 5 * (12 - TERP) == 2.5
+assert NORA // 5 * 9 == 450 and (NORA + NORA // 5) * TERP == 3450 and NORA * 0.5 + NORA * TERP == 3000 and NORA * TERP == 2875
+assert round(1 - 20 / 24, 4) == round(1 / 6, 4) and round(9 / 12 * 100) == 75
+assert (4 * 20 + 10) / 5 == 18 and round((20 - 18) / 20 * 100) == 10
+assert round(5 / 18 * 100, 1) == 27.8 and round(1 - 5 / (5 + 13 * 0.38), 3) == 0.497    # UniCredit 2017: la fetta di chi non fa niente, e il valore del diritto con lo sconto del 38%
+assert 1606876817 * 809 == 1299963344953                                                   # UniCredit: azioni nuove per 8,09 € = l'importo massimo del comunicato, in centesimi
+
 # la scheda di Velonda: in ogni pagina si mettono in evidenza le voci che servono lì
 RIGHE = [("Prezzo di un'azione", '12 €'), ('Numero di azioni', '20 milioni'), ('Ricavi', '300 milioni'), ('Risultato operativo', '24 milioni'), ('Utile netto', '15 milioni'),
          ('Patrimonio netto', '120 milioni'), ('Debiti finanziari', '80 milioni'), ('Cassa', '20 milioni')]

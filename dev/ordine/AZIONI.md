@@ -2,7 +2,7 @@
 
 Tutto quello che serve per scrivere un capitolo nuovo senza perdere il filo.
 
-- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`.
+- Le lezioni: un file per parte di capitolo. Capitolo 1: `azioni_c1a.py`, `azioni_c1b.py`, `azioni_c1c.py`. Capitolo 5: `azioni_c5a.py` … `azioni_c5f.py`. Capitolo 6: `azioni_c6a.py`, `azioni_c6b.py`, `azioni_c6c.py`. Capitolo 7: `azioni_c7a.py`, `azioni_c7b.py`, `azioni_c7c.py`.
 - I numeri della storia, con i controlli: `azioni_dati.py`.
 - Il montaggio: `azioni_src.py`. Gli attrezzi comuni (pagine, disegni, passi da fare, controlli): `lezioni_lib.py`.
 
@@ -34,6 +34,8 @@ Non si copiano né si traducono testi, esempi o domande di altri (manuali, dispe
 - Velonda vende soprattutto in Europa e compra motori e batterie in Asia. Ha solo azioni ordinarie.
 - Il capitolo 5 finisce così: per Nora 12 € è un prezzo onesto ma pieno, senza margine di sicurezza; le va bene. Il capitolo 6 riparte da «come la compro?».
 - **Il capitolo 6 finisce così**: Nora compra le sue 250 azioni con un ordine con limite a 12,10 €, valido un giorno, a mattina avviata. Spende 3.012 € più 5 € di commissione: in tutto 17 € di costi, lo 0,57%. Due giorni lavorativi dopo è socia di Velonda. Il capitolo 7 riparte da «cosa mi spetta da socio?».
+- **Il capitolo 7** non ha una scena finale: Nora è socia, e il capitolo spiega che cosa le spetta (dividendo, riacquisti, frazionamenti, aumenti di capitale, voto). Il capitolo 8 riparte da «come misuro com'è andata?».
+- **Il consiglio di amministrazione di Velonda** ha 9 membri. La famiglia Rinaldi, con il 60%, sceglie la lista che vince; almeno un consigliere viene dalla lista di minoranza (la regola italiana delle quotate).
 - **La banca di Nora** chiede 5 € per ogni ordine. Nora non usa ordini stop: decide guardando il valore, non il prezzo.
 - **Il libro degli ordini di Velonda** (una fotografia, sempre la stessa in tutto il capitolo 6): chi compra, 150 azioni a 11,98 €, 200 a 11,95 €, 400 a 11,90 €; chi vende, 100 a 12,02 €, 100 a 12,05 €, 300 a 12,10 €. Prezzo di mezzo 12,00 €, differenza denaro-lettera 4 centesimi (0,33%). Velonda è un'azienda media con un libro sottile: 250 azioni a mercato salgono di tre livelli (1.202 + 1.205 + 605 = 3.012 €, in media 12,048 €).
 - Velonda vale 240 milioni: sta sotto la soglia di 500 milioni dell'imposta italiana sugli acquisti di azioni, quindi Nora non la paga.
@@ -93,7 +95,7 @@ Cifre del capitolo 5, da non contraddire nei prossimi:
 - P/E giusto di Velonda: 60% / (9% − 5%) = 15, contro un P/E atteso di 14,8. Di Nordciclo: 8,9 contro 9,8. Nordciclo con Gordon: 3,83 €;
 - metodo dei simili: P/E medio 15 → 11,25 €; P/CF medio 12,5 → 12,50 €; EV/EBITDA medio 9,67 → 11,50 €; P/B medio 2,35 → 14,10 € e P/S medio 0,95 → 14,25 € (gonfiati da Pedalta);
 - contro la sua storia: P/E medio degli ultimi dieci anni 14 → 10,50 €;
-- **ipotesi di scuola, che non sono fatti della storia**: l'aumento di capitale (a metà anno nel capitolo 5; 4 milioni di azioni nuove, una ogni cinque, nel capitolo 1), la fabbrica di batterie da 36 milioni, gli anni «magro» e «ottimo» (risultato operativo 6 e 48), il prestito convertibile da 20 milioni e i 3 milioni di opzioni dell'utile diluito, il magazzino venduto con 5 milioni di guadagno; nel capitolo 6 il richiamo di bici difettose con apertura a 8,50 € (lezione sugli stop), la commessa di un Comune con l'asta di apertura a 12,20 € (700 azioni scambiate), e le persone di contorno Luca, Marta, Giulia e Marco, che servono solo a fare i conti dei costi. Velonda non ha azioni proprie, privilegiate, opzioni né convertibili: utile base e diluito coincidono.
+- **ipotesi di scuola, che non sono fatti della storia**: l'aumento di capitale (a metà anno nel capitolo 5; 4 milioni di azioni nuove, una ogni cinque, nel capitolo 1), la fabbrica di batterie da 36 milioni, gli anni «magro» e «ottimo» (risultato operativo 6 e 48), il prestito convertibile da 20 milioni e i 3 milioni di opzioni dell'utile diluito, il magazzino venduto con 5 milioni di guadagno; nel capitolo 6 il richiamo di bici difettose con apertura a 8,50 € (lezione sugli stop), la commessa di un Comune con l'asta di apertura a 12,20 € (700 azioni scambiate), e le persone di contorno Luca, Marta, Giulia e Marco, che servono solo a fare i conti dei costi; nel capitolo 7 il dividendo straordinario da 0,50 € (10 milioni, metà della cassa), il riacquisto da 9 milioni a 12 € (750.000 azioni), il raggruppamento uno ogni dieci, il frazionamento due per uno, le azioni gratuite una ogni cinque, e l'aumento di capitale da 36 milioni a 9 €, una azione nuova ogni cinque (prezzo teorico 11,50 €, diritto 0,50 €; sono le stesse 4 milioni di azioni nuove del capitolo 1). Velonda non ha azioni proprie, privilegiate, opzioni né convertibili: utile base e diluito coincidono.
 
 ## Le lettere delle formule
 
@@ -172,9 +174,28 @@ Che cosa è italiano o europeo, da segnalare quando si tradurrà: gli orari di B
 - **gennaio 2027**: l'aliquota dell'imposta sugli acquisti di azioni (az-6-06 dice «0,1% fino al 2025, 0,2% nel 2026»; il disegno di legge di bilancio 2027 propone un altro raddoppio);
 - **11 ottobre 2027**: l'Unione Europea passa al regolamento a un giorno. Vanno riscritte le tabelle dei giorni, le date del dividendo e le domande di az-6-08, e i «due giorni» di az-6-01.
 
+## Il capitolo 7, lezione per lezione
+
+«Cosa mi spetta da socio?»: 6 lezioni in 3 parti, 54 minuti, nessun laboratorio. Tutte allo standard di `dev/SCRITTURA.md`. Dà per scontata l'unità «Gli strumenti» delle Basi.
+
+| Lezione | L'idea che rovescia | Il fatto vero |
+|---|---|---|
+| `az-7-01` Il dividendo non è un regalo | Il dividendo è un guadagno in più, che si aggiunge al valore delle azioni | Microsoft, 15 novembre 2004: stacca 3,08 dollari, a metà mattina l'azione ne perde 2,52 |
+| `az-7-02` Il dividendo alto, e quello sicuro | Un dividendo che rende il 10% è un affare | Shell, 30 aprile 2020: rendimento sopra il 10%, poi il primo taglio dal 1945, da 47 a 16 centesimi |
+| `az-7-03` Il dividendo che non si vede | Se l'azienda ricompra le sue azioni, a me non viene in tasca niente | S&P 500, dodici mesi a settembre 2025: 1.020 miliardi di riacquisti contro 665 di dividendi |
+| `az-7-04` Più azioni, meno azioni | Un raggruppamento è una buona notizia: ogni azione vale dieci volte tanto | Citigroup, maggio 2011: una nuova ogni dieci, da 29 a 2,9 miliardi di azioni |
+| `az-7-05` L'aumento di capitale: tre strade | Davanti a un aumento di capitale, se non faccio niente non perdo niente | UniCredit, febbraio 2017: 13 azioni nuove ogni 5, a 8,09 €, sottoscritto al 99,8% |
+| `az-7-06` La tua voce in assemblea | Con poche azioni il mio voto non conta niente | Engine No. 1, maggio 2021: con lo 0,02% porta tre consiglieri nel consiglio di Exxon |
+
+Parti: 1 «Il dividendo» (01-02), 2 «Le altre strade» (03-04), 3 «Quando ti chiedono di scegliere» (05-06).
+
+Già detto in altri capitoli, e qui solo richiamato: il dividendo non è dovuto (az-1-02), il diritto di opzione in breve (az-1-05), il frazionamento (az-5-04, Nvidia), i riacquisti e l'utile per azione (az-5-05, Apple), le tre date del dividendo (az-6-08).
+
+Che cosa è italiano, da segnalare quando si tradurrà: l'imposta del 26% sui dividendi (az-7-01, az-7-03), i diritti non usati venduti dall'azienda e il periodo di almeno quattordici giorni (az-7-05), la lista di minoranza, la record date a sette giorni di Borsa, il rappresentante designato, i risultati entro cinque giorni e il dato Consob sul primo socio (az-7-06).
+
 ## Aggiungere un capitolo
 
-1. Un file per parte (`azioni_c7a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C7 = dict(id='az-c7', name=<la domanda, uguale a quella della mappa>, num=7, pre=[...], parts=[dict(sid='az-7-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-7-01` …) non cambiano mai più: i progressi sono legati a quelle.
+1. Un file per parte (`azioni_c8a.py` …), ognuno con `LEZIONI = [LF(...), ...]`. In `azioni_src.py`: `C8 = dict(id='az-c8', name=<la domanda, uguale a quella della mappa>, num=8, pre=[...], parts=[dict(sid='az-8-p1', name=..., lab=<nome o niente>, lessons=...)])` e una riga in `CAPITOLI`, con il suo seme. Le chiavi delle lezioni (`az-8-01` …) non cambiano mai più: i progressi sono legati a quelle.
 2. I numeri nuovi della storia in `azioni_dati.py`, con il loro controllo.
 3. Se servono leve nuove: il conto in `LEVERS` (`p35_steps.js`) e i nomi dei cursori e dei risultati in `LEVE` (in fondo ad `azioni_src.py`).
 4. Se c'è un laboratorio: gli stampi in `p44_motore.js` con `lab: '<nome>'`, in italiano e in inglese, e il secondo conto in `dev/giochi/ricalcola.py`.

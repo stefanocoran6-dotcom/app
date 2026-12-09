@@ -1,7 +1,7 @@
 # Contenuti della materia "Azioni". Scrive azioni.json, che build.sh inserisce in ordine.js come AZIONI_UNITS.
 # Ogni capitolo è una domanda che si fa Nora, che vuole investire in Velonda (azienda inventata): la storia, i numeri e le regole di scrittura stanno in AZIONI.md.
 # I testi sono scritti da zero. Gli argomenti sono quelli di ogni manuale di valutazione; esempi, numeri, ordine e parole sono nostri.
-# Un capitolo è diviso in parti, e ogni parte ha il suo file: azioni_c1a.py ... azioni_c1c.py, azioni_c5a.py ... azioni_c5f.py, azioni_c6a.py ... azioni_c6c.py. I numeri della storia e i loro controlli sono in azioni_dati.py.
+# Un capitolo è diviso in parti, e ogni parte ha il suo file: azioni_c1a.py ... azioni_c1c.py, azioni_c5a.py ... azioni_c5f.py, azioni_c6a.py ... azioni_c6c.py, azioni_c7a.py ... azioni_c7c.py. I numeri della storia e i loro controlli sono in azioni_dati.py.
 # Uso: python3 dev/ordine/azioni_src.py   (lo lancia build.sh)
 import json, os
 from lezioni_lib import controlla, bilancia, nb
@@ -9,6 +9,7 @@ import azioni_dati   # all'import controlla che tutti i numeri della storia torn
 import azioni_c5a as A, azioni_c5b as B, azioni_c5c as C, azioni_c5d as D, azioni_c5e as E, azioni_c5f as F
 import azioni_c1a as A1, azioni_c1b as B1, azioni_c1c as C1c
 import azioni_c6a as A6, azioni_c6b as B6, azioni_c6c as C6c
+import azioni_c7a as A7, azioni_c7b as B7, azioni_c7c as C7c
 H = os.path.dirname(os.path.abspath(__file__))
 
 # =====================================================================================================
@@ -46,9 +47,20 @@ C6 = dict(id='az-c6', name='Come la compro?', num=6,
     dict(sid='az-6-p2', name='Ordini, orari e costi', lessons=B6.LEZIONI),
     dict(sid='az-6-p3', name='Le regole, e dopo il clic', lessons=C6c.LEZIONI)])
 
+# =====================================================================================================
+# CAPITOLO 7 · COSA MI SPETTA DA SOCIO?  (6 lezioni in 3 parti, tutte allo standard di dev/SCRITTURA.md; nessun laboratorio)
+# Le chiavi (az-7-01 ... az-7-06) non cambiano più.
+# =====================================================================================================
+C7 = dict(id='az-c7', name='Cosa mi spetta da socio?', num=7,
+  pre=[dict(course='basi', unit='basi-u2', name='Gli strumenti')],
+  parts=[
+    dict(sid='az-7-p1', name='Il dividendo', lessons=A7.LEZIONI),
+    dict(sid='az-7-p2', name='Le altre strade', lessons=B7.LEZIONI),
+    dict(sid='az-7-p3', name='Quando ti chiedono di scegliere', lessons=C7c.LEZIONI)])
+
 # Ogni capitolo distribuisce le sue risposte giuste tra A, B e C per conto suo, con il suo seme: aggiungere un capitolo non sposta le risposte degli altri.
 # Nel file i capitoli stanno in ordine di numero: è l'ordine in cui l'app li propone.
-CAPITOLI = [(C5, 'finlearn'), (C1, 'finlearn-az-c1'), (C6, 'finlearn-az-c6')]
+CAPITOLI = [(C5, 'finlearn'), (C1, 'finlearn-az-c1'), (C6, 'finlearn-az-c6'), (C7, 'finlearn-az-c7')]
 UNITS = sorted([c for c, _ in CAPITOLI], key=lambda c: c['num'])
 # cursori e risultati dei modelli delle leve (il conto è in LEVERS, dentro p35_steps.js)
 LEVE = dict(pecresc=(('g', 'anni'), ('g', 'anni', 'pe10')), leva=(('D',), ('D', 'pe10')), unanno=(('p1', 'rr'), ('Vc', 'rr')),
@@ -61,6 +73,8 @@ assert [l['key'] for p in C1['parts'] for l in p['lessons']] == ['az-1-%02d' % k
 assert all(l.get('idea') for p in C1['parts'] for l in p['lessons']), 'il capitolo 1 è tutto allo standard nuovo'
 assert [l['key'] for p in C6['parts'] for l in p['lessons']] == ['az-6-%02d' % k for k in range(1, 9)], 'le chiavi devono essere az-6-01 ... az-6-08, in ordine'
 assert all(l.get('idea') for p in C6['parts'] for l in p['lessons']), 'il capitolo 6 è tutto allo standard nuovo'
+assert [l['key'] for p in C7['parts'] for l in p['lessons']] == ['az-7-%02d' % k for k in range(1, 7)], 'le chiavi devono essere az-7-01 ... az-7-06, in ordine'
+assert all(l.get('idea') for p in C7['parts'] for l in p['lessons']), 'il capitolo 7 è tutto allo standard nuovo'
 # il caso deve stare sotto le due linguette: testo lungo, con la domanda nell'ultimo capoverso
 for e in F.LEZIONI[-1]['ex']: assert len(e['q']) > 260 and e['q'].startswith(F.CASO), 'domanda del caso senza i dati'
 with open(H + '/azioni.json', 'w', encoding='utf-8') as f: json.dump(nb(UNITS), f, ensure_ascii=False, separators=(',', ':'))

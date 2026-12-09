@@ -339,3 +339,90 @@ La lezione dice «più della metà» e «il 4% migliore», senza cifre più prec
   https://www.borsaitaliana.it/notizie/sotto-la-lente/calendario-societario-dividendi.htm
   https://www.borsaitaliana.it/borsa/glossario/data-ex-dividendo.html
 - Rendimento delle azioni nel mondo, circa il 5% l'anno oltre l'inflazione (az-6-06): è la fonte `rendimenti-1900-2024` del capitolo 1.
+
+# Capitolo 7 · «Cosa mi spetta da socio?» (tutti i fatti controllati il 9 dicembre 2026)
+
+## `microsoft-2004` (lezione az-7-01)
+
+- Lunedì 15 novembre 2004 le azioni Microsoft «were recently trading at $27.45, down $2.52, or 8.4%, from Friday's close of $29.97» (alle 10:09 di New York); quel giorno staccavano lo «special $3 payout» più il «regular 8-cent quarterly dividend», in tutto «$3.08»; il dividendo straordinario «comes to about $32 billion and is the biggest such giveaway in corporate history»; «Stock prices usually fall by an amount corresponding to the value of their dividend».
+  TheStreet, 15 novembre 2004, «Microsoft Goes Ex-Dividends».
+  https://www.thestreet.com/technology/microsoft-goes-ex-dividends-10194267
+- «a special dividend of $3.00 per share, or $32.64 billion, which was paid on December 2, 2004, to shareholders of record on November 17, 2004». Cassa e investimenti a breve: 60.592 milioni di dollari al 30 giugno 2004, 34.504 milioni al 31 dicembre 2004.
+  Microsoft, modulo 10-Q del trimestre chiuso il 31 dicembre 2004.
+  https://www.sec.gov/Archives/edgar/data/0000789019/000119312505013133/d10q.htm
+- L'annuncio del 2004 (32 miliardi una tantum, circa 60 miliardi in cassa prima), riportato da A. Damodaran.
+  https://pages.stern.nyu.edu/%7eadamodar/New_Home_Page/articles/microsoftspecialdividend.htm
+- I conti della lezione: 29,97 − 27,45 = 2,52; 2,52 / 29,97 = 8,4%; 2,52 / 3,08 = 82% del dividendo.
+
+## `shell-2020` (lezione az-7-02)
+
+- 30 aprile 2020: «Royal Dutch Shell has slashed its dividend for the first time since World War II»; il dividendo trimestrale scende a 16 centesimi di dollaro per azione, da 47; le azioni «plunged as much as 8% in London».
+  CNN, 30 aprile 2020.
+  https://amp.cnn.com/cnn/2020/04/30/investing/shell-dividend-cut
+- Taglio del 66% («First dividend cut since 1945»); prima del taglio il rendimento del dividendo «pushed above 10% this year»; le azioni erano scese da 2.258 pence a inizio anno a 916 nelle vendite di marzo; all'annuncio −6% e oltre, a 1.371 pence.
+  Morningstar UK, 30 aprile 2020, «Shell's First Dividend Cut Since WW2».
+  https://morningstar.co.uk/uk/news/201989/shells-first-dividend-cut-since-ww2.aspx
+- I conti della lezione: (47 − 16) / 47 = 66%, «due terzi in meno»; nella lezione il calo del giorno è scritto «oltre il 6%», che vale per tutte e due le fonti.
+
+## `riacquisti-sp500-2025` (lezione az-7-03)
+
+- Nei dodici mesi fino a settembre 2025 le aziende dell'S&P 500 hanno speso in riacquisti «a record $1.020 trillion»; i dividendi hanno fatto «a record $664.9 billion»; in tutto 1.685 miliardi di dollari. Nel terzo trimestre 2025 le prime 20 aziende hanno fatto il 49,5% dei riacquisti. Nel 2024: 942,55 miliardi.
+  S&P Dow Jones Indices, comunicato del 18 dicembre 2025.
+  https://press.spglobal.com/2025-12-18-S-P-500-Q3-2025-Buybacks-Post-Modest-6-2-Gain-to-249-0-Billion-After-Declining-20-1-Amidst-Uncertainty-in-Q2-Q4-2025-Expenditures-Expected-to-Post-Similar-Growth,-As-2025-Anticipates-a-Record-1-Trillion
+- La stessa serie, nel comunicato del trimestre prima (17 settembre 2025: record trimestrale di 293 miliardi nel primo trimestre).
+  https://press.spglobal.com/2025-09-17-S-P-500-Q2-2025-Buybacks-Declines-20-Amidst-Uncertainty-to-235-Billion-From-Q1-2025s-Record-293-Billion-Q3-2025-Expenditures-Expected-to-Increase-Back-to-Near-Record-Levels
+- Nota: è una serie di dati che calcola una sola fonte, chi tiene l'indice. Le cifre sono scritte come le dà lei, arrotondate al miliardo.
+- I conti della lezione: 1.020 / 665 = 1,53, «una volta e mezzo»; 49,5%, «quasi metà».
+
+## `citigroup-raggruppamento-2011` (lezione az-7-04)
+
+- «1-for-10 reverse stock split», efficace «as of 4:10 p.m. Friday, May 6, 2011»; da lunedì 9 maggio le azioni si scambiano già raggruppate; le azioni in circolazione passano «from approximately 29 billion to approximately 2.9 billion»; per le frazioni, chi le aveva «will receive a cash payment from the net proceeds of that sale in lieu of such fractional share».
+  Citigroup, comunicato del 9 maggio 2011 (modulo 8-K).
+  https://www.sec.gov/Archives/edgar/data/831001/000119312511131957/dex991.htm
+- L'annuncio, 21 marzo 2011: il titolo «closed Friday at $4.50»; molti grandi investitori evitano le azioni sotto i 5 dollari; lo Stato americano aveva salvato la banca con 45 miliardi di dollari («its $45 billion Citi bailout»).
+  CNN Money, 21 marzo 2011.
+  https://money.cnn.com/2011/03/21/news/companies/citigroup_reverse_stock_split/index.htm
+- Nella lezione non si cita il prezzo del 9 maggio: si dice che ogni azione nuova «vale come dieci di prima».
+
+## `unicredit-aumento-2017` (lezione az-7-05)
+
+- 1 febbraio 2017: prezzo di sottoscrizione «Euro 8,09 per azione»; rapporto «di n. 13 azioni ordinarie di nuova emissione ogni n. 5 azione ordinaria e/o di risparmio posseduta»; il prezzo incorpora «uno sconto del 38% circa» rispetto al prezzo teorico dopo lo stacco del diritto (TERP), calcolato sul prezzo ufficiale del 1 febbraio; «massime n. 1.606.876.817 nuove azioni ordinarie», per «massimi Euro 12.999.633.449,53»; diritti esercitabili dal 6 al 23 febbraio 2017.
+  UniCredit, comunicato del 1 febbraio 2017.
+  https://www.unicreditgroup.eu/it/press-media/press-releases-price-sensitive/2017/comunicato-stampa2.html
+- 23 febbraio 2017: aumento sottoscritto per «euro 12.968.720.936,60», il 99,8% dell'offerta; i diritti non esercitati (1.469.645) «saranno offerti in borsa a partire dal 27 febbraio 2017».
+  UniCredit, comunicato del 23 febbraio 2017.
+  https://www.unicreditgroup.eu/it/press-media/press-releases-price-sensitive/2017/aumento-di-capitale-unicredit-.html
+- Seconda fonte su prezzo, rapporto e sconto: FIRSTonline, «UniCredit fissa il prezzo: sconto del 38% per l'aumento».
+  https://www.firstonline.info/en/unicredit-fissa-il-prezzo-sconto-del-38-per-laumento/
+- I conti della lezione: chi non fa niente ha 5 azioni su 18, il 27,8%. Con uno sconto d del 38% sul prezzo teorico, il prezzo teorico è 5P / (5 + 13d) = 0,503 P: il diritto vale circa metà del prezzo dell'azione, e chi lo lascia scadere perde circa metà del valore. 1.606.876.817 × 8,09 = 12.999.633.449,53 €, l'importo massimo del comunicato.
+
+## `engine-no1-exxon-2021` (lezione az-7-06)
+
+- Engine No. 1, fondo nato «just last year», aveva lo 0,02% delle azioni Exxon («according to the proxy advisory firm ISS»); all'assemblea del 26 maggio 2021 ha portato in consiglio almeno due dei quattro candidati che aveva proposto; BlackRock ha votato per tre dei suoi candidati («Exxon's energy transition strategy falls short of what is necessary»); «Winning a seat for any directors at all is an unprecedented achievement by activist shareholders».
+  NPR, 26 maggio 2021.
+  https://www.npr.org/2021/05/26/1000448553/tiny-fund-scores-historic-win-in-battle-against-exxonmobil-over-future-of-oil
+- 2 giugno 2021: il terzo posto in consiglio; «Engine No. 1, which has a 0.02% stake in Exxon»; con lui CalPERS, CalSTRS e il fondo pensione dello Stato di New York.
+  CNBC, 2 giugno 2021.
+  https://www.cnbc.com/2021/06/02/activist-firm-engine-no-1-claims-third-exxon-board-seat-.html
+
+## Le definizioni e le regole del capitolo 7
+
+- Il prezzo il giorno dello stacco: «ribasso tecnico pari all'importo distribuito» (Borsa Italiana, «Calendario societario e dividendi»; è anche la fonte delle tre date, già citata nel capitolo 6).
+  https://www.borsaitaliana.it/notizie/sotto-la-lente/calendario-societario-dividendi.htm
+- Imposte sui dividendi in Italia (az-7-01, az-7-03): per le persone fisiche, «ritenuta alla fonte a titolo di imposta del 26%» (informazionefiscale.it, «Tassazione dividendi 2026»); per le azioni quotate tenute presso un intermediario, «imposta sostitutiva del 26% ai sensi dell'art. 27-ter DPR 600/73» (fiscomania.com). Sui guadagni di prezzo si paga quando si vende. **Regola italiana: da segnalare nelle traduzioni.**
+  https://www.informazionefiscale.it/dividendi-tassazione-2023-regime-transitorio
+  https://fiscomania.com/dividendi-tassazione-rendite-finanziarie/
+- Diritto di opzione (az-7-05): codice civile, art. 2441: le azioni nuove si offrono ai soci «in proporzione al numero delle azioni possedute»; per esercitare l'opzione «deve essere concesso un termine non inferiore a quattordici giorni»; nelle società quotate i diritti non esercitati «devono essere offerti nel mercato regolamentato» dagli amministratori, per conto della società, entro il mese dopo la scadenza, «per almeno due sedute».
+  https://www.brocardi.it/codice-civile/libro-quinto/titolo-v/capo-v/sezione-x/art2441.html
+- Lista di minoranza (az-7-06): TUF, art. 147-ter: i consiglieri delle quotate sono «eletti sulla base di liste di candidati»; «almeno uno dei componenti del consiglio di amministrazione è espresso dalla lista di minoranza» più votata, non collegata con chi ha presentato o votato la lista arrivata prima.
+  https://brocardi.it/testo-unico-intermediazione-finanziaria/parte-iv/titolo-iii/capo-ii/sezione-iv-bis/art147ter.html
+- Record date dell'assemblea: TUF, art. 83-sexies, comma 2: conta la situazione dei conti alla fine della giornata contabile del «settimo giorno di mercato aperto precedente la data fissata per l'assemblea»; le registrazioni successive «non rilevano». Lo ripete l'art. 125-bis, comma 4, lettera c (l'avviso di convocazione).
+  https://www.brocardi.it/testo-unico-intermediazione-finanziaria/parte-iii/titolo-ii-bis/capo-iv/sezione-i/art83sexies.html
+- Rappresentante designato: TUF, art. 135-undecies: le quotate designano per ogni assemblea, salvo diversa previsione dello statuto, un soggetto a cui conferire la delega con istruzioni di voto; «Il conferimento della delega non comporta spese per il socio».
+  https://www.brocardi.it/testo-unico-intermediazione-finanziaria/parte-iv/titolo-iii/capo-ii/sezione-ii-ter/art135undecies.html
+- Risultati delle votazioni: TUF, art. 125-quater, comma 2: il rendiconto sintetico delle votazioni (azioni rappresentate, voti favorevoli, contrari, astensioni) è «reso disponibile sul sito internet della società entro cinque giorni dalla data dell'assemblea».
+  https://brocardi.it/testo-unico-intermediazione-finanziaria/parte-iv/titolo-iii/capo-ii/sezione-ii/art125quater.html
+- Concentrazione della proprietà (az-7-06): a fine 2025 «la quota detenuta dal principale azionista si attesta in media al 48,7%» (Consob, Rapporto 2026 sulla corporate governance delle società quotate italiane, riportato da Teleborsa il 2 luglio 2026).
+  https://www.teleborsa.it/News/2026/07/02/consob-meno-donne-al-vertice-di-societa-quotate-in-calo-gli-investitori-istituzionali-161.html
+  https://www.consob.it/web/area-pubblica/rapporto-sulla-corporate-governance
+- Frazionamento e raggruppamento: richiamano la lezione az-5-04 (Nvidia, giugno 2024, fonte `nvidia-frazionamento-2024`).

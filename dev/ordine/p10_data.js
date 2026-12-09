@@ -305,7 +305,16 @@ const GLOSS_DEF = {
   'abuso di informazioni privilegiate': ['Abuso di informazioni privilegiate', 'Comprare o vendere usando una notizia precisa, non pubblica e capace di muovere il prezzo, oppure passarla ad altri. È vietato, e in Italia è un reato. In inglese: insider trading.'],
   consob: ['Consob', 'L\'autorità italiana che vigila su mercati, società quotate e intermediari: controlla che siano trasparenti e corretti. Non dice se un investimento conviene.'],
   stacco: ['Stacco del dividendo', 'Il giorno da cui chi compra un\'azione non riceve più il dividendo appena deciso. Quel giorno il prezzo parte più basso, più o meno dell\'importo.'],
-  'record date': ['Record date', 'Il giorno in cui si fotografa chi è socio e ha diritto al dividendo: di norma il giorno lavorativo dopo lo stacco.'],
+  'record date': ['Record date', 'Il giorno in cui si fotografa chi è socio. Per il dividendo è di norma il giorno lavorativo dopo lo stacco; per votare in assemblea, il settimo giorno di Borsa prima.'],
+  // ---- azioni: cosa mi spetta da socio? ----
+  'dividendo straordinario': ['Dividendo straordinario', 'Un dividendo pagato una volta sola, quando l\'azienda ha cassa in più. Non si ripete: non va contato nel rendimento degli anni dopo.'],
+  acconto: ['Acconto sul dividendo', 'Una parte del dividendo pagata durante l\'anno, prima che i conti siano approvati. Il resto, il saldo, arriva dopo.'],
+  'dividendo in azioni': ['Dividendo in azioni', 'Un dividendo pagato con azioni nuove invece che con soldi. Ricevi più azioni, ma ognuna vale un po\' meno.'],
+  riacquisto: ['Riacquisto di azioni', 'Quando un\'azienda usa la sua cassa per ricomprare in Borsa le proprie azioni. Chi vende incassa; chi resta ha una fetta più grande della stessa azienda.'],
+  'azioni gratuite': ['Azioni gratuite', 'Azioni nuove date ai soci senza pagare, in proporzione a quelle che hanno. Come un frazionamento: più azioni, ognuna con un prezzo più basso.'],
+  resti: ['Resti', 'Le azioni che avanzano in un raggruppamento perché non bastano a farne una nuova. Di solito vengono vendute, e chi le aveva riceve i soldi.'],
+  'prezzo teorico': ['Prezzo teorico', 'Il prezzo che un\'azione dovrebbe avere dopo un aumento di capitale con sconto: il valore delle azioni vecchie più i soldi nuovi, diviso tutte le azioni.'],
+  delega: ['Delega', 'In assemblea: l\'incarico a un\'altra persona di votare al posto tuo, con le tue istruzioni.'],
   // ---- azioni: costa tanto o poco? ----
   'valore intrinseco': ['Valore intrinseco', 'Quanto vale davvero un\'azione, per quello che l\'azienda darà ai soci nel tempo. Non si legge da nessuna parte: si stima, e stime diverse danno cifre diverse.'],
   sottovalutata: ['Sottovalutata', 'Si dice di un\'azione che costa meno del valore che le è stato stimato.'],
@@ -376,6 +385,7 @@ const GLOSS_DEF = {
   nav: ['NAV', 'Il valore netto di quello che una società possiede: attività al valore di oggi meno debiti. In inglese net asset value.']
 };
 const GLOSS_ALIAS = { ordinarie: 'azioni ordinarie', azionista: 'socio', quotarsi: 'quotazione',
+  straordinario: 'dividendo straordinario', 'in azioni': 'dividendo in azioni', riacquisti: 'riacquisto', 'riacquisto di azioni': 'riacquisto', 'acconto sul dividendo': 'acconto', deleghe: 'delega', resto: 'resti', 'azione gratuita': 'azioni gratuite',
   intermediari: 'intermediario', broker: 'intermediario', '1 l\'intermediario': 'intermediario', 'cassa di compensazione': 'controparte centrale', '3 la controparte centrale': 'controparte centrale', '4 il depositario centrale': 'depositario centrale',
   'il regolamento': 'regolamento', margini: 'garanzie', libro: 'libro degli ordini', 'ordine a mercato': 'a mercato', 'ordine con limite': 'con limite', stop: 'ordine stop', gap: 'salto di prezzo', aste: 'asta', 'asta di chiusura': 'asta',
   dealer: 'market maker', 'insider trading': 'abuso di informazioni privilegiate', 'data di stacco': 'stacco', '2 la differenza denaro-lettera': 'differenza denaro-lettera', '1 la commissione': 'commissione',
