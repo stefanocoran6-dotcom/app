@@ -494,6 +494,8 @@ function MateriaScreen({ nav, id, corso }) {
   const [ci, setCi] = useState(() => { const k = m.corsi.findIndex(x => x.code === corso); return k >= 0 ? k : Math.max(0, m.corsi.findIndex(x => x.caps.some(y => y.u && !capFatto(y)))); });
   const C = m.corsi[ci] || null, c = C ? C.app : null, mine = !!c && inMyApp(c.id), begun = !!c && doneCount(c.lessons) > 0;
   const pronti = C ? C.caps.filter(x => x.u).length : 0, fatti = C ? C.caps.filter(capFatto).length : 0;
+  // il pulsante in fondo porta al primo capitolo pronto ancora da fare di QUESTO corso (le Basi sulla mappa sono due corsi, nell'app un percorso solo)
+  const daFare = C ? C.caps.find(x => x.u && !capFatto(x)) || null : null;
   // aggiunge il corso ai propri percorsi (se non c'è già) e apre il capitolo
   const open = u => { misAddCourse(c.id); s2set(x => ({ cur: c.id, started: Array.from(new Set([...(x.started || []), c.id])) })); nav.replace('percorso', { course: c.id, unit: u ? u.id : null }); };
   const vai = P => (P.mat === m ? setCi(m.corsi.indexOf(P)) : nav.go('schedaMateria', { id: P.mat.sig, corso: P.code }));
@@ -512,7 +514,7 @@ function MateriaScreen({ nav, id, corso }) {
         <h2 class="o-h2" style="font-size:22px;line-height:26px;margin:2px 0 14px">${C.title}</h2>
         <${Stats3} items=${conta3(C.caps.length, pronti, fatti)}/>
         <div style="margin-top:16px;padding:12px 14px;background:${T_BG};border-radius:16px"><p class="o-body"><b style="font-weight:800">Alla fine</b> ${C.fine}</p></div>
-        ${pre.length > 0 && html`<div class="o-rowf" style="gap:8px;flex-wrap:wrap;margin-top:12px"><span class="o-lab">Serve prima:</span>${pre.map(x => { const ok = x.P.caps.length > 0 && x.P.caps.every(capFatto);
+        ${pre.length > 0 && html`<div class="o-rowf" style="gap:8px;flex-wrap:wrap;margin-top:12px"><span class="o-lab">Serve prima:</span>${pre.map(x => { const cc = x.da ? x.P.caps.slice(x.da - 1, x.a) : x.P.caps, ok = cc.length > 0 && cc.every(capFatto);
           return html`<button key=${x.P.code} type="button" class="o-chip2" onClick=${() => vai(x.P)} style="display:inline-flex;align-items:center;gap:6px">${ok && PathIco(D_CHECK, 14, 3.2)}${corsoNome(x.P)}${x.da ? (x.da === x.a ? `, capitolo ${x.da}` : `, capitoli ${x.da}-${x.a}`) : ''}</button>`; })}</div>`}
         <h2 class="o-h2" style="font-size:18px;margin:22px 0 4px">I capitoli</h2>
         ${!(c && !c.chapters) && html`<p class="o-s" style="margin-bottom:4px">Ogni capitolo risponde a una domanda.</p>`}
@@ -522,7 +524,7 @@ function MateriaScreen({ nav, id, corso }) {
               <span class="o-grow o-col" style="gap:1px"><span style="font-size:15px;line-height:20px;font-weight:800">${x.q}</span><span class="o-s">${fatto ? 'Fatto' : d > 0 ? `${d} di ${plural(ls.length, 'lezione', 'lezioni')}` : plural(ls.length, 'lezione', 'lezioni')}</span></span>${!fatto && d === 0 && html`<span class="o-tag" style="background:${MENTA}">Pronto</span>`}${PathIco(D_NEXT, 18, 2.6)}</button></li>`
             : html`<li key=${x.n} class="o-rowf" style="gap:12px;min-height:48px;padding:6px 14px 6px 10px;border:2px dashed ${INK};border-radius:14px;background:${T_BG}">${dot}<span style="font-size:15px;line-height:20px;font-weight:700">${x.q}</span></li>`; })}</ol></div>`)}
         <p class="o-s" style="text-align:center;font-size:14px;font-weight:700;color:${INK};margin-top:22px">${pronti === 0 ? 'Questo corso è ancora da scrivere: i capitoli arrivano uno alla volta.' : pronti < C.caps.length ? 'Gli altri capitoli arrivano uno alla volta.' : 'Tutti i capitoli sono pronti.'}</p>
-        <div style="padding:12px 0 max(30px,calc(env(safe-area-inset-bottom) + 12px))">${c ? html`<${Btn} cls="lg" onClick=${() => open(null)}>${!mine ? 'Aggiungi alla mia app e inizia' : begun ? 'Continua il percorso' : 'Inizia il percorso'}<//>` : html`<${Btn} cls="lg" disabled=${true}>In arrivo<//>`}</div></div>`
+        <div style="padding:12px 0 max(30px,calc(env(safe-area-inset-bottom) + 12px))">${c ? html`<${Btn} cls="lg" onClick=${() => open(daFare ? daFare.u : null)}>${!mine ? 'Aggiungi alla mia app e inizia' : begun ? 'Continua il percorso' : 'Inizia il percorso'}<//>` : html`<${Btn} cls="lg" disabled=${true}>In arrivo<//>`}</div></div>`
       : html`<p class="o-s" style="text-align:center;font-size:14px;font-weight:700;color:${INK};margin-top:22px">I corsi di questa materia sono ancora da disegnare.</p>
         <div style="padding:12px 0 max(30px,calc(env(safe-area-inset-bottom) + 12px))"><${Btn} cls="lg" disabled=${true}>In arrivo<//></div>`}
     <//>

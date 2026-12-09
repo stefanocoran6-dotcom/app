@@ -344,9 +344,10 @@ const hasTerms = text => (String(text || '').match(/\*\*[^*]+\*\*/g) || []).some
 // i suoi corsi, al massimo uno per gradino (Risparmio, Investo, Valuto, Gestisco). Un corso è una fila di capitoli e ogni capitolo è una domanda.
 // Quello che c'è già sta nei corsi veri dell'app; MAPPA_APP dice quale corso della mappa è quale corso dell'app:
 //   - corso a capitoli (Azioni): il capitolo N della mappa è pronto se nel corso c'è l'unità con num N; gli altri sono «in arrivo»;
-//   - corso a unità (le Basi): i capitoli sono le sue unità, con i nomi e l'ordine che hanno lì (così valgono anche in inglese e per paese).
+//   - corso fatto di unità (le Basi): la mappa dice quali unità del corso vero gli toccano (u); i capitoli sono quelle, con i nomi e l'ordine che hanno lì
+//     (così valgono anche in inglese e per paese). Le Basi sulla mappa sono due corsi: «I miei soldi» sul gradino Risparmio, «Prima di investire» su Investo.
 // Una materia con un paese (p) si vede solo a chi ha scelto quel paese: «Investire in Italia» non si traduce, si riscrive paese per paese.
-const MAPPA_APP = { Ba1: 'basi', Az1: 'azioni' };
+const MAPPA_APP = { Ba1: 'basi', Ba2: 'basi', Az1: 'azioni' };
 const CAT_STILE = { basi: [AZ, Sprout], mercati: [PESCA, TrendingUp], aziende: [MENTA, Briefcase], portafoglio: [LILLA, PieChart], economia: [GIALLO, Scale] };
 let MAPPA_MEMO = null;
 function mappa() {
@@ -357,7 +358,7 @@ function mappa() {
     const M = { sig: m.s, nome: m.n, frase: m.f, cat: m.c, color: (CAT_STILE[m.c] || [AZ])[0], corsi: [] };
     m.corsi.forEach((c, k) => {
       const app = courseById(MAPPA_APP[c.k]) || null, C = { code: c.k, g: c.g, title: c.t, fine: c.fine, pre: c.pre, mat: M, num: k + 1, app };
-      C.caps = app && !app.chapters ? app.units.map((u, i) => ({ n: i + 1, q: u.name, parte: '', u, corso: C }))
+      C.caps = c.u ? (app ? app.units.filter(u => c.u.includes(u.id)) : []).map((u, i) => ({ n: i + 1, q: u.name, parte: '', u, corso: C }))
         : c.ch.map((x, i) => ({ n: i + 1, q: x[0], parte: x[1] || '', u: (app && app.units.find(u => u.num === i + 1)) || null, corso: C }));
       M.corsi.push(C); corsi[c.k] = C;
     });

@@ -25,10 +25,14 @@ Come metti insieme i pezzi ⇒ How you put the pieces together
 Economia e regole ⇒ Economy and rules
 Il mondo intorno ⇒ The world around you
 
-# ---- Basi della finanza (i capitoli sono le unità del corso: li traduce il corso) ----
+# ---- Basi della finanza (due corsi fatti con le unità del corso vero: i nomi dei capitoli li traduce il corso) ----
 Basi della finanza ⇒ Finance basics
-Dai primi interessi alla pensione: quello che serve a chiunque. ⇒ From your first interest to retirement: what everyone needs.
-tieni in ordine i tuoi soldi, capisci un prestito e sai cosa sono azioni, obbligazioni e fondi. ⇒ you keep your money in order, understand a loan and know what stocks, bonds and funds are.
+# (in inglese l'unità sulla pensione non c'è, perché parla di regole italiane: la frase dice quello che la versione inglese copre davvero)
+Dai primi interessi alla pensione: quello che serve a chiunque. ⇒ From your first interest to your first investments: what everyone needs.
+I miei soldi ⇒ My money
+tieni in ordine entrate e uscite, capisci quanto costa davvero un prestito o un mutuo e sai come proteggerti da imprevisti e truffe. ⇒ you keep your income and spending in order, understand what a loan or a mortgage really costs, and know how to protect yourself from the unexpected and from scams.
+Prima di investire ⇒ Before you invest
+sai cosa sono azioni, obbligazioni e fondi, quanto rischio prendi e quanto ti costa, e cosa c'entra l'economia con i tuoi investimenti. ⇒ you know what stocks, bonds and funds are, how much risk you take and what it costs you, and what the economy has to do with your investments.
 
 # ---- Numeri e statistica ----
 Numeri e statistica ⇒ Numbers and statistics

@@ -33,7 +33,8 @@ def tabella():
 
 def forma(d):
     """La mappa italiana deve stare in piedi da sola: quattro gradini, codici unici, un corso per gradino in ogni materia, «serve prima» che esiste,
-    e i corsi che l'app dice di avere già (MAPPA_APP in p10_data.js) devono esserci davvero."""
+    e i corsi che l'app dice di avere già (MAPPA_APP in p10_data.js) devono esserci davvero.
+    Un corso ha le sue domande (ch) oppure, se è fatto di unità che nell'app ci sono già, i loro codici (u): ogni unità delle Basi deve stare in un corso, e in uno solo."""
     guai, codici = [], {}
     if len(d.get('gradini', [])) != 4: guai.append('i gradini devono essere quattro')
     cat = {c['id'] for c in d.get('cats', [])}
@@ -46,16 +47,33 @@ def forma(d):
             if not c['k'].startswith(m['s']): guai.append('%s non comincia con la sigla della materia %s' % (c['k'], m['s']))
             if not 0 <= c['g'] <= 3 or c['g'] in visti: guai.append('%s: gradino sbagliato o già usato nella materia' % c['k'])
             visti.add(c['g'])
-            if not c['ch'] and not c.get('vivo'): guai.append('%s: nessun capitolo' % c['k'])
+            if not c['ch'] and not c.get('u'): guai.append('%s: nessun capitolo' % c['k'])
+            if c['ch'] and c.get('u'): guai.append('%s: ha sia le domande sia le unità' % c['k'])
     for c in codici.values():
         for x in c['pre']:
             if x[0] not in codici: guai.append('%s: serve prima %s, che non esiste' % (c['k'], x[0]))
-            elif len(x) == 3 and not 1 <= x[1] <= x[2] <= max(len(codici[x[0]]['ch']), codici[x[0]].get('vivo', 0)): guai.append('%s: capitoli %s-%s di %s fuori misura' % (c['k'], x[1], x[2], x[0]))
+            elif len(x) == 3 and not 1 <= x[1] <= x[2] <= max(len(codici[x[0]]['ch']), len(codici[x[0]].get('u', []))): guai.append('%s: capitoli %s-%s di %s fuori misura' % (c['k'], x[1], x[2], x[0]))
     dati = QUI.parent / 'ordine' / 'p10_data.js'
     m = re.search(r'const MAPPA_APP = \{([^}]*)\}', dati.read_text(encoding='utf-8')) if dati.exists() else None
-    for k in re.findall(r'(\w+)\s*:', m.group(1)) if m else []:
+    app = dict(re.findall(r"(\w+)\s*:\s*'(\w+)'", m.group(1))) if m else {}
+    for k in app:
         if k not in codici: guai.append('MAPPA_APP in p10_data.js parla del corso %s, che nella mappa non c\'è' % k)
-    return guai, len(d.get('mat', [])), len(codici), sum(len(c['ch']) + c.get('vivo', 0) for c in codici.values())
+    # i corsi fatti di unità: devono avere un corso vero dietro, e le unità delle Basi devono esserci tutte, una volta sola, nell'ordine che hanno nel corso
+    for c in codici.values():
+        if c.get('u') and c['k'] not in app: guai.append('%s è fatto di unità ma MAPPA_APP non dice di quale corso' % c['k'])
+    basi = QUI.parent / 'ordine' / 'basi.json'
+    if basi.exists():
+        vere = [u['id'] for u in json.loads(basi.read_text(encoding='utf-8'))]
+        messe = [(i, c['k']) for c in codici.values() if app.get(c['k']) == 'basi' for i in c.get('u', [])]
+        for i, k in messe:
+            if i not in vere: guai.append('%s: l\'unità %s non esiste nelle Basi' % (k, i))
+        for i in vere:
+            n = sum(1 for j, _ in messe if j == i)
+            if n != 1: guai.append('l\'unità %s delle Basi sta in %d corsi della mappa (deve stare in uno)' % (i, n))
+        for c in codici.values():
+            pos = [vere.index(i) for i in c.get('u', []) if i in vere]
+            if app.get(c['k']) == 'basi' and pos != sorted(pos): guai.append('%s: le unità non sono nell\'ordine che hanno nelle Basi' % c['k'])
+    return guai, len(d.get('mat', [])), len(codici), sum(len(c['ch']) + len(c.get('u', [])) for c in codici.values())
 
 
 def main():
