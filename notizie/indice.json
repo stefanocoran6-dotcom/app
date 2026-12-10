@@ -1,11 +1,29 @@
 {
  "v": 1,
- "aggiornato": "2026-12-09",
+ "aggiornato": "2026-12-10",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-10-fed-tassi",
+   "data": "2026-12-10",
+   "cat": "Stati Uniti",
+   "titolo": "Stati Uniti, la Fed alza i tassi al 4-4,25%: secondo rialzo dell'anno",
+   "nastro": "Fed, tassi su al 4-4,25%",
+   "numero": "4-4,25%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-10-borsa-milano",
+   "data": "2026-12-10",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano sale dell'1,38% e torna sopra i 50.000 punti",
+   "nastro": "Borsa, Milano +1,38% e sopra i 50.000",
+   "numero": "50.452",
+   "min": 2
+  },
   {
    "id": "2026-12-09-germania-produzione",
    "data": "2026-12-09",

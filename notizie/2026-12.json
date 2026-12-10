@@ -3,6 +3,156 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-10-fed-tassi",
+   "cat": "Stati Uniti",
+   "nastro": "Fed, tassi su al 4-4,25%",
+   "titolo": "Stati Uniti, la Fed alza i tassi al 4-4,25%: secondo rialzo dell'anno",
+   "evid": "secondo rialzo dell'anno",
+   "sommario": "Mercoledì 9 dicembre la Fed, la banca centrale degli Stati Uniti, ha alzato i tassi di interesse di 0,25 punti, al 4-4,25%. La decisione è stata presa all'unanimità. Per il 2027 i membri della Fed prevedono altri rialzi.",
+   "numero": "4-4,25%",
+   "nota": "prima 3,75-4%",
+   "didascalia": "La nuova forchetta del tasso di riferimento della Fed, in vigore da giovedì 10 dicembre 2026",
+   "breve": [
+    "Mercoledì 9 dicembre la Fed ha portato il suo tasso di riferimento dal 3,75-4% al 4-4,25%. Il voto è stato unanime ed era atteso dai mercati.",
+    "È il secondo rialzo del 2026, dopo quello di settembre. La Fed spiega la scelta con un'inflazione ancora lontana dal suo obiettivo del 2%.",
+    "Secondo le previsioni dei membri della Fed, a fine 2027 il tasso sarà intorno al 4,6%: vuol dire almeno altri due rialzi."
+   ],
+   "corpo": [
+    {
+     "h": "La decisione",
+     "p": [
+      "Mercoledì 9 dicembre, alle 20 ora italiana, la **Fed**, la banca centrale degli Stati Uniti, ha annunciato l'ultima decisione del 2026 sui tassi di interesse. Il suo **tasso** di riferimento, quello a cui le banche americane si prestano soldi tra loro per una notte, sale di 0,25 punti: dal 3,75-4% al 4-4,25%. La Fed non indica un numero solo ma una forchetta, cioè un valore minimo e uno massimo.",
+      "Il nuovo livello vale da giovedì 10 dicembre. La decisione è stata presa all'unanimità ed era attesa dai mercati. È il secondo rialzo dell'anno: il primo, della stessa misura, era arrivato a settembre."
+     ]
+    },
+    {
+     "h": "Perché alza i tassi",
+     "p": [
+      "Una **banca centrale** alza i tassi quando vuole frenare l'**inflazione**, cioè la crescita dei prezzi. Con tassi più alti prendere soldi in prestito costa di più: famiglie e imprese spendono un po' meno e i prezzi corrono meno.",
+      "Nel comunicato la Fed scrive che l'economia americana cresce a un ritmo solido e che il rialzo serve a riportare in tempi brevi l'inflazione al 2%, il suo obiettivo. Il presidente della Fed, Kevin Warsh, ha detto in conferenza stampa che l'inflazione resta alta."
+     ]
+    },
+    {
+     "h": "Che cosa prevede la Fed",
+     "p": [
+      "Insieme alla decisione, i membri della Fed hanno pubblicato le loro previsioni. A metà, cioè come valore mediano, si aspettano un tasso intorno al 4,6% alla fine del 2027: a settembre prevedevano il 4,1%. Vuol dire almeno altri due rialzi nel corso del prossimo anno.",
+      "Per il 2027 prevedono una crescita del **Pil** americano del 2,5% e un'inflazione del 2,4%."
+     ]
+    },
+    {
+     "h": "Il contesto",
+     "p": [
+      "Il presidente Donald Trump e la Casa Bianca avevano chiesto alla Fed un forte taglio dei tassi. Warsh ha ribadito che la Fed decide in modo indipendente. Intanto il mercato del lavoro rallenta: a novembre gli Stati Uniti hanno perso 6.000 posti di lavoro.",
+      "Giovedì 10 dicembre escono i dati sui prezzi al consumo negli Stati Uniti di novembre, il prossimo numero che la Fed guarderà."
+     ]
+    }
+   ],
+   "perche": "Le scelte della Fed muovono le borse di tutto il mondo e il valore del dollaro rispetto all'euro. Tassi americani più alti rendono più caro prendere soldi in prestito negli Stati Uniti e possono pesare sulle imprese europee che vendono lì.",
+   "fonti": [
+    {
+     "nome": "Federal Reserve",
+     "titolo": "La nota ufficiale con la nuova forchetta dei tassi, in inglese (9 dicembre)",
+     "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "La Fed alza i tassi all'unanimità, attesi altri rialzi (9 dicembre)",
+     "url": "https://ansa.it/sito/notizie/economia/2026/12/09/la-fed-rialza-i-tassi-dello-025-malgrado-le-pressioni-di-trump.-attesi-altri_45b630df-d655-4ee5-840a-aca82da4e6b3.html"
+    },
+    {
+     "nome": "Askanews",
+     "titolo": "Le nuove previsioni della Fed su crescita, inflazione e tassi (9 dicembre)",
+     "url": "https://askanews.it/2026/12/09/fed-alza-i-tassi-usa-di-025-punti-alzate-stime-del-pil-usa-29-nel-2026-e-dellinflazione/"
+    },
+    {
+     "nome": "Al Jazeera",
+     "titolo": "Il rialzo della Fed nell'ultima riunione dell'anno, in inglese (9 dicembre)",
+     "url": "https://www.aljazeera.com/economy/2026/12/9/us-federal-reserve-raises-interest-rates-in-final-meeting-of-the-year"
+    },
+    {
+     "nome": "Stocktitan",
+     "titolo": "Il comunicato e le previsioni della Fed nel dettaglio, in inglese (9 dicembre)",
+     "url": "https://www.stocktitan.net/articles/fed-rate-decision-december-9-2026"
+    }
+   ],
+   "data": "2026-12-10"
+  },
+  {
+   "id": "2026-12-10-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano +1,38% e sopra i 50.000",
+   "titolo": "Borsa, Milano sale dell'1,38% e torna sopra i 50.000 punti",
+   "evid": "sopra i 50.000 punti",
+   "sommario": "Mercoledì 9 dicembre il Ftse Mib ha chiuso a 50.452 punti, in rialzo dell'1,38%. Milano è stata la migliore tra le grandi borse europee, spinta da Tenaris e dalle banche, in attesa della decisione della Fed.",
+   "numero": "50.452",
+   "nota": "+1,38%",
+   "didascalia": "I punti del Ftse Mib alla chiusura della Borsa di Milano di mercoledì 9 dicembre",
+   "breve": [
+    "Il Ftse Mib, l'indice delle 40 società più grandi di Piazza Affari, è salito dell'1,38% a 50.452 punti. Martedì 8 dicembre aveva chiuso a 49.765.",
+    "Il rialzo più forte è stato quello di Tenaris, +4,38%, che ha completato l'acquisto di un'azienda in Romania. Bene anche Fincantieri, Saipem, Unipol e le grandi banche.",
+    "Le altre principali borse europee sono salite meno di Milano. La decisione della Fed sui tassi è arrivata dopo la chiusura."
+   ],
+   "corpo": [
+    {
+     "h": "La seduta",
+     "p": [
+      "Mercoledì 9 dicembre il Ftse Mib, l'**indice** che riunisce le 40 società più grandi quotate alla Borsa di Milano, ha chiuso a 50.452 punti, con un rialzo dell'1,38%. Martedì 8 dicembre aveva chiuso a 49.765 punti: così l'indice torna sopra quota 50.000.",
+      "Le altre principali borse europee sono salite, ma meno di Milano, che è stata la migliore della giornata."
+     ]
+    },
+    {
+     "h": "Chi è salito",
+     "p": [
+      "Il rialzo più forte è stato quello di Tenaris, che produce tubi d'acciaio per l'industria dell'energia: le sue **azioni** hanno guadagnato il 4,38%. La società ha comunicato di aver completato l'acquisto di Artrom Steel Tubes, un produttore di tubi in Romania.",
+      "Sono salite anche Fincantieri, che costruisce navi, del 3,49%, Saipem, che costruisce impianti per l'energia, del 3,06%, e la compagnia di assicurazioni Unipol, del 3,03%. Bene le grandi banche: UniCredit +2,28% e Intesa Sanpaolo +2,08%."
+     ]
+    },
+    {
+     "h": "Chi è sceso",
+     "p": [
+      "Tra le poche società in calo, Amplifon, che vende apparecchi acustici, ha perso il 2,73%. Prysmian, che produce cavi, è scesa dell'1,21% e Nexi, che gestisce i pagamenti con le carte, dell'1,06%."
+     ]
+    },
+    {
+     "h": "Spread e petrolio",
+     "p": [
+      "Lo **spread**, cioè la differenza tra quanto rende un **Btp** decennale italiano e un titolo di Stato tedesco della stessa durata, è rimasto stabile poco sotto i 100 **punti base**. Più è basso, meno costa allo Stato italiano prendere soldi in prestito.",
+      "A New York il petrolio ha chiuso in leggero calo, a 82,01 dollari al barile.",
+      "Dopo la chiusura delle borse europee, la Fed, la banca centrale degli Stati Uniti, ha alzato i tassi di interesse di 0,25 punti, al 4-4,25%, come i mercati si aspettavano."
+     ]
+    }
+   ],
+   "perche": "L'andamento della Borsa conta per chi ha risparmi investiti in azioni o in fondi, anche attraverso un fondo pensione. Lo spread conta per tutti: da questo dipende quanto lo Stato spende in interessi sul suo debito.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "Milano chiude in rialzo dell'1,38%, in luce Tenaris (9 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/09/borsa-milano-chiude-in-rialzo-dell138-in-luce-tenaris_5076749e-55a2-4683-acad-672b575a9c9a.html"
+    },
+    {
+     "nome": "Capitalist",
+     "titolo": "La chiusura di Piazza Affari con i titoli migliori e peggiori (9 dicembre)",
+     "url": "https://capitalist.it/piazza-affari-chiusura-9-dicembre-2026-ftse-mib-50mila-punti/"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "Il Ftse Mib a +1,38%: i numeri della seduta (9 dicembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-col-ftse-mib-a-09-12-2026"
+    },
+    {
+     "nome": "SoldiOnline",
+     "titolo": "Piazza Affari a +1,38%, Tenaris in testa con l'acquisizione (9 dicembre)",
+     "url": "https://www.soldionline.it/notizie/azioni-italia/piazza-affari-chiude-a-138-tenaris-svetta-con-lacquisizione"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "La Fed alza i tassi, con lo spread stabile e il petrolio in calo (9 dicembre)",
+     "url": "https://ansa.it/sito/notizie/economia/2026/12/09/la-fed-rialza-i-tassi-dello-025-malgrado-le-pressioni-di-trump.-attesi-altri_45b630df-d655-4ee5-840a-aca82da4e6b3.html"
+    }
+   ],
+   "data": "2026-12-10"
+  },
+  {
    "id": "2026-12-09-germania-produzione",
    "cat": "Europa",
    "nastro": "Germania, produzione industriale −2,8%",
