@@ -3,6 +3,204 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-11-mutui-bankitalia",
+   "cat": "Mutui",
+   "nastro": "Mutui, il tasso medio sale al 4,16%",
+   "titolo": "Mutui più cari a ottobre: il costo medio sale al 4,16%",
+   "evid": "sale al 4,16%",
+   "sommario": "Secondo i dati della Banca d'Italia diffusi giovedì 10 dicembre, a ottobre chi ha chiesto un mutuo per la casa ha pagato in media un po' di più che a settembre. Intanto i prestiti delle banche crescono più in fretta.",
+   "numero": "4,16%",
+   "nota": "settembre 4,05%",
+   "didascalia": "Il TAEG medio dei nuovi mutui per comprare casa firmati a ottobre 2026, secondo la Banca d'Italia",
+   "breve": [
+    "A ottobre il costo medio dei nuovi mutui per comprare casa, misurato dal TAEG, è salito al 4,16%, dal 4,05% di settembre.",
+    "I prestiti delle banche al settore privato sono cresciuti del 4,2% rispetto a un anno prima: a settembre la crescita era del 3,8%.",
+    "I prestiti alle famiglie crescono del 3,0%, come a settembre. Quelli alle imprese accelerano, dal 4,4% al 4,9%."
+   ],
+   "corpo": [
+    {
+     "h": "Il fatto",
+     "p": [
+      "Giovedì 10 dicembre la Banca d'Italia ha pubblicato le sue statistiche mensili su banche e moneta, con i dati di ottobre 2026.",
+      "Il numero che riguarda più persone è il costo di un nuovo **mutuo**, cioè il prestito per comprare casa. Il **TAEG** medio, il tasso che comprende sia gli interessi sia le altre spese del prestito, è salito al 4,16%. A settembre era al 4,05%."
+     ]
+    },
+    {
+     "h": "Che cosa vuol dire",
+     "p": [
+      "Un aumento di poco più di un decimo di punto sembra piccolo, ma su un mutuo lungo pesa. Il TAEG serve proprio a confrontare il costo totale di prestiti diversi: più è alto, più si paga in tutto.",
+      "Sono saliti un po' anche i tassi sui nuovi prestiti alle imprese, al 3,86% dal 3,78% di settembre. Il costo del credito al consumo, cioè i prestiti per comprare un'auto, un elettrodomestico o pagare a rate, è rimasto quasi fermo, intorno al 10,8%."
+     ]
+    },
+    {
+     "h": "I prestiti crescono di più",
+     "p": [
+      "Nonostante i costi più alti, le banche prestano di più. A ottobre i prestiti al settore privato, cioè a famiglie e imprese, erano il 4,2% in più rispetto a un anno prima. A settembre la crescita era del 3,8%.",
+      "I prestiti alle famiglie sono cresciuti del 3,0%, lo stesso ritmo di settembre. Quelli alle imprese che producono beni e servizi sono saliti del 4,9%, contro il 4,4% del mese prima."
+     ]
+    },
+    {
+     "h": "Chi riguarda",
+     "p": [
+      "Questi dati riguardano soprattutto chi sta per chiedere un mutuo o un prestito: le condizioni dei nuovi contratti cambiano di mese in mese. Chi ha già un mutuo a **tasso fisso** paga la rata stabilita alla firma. Chi ha un mutuo a **tasso variabile**, invece, vede la rata seguire l'andamento dei tassi di mercato."
+     ]
+    }
+   ],
+   "perche": "Il costo dei mutui decide quanto pesa la rata per chi compra casa. Il TAEG è il numero da guardare per confrontare le offerte delle banche, perché comprende anche le spese oltre agli interessi.",
+   "fonti": [
+    {
+     "nome": "Banca d'Italia",
+     "titolo": "Banche e moneta: serie nazionali, dati di ottobre 2026 (10 dicembre)",
+     "url": "https://www.bancaditalia.it/pubblicazioni/moneta-banche/2026-moneta/statistiche_BAM_20261210.pdf"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Bankitalia, prestiti in accelerazione e tassi sui mutui in lieve rialzo (10 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/10/bankitalia-accelera-crescita-prestiti-lieve-rialzo-per-i-tassi-sui-mutui_6d4d4867-5a51-4c91-a958-32f05e1ba08c.html"
+    },
+    {
+     "nome": "SimplyBiz",
+     "titolo": "I tassi sui mutui e i prestiti a famiglie e imprese a ottobre (10 dicembre)",
+     "url": "https://www.simplybiz.eu/bancaditalia-mutui-tassi-erogazioni-ottobre-2026/"
+    }
+   ],
+   "data": "2026-12-11"
+  },
+  {
+   "id": "2026-12-11-asta-bot",
+   "cat": "Risparmio",
+   "nastro": "Bot a un anno, rendimento al 3,192%",
+   "titolo": "Bot a 12 mesi, il Tesoro colloca 9,5 miliardi al 3,192%",
+   "evid": "9,5 miliardi al 3,192%",
+   "sommario": "Giovedì 10 dicembre lo Stato ha venduto 9,5 miliardi di euro di Bot a un anno. Il rendimento è sceso di poco rispetto all'asta di novembre e la domanda ha superato l'offerta.",
+   "numero": "3,192%",
+   "nota": "novembre 3,207%",
+   "didascalia": "Il rendimento lordo medio dei Bot a 12 mesi venduti all'asta di giovedì 10 dicembre",
+   "breve": [
+    "Il Tesoro ha venduto tutti i 9,5 miliardi di euro di Bot a 12 mesi che aveva messo in vendita, con un rendimento lordo medio del 3,192%.",
+    "All'asta di mercoledì 11 novembre il rendimento era stato del 3,207%: un calo piccolo, di meno di due centesimi di punto.",
+    "Le richieste sono state oltre 13,3 miliardi, 1,41 volte la quantità offerta."
+   ],
+   "corpo": [
+    {
+     "h": "Il fatto",
+     "p": [
+      "Giovedì 10 dicembre il ministero dell'Economia ha messo all'**asta** 9,5 miliardi di euro di **Bot** a 12 mesi e li ha venduti tutti. I Bot sono titoli di Stato a breve scadenza: chi li compra presta soldi allo Stato per un periodo che va da pochi mesi a un anno.",
+      "Il rendimento lordo medio è stato del 3,192%, poco sotto il 3,207% dell'asta di mercoledì 11 novembre."
+     ]
+    },
+    {
+     "h": "Come funziona un Bot",
+     "p": [
+      "Il Bot non paga una **cedola**, cioè un interesse periodico. Si compra a un prezzo più basso di 100 e alla scadenza lo Stato restituisce 100. La differenza è il guadagno.",
+      "Il rendimento lordo è quel guadagno espresso in percentuale su un anno, prima delle tasse. Sui titoli di Stato italiani l'imposta è del 12,5%, più bassa di quella su altri investimenti. Chi compra attraverso la propria banca paga anche le eventuali commissioni."
+     ]
+    },
+    {
+     "h": "La domanda",
+     "p": [
+      "Banche, fondi e altri operatori hanno chiesto Bot per oltre 13,3 miliardi di euro. Il rapporto tra richieste e titoli offerti, detto rapporto di copertura, è stato di 1,41: per ogni euro offerto ne sono stati chiesti 1,41.",
+      "Più la domanda è alta, più facilmente lo Stato trova chi gli presta soldi, e a condizioni migliori."
+     ]
+    },
+    {
+     "h": "Perché conta",
+     "p": [
+      "Lo Stato si finanzia anche così, rinnovando di continuo i titoli che scadono. Il rendimento delle aste dice quanto costa allo Stato prendere soldi in prestito per un anno e, per chi risparmia, quanto si può ottenere prestandoli allo Stato per lo stesso periodo."
+     ]
+    }
+   ],
+   "perche": "Il rendimento dei Bot è un punto di riferimento per i risparmi a breve termine: aiuta a capire se le offerte di conti deposito e altri prodotti a un anno sono in linea con il mercato. Conta sempre guardare il rendimento netto, dopo tasse e commissioni.",
+   "fonti": [
+    {
+     "nome": "Teleborsa",
+     "titolo": "Asta Bot a 12 mesi: collocati 9,5 miliardi, rendimento in lieve calo (10 dicembre)",
+     "url": "https://teleborsa.ansa.it/notiziario/finanza/asta-bot-12-mesi-collocati-95-miliardi-con-rendimento-in-lieve-calo/"
+    },
+    {
+     "nome": "SoldiOnline",
+     "titolo": "I risultati dell'asta del Bot annuale e il confronto con novembre (10 dicembre)",
+     "url": "https://www.soldionline.it/notizie/obbligazioni-italia/bot-annuale-it0005793499-rendimento-asta-dicembre-2026"
+    },
+    {
+     "nome": "Borse.it",
+     "titolo": "Bot a 12 mesi assegnati per 9,5 miliardi al 3,192% (10 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/bot-a-12-mesi-assegnati-95-miliardi-di-euro-rendimento-al-3192-2-bp"
+    }
+   ],
+   "data": "2026-12-11"
+  },
+  {
+   "id": "2026-12-11-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano −1,32% sotto i 50.000",
+   "titolo": "Borsa, Milano perde l'1,32% e torna sotto i 50.000 punti",
+   "evid": "sotto i 50.000 punti",
+   "sommario": "Giovedì 10 dicembre il Ftse Mib ha chiuso a 49.788 punti, in calo dell'1,32%. Hanno pesato il rialzo dei tassi della Fed e l'inflazione negli Stati Uniti. In calo anche le altre borse europee e Wall Street.",
+   "numero": "−1,32%",
+   "nota": "a 49.788 punti",
+   "didascalia": "Il calo del Ftse Mib alla chiusura della Borsa di Milano di giovedì 10 dicembre",
+   "breve": [
+    "Il Ftse Mib, l'indice delle 40 società più grandi di Piazza Affari, ha perso l'1,32% a 49.788 punti. Mercoledì 9 dicembre aveva chiuso a 50.452.",
+    "Le perdite più forti per Nexi e Amplifon, in calo anche le grandi banche e Generali.",
+    "Sono scese anche Francoforte e Parigi, intorno all'1,4%, mentre anche a New York i listini erano in forte calo."
+   ],
+   "corpo": [
+    {
+     "h": "La seduta",
+     "p": [
+      "Giovedì 10 dicembre il Ftse Mib, l'**indice** che riunisce le 40 società più grandi quotate alla Borsa di Milano, ha chiuso a 49.788 punti, con un calo dell'1,32%. Il giorno prima, mercoledì 9 dicembre, aveva chiuso a 50.452 punti: così l'indice torna sotto quota 50.000."
+     ]
+    },
+    {
+     "h": "Perché è scesa",
+     "p": [
+      "Mercoledì 9 dicembre la **Fed**, la banca centrale degli Stati Uniti, ha alzato i tassi di interesse e ha indicato altri rialzi nel 2027. Tassi più alti rendono più caro prendere soldi in prestito e di solito pesano sulle **azioni**.",
+      "Giovedì 10 dicembre sono arrivati i dati sull'**inflazione** americana di novembre: i prezzi sono saliti del 3,7% in un anno, come previsto dagli analisti, ma ancora sopra l'obiettivo della Fed. Secondo diverse testate, ha pesato anche Nvidia, grande produttore di chip, che ha segnalato il rischio di sanzioni negli Stati Uniti."
+     ]
+    },
+    {
+     "h": "Chi è sceso e chi è salito",
+     "p": [
+      "Il calo più forte è stato quello di Nexi, che gestisce i pagamenti con le carte, a −3,04%, seguita da Amplifon, che vende apparecchi acustici, a −2,97%. Sono scese anche Buzzi, che produce cemento, del 2,57% e la compagnia di assicurazioni Generali del 2,49%. Giù le grandi banche: Intesa Sanpaolo −2,07% e UniCredit −1,97%.",
+      "Tra le poche in rialzo, Inwit, che gestisce le torri per le antenne dei telefoni, è salita del 2,12% e Leonardo, che lavora nella difesa e nell'aerospazio, dell'1,85%."
+     ]
+    },
+    {
+     "h": "Le altre borse, lo spread e l'euro",
+     "p": [
+      "Francoforte ha perso l'1,43% e Parigi l'1,37%. Anche Wall Street è scesa in modo deciso.",
+      "Lo **spread**, cioè la differenza tra quanto rende un **Btp** decennale italiano e un titolo di Stato tedesco della stessa durata, è salito di 3 **punti base**, a 101. Il rendimento del Btp a dieci anni è arrivato al 4,16%.",
+      "L'euro si è indebolito sul dollaro, scendendo intorno a 1,08 dollari."
+     ]
+    }
+   ],
+   "perche": "L'andamento della Borsa conta per chi ha risparmi investiti in azioni o in fondi, anche attraverso un fondo pensione. Le decisioni della Fed hanno effetti anche in Europa: muovono le borse, lo spread e il cambio tra euro e dollaro.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "Milano chiude in forte calo, Ftse Mib −1,32% (10 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/10/borsa-milano-chiude-in-forte-calo-ftse-mib-132_e9813d13-c7d0-41e3-bacd-6495465acfce.html"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Vendite su Milano e sul resto d'Europa: i numeri della seduta (10 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/10/pioggia-di-vendite-su-milano-e-il-resto-dell-europa-161.html"
+    },
+    {
+     "nome": "Capitalist",
+     "titolo": "La chiusura di Piazza Affari con i titoli migliori e peggiori (10 dicembre)",
+     "url": "https://capitalist.it/piazza-affari-chiusura-10-dicembre-2026-ftse-mib-sotto-50mila-punti/"
+    },
+    {
+     "nome": "Borse.it",
+     "titolo": "Borse europee in calo tra Fed, inflazione Usa e Nvidia (10 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-negativa-per-le-borse-ue-pesano-la-fed-restrittiva-e-i-timori-su-nvidia-giu-le-banche"
+    }
+   ],
+   "data": "2026-12-11"
+  },
+  {
    "id": "2026-12-10-fed-tassi",
    "cat": "Stati Uniti",
    "nastro": "Fed, tassi su al 4-4,25%",

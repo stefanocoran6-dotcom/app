@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-10",
+ "aggiornato": "2026-12-11",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-11-mutui-bankitalia",
+   "data": "2026-12-11",
+   "cat": "Mutui",
+   "titolo": "Mutui più cari a ottobre: il costo medio sale al 4,16%",
+   "nastro": "Mutui, il tasso medio sale al 4,16%",
+   "numero": "4,16%",
+   "min": 2
+  },
+  {
+   "id": "2026-12-11-asta-bot",
+   "data": "2026-12-11",
+   "cat": "Risparmio",
+   "titolo": "Bot a 12 mesi, il Tesoro colloca 9,5 miliardi al 3,192%",
+   "nastro": "Bot a un anno, rendimento al 3,192%",
+   "numero": "3,192%",
+   "min": 2
+  },
+  {
+   "id": "2026-12-11-borsa-milano",
+   "data": "2026-12-11",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano perde l'1,32% e torna sotto i 50.000 punti",
+   "nastro": "Borsa, Milano −1,32% sotto i 50.000",
+   "numero": "−1,32%",
+   "min": 2
+  },
   {
    "id": "2026-12-10-fed-tassi",
    "data": "2026-12-10",
