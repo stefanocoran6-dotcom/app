@@ -151,7 +151,7 @@ function PercorsoScreen({ nav, course, unit }) {
         <button type="button" onClick=${() => setPick(true)} aria-label="Cambia argomento"><${Pill}>${caps && u.num ? `Capitolo ${u.num} di ${caps.length}` : `Unità ${ui + 1} di ${units.length}`}<//></button>
       </div>`}>
     <${Sheet} style=${{ paddingTop: 22 }}>
-      ${u.pre && u.pre.length > 0 && html`<${PreCard} nav=${nav} pre=${u.pre}/>`}
+      <!-- IT78 --><${Temi78} u=${u}/><!-- /IT78 -->${u.pre && u.pre.length > 0 && html`<${PreCard} nav=${nav} pre=${u.pre}/>`}
       ${u.sections.map((sec, si) => { const d = doneCount(sec.lessons), qn = allQuestions(sec.lessons).length, tid = 'unit:' + sec.id, tr = tests[tid], lab = sec.lab || null, lb = lab ? labStato(lab) : null;
         // un capitolo diviso in parti: ogni parte ha il suo nome, ma le lezioni si contano dall'inizio del capitolo
         const parti = caps && u.sections.length > 1, off = parti ? u.sections.slice(0, si).reduce((n, x) => n + x.lessons.length, 0) : 0;

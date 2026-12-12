@@ -53,8 +53,8 @@ function prosegui78(nav,route){
 }
 function StudioHome({nav}){
   const s = useS2(), routes = rotte78(), pin = routes.find(r=>r.title===s.rotta78);
-  const suggest = misGet().goal==='work'?7:misGet().goal==='invest'?1:0;
-  const r = pin || routes[suggest], n = r.caps.filter(capFatto).length;
+  
+  const r = pin || suggerimento78(), n = r.caps.filter(capFatto).length;
   return html`<div class="fl78 home78">
     <button class="path78" onClick=${()=>nav.go('catalogo',{route:r.id})}>
       <span class="icon78" style=${{background:pin?MENTA:GIALLO}}>${Ico(Compass,23)}</span>
@@ -70,10 +70,11 @@ function cerca78(q){
   if(!indice78) indice78=mappa().caps.flatMap(x=>unitLessons(x.u).map(l=>{
     const head=pulisci78([l.title,x.q,x.corso.title,x.corso.mat.nome,x.corso.code,x.corso.mat.sig==='Fi'?'finanza aziendale corporate finance':'',x.corso.mat.sig==='As'?'attuariale attuario':''].join(' '));
     const body=pulisci78([...(l.flow||l.pages||[]).flatMap(p=>[p.t,p.x,p.deep?.x]),...(l.ex||[]).flatMap(p=>[p.q,p.exp])].join(' '));
-    return {x,l,head,body};
+    const topics=pulisci78(TEMI78[x.corso.code]?.[x.n-1]||'');
+    return {x,l,head,body,topics};
   }));
   const words=pulisci78(q).split(' ').filter(Boolean);
-  return words.length?indice78.filter(e=>words.every(w=>e.head.includes(w)||e.body.includes(w))).sort((a,b)=>words.reduce((v,w)=>v+Number(b.head.includes(w))-Number(a.head.includes(w)),0)):[];
+  return words.length?indice78.filter(e=>words.every(w=>e.head.includes(w)||e.body.includes(w)||e.topics.includes(w))).map(e=>({...e,programma:words.some(w=>!e.head.includes(w)&&!e.body.includes(w))})).sort((a,b)=>Number(a.programma)-Number(b.programma)||words.reduce((v,w)=>v+Number(b.head.includes(w))-Number(a.head.includes(w)),0)):[];
 }
 
 function MappaStudio({nav,view=0,route=null}){
@@ -97,7 +98,7 @@ function MappaStudio({nav,view=0,route=null}){
   const n = r ? count(r.caps) : count(M.caps);
   const total = r ? r.caps.length : M.caps.length;
   const here = r && r.caps.find(t=>!capFatto(t));
-  const hero = pin || routes[misGet().goal==='work'?7:misGet().goal==='invest'?1:0];
+  const hero = pin || suggerimento78();
   const navs=['Percorsi','Materie','Ordine'];
   return html`<${Room} tabs=${false} color=${r?MENTA:AZ} headH=${150}
     rally=${html`<${Rally} pose="saluta" alt="" w=${162} style="position:absolute;right:-10px;bottom:-24px"/>`}
@@ -118,13 +119,17 @@ function MappaStudio({nav,view=0,route=null}){
       <div class="tabs78" role="group" aria-label="Esplora la mappa">${navs.map((t,i)=>html`<button type="button" key=${i} aria-pressed=${tab===i && !q.trim()} onClick=${()=>{setQ('');setTab(i)}}>${t}</button>`)}</div>
       <label class="find78"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
         <input type="search" aria-label="Cerca nel programma" placeholder="Cerca mutuo, ETF, bilancio…" value=${q} onInput=${e=>{setQ(e.target.value);setLimit(24)}}/></label>
-      ${q.trim()?html`<p class="o-s" role="status">${hits.length?plural(hits.length,'lezione trovata','lezioni trovate'):'Nessuna lezione trovata. Prova con una parola più breve.'}</p>
-        <div class="grid78">${hits.slice(0,limit).map(({x,l})=>item(l.key,x.corso.mat.sig,x.corso.mat.color,l.title,x.corso.mat.nome+' · '+x.q,()=>apri78(nav,x,l)))}</div>
+      ${q.trim()?html`<p class="o-s" role="status">${hits.length?plural(hits.length,'risultato','risultati'):'Nessun risultato. Prova con una parola più breve.'}</p>
+        <div class="grid78">${hits.slice(0,limit).map(({x,l,programma})=>item(l.key,x.corso.mat.sig,x.corso.mat.color,programma?x.q:l.title,programma?'Nel programma · '+x.corso.mat.nome:x.corso.mat.nome+' · '+x.q,()=>apri78(nav,x,programma?null:l)))}</div>
         ${hits.length>limit&&html`<button class="o-link" onClick=${()=>setLimit(limit+24)}>Mostra altri risultati</button>`}`:
         tab===0?html`<button type="button" class="hero78" onClick=${()=>jump(hero)}>
-          <span class="eyebrow78">${pin?'Il mio percorso':'Da dove iniziare'}</span>
+          <span class="eyebrow78">${pin?'Il mio percorso':hero.id===0?'Da dove iniziare':'Percorso consigliato'}</span>
           <strong>${hero.title}</strong><small>${hero.goal}</small>
           <span class="hint78">${count(hero.caps)} / ${hero.caps.length} capitoli ${Ico(ChevronRight,20,3)}</span>${meter(hero.caps)}
+        </button>
+        <button type="button" class="tile78" style="margin-top:16px;background:#fff2ba" onClick=${()=>nav.go('laboratori78')}>
+          <span class="icon78" style=${{background:GIALLO}}>${Ico(SlidersHorizontal,20)}</span>
+          <span class="o-grow"><strong>${Object.keys(LAB78).length} simulatori</strong><small>Prova con i tuoi numeri</small></span>${Ico(ChevronRight,18,3)}
         </button>
         ${group('Per tutti',routes.slice(0,7).filter(t=>t!==hero),routeRow)}
         ${group('Per lo studio e il lavoro',routes.slice(7).filter(t=>t!==hero),routeRow)}
@@ -140,6 +145,345 @@ function MappaStudio({nav,view=0,route=null}){
 }
 SCREENS.catalogo = props=>html`<${MappaStudio} ...${props}/>`;
 
+
+function suggerimento78(){
+  const cur=currentCourse(), routes=rotte78();
+  if (cur && cur!==BASI) {
+    const sig=cur===AZIONI?'Az':cur.id.slice(7,9);
+    const id={As:13,Fi:8,Ob:10,Az:9,Bi:7,Fo:1,Po:12,Mi:12,Sa:12,Ec:2,Ca:2,Nu:9,IT:1,De:11,Al:8}[sig];
+    if (id!=null) return routes[id];
+  }
+  return routes[misGet().goal==='work'?7:misGet().goal==='invest'?1:0];
+}
+function Temi78({u}){
+  const l=unitLessons(u)[0];
+  if (!l?.breve) return null;
+  const id=l.key.slice(7), [code,n]=id.split('-');
+  const topics=TEMI78[code][n-1];
+  return html`<div class="fl78 scope78">
+    <strong>${LAB78[id]?'Caso breve con simulatore':'Caso breve'} · ${l.minutes} min</strong>
+    <p>${l.title}</p>
+    <details key=${id}><summary>Programma del capitolo</summary>
+      <small>Il caso sviluppa un esempio. Il programma completo comprende anche questi argomenti.</small>
+      <ul>${topics.split(' · ').map(t=>html`<li key=${t}>${t}</li>`)}</ul>
+    </details>
+  </div>`;
+}
+function Laboratori78({nav}){
+  useS2();
+  const M=mappa();
+  return html`<${Flow} top=${html`<div class="o-top o-pad o-rowf" style="gap:12px;padding-bottom:12px"><${IBtn} d=${D_BACK} label="Indietro" onClick=${nav.back}/><h1 class="o-h2">Simulatori</h1></div>`}>
+    <div class="o-pad fl78 map78"><p class="o-body">Scegli una domanda, cambia un dato e osserva quanto cambia il risultato.</p>
+    ${Object.keys(LAB78).map(id=>{
+      const [code,n]=id.split('-'), x=M.corsi[code].caps[n-1], l=unitLessons(x.u)[0];
+      return html`<details class="sim78" key=${id}><summary>${l.title}<small>${x.corso.mat.nome}</small></summary>
+        <${Prova78} id=${id}/><button class="o-link" onClick=${()=>apri78(nav,x,l)}>Apri il caso completo</button>
+      </details>`;
+    })}
+    </div><//>`;
+}
+SCREENS.laboratori78=p=>html`<${Laboratori78} ...${p}/>`;
+
+const TEMI78 = {
+  "Nu1": [
+    "Valore attuale e futuro · Tasso effettivo · Capitalizzazione continua · Somma di flussi · Non arbitraggio",
+    "Rendite anticipate, posticipate, perpetue e crescenti · Ammortamento del mutuo · Tasso, tempo e crescita impliciti",
+    "Rendimenti di periodo e annualizzati · Medie aritmetica, geometrica e armonica · Prezzo di carico · Lordo, netto, reale e a leva · Tempo e capitale",
+    "Media, mediana, moda e quantili · Scarto medio, varianza e deviazione standard · Rischio al ribasso · Asimmetria, code grasse e grafici",
+    "Covarianza e correlazione · Nuvola di punti · Causalità, anomalie e legami spuri · Portafoglio a due titoli",
+    "Eventi e conteggio dei casi · Valore atteso e varianza · Probabilità condizionata · Alberi · Regola di Bayes",
+    "Uniforme, binomiale, normale e lognormale · t di Student, chi quadrato e F · Intervalli · Sicurezza prima di tutto · Monte Carlo",
+    "Campionamento, selezione e sopravvivenza · Limite centrale · Errore standard e intervalli di confidenza · Bootstrap e jackknife",
+    "Ipotesi nulla · Errori di primo e secondo tipo · P-value e potenza · Test su medie, differenze, varianze e correlazioni · Test non parametrici e indipendenza",
+    "Regressione lineare semplice · Ipotesi e stima · R² ed errore standard · Coefficienti · ANOVA · Intervalli di previsione e logaritmi"
+  ],
+  "Nu2": [
+    "Regressione multipla · Ipotesi e coefficienti · R² corretto · Test F · AIC e BIC · Variabili binarie",
+    "Specificazione · Eteroschedasticità · Autocorrelazione · Multicollinearità · Osservazioni influenti",
+    "Regressione logistica · Probabilità di insolvenza e fusione · Odds ratio · Interpretazione dei coefficienti",
+    "Serie storiche · Tendenze lineari e logaritmiche · Modelli autoregressivi · Ritorno alla media · Passeggiata casuale e radice unitaria · Stagionalità · ARCH e cointegrazione · Errore di previsione",
+    "Apprendimento supervisionato e non supervisionato · Sovradattamento · Convalida incrociata · Penalizzazione · SVM, vicini, alberi, foreste, componenti principali, gruppi, reti neurali e rinforzo",
+    "Dati e testi · Pulizia e variabili · Addestramento · Matrice di confusione, precisione, richiamo, F1 e ROC · Fintech",
+    "Backtest · Sopravvissuti, anticipazione dei dati e tentativi multipli · Simulazione storica e Monte Carlo · Sensibilità"
+  ],
+  "Az2": [
+    "Valore intrinseco, liquidazione, continuità, mercato e compratore · Modelli assoluti e relativi · Somma delle parti e sconto da conglomerato · Prezzi errati",
+    "Dividendi scontati · Gordon e limiti · Azioni privilegiate · Crescita e rendimento impliciti · Opportunità di crescita e P/E giustificato",
+    "Rendimento realizzato, atteso e richiesto · Premio storico, implicito e da sondaggi · CAPM · Beta e leva · Fama-French, liquidità, fattori macro · Metodo a mattoncini · Debito più premio · Rischio paese · WACC",
+    "Previsioni dall’alto e dal basso · Ricavi, costi, imposte, circolante e investimenti · Orizzonte, inflazione e concorrenza · ROIC",
+    "Dividendi a due o tre fasi · Modello H · Crescita sostenibile · Scomposizione del ROE · Rendimento implicito",
+    "FCFF e FCFE da utile, EBIT, EBITDA e cassa operativa · Privilegiate · Dividendi, riacquisti e debito · Flussi reali e nominali · Valore per azione",
+    "Valore terminale · Crescita perpetua e multiplo di uscita · Sensibilità e scenari",
+    "Comparabili · P/E storico e atteso · Normalizzazione · E/P, PEG, P/B, P/S, prezzo su cassa · Dividendi · EV/EBITDA e vendite · Confronti internazionali · Mediana e media armonica · Tassi, sorprese sugli utili e forza relativa",
+    "Utile residuo · Valore economico e di mercato aggiunto · Persistenza · P/B giustificato · q di Tobin · Rettifiche contabili",
+    "Metodo patrimoniale · Holding, immobili, risorse naturali e liquidazione",
+    "Imprese non quotate · Utili normalizzati e flusso capitalizzato · Extra-rendimenti · Transazioni e quotate simili · Premio dimensionale · Controllo, liquidità e standard di valutazione",
+    "Confronto dei metodi · Intervallo di valore · Raccomandazione motivata"
+  ],
+  "Az3": [
+    "Crescita, reddito e inflazione · Dimensione, stile, paese e settore · Dividendi, prestito titoli, commissioni · Voto e dialogo societario",
+    "Indice · Replica completa, campionaria e ottimizzata · Fondi, ETF e derivati · Scarto e indici a fattori",
+    "Gestione fondamentale e quantitativa · Valore, crescita, qualità e momentum · Attivismo, eventi e arbitraggio statistico · Trappole e analisi di stile",
+    "Fattori · Tempismo, peso e ampiezza · Quota e rischio attivo · Budget, costi e capacità · Lungo-corto, 130/30 e neutralità",
+    "Mandati indicizzato, valore e lungo-corto · Obiettivi, vincoli e misure"
+  ],
+  "Ob1": [
+    "Emittente, nominale, cedola, scadenza e valuta · Stati, enti, banche e aziende · Creditore e socio",
+    "Valore attuale · Relazione prezzo-rendimento · Sopra e sotto la pari · Corso secco, rateo e tel quel · Ritorno a 100 · Prezzi per confronto",
+    "Rendimento a scadenza, immediato e semplice · Convenzioni · Mercato monetario a sconto · Cedole, reinvestimento e prezzo",
+    "Duration di Macaulay, modificata, approssimata ed effettiva · Valore di un punto base · Convessità · Reinvestimento · Portafoglio e scadenze chiave",
+    "Insolvenza, perdita attesa e recupero · Rating · Priorità e clausole · Leva e copertura · Stati ed enti locali · Alto rendimento e spread",
+    "Curve a pronti, alla pari e a termine · Forme e trasformazioni · Spread G, I e Z",
+    "Zero coupon, ammortamento, fondo di rimborso · Variabili, margine di sconto, crescenti e indicizzate · Richiamabili, put, convertibili e CoCo · Rendimento al richiamo e al peggio",
+    "Aste, consorzi e collocamenti privati · Fuori Borsa e regolamento · Eurobond e indici · Pronti contro termine, scarto, carta commerciale, certificati e interbancario",
+    "Cartolarizzazione, veicolo, tranche e protezioni · Obbligazioni bancarie garantite · Prestiti auto e carte · Mutui residenziali e commerciali · Contrazione, estensione e sequenze · CDO e CLO",
+    "Stato, Velonda e alto rendimento · Prezzo, rendimento, duration e spread"
+  ],
+  "Ob2": [
+    "Limiti del rendimento unico · Tassi a pronti e a termine · Cavalcare la curva · Swap spread",
+    "Prezzo unico · Albero binomiale calibrato · Valutazione all’indietro e per percorsi · Monte Carlo",
+    "Richiamo e diritto di vendita · OAS · Volatilità e curva · Duration e convessità effettive, unilaterali e per scadenza",
+    "Tetto e pavimento · Convertibili · Valore di conversione, premio e confronto con l’azione",
+    "Aspettative, liquidità, segmentazione e habitat preferito · Livello, pendenza e curvatura · Volatilità · Vasicek, Cox-Ingersoll-Ross, Ho-Lee e Kalotay-Williams-Fabozzi",
+    "Esposizione, insolvenza, perdita e CVA · Punteggi e rating · Modelli strutturali e ridotti · Alberi, spread e cartolarizzazioni",
+    "CDS · Eventi, regolamento e indici · Premio iniziale e curva di rischio · Base CDS-obbligazione e strategie",
+    "Obbligazione richiamabile di Velonda · Curva, albero, opzione e credito"
+  ],
+  "Ob3": [
+    "Mandati e impegni · Rendimento totale, carry, curva, tassi, credito e cambio · Liquidità, leva e tasse",
+    "Immunizzazione singola, multipla e condizionata · Flussi, duration, derivati · Rischio di modello, spread e controparte · Fondo pensione",
+    "Replica per fattori · Indicizzazione rafforzata · Scaletta, concentrazione e bilanciere",
+    "Curva ferma o mobile · Duration, pendenza, farfalla e convessità · Opzioni, future, swap, valute e scenari",
+    "Rischio di credito e spread · Emittenti · Liquidità e code · CDS · Credito internazionale, strutturato ed emergente",
+    "Mandato · Obiettivo, riferimento, costruzione, copertura e controllo"
+  ],
+  "Fo1": [
+    "Fondi comuni · Quote e valore netto · Gestore, depositario e patrimonio separato · Diversificazione · Fondi aperti, chiusi e armonizzati",
+    "Gestione attiva e passiva · Risultati dei gestori · Costi e struttura dell’indice",
+    "ETF · Quotazione e valore netto · Replica fisica, sintetica e a campione · Accumulo e distribuzione · ETC ed ETN",
+    "Spese correnti · Negoziazione e spread · Scarto medio e variabilità · Prestito titoli · Ingresso, uscita e performance · Costo composto",
+    "Indice, dimensione, replica, domicilio, valuta e copertura · Documento informativo KID · Classi di quote",
+    "Portafogli da due a cinque ETF · Nucleo e satelliti · PAC e ribilanciamento · Fondi bilanciati, a scadenza e di fondi",
+    "Leva giornaliera e posizioni inverse · Tematici · Scambi e controparte · Premi, sconti e chiusura",
+    "Il piano di Nora · Tre ETF · Costi, accumulo e ribassi"
+  ],
+  "Fo2": [
+    "Partecipanti autorizzati · Creazione e rimborso in natura · Arbitraggio e liquidità dei sottostanti",
+    "Replica, campionamento, costi e liquidità · Dividendi, ritenute, prestito titoli e ribilanciamenti",
+    "Spread effettivo · Premi e sconti · Detenzione · Controparte, regolamento, prestito e chiusura",
+    "Liquidità e ribilanciamento · Transizione fra gestori · Esposizioni tattiche, fattori e coperture",
+    "Investitori e prodotti · Fondi, mandati, hedge fund e private equity · Gestione attiva e passiva"
+  ],
+  "De1": [
+    "Sottostante e derivato · Forward, risultato a scadenza e controparte",
+    "Future · Compensazione centrale · Margini, regolamento giornaliero e posizioni aperte · Mercati regolamentati e OTC",
+    "Call e put · Premio, esercizio, scadenza europea e americana · Compratore e venditore · Valore intrinseco e temporale",
+    "Swap sui tassi · Sequenza di forward · FRA · Swap su cambi e azioni",
+    "Replica e non arbitraggio · Costo di mantenimento, dividendi, magazzino e convenienza · Prezzo e valore di forward e future",
+    "Determinanti e limiti del prezzo · Parità put-call e forward · Albero binomiale e probabilità neutrali · Azioni e debito come opzioni",
+    "Derivati di credito · Protezione con CDS",
+    "Copertura, speculazione e arbitraggio · Leva, liquidità, rischio di base, controparte e sistema · Contabilità di copertura",
+    "Velonda · Alluminio, dollaro e debito variabile · Costi e rischi residui"
+  ],
+  "De2": [
+    "Albero binomiale multiperiodale · Esercizio anticipato · Opzioni sui tassi",
+    "Black-Scholes-Merton · Ipotesi e formula · Dividendi e valute",
+    "Greche · Delta, gamma, theta, vega e rho · Copertura dinamica",
+    "Volatilità implicita · Sorriso, superficie e indici",
+    "Modello di Black · Future, cap, floor e swaption",
+    "Costo di mantenimento · Dividendi e cedole · Azioni, indici, valute e tassi · Fattore di conversione e obbligazione da consegnare",
+    "Swap sui tassi · Tasso di equilibrio e valore residuo · Swap su valute e azioni",
+    "Put su Velonda · Albero, formula, greche e copertura giornaliera"
+  ],
+  "De3": [
+    "Posizioni sintetiche · Call coperta, put protettiva e collare",
+    "Spread rialzisti, ribassisti e di calendario · Straddle e strangle · Sorriso e inclinazione della volatilità",
+    "Duration con swap, FRA e future su tassi e obbligazioni",
+    "Beta con swap, forward e future azionari · Liquidità e passaggi fra classi",
+    "Cambio e portafoglio · Politiche di copertura · Carry e volatilità · Forward, opzioni esotiche e combinazioni · Coperture incrociate e a varianza minima · Emergenti",
+    "Future sulla volatilità · Swap di varianza · Attese sui tassi ufficiali",
+    "Coperture per una famiglia, un fondo pensione e un esportatore"
+  ],
+  "Al1": [
+    "Immobili residenziali e commerciali · Gestione diretta, fondi e REIT · Reddito netto, tasso di capitalizzazione, leva e indici",
+    "Materie prime · Future, contango e backwardation · Rinnovo e garanzia · Terreni e foreste",
+    "Infrastrutture nuove ed esistenti · Concessioni e partenariati · Flussi e rischio normativo",
+    "Venture capital · Crescita e acquisizioni a debito · Uscite · Credito privato, mezzanino, situazioni difficili e finanziamento unico",
+    "Hedge fund · Strategie azionarie, su eventi, valore relativo, macro e tendenza · Multi-strategia · Leva e riscatti",
+    "Registro distribuito e convalida · Bitcoin, stablecoin, token e finanza decentralizzata · Fondi, future, custodia, frodi e regole",
+    "Coinvestimenti · Soci gestori e investitori · Richiami · Commissioni, soglia minima, massimo storico, recupero e restituzione · Cascata dei pagamenti",
+    "Curva a J · TIR e multipli · Leva e costi · Perizie, limiti ai rimborsi e distorsioni dei dati",
+    "Investimenti alternativi nel portafoglio · Liquidità e diversificazione"
+  ],
+  "Al2": [
+    "Valutazione per reddito, costo e confronto · Verifiche e indici immobiliari",
+    "Società immobiliari quotate · Valore netto per azione · FFO e AFFO · Multipli",
+    "Valore pre-money e post-money · Diluizione · Venture capital · LBO, clausole, distribuzioni, residuo, TIR e costi",
+    "Cicli delle materie prime · Prezzi, magazzino e teorie dei future · Rendimento, swap e indici",
+    "Strategie dei fondi speculativi · Leva e liquidità · Analisi per fattori",
+    "Acquisizione di Pedalta · Prezzo, leva, uscita e rendimento"
+  ],
+  "Bi1": [
+    "Conto economico · Cinque passi per i ricavi · Competenza, costi e margini · Attività cessate e voci eccezionali · Utile per azione e bilancio percentuale",
+    "Rendiconto finanziario · Attività operative, investimenti e finanziamenti · Metodo diretto e indiretto · Cassa libera",
+    "Stato patrimoniale · Crediti, magazzino, impianti, intangibili e avviamento · Strumenti finanziari, debiti e capitale netto",
+    "Attività, liquidità, solidità e redditività · DuPont e ROE · Confronti storici e settoriali · Previsioni",
+    "Rimanenze · FIFO, costo medio, LIFO e riserva · Svalutazioni, margini e indici",
+    "Capitalizzazione e spesatura · Ammortamento e vita utile · Perdite di valore, rivalutazioni e cessioni · Beni immateriali",
+    "Imposte correnti e differite · Differenze temporanee e permanenti · Attività e passività fiscali · Aliquota effettiva",
+    "Obbligazioni, costo ammortizzato e interesse effettivo · Leasing per le due parti · Pensioni",
+    "Principi internazionali e statunitensi · Note e relazione sulla gestione · Revisione, giudizi e qualità dei dati · Segnali di manipolazione",
+    "Velonda · Lettura incrociata di tre prospetti, indici e giudizio"
+  ],
+  "Bi2": [
+    "Partecipazioni · Strumenti finanziari e società collegate · Patrimonio netto e consolidamento · Avviamento, minoranze, controllo congiunto e veicoli",
+    "Prestazione definita · Impegni, attività, costo e ipotesi · Retribuzione in azioni e opzioni",
+    "Valuta funzionale · Cambio corrente, metodo temporale e iperinflazione · Effetti su vendite, margini e imposte",
+    "Banche · Capitale, attivi, gestione, utili, liquidità e sensibilità · Assicurazioni danni e vita",
+    "Qualità di utili, cassa e patrimonio · Competenze anomale · Punteggi di manipolazione e fallimento",
+    "Rettifiche per leasing, riserve, costi capitalizzati e voci non ricorrenti · Modello a tre prospetti",
+    "Velonda e Pedalta · Utili uguali e cassa diversa"
+  ],
+  "Fi1": [
+    "Valore attuale netto VAN · Tasso interno di rendimento TIR · Tempo di rientro e ROIC · Flussi incrementali · Opzioni reali",
+    "Utili, debito e azioni · Leva · Modigliani e Miller · Scudo fiscale, dissesto, compromesso e costi di agenzia · Gerarchia finanziaria e ciclo di vita",
+    "Costo di debito e azioni · Pesi di mercato · WACC e rischio del progetto",
+    "Capitale circolante · Ciclo di conversione della cassa · Liquidità a breve · Crediti, scorte e fornitori",
+    "Dividendi e riacquisti · Teorie, segnali, imposte e politiche distributive · Effetti per azione e sostenibilità",
+    "Forme di impresa · Conflitti fra portatori di interesse · Governo societario, assemblea, consiglio, comitati e compensi · Rischi ESG",
+    "Stabilimento elettrico · Flussi, tasso, finanziamento e dividendi"
+  ],
+  "Fi2": [
+    "Debito senza rating · Costo delle azioni e premio al rischio · Rischio paese · Imprese non quotate",
+    "Fusioni e acquisizioni · Operazioni orizzontali, verticali e conglomerali · Mezzi di pagamento, sinergie, valutazione ed effetti per azione · Difese e concorrenza",
+    "Scorpori, cessioni e quotazioni parziali · Ristrutturazioni · Acquisti a debito e creazione di valore",
+    "Durate diverse · Capitale razionato e inflazione · Sensibilità, scenari e simulazioni · Reddito economico e contabile",
+    "Proprietà e consiglio · Fattori ambientali, sociali e di governo nella valutazione",
+    "Velonda e Pedalta · Prezzo, sinergie, pagamento, diluizione e verdetto"
+  ],
+  "Po1": [
+    "Rendimento e varianza di portafoglio · Correlazione · Rischio diversificabile e sistematico",
+    "Frontiera efficiente · Titolo senza rischio · Linea del mercato dei capitali · Portafoglio ottimo",
+    "Beta, CAPM e linea del mercato dei titoli · Limiti del modello",
+    "Capacità e volontà di rischiare · Utilità e curve di indifferenza · Obiettivi e vincoli · Politica di investimento",
+    "Allocazione strategica e tattica · 60/40, cento meno l’età e parti uguali · Nucleo e satelliti · Investimento sostenibile, esclusioni, temi e impatto",
+    "Ribilanciamento a calendario e a soglie · Imposte e costi · Persone e istituzioni · Pianificazione e controllo",
+    "Nora · Profilo, obiettivi, strumenti e regole per i ribassi"
+  ],
+  "Po2": [
+    "Bilancio economico allargato · Capitale umano e impegni · Allocazione per attivi, passività o obiettivi · Classi e fattori",
+    "Media-varianza · Sensibilità e concentrazione · Ottimizzazione inversa, Black-Litterman, ricampionamento, vincoli e Monte Carlo · Budget e parità di rischio",
+    "Surplus · Copertura e rendimento · Gestione integrata e portafogli per obiettivo",
+    "Dimensione, liquidità, tempo e regole · Fiscalità e collocazione degli attivi · Revisione e allocazione tattica · Errori comportamentali",
+    "Investimenti alternativi · Rischi sottostanti e stime smussate · Richiami, distribuzioni e impegni",
+    "Fondo pensione e famiglia · Confronto fra due allocazioni"
+  ],
+  "Mi1": [
+    "Rendimento pesato per tempo e denaro · Annualizzazione e costi · Indice di riferimento",
+    "Sharpe, Treynor, M², alfa di Jensen, indice di informazione e Sortino · Perdita massima e cattura al rialzo e ribasso",
+    "Attribuzione di allocazione, selezione e interazione · Fattori · Curva e spread · Macro, micro e rischio",
+    "Teoria dell’arbitraggio · Fattori macroeconomici, fondamentali e statistici · Rendimento e rischio attivo",
+    "Valore aggiunto e legge fondamentale della gestione attiva · Abilità, ampiezza, libertà, tempismo e selezione",
+    "Selezione dei gestori · Campione, errori, stile e perdite · Processo, persone, operatività, veicoli, commissioni e incentivi",
+    "Risultato e percorso · Perdita dal picco e prelievi"
+  ],
+  "Mi2": [
+    "Governo, tolleranza e budget · Rischi finanziari e operativi · Misura e mitigazione",
+    "Valore a rischio VaR parametrico, storico e Monte Carlo · Perdita di coda Expected Shortfall · VaR incrementale e marginale",
+    "Beta, duration e greche · Scenari storici e ipotetici · Stress test e prove inverse",
+    "Limiti di posizione e perdita · Capitale a rischio in banche, gestori, fondi pensione e assicurazioni",
+    "Esecuzione · Commissioni, spread effettivo, VWAP e scostamento · Algoritmi, frammentazione, mercati opachi, alta frequenza e migliore esecuzione",
+    "Ufficio rischi · Sforamento, crisi e rapporto al comitato"
+  ],
+  "Sa1": [
+    "Cliente, patrimonio e tasse · Obiettivi impliciti · Tolleranza al rischio e comunicazione",
+    "Capitale necessario · Tassi e simulazioni · Pensione, longevità, prelievi e rendite",
+    "Capitale umano · Morte, invalidità, salute, casa e responsabilità · Temporanea, vita intera e rendite immediate o differite",
+    "Tipi di imposta · Conti tassati, differiti ed esenti · Rendimento netto, ubicazione e compensazione delle perdite",
+    "Rischio di concentrazione · Vendita, copertura, anticipazione, scambio e donazione",
+    "Successioni e donazioni · Trust e fondazioni · Legittima, comunione dei beni e sostenibilità",
+    "Errori cognitivi ed emotivi · Correzione e adattamento · Clienti, analisti, comitati, bolle e crolli",
+    "Fondi pensione a prestazione e a contribuzione definita · Impegni, orizzonte, liquidità, regole e mandato",
+    "Fondazioni, dotazioni e fondi sovrani · Spesa sostenibile e modelli di gestione",
+    "Banche e assicurazioni · Capitale e durata di attivi e passivi",
+    "Famiglia e fondazione · Due politiche di investimento"
+  ],
+  "Ec1": [
+    "PIL per spesa, reddito e valore aggiunto · Reale e nominale · Domanda e offerta aggregate",
+    "Fasi del ciclo · Scorte, occupazione, case e credito · Indicatori anticipatori, coincidenti e ritardati · Disoccupazione",
+    "Inflazione, deflazione e disinflazione · Paniere · Domanda, costi e attese",
+    "Moneta e credito · Obiettivi, strumenti e trasmissione · Tasso neutrale, inflazione e acquisti di titoli",
+    "Politica fiscale · Moltiplicatore, deficit, debito e ritardi · Coordinamento monetario",
+    "Domanda e offerta · Elasticità al prezzo, al reddito e incrociata · Beni normali e inferiori",
+    "Costi, pareggio e chiusura · Concorrenza perfetta e monopolistica, oligopolio e monopolio · Potere di prezzo e concentrazione",
+    "Vantaggio comparato · Dazi, quote, sussidi e blocchi commerciali · Bilancia dei pagamenti · Globalizzazione e geopolitica",
+    "Notizie e sorprese · Effetti su azioni, obbligazioni e cambi"
+  ],
+  "Ec2": [
+    "Lavoro, capitale e produttività · Teorie classica, neoclassica ed endogena · Convergenza, demografia e rendimenti",
+    "Regolamentazione · Autorità, costi, benefici e barriere",
+    "Previsioni · Revisioni dei dati, errori, crescita di tendenza e shock",
+    "Tassi reali, curva e ciclo · Premi per credito e azioni · Immobili · Regola di Taylor",
+    "Rendimenti attesi di obbligazioni, azioni, immobili e valute · Volatilità e correlazioni",
+    "Scenario decennale · Coerenza delle ipotesi tra classi di investimento"
+  ],
+  "Ca1": [
+    "Cambio diretto, indiretto e incrociato · Apprezzamento e deprezzamento · Nominale e reale",
+    "Mercati a pronti e a termine · Swap, operatori, denaro e lettera · Punti a termine",
+    "Cambio fluttuante, fisso e agganciato · Comitato valutario, unione monetaria e valuta estera · Interventi e riserve",
+    "Commercio ed elasticità · Condizione di Marshall-Lerner · Curva a J",
+    "Rendimento locale e in valuta domestica · Copertura del cambio"
+  ],
+  "Ca2": [
+    "Parità coperta dei tassi · Arbitraggio triangolare · Denaro e lettera sui cambi incrociati e a termine",
+    "Parità scoperta, poteri di acquisto ed effetto Fisher internazionale",
+    "Carry trade · Differenziale e rischio di crollo",
+    "Bilancia dei pagamenti · Mundell-Fleming · Modello monetario e di portafoglio",
+    "Controlli sui capitali e interventi · Segnali di crisi valutaria",
+    "Velonda vende in dollari · Esposizione, previsione, copertura e costo"
+  ],
+  "As1": [
+    "Rischio puro e speculativo · Frequenza, gravità e mutualità · Legge dei grandi numeri · Assicurabilità",
+    "Contraente, assicurato, beneficiario · Premio, massimale, franchigia e scoperto · Esclusioni, carenza, rivalsa, disdetta e rinnovo",
+    "Premio puro · Costo medio, caricamenti, margine e imposte · Classi di rischio, tariffe e bonus-malus",
+    "Selezione avversa e azzardo morale · Questionari, dichiarazioni, franchigie e incentivi",
+    "Rami danni · Responsabilità civile · Sottoassicurazione e proporzionale · Valore a nuovo e catastrofi",
+    "Vita intera, temporanea, mista e rendite · Rivalutabile, unit-linked e multiramo · Riscatto, garanzie e costi",
+    "Malattia, infortuni, invalidità permanente e non autosufficienza · Pubblico e privato",
+    "Denuncia, perizia, liquidazione e tempi · Reclami, prescrizione e frodi",
+    "Rischi di una famiglia · Trasferimento, ritenzione e costi"
+  ],
+  "As2": [
+    "Ciclo rovesciato · Risultato tecnico, investimenti e liquidità dei premi",
+    "Premi di competenza, loss ratio, expense ratio e combined ratio · Coda corta e lunga",
+    "Riserve premi e sinistri · IBNR · Triangoli di sviluppo e chain ladder · Adeguatezza delle riserve",
+    "Riserve matematiche vita · Tavole di mortalità e tasso tecnico · Garanzie, riscatti e longevità",
+    "Attivi a copertura · Asset liability management · Duration, flussi e reinvestimento · Obbligazioni",
+    "Riassicurazione in quota, per eccedente, excess of loss e stop loss · Retrocessione, coassicurazione e cat bond",
+    "Conto tecnico e non tecnico · IFRS 17 · Flussi attesi, aggiustamento per il rischio e margine sui servizi contrattuali",
+    "Patrimonio, utili e dividendi · Embedded value e nuova produzione · Prezzo su patrimonio e ROE",
+    "Confronto danni e vita · Riserve, investimenti e risultato tecnico"
+  ],
+  "As3": [
+    "Solvency II · Tre pilastri · Capitale, riserve e bilancio economico",
+    "Migliore stima e margine di rischio · Curva priva di rischio, volatilità, congruità e transizione",
+    "SCR e MCR · Formula standard, mercato, controparte, vita, danni, salute, operativo e diversificazione",
+    "Parametri specifici · Modello interno totale e parziale · Vigilanza, prova d’uso e rischio di modello",
+    "Fondi propri di base e accessori · Tier e limiti · Debito subordinato e indice di solvibilità",
+    "Sensibilità a tassi, spread e azioni · Dividendi, capitale, coperture, riassicurazione e prodotti",
+    "Governo e funzioni chiave · ORSA · Informativa al pubblico, vigilanza e gruppi",
+    "Liquidità e riscatti · Catastrofi e margini · Tesoreria di gruppo e cash pooling",
+    "Comitato rischi · Crisi di mercato, catastrofe, indice di solvibilità e azioni"
+  ],
+  "IT1": [
+    "Interessi, dividendi e plusvalenze · Titoli di Stato · Minusvalenze, bollo, regime amministrato e dichiarativo",
+    "BOT e BTP per risparmiatori · Buoni e libretti postali, conti deposito e PIR",
+    "Fondi pensione aperti e negoziali · PIP, benefici fiscali e TFR",
+    "Imposte e prima casa · Mutuo, detrazioni, surroga e garanzie pubbliche",
+    "Vigilanza, depositi e investimenti · Adeguatezza, consulenti e albo · Reclami, ABF e ACF",
+    "Successioni e donazioni · Quote di legittima, imposte e polizze"
+  ]
+};
 
 const LAB78 = {
   'Nu1-1':['Tasso annuo','%',0,15,5,'Valore oggi di 105 € fra un anno','€',r=>105/(1+r/100)],

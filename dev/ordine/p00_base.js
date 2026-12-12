@@ -132,6 +132,14 @@ const ORD_CSS = `/* IT78 */
  .o-app .o-sheet:has(.home78){padding:20px 21px 0}
  .o-app .o-home-grid{gap:0 25px}
 }
+.fl78.scope78{border-radius:16px;background:#e4effe;padding:15px;margin-bottom:16px}
+.scope78 p{font-size:15px;margin:6px 0}
+.fl78 summary{cursor:pointer;font-weight:800;font-size:15px;line-height:21px;padding:12px 0}
+.scope78 ul{padding:10px 0 0 18px;font-size:15px}
+.scope78 li{margin-top:6px}
+.sim78{padding:0 16px;margin:15px 0;border-radius:16px;border:2px solid;box-shadow:3px 3px}
+.sim78 summary{font-size:17px}
+.sim78 summary small{padding-left:17px}
 /* /IT78 */
 .o-app{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:40;overflow:hidden;background:#fff;color:${INK};
   font-family:'Bricolage Grotesque','Nunito',system-ui,sans-serif;font-size:16px;line-height:1.35;font-weight:600;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;font-optical-sizing:auto;
