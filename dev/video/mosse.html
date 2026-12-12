@@ -4,12 +4,12 @@
 .bar{margin:0 16px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}select{font:inherit;padding:4px 8px;border-radius:8px}
 .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 16px 24px}
 .c{background:#0A2B31;border-radius:14px;padding:8px;text-align:center}.c b{display:block;font:600 13px ui-monospace,monospace;color:#7EE0B5;margin-bottom:4px}.c div{height:170px;display:flex;align-items:flex-end;justify-content:center}</style></head>
-<body><h1>Rally · le 35 mosse nuove</h1>
+<body><h1>Rally · le 62 mosse nuove</h1>
 <div class="bar">Costume per tutti: <select id="cos"><option value="">quello della mossa</option><option value="none">nessuno</option></select></div>
 <div class="g" id="g"></div>
 <script src="rally4.js"></script><script src="rally_mosse.js"></script><script>
 // anteprima dal vivo della libreria rally_mosse.js (si apre nel browser, nessun server)
-const N = MOSSE_NUOVE.concat(MOSSE_NUOVE_2), sel = document.getElementById('cos');
+const N = MOSSE_NUOVE.concat(MOSSE_NUOVE_2, MOSSE_NUOVE_3), sel = document.getElementById('cos');
 RALLY_COSTUMI.forEach((c) => sel.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`));
 document.getElementById('g').innerHTML = N.map((n) => `<div class="c"><b>${n}</b><div id="m-${n}"></div></div>`).join('');
 const t0 = performance.now();

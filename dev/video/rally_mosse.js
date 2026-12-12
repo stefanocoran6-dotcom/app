@@ -1,10 +1,10 @@
 // ============================================================================
 // Rally · libreria delle mosse nuove e dei costumi (12 dicembre 2026). Si carica DOPO rally4.js.
-// 35 mosse: le prime 8 (corsa ... ombrello) e un secondo gruppo di 27, di cui 7 con un costume.
-// Costumi: supereroe, re, mago, detective, astronauta, babbo, dj (window.RALLY_COSTUMI). Qualsiasi mossa può indossarne uno.
+// 62 mosse in tre gruppi: le prime 8 (corsa ... ombrello), 27 tra reazioni, oggetti e movimento (7 con un costume)
+// e 27 mosse "virali" con un costume ciascuna. 34 costumi in tutto (window.RALLY_COSTUMI); qualsiasi mossa può indossarne uno.
 //   rallyMossa(nome, t, { costume }, larghezza, uid) -> SVG di Rally (posa, oggetto in mano, costume, effetti attorno)
 //   conCostume(nome, t, () => svg)                    -> fa indossare un costume a un disegno qualsiasi di Rally
-// Nel TG si usano dalla scheda dell'episodio: VIDEO.mosse e VIDEO.costume (vedi LEGGIMI.md). Anteprima dal vivo: mosse.html.
+// Elenchi: MOSSE_NUOVE, MOSSE_NUOVE_2, MOSSE_NUOVE_3. Nel TG: VIDEO.mosse e VIDEO.costume (vedi LEGGIMI.md). Anteprima: mosse.html.
 // ============================================================================
 // ============================================================================
 // Rally · mosse nuove (12 dicembre 2026): corsa, arrampicata, scivolata, aggrappato, equilibrio, caduta, bandierina, ombrello.
@@ -290,7 +290,7 @@
       head: '<path d="M24 60 C20 10 140 10 136 60" fill="none" stroke="#2A2E38" stroke-width="9" stroke-linecap="round"/><path d="M24 60 C20 10 140 10 136 60" fill="none" stroke="#4A4F5A" stroke-width="3" stroke-linecap="round"/>' +
         `<rect x="10" y="44" width="22" height="34" rx="10" fill="#2A2E38"/><rect x="128" y="44" width="22" height="34" rx="10" fill="#2A2E38"/><rect x="14" y="50" width="6" height="22" rx="3" fill="${S(t * 12) > 0 ? '#7EE0B5' : '#FF8FA6'}"/><rect x="140" y="50" width="6" height="22" rx="3" fill="${S(t * 12) > 0 ? '#FF8FA6' : '#7EE0B5'}"/>` })
   };
-  window.RALLY_COSTUMI = Object.keys(COSTUMI);
+  window.RALLY_COSTUMI = Object.keys(COSTUMI);   // si aggiorna quando altri gruppi aggiungono costumi (RALLY_REG)
 
   // ---------- effetti attorno a Rally (coordinate del personaggio, sopra il disegno) ----------
   const cuore = (x, y, s, o) => `<path transform="translate(${n1(x)} ${n1(y)}) scale(${n1(s * 10) / 10})" d="M0 6 C-10 -2 -8 -12 0 -7 C8 -12 10 -2 0 6 Z" fill="#FF6B8B" stroke="#1A1A1A" stroke-width="1.6" opacity="${o.toFixed(2)}"/>`;
@@ -486,6 +486,284 @@
     P.aR += -100; P.eR = 75; P.fR = 1; P._o = { reach: { R: 1.1 } };
     P.fL = 1; P.aL += 55 + 6 * S(t * 18); P.eL = -60 + 10 * S(t * 18); P.tail += 20 * S(TAU * t * 2); P.mood = t % 2 < 1 ? 'smug' : 'celebrating'; P.fx = false; } });
 
+  // registri aperti: i gruppi successivi (mosse3) aggiungono costumi, oggetti in mano ed effetti
+  window.RALLY_REG = { COSTUMI, HOLD, EXTRA, COSTUME_MOSSA, EXTRA_MOSSA, usaPosa, cuore, scintilla };
   window.MOSSE_NUOVE_2 = ['annuisce', 'noNo', 'applauso', 'manoInFaccia', 'ballo', 'paura', 'pensa', 'dorme', 'pistole', 'abbraccio', 'spallucce', 'indicaSu',
     'telefono', 'lancioMoneta', 'lavagna', 'stella', 'piroetta', 'moonwalk', 'tuffo', 'surf', 'decollo', 'salutoRegale', 'incantesimo', 'indaga', 'galleggia', 'ohOhOh', 'dj'];
+})();
+
+// ============================================================================
+// Rally · terzo gruppo (12 dicembre 2026): 27 mosse "virali", ognuna con il suo costume (27 costumi nuovi).
+// Si carica dopo il secondo gruppo: usa i registri RALLY_REG (costumi, oggetti in mano, effetti).
+// ============================================================================
+(function () {
+  const RG = window.RALLY_REG, E = R4M.ease, S = Math.sin, Co = Math.cos, PI = Math.PI, TAU = 2 * PI;
+  const clamp = (x, a, b) => x < a ? a : x > b ? b : x, seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+  const lerp = (a, b, k) => a + (b - a) * k, bump = E.bump, n1 = (x) => Math.round(x * 10) / 10;
+  const look = (P, dx, dy) => { P.look = [1 + dx, 1.2 + dy]; };
+  const usaPosa = RG.usaPosa, scintilla = RG.scintilla, cuore = RG.cuore;
+  const ink = '#1A1A1A';
+
+  // ---------- oggetti in mano ----------
+  const item = (nome, svg, o) => { R4_ITEMS[nome] = Object.assign({ upright: true, at: 'grip', hoof: 'grip', dx: 0, dy: 0, toe: [1.4, -0.4], svg }, o || {}); };
+  item('spyglass', '<g><rect x="-4" y="-34" width="8" height="40" rx="3" fill="#8A5530"/><rect x="-5.5" y="-46" width="11" height="14" rx="3" fill="#C4931C"/><rect x="-3" y="4" width="6" height="8" rx="2" fill="#C4931C"/><ellipse cx="0" cy="-46" rx="5.5" ry="2" fill="#BFE6FF"/></g>', { rot: -55 });
+  item('sword', '<g><path d="M-3 -70 L0 -78 L3 -70 L3 -10 L-3 -10 Z" fill="#D9DEE8"/><path d="M0 -78 L3 -70 L3 -10 L0 -10 Z" fill="#AEB5BF"/><rect x="-12" y="-11" width="24" height="5" rx="2.5" fill="#C4931C"/><rect x="-2.5" y="-6" width="5" height="14" rx="2" fill="#6B3A1E"/><circle cx="0" cy="10" r="3.4" fill="#F2C440"/></g>');
+  item('oar', '<g><rect x="-2" y="-60" width="4" height="120" rx="2" fill="#8A5530"/><path d="M-7 56 C-8 70 -6 84 0 90 C6 84 8 70 7 56 Z" fill="#B27445"/></g>', { rot: 25 });
+  item('racket', '<g><rect x="-2.4" y="-8" width="4.8" height="26" rx="2" fill="#2A2E38"/><ellipse cx="0" cy="-26" rx="14" ry="19" fill="none" stroke="#E8414F" stroke-width="4"/><path d="M-10 -26 H10 M-8 -36 H8 M-8 -16 H8 M0 -44 V-8 M-7 -42 V-10 M7 -42 V-10" stroke="#F4F1E8" stroke-width="1"/></g>', { rot: 20 });
+  item('brickPhone', '<g><rect x="-7" y="-22" width="14" height="34" rx="3" fill="#2A2E38"/><rect x="-5" y="-18" width="10" height="7" rx="1" fill="#7EE0B5"/><rect x="2" y="-34" width="3" height="13" rx="1.5" fill="#2A2E38"/><g fill="#8C93A3"><circle cx="-3" cy="-6" r="1.2"/><circle cx="1" cy="-6" r="1.2"/><circle cx="-3" cy="-1" r="1.2"/><circle cx="1" cy="-1" r="1.2"/><circle cx="-3" cy="4" r="1.2"/><circle cx="1" cy="4" r="1.2"/></g></g>', { rot: -10 });
+  item('cane', '<g><rect x="-2.2" y="-6" width="4.4" height="70" rx="2" fill="#1A1A1A"/><path d="M0 -4 C0 -18 -16 -18 -16 -6" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/><rect x="-3" y="60" width="6" height="6" rx="2" fill="#F2C440"/></g>');
+  item('brush', '<g><rect x="-2" y="-30" width="4" height="40" rx="2" fill="#B27445"/><rect x="-2.6" y="-36" width="5.2" height="8" fill="#AEB5BF"/><path d="M-3 -36 C-3 -46 3 -46 3 -36 Z" fill="#E8414F"/></g>', { rot: 25 });
+  item('flask', '<g><rect x="-3.5" y="-30" width="7" height="12" fill="#BFE6FF" opacity=".8"/><path d="M-3.5 -18 L-13 2 C-14 6 -11 8 -8 8 H8 C11 8 14 6 13 2 L3.5 -18 Z" fill="#BFE6FF" opacity=".8"/><path d="M-9 -4 L-12.4 2.4 C-13 5 -11 7 -8 7 H8 C11 7 13 5 12.4 2.4 L9 -4 Z" fill="#7EE0B5"/><rect x="-5" y="-33" width="10" height="4" rx="1.5" fill="#8A5530"/></g>');
+  item('nozzle', '<g><rect x="-4" y="-6" width="8" height="18" rx="2" fill="#C4931C"/><path d="M-3 -6 L-2 -22 H2 L3 -6 Z" fill="#AEB5BF"/></g>', { rot: -70 });
+  item('guitarPick', '<g><path d="M0 -6 C5 -6 6 -2 0 6 C-6 -2 -5 -6 0 -6 Z" fill="#F7C948"/></g>');
+
+  // ---------- 27 costumi nuovi (vista frontale) ----------
+  const C = RG.COSTUMI;
+  const giacca = (col, scuro) => `<path d="M38 96 C50 86 110 86 122 96 L126 140 C110 150 50 150 34 140 Z" fill="${col}"/><path d="M80 90 L66 150 H50 C44 130 40 110 38 96 C50 88 66 88 80 90 Z" fill="${scuro}" opacity=".35"/>`;
+  Object.assign(C, {
+    rapper: () => ({ head: '<path d="M34 32 C38 6 122 6 126 32 Z" fill="#2E9BE8"/><path d="M34 32 C22 34 10 30 4 24 C14 22 26 24 36 26 Z" fill="#1F6FB0"/><circle cx="80" cy="12" r="3" fill="#1F6FB0"/>',
+      body: '<path d="M50 92 C58 118 102 118 110 92" fill="none" stroke="#F2C440" stroke-width="5" stroke-dasharray="4 2"/><circle cx="80" cy="122" r="10" fill="#F2C440"/><path d="M84 117.6 C82.6 116 77.4 116.4 77 122 C77.4 127.6 82.6 128 84 126.4 M74.6 120.8 H80.6 M74.6 123.2 H80" fill="none" stroke="#A97A12" stroke-width="1.8" stroke-linecap="round"/>' }),
+    rockstar: (t) => ({ head: '<path d="M44 44 H116 L112 58 C104 64 92 62 86 54 H74 C68 62 56 64 48 58 Z" fill="#111"/><path d="M48 46 L60 46 L52 54 Z M88 46 L100 46 L92 54 Z" fill="#fff" opacity=".35"/>',
+      body: `<path d="M38 96 L50 150 H58 L66 96 Z M122 96 L110 150 H102 L94 96 Z" fill="#2A2E38"/><g transform="rotate(-28 80 124)"><ellipse cx="72" cy="128" rx="22" ry="17" fill="#E8414F"/><ellipse cx="90" cy="124" rx="15" ry="12" fill="#E8414F"/><circle cx="80" cy="126" r="5" fill="#2A2E38"/><rect x="96" y="121" width="56" height="7" rx="2" fill="#6B3A1E"/><rect x="150" y="118" width="12" height="13" rx="3" fill="#2A2E38"/></g>` }),
+    pirata: () => ({ head: '<path d="M30 30 C40 0 120 0 130 30 C110 22 50 22 30 30 Z" fill="#2A2E38"/><path d="M24 30 C50 18 110 18 136 30 C120 36 40 36 24 30 Z" fill="#1A1A1A"/><circle cx="80" cy="16" r="6" fill="#F4F1E8"/><path d="M76 22 L84 22 M74 13 L86 19 M86 13 L74 19" stroke="#F4F1E8" stroke-width="1.6"/>' +
+        '<path d="M40 38 L120 62" stroke="#1A1A1A" stroke-width="3"/><ellipse cx="98" cy="52" rx="13" ry="11" fill="#1A1A1A"/>',
+      body: '<path d="M40 96 C60 108 100 108 120 96 L124 112 C104 122 56 122 36 112 Z" fill="#E8414F"/><path d="M40 104 C60 116 100 116 120 104" stroke="#F4F1E8" stroke-width="3" fill="none"/>' }),
+    chef: () => ({ head: '<path d="M44 26 C36 4 50 -14 62 -6 C66 -22 94 -22 98 -6 C110 -14 124 4 116 26 Z" fill="#fff"/><rect x="46" y="18" width="68" height="12" rx="4" fill="#F0F0F0"/><path d="M60 24 V0 M80 24 V-6 M100 24 V0" stroke="#E3E3E3" stroke-width="2"/>',
+      body: '<path d="M60 92 L80 104 L100 92 L96 106 L80 112 L64 106 Z" fill="#E8414F"/>' + giacca('#fff', '#D0D0D0').replace('<path d="M38', '<path opacity=".0" d="M38') }),
+    pizzaiolo: () => ({ head: '<path d="M42 28 C44 10 116 10 118 28 Z" fill="#fff"/><rect x="40" y="24" width="80" height="8" rx="3" fill="#E8414F"/><rect x="62" y="24" width="18" height="8" fill="#fff"/><rect x="80" y="24" width="18" height="8" fill="#1F9E5C"/>',
+      body: '<path d="M44 104 H116 L120 148 C100 156 60 156 40 148 Z" fill="#fff"/><path d="M60 104 C60 96 100 96 100 104" fill="none" stroke="#fff" stroke-width="4"/>' }),
+    gondoliere: () => ({ head: '<ellipse cx="80" cy="24" rx="52" ry="8" fill="#E8C770"/><path d="M50 24 C52 4 108 4 110 24 Z" fill="#F2D88A"/><rect x="50" y="15" width="60" height="7" fill="#1A1A1A"/><path d="M108 18 L122 30 L116 20 Z" fill="#E8414F"/>',
+      body: '<path d="M36 96 C50 88 110 88 124 96 L126 144 C110 152 50 152 34 144 Z" fill="#fff"/>' + [102, 114, 126, 138].map((y) => `<path d="M35 ${y} H125" stroke="#1F4FBF" stroke-width="5"/>`).join('') + '<path d="M66 92 L80 102 L94 92" fill="#E8414F"/>' }),
+    centurione: (t) => ({ head: `<path d="M32 44 C32 8 128 8 128 44 L120 46 C118 20 42 20 40 46 Z" fill="#C4931C"/><path d="M52 12 C60 -14 100 -14 108 12 C${100 + 2 * S(t * 8)} -2 ${60 + 2 * S(t * 8)} -2 52 12 Z" fill="#D7263D"/><path d="M34 44 L34 74 L42 70 L42 46 Z M126 44 L126 74 L118 70 L118 46 Z" fill="#A97A12"/>`,
+      body: '<path d="M40 94 C56 86 104 86 120 94 L118 132 C100 140 60 140 42 132 Z" fill="#C4931C"/><path d="M80 92 V136 M56 100 C66 106 94 106 104 100 M54 116 C66 122 94 122 106 116" stroke="#A97A12" stroke-width="3" fill="none"/>' + [46, 58, 70, 82, 94, 106].map((x) => `<rect x="${x}" y="132" width="9" height="18" rx="2" fill="#8A5530"/>`).join(''),
+      back: '<path d="M44 90 C24 120 22 150 26 166 H134 C138 150 136 120 116 90 Z" fill="#B4233A"/>' }),
+    cavaliere: () => ({ head: '<path d="M30 56 C26 12 134 12 130 56 C130 66 124 70 116 68 L116 40 C100 32 60 32 44 40 L44 68 C36 70 30 66 30 56 Z" fill="#AEB5BF"/><path d="M76 10 L84 10 L82 -8 C80 -12 78 -12 78 -8 Z" fill="#D7263D"/><path d="M78 -6 C70 -20 60 -16 64 -8 C70 -14 74 -10 78 -6 Z" fill="#E8414F"/>',
+      body: '<path d="M40 94 C56 86 104 86 120 94 L120 140 C100 150 60 150 40 140 Z" fill="#D9DEE8"/><path d="M60 96 H100 V128 C100 138 80 146 80 146 C80 146 60 138 60 128 Z" fill="#1F4FBF"/><path d="M70 130 L90 108 M80 107.4 L90.6 107.2 L90.4 118" fill="none" stroke="#F2C440" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' }),
+    vichingo: () => ({ head: '<path d="M34 36 C34 4 126 4 126 36 Z" fill="#8C93A3"/><rect x="32" y="32" width="96" height="8" rx="3" fill="#6E7685"/><path d="M76 6 V36 M84 6 V36" stroke="#6E7685" stroke-width="3"/>' +
+        '<path d="M48 82 C40 110 60 132 80 136 C100 132 120 110 112 82 C104 92 96 96 80 96 C64 96 56 92 48 82 Z" fill="#C46A1E"/><path d="M64 110 L60 132 M96 110 L100 132" stroke="#A85514" stroke-width="5" stroke-linecap="round"/>' }),
+    ninja: (t) => ({ head: `<path fill-rule="evenodd" fill="#1A1A1A" d="M28 40 C28 4 132 4 132 40 L132 96 C110 104 50 104 28 96 Z M40 40 C52 34 108 34 120 40 L120 62 C108 66 52 66 40 62 Z"/><rect x="28" y="30" width="104" height="9" fill="#D7263D"/><path d="M130 34 C144 ${n1(30 + 6 * S(t * 9))} 152 ${n1(40 + 6 * S(t * 9 + 1))} 160 ${n1(36 + 8 * S(t * 9 + 2))} M130 36 C142 ${n1(44 + 5 * S(t * 9 + .5))} 150 ${n1(52 + 6 * S(t * 9 + 1.4))} 156 ${n1(52 + 8 * S(t * 9 + 2))}" stroke="#D7263D" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+      body: '<path d="M38 96 C52 88 108 88 122 96 L124 144 C108 152 52 152 36 144 Z" fill="#2A2E38"/><rect x="36" y="120" width="88" height="8" fill="#D7263D"/>' }),
+    cowboy: () => ({ head: '<path d="M14 30 C30 40 130 40 146 30 C140 22 128 26 120 26 C118 2 96 -2 80 8 C64 -2 42 2 40 26 C32 26 20 22 14 30 Z" fill="#B27445"/><path d="M40 24 C60 30 100 30 120 24 L120 28 C100 34 60 34 40 28 Z" fill="#6B3A1E"/>',
+      body: '<path d="M50 92 L80 118 L110 92 C100 100 60 100 50 92 Z" fill="#D7263D"/><circle cx="70" cy="100" r="1.6" fill="#fff"/><circle cx="88" cy="104" r="1.6" fill="#fff"/><rect x="40" y="132" width="80" height="8" rx="3" fill="#6B3A1E"/><rect x="72" y="129" width="16" height="14" rx="3" fill="#C4931C"/>' }),
+    elfo: (t) => ({ head: `<path d="M42 28 C50 4 70 -6 92 -10 C112 -14 130 -2 ${n1(140 + 3 * S(t * 7))} 14 C126 8 112 8 104 14 C110 18 116 24 118 28 Z" fill="#1F9E5C"/><rect x="40" y="22" width="80" height="10" rx="5" fill="#D7263D"/><circle cx="${n1(141 + 3 * S(t * 7))}" cy="16" r="6" fill="#F2C440"/>`,
+      body: '<path d="M38 96 C52 88 108 88 122 96 L126 144 C108 152 52 152 34 144 Z" fill="#1F9E5C"/><path d="M38 96 L54 108 L66 96 L80 108 L94 96 L106 108 L122 96" fill="#D7263D"/><rect x="36" y="124" width="88" height="8" fill="#1A1A1A"/><rect x="73" y="122" width="14" height="12" rx="2" fill="none" stroke="#F2C440" stroke-width="3"/>' }),
+    renna: () => ({ head: '<path d="M40 22 C30 6 26 -10 30 -24 M34 4 C24 0 16 -6 12 -14 M32 -10 C24 -16 22 -24 24 -30 M120 22 C130 6 134 -10 130 -24 M126 4 C136 0 144 -6 148 -14 M128 -10 C136 -16 138 -24 136 -30" fill="none" stroke="#8A5530" stroke-width="6" stroke-linecap="round"/>',
+      body: '<path d="M44 92 C60 102 100 102 116 92 L118 102 C100 112 60 112 42 102 Z" fill="#D7263D"/><path d="M98 100 L104 132 L114 130 L106 100 Z" fill="#D7263D"/><circle cx="80" cy="106" r="5" fill="#F2C440"/>' }),
+    inverno: () => ({ head: '<path d="M34 34 C34 0 126 0 126 34 Z" fill="#2E9BE8"/><rect x="32" y="26" width="96" height="10" rx="5" fill="#F4F1E8"/><circle cx="80" cy="-2" r="10" fill="#F4F1E8"/><path d="M50 10 L60 26 M70 6 L76 26 M90 6 L84 26 M110 10 L100 26" stroke="#1F6FB0" stroke-width="3"/>',
+      body: '<path d="M40 92 C56 102 104 102 120 92 L122 104 C104 114 56 114 38 104 Z" fill="#E8414F"/><path d="M96 104 L102 140 L114 138 L108 104 Z" fill="#E8414F"/><path d="M100 118 H110 M101 126 H111" stroke="#fff" stroke-width="2"/>' }),
+    angelo: (t) => ({ head: `<ellipse cx="80" cy="${n1(-6 + 2 * S(t * 3))}" rx="30" ry="7" fill="none" stroke="#F7C948" stroke-width="5"/>`,
+      back: `<g transform="rotate(${n1(-8 - 10 * S(t * 6))} 50 100)"><path d="M50 100 C20 70 -6 74 -10 90 C-4 96 2 98 8 98 C0 106 -2 112 4 118 C14 118 22 114 28 110 C26 120 30 126 38 128 C46 122 52 112 50 100 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/></g>` +
+        `<g transform="rotate(${n1(8 + 10 * S(t * 6))} 110 100)"><path d="M110 100 C140 70 166 74 170 90 C164 96 158 98 152 98 C160 106 162 112 156 118 C146 118 138 114 132 110 C134 120 130 126 122 128 C114 122 108 112 110 100 Z" fill="#fff" stroke="#D9DEE8" stroke-width="2"/></g>` }),
+    vampiro: (t) => ({ head: '<path d="M60 18 L80 34 L100 18 C96 10 64 10 60 18 Z" fill="#2A2E38"/>',
+      back: `<path d="M30 70 C20 84 26 92 34 96 C24 120 ${n1(16 + 8 * S(t * 3))} 146 ${n1(10 + 8 * S(t * 3))} 166 H${n1(150 - 8 * S(t * 3))} C${n1(144 - 8 * S(t * 3))} 146 136 120 126 96 C134 92 140 84 130 70 C116 84 104 86 80 86 C56 86 44 84 30 70 Z" fill="#1A1A1A"/><path d="M34 74 C40 86 52 90 60 90 L56 96 C46 94 38 88 34 74 Z M126 74 C120 86 108 90 100 90 L104 96 C114 94 122 88 126 74 Z" fill="#B4233A"/>`,
+      body: '<circle cx="80" cy="100" r="7" fill="#B4233A" stroke="#F2C440" stroke-width="3"/>' }),
+    mummia: () => ({ head: '<g fill="none" stroke="#EDE6D3" stroke-width="7" stroke-linecap="round" opacity=".95"><path d="M30 30 C60 22 100 22 130 34"/><path d="M28 66 C60 72 100 70 132 62"/><path d="M34 80 C60 92 100 92 126 78"/><path d="M36 20 C60 10 96 12 124 22"/></g><path d="M112 34 L124 26" stroke="#EDE6D3" stroke-width="5"/>',
+      body: '<g fill="none" stroke="#EDE6D3" stroke-width="8" stroke-linecap="round" opacity=".95"><path d="M38 98 C60 106 100 104 122 96"/><path d="M36 116 C60 122 100 124 124 112"/><path d="M38 134 C60 142 100 142 122 132"/><path d="M60 100 L54 140"/></g>' }),
+    fantasma: (t) => ({ back: '', body: '', head: `<path d="M14 60 C14 -6 146 -6 146 60 L156 ${n1(170 + 4 * S(t * 6))} C138 ${n1(160 + 4 * S(t * 6 + 1))} 128 ${n1(172 + 4 * S(t * 6 + 2))} 116 162 C104 ${n1(174 + 4 * S(t * 6 + 3))} 92 ${n1(164 + 4 * S(t * 6))} 80 172 C68 ${n1(164 + 4 * S(t * 6 + 1))} 56 ${n1(174 + 4 * S(t * 6 + 2))} 44 162 C32 ${n1(172 + 4 * S(t * 6 + 3))} 22 ${n1(160 + 4 * S(t * 6))} 12 ${n1(170 + 4 * S(t * 6 + 1))} Z" fill="#F7F9FC" opacity=".93"/>` +
+        '<ellipse cx="62" cy="52" rx="9" ry="12" fill="#1A1A1A"/><ellipse cx="98" cy="52" rx="9" ry="12" fill="#1A1A1A"/><ellipse cx="80" cy="86" rx="11" ry="13" fill="#1A1A1A"/>' }),
+    scienziato: () => ({ head: '<path d="M30 34 C40 26 120 26 130 34 L130 40 C120 32 40 32 30 40 Z" fill="#2A2E38"/><circle cx="62" cy="30" r="11" fill="#BFE6FF" stroke="#2A2E38" stroke-width="4"/><circle cx="98" cy="30" r="11" fill="#BFE6FF" stroke="#2A2E38" stroke-width="4"/>',
+      body: '<path d="M36 96 C50 88 110 88 124 96 L130 160 H30 Z" fill="#fff"/><path d="M80 92 L70 160 M80 92 L90 160" stroke="#D9DEE8" stroke-width="3"/><rect x="96" y="108" width="14" height="12" rx="2" fill="#D9DEE8"/><rect x="99" y="102" width="3" height="10" fill="#2E9BE8"/>' }),
+    pittore: () => ({ head: '<path d="M36 26 C30 10 70 -2 104 6 C128 12 132 22 120 28 C100 34 60 34 36 26 Z" fill="#D7263D"/><path d="M80 0 L82 -8" stroke="#D7263D" stroke-width="4" stroke-linecap="round"/>',
+      body: '<path d="M50 92 C60 106 70 110 80 110 C90 110 100 106 110 92 L114 104 L80 124 L46 104 Z" fill="#7EE0B5"/><circle cx="60" cy="128" r="4" fill="#2E9BE8"/><circle cx="96" cy="136" r="3" fill="#F7C948"/><circle cx="74" cy="140" r="3.4" fill="#E8414F"/>' }),
+    sub: (t) => ({ head: '<path d="M38 38 H122 C126 38 128 42 126 48 L120 68 C116 74 106 76 98 72 L90 66 H70 L62 72 C54 76 44 74 40 68 L34 48 C32 42 34 38 38 38 Z" fill="#BFE6FF" opacity=".55" stroke="#2E9BE8" stroke-width="5"/><rect x="30" y="44" width="100" height="6" fill="#2E9BE8" opacity=".6"/>' +
+        `<path d="M124 52 C138 50 140 30 138 6" fill="none" stroke="#F2C440" stroke-width="7" stroke-linecap="round"/><circle cx="${n1(140 + 4 * S(t * 4))}" cy="${n1(-4 - ((t * 30) % 40))}" r="4" fill="none" stroke="#BFE6FF" stroke-width="2"/>`,
+      body: '<path d="M38 96 C52 88 108 88 122 96 L124 144 C108 152 52 152 36 144 Z" fill="#2A2E38"/><path d="M38 110 H122" stroke="#F2C440" stroke-width="5"/>' }),
+    tennista: () => ({ head: '<rect x="32" y="26" width="96" height="12" rx="6" fill="#fff"/><path d="M60 26 V38 M100 26 V38" stroke="#E8414F" stroke-width="4"/>',
+      body: '<path d="M38 96 C52 88 108 88 122 96 L124 140 C108 148 52 148 36 140 Z" fill="#fff"/><path d="M66 92 L80 104 L94 92" fill="none" stroke="#1F9E5C" stroke-width="4"/><path d="M38 132 H122" stroke="#1F9E5C" stroke-width="4"/>' }),
+    calciatore: () => ({ head: '<rect x="32" y="28" width="96" height="8" rx="4" fill="#fff"/>',
+      body: '<path d="M38 96 C52 88 108 88 122 96 L124 140 C108 148 52 148 36 140 Z" fill="#1F4FBF"/><path d="M60 92 L80 104 L100 92" fill="none" stroke="#fff" stroke-width="4"/><text x="80" y="134" text-anchor="middle" font-size="26" font-weight="800" font-family="sans-serif" fill="#fff">10</text>' }),
+    pompiere: () => ({ head: '<path d="M30 36 C30 0 130 0 130 36 Z" fill="#D7263D"/><path d="M14 38 C40 30 120 30 146 38 C150 46 140 48 130 44 C110 38 50 38 30 44 C20 48 10 46 14 38 Z" fill="#B4233A"/><path d="M68 6 H92 V28 H68 Z" fill="#F2C440"/><text x="80" y="23" text-anchor="middle" font-size="14" font-weight="800" font-family="sans-serif" fill="#B4233A">1</text>',
+      body: '<path d="M38 96 C52 88 108 88 122 96 L124 146 C108 154 52 154 36 146 Z" fill="#2A2E38"/><path d="M36 118 H124 M36 136 H124" stroke="#F2C440" stroke-width="5"/><path d="M36 118 H124 M36 136 H124" stroke="#D9DEE8" stroke-width="2"/>' }),
+    aviatore: (t) => ({ head: '<path d="M28 50 C26 6 134 6 132 50 L128 74 C120 76 118 70 118 62 C116 30 44 30 42 62 C42 70 40 76 32 74 Z" fill="#8A5530"/><circle cx="62" cy="26" r="11" fill="#BFE6FF" stroke="#C4931C" stroke-width="4"/><circle cx="98" cy="26" r="11" fill="#BFE6FF" stroke="#C4931C" stroke-width="4"/><path d="M73 26 H87" stroke="#C4931C" stroke-width="4"/>',
+      body: `<path d="M44 92 C60 102 100 102 116 92 L118 102 C100 112 60 112 42 102 Z" fill="#F4F1E8"/><path d="M112 98 C130 ${n1(96 + 6 * S(t * 9))} 146 ${n1(104 + 6 * S(t * 9 + 1))} 162 ${n1(98 + 8 * S(t * 9 + 2))} L160 ${n1(110 + 8 * S(t * 9 + 2))} C144 ${n1(114 + 6 * S(t * 9 + 1))} 128 ${n1(110 + 6 * S(t * 9))} 112 108 Z" fill="#F4F1E8"/>` }),
+    broker: () => ({ head: '<path d="M34 30 C40 8 120 8 126 30 C110 22 50 22 34 30 Z" fill="#6B3A1E" opacity=".0"/>',
+      body: '<path d="M38 96 C52 88 108 88 122 96 L124 146 C108 154 52 154 36 146 Z" fill="#fff"/><path d="M48 92 L56 150 M112 92 L104 150" stroke="#D7263D" stroke-width="6"/><path d="M74 94 L86 94 L84 100 L88 140 L80 148 L72 140 L76 100 Z" fill="#F2C440"/><path d="M70 92 L80 100 L90 92" fill="#fff" stroke="#D0D0D0" stroke-width="2"/>' }),
+    elegante: (t) => ({ head: `<g transform="rotate(${n1(-4 * S(t * 2))} 80 20)"><rect x="48" y="-32" width="64" height="56" rx="4" fill="#1A1A1A"/><rect x="48" y="8" width="64" height="9" fill="#B4233A"/><ellipse cx="80" cy="24" rx="48" ry="7" fill="#1A1A1A"/></g>`,
+      body: '<path d="M66 92 L80 99 L66 106 Z M94 92 L80 99 L94 106 Z" fill="#B4233A"/><circle cx="80" cy="99" r="3" fill="#8A1A2A"/><path d="M38 96 L60 150 M122 96 L100 150" stroke="#1A1A1A" stroke-width="9" stroke-linecap="round"/>' })
+  });
+  window.RALLY_COSTUMI = Object.keys(C);
+
+  // ---------- effetti ----------
+  const X = RG.EXTRA;
+  Object.assign(X, {
+    micDrop: (t) => { const u = seg(t, 1.25, 1.8); if (u <= 0) return ''; const y = 70 + 100 * u * u;
+      return `<g transform="translate(${n1(132 + 6 * u)} ${n1(y)}) rotate(${n1(200 * u)})"><rect x="-3" y="-8" width="6" height="22" rx="3" fill="#2A2E38"/><circle cx="0" cy="-14" r="8" fill="#4A4F5A"/></g>` + (u >= 1 ? [0, 1, 2, 3].map((i) => scintilla(118 + i * 12, 166 - (i % 2) * 8, .7, '#F7C948')).join('') : ''); },
+    pizzaVolante: (t) => { const u = seg(t, .4, 2.0), y = 58 - 120 * 4 * u * (1 - u), sp = t * 900;
+      return `<g transform="translate(${n1(112)} ${n1(y)}) scale(1 .38) rotate(${n1(sp % 360)})"><circle r="26" fill="#E8C770"/><circle r="21" fill="#E8414F"/><circle cx="-8" cy="-6" r="4" fill="#F4F1E8"/><circle cx="9" cy="4" r="4" fill="#F4F1E8"/><circle cx="-2" cy="10" r="3.4" fill="#1F9E5C"/><circle cx="6" cy="-10" r="3" fill="#F4F1E8"/></g>`; },
+    lazo: (t) => { const a = t * 9; let d = ''; for (let i = 0; i <= 24; i++) { const k = i / 24 * TAU; d += (i ? 'L' : 'M') + n1(126 + 34 * Co(k + a)) + ' ' + n1(-8 + 9 * S(k + a)); }
+      return `<path d="${d} Z" fill="none" stroke="#C49A5A" stroke-width="4"/><path d="M132 52 C130 30 128 10 126 -2" stroke="#C49A5A" stroke-width="4" fill="none"/>`; },
+    colpoNinja: (t) => { const u = seg(t, 1.6, 2.3); if (u <= 0 || u >= 1) return ''; return [0, 1, 2, 3, 4].map((i) => `<circle cx="${n1(80 + (i - 2) * 26 * (.5 + u))}" cy="${n1(120 - 30 * u - (i % 2) * 20)}" r="${n1(22 + 30 * u - i * 2)}" fill="#C7CCD6" opacity="${(.85 * (1 - u)).toFixed(2)}"/>`).join(''); },
+    buh: () => '',
+    esperimento: (t) => { const u = seg(t, 1.3, 2.1); if (u <= 0 || u >= 1) return ''; return `<circle cx="112" cy="70" r="${n1(10 + 70 * E.out(u))}" fill="#7EE0B5" opacity="${(.8 * (1 - u)).toFixed(2)}"/>` + [0, 1, 2, 3, 4, 5].map((i) => { const a = i / 6 * TAU; return `<circle cx="${n1(112 + Co(a) * 70 * u)}" cy="${n1(70 + S(a) * 70 * u)}" r="${n1(9 * (1 - u) + 2)}" fill="#C7CCD6"/>`; }).join(''); },
+    capolavoro: (t) => { const u = seg(t, .4, 1.8); if (u <= 0) return ''; const L = 200;
+      return `<path d="M150 40 C150 22 128 18 120 34 C112 18 90 22 90 40 C90 58 120 72 120 80 C120 72 150 58 150 40 Z" fill="none" stroke="#E8414F" stroke-width="7" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${n1(L * (1 - u))}"/>`; },
+    nuoto: (t) => [0, 1, 2].map((i) => { const u = (t * .7 + i / 3) % 1; return `<circle cx="${n1(80 + 30 * S(i * 2 + u * 6))}" cy="${n1(40 - 90 * u)}" r="${n1(4 + 4 * u)}" fill="none" stroke="#BFE6FF" stroke-width="2.4" opacity="${(1 - u).toFixed(2)}"/>`; }).join(''),
+    smash: (t) => { const u = seg(t, .55, 1.4); if (u <= 0 || u >= 1) return ''; return `<circle cx="${n1(140 - 260 * u)}" cy="${n1(10 + 80 * u)}" r="7" fill="#D7F24A" stroke="#9DB52A" stroke-width="2"/>` + `<path d="M${n1(150 - 260 * u)} ${n1(4 + 80 * u)} l30 -10" stroke="#fff" stroke-width="3" opacity=".6"/>`; },
+    palleggio: (t) => { const u = (t % .7) / .7, y = 150 - 80 * 4 * u * (1 - u);
+      return `<g transform="translate(${n1(96 + 6 * S(t * 2))} ${n1(y)}) rotate(${n1(t * 400)})"><circle r="11" fill="#fff" stroke="#1A1A1A" stroke-width="2"/><path d="M0 -5 L5 -1 L3 5 L-3 5 L-5 -1 Z" fill="#1A1A1A"/></g>`; },
+    idrante: (t) => { let s = ''; for (let i = 0; i < 9; i++) { const u = ((t * 1.6 + i / 9) % 1); s += `<circle cx="${n1(150 + 120 * u)}" cy="${n1(46 - 40 * u + 90 * u * u)}" r="${n1(5 + 5 * u)}" fill="#7FD0F5" opacity="${(1 - u * .7).toFixed(2)}"/>`; } return s; },
+    aeroplano: (t) => [0, 1].map((i) => `<path d="M${-40 - i * 20} ${n1(70 + i * 30 + 6 * S(t * 3 + i))} h${n1(30 + 10 * S(t * 5 + i))}" stroke="#E8F4FF" stroke-width="4" stroke-linecap="round" opacity=".6"/>`).join(''),
+    telefonone: (t) => { const u = (t % .9) / .9; return `<text x="${n1(132 + 10 * u)}" y="${n1(30 - 16 * u)}" font-family="sans-serif" font-weight="800" font-size="${n1(16 + 8 * u)}" fill="#F7C948" stroke="#1A1A1A" stroke-width="1.4" opacity="${(1 - u).toFixed(2)}">!</text>`; },
+    urloVichingo: (t) => { const u = (t % .6) / .6; return [0, 1, 2].map((i) => `<path d="M${n1(120 + 14 * u + i * 4)} ${70 + (i - 1) * 16} q8 ${(i - 1) * 4} 16 ${(i - 1) * 8}" stroke="#F4F1E8" stroke-width="3" fill="none" opacity="${(1 - u).toFixed(2)}"/>`).join(''); },
+    brrr: (t) => [0, 1, 2, 3, 4, 5].map((i) => { const u = (t * .4 + i / 6) % 1; return `<g transform="translate(${n1((i * 37) % 160)} ${n1(-30 + 220 * u)}) rotate(${n1(u * 200)})"><path d="M-5 0 H5 M0 -5 V5 M-3.5 -3.5 L3.5 3.5 M3.5 -3.5 L-3.5 3.5" stroke="#fff" stroke-width="2"/></g>`; }).join(''),
+    galoppo: (t) => { const u = (t % .5) / .5; return u < .4 ? [0, 1].map((i) => `<circle cx="${n1(60 + i * 40 - 20 * u)}" cy="${n1(166 - 10 * u)}" r="${n1(5 + 10 * u)}" fill="#E8F4FF" opacity="${(.6 * (1 - u / .4)).toFixed(2)}"/>`).join('') : ''; },
+    bacioChef: (t) => { const u = seg(t, .9, 1.9); if (u <= 0 || u >= 1) return ''; return cuore(118 + 30 * u, 70 - 50 * u, .9 + .6 * u, 1 - u) + scintilla(104 + 20 * u, 80 - 30 * u, .8 * (1 - u)); },
+    volaAngelo: (t) => [0, 1, 2].map((i) => scintilla(20 + i * 60, 10 + 40 * S(t * 2 + i), .5 + .3 * Math.abs(S(t * 3 + i)), '#FFF1B8')).join(''),
+    bastone: (t) => { const u = seg(t, 1.6, 2.4); return u > 0 && u < 1 ? scintilla(40 - 20 * u, 20 - 20 * u, (1 - u) * 1.2) : ''; }
+  });
+
+  // ---------- oggetti in mano e costumi di ogni mossa ----------
+  const H = RG.HOLD, CM = RG.COSTUME_MOSSA, XM = RG.EXTRA_MOSSA;
+  Object.assign(H, {
+    micDrop: (t) => t < 1.25 ? { R: { item: 'mic', scale: 1.4 } } : null,
+    cannocchiale: () => ({ R: { item: 'spyglass', scale: 1.3 } }),
+    spadaAlCielo: () => ({ R: { item: 'sword', scale: 1.2 } }),
+    remata: () => ({ R: { item: 'oar', scale: 1.1 } }),
+    smash: () => ({ R: { item: 'racket', scale: 1.3 } }),
+    telefonone: () => ({ R: { item: 'brickPhone', scale: 1.4 } }),
+    bastone: () => ({ R: { item: 'cane', scale: 1.1 } }),
+    capolavoro: () => ({ R: { item: 'brush', scale: 1.4 } }),
+    esperimento: (t) => t < 1.3 ? { R: { item: 'flask', scale: 1.3 } } : null,
+    idrante: () => ({ R: { item: 'nozzle', scale: 1.4 } })
+  });
+  const coppie = { micDrop: 'rapper', chitarraAria: 'rockstar', cannocchiale: 'pirata', bacioChef: 'chef', pizzaVolante: 'pizzaiolo', remata: 'gondoliere', marcia: 'centurione',
+    spadaAlCielo: 'cavaliere', urloVichingo: 'vichingo', colpoNinja: 'ninja', lazo: 'cowboy', floss: 'elfo', galoppo: 'renna', brrr: 'inverno', volaAngelo: 'angelo',
+    mantelloVampiro: 'vampiro', passoMummia: 'mummia', buh: 'fantasma', esperimento: 'scienziato', capolavoro: 'pittore', nuoto: 'sub', smash: 'tennista',
+    palleggio: 'calciatore', idrante: 'pompiere', aeroplano: 'aviatore', telefonone: 'broker', bastone: 'elegante' };
+  Object.assign(CM, coppie);
+  Object.keys(coppie).forEach((m) => { if (X[m]) XM[m] = m; });
+
+  // ======================= le 27 mosse =======================
+  const D = (nome, def) => R4M.define(nome, def);
+  D('micDrop', { dur: 2.6, mood: 'smug', fn(P, t) {          // rapper: canta, poi lascia cadere il microfono
+    const up = E.outBack(seg(t, 0, .4), 1.4), drop = seg(t, 1.2, 1.35);
+    P.aR += lerp(-20, -95, up) * (1 - drop) + -40 * drop; P.eR = lerp(0, 60, up) * (1 - drop); P.fR = t < 1.25 ? 1 : 0;
+    P.mouth = t < 1.2 ? ['A', 'O', 'E', 'M'][Math.floor(t * 8) % 4] : 'M'; P.hRot += t < 1.2 ? 4 * S(t * 9) : -6; P.hDy += t < 1.2 ? 2 * Math.abs(S(t * 9)) : -2;
+    if (t > 1.3) { P.mood = 'smug'; usaPosa(P, 'bracciaIncrociate', E.inOut(seg(t, 1.5, 1.9))); }
+    P.y += -2 * Math.abs(S(t * 9)) * (t < 1.2 ? 1 : 0); } });
+  D('chitarraAria', { dur: 2, cyclic: true, mood: 'celebrating', fn(P, t) {   // rockstar: pennata e testa che va su e giù
+    P.fx = false; const st = S(t * 22);
+    P.fR = 1; P.aR += -10 + 30 * st; P.eR = 70 + 20 * st; P.fL = 1; P.aL += 75; P.eL = -40;
+    P._o = { foreshorten: { L: .4 }, hoof: { L: 'front', R: 'front' } };
+    P.hDy += 4 * Math.abs(S(t * 7)); P.hRot += 7 * S(t * 7); P.rot += -6 + 3 * S(t * 3.5); P.lL = 10; P.lR = -14; P.yR = -3 * Math.abs(S(t * 7));
+    P.mouth = 'O'; P.earL += 20 * S(t * 7); P.earR += 20 * S(t * 7 + 1); } });
+  D('cannocchiale', { dur: 3, cyclic: true, mood: 'thinking', fn(P, t) {  // pirata: scruta l'orizzonte da una parte all'altra
+    usaPosa(P, 'pensa', 1); const sw = S(TAU * t / 3);
+    P.hRot += 10 * sw; P.rot += 4 * sw; P.yL = -5 * Math.max(0, sw); P.yR = -5 * Math.max(0, -sw); P.aL += 10;
+    if ((t % 3) > 2.3) { P.mood = 'surprised'; P.mouth = 'O'; } look(P, 3 * sw, -1); } });
+  D('bacioChef', { dur: 2.4, mood: 'happy', fn(P, t) {        // chef: unisce le dita, bacio, e le apre: perfetto
+    const k = E.inOut(seg(t, 0, .5)), bacio = seg(t, .55, .9), apre = E.outBack(seg(t, .9, 1.25), 2);
+    P.fR = 1; P.aR += lerp(0, 120, k) * (1 - apre) + -60 * apre; P.eR = lerp(0, 40, k) * (1 - apre) + 10 * apre; P._o = { reach: { R: 1.4 }, foreshorten: { R: .6 }, hoof: { R: 'front' } };
+    if (bacio > 0 && bacio < 1) { P.mouth = 'O'; P.blink = 1; }
+    if (t > .9) { P.mood = 'celebrating'; P.fx = false; P.hRot += -6 * apre; }
+    P.uSy *= 1 + .02 * apre; } });
+  D('pizzaVolante', { dur: 2.4, cyclic: true, mood: 'happy', fn(P, t) {   // pizzaiolo: fa girare la pizza in aria
+    const u = t % 2.4, lan = bump(seg(u, .2, .5)), pr = bump(seg(u, 1.9, 2.2));
+    P.aR += -100 - 20 * lan; P.eR = 20; P._o = { reach: { R: 1.2 } };
+    P.aL += 40; P.eL = -60; P.fL = 1; P.y += -6 * lan + 4 * pr; P.sy *= 1 - .05 * pr;
+    look(P, 2.5, -3.5 * bump(seg(u, .4, 2.0))); P.mood = u > .5 && u < 1.9 ? 'surprised' : 'happy'; if (P.mood === 'surprised') P.mouth = 'O'; } });
+  D('remata', { dur: 2.4, cyclic: true, mood: 'happy', fn(P, t) {      // gondoliere: rema e canta
+    const ph = TAU * t / 2.4, k = S(ph);
+    P.aR += -40 + 30 * k; P.eR = 30 - 20 * k; P.aL += 30 - 20 * k; P.eL = -30; P.fL = 1;
+    P.rot += 5 * k; P.uRot += 4 * k; P.lL = 8; P.lR = -8; P.yL = -3 * Math.max(0, k);
+    P.mouth = ['A', 'O', 'A', 'E'][Math.floor(t * 3) % 4]; P.hRot += -6 + 2 * k; P.blink = .9; } });
+  D('marcia', { dur: 1.2, cyclic: true, mood: 'smug', fn(P, t) {       // centurione: marcia con le ginocchia alte
+    const ph = TAU * t / 1.2, k = S(ph);
+    P.yL = -16 * Math.max(0, k); P.yR = -16 * Math.max(0, -k); P.lL = 10 * Math.max(0, k); P.lR = -10 * Math.max(0, -k);
+    P.y += -3 * Math.abs(k); P.aL += 30 * Math.max(0, -k); P.aR += -30 * Math.max(0, k); P.eL = -30; P.eR = 30;
+    P.hDy += -1; P.hRot += 2 * k; P.uSy *= 1.02; P.mouth = 'M'; } });
+  D('spadaAlCielo', { dur: 2.6, mood: 'proud', fn(P, t) {      // cavaliere: sguaina e alza la spada
+    const k = E.outBack(seg(t, .3, .8), 1.6);
+    P.aR += lerp(-10, -118, k); P.eR = lerp(-40, 30, k); P._o = { reach: { R: 1.3 } };
+    P.aL += 20; P.uSy *= 1 + .03 * k; P.hDy += -2 * k; P.hRot += -4 * k; P.y += -4 * bump(seg(t, .8, 1.2));
+    P.mood = t > .8 ? 'smug' : 'proud'; if (t > 1.1 && t < 1.6) P.mouth = 'A'; P.tail += 20 * k; } });
+  D('urloVichingo', { dur: 2, cyclic: true, mood: 'angry', fn(P, t) {   // vichingo: si batte il petto e urla
+    const u = t % 2, bat = Math.abs(S(u * 14)) * (u < 1 ? 1 : 0), url = seg(u, 1, 2);
+    P.fL = P.fR = 1; P.aL += 20 + 20 * bat; P.aR += -20 - 20 * bat; P.eL = -100; P.eR = 100; P._o = { foreshorten: { L: .5, R: .5 }, hoof: { L: 'front', R: 'front' } };
+    if (url > 0) { P.mouth = 'A'; P.hDy += -3; P.hRot += 3 * S(u * 30); P.aL += 60; P.aR += -60; P.eL = 20; P.eR = -20; P.fL = P.fR = 0; P._o = {}; }
+    P.y += -2 * bat; P.mood = url > 0 ? 'angry' : 'smug'; } });
+  D('colpoNinja', { dur: 2.6, mood: 'angry', fn(P, t) {        // ninja: tre colpi di karate e sparisce in una nuvola
+    [.2, .6, 1.0].forEach((t0, i) => { const k = bump(seg(t, t0, t0 + .3)); if (i % 2) { P.aL += 90 * k; P.eL = -10 * k; } else { P.aR += -90 * k; P.eR = 10 * k; } P.rot += (i % 2 ? 6 : -6) * k; if (k > .5) P.mouth = 'A'; });
+    P.sy *= 1 - .08 * bump(seg(t, 1.3, 1.6)); P.y += 6 * bump(seg(t, 1.3, 1.6)); P.lL = 14; P.lR = -14;
+    if (t > 1.7) P.y += -400 * E.in(seg(t, 1.7, 2.0)); P.mood = 'angry'; } });
+  D('lazo', { dur: 2, cyclic: true, mood: 'celebrating', fn(P, t) {   // cowboy: fa girare il lazo, saltella
+    P.fx = false; P.aR += -112; P.eR = 30 + 15 * S(t * 9); P._o = { reach: { R: 1.3 } };
+    P.aL += 20 + 10 * S(t * 4.5); P.y += -6 * Math.abs(S(t * 4.5)); P.yL = -6 * Math.max(0, S(t * 4.5)); P.yR = -6 * Math.max(0, -S(t * 4.5));
+    P.mouth = 'O'; P.hRot += 4 * S(t * 4.5); P.tail += 25 * S(t * 9); } });
+  D('floss', { dur: .8, cyclic: true, mood: 'smug', fn(P, t) {         // elfo: il floss, braccia da una parte e fianchi dall'altra
+    const k = S(TAU * t / .8), d = Math.abs(S(TAU * t / .4));
+    P.aL += 30 * k; P.aR += 30 * k; P.eL = 20 * k; P.eR = 20 * k; P.fL = k > 0 ? 1 : 0; P.fR = k < 0 ? 1 : 0;
+    P.rot += -6 * k; P.uRot += 8 * k; P.hRot += -4 * k; P.y += -3 * d; P.lL = 6 * k; P.lR = 6 * k;
+    P.mouth = 'M'; P.tail += 20 * k; } });
+  D('galoppo', { dur: 1, cyclic: true, mood: 'celebrating', fn(P, t) {  // renna: galoppa sul posto con le braccia avanti
+    P.fx = false; const ph = TAU * t / .5, u = (t % .5) / .5;
+    P.y += -16 * 4 * u * (1 - u); P.lL = 16 * S(ph); P.lR = 16 * S(ph); P.yL = -6 * bump(u); P.yR = -6 * bump(u);
+    P.fL = P.fR = 1; P.aL += 60; P.aR += -60; P.eL = 50 * S(ph); P.eR = -50 * S(ph); P._o = { foreshorten: { L: .4, R: .4 }, hoof: { L: 'front', R: 'front' } };
+    P.sy *= 1 + .06 * S(ph); P.mouth = 'A'; P.earL += 20 * S(ph); P.earR += 20 * S(ph); } });
+  D('brrr', { dur: 2, cyclic: true, mood: 'nervous', fn(P, t) {        // inverno: che freddo, si abbraccia e batte i denti
+    const j = S(t * 60); usaPosa(P, 'bracciaIncrociate', 1); P.mood = 'nervous';
+    P.rot += 1.4 * j; P.sx *= 1 + .015 * j; P.hRot += 2 * S(t * 47); P.mouth = (Math.floor(t * 12) % 2) ? 'M' : 'E';
+    P.earL += -20; P.earR += -20; P.tail += -10; P.yL = -2 * Math.max(0, j); P.yR = -2 * Math.max(0, -j); } });
+  D('volaAngelo', { dur: 3, cyclic: true, mood: 'love', fn(P, t) {      // angelo: vola leggero, mani giunte
+    const a = TAU * t / 3; P.y += -14 - 8 * S(a); P.rot += 4 * S(a);
+    usaPosa(P, 'abbraccia', .0); P.fL = P.fR = 1; P.aL += 118; P.aR += -118; P.eL = 30; P.eR = -30; P._o = { reach: { L: 1.3, R: 1.3 }, foreshorten: { L: .6, R: .6 }, hoof: { L: 'front', R: 'front' } };
+    P.lL = 8 + 4 * S(a); P.lR = -8 - 4 * S(a); P.yL = P.yR = -4; P.shadow = .5; P.blink = .95; P.mood = 'happy'; P.mouth = 'M'; } });
+  D('mantelloVampiro', { dur: 2.6, mood: 'smug', fn(P, t) {    // vampiro: si copre con il mantello, poi lo spalanca
+    const ch = E.inOut(seg(t, 0, .5)), ap = E.outBack(seg(t, 1.0, 1.3), 1.8);
+    P.fL = 1; P.aL += lerp(0, 130, ch) * (1 - ap) + 110 * ap; P.eL = 40 * ch * (1 - ap); P._o = { reach: { L: 1.4 }, foreshorten: { L: .5 * (1 - ap) }, hoof: { L: 'front' } };
+    P.aR += -110 * ap; P.eR = -20 * ap;
+    if (t > 1.0) { P.mood = 'angry'; P.mouth = 'A'; P.hDy += -2; } else { P.mood = 'smug'; look(P, 2, 0); }
+    P.y += -10 * bump(seg(t, 1.0, 1.5)); } });
+  D('passoMummia', { dur: 2, cyclic: true, mood: 'sleepy', fn(P, t) {  // mummia: braccia tese avanti, passi rigidi
+    const ph = TAU * t / 2, k = S(ph);
+    P.fL = P.fR = 1; P.aL += 82; P.aR += -82; P.eL = 0; P.eR = 0; P._o = { foreshorten: { L: .9, R: .9 }, hoof: { L: 'front', R: 'front' }, reach: { L: 1.3, R: 1.3 } };
+    P.rot += 6 * k; P.yL = -8 * Math.max(0, k); P.yR = -8 * Math.max(0, -k); P.hRot += 8 * k; P.hDy += 2;
+    P.mouth = 'O'; P.blink = .5; P.fx = false; } });
+  D('buh', { dur: 2.4, mood: 'happy', fn(P, t) {               // fantasma: si avvicina piano e... BUH!
+    const u = E.outBack(seg(t, 1.0, 1.2), 2.4);
+    P.rot += 6 * S(t * 3) * (1 - u); P.y += -6 - 6 * S(t * 3); P.sx *= 1 + .25 * u; P.sy *= 1 + .25 * u;
+    P.aL += 100 * u; P.aR += -100 * u; P.shadow = .4; P.tail = -70; P.tailTip = -40; P.yL = P.yR = -8; } });
+  D('esperimento', { dur: 3, mood: 'thinking', fn(P, t) {      // scienziato: agita la provetta... e BUM
+    const ag = seg(t, 0, 1.3);
+    P.aR += -80 + 15 * S(t * 20) * (ag < 1 ? 1 : 0); P.eR = 60; P._o = { reach: { R: 1.2 } }; look(P, 2, -2);
+    if (t > 1.3) { P.mood = 'dizzy'; P.fx = false; P.sy *= 1 - .1 * bump(seg(t, 1.3, 1.6)); P.aL += 60; P.aR += 40; P.hRot += 6 * S(t * 4); P.blink = 0; }
+    if (t > 2.4) { P.mood = 'celebrating'; } } });
+  D('capolavoro', { dur: 2.8, mood: 'thinking', fn(P, t) {     // pittore: disegna un cuore nell'aria e lo guarda soddisfatto
+    const u = seg(t, .4, 1.8), a = u * TAU;
+    P.aR += -95 + 20 * S(a); P.eR = 20 + 20 * Co(a); P._o = { reach: { R: 1.3 } }; P.aL += 10;
+    look(P, 3, -2); P.hRot += 4 * S(a); if (t > 1.9) { P.mood = 'love'; P.hRot += -6; P.uSy *= 1.02; } } });
+  D('nuoto', { dur: 1.6, cyclic: true, mood: 'happy', fn(P, t) {        // sub: bracciate a rana e gambe a ranocchio
+    const ph = TAU * t / 1.6, k = S(ph);
+    P.aL += 70 + 40 * k; P.aR += -70 - 40 * k; P.eL = 40 * Co(ph); P.eR = -40 * Co(ph); P._o = { reach: { L: 1.2, R: 1.2 } };
+    P.lL = 20 * Math.max(0, -k); P.lR = -20 * Math.max(0, -k); P.yL = P.yR = -6 * Math.max(0, -k);
+    P.y += -18 - 6 * k; P.rot += 2 * S(ph * 2); P.shadow = .3; P.mouth = 'M'; P.blink = 0; } });
+  D('smash', { dur: 2, mood: 'proud', fn(P, t) {               // tennista: carica e schiaccia
+    const ca = E.inOut(seg(t, 0, .45)), co = E.out(seg(t, .45, .65));
+    P.aR += lerp(-20, -120, ca) * (1 - co) + 20 * co; P.eR = lerp(0, 40, ca) * (1 - co) - 30 * co; P._o = { reach: { R: 1.25 } };
+    P.rot += -6 * ca * (1 - co) + 10 * co; P.y += -14 * bump(seg(t, .3, .8)); P.aL += 40 * ca * (1 - co);
+    if (t > .45 && t < .8) P.mouth = 'A'; if (t > .9) { P.mood = 'smug'; P.rot += -4 * seg(t, .9, 1.3); } look(P, 2, -3 * ca * (1 - co)); } });
+  D('palleggio', { dur: 2.8, cyclic: true, mood: 'happy', fn(P, t) {   // calciatore: palleggia con il ginocchio e poi esulta
+    const u = (t % .7) / .7, cic = t % 2.8;
+    if (cic < 2.1) { const tocca = bump(seg(u, .85, 1)) + bump(seg(u, 0, .15)); P.yR = -14 * tocca; P.lR = -10 * tocca; look(P, 1.5, 3 * (1 - 4 * u * (1 - u))); P.aL += 30; P.aR += -30; }
+    else { P.mood = 'celebrating'; P.fx = false; usaPosa(P, 'indicaCamera', E.outBack(seg(cic, 2.1, 2.3), 1.6)); P.hRot += -6; P.y += -6 * bump(seg(cic, 2.1, 2.5)); } } });
+  D('idrante', { dur: 2, cyclic: true, mood: 'smug', fn(P, t) {        // pompiere: punta la lancia, il getto lo spinge indietro
+    P.fR = 1; P.aR += -70 + 4 * S(t * 25); P.eR = 20; P._o = { reach: { R: 1.3 } }; P.fL = 1; P.aL += 60; P.eL = -50;
+    P.rot += -6 + 1.5 * S(t * 25); P.lL = 12; P.lR = -6; P.yR = -2; P.mouth = 'M'; look(P, 3, -1); } });
+  D('aeroplano', { dur: 2.4, cyclic: true, mood: 'celebrating', fn(P, t) {   // aviatore: braccia ad ali, vira a destra e a sinistra
+    P.fx = false; const k = S(TAU * t / 2.4);
+    P.aL += 88; P.aR += -88; P.eL = 6; P.eR = -6; P._o = { reach: { L: 1.3, R: 1.3 } };
+    P.rot += 16 * k; P.hRot += -6 * k; P.y += -4 * Math.abs(S(TAU * t / 1.2)); P.yL = -6 * Math.max(0, k); P.yR = -6 * Math.max(0, -k);
+    P.mouth = 'O'; P.earL += -15; P.earR += -15; } });
+  D('telefonone', { dur: 1.8, cyclic: true, mood: 'angry', fn(P, t) {   // broker anni '80: urla nel telefonone, gesticola
+    usaPosa(P, 'pensa', 1); P.aR += -10;                                    // il telefonone all'orecchio
+    const g = S(t * 9); P.aL += 60 + 30 * g; P.eL = 30 * g; P.mouth = ['A', 'O', 'A', 'E'][Math.floor(t * 9) % 4];
+    P.hRot += 5 * S(t * 4.5); P.rot += 2 * S(t * 4.5); P.mood = (t % 1.8) < 1.1 ? 'angry' : 'surprised'; } });
+  D('bastone', { dur: 2.8, mood: 'smug', fn(P, t) {             // l'elegante: si tocca il cappello e fa girare il bastone
+    const sa = bump(seg(t, .2, .9)), gi = seg(t, 1.1, 2.0);
+    P.aL += 110 * sa; P.eL = 50 * sa; P._o = { reach: { L: 1.3 } };
+    P.aR += -30 + 40 * S(gi * TAU * 2) * (gi < 1 ? 1 : 0); P.eR = 10;
+    P.hRot += -4 * sa; P.lL = 8; P.lR = -8; P.yL = -6 * bump(seg(t, 2.0, 2.4));
+    P.rot += 4 * bump(seg(t, 2.0, 2.4)); P.mood = 'smug'; if (t > 2.0 && t < 2.4) { P.mood = 'wink'; } } });
+
+  window.MOSSE_NUOVE_3 = Object.keys(coppie);
 })();

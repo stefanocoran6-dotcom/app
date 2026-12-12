@@ -97,7 +97,7 @@ Icone: lampadina, fiamma, centrale, casa, moneta, barile, banca, carrello, salva
 
 ## Mosse e costumi di Rally (rally_mosse.js)
 
-La libreria `rally_mosse.js` si carica dopo `rally4.js` e aggiunge 35 mosse intere e 7 costumi. Le vedi tutte muoversi aprendo `mosse.html` nel browser.
+La libreria `rally_mosse.js` si carica dopo `rally4.js` e aggiunge 62 mosse intere e 34 costumi. Le vedi tutte muoversi aprendo `mosse.html` nel browser.
 
 - **Primo gruppo (8):** corsa, arrampicata, scivolata, aggrappato, equilibrio, caduta, bandierina, ombrello.
 - **Reazioni (12):** annuisce, noNo, applauso, manoInFaccia, ballo, paura, pensa, dorme, pistole, abbraccio, spallucce, indicaSu.
@@ -105,7 +105,9 @@ La libreria `rally_mosse.js` si carica dopo `rally4.js` e aggiunge 35 mosse inte
 - **Movimento (5):** stella, piroetta, moonwalk, tuffo, surf.
 - **Con un costume (7):** decollo (supereroe), salutoRegale (re), incantesimo (mago), indaga (detective), galleggia (astronauta), ohOhOh (babbo), dj (dj).
 
-Oggetti nuovi da tenere in mano: bandierina, ombrello, bacchetta magica, lente, microfono (`R4_ITEMS.flag`, `umbrella`, `wand`, `lens`, `mic`).
+- **Terzo gruppo, mosse virali con costume (27):** micDrop (rapper), chitarraAria (rockstar), bastone (elegante), telefonone (broker), bacioChef (chef), pizzaVolante (pizzaiolo), remata (gondoliere), marcia (centurione), cannocchiale (pirata), spadaAlCielo (cavaliere), urloVichingo (vichingo), colpoNinja (ninja), lazo (cowboy), floss (elfo), galoppo (renna), brrr (inverno), volaAngelo (angelo), mantelloVampiro (vampiro), passoMummia (mummia), buh (fantasma), esperimento (scienziato), capolavoro (pittore), idrante (pompiere), aeroplano (aviatore), nuoto (sub), smash (tennista), palleggio (calciatore).
+
+Oggetti nuovi da tenere in mano: bandierina, ombrello, bacchetta magica, lente, microfono, cannocchiale, spada, remo, racchetta, telefonone, bastone, pennello, provetta, lancia dei pompieri (`R4_ITEMS.flag`, `umbrella`, `wand`, `lens`, `mic`, `spyglass`, `sword`, `oar`, `racket`, `brickPhone`, `cane`, `brush`, `flask`, `nozzle`).
 
 Nella scheda dell'episodio:
 
