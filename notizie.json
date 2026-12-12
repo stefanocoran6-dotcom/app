@@ -1,199 +1,202 @@
 {
  "v": 1,
- "data": "2026-12-11",
+ "data": "2026-12-12",
  "articoli": [
   {
-   "id": "2026-12-11-mutui-bankitalia",
-   "cat": "Mutui",
-   "nastro": "Mutui, il tasso medio sale al 4,16%",
-   "titolo": "Mutui più cari a ottobre: il costo medio sale al 4,16%",
-   "evid": "sale al 4,16%",
-   "sommario": "Secondo i dati della Banca d'Italia diffusi giovedì 10 dicembre, a ottobre chi ha chiesto un mutuo per la casa ha pagato in media un po' di più che a settembre. Intanto i prestiti delle banche crescono più in fretta.",
-   "numero": "4,16%",
-   "nota": "settembre 4,05%",
-   "didascalia": "Il TAEG medio dei nuovi mutui per comprare casa firmati a ottobre 2026, secondo la Banca d'Italia",
+   "id": "2026-12-12-carburanti-mimit",
+   "cat": "Prezzi",
+   "nastro": "Benzina self a 1,886 €, gasolio in calo",
+   "titolo": "Carburanti, benzina e gasolio ancora un po' più economici",
+   "evid": "ancora un po' più economici",
+   "sommario": "Secondo l'osservatorio del ministero delle Imprese, venerdì 11 dicembre i prezzi medi alla pompa sono scesi ancora di poco. Il gasolio resta molto più caro della benzina.",
+   "numero": "1,886 €",
+   "nota": "giovedì 1,888 €",
+   "didascalia": "Il prezzo medio di un litro di benzina self service sulla rete stradale italiana, venerdì 11 dicembre 2026, secondo il Mimit",
    "breve": [
-    "A ottobre il costo medio dei nuovi mutui per comprare casa, misurato dal TAEG, è salito al 4,16%, dal 4,05% di settembre.",
-    "I prestiti delle banche al settore privato sono cresciuti del 4,2% rispetto a un anno prima: a settembre la crescita era del 3,8%.",
-    "I prestiti alle famiglie crescono del 3,0%, come a settembre. Quelli alle imprese accelerano, dal 4,4% al 4,9%."
+    "Venerdì 11 dicembre la benzina self service costava in media 1,886 € al litro, il gasolio 2,162 €.",
+    "Giovedì 10 dicembre i prezzi medi erano 1,888 € per la benzina e 2,165 € per il gasolio: un calo di pochi millesimi.",
+    "In autostrada si paga di più: 1,922 € per la benzina e 2,200 € per il gasolio."
    ],
    "corpo": [
     {
      "h": "Il fatto",
      "p": [
-      "Giovedì 10 dicembre la Banca d'Italia ha pubblicato le sue statistiche mensili su banche e moneta, con i dati di ottobre 2026.",
-      "Il numero che riguarda più persone è il costo di un nuovo **mutuo**, cioè il prestito per comprare casa. Il **TAEG** medio, il tasso che comprende sia gli interessi sia le altre spese del prestito, è salito al 4,16%. A settembre era al 4,05%."
+      "Ogni giorno il ministero delle Imprese e del made in Italy, il Mimit, pubblica i prezzi medi dei carburanti, calcolati su quelli che i distributori comunicano. Venerdì 11 dicembre un litro di benzina con il self service costava in media 1,886 € sulle strade normali. Un litro di gasolio costava 2,162 €.",
+      "Il giorno prima, giovedì 10 dicembre, i prezzi medi erano 1,888 € per la benzina e 2,165 € per il gasolio. Il calo c'è, ma è piccolo: due o tre millesimi al litro."
      ]
     },
     {
-     "h": "Che cosa vuol dire",
+     "h": "In autostrada costa di più",
      "p": [
-      "Un aumento di poco più di un decimo di punto sembra piccolo, ma su un mutuo lungo pesa. Il TAEG serve proprio a confrontare il costo totale di prestiti diversi: più è alto, più si paga in tutto.",
-      "Sono saliti un po' anche i tassi sui nuovi prestiti alle imprese, al 3,86% dal 3,78% di settembre. Il costo del credito al consumo, cioè i prestiti per comprare un'auto, un elettrodomestico o pagare a rate, è rimasto quasi fermo, intorno al 10,8%."
+      "Sulla rete autostradale i prezzi medi sono più alti. Venerdì 11 dicembre la benzina self costava 1,922 € al litro e il gasolio 2,200 €."
      ]
     },
     {
-     "h": "I prestiti crescono di più",
+     "h": "Perché scendono",
      "p": [
-      "Nonostante i costi più alti, le banche prestano di più. A ottobre i prestiti al settore privato, cioè a famiglie e imprese, erano il 4,2% in più rispetto a un anno prima. A settembre la crescita era del 3,8%.",
-      "I prestiti alle famiglie sono cresciuti del 3,0%, lo stesso ritmo di settembre. Quelli alle imprese che producono beni e servizi sono saliti del 4,9%, contro il 4,4% del mese prima."
+      "Benzina e gasolio si ricavano dal petrolio, quindi il loro prezzo tende a seguirlo. Secondo l'agenzia Teleborsa, il lento calo di questi giorni va nella stessa direzione del petrolio, che venerdì 11 dicembre è sceso con forza sui mercati internazionali.",
+      "Alla pompa, però, i movimenti arrivano più lenti e più piccoli. Una buona parte di quello che si paga per un litro sono tasse, come le accise e l'IVA, che non cambiano con il prezzo del petrolio."
      ]
     },
     {
      "h": "Chi riguarda",
      "p": [
-      "Questi dati riguardano soprattutto chi sta per chiedere un mutuo o un prestito: le condizioni dei nuovi contratti cambiano di mese in mese. Chi ha già un mutuo a **tasso fisso** paga la rata stabilita alla firma. Chi ha un mutuo a **tasso variabile**, invece, vede la rata seguire l'andamento dei tassi di mercato."
+      "Riguarda chiunque faccia il pieno, ma anche chi non guida: i costi del trasporto delle merci finiscono, in parte, nei prezzi di quello che si compra. Venerdì 11 dicembre il gasolio costava in media circa 28 centesimi al litro più della benzina, una differenza che pesa soprattutto su chi ha un'auto diesel e su camion e furgoni."
      ]
     }
    ],
-   "perche": "Il costo dei mutui decide quanto pesa la rata per chi compra casa. Il TAEG è il numero da guardare per confrontare le offerte delle banche, perché comprende anche le spese oltre agli interessi.",
+   "perche": "Il prezzo dei carburanti pesa sulle spese di ogni mese e, attraverso i trasporti, sui prezzi di molti prodotti. Il prezzo medio del Mimit è un riferimento utile per capire se un distributore è caro o economico.",
    "fonti": [
     {
-     "nome": "Banca d'Italia",
-     "titolo": "Banche e moneta: serie nazionali, dati di ottobre 2026 (10 dicembre)",
-     "url": "https://www.bancaditalia.it/pubblicazioni/moneta-banche/2026-moneta/statistiche_BAM_20261210.pdf"
+     "nome": "Teleborsa",
+     "titolo": "Carburanti, prezzo medio self: benzina a 1,886 euro e gasolio a 2,162 euro (11 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/11/carburanti-prezzo-medio-self-benzina-a-1-886-euro-e-gasolio-a-2-162-euro-55.html"
+    },
+    {
+     "nome": "Prima Pagina News (ADI)",
+     "titolo": "Carburanti, dati Mimit: prezzi medi ancora in calo (11 dicembre)",
+     "url": "https://www.primapaginanews.it/adi-news/carburanti-mimit-ancora-in-calo-i-prezzi-medi-benzina-self-a-1886-euro-e-gasolio-a-2162-23377/"
     },
     {
      "nome": "ANSA",
-     "titolo": "Bankitalia, prestiti in accelerazione e tassi sui mutui in lieve rialzo (10 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/10/bankitalia-accelera-crescita-prestiti-lieve-rialzo-per-i-tassi-sui-mutui_6d4d4867-5a51-4c91-a958-32f05e1ba08c.html"
-    },
-    {
-     "nome": "SimplyBiz",
-     "titolo": "I tassi sui mutui e i prestiti a famiglie e imprese a ottobre (10 dicembre)",
-     "url": "https://www.simplybiz.eu/bancaditalia-mutui-tassi-erogazioni-ottobre-2026/"
+     "titolo": "Mimit, prezzi dei carburanti in calo: benzina self a 1,888 euro (10 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/10/mimit-prezzi-carburanti-in-calo-benzina-self-a-1888-euro_6385da6d-22a1-4764-9952-7056bdaed4a5.html"
     }
    ]
   },
   {
-   "id": "2026-12-11-asta-bot",
-   "cat": "Risparmio",
-   "nastro": "Bot a un anno, rendimento al 3,192%",
-   "titolo": "Bot a 12 mesi, il Tesoro colloca 9,5 miliardi al 3,192%",
-   "evid": "9,5 miliardi al 3,192%",
-   "sommario": "Giovedì 10 dicembre lo Stato ha venduto 9,5 miliardi di euro di Bot a un anno. Il rendimento è sceso di poco rispetto all'asta di novembre e la domanda ha superato l'offerta.",
-   "numero": "3,192%",
-   "nota": "novembre 3,207%",
-   "didascalia": "Il rendimento lordo medio dei Bot a 12 mesi venduti all'asta di giovedì 10 dicembre",
+   "id": "2026-12-12-lavoro-istat",
+   "cat": "Lavoro",
+   "nastro": "Lavoro, la disoccupazione sale al 6,3%",
+   "titolo": "Lavoro, tra luglio e settembre 33.000 occupati in meno",
+   "evid": "33.000 occupati in meno",
+   "sommario": "Secondo l'Istat, tra luglio e settembre il numero di persone con un lavoro è sceso di poco rispetto ai tre mesi prima. Crescono i posti fissi, calano i contratti a termine e gli autonomi.",
+   "numero": "6,3%",
+   "nota": "+0,5 punti",
+   "didascalia": "Il tasso di disoccupazione in Italia nel terzo trimestre 2026 (luglio-settembre), al netto degli effetti stagionali, secondo l'Istat",
    "breve": [
-    "Il Tesoro ha venduto tutti i 9,5 miliardi di euro di Bot a 12 mesi che aveva messo in vendita, con un rendimento lordo medio del 3,192%.",
-    "All'asta di mercoledì 11 novembre il rendimento era stato del 3,207%: un calo piccolo, di meno di due centesimi di punto.",
-    "Le richieste sono state oltre 13,3 miliardi, 1,41 volte la quantità offerta."
+    "Nel terzo trimestre 2026 gli occupati in Italia erano 24 milioni 298 mila: 33.000 in meno rispetto al trimestre prima, ma 218.000 in più rispetto a un anno prima.",
+    "Il tasso di disoccupazione è salito al 6,3%, mezzo punto in più rispetto al trimestre aprile-giugno.",
+    "Sono aumentati i dipendenti a tempo indeterminato (+44.000), mentre sono diminuiti quelli a termine (−34.000) e gli autonomi (−43.000)."
    ],
    "corpo": [
     {
      "h": "Il fatto",
      "p": [
-      "Giovedì 10 dicembre il ministero dell'Economia ha messo all'**asta** 9,5 miliardi di euro di **Bot** a 12 mesi e li ha venduti tutti. I Bot sono titoli di Stato a breve scadenza: chi li compra presta soldi allo Stato per un periodo che va da pochi mesi a un anno.",
-      "Il rendimento lordo medio è stato del 3,192%, poco sotto il 3,207% dell'asta di mercoledì 11 novembre."
+      "Venerdì 11 dicembre l'Istat, l'istituto nazionale di statistica, ha pubblicato il suo rapporto sul mercato del lavoro tra luglio e settembre 2026, il terzo trimestre dell'anno.",
+      "In quei tre mesi le persone con un lavoro erano 24 milioni 298 mila. Rispetto ad aprile-giugno sono 33.000 in meno, cioè lo 0,1%. Rispetto a un anno prima, invece, sono 218.000 in più (+0,9%)."
      ]
     },
     {
-     "h": "Come funziona un Bot",
+     "h": "Più persone cercano lavoro",
      "p": [
-      "Il Bot non paga una **cedola**, cioè un interesse periodico. Si compra a un prezzo più basso di 100 e alla scadenza lo Stato restituisce 100. La differenza è il guadagno.",
-      "Il rendimento lordo è quel guadagno espresso in percentuale su un anno, prima delle tasse. Sui titoli di Stato italiani l'imposta è del 12,5%, più bassa di quella su altri investimenti. Chi compra attraverso la propria banca paga anche le eventuali commissioni."
+      "Il **tasso di disoccupazione** misura quanti, tra le persone che lavorano o cercano lavoro, non riescono a trovarlo. Nel terzo trimestre è salito al 6,3%, mezzo punto in più rispetto al trimestre precedente. I disoccupati sono aumentati di 123.000 in tre mesi.",
+      "Allo stesso tempo sono diminuiti gli **inattivi** tra 15 e 64 anni, cioè le persone che non lavorano e non cercano lavoro: 118.000 in meno. In parte, quindi, la disoccupazione sale perché più persone si sono messe a cercare un impiego."
      ]
     },
     {
-     "h": "La domanda",
+     "h": "Che tipo di lavoro",
      "p": [
-      "Banche, fondi e altri operatori hanno chiesto Bot per oltre 13,3 miliardi di euro. Il rapporto tra richieste e titoli offerti, detto rapporto di copertura, è stato di 1,41: per ogni euro offerto ne sono stati chiesti 1,41.",
-      "Più la domanda è alta, più facilmente lo Stato trova chi gli presta soldi, e a condizioni migliori."
+      "I dipendenti con un contratto a tempo indeterminato, il cosiddetto posto fisso, sono cresciuti di 44.000. Quelli con un contratto a termine sono scesi di 34.000. Calano anche gli indipendenti, cioè chi lavora in proprio, con 43.000 persone in meno.",
+      "Il **tasso di occupazione**, la quota di persone tra 15 e 64 anni che lavora, è al 63%, un decimo di punto sotto il trimestre precedente."
      ]
     },
     {
-     "h": "Perché conta",
+     "h": "Stipendi e costo del lavoro",
      "p": [
-      "Lo Stato si finanzia anche così, rinnovando di continuo i titoli che scadono. Il rendimento delle aste dice quanto costa allo Stato prendere soldi in prestito per un anno e, per chi risparmia, quanto si può ottenere prestandoli allo Stato per lo stesso periodo."
+      "Secondo l'Istat, il costo del lavoro per le imprese è salito del 2,8% rispetto a un anno prima. Dentro questo costo, le retribuzioni sono cresciute del 2,5% e i contributi sociali, quelli versati per pensioni e assicurazioni, del 3,3%."
      ]
     }
    ],
-   "perche": "Il rendimento dei Bot è un punto di riferimento per i risparmi a breve termine: aiuta a capire se le offerte di conti deposito e altri prodotti a un anno sono in linea con il mercato. Conta sempre guardare il rendimento netto, dopo tasse e commissioni.",
+   "perche": "Il lavoro è la prima fonte di reddito delle famiglie. Questi dati dicono se trovare o cambiare impiego diventa più facile o più difficile e che tipo di contratti si stanno firmando.",
    "fonti": [
     {
-     "nome": "Teleborsa",
-     "titolo": "Asta Bot a 12 mesi: collocati 9,5 miliardi, rendimento in lieve calo (10 dicembre)",
-     "url": "https://teleborsa.ansa.it/notiziario/finanza/asta-bot-12-mesi-collocati-95-miliardi-con-rendimento-in-lieve-calo/"
+     "nome": "Milano Finanza",
+     "titolo": "Istat, 33.000 occupati in meno nel terzo trimestre e disoccupazione in aumento (11 dicembre)",
+     "url": "https://www.milanofinanza.it/news/lavoro-l-occupazione-rallenta-33-mila-posti-in-meno-nel-terzo-trimestre-disoccupati-in-aumento-202612111222453142"
     },
     {
-     "nome": "SoldiOnline",
-     "titolo": "I risultati dell'asta del Bot annuale e il confronto con novembre (10 dicembre)",
-     "url": "https://www.soldionline.it/notizie/obbligazioni-italia/bot-annuale-it0005793499-rendimento-asta-dicembre-2026"
+     "nome": "Italpress",
+     "titolo": "Nel terzo trimestre occupati in calo, disoccupazione al 6,3% (11 dicembre)",
+     "url": "https://www.italpress.com/nel-terzo-trimestre-occupati-in-calo-la-disoccupazione-sale-al-63/"
     },
     {
-     "nome": "Borse.it",
-     "titolo": "Bot a 12 mesi assegnati per 9,5 miliardi al 3,192% (10 dicembre)",
-     "url": "https://www.borse.it/articolo/ultime-notizie/bot-a-12-mesi-assegnati-95-miliardi-di-euro-rendimento-al-3192-2-bp"
+     "nome": "Il Diario del Lavoro",
+     "titolo": "Istat, terzo trimestre: 33.000 occupati in meno, disoccupazione al 6,3% (11 dicembre)",
+     "url": "https://www.ildiariodellavoro.it/lavoro-istat-nel-iii-trimestre-33mila-occupati-tasso-di-disoccupazione-al-63/"
     }
    ]
   },
   {
-   "id": "2026-12-11-borsa-milano",
+   "id": "2026-12-12-borsa-petrolio",
    "cat": "Borsa",
-   "nastro": "Borsa, Milano −1,32% sotto i 50.000",
-   "titolo": "Borsa, Milano perde l'1,32% e torna sotto i 50.000 punti",
-   "evid": "sotto i 50.000 punti",
-   "sommario": "Giovedì 10 dicembre il Ftse Mib ha chiuso a 49.788 punti, in calo dell'1,32%. Hanno pesato il rialzo dei tassi della Fed e l'inflazione negli Stati Uniti. In calo anche le altre borse europee e Wall Street.",
-   "numero": "−1,32%",
-   "nota": "a 49.788 punti",
-   "didascalia": "Il calo del Ftse Mib alla chiusura della Borsa di Milano di giovedì 10 dicembre",
+   "nastro": "Borsa, Milano −1,11% con il petrolio giù",
+   "titolo": "Petrolio in forte calo, Milano chiude la settimana a −1,11%",
+   "evid": "Petrolio in forte calo",
+   "sommario": "Venerdì 11 dicembre il prezzo del petrolio è sceso di oltre il 5% e ha trascinato in basso le società dell'energia. Piazza Affari ha perso fino al 3% in mattinata, poi ha recuperato una parte.",
+   "numero": "−1,11%",
+   "nota": "a 49.236 punti",
+   "didascalia": "La variazione del FTSE MIB, l'indice principale della Borsa di Milano, nella seduta di venerdì 11 dicembre 2026",
    "breve": [
-    "Il Ftse Mib, l'indice delle 40 società più grandi di Piazza Affari, ha perso l'1,32% a 49.788 punti. Mercoledì 9 dicembre aveva chiuso a 50.452.",
-    "Le perdite più forti per Nexi e Amplifon, in calo anche le grandi banche e Generali.",
-    "Sono scese anche Francoforte e Parigi, intorno all'1,4%, mentre anche a New York i listini erano in forte calo."
+    "Venerdì 11 dicembre il FTSE MIB di Milano ha chiuso in calo dell'1,11%, a 49.236 punti, dopo essere sceso di circa il 3% in mattinata.",
+    "Il petrolio Brent è sceso di oltre il 5%, sotto gli 85 dollari al barile, al livello più basso da agosto.",
+    "Sono scese soprattutto le società legate al petrolio, come Tenaris (−4,61%) ed Eni (−4,38%), mentre Stellantis è salita del 3,88%."
    ],
    "corpo": [
     {
-     "h": "La seduta",
+     "h": "Il fatto",
      "p": [
-      "Giovedì 10 dicembre il Ftse Mib, l'**indice** che riunisce le 40 società più grandi quotate alla Borsa di Milano, ha chiuso a 49.788 punti, con un calo dell'1,32%. Il giorno prima, mercoledì 9 dicembre, aveva chiuso a 50.452 punti: così l'indice torna sotto quota 50.000."
+      "Venerdì 11 dicembre, ultima seduta della settimana, la Borsa di Milano ha chiuso in ribasso. Il FTSE MIB, l'**indice** che riassume l'andamento delle principali società quotate a Piazza Affari, ha perso l'1,11% e si è fermato a 49.236 punti.",
+      "In mattinata il calo era arrivato a circa il 3%, insieme alle altre Borse europee. Nel pomeriggio una parte della perdita è stata recuperata, mentre a Wall Street salivano i titoli tecnologici."
      ]
     },
     {
-     "h": "Perché è scesa",
+     "h": "Il petrolio scende",
      "p": [
-      "Mercoledì 9 dicembre la **Fed**, la banca centrale degli Stati Uniti, ha alzato i tassi di interesse e ha indicato altri rialzi nel 2027. Tassi più alti rendono più caro prendere soldi in prestito e di solito pesano sulle **azioni**.",
-      "Giovedì 10 dicembre sono arrivati i dati sull'**inflazione** americana di novembre: i prezzi sono saliti del 3,7% in un anno, come previsto dagli analisti, ma ancora sopra l'obiettivo della Fed. Secondo diverse testate, ha pesato anche Nvidia, grande produttore di chip, che ha segnalato il rischio di sanzioni negli Stati Uniti."
+      "Il protagonista della giornata è stato il petrolio. Il Brent, il petrolio di riferimento in Europa, è sceso di oltre il 5% ed è finito sotto gli 85 dollari al barile, il livello più basso da agosto.",
+      "Secondo le agenzie e i giornali economici, sul prezzo hanno pesato le attese di un'offerta abbondante di greggio e le speranze di una minore tensione in Medio Oriente: in Israele si è insediato un nuovo governo e la Camera dei rappresentanti degli Stati Uniti ha votato una risoluzione contro nuove azioni militari in Iran senza il via libera del Congresso. Meno rischi per le forniture vogliono dire, per i mercati, un petrolio meno caro."
      ]
     },
     {
      "h": "Chi è sceso e chi è salito",
      "p": [
-      "Il calo più forte è stato quello di Nexi, che gestisce i pagamenti con le carte, a −3,04%, seguita da Amplifon, che vende apparecchi acustici, a −2,97%. Sono scese anche Buzzi, che produce cemento, del 2,57% e la compagnia di assicurazioni Generali del 2,49%. Giù le grandi banche: Intesa Sanpaolo −2,07% e UniCredit −1,97%.",
-      "Tra le poche in rialzo, Inwit, che gestisce le torri per le antenne dei telefoni, è salita del 2,12% e Leonardo, che lavora nella difesa e nell'aerospazio, dell'1,85%."
+      "A Milano sono scese di più le società che producono o lavorano il petrolio: Tenaris ha perso il 4,61% ed Eni il 4,38%. In calo anche diverse banche e assicurazioni. Tra le poche in rialzo c'è stata Stellantis, salita del 3,88%.",
+      "È sceso anche il prezzo del gas sul mercato di Amsterdam, quello di riferimento in Europa."
      ]
     },
     {
-     "h": "Le altre borse, lo spread e l'euro",
+     "h": "I titoli di Stato",
      "p": [
-      "Francoforte ha perso l'1,43% e Parigi l'1,37%. Anche Wall Street è scesa in modo deciso.",
-      "Lo **spread**, cioè la differenza tra quanto rende un **Btp** decennale italiano e un titolo di Stato tedesco della stessa durata, è salito di 3 **punti base**, a 101. Il rendimento del Btp a dieci anni è arrivato al 4,16%.",
-      "L'euro si è indebolito sul dollaro, scendendo intorno a 1,08 dollari."
+      "Lo **spread**, cioè la differenza di rendimento tra i **BTP** italiani a dieci anni e i titoli tedeschi, è rimasto poco sopra i 100 **punti base**. Il BTP a dieci anni rendeva intorno al 4,14%."
      ]
     }
    ],
-   "perche": "L'andamento della Borsa conta per chi ha risparmi investiti in azioni o in fondi, anche attraverso un fondo pensione. Le decisioni della Fed hanno effetti anche in Europa: muovono le borse, lo spread e il cambio tra euro e dollaro.",
+   "perche": "Il petrolio conta per l'inflazione e per le bollette: quando scende, con il tempo possono calare anche i costi dei carburanti e dell'energia. Chi ha risparmi investiti in azioni o fondi vede però gli effetti sulle società dell'energia.",
    "fonti": [
     {
      "nome": "ANSA",
-     "titolo": "Milano chiude in forte calo, Ftse Mib −1,32% (10 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/10/borsa-milano-chiude-in-forte-calo-ftse-mib-132_e9813d13-c7d0-41e3-bacd-6495465acfce.html"
+     "titolo": "Borsa: Milano chiude negativa, −1,11% (11 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/11/borsa-milano-chiude-negativa-111_475b3915-c9e7-4573-ae07-6a833d199ce4.html"
     },
     {
-     "nome": "Teleborsa",
-     "titolo": "Vendite su Milano e sul resto d'Europa: i numeri della seduta (10 dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/10/pioggia-di-vendite-su-milano-e-il-resto-dell-europa-161.html"
+     "nome": "Radiocor - Il Sole 24 Ore",
+     "titolo": "Borsa, Milano giù con petrolio e banche, rimbalza Wall Street (11 dicembre)",
+     "url": "https://en.ilsole24ore.com/radiocor/nRC_11.12.2026_17.46_48710487"
     },
     {
-     "nome": "Capitalist",
-     "titolo": "La chiusura di Piazza Affari con i titoli migliori e peggiori (10 dicembre)",
-     "url": "https://capitalist.it/piazza-affari-chiusura-10-dicembre-2026-ftse-mib-sotto-50mila-punti/"
+     "nome": "FIRSTonline",
+     "titolo": "Borse dell'11 dicembre: il calo del petrolio pesa sull'Europa (11 dicembre)",
+     "url": "https://www.firstonline.info/borse-11-dicembre-il-crollo-del-petrolio-manda-in-tilt-leuropa-mentre-il-nasdaq-prende-il-volo-con-lai-milano-tra-le-peggiori/"
     },
     {
      "nome": "Borse.it",
-     "titolo": "Borse europee in calo tra Fed, inflazione Usa e Nvidia (10 dicembre)",
-     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-negativa-per-le-borse-ue-pesano-la-fed-restrittiva-e-i-timori-su-nvidia-giu-le-banche"
+     "titolo": "Chiusura negativa per le Borse europee, petrolio ai minimi da agosto (11 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-negativa-per-le-borse-ue-tra-timori-su-ai-e-fed-petrolio-ai-minimi-da-agosto"
+    },
+    {
+     "nome": "SoldiOnline",
+     "titolo": "Petrolio in forte calo, Brent sotto gli 85 dollari (11 dicembre)",
+     "url": "https://www.soldionline.it/notizie/forex-commodities/petrolio-in-picchiata-brent-sotto-85-dollari-513-cosa-ce-dietro"
     }
    ]
   }

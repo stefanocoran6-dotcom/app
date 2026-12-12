@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-11",
+ "aggiornato": "2026-12-12",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-12-carburanti-mimit",
+   "data": "2026-12-12",
+   "cat": "Prezzi",
+   "titolo": "Carburanti, benzina e gasolio ancora un po' più economici",
+   "nastro": "Benzina self a 1,886 €, gasolio in calo",
+   "numero": "1,886 €",
+   "min": 2
+  },
+  {
+   "id": "2026-12-12-lavoro-istat",
+   "data": "2026-12-12",
+   "cat": "Lavoro",
+   "titolo": "Lavoro, tra luglio e settembre 33.000 occupati in meno",
+   "nastro": "Lavoro, la disoccupazione sale al 6,3%",
+   "numero": "6,3%",
+   "min": 2
+  },
+  {
+   "id": "2026-12-12-borsa-petrolio",
+   "data": "2026-12-12",
+   "cat": "Borsa",
+   "titolo": "Petrolio in forte calo, Milano chiude la settimana a −1,11%",
+   "nastro": "Borsa, Milano −1,11% con il petrolio giù",
+   "numero": "−1,11%",
+   "min": 2
+  },
   {
    "id": "2026-12-11-mutui-bankitalia",
    "data": "2026-12-11",

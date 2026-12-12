@@ -3,6 +3,207 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-12-carburanti-mimit",
+   "cat": "Prezzi",
+   "nastro": "Benzina self a 1,886 €, gasolio in calo",
+   "titolo": "Carburanti, benzina e gasolio ancora un po' più economici",
+   "evid": "ancora un po' più economici",
+   "sommario": "Secondo l'osservatorio del ministero delle Imprese, venerdì 11 dicembre i prezzi medi alla pompa sono scesi ancora di poco. Il gasolio resta molto più caro della benzina.",
+   "numero": "1,886 €",
+   "nota": "giovedì 1,888 €",
+   "didascalia": "Il prezzo medio di un litro di benzina self service sulla rete stradale italiana, venerdì 11 dicembre 2026, secondo il Mimit",
+   "breve": [
+    "Venerdì 11 dicembre la benzina self service costava in media 1,886 € al litro, il gasolio 2,162 €.",
+    "Giovedì 10 dicembre i prezzi medi erano 1,888 € per la benzina e 2,165 € per il gasolio: un calo di pochi millesimi.",
+    "In autostrada si paga di più: 1,922 € per la benzina e 2,200 € per il gasolio."
+   ],
+   "corpo": [
+    {
+     "h": "Il fatto",
+     "p": [
+      "Ogni giorno il ministero delle Imprese e del made in Italy, il Mimit, pubblica i prezzi medi dei carburanti, calcolati su quelli che i distributori comunicano. Venerdì 11 dicembre un litro di benzina con il self service costava in media 1,886 € sulle strade normali. Un litro di gasolio costava 2,162 €.",
+      "Il giorno prima, giovedì 10 dicembre, i prezzi medi erano 1,888 € per la benzina e 2,165 € per il gasolio. Il calo c'è, ma è piccolo: due o tre millesimi al litro."
+     ]
+    },
+    {
+     "h": "In autostrada costa di più",
+     "p": [
+      "Sulla rete autostradale i prezzi medi sono più alti. Venerdì 11 dicembre la benzina self costava 1,922 € al litro e il gasolio 2,200 €."
+     ]
+    },
+    {
+     "h": "Perché scendono",
+     "p": [
+      "Benzina e gasolio si ricavano dal petrolio, quindi il loro prezzo tende a seguirlo. Secondo l'agenzia Teleborsa, il lento calo di questi giorni va nella stessa direzione del petrolio, che venerdì 11 dicembre è sceso con forza sui mercati internazionali.",
+      "Alla pompa, però, i movimenti arrivano più lenti e più piccoli. Una buona parte di quello che si paga per un litro sono tasse, come le accise e l'IVA, che non cambiano con il prezzo del petrolio."
+     ]
+    },
+    {
+     "h": "Chi riguarda",
+     "p": [
+      "Riguarda chiunque faccia il pieno, ma anche chi non guida: i costi del trasporto delle merci finiscono, in parte, nei prezzi di quello che si compra. Venerdì 11 dicembre il gasolio costava in media circa 28 centesimi al litro più della benzina, una differenza che pesa soprattutto su chi ha un'auto diesel e su camion e furgoni."
+     ]
+    }
+   ],
+   "perche": "Il prezzo dei carburanti pesa sulle spese di ogni mese e, attraverso i trasporti, sui prezzi di molti prodotti. Il prezzo medio del Mimit è un riferimento utile per capire se un distributore è caro o economico.",
+   "fonti": [
+    {
+     "nome": "Teleborsa",
+     "titolo": "Carburanti, prezzo medio self: benzina a 1,886 euro e gasolio a 2,162 euro (11 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/11/carburanti-prezzo-medio-self-benzina-a-1-886-euro-e-gasolio-a-2-162-euro-55.html"
+    },
+    {
+     "nome": "Prima Pagina News (ADI)",
+     "titolo": "Carburanti, dati Mimit: prezzi medi ancora in calo (11 dicembre)",
+     "url": "https://www.primapaginanews.it/adi-news/carburanti-mimit-ancora-in-calo-i-prezzi-medi-benzina-self-a-1886-euro-e-gasolio-a-2162-23377/"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Mimit, prezzi dei carburanti in calo: benzina self a 1,888 euro (10 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/10/mimit-prezzi-carburanti-in-calo-benzina-self-a-1888-euro_6385da6d-22a1-4764-9952-7056bdaed4a5.html"
+    }
+   ],
+   "data": "2026-12-12"
+  },
+  {
+   "id": "2026-12-12-lavoro-istat",
+   "cat": "Lavoro",
+   "nastro": "Lavoro, la disoccupazione sale al 6,3%",
+   "titolo": "Lavoro, tra luglio e settembre 33.000 occupati in meno",
+   "evid": "33.000 occupati in meno",
+   "sommario": "Secondo l'Istat, tra luglio e settembre il numero di persone con un lavoro è sceso di poco rispetto ai tre mesi prima. Crescono i posti fissi, calano i contratti a termine e gli autonomi.",
+   "numero": "6,3%",
+   "nota": "+0,5 punti",
+   "didascalia": "Il tasso di disoccupazione in Italia nel terzo trimestre 2026 (luglio-settembre), al netto degli effetti stagionali, secondo l'Istat",
+   "breve": [
+    "Nel terzo trimestre 2026 gli occupati in Italia erano 24 milioni 298 mila: 33.000 in meno rispetto al trimestre prima, ma 218.000 in più rispetto a un anno prima.",
+    "Il tasso di disoccupazione è salito al 6,3%, mezzo punto in più rispetto al trimestre aprile-giugno.",
+    "Sono aumentati i dipendenti a tempo indeterminato (+44.000), mentre sono diminuiti quelli a termine (−34.000) e gli autonomi (−43.000)."
+   ],
+   "corpo": [
+    {
+     "h": "Il fatto",
+     "p": [
+      "Venerdì 11 dicembre l'Istat, l'istituto nazionale di statistica, ha pubblicato il suo rapporto sul mercato del lavoro tra luglio e settembre 2026, il terzo trimestre dell'anno.",
+      "In quei tre mesi le persone con un lavoro erano 24 milioni 298 mila. Rispetto ad aprile-giugno sono 33.000 in meno, cioè lo 0,1%. Rispetto a un anno prima, invece, sono 218.000 in più (+0,9%)."
+     ]
+    },
+    {
+     "h": "Più persone cercano lavoro",
+     "p": [
+      "Il **tasso di disoccupazione** misura quanti, tra le persone che lavorano o cercano lavoro, non riescono a trovarlo. Nel terzo trimestre è salito al 6,3%, mezzo punto in più rispetto al trimestre precedente. I disoccupati sono aumentati di 123.000 in tre mesi.",
+      "Allo stesso tempo sono diminuiti gli **inattivi** tra 15 e 64 anni, cioè le persone che non lavorano e non cercano lavoro: 118.000 in meno. In parte, quindi, la disoccupazione sale perché più persone si sono messe a cercare un impiego."
+     ]
+    },
+    {
+     "h": "Che tipo di lavoro",
+     "p": [
+      "I dipendenti con un contratto a tempo indeterminato, il cosiddetto posto fisso, sono cresciuti di 44.000. Quelli con un contratto a termine sono scesi di 34.000. Calano anche gli indipendenti, cioè chi lavora in proprio, con 43.000 persone in meno.",
+      "Il **tasso di occupazione**, la quota di persone tra 15 e 64 anni che lavora, è al 63%, un decimo di punto sotto il trimestre precedente."
+     ]
+    },
+    {
+     "h": "Stipendi e costo del lavoro",
+     "p": [
+      "Secondo l'Istat, il costo del lavoro per le imprese è salito del 2,8% rispetto a un anno prima. Dentro questo costo, le retribuzioni sono cresciute del 2,5% e i contributi sociali, quelli versati per pensioni e assicurazioni, del 3,3%."
+     ]
+    }
+   ],
+   "perche": "Il lavoro è la prima fonte di reddito delle famiglie. Questi dati dicono se trovare o cambiare impiego diventa più facile o più difficile e che tipo di contratti si stanno firmando.",
+   "fonti": [
+    {
+     "nome": "Milano Finanza",
+     "titolo": "Istat, 33.000 occupati in meno nel terzo trimestre e disoccupazione in aumento (11 dicembre)",
+     "url": "https://www.milanofinanza.it/news/lavoro-l-occupazione-rallenta-33-mila-posti-in-meno-nel-terzo-trimestre-disoccupati-in-aumento-202612111222453142"
+    },
+    {
+     "nome": "Italpress",
+     "titolo": "Nel terzo trimestre occupati in calo, disoccupazione al 6,3% (11 dicembre)",
+     "url": "https://www.italpress.com/nel-terzo-trimestre-occupati-in-calo-la-disoccupazione-sale-al-63/"
+    },
+    {
+     "nome": "Il Diario del Lavoro",
+     "titolo": "Istat, terzo trimestre: 33.000 occupati in meno, disoccupazione al 6,3% (11 dicembre)",
+     "url": "https://www.ildiariodellavoro.it/lavoro-istat-nel-iii-trimestre-33mila-occupati-tasso-di-disoccupazione-al-63/"
+    }
+   ],
+   "data": "2026-12-12"
+  },
+  {
+   "id": "2026-12-12-borsa-petrolio",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano −1,11% con il petrolio giù",
+   "titolo": "Petrolio in forte calo, Milano chiude la settimana a −1,11%",
+   "evid": "Petrolio in forte calo",
+   "sommario": "Venerdì 11 dicembre il prezzo del petrolio è sceso di oltre il 5% e ha trascinato in basso le società dell'energia. Piazza Affari ha perso fino al 3% in mattinata, poi ha recuperato una parte.",
+   "numero": "−1,11%",
+   "nota": "a 49.236 punti",
+   "didascalia": "La variazione del FTSE MIB, l'indice principale della Borsa di Milano, nella seduta di venerdì 11 dicembre 2026",
+   "breve": [
+    "Venerdì 11 dicembre il FTSE MIB di Milano ha chiuso in calo dell'1,11%, a 49.236 punti, dopo essere sceso di circa il 3% in mattinata.",
+    "Il petrolio Brent è sceso di oltre il 5%, sotto gli 85 dollari al barile, al livello più basso da agosto.",
+    "Sono scese soprattutto le società legate al petrolio, come Tenaris (−4,61%) ed Eni (−4,38%), mentre Stellantis è salita del 3,88%."
+   ],
+   "corpo": [
+    {
+     "h": "Il fatto",
+     "p": [
+      "Venerdì 11 dicembre, ultima seduta della settimana, la Borsa di Milano ha chiuso in ribasso. Il FTSE MIB, l'**indice** che riassume l'andamento delle principali società quotate a Piazza Affari, ha perso l'1,11% e si è fermato a 49.236 punti.",
+      "In mattinata il calo era arrivato a circa il 3%, insieme alle altre Borse europee. Nel pomeriggio una parte della perdita è stata recuperata, mentre a Wall Street salivano i titoli tecnologici."
+     ]
+    },
+    {
+     "h": "Il petrolio scende",
+     "p": [
+      "Il protagonista della giornata è stato il petrolio. Il Brent, il petrolio di riferimento in Europa, è sceso di oltre il 5% ed è finito sotto gli 85 dollari al barile, il livello più basso da agosto.",
+      "Secondo le agenzie e i giornali economici, sul prezzo hanno pesato le attese di un'offerta abbondante di greggio e le speranze di una minore tensione in Medio Oriente: in Israele si è insediato un nuovo governo e la Camera dei rappresentanti degli Stati Uniti ha votato una risoluzione contro nuove azioni militari in Iran senza il via libera del Congresso. Meno rischi per le forniture vogliono dire, per i mercati, un petrolio meno caro."
+     ]
+    },
+    {
+     "h": "Chi è sceso e chi è salito",
+     "p": [
+      "A Milano sono scese di più le società che producono o lavorano il petrolio: Tenaris ha perso il 4,61% ed Eni il 4,38%. In calo anche diverse banche e assicurazioni. Tra le poche in rialzo c'è stata Stellantis, salita del 3,88%.",
+      "È sceso anche il prezzo del gas sul mercato di Amsterdam, quello di riferimento in Europa."
+     ]
+    },
+    {
+     "h": "I titoli di Stato",
+     "p": [
+      "Lo **spread**, cioè la differenza di rendimento tra i **BTP** italiani a dieci anni e i titoli tedeschi, è rimasto poco sopra i 100 **punti base**. Il BTP a dieci anni rendeva intorno al 4,14%."
+     ]
+    }
+   ],
+   "perche": "Il petrolio conta per l'inflazione e per le bollette: quando scende, con il tempo possono calare anche i costi dei carburanti e dell'energia. Chi ha risparmi investiti in azioni o fondi vede però gli effetti sulle società dell'energia.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "Borsa: Milano chiude negativa, −1,11% (11 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/11/borsa-milano-chiude-negativa-111_475b3915-c9e7-4573-ae07-6a833d199ce4.html"
+    },
+    {
+     "nome": "Radiocor - Il Sole 24 Ore",
+     "titolo": "Borsa, Milano giù con petrolio e banche, rimbalza Wall Street (11 dicembre)",
+     "url": "https://en.ilsole24ore.com/radiocor/nRC_11.12.2026_17.46_48710487"
+    },
+    {
+     "nome": "FIRSTonline",
+     "titolo": "Borse dell'11 dicembre: il calo del petrolio pesa sull'Europa (11 dicembre)",
+     "url": "https://www.firstonline.info/borse-11-dicembre-il-crollo-del-petrolio-manda-in-tilt-leuropa-mentre-il-nasdaq-prende-il-volo-con-lai-milano-tra-le-peggiori/"
+    },
+    {
+     "nome": "Borse.it",
+     "titolo": "Chiusura negativa per le Borse europee, petrolio ai minimi da agosto (11 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-negativa-per-le-borse-ue-tra-timori-su-ai-e-fed-petrolio-ai-minimi-da-agosto"
+    },
+    {
+     "nome": "SoldiOnline",
+     "titolo": "Petrolio in forte calo, Brent sotto gli 85 dollari (11 dicembre)",
+     "url": "https://www.soldionline.it/notizie/forex-commodities/petrolio-in-picchiata-brent-sotto-85-dollari-513-cosa-ce-dietro"
+    }
+   ],
+   "data": "2026-12-12"
+  },
+  {
    "id": "2026-12-11-mutui-bankitalia",
    "cat": "Mutui",
    "nastro": "Mutui, il tasso medio sale al 4,16%",
