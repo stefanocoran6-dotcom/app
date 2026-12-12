@@ -102,12 +102,33 @@ export function OrdineApp({ kit }) {
     // entrato dal link di una sfida senza le domande di benvenuto: le trova alla prima apertura senza un invito
     if (st.onboard && st.onboard.dopo && !invRef.current) setDopo(true);
   }, []);
+  // Con la tastiera (iPad con la tastiera, computer): 1-9 scelgono la risposta, Invio va avanti. Mai mentre si scrive in un campo.
+  useEffect(() => {
+    const vis = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible';
+    const onKey = ev => {
+      if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || ev.isComposing) return;
+      const t = ev.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const app = document.querySelector('.o-app.o-main'); if (!app) return;
+      const sheets = [...app.querySelectorAll('.o-bs')].filter(vis), scope = sheets.length ? sheets[sheets.length - 1] : app;
+      let b = null;
+      if (/^[1-9]$/.test(ev.key)) b = [...scope.querySelectorAll('.o-opt:not([disabled])')].filter(vis)[+ev.key - 1];
+      else if (ev.key === 'Enter' && !(t && /^(BUTTON|A)$/.test(t.tagName))) {   // il pulsante principale: in fondo al foglio aperto, oppure nella barra in fondo alla schermata
+        const box = sheets.length ? [scope] : [...scope.querySelectorAll('.o-foot')];
+        b = box.flatMap(f => [...f.querySelectorAll('.o-btn:not([disabled])')]).filter(vis).pop();
+      }
+      if (b) { ev.preventDefault(); b.click(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const top = stack.length - 1;
   const tabScreen = tab === 'home' ? html`<${HomeScreen} nav=${nav}/>` : tab === 'allenati' ? (sub === 'test' ? html`<${TestScreen} nav=${nav}/>` : html`<${AllenatiScreen} nav=${nav}/>`)
     : tab === 'sfide' ? html`<${SfideScreen} nav=${nav}/>` : tab === 'coach' ? html`<${CoachScreen} nav=${nav}/>` : html`<${ProfiloScreen} nav=${nav}/>`;
-  const layer = (on, child, key, anim) => html`<div key=${key} class=${anim ? 'o-in' : ''} style=${{ position: 'absolute', inset: 0, visibility: on ? 'visible' : 'hidden', pointerEvents: on ? 'auto' : 'none' }} aria-hidden=${on ? undefined : 'true'}>${child}</div>`;
+  const layer = (on, child, key, anim) => html`<div key=${key} class=${'o-layer' + (anim ? ' o-in' : '')} style=${{ position: 'absolute', inset: 0, visibility: on ? 'visible' : 'hidden', pointerEvents: on ? 'auto' : 'none' }} aria-hidden=${on ? undefined : 'true'}>${child}</div>`;
   const Calc = kit.TICalculator, Chat = kit.AiChatModal;
-  return html`<${React.Fragment}><div class="o-app">
+  return html`<${React.Fragment}><div class="o-app o-main">
+    <${Rail} tab=${tab} go=${nav.tab}/>
     ${layer(top < 0, tabScreen, 'tab:' + tab + ':' + sub, false)}
     ${stack.map((e, k) => layer(k === top, SCREENS[e.name] ? SCREENS[e.name](Object.assign({ nav }, e.params)) : null, 'st' + e.id, true))}
     <${TermHost}/>

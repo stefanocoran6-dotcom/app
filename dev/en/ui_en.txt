@@ -1634,3 +1634,8 @@ Tutti i capitoli sono pronti. ⇒ All chapters are ready.
 wrap ⇒ =
 opacity .15s ⇒ =
 inset 0 -3px 0 {0} ⇒ =
+Con la tastiera: 1, 2, 3 per rispondere, Invio per andare avanti. ⇒ With a keyboard: 1, 2, 3 to answer, Enter to move on.
+Parole di questa pagina ⇒ Words on this page
+In questa lezione ⇒ In this lesson
+finlearn ⇒ =
+keydown ⇒ =

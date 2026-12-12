@@ -252,6 +252,50 @@ html .o-app .o-coach div[style*="position: fixed"]{bottom:calc(max(92px, env(saf
 .o-art-src:last-of-type{border-bottom:0}
 @media (prefers-reduced-motion: reduce){.o-in,.o-up,.o-fade,.o-pop,.o-shake{animation:none}.o-figbar{transition:none}.o-nt{overflow-x:auto}.o-nt-run{animation:none}}
 @media (min-width:521px){body{background:#DDE3EC!important}}
+/* ---- schermi larghi: l'app guarda la larghezza e cambia forma da sola, anche girando l'iPad o allargando la finestra ----
+   fino a 599 px: telefono, com'era. Da 600: iPad, le schede in una colonna di icone a sinistra e il contenuto in una colonna leggibile.
+   Da 860: la home in due colonne. Da 1000: computer, la barra laterale con nomi e logo. Da 1100: accanto alla lezione, la scaletta e le parole della pagina.
+   Valgono solo per l'app aperta (.o-main): il benvenuto resta una colonna da telefono al centro. */
+.o-rail,.o-laside{display:none}
+.o-lesson{position:absolute;inset:0}
+@media (min-width:600px){
+.o-app.o-main{max-width:none;--rail:92px}
+.o-main .o-layer{left:var(--rail)!important}
+.o-main .o-tabs{display:none}
+.o-main .o-tabpad{height:32px}
+.o-rail{display:flex;flex-direction:column;gap:6px;position:absolute;left:0;top:0;bottom:0;width:var(--rail);padding:calc(var(--otop) + 4px) 10px 16px;background:${INK};z-index:7;overflow-y:auto}
+.o-rtab{flex:none;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;font-size:11px;line-height:14px;font-weight:700;color:#fff;text-align:center}
+.o-rtab.on{font-weight:800;color:${INK}}
+.o-rail-logo,.o-rail-keys{display:none}
+.o-main .o-scroll>*{width:100%;max-width:var(--ocw,760px);margin-left:auto;margin-right:auto}
+.o-main .o-scr>.o-top,.o-main .o-scr>.o-foot{padding-left:max(20px,calc((100% - var(--ocw,760px))/2 + 20px));padding-right:max(20px,calc((100% - var(--ocw,760px))/2 + 20px))}
+.o-main .o-bs{width:100%;max-width:620px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:860px){
+.o-main .o-wide{--ocw:1120px}
+.o-home-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 40px;align-items:start}
+.o-home-b .o-home-today{border-top:0;margin-top:-6px;padding-top:0}
+.o-home-b .o-home-news{margin:10px 0 0}
+}
+@media (min-width:1000px){
+.o-app.o-main{--rail:236px}
+.o-rail{padding:calc(var(--otop) + 14px) 16px 18px}
+.o-rtab{flex-direction:row;justify-content:flex-start;gap:12px;height:52px;padding:0 16px;font-size:16px;line-height:20px}
+.o-rail-logo{display:flex;align-items:center;gap:10px;margin:0 4px 18px;color:#fff;font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.02em}
+.o-rail-logo img{width:40px;height:40px;border-radius:11px}
+}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){.o-rail-keys{display:block;margin-top:auto;padding:12px 14px;border:2px solid #3A3A3A;border-radius:16px;color:#C9D0DC;font-size:13px;line-height:19px;font-weight:600}}
+@media (min-width:1100px){
+.o-main .o-lesson>.o-scr{right:330px}
+.o-main .o-laside{display:flex;flex-direction:column;gap:10px;position:absolute;top:0;right:0;bottom:0;width:330px;overflow-y:auto;padding:calc(var(--otop) + 18px) 22px 24px;background:${T_BG};border-left:2.5px solid ${INK}}
+}
+.o-laside-step{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;line-height:19px;font-weight:700}
+.o-laside-step .o-home-dot{width:28px;height:28px;font-size:13px}
+.o-laside-step.is-had .o-home-dot{background:${MENTA};color:${INK}}
+.o-laside-step.is-now{margin:2px -10px;padding:6px 10px;background:${T_AZ};border:2px solid ${INK};border-radius:14px;font-weight:800}
+.o-laside-step.is-now .o-home-dot{background:${AZ};color:${INK};box-shadow:2px 2px 0 ${INK}}
+.o-laside-word{padding:11px 13px;background:#fff;border:2px solid ${INK};border-radius:14px;font-size:14px;line-height:19px;font-weight:500}
+@media (hover:hover) and (pointer:fine){.o-main button{cursor:pointer}.o-main .o-opt:not([disabled]):not(.sel):not(.ok):not(.ko):hover{background:${T_BG}}}
 `;
 function ordInjectCss() {
   if (typeof document === 'undefined') return;
@@ -783,9 +827,17 @@ function TermHost() {
     <span class="o-lab">What it means</span><h2 style="font-size:26px;line-height:30px;font-weight:800;letter-spacing:-.02em">${d[0]}</h2>
     <p style="font-size:17px;line-height:25px;font-weight:500">${d[1]}</p><${Btn} cls="lg" style=${{ marginTop: 10 }} onClick=${close}>Got it<//></div><//>`;
 }
-// schermata "stanza": testata colorata con Rally, contenuto, barra in basso
-function Room({ color, tab, go, head, rally, children, tabs = true, headH = 160, scrollRef }) {
-  return html`<div class="o-scr" style=${{ background: color }}>
+// schermi larghi (da 600 px): le stesse schede in una colonna a sinistra, sempre visibile, anche dentro una lezione (vedi .o-rail nel CSS)
+function Rail({ tab, go }) {
+  return html`<nav class="o-rail" aria-label="App sections">
+    <div class="o-rail-logo"><img src="favicon.svg" alt=""/>finlearn</div>
+    ${TAB_NAMES.map(([id, name]) => html`<button key=${id} type="button" class=${'o-rtab' + (tab === id ? ' on' : '')} aria-current=${tab === id ? 'page' : undefined} onClick=${() => go(id)} style=${tab === id ? { background: ROOM[id] } : null}>
+      ${PathIco(D_TABS[id], 22, 2.2)}${name}</button>`)}
+    <p class="o-rail-keys">With a keyboard: 1, 2, 3 to answer, Enter to move on.</p></nav>`;
+}
+// schermata "stanza": testata colorata con Rally, contenuto, barra in basso. wide: sugli schermi larghi la colonna è più ampia (la home)
+function Room({ color, tab, go, head, rally, children, tabs = true, headH = 160, scrollRef, wide }) {
+  return html`<div class=${'o-scr' + (wide ? ' o-wide' : '')} style=${{ background: color }}>
     <div class="o-scroll" ref=${scrollRef}><div class="o-col" style="min-height:100%">
       <div class="o-top" style=${{ position: 'relative', flex: 'none', minHeight: `calc(var(--otop) + ${headH}px)` }}>
         ${rally}
@@ -876,14 +928,14 @@ function HomeScreen({ nav }) {
   const review = () => dueLessons().length ? nav.go('pratica', { mode: 'ravviva' }) : nav.tab('allenati');
   const giorno = giornoStato(), played = giorno.r.length >= GIORNO_N;
   const pill = isExam ? (ed != null && ed >= 0 ? (ed === 0 ? 'Exam today' : `Exam in ${plural(ed, 'day', 'days')}`) : 'Set your exam date') : (streak > 1 ? `${streak}-day streak` : 'Day ' + Math.max(1, streak));
-  return html`<${Room} color=${AZ} tab="home" go=${nav.tab}
+  return html`<${Room} color=${AZ} tab="home" go=${nav.tab} wide=${true}
     rally=${html`<${Rally} pose="saluta" alt="Rally waving" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
     head=${html`<div style="position:absolute;right:20px;top:0"><${StatPill} streak=${streak} xp=${xp}/></div>
       <div class="o-col" style="align-items:flex-start;gap:14px;padding-top:4px;max-width:210px">
         <h1 class="o-h1" style=${name.length > 9 ? { fontSize: 32, lineHeight: '34px' } : null}>Hi${name ? html`,<br/>${name}` : '!'}</h1>
         ${isExam ? html`<button type="button" onClick=${() => setDateOpen(true)}><${Pill}>${pill}<//></button>` : html`<${Pill}>${pill}<//>`}
       </div>`}>
-    <${Sheet}>
+    <${Sheet}><div class="o-home-grid"><div class="o-home-a">
       <div class="o-rowf o-home-head">
         <h2 class="o-h2 o-grow">${others.length ? html`<button type="button" class="o-rowf" style="gap:6px" aria-haspopup="dialog" onClick=${() => setPicker('courses')}>${title}${Ico(ChevronDown, 18)}</button>` : title}</h2>
         <button type="button" class="o-link" onClick=${() => nav.go('catalogo')}>The map</button>
@@ -894,6 +946,7 @@ function HomeScreen({ nav }) {
       ${unit && html`<${HomeLessons} nav=${nav} unit=${unit} active=${active} begun=${begun} open=${open}/>`}
       ${!next && html`<h2 class="o-h2" style="margin-top:8px">Path complete</h2>`}
       ${!active && next && html`<button type="button" class="o-link" onClick=${() => setPicked(null)}>Continue with ${next.unit.name}</button>`}
+      </div><div class="o-home-b">
       <div class="o-home-today">
         <h2 class="o-h2">Today</h2>
         <div class="o-home-actions">
@@ -906,7 +959,7 @@ function HomeScreen({ nav }) {
       <div class="o-home-news"><${NewsTicker} nav=${nav}/></div>
       ${unit && html`<${Row} icon=${PathIco(D_TABS.home, 22)} title="Lessons and tests" sub=${unit.name} chev=${true} onClick=${open}/>`}
       <${NewsHomeRow} nav=${nav}/>
-    <//>
+    </div></div><//>
     ${picker && html`<${BSheet} onClose=${() => setPicker(null)} label=${picker === 'courses' ? 'Your other paths' : 'Change topic'}>
       <div class="o-rowf" style="gap:12px;margin-bottom:8px;flex:none">
         <h2 class="o-h2 o-grow">${title}</h2><${Ring} pct=${coursePct(cur)}/>
@@ -1124,7 +1177,7 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
   const steps = useMemo(() => lessonSteps(l), [lessonKey]);
   const [i, setI] = useState(() => clamp(at | 0, 0, Math.max(0, steps.length - 1))), [sel, setSel] = useState(null), [fb, setFb] = useState(null), [res, setRes] = useState({}), [tab, setTab] = useState('case');
   const [matched, setMatched] = useState(false), [done, setDone] = useState(null), [left, setLeft] = useState(null);
-  const scrollRef = useRef(null);
+  const scrollRef = useRef(null), wrapRef = useRef(null);
   // parole da toccare: solo nelle lezioni di base, e si spengono quando esci dalla lezione
   termStore.on = !!l && l.kind !== 'los';
   useEffect(() => () => { termStore.on = false; termOpen(null); }, []);
@@ -1212,7 +1265,31 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
     : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(st.q, sel)} left=${left} onNext=${next}/>`
     : fb === 'limit' ? html`<${LimitSheet} onPro=${() => { startPro(); setLeft(null); setFb('ko'); }} onSkip=${next}/>` : null;
   const askBtn = st.k === 'page' || st.k === 'recap' || st.k === 'q' ? html`<${IBtn} icon=${PathIco(D_TABS.coach, 22, 2.4)} onClick=${askHere} label="Ask Rally"/>` : null;
-  return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${steps.length} i=${i} right=${askBtn}/>`} foot=${foot} over=${over}>${body}<//>`;
+  return html`<div class="o-lesson" ref=${wrapRef}><${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${steps.length} i=${i} right=${askBtn}/>`} foot=${foot} over=${over}>${body}<//>
+    <${LessonAside} l=${l} i=${i} wrap=${wrapRef}/></div>`;
+}
+// Schermi larghi (da 1100 px, vedi .o-laside nel CSS): accanto alla lezione, la scaletta dell'unità e le parole della pagina con la loro spiegazione.
+// Le parole sono quelle che nella pagina si toccano (.o-term): si leggono dalla pagina stessa a ogni cambio di passo.
+function LessonAside({ l, i, wrap }) {
+  const [words, setWords] = useState([]);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const el = wrap.current; if (!el) return;
+      const ks = [...new Set([...el.querySelectorAll('.o-term[data-term]')].map(e => e.dataset.term))].filter(k => GLOSS_DEF[k]);
+      setWords(w => (w.join('|') === ks.join('|') ? w : ks));
+    }, 80);
+    return () => clearTimeout(t);
+  }, [i, l && l.key]);
+  if (!l || !l.unit) return null;
+  const ls = unitLessons(l.unit);
+  return html`<aside class="o-laside" aria-label="In this lesson">
+    <span class="o-lab">${l.unit.name}</span>
+    <div class="o-col" style="gap:2px">${ls.map((x, k) => { const now = x.key === l.key, had = !now && isHad(x.key);
+      return html`<div key=${x.key} class=${'o-laside-step' + (now ? ' is-now' : had ? ' is-had' : '')}>
+        <span class="o-home-dot">${had ? PathIco(D_CHECK, 15, 3) : k + 1}</span><span class="o-grow" style=${had ? { color: MUT } : null}>${x.title}</span></div>`; })}</div>
+    ${words.length > 0 && html`<span class="o-lab" style="margin-top:14px">Words on this page</span>
+      ${words.map(k => html`<div key=${k} class="o-laside-word"><b style="font-weight:800">${GLOSS_DEF[k][0]}</b><br/>${GLOSS_DEF[k][1]}</div>`)}`}
+  </aside>`;
 }
 // lezione finita: figurina, punti, giorni di fila
 function LessonDone({ nav, l, done, steps, res }) {
@@ -5124,12 +5201,33 @@ export function OrdineApp({ kit }) {
     // entrato dal link di una sfida senza le domande di benvenuto: le trova alla prima apertura senza un invito
     if (st.onboard && st.onboard.dopo && !invRef.current) setDopo(true);
   }, []);
+  // Con la tastiera (iPad con la tastiera, computer): 1-9 scelgono la risposta, Invio va avanti. Mai mentre si scrive in un campo.
+  useEffect(() => {
+    const vis = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible';
+    const onKey = ev => {
+      if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || ev.isComposing) return;
+      const t = ev.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const app = document.querySelector('.o-app.o-main'); if (!app) return;
+      const sheets = [...app.querySelectorAll('.o-bs')].filter(vis), scope = sheets.length ? sheets[sheets.length - 1] : app;
+      let b = null;
+      if (/^[1-9]$/.test(ev.key)) b = [...scope.querySelectorAll('.o-opt:not([disabled])')].filter(vis)[+ev.key - 1];
+      else if (ev.key === 'Enter' && !(t && /^(BUTTON|A)$/.test(t.tagName))) {   // il pulsante principale: in fondo al foglio aperto, oppure nella barra in fondo alla schermata
+        const box = sheets.length ? [scope] : [...scope.querySelectorAll('.o-foot')];
+        b = box.flatMap(f => [...f.querySelectorAll('.o-btn:not([disabled])')]).filter(vis).pop();
+      }
+      if (b) { ev.preventDefault(); b.click(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const top = stack.length - 1;
   const tabScreen = tab === 'home' ? html`<${HomeScreen} nav=${nav}/>` : tab === 'allenati' ? (sub === 'test' ? html`<${TestScreen} nav=${nav}/>` : html`<${AllenatiScreen} nav=${nav}/>`)
     : tab === 'sfide' ? html`<${SfideScreen} nav=${nav}/>` : tab === 'coach' ? html`<${CoachScreen} nav=${nav}/>` : html`<${ProfiloScreen} nav=${nav}/>`;
-  const layer = (on, child, key, anim) => html`<div key=${key} class=${anim ? 'o-in' : ''} style=${{ position: 'absolute', inset: 0, visibility: on ? 'visible' : 'hidden', pointerEvents: on ? 'auto' : 'none' }} aria-hidden=${on ? undefined : 'true'}>${child}</div>`;
+  const layer = (on, child, key, anim) => html`<div key=${key} class=${'o-layer' + (anim ? ' o-in' : '')} style=${{ position: 'absolute', inset: 0, visibility: on ? 'visible' : 'hidden', pointerEvents: on ? 'auto' : 'none' }} aria-hidden=${on ? undefined : 'true'}>${child}</div>`;
   const Calc = kit.TICalculator, Chat = kit.AiChatModal;
-  return html`<${React.Fragment}><div class="o-app">
+  return html`<${React.Fragment}><div class="o-app o-main">
+    <${Rail} tab=${tab} go=${nav.tab}/>
     ${layer(top < 0, tabScreen, 'tab:' + tab + ':' + sub, false)}
     ${stack.map((e, k) => layer(k === top, SCREENS[e.name] ? SCREENS[e.name](Object.assign({ nav }, e.params)) : null, 'st' + e.id, true))}
     <${TermHost}/>

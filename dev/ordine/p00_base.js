@@ -252,6 +252,50 @@ html .o-app .o-coach div[style*="position: fixed"]{bottom:calc(max(92px, env(saf
 .o-art-src:last-of-type{border-bottom:0}
 @media (prefers-reduced-motion: reduce){.o-in,.o-up,.o-fade,.o-pop,.o-shake{animation:none}.o-figbar{transition:none}.o-nt{overflow-x:auto}.o-nt-run{animation:none}}
 @media (min-width:521px){body{background:#DDE3EC!important}}
+/* ---- schermi larghi: l'app guarda la larghezza e cambia forma da sola, anche girando l'iPad o allargando la finestra ----
+   fino a 599 px: telefono, com'era. Da 600: iPad, le schede in una colonna di icone a sinistra e il contenuto in una colonna leggibile.
+   Da 860: la home in due colonne. Da 1000: computer, la barra laterale con nomi e logo. Da 1100: accanto alla lezione, la scaletta e le parole della pagina.
+   Valgono solo per l'app aperta (.o-main): il benvenuto resta una colonna da telefono al centro. */
+.o-rail,.o-laside{display:none}
+.o-lesson{position:absolute;inset:0}
+@media (min-width:600px){
+.o-app.o-main{max-width:none;--rail:92px}
+.o-main .o-layer{left:var(--rail)!important}
+.o-main .o-tabs{display:none}
+.o-main .o-tabpad{height:32px}
+.o-rail{display:flex;flex-direction:column;gap:6px;position:absolute;left:0;top:0;bottom:0;width:var(--rail);padding:calc(var(--otop) + 4px) 10px 16px;background:${INK};z-index:7;overflow-y:auto}
+.o-rtab{flex:none;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;font-size:11px;line-height:14px;font-weight:700;color:#fff;text-align:center}
+.o-rtab.on{font-weight:800;color:${INK}}
+.o-rail-logo,.o-rail-keys{display:none}
+.o-main .o-scroll>*{width:100%;max-width:var(--ocw,760px);margin-left:auto;margin-right:auto}
+.o-main .o-scr>.o-top,.o-main .o-scr>.o-foot{padding-left:max(20px,calc((100% - var(--ocw,760px))/2 + 20px));padding-right:max(20px,calc((100% - var(--ocw,760px))/2 + 20px))}
+.o-main .o-bs{width:100%;max-width:620px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:860px){
+.o-main .o-wide{--ocw:1120px}
+.o-home-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 40px;align-items:start}
+.o-home-b .o-home-today{border-top:0;margin-top:-6px;padding-top:0}
+.o-home-b .o-home-news{margin:10px 0 0}
+}
+@media (min-width:1000px){
+.o-app.o-main{--rail:236px}
+.o-rail{padding:calc(var(--otop) + 14px) 16px 18px}
+.o-rtab{flex-direction:row;justify-content:flex-start;gap:12px;height:52px;padding:0 16px;font-size:16px;line-height:20px}
+.o-rail-logo{display:flex;align-items:center;gap:10px;margin:0 4px 18px;color:#fff;font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.02em}
+.o-rail-logo img{width:40px;height:40px;border-radius:11px}
+}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){.o-rail-keys{display:block;margin-top:auto;padding:12px 14px;border:2px solid #3A3A3A;border-radius:16px;color:#C9D0DC;font-size:13px;line-height:19px;font-weight:600}}
+@media (min-width:1100px){
+.o-main .o-lesson>.o-scr{right:330px}
+.o-main .o-laside{display:flex;flex-direction:column;gap:10px;position:absolute;top:0;right:0;bottom:0;width:330px;overflow-y:auto;padding:calc(var(--otop) + 18px) 22px 24px;background:${T_BG};border-left:2.5px solid ${INK}}
+}
+.o-laside-step{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;line-height:19px;font-weight:700}
+.o-laside-step .o-home-dot{width:28px;height:28px;font-size:13px}
+.o-laside-step.is-had .o-home-dot{background:${MENTA};color:${INK}}
+.o-laside-step.is-now{margin:2px -10px;padding:6px 10px;background:${T_AZ};border:2px solid ${INK};border-radius:14px;font-weight:800}
+.o-laside-step.is-now .o-home-dot{background:${AZ};color:${INK};box-shadow:2px 2px 0 ${INK}}
+.o-laside-word{padding:11px 13px;background:#fff;border:2px solid ${INK};border-radius:14px;font-size:14px;line-height:19px;font-weight:500}
+@media (hover:hover) and (pointer:fine){.o-main button{cursor:pointer}.o-main .o-opt:not([disabled]):not(.sel):not(.ok):not(.ko):hover{background:${T_BG}}}
 `;
 function ordInjectCss() {
   if (typeof document === 'undefined') return;

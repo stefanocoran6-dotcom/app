@@ -63,14 +63,14 @@ function HomeScreen({ nav }) {
   const review = () => dueLessons().length ? nav.go('pratica', { mode: 'ravviva' }) : nav.tab('allenati');
   const giorno = giornoStato(), played = giorno.r.length >= GIORNO_N;
   const pill = isExam ? (ed != null && ed >= 0 ? (ed === 0 ? 'Esame oggi' : `Esame tra ${plural(ed, 'giorno', 'giorni')}`) : 'Metti la data dell\'esame') : (streak > 1 ? `${streak} giorni di fila` : 'Giorno ' + Math.max(1, streak));
-  return html`<${Room} color=${AZ} tab="home" go=${nav.tab}
+  return html`<${Room} color=${AZ} tab="home" go=${nav.tab} wide=${true}
     rally=${html`<${Rally} pose="saluta" alt="Rally saluta" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
     head=${html`<div style="position:absolute;right:20px;top:0"><${StatPill} streak=${streak} xp=${xp}/></div>
       <div class="o-col" style="align-items:flex-start;gap:14px;padding-top:4px;max-width:210px">
         <h1 class="o-h1" style=${name.length > 9 ? { fontSize: 32, lineHeight: '34px' } : null}>Ciao${name ? html`,<br/>${name}` : '!'}</h1>
         ${isExam ? html`<button type="button" onClick=${() => setDateOpen(true)}><${Pill}>${pill}<//></button>` : html`<${Pill}>${pill}<//>`}
       </div>`}>
-    <${Sheet}>
+    <${Sheet}><div class="o-home-grid"><div class="o-home-a">
       <div class="o-rowf o-home-head">
         <h2 class="o-h2 o-grow">${others.length ? html`<button type="button" class="o-rowf" style="gap:6px" aria-haspopup="dialog" onClick=${() => setPicker('courses')}>${title}${Ico(ChevronDown, 18)}</button>` : title}</h2>
         <button type="button" class="o-link" onClick=${() => nav.go('catalogo')}>La mappa</button>
@@ -81,6 +81,7 @@ function HomeScreen({ nav }) {
       ${unit && html`<${HomeLessons} nav=${nav} unit=${unit} active=${active} begun=${begun} open=${open}/>`}
       ${!next && html`<h2 class="o-h2" style="margin-top:8px">Percorso completato</h2>`}
       ${!active && next && html`<button type="button" class="o-link" onClick=${() => setPicked(null)}>Riprendi da ${next.unit.name}</button>`}
+      </div><div class="o-home-b">
       <div class="o-home-today">
         <h2 class="o-h2">Oggi</h2>
         <div class="o-home-actions">
@@ -93,7 +94,7 @@ function HomeScreen({ nav }) {
       <div class="o-home-news"><${NewsTicker} nav=${nav}/></div>
       ${unit && html`<${Row} icon=${PathIco(D_TABS.home, 22)} title="Lezioni e verifiche" sub=${unit.name} chev=${true} onClick=${open}/>`}
       <${NewsHomeRow} nav=${nav}/>
-    <//>
+    </div></div><//>
     ${picker && html`<${BSheet} onClose=${() => setPicker(null)} label=${picker === 'courses' ? 'Gli altri tuoi percorsi' : 'Cambia argomento'}>
       <div class="o-rowf" style="gap:12px;margin-bottom:8px;flex:none">
         <h2 class="o-h2 o-grow">${title}</h2><${Ring} pct=${coursePct(cur)}/>
@@ -311,7 +312,7 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
   const steps = useMemo(() => lessonSteps(l), [lessonKey]);
   const [i, setI] = useState(() => clamp(at | 0, 0, Math.max(0, steps.length - 1))), [sel, setSel] = useState(null), [fb, setFb] = useState(null), [res, setRes] = useState({}), [tab, setTab] = useState('case');
   const [matched, setMatched] = useState(false), [done, setDone] = useState(null), [left, setLeft] = useState(null);
-  const scrollRef = useRef(null);
+  const scrollRef = useRef(null), wrapRef = useRef(null);
   // parole da toccare: solo nelle lezioni di base, e si spengono quando esci dalla lezione
   termStore.on = !!l && l.kind !== 'los';
   useEffect(() => () => { termStore.on = false; termOpen(null); }, []);
@@ -399,7 +400,31 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
     : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(st.q, sel)} left=${left} onNext=${next}/>`
     : fb === 'limit' ? html`<${LimitSheet} onPro=${() => { startPro(); setLeft(null); setFb('ko'); }} onSkip=${next}/>` : null;
   const askBtn = st.k === 'page' || st.k === 'recap' || st.k === 'q' ? html`<${IBtn} icon=${PathIco(D_TABS.coach, 22, 2.4)} onClick=${askHere} label="Chiedi a Rally"/>` : null;
-  return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${steps.length} i=${i} right=${askBtn}/>`} foot=${foot} over=${over}>${body}<//>`;
+  return html`<div class="o-lesson" ref=${wrapRef}><${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${steps.length} i=${i} right=${askBtn}/>`} foot=${foot} over=${over}>${body}<//>
+    <${LessonAside} l=${l} i=${i} wrap=${wrapRef}/></div>`;
+}
+// Schermi larghi (da 1100 px, vedi .o-laside nel CSS): accanto alla lezione, la scaletta dell'unità e le parole della pagina con la loro spiegazione.
+// Le parole sono quelle che nella pagina si toccano (.o-term): si leggono dalla pagina stessa a ogni cambio di passo.
+function LessonAside({ l, i, wrap }) {
+  const [words, setWords] = useState([]);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const el = wrap.current; if (!el) return;
+      const ks = [...new Set([...el.querySelectorAll('.o-term[data-term]')].map(e => e.dataset.term))].filter(k => GLOSS_DEF[k]);
+      setWords(w => (w.join('|') === ks.join('|') ? w : ks));
+    }, 80);
+    return () => clearTimeout(t);
+  }, [i, l && l.key]);
+  if (!l || !l.unit) return null;
+  const ls = unitLessons(l.unit);
+  return html`<aside class="o-laside" aria-label="In questa lezione">
+    <span class="o-lab">${l.unit.name}</span>
+    <div class="o-col" style="gap:2px">${ls.map((x, k) => { const now = x.key === l.key, had = !now && isHad(x.key);
+      return html`<div key=${x.key} class=${'o-laside-step' + (now ? ' is-now' : had ? ' is-had' : '')}>
+        <span class="o-home-dot">${had ? PathIco(D_CHECK, 15, 3) : k + 1}</span><span class="o-grow" style=${had ? { color: MUT } : null}>${x.title}</span></div>`; })}</div>
+    ${words.length > 0 && html`<span class="o-lab" style="margin-top:14px">Parole di questa pagina</span>
+      ${words.map(k => html`<div key=${k} class="o-laside-word"><b style="font-weight:800">${GLOSS_DEF[k][0]}</b><br/>${GLOSS_DEF[k][1]}</div>`)}`}
+  </aside>`;
 }
 // lezione finita: figurina, punti, giorni di fila
 function LessonDone({ nav, l, done, steps, res }) {
