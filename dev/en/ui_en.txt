@@ -177,6 +177,22 @@ Ciao{0} ⇒ Hi{0}
 {0} di {1}, {2} minuti ⇒ {0} in {1}, {2} minutes
 Prossima lezione ⇒ Next lesson
 Prima lezione ⇒ First lesson
+Riprendi ⇒ Resume
+{0} Ripasso ⇒ {0} Review
+Sfida del giorno ⇒ Daily challenge
+Fatta ⇒ Done
+Lezioni e verifiche ⇒ Lessons and tests
+Tutte le lezioni ({0}) ⇒ All lessons ({0})
+Riprendi da {0} ⇒ Continue with {0}
+Sfida · {0}/{1} ⇒ Challenge · {0}/{1}
+Le unità che scegli vanno in fondo al tuo percorso. ⇒ The units you choose go at the end of your path.
+{0} · {1} min ⇒ =
+passed ⇒ =
+current ⇒ =
+had ⇒ =
+step ⇒ =
+courses ⇒ =
+units ⇒ =
 Percorso completato ⇒ Path complete
 Hai finito le lezioni pronte. Tieni vive le figurine con il ripasso. ⇒ You've finished the lessons that are ready. Keep your stickers alive by reviewing.
 Vai al ripasso ⇒ Go to review

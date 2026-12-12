@@ -19,18 +19,50 @@ function ExamDateSheet({ onClose }) {
 }
 
 const unitInitials = name => String(name).split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-// Home: il percorso dell'obiettivo scelto, la prossima lezione e le unità in fila (quelle che si sanno già, quella in corso, quelle in arrivo)
+// Impara: si parte dalla lezione aperta, finché è da finire e fa parte del percorso scelto.
+function HomeLessons({ nav, unit, active, begun, open }) {
+  const ls = unitLessons(unit);
+  // Nei capitoli lunghi la lezione attiva resta visibile. Il percorso completo conserva parti, laboratori e verifiche.
+  const start = Math.max(0, Math.min(ls.length - 5, active ? ls.indexOf(active) - 2 : ls.length - 5));
+  return html`<div class="o-home-list">
+    ${ls.slice(start, start + 5).map((l, i) => {
+      const current = l === active, done = isDone(l.key), had = isHad(l.key);
+      return html`<div key=${l.key} class=${'o-home-track' + (had ? ' passed' : '')}>
+        <button type="button" class=${'o-home-step' + (current ? ' current' : had ? ' had' : '')}
+          aria-current=${current ? 'step' : undefined} onClick=${() => nav.go('lezione', { key: l.key })}>
+          <span class="o-home-node" aria-hidden="true"><span class="o-home-dot">${had ? PathIco(D_CHECK, 20, 3) : start + i + 1}</span></span>
+          <span class="o-grow o-col" style="gap:2px"><span class="o-t">${l.title}</span>
+            ${current && html`<span class="o-s">${begun ? 'Riprendi' : 'Inizia'} · ${l.minutes} min</span>`}</span>
+          ${current ? PathIco('M7 4l12 8-12 8z', 20, 1.5, INK, INK)
+            : html`<span class="o-s">${had ? (done ? 'Fatta' : 'La sai già') : l.minutes + ' min'}</span>`}
+        </button>
+      </div>`;
+    })}
+    ${ls.length > 5 && html`<button type="button" class="o-link" onClick=${open}>Tutte le lezioni (${ls.length})</button>`}
+  </div>`;
+}
+
 function HomeScreen({ nav }) {
-  useS2(); useTick();
+  const state = useS2(); useTick();
   const [dateOpen, setDateOpen] = useState(false), [addOpen, setAddOpen] = useState(false);
-  const cur = currentCourse();
-  const name = userName(), streak = streakDays(), xp = (K.stats && K.stats.xp) || 0;
-  const next = nextLesson(cur), pct = coursePct(cur), ed = examDays(), begun = doneCount(misLessons(cur)) > 0;
-  const isExam = cur.group === 'cert', title = misName(cur);
+  const [picker, setPicker] = useState(null), [picked, setPicked] = useState(null);
+  const cur = currentCourse(), title = misName(cur), isExam = cur.group === 'cert';
+  const name = userName(), streak = streakDays(), xp = (K.stats && K.stats.xp) || 0, ed = examDays();
+  const units = misUnits(cur), others = misCourses().filter(c => c !== cur);
+  const last = state.seen && lessonByKey(state.seen[cur.id]);
+  const recent = last && units.includes(last.unit) ? last : null;
+  const next = recent && !isHad(recent.key) ? recent : units.length ? nextLesson(cur) : null;
+  // Sfogliare un'unità non modifica i progressi. Appena si apre una lezione, markSeen aggiorna seen anche passando dalla mappa.
+  const selected = picked && picked.seen === state.seen && units.includes(picked.unit) ? picked.unit : null;
+  const unit = selected || (next && next.unit) || (recent && recent.unit) || units[0];
+  const active = unit && (next && next.unit === unit ? next : unitLessons(unit).find(l => !isHad(l.key)));
+  const begun = !!recent || doneCount(misLessons(cur)) > 0;
+  const rest = isExam ? [] : misRest(cur);
+  const open = () => nav.go('percorso', { course: cur.id, unit: unit.id });
+  const choose = u => { setPicked({ unit: u, seen: state.seen }); setPicker(null); };
+  const review = () => dueLessons().length ? nav.go('pratica', { mode: 'ravviva' }) : nav.tab('allenati');
+  const giorno = giornoStato(), played = giorno.r.length >= GIORNO_N;
   const pill = isExam ? (ed != null && ed >= 0 ? (ed === 0 ? 'Esame oggi' : `Esame tra ${plural(ed, 'giorno', 'giorni')}`) : 'Metti la data dell\'esame') : (streak > 1 ? `${streak} giorni di fila` : 'Giorno ' + Math.max(1, streak));
-  const others = misCourses().filter(c => c !== cur), stops = misStops(cur), known = misGet().known || [];
-  const rest = isExam ? [] : misRest(cur), restN = rest.reduce((n, u) => n + unitLessons(u).length, 0);
-  const open = u => nav.go('percorso', { course: cur.id, unit: u.id }), giorno = giornoStato();
   return html`<${Room} color=${AZ} tab="home" go=${nav.tab}
     rally=${html`<${Rally} pose="saluta" alt="Rally saluta" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
     head=${html`<div style="position:absolute;right:20px;top:0"><${StatPill} streak=${streak} xp=${xp}/></div>
@@ -38,40 +70,53 @@ function HomeScreen({ nav }) {
         <h1 class="o-h1" style=${name.length > 9 ? { fontSize: 32, lineHeight: '34px' } : null}>Ciao${name ? html`,<br/>${name}` : '!'}</h1>
         ${isExam ? html`<button type="button" onClick=${() => setDateOpen(true)}><${Pill}>${pill}<//></button>` : html`<${Pill}>${pill}<//>`}
       </div>`}>
-    <div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:16px">
-      <button type="button" class="o-col" style="gap:10px;width:100%" onClick=${() => nav.go('percorso', { course: cur.id, unit: next ? next.unit.id : null })} aria-label=${`Apri ${title}`}>
-        <span class="o-rowf" style="gap:10px;width:100%"><span class="o-ibox" style="width:36px;height:36px;border-radius:11px;font-size:14px;background:${misP().course === cur.id ? misP().color : AZ}">${misIcon(cur, 18)}</span>
-          <span class="o-grow" style="font-size:16px;line-height:20px;font-weight:800;text-align:left">${title}</span><span style="font-size:14px;line-height:20px;font-weight:800">${pct}%</span></span>
-        <span style="display:block;width:100%"><${Bar} pct=${pct} label=${`Percorso completato al ${pct}%`}/></span>
-      </button>
-      ${next ? html`<div class="o-col" style="gap:4px"><div class="o-big" style=${Object.assign({ overflowWrap: 'anywhere', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, overflow: 'hidden' }, next.title.length > 44 ? { fontSize: 22, lineHeight: '27px', letterSpacing: '-.01em' } : null)}>${next.title}</div>
-          <div class="o-body o-mut">${begun ? 'Prossima lezione' : 'Prima lezione'} di ${next.unit.name}, ${next.minutes} minuti</div></div>
-        <${Btn} onClick=${() => nav.go('lezione', { key: next.key })}>${begun ? 'Riprendi la lezione' : 'Inizia la lezione'}<//>`
-      : html`<div class="o-col" style="gap:4px"><div class="o-big">Percorso completato</div><div class="o-body o-mut">Hai finito le lezioni pronte. Tieni vive le figurine con il ripasso.</div></div>
-        <${Btn} onClick=${() => nav.tab('allenati')}>Vai al ripasso<//>`}
-    </div></div>
-    <${NewsTicker} nav=${nav}/>
     <${Sheet}>
-      <h2 class="o-h2" style="margin-bottom:4px">${isExam ? `Gli argomenti di ${title}` : cur.chapters ? 'Il tuo percorso, capitolo per capitolo' : 'Il tuo percorso, unità per unità'}</h2>
-      ${stops.map(s => {
-        if (s.soon) return html`<div key=${s.soon.id} class="o-row"><span class="o-ibox" style="font-size:15px;background:${T_BG};border-style:dashed;color:${MUT}">${s.soon.num || unitInitials(s.soon.name)}</span>
-          <span class="o-grow o-col" style="gap:1px"><span class="o-t" style="color:${MUT}">${s.soon.name}</span><span class="o-s">In arrivo</span></span></div>`;
-        const u = s.u, ls = unitLessons(u), d = hadCount(ls), kn = known.includes(u.id) && doneCount(ls) < ls.length, here = next && next.unit === u;
-        if (here) return html`<button key=${u.id} type="button" class="o-rowf" onClick=${() => open(u)} style="gap:14px;width:calc(100% + 20px);min-height:62px;margin:4px -10px;padding:0 10px;background:${T_AZ};border:2.5px solid ${INK};border-radius:16px;text-align:left">
-          <span class="o-ibox" style="font-size:15px">${u.num || unitInitials(u.name)}</span><span class="o-grow o-col" style="gap:1px"><span class="o-t" style="font-weight:800">${u.name}</span><span class="o-s" style="color:${INK}">Sei qui: ${d} di ${plural(ls.length, 'lezione', 'lezioni')}</span></span>${PathIco(D_NEXT, 22, 2.6)}</button>`;
-        return html`<${Row} key=${u.id} icon=${html`<span style="font-size:15px">${u.num || unitInitials(u.name)}</span>`} title=${u.name}
-          sub=${kn ? `La sai già: ${plural(ls.length, 'lezione', 'lezioni')}` : `${d} di ${plural(ls.length, 'lezione', 'lezioni')}`}
-          right=${kn ? html`<span style="width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;background:${MENTA};border:2px solid ${INK};border-radius:50%" role="img" aria-label="La sai già">${PathIco(D_CHECK, 18, 3)}</span>` : html`<${Ring} pct=${ls.length ? d / ls.length * 100 : 0}/>`} onClick=${() => open(u)}/>`; })}
-      ${rest.length > 0 && html`<${Row} icon=${PathIco(D_PLUS, 20, 2.6)} title="Aggiungi altre unità" sub=${`${rest.length === 1 ? 'Un\'altra unità' : 'Altre ' + rest.length + ' unità'} delle Basi, ${plural(restN, 'lezione', 'lezioni')}`} chev=${true} onClick=${() => setAddOpen(true)}/>`}
-      ${others.length > 0 && html`<h2 class="o-h2" style="margin:22px 0 4px">Gli altri tuoi percorsi</h2>`}
-      ${others.map(c => { const ls = misLessons(c); return html`<${Row} key=${c.id} icon=${misIcon(c, 20)} title=${c.name} sub=${`${hadCount(ls)} di ${plural(ls.length, 'lezione', 'lezioni')}`} right=${html`<${Ring} pct=${coursePct(c)}/>`} onClick=${() => { s2set({ cur: c.id }); }}/>`; })}
-      <${Row} icon=${Ico(CalendarDays, 22)} ibg=${PESCA} title="La sfida del giorno" sub=${giorno.r.length >= GIORNO_N ? `Fatta oggi: ${giorno.r.filter(Boolean).length} su ${GIORNO_N}` : `Oggi tocca a te: ${GIORNO_N} domande uguali per tutti`} chev=${true} onClick=${() => nav.tab('sfide')}/>
+      <div class="o-rowf o-home-head">
+        <h2 class="o-h2 o-grow">${others.length ? html`<button type="button" class="o-rowf" style="gap:6px" aria-haspopup="dialog" onClick=${() => setPicker('courses')}>${title}${Ico(ChevronDown, 18)}</button>` : title}</h2>
+        <button type="button" class="o-link" onClick=${() => nav.go('catalogo')}>La mappa</button>
+      </div>
+      ${unit && html`<button type="button" class="o-rowf o-home-unit" aria-haspopup="dialog" onClick=${() => setPicker('units')}>
+        ${PathIco(D_TABS.home, 20)}<span class="o-grow">${unit.num || units.indexOf(unit) + 1}. ${unit.name}</span>${Ico(ChevronDown, 20)}
+      </button>`}
+      ${unit && html`<${HomeLessons} nav=${nav} unit=${unit} active=${active} begun=${begun} open=${open}/>`}
+      ${!next && html`<h2 class="o-h2" style="margin-top:8px">Percorso completato</h2>`}
+      ${!active && next && html`<button type="button" class="o-link" onClick=${() => setPicked(null)}>Riprendi da ${next.unit.name}</button>`}
+      <div class="o-home-today">
+        <h2 class="o-h2">Oggi</h2>
+        <div class="o-home-actions">
+          <${Btn} cls="sm" bg=${MENTA} onClick=${review}>${Ico(History, 18)} Ripasso<//>
+          <${Btn} cls="sm" bg=${PESCA} onClick=${() => played ? nav.tab('sfide') : nav.go('pratica', { mode: 'a_giorno' })}>
+            ${PathIco(D_TABS.sfide, 18)}${played ? `Sfida · ${giorno.r.filter(Boolean).length}/${GIORNO_N}` : 'Sfida del giorno'}
+          <//>
+        </div>
+      </div>
+      <div class="o-home-news"><${NewsTicker} nav=${nav}/></div>
+      ${unit && html`<${Row} icon=${PathIco(D_TABS.home, 22)} title="Lezioni e verifiche" sub=${unit.name} chev=${true} onClick=${open}/>`}
       <${NewsHomeRow} nav=${nav}/>
-      <${Row} icon=${Ico(LayoutGrid, 22)} ibg=${AZ} title="La mappa" sub=${`Tutta la finanza in ${mappa().caps.length} domande`} chev=${true} last=${true} onClick=${() => nav.go('catalogo')}/>
     <//>
+    ${picker && html`<${BSheet} onClose=${() => setPicker(null)} label=${picker === 'courses' ? 'Gli altri tuoi percorsi' : 'Cambia argomento'}>
+      <div class="o-rowf" style="gap:12px;margin-bottom:8px;flex:none">
+        <h2 class="o-h2 o-grow">${title}</h2><${Ring} pct=${coursePct(cur)}/>
+        <${IBtn} d=${D_X} label="Chiudi" onClick=${() => setPicker(null)}/>
+      </div>
+      <div class="o-scroll" style="flex:0 1 auto;max-height:62vh">
+        ${picker === 'courses' ? html`<h3 class="o-t">Gli altri tuoi percorsi</h3>
+          ${others.map(c => { const ls = misLessons(c);
+            return html`<${Row} key=${c.id} icon=${misIcon(c, 20)} title=${misName(c)} sub=${`${hadCount(ls)} di ${plural(ls.length, 'lezione', 'lezioni')}`}
+              right=${html`<${Ring} pct=${coursePct(c)}/>`} onClick=${() => { setPicked(null); setPicker(null); s2set({ cur: c.id }); }}/>`; })}`
+        : html`${misStops(cur).map(s => {
+          if (s.soon) return html`<${Row} key=${s.soon.id} icon=${s.soon.num || unitInitials(s.soon.name)} ibg=${T_BG} title=${s.soon.name} sub="In arrivo"/>`;
+          const u = s.u, ls = unitLessons(u), d = hadCount(ls), kn = (misGet().known || []).includes(u.id) && doneCount(ls) < ls.length;
+          return html`<${Row} key=${u.id} icon=${u.num || units.indexOf(u) + 1} ibg=${u === unit ? AZ : '#fff'} title=${u.name}
+            sub=${kn ? `La sai già: ${plural(ls.length, 'lezione', 'lezioni')}` : `${d} di ${plural(ls.length, 'lezione', 'lezioni')}`}
+            right=${u === unit ? PathIco(D_CHECK, 22, 3) : html`<${Ring} pct=${ls.length ? d / ls.length * 100 : 0}/>`} onClick=${() => choose(u)}/>`; })}
+          ${rest.length > 0 && html`<${Row} icon=${PathIco(D_PLUS, 20, 2.6)} title="Aggiungi altre unità" sub=${rest.length === 1 ? 'Un\'altra unità' : 'Altre ' + rest.length + ' unità'} chev=${true}
+            onClick=${() => { setPicker(null); setAddOpen(true); }}/>`}`}
+      </div>
+    <//>`}
     ${dateOpen && html`<${ExamDateSheet} onClose=${() => setDateOpen(false)}/>`}
     ${addOpen && html`<${BSheet} onClose=${() => setAddOpen(false)} label="Aggiungi altre unità">
-      <h2 class="o-big" style="flex:none">Aggiungi altre unità</h2><p class="o-body o-mut" style="margin:6px 0 8px;flex:none">Sono le altre unità delle Basi della finanza. Quelle che aggiungi vanno in fondo al tuo percorso.</p>
+      <h2 class="o-big" style="flex:none">Aggiungi altre unità</h2><p class="o-body o-mut" style="margin:6px 0 8px;flex:none">Le unità che scegli vanno in fondo al tuo percorso.</p>
       <div class="o-scroll" style="flex:0 1 auto;max-height:56vh">${rest.map((u, k) => html`<div key=${u.id} class=${'o-row' + (k === rest.length - 1 ? ' last' : '')}><span class="o-ibox" style="font-size:15px">${unitInitials(u.name)}</span>
         <span class="o-grow o-col" style="gap:1px"><span class="o-t">${u.name}</span><span class="o-s">${MIS_SUB[u.id] || plural(unitLessons(u).length, 'lezione', 'lezioni')}</span></span>
         <button type="button" class="o-chip" onClick=${() => { misAddUnits([u.id]); if (rest.length === 1) setAddOpen(false); }} aria-label=${`Aggiungi ${u.name}`}>Aggiungi</button></div>`)}</div>
