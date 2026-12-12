@@ -28,6 +28,8 @@
 
   async function copione() {
     try { await manda('inizio', { ua: navigator.userAgent }); } catch (e) { return; }   // nessun regista: non è una prova
+    // il simulatore è in inglese: la prova si fa con l'app in italiano (come «Italiano» nella prima schermata)
+    try { if (localStorage.getItem('fl_lang') !== 'it') { localStorage.setItem('fl_lang', 'it'); localStorage.setItem('fl_lang_chosen', '1'); await manda('log', { riga: 'app messa in italiano' }); location.reload(); return; } } catch (e) { /* niente */ }
     try {
       // 1. benvenuto, e cosa sa fare questa pagina dentro l'app
       await aspetta(function () { return trova('Inizia'); }, 60000, 'la prima schermata');
