@@ -56,7 +56,10 @@
       await controlla(notizie.some(function (u) { return u.indexOf(window.FL_APP.web + '/notizie.json') === 0; }), 'notizie chieste al sito: ' + notizie.join(' '));
       await foto('3-home');
       // 4. sfida dal vivo: l'arbitro del sito e il link dell'invito (il foglio "Condividi" vero si prova alla fine)
-      await tocca('Sfide'); await tocca('Lampo dal vivo'); await tocca('Crea una sfida'); await tocca('Crea la sfida');
+      await tocca('Sfide'); await tocca('Lampo dal vivo'); await tocca('Crea una sfida');
+      var nome = document.getElementById('live-nome');   // chi non ha ancora un nome lo scrive qui (come farebbe con la tastiera)
+      if (nome) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(nome, 'Lia'); nome.dispatchEvent(new Event('input', { bubbles: true })); await dormi(400); }
+      await tocca('Crea la sfida');
       var cod = await aspetta(function () { var e = document.querySelector('.o-mono'); return e && /^[A-HJ-NP-Z2-9]{6}$/.test(e.innerText.replace(/\s/g, '')) && e.innerText.replace(/\s/g, ''); }, 20000, 'il codice della sfida');
       await controlla(true, 'sfida creata con l\'arbitro: ' + cod);
       var vero = navigator.share, preso = null; navigator.share = function (d) { preso = d; return Promise.resolve(); };
