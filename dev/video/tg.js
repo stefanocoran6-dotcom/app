@@ -162,7 +162,7 @@ const TG = (function () {
     T = { V, sc, by: {}, q: {}, total: sc[sc.length - 1].t1 + 1.4, env: tempi && tempi.env ? tempi.env : null, envFps: (tempi && tempi.fps) || 30 };
     sc.forEach((s) => { T.by[s.id] = s; });
     const last = sc[sc.length - 1];
-    // schermate: modelli riusabili (titolo, numero, catena, scelta, confronto, grafico, saluto)
+    // schermate: modelli riusabili (titolo, numero, catena, scelta, confronto, grafico, saluto, griglia, formula, mappa, bolle)
     const SCH = JSON.parse(JSON.stringify(V.schermi || []));
     risolvi(SCH);
     T.slides = SCH.map((s, i) => {
@@ -216,6 +216,18 @@ const TG = (function () {
       if (s.linea && s.linea._t != null) ev.push({ t: s.linea._t, tipo: s.verso === 'su' ? 'sale' : 'scende' });
       if (s.fine && s.fine._t != null) ev.push({ t: s.fine._t, tipo: 'numero' });
       if (s.segui && s.segui._t != null) ev.push({ t: s.segui._t, tipo: 'chiusura' });
+      // tabellone e bolle
+      (s.mosse || []).forEach((m) => { if (m._t != null && m._t >= s.t0 - .05) ev.push({ t: m._t, tipo: m.dal ? 'passo' : 'cartellino' }); if (m.rompi && m.rompi._t != null && m.rompi._t >= s.t0) ev.push({ t: m.rompi._t, tipo: 'timbro' }); });
+      if (s.comparsa && s.comparsa._t != null) ev.push({ t: s.comparsa._t, tipo: 'pioggia' });
+      if (s.tipo === 'mappa') (s.chips || []).forEach((c) => { if (c._t != null) ev.push({ t: c._t, tipo: 'cartellino' }); });
+      (s.testi || []).forEach((x, j) => { if (j && x._t != null) ev.push({ t: x._t, tipo: 'cartellino' }); });
+      if (s.vista && s.vista._t != null) ev.push({ t: s.vista._t, tipo: 'cambio' });
+      if (s.tesoro && s.tesoro._t != null && s.tesoro._t >= s.t0) ev.push({ t: s.tesoro._t, tipo: 'moneta' });
+      (s.evidenzia || []).forEach((e) => { if (e._t != null) ev.push({ t: e._t, tipo: 'cartellino' }); });
+      ['piccola', 'grande'].forEach((k) => { if (s.tipo === 'bolle' && s[k] && s[k]._t != null) ev.push({ t: s[k]._t, tipo: 'cartellino' }); });
+      if (s.tipo === 'bolle') { (s.chips || []).forEach((c) => { if (c._t != null) ev.push({ t: c._t, tipo: 'cartellino' }); }); if (s.tesoro && s.tesoro.scritta && s.tesoro.scritta._t != null) ev.push({ t: s.tesoro.scritta._t, tipo: 'cartellino' }); }
+      if (s.mangia && s.mangia._t != null) ev.push({ t: s.mangia._t, tipo: 'sale' });
+      if (s.finale && s.finale._t != null) { ev.push({ t: s.finale._t, tipo: 'numero' }); T.shakes.push(s.finale._t); }
     });
     ev.push({ t: last.t1 + .06, tipo: 'sigla' });
     const seen = {}; T.events = ev.filter((e) => e.t != null).sort((a, b) => a.t - b.t).filter((e) => { const k = e.tipo + Math.round(e.t * 20); if (seen[k]) return false; seen[k] = 1; return true; });
@@ -407,7 +419,8 @@ const TG = (function () {
 
   // ---------- icone: disegnate qui, base in (0,0), alte circa 150 ----------
   const ICON_W = { lampadina: 50, fiamma: 48, centrale: 84, casa: 80, moneta: 52, barile: 50, banca: 84, carrello: 84, salvadanaio: 80, banconota: 74, persone: 82, grafico: 72,
-    secchio: 66, pin: 52, aereo: 88, collegio: 88, diploma: 82, piatti: 80, tazza: 78, chip: 74, joypad: 94, clessidra: 56, scheda: 90, coppa: 74, cervello: 90, server: 58, provetta: 62, chat: 94, giacca: 94 };
+    secchio: 66, pin: 52, aereo: 88, collegio: 88, diploma: 82, piatti: 80, tazza: 78, chip: 74, joypad: 94, clessidra: 56, scheda: 90, coppa: 74, cervello: 90, server: 58, provetta: 62, chat: 94, giacca: 94,
+    dado: 62, mirino: 82, graficoGiu: 72, azione: 70, scrigno: 88 };
   function icona(n, t, on) {
     switch (n) {
       case 'lampadina': return bulb(0, 0, 1, on, t);
@@ -498,6 +511,20 @@ const TG = (function () {
         `<path d="M-24 -150 L0 -110 L24 -150 Z" fill="#fff" ${ST(5)}/><path d="M0 -110 V-4" stroke="${C.grigio}" stroke-width="4" stroke-dasharray="5 4"/>` +
         `<path d="M-30 -150 L-46 -112 L-26 -100 L-8 -40 L0 -110 Z" fill="#44474F" ${ST(5)}/><path d="M30 -150 L46 -112 L26 -100 L8 -40 L0 -110 Z" fill="#44474F" ${ST(5)}/>` +
         `<path d="M-82 -112 C-82 -92 -80 -72 -78 -56 M72 -124 C76 -114 78 -102 78 -90" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>`;
+      // --- icone del risiko bancario ---
+      case 'dado': return `<rect x="-62" y="-140" width="124" height="124" rx="26" fill="#fff" ${ST(7)}/>` +
+        [[-32, -110], [32, -110], [0, -78], [-32, -46], [32, -46]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="${C.ink}"/>`).join('');
+      case 'mirino': return `<circle cx="0" cy="-76" r="62" fill="#fff" ${ST(7)}/><circle cx="0" cy="-76" r="40" fill="${C.rosa}" ${ST(7)}/><circle cx="0" cy="-76" r="15" fill="#fff" ${ST(6)}/>` +
+        `<path d="M0 -156 V-122 M0 -30 V4 M-80 -76 H-46 M46 -76 H80" ${ST(8)}/>`;
+      case 'graficoGiu': return `<rect x="-72" y="-146" width="144" height="140" rx="16" fill="#fff" ${ST(7)}/><path d="M-50 -110 L-18 -78 L6 -94 L46 -38" fill="none" ${ST(8)}/>` +
+        `<path d="M24 -36 L48 -36 L48 -60" fill="none" ${ST(8)}/>`;
+      case 'azione': return `<rect x="-70" y="-150" width="140" height="150" rx="14" fill="#fff" ${ST(7)}/>` +
+        `<circle cx="0" cy="-94" r="40" fill="${C.az}" ${ST(6)}/><path d="M0 -94 V-134 A40 40 0 0 1 34.6 -114 Z" fill="${C.giallo}" ${ST(6)}/>` +
+        `<path d="M-44 -38 H44 M-44 -18 H18" ${ST(6)} opacity=".45"/>`;
+      case 'scrigno': return `<path d="M-84 -62 C-84 -118 84 -118 84 -62 Z" fill="${C.fuoco}" ${ST(7)}/>` +
+        [[-46, -70], [-14, -76], [20, -74], [50, -68]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="15" fill="${C.giallo}" ${ST(5)}/><path d="M${x - 6} ${y - 5} L${x - 2} ${y - 9}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="${(.6 + .4 * S(TAU * (t || 0) / 1.3 + i * 1.6)).toFixed(2)}"/>`).join('') +
+        `<path d="M-84 -66 H84 V-6 C84 -2 81 0 77 0 H-77 C-81 0 -84 -2 -84 -6 Z" fill="${C.pesca}" ${ST(7)}/>` +
+        `<path d="M-50 -66 V0 M50 -66 V0" ${ST(5)} opacity=".45"/><rect x="-15" y="-80" width="30" height="34" rx="7" fill="${C.giallo}" ${ST(6)}/><circle cx="0" cy="-64" r="5" fill="${C.ink}"/>`;
       default: return `<circle cx="0" cy="-70" r="60" fill="#fff" ${ST(7)}/><text x="0" y="-48" text-anchor="middle" font-family="${DISP}" font-weight="800" font-size="64" fill="${C.ink}">?</text>`;
     }
   }
@@ -734,8 +761,139 @@ const TG = (function () {
     if (S.sotto && S.sotto._t != null) h += chip(MW / 2, 350, esc(S.sotto.testo), { fs: 30, disp: true, bg: tinta(S.sotto.colore, C.menta), k: pop(t, S.sotto._t, .3) });
     return h;
   }
+  // ---------- il tabellone: l'Italia (Natural Earth 1:50m, pubblico dominio, semplificata) in un riquadro di 1000 unità, con le città ----------
+  const ITALIA = { box: [847, 1000], d: 'M28 111L36 116L65 106L83 112L98 103L107 89L105 78L128 61L131 80L144 94L156 97L154 105L166 121L173 116L170 103L187 77L188 58L191 56L200 58L207 75L215 76L237 69L247 82L251 80L244 58L247 46L255 44L260 50L272 51L269 40L273 21L290 23L300 30L312 29L322 14L330 10L368 9L396 0L398 2L393 9L395 14L412 37L505 54L504 60L490 69L483 79L486 84L501 87L490 100L490 105L498 106L497 122L507 127L518 141L507 144L511 140L500 126L495 126L489 132L470 126L458 139L420 156L415 155L422 148L419 148L404 157L400 177L412 197L421 203L417 215L412 220L404 216L402 227L412 275L433 297L449 304L496 338L513 375L528 423L540 440L566 465L589 484L610 495L667 495L682 499L681 512L664 525L663 536L671 543L709 563L749 579L775 601L810 618L836 646L846 660L847 671L837 699L818 687L803 654L775 651L760 643L754 633L744 632L736 637L718 668L708 695L707 706L713 716L729 722L749 741L754 778L748 785L738 783L724 788L714 797L710 805L709 834L690 850L674 879L650 880L645 870L644 857L649 849L657 845L663 827L661 815L668 805L684 801L685 783L678 775L671 743L648 682L640 676L619 675L595 658L593 652L597 645L595 636L587 621L582 617L551 624L560 611L549 603L530 603L530 598L517 573L508 562L473 557L462 562L458 560L445 546L429 540L389 495L370 481L358 461L334 448L322 451L320 449L326 445L325 438L308 418L298 412L292 399L278 396L278 373L273 357L264 343L259 311L254 302L244 295L222 287L190 266L153 256L137 263L98 308L62 319L61 310L75 289L72 281L49 283L19 264L15 247L29 228L26 217L8 208L0 194L0 189L4 187L15 187L32 177L37 164L12 129L13 122L28 111ZM640 853L615 894L606 926L607 938L615 946L611 950L619 965L607 985L606 1000L582 998L563 989L553 973L537 960L520 960L481 936L468 924L450 915L430 913L422 905L415 891L423 869L436 856L449 870L459 866L459 861L467 855L480 856L483 862L512 876L530 870L547 872L563 869L583 858L607 859L634 846L644 848L640 853ZM215 597L227 633L215 655L220 680L210 762L204 764L188 757L180 759L173 755L167 781L161 786L144 785L128 758L127 731L130 708L132 706L137 707L137 697L133 691L127 689L132 653L123 633L111 619L112 598L114 594L120 599L132 601L148 595L157 590L169 574L177 571L186 560L190 566L202 571L213 584L209 592L215 597Z',
+    citta: {torino: [76, 194], milano: [183, 156], verona: [312, 158], sondrio: [232, 88], modena: [307, 234], parma: [264, 220], siena: [336, 362], trieste: [511, 138], roma: [419, 498], germania: [184, -79]} };
+  // le inquadrature del tabellone, in unità del riquadro: tutto lo stivale, oppure il Nord e il Centro (dove stanno quasi tutte le banche)
+  const VISTE = { italia: [-40, -40, 927, 1080], nord: [-14, -70, 640, 640] };
+  const BX = 420, BY = 14, BW = 386, BH = 384;          // il tabellone, a destra dello schermo
+  function vista(t, S) {                                   // vista: 'italia' | 'nord' | {da, verso, a}: zoom animato sulla parola
+    const v = S.vista || 'nord', A = typeof v === 'object' ? VISTE[v.da || 'italia'] : VISTE[v], B = typeof v === 'object' ? VISTE[v.verso || 'nord'] : A;
+    const u = typeof v === 'object' && v._t != null ? E.inOut(seg(t, v._t, v._t + 1.3)) : 0, r = A.map((x, i) => lerp(x, B[i], u));
+    const s = Math.min(BW / r[2], BH / r[3]); return { s, ox: BX + (BW - r[2] * s) / 2 - r[0] * s, oy: BY + (BH - r[3] * s) / 2 - r[1] * s };
+  }
+  function pedina(x, y, col, k, forma) {                   // una pedina del gioco, base in (x,y)
+    if (k <= .001) return '';
+    if (forma === 'bandiera') return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})"><ellipse cx="0" cy="1" rx="12" ry="4" fill="${C.ink}" opacity=".25"/><path d="M-4 0 V-38" ${ST(4)}/>` +
+      `<rect x="-4" y="-38" width="30" height="20" fill="#fff"/><rect x="-4" y="-38" width="10" height="20" fill="#2DA562"/><rect x="16" y="-38" width="10" height="20" fill="#E5484D"/><rect x="-4" y="-38" width="30" height="20" fill="none" ${ST(3.5)}/></g>`;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})"><ellipse cx="0" cy="1" rx="14" ry="4.5" fill="${C.ink}" opacity=".25"/>` +
+      `<path d="M-13 0 C-13 -9 -7 -15 -5 -19 H5 C7 -15 13 -9 13 0 Z" fill="${col}" ${ST(4)}/><circle cx="0" cy="-26" r="9" fill="${col}" ${ST(4)}/>` +
+      `<path d="M-4 -29 A5 5 0 0 1 2 -32" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/></g>`;
+  }
+  const qpt = (p, c, q, u) => { const a = 1 - u; return [a * a * p[0] + 2 * a * u * c[0] + u * u * q[0], a * a * p[1] + 2 * a * u * c[1] + u * u * q[1]]; };
+  const qpath = (p, c, q, u0, u1) => { let d = ''; for (let i = 0; i <= 20; i++) { const pt = qpt(p, c, q, u0 + (u1 - u0) * i / 20); d += (i ? 'L' : 'M') + pt[0].toFixed(1) + ' ' + pt[1].toFixed(1); } return d; };
+  function punta(p, c, q, u, col, k) {                     // la punta della freccia in u, lungo la curva
+    if (k <= .001) return '';
+    const a = 1 - u, tx = 2 * a * (c[0] - p[0]) + 2 * u * (q[0] - c[0]), ty = 2 * a * (c[1] - p[1]) + 2 * u * (q[1] - c[1]), ang = Math.atan2(ty, tx) * 180 / Math.PI, e = qpt(p, c, q, u);
+    return `<g transform="translate(${e[0].toFixed(1)} ${e[1].toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${k.toFixed(3)})"><path d="M5 0 L-17 -13 L-11 0 L-17 13 Z" fill="${col}" stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"/></g>`;
+  }
+  // mappa: il tabellone a destra; a sinistra le mosse in fila (cartellini) oppure scritte grandi.
+  //   pedine [{id, citta, dx, dy, colore, forma:'bandiera', a}] (comparsa {a}: entrano una alla volta) · tesoro {citta, dx, dy, a} (lo scrigno)
+  //   mosse [{dal, al, colore, testo, a, doppia, fine, piega, rompi {testo, colore, x, y, timbro:false, a}}] e [{nota, colore, a}]: frecce tra pedine (o città, o 'tesoro') e cartellini
+  //   testi [{righe, evid, a}]: scritte grandi a sinistra, una dopo l'altra · evidenzia [{pedina, a}] · chips [{testo, pedina|citta, dx, dy, colore, a}]
+  //   vista 'italia' | 'nord' | {da, verso, a} · timbro {testo, colore, a}
+  function scMappa(t, S) {
+    let h = tab(S.etichetta || 'IL TABELLONE', t, S.t0 + .04), g = '';
+    const V = vista(t, S), PD = S.pedine || [], byId = {}, cid = 'tab' + Math.round(S.t0 * 100);
+    const at = (c, dx, dy) => { const q = ITALIA.citta[c] || [0, 0]; return [V.ox + q[0] * V.s + (dx || 0), V.oy + q[1] * V.s + (dy || 0)]; };
+    const C0 = S.comparsa && S.comparsa._t != null ? S.comparsa._t : null;
+    PD.forEach((p, i) => { byId[p.id] = { xy: at(p.citta, p.dx, p.dy), k: pop(t, C0 != null ? C0 + .11 * i : p._t != null ? p._t : S.t0 - 1, .3, 1.8), p }; });
+    if (S.tesoro) { const ts = S.tesoro; byId.tesoro = { xy: at(ts.citta, ts.dx, ts.dy), k: pop(t, ts._t != null ? ts._t : S.t0 - 1, .34, 1.7), p: ts }; }
+    const pos = (id) => byId[id] ? byId[id].xy : at(id);
+    // il tabellone: mare, Italia, bordo
+    g += `<defs><clipPath id="${cid}"><rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" rx="26"/></clipPath></defs>`;
+    g += `<rect x="${BX}" y="${BY + 7}" width="${BW}" height="${BH}" rx="26" fill="${C.ink}"/><rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" rx="26" fill="${C.azL}"/>`;
+    g += `<g clip-path="url(#${cid})"><path d="${ITALIA.d}" transform="translate(${V.ox.toFixed(1)} ${V.oy.toFixed(1)}) scale(${V.s.toFixed(4)})" fill="#fff" stroke="${C.ink}" stroke-width="4.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    // le frecce delle mosse
+    const MO = (S.mosse || []).filter((m) => m.dal && m.al);
+    MO.forEach((m) => {
+      if (m._t == null || t < m._t) return;
+      const p = pos(m.dal), q0 = pos(m.al), off = m.al === 'germania', q = off ? [q0[0], BY + 30] : q0;
+      const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, bend = m.piega == null ? .24 : m.piega;
+      const c = [(p[0] + q[0]) / 2 - (q[1] - p[1]) * bend, (p[1] + q[1]) / 2 + (q[0] - p[0]) * bend];
+      const u0 = Math.min(.4, 15 / L), u1 = 1 - Math.min(.4, (off ? 4 : 19) / L), u = u0 + (u1 - u0) * E.out(seg(t, m._t, m._t + .5));
+      const col = tinta(m.colore, C.giallo), rt = m.rompi && m.rompi._t != null ? m.rompi._t : null, br = rt == null ? 0 : seg(t, rt, rt + .25);
+      const tratto = (a, b, op) => `<path d="${qpath(p, c, q, a, b)}" fill="none" stroke="${C.ink}" stroke-width="13" stroke-linecap="round" opacity="${op}"/><path d="${qpath(p, c, q, a, b)}" fill="none" stroke="${col}" stroke-width="6.5" stroke-linecap="round" opacity="${op}"/>`;
+      if (br <= 0) {
+        g += tratto(u0, u, 1);
+        if (u > u0 + .05) g += punta(p, c, q, u, col, 1);
+        if (m.doppia && u >= u1 - .001) g += punta(q, c, p, 1 - u0, col, pop(t, m._t + .5, .25));
+      } else {
+        const mid = (u0 + u1) / 2, gap = .09 * br;
+        g += tratto(u0, mid - gap, 1) + tratto(mid + gap, u1, (1 - .6 * br).toFixed(2)) + punta(p, c, q, u1, col, 1 - .4 * br);
+      }
+    });
+    // le pedine, lo scrigno, i cerchi intorno a chi conta
+    PD.forEach((p) => { const b = byId[p.id]; g += pedina(b.xy[0], b.xy[1], tinta(p.colore, '#fff'), b.k, p.forma); });
+    if (byId.tesoro && byId.tesoro.k > .001) { const b = byId.tesoro; g += `<g transform="translate(${b.xy[0].toFixed(1)} ${b.xy[1].toFixed(1)}) scale(${(.3 * b.k).toFixed(3)})">${icona('scrigno', t, true)}</g>`; }
+    (S.evidenzia || []).forEach((e) => {
+      if (e._t == null || t < e._t || !byId[e.pedina]) return;
+      const b = byId[e.pedina], tesoro = e.pedina === 'tesoro', cx = b.xy[0], cy = b.xy[1] - (tesoro ? 20 : 18), x = t - e._t, op = E.out(seg(x, 0, .2)).toFixed(2);
+      const r = (tesoro ? 34 : 27) * (1 + .3 * ex(-x * 4) * Math.abs(Math.sin(TAU * 1.6 * x)));
+      g += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 4).toFixed(1)}" fill="none" stroke="${C.ink}" stroke-width="11" opacity="${op}"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 4).toFixed(1)}" fill="none" stroke="${C.giallo}" stroke-width="6" opacity="${op}"/>`;
+    });
+    g += `</g><rect x="${BX}" y="${BY}" width="${BW}" height="${BH}" rx="26" fill="none" stroke="${C.ink}" stroke-width="7"/>`;
+    h += svgL(g);
+    // scritte sul tabellone: chips vicino alle pedine, la destinazione fuori mappa, il timbro della mossa fermata
+    (S.chips || []).forEach((c) => { const xy = c.pedina ? pos(c.pedina) : at(c.citta); h += chip(xy[0] + (c.dx || 0), xy[1] + (c.dy || 0), esc(c.testo), { fs: 24, bg: tinta(c.colore, C.giallo), k: pop(t, c._t, .3), rot: c.rot == null ? -4 : c.rot, sh: 4, bd: 4 }); });
+    MO.forEach((m) => {
+      if (m.fine && m._t != null) { const q = pos(m.al); h += chip(Math.min(BX + BW - 80, Math.max(BX + 80, q[0])), BY + 34, esc(m.fine), { fs: 24, bg: '#fff', k: pop(t, m._t + .4, .3), sh: 4, bd: 4 }); }
+      const rp = m.rompi; if (!rp || rp._t == null || t < rp._t || rp.timbro === false) return;
+      const p = pos(m.dal), q = pos(m.al), mx = rp.x || (p[0] + q[0]) / 2, my = rp.y || (p[1] + q[1]) / 2 - 26;
+      h += chip(Math.min(BX + BW - 120, Math.max(BX + 110, mx)), my, esc(rp.testo), { bg: tinta(rp.colore, C.giallo), fs: 28, k: 2.4 - 1.4 * E.outBack(seg(t - rp._t, 0, .2), 1.2), rot: -8, bd: 6, r: 12, sh: 6 });
+    });
+    // a sinistra: scritte grandi (testi) oppure i cartellini delle mosse, in fila
+    const TS = S.testi || [];
+    if (TS.length) {
+      let i = 0; TS.forEach((x, j) => { if (x._t == null ? j === 0 : t >= x._t) i = j; });
+      const X = TS[i], t1 = X._t != null ? X._t : S.t0, R = X.righe || [], n = Math.max(1, ...R.map((r) => r.length)), fs = Math.round(Math.min(84, 372 / (.56 * n)));
+      h += `<div style="position:absolute;left:36px;top:${Math.round(150 - fs * .55)}px;width:372px;font:800 ${fs}px/1.04 ${DISP};letter-spacing:-.035em;color:${C.ink};white-space:nowrap">` +
+        R.map((r, j) => { const k = pop(t, t1 + .04 + .12 * j, .3, 1.2), inner = j === X.evid ? `<span style="background:linear-gradient(transparent 56%,${C.giallo} 56%);padding:0 10px;margin-left:-10px">${esc(r)}</span>` : esc(r);
+          return `<div style="transform:translateY(${px(30 * (1 - k))});opacity:${k > 0 ? 1 : 0}">${inner}</div>`; }).join('') + `</div>`;
+    }
+    const CA = (S.mosse || []).filter((m) => m.testo || m.nota);
+    if (CA.length) h += `<div style="position:absolute;left:30px;top:80px;width:372px;display:flex;flex-direction:column;gap:10px">` + CA.map((m) => {
+      const k = m._t == null ? 1 : pop(t, m.testo && m.dal ? m._t + .25 : m._t, .3, 1.6), nota = !m.testo;
+      return `<div style="transform-origin:0 50%;transform:scale(${k.toFixed(3)});opacity:${k > .001 ? 1 : 0};display:flex;align-items:center;gap:12px;background:${nota ? tinta(m.colore, C.giallo) : '#fff'};border:5px solid ${C.ink};border-radius:16px;box-shadow:0 6px 0 ${C.ink};padding:7px 12px">` +
+        (nota ? '' : `<div style="flex:none;width:22px;height:22px;border-radius:50%;background:${tinta(m.colore, '#fff')};border:4px solid ${C.ink}"></div>`) +
+        `<div style="font:700 ${nota ? 23 : 24}px/1.12 ${DISP};letter-spacing:-.01em;color:${C.ink}">${esc(m.testo || m.nota)}</div></div>`;
+    }).join('') + `</div>`;
+    const st = S.timbro;
+    if (st && st._t != null && t >= st._t) h += chip(st.x || 212, st.y || 352, esc(st.testo), { bg: tinta(st.colore, C.menta), fs: 34, k: 2.4 - 1.4 * E.outBack(seg(t - st._t, 0, .2), 1.2), rot: -7, bd: 7, r: 12, sh: 7 });
+    return h;
+  }
+  // bolle: chi è più grande. piccola {testo, colore, a} e grande {testo, colore, a}; nota {testo, a} sulla grande; tesoro {testo, a}: lo scrigno dentro la grande;
+  // tesoro.scritta {a}: quando compare il suo nome · richiama {a}: lo scrigno si muove ("ricordatelo"); mangia {a}: la piccola inghiotte la grande;
+  // finale {testo, nota, a}: il numero che atterra a sinistra · chips [{testo, x, y, colore, rot, via, a}] (via: sparisce quando la piccola mangia)
+  function scBolle(t, S) {
+    let h = tab(S.etichetta || 'CHI È PIÙ GRANDE', t, S.t0 + .04), g = '';
+    const P = S.piccola || {}, G = S.grande || {}, A = S.mangia && S.mangia._t != null ? S.mangia._t : Infinity;
+    const kP = pop(t, P._t != null ? P._t : S.t0 + .15, .34, 1.6), kG = pop(t, G._t != null ? G._t : S.t0 + .3, .4, 1.5);
+    const m = A < Infinity ? E.inOut(seg(t, A, A + .75)) : 0, grow = A < Infinity ? E.inOut(seg(t, A + .3, A + .85)) : 0, gone = A < Infinity ? E.in(seg(t, A + .35, A + .8)) : 0;
+    const gulp = A < Infinity ? E.bump(seg(t, A + .75, A + 1.15)) : 0;
+    const GX = 560, GY = 196, RG = 134, RP = 74, pxx = lerp(206, GX, m), rP = lerp(RP, RG + 12, grow) * kP, rG = RG * kG * (1 - gone);
+    if (rG > .5) g += `<circle cx="${GX}" cy="${GY}" r="${rG.toFixed(1)}" fill="${tinta(G.colore, C.lilla)}" ${ST(8)}/>`;
+    if (rP > .5) g += `<g transform="translate(${pxx.toFixed(1)} ${GY}) scale(${(1 + .07 * gulp).toFixed(3)} ${(1 - .07 * gulp).toFixed(3)})"><circle r="${rP.toFixed(1)}" fill="${tinta(P.colore, C.rosa)}" ${ST(8)}/></g>`;
+    const TS = S.tesoro, R = S.richiama;
+    if (TS && TS._t != null && t >= TS._t) {
+      const k = pop(t, TS._t, .36, 1.7), x = R && R._t != null ? t - R._t : -1, w = x >= 0 ? ex(-x * 3) * Math.sin(TAU * 2.2 * x) : 0;
+      g += `<g transform="translate(${GX} ${GY + 50}) rotate(${(9 * w).toFixed(2)}) scale(${(.62 * k).toFixed(3)})">${icona('scrigno', t, true)}</g>`;
+    }
+    h += svgL(g);
+    if (TS && TS._t != null) h += chip(GX, GY - 50, esc(TS.testo), { fs: 26, bg: C.giallo, k: pop(t, TS.scritta && TS.scritta._t != null ? TS.scritta._t : TS._t + .25, .3), sh: 5, rot: -3 });
+    (S.chips || []).forEach((c) => { h += chip(c.x, c.y, esc(c.testo), { fs: c.fs || 27, bg: tinta(c.colore, '#fff'), k: pop(t, c._t, .3) * (c.via ? 1 - E.in(seg(t, A, A + .4)) : 1), rot: c.rot || 0, sh: 4 }); });
+    h += chip(pxx, Math.min(GY + rP + 30, 378), esc(P.testo || ''), { fs: 27, k: kP, bg: '#fff' });
+    if (rG > 1) h += chip(GX, Math.min(GY + rG + 30, 378), esc(G.testo || ''), { fs: 27, k: kG * (1 - gone), bg: '#fff' });
+    if (S.nota && S.nota._t != null) h += chip(GX + 120, GY - 126, esc(S.nota.testo), { fs: 30, disp: true, bg: tinta(S.nota.colore, C.giallo), k: pop(t, S.nota._t, .3, 1.8) * (1 - gone), rot: 8, sh: 5 });
+    const F = S.finale;
+    if (F && F._t != null && t >= F._t) {
+      h += chip(206, 178, esc(F.testo), { fs: 110, disp: true, bg: C.giallo, k: 1.9 - .9 * E.outBack(seg(t - F._t, 0, .24), 1.3), sh: 9, bd: 8, r: 24, rot: -3 });
+      if (F.nota) h += chip(206, 290, esc(F.nota), { fs: 28, bg: '#fff', k: pop(t, F._t + .3, .3) });
+    }
+    return h;
+  }
   const SCREENS = { titolo: scTitolo, numero: scNumero, catena: scCatena, scelta: scScelta, confronto: scConfronto, grafico: scGrafico, saluto: scSaluto,
-    capitolo: scCapitolo, griglia: scGriglia, formula: scFormula };
+    capitolo: scCapitolo, griglia: scGriglia, formula: scFormula, mappa: scMappa, bolle: scBolle };
 
   // ---------- lo studio ----------
   const layer = (inner, dx) => `<div style="position:absolute;left:0;top:0;width:${MW}px;height:${MH}px;transform:translateX(${px(dx)})">${inner}</div>`;

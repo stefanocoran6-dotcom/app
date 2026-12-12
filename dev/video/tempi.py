@@ -64,6 +64,7 @@ def nrm(w, rif=''):
     w = w.lower().replace('’', "'")
     if LINGUA == 'en':
         w = re.sub(r'(?<=\d),(?=\d{3})', '', w).replace('%', ' percent ').replace('$', '').replace('€', ' euros ')
+        w = re.sub(r'(?<=\d)\.(?=\d)', ' point ', w)          # 47.6 -> 47 point 6, come si dice
         def n_en(m):
             v = varianti_en(int(m.group()))
             return next((x for x in v if x in rif), v[0])
