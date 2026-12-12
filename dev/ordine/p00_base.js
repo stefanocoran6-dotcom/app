@@ -60,7 +60,79 @@ const AZ = '#8EC5FF', MENTA = '#7EE0B5', PESCA = '#FFC9A3', LILLA = '#D6C8FF', R
 const T_AZ = '#D5E9FF', T_GR = '#EEF1F6', T_BG = '#F4F6FA', T_PESCA = '#FFE3CF', T_GIALLO = '#FFE98F', T_MENTA = '#D3F4E6', T_ROSA = '#FFDCE6', T_LILLA = '#ECE5FF';
 const ROOM = { home: AZ, allenati: MENTA, sfide: PESCA, coach: LILLA, profilo: ROSA };
 
-const ORD_CSS = `
+const ORD_CSS = `/* IT78 */
+.fl78{overflow-wrap:anywhere;line-height:1.28}
+.fl78 small,.fl78 strong{display:block}
+.fl78 strong{font-size:16px;line-height:1.16;font-weight:800}
+.fl78 small{color:#494e59;font-size:13px;font-weight:600;line-height:1.35;margin-top:3px}
+.title78{max-width:calc(100% - 112px);padding-top:15px}
+.title78 h1{font-weight:800;line-height:1.02;letter-spacing:-.03em}
+.title78 small{color:inherit;margin-top:9px}
+.fl78 .o-grow{flex:1;min-width:0}
+.fl78 .icon78{width:39px;height:39px;border:2px solid;border-radius:13px;flex:none;display:grid;place-items:center;font-size:15px;font-weight:800}
+.home78,.path78,.fl78 .more78,.tabs78,.fl78 .tile78,.hint78,.find78,.save78,.subject78{display:flex;align-items:center}
+.home78{margin:18px 0 10px;gap:7px;flex-wrap:wrap;border:2.5px solid;border-radius:18px;padding:11px 12px;box-shadow:3px 3px;background:#fff}
+.home78 .path78{flex:1 1 175px;gap:10px;min-height:44px}
+.home78 .more78,.fl78 .subject78,.fl78 .save78{min-height:42px;font-size:14px;gap:6px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.home78 .more78{margin:auto;min-height:34px}
+.fl78 .subject78{margin:16px 0 5px;text-decoration:none}
+.map78{padding-bottom:max(44px,env(safe-area-inset-bottom))}
+.tabs78{background:#edf0f5;padding:4px;border-radius:16px;gap:3px}
+.tabs78 button{flex:1;font-size:15px;font-weight:800;min-height:42px;border-radius:13px;text-align:center}
+.tabs78 button[aria-pressed=true]{background:#1b1b1b;color:white}
+.find78{gap:9px;padding:0 12px;border:2px solid;border-radius:15px;margin:14px 0 16px}
+.find78 input{flex:1;min-width:0;background:transparent;font:inherit;font-weight:600;color:inherit;border:0;padding:0;height:45px}
+.find78 input::placeholder{color:#626773}
+.fl78 .hero78{width:100%;padding:17px;border-radius:20px;border:2.5px solid;box-shadow:4px 4px;background:#d8e9ff;display:block}
+.fl78 .hero78 strong{font-size:23px;margin-top:12px}
+.eyebrow78{display:inline-block;font-size:12px;font-weight:800;border:2px solid;border-radius:20px;background:#ffdd68;padding:4px 10px;transform:rotate(-2deg)}
+.hint78{font-size:14px;font-weight:800;margin-top:13px;justify-content:space-between}
+.meter78{display:block;border-radius:12px;height:9px;background:#fff;overflow:hidden;border:1.6px solid;margin-top:10px}
+.meter78 i{height:100%;display:block;background:currentColor}
+.grid78{display:grid;gap:12px}
+.section78{margin-top:27px}
+.section78 h2{margin-bottom:13px}
+.fl78 .tile78{min-width:0;width:100%;background:#fff;gap:12px;border:2px solid;border-radius:17px;padding:13px 10px;box-shadow:3px 3px}
+.fl78 .tile78:active,.fl78 .hero78:active{transform:translate(2px,2px);box-shadow:1px 1px}
+.fl78 .note78{margin-top:25px;padding:14px;background:#fff4cd;border-radius:14px;font-size:14px}
+.step78+.step78{margin-top:11px}
+.step78 .icon78{border-radius:100%}
+.act78{margin-top:18px;display:grid;gap:6px}
+.act78 .save78{justify-content:center}
+.o-home-head h2 button{overflow-wrap:anywhere;max-width:100%}
+.o-app .o-home-news .o-ntw{height:76px}
+.o-app .o-home-news .o-nt{top:15px}
+@media(min-width:700px){
+ .fl78 .grid78{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .o-app .o-sheet:has(.fl78){margin:0;padding:24px 30px 0;border-radius:30px 30px 0 0}
+ .o-app .o-home-news{margin:10px 0 0}
+ .o-app .o-home-news .o-nt{transform:rotate(-1deg)}
+ .o-app .o-home-news .o-ntw{border-radius:14px}
+ .fl78 .tile78{gap:14px;padding:15px}
+ .fl78 .title78{padding-top:20px}
+ .fl78 .act78{grid-template-columns:1fr 1fr}
+ .home78{gap:24px}
+}
+@media(max-width:365px){
+ .fl78 .tile78{gap:8px}
+ .fl78 .tabs78 button{font-size:13px}
+ .fl78 .o-lab{max-width:160px}
+ .fl78 .title78{max-width:calc(100% - 98px)}
+ .o-app .o-home-actions{grid-template-columns:1fr}
+}
+
+.fl78 .lab78{padding:16px;margin:18px 0;border-radius:20px;border:2px solid;background:#e0f6ea;box-shadow:3px 3px}
+.lab78 label{display:block;font-weight:700;font-size:15px;margin-top:18px}
+.lab78 input{display:block;width:100%;margin:2px 0 6px;min-height:44px;accent-color:#1b1b1b}
+.lab78 output{display:block;font-size:25px;font-weight:800;margin:3px 0 6px}
+.fl78 .source78{display:block;padding:18px 0;text-decoration:underline;font-size:14px;color:inherit}
+@media(max-width:375px){.o-app .o-sheet ol .o-tag{display:none}}
+@media(min-width:860px) and (max-width:1180px){
+ .o-app .o-home-grid .o-home-actions{grid-template-columns:1fr}
+ .o-app .o-sheet:has(.home78){padding:20px 21px 0}
+ .o-app .o-home-grid{gap:0 25px}
+}
+/* /IT78 */
 .o-app{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:40;overflow:hidden;background:#fff;color:${INK};
   font-family:'Bricolage Grotesque','Nunito',system-ui,sans-serif;font-size:16px;line-height:1.35;font-weight:600;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;font-optical-sizing:auto;
   --otop:calc(var(--sat, 0px) + 9px)}

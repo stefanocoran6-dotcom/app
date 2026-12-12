@@ -500,7 +500,8 @@ let COURSES_MEMO = null;
 const losMinutes = l => { const c = l.content || {}; const n = (c.introduction || '').length + (c.sections || []).reduce((s, x) => s + (x.content || '').length, 0); return clamp(Math.round(n / 900) + (l.question ? 2 : 1), 2, 20); };
 function courses() {
   if (COURSES_MEMO) return COURSES_MEMO;
-  COURSES_MEMO = AZIONI ? [BASI, AZIONI] : [BASI];   // le materie nuove entrano qui come corsi a sé, un capitolo alla volta
+  COURSES_MEMO = AZIONI ? [BASI, AZIONI] : [BASI];/* IT78 */
+  COURSES_MEMO.push(...corsiStudio());/* /IT78 */   // le materie nuove entrano qui come corsi a sé, un capitolo alla volta
   // indici utili
   COURSES_MEMO.forEach(c => { c.lessons = []; c.units.forEach((u, ui) => u.sections.forEach(s => s.lessons.forEach(l => { l.course = c; l.unit = u; l.ui = ui; l.section = s; if (!l.kind) l.kind = 'base'; c.lessons.push(l); }))); });
   return COURSES_MEMO;
@@ -576,7 +577,7 @@ function misStops(c) {
   if (!c) return [];
   if (c.chapters) return chapterStops(c);
   const P = misP(); if (c.id !== P.course || !P.stops) return c.units.map(u => ({ u }));
-  const out = P.stops.map(x => (x[0] === '+' ? { soon: { id: x.slice(1), name: MIS_SOON[x.slice(1)][0], sub: MIS_SOON[x.slice(1)][1] } } : { u: c.units.find(u => u.id === x) })).filter(x => x.soon || x.u);
+  const out = P.stops/* IT78 */.filter(x=>x[0]!=='+')/* /IT78 */.map(x => (x[0] === '+' ? { soon: { id: x.slice(1), name: MIS_SOON[x.slice(1)][0], sub: MIS_SOON[x.slice(1)][1] } } : { u: c.units.find(u => u.id === x) })).filter(x => x.soon || x.u);
   const more = misGet().more || []; c.units.forEach(u => { if (more.includes(u.id) && !P.stops.includes(u.id)) out.push({ u }); });
   return out;
 }

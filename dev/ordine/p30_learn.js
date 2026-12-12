@@ -91,7 +91,8 @@ function HomeScreen({ nav }) {
           <//>
         </div>
       </div>
-      <div class="o-home-news"><${NewsTicker} nav=${nav}/></div>
+      <!-- IT78 --><${StudioHome} nav=${nav}/>
+      <!-- /IT78 --><div class="o-home-news"><${NewsTicker} nav=${nav}/></div>
       ${unit && html`<${Row} icon=${PathIco(D_TABS.home, 22)} title="Lezioni e verifiche" sub=${unit.name} chev=${true} onClick=${open}/>`}
       <${NewsHomeRow} nav=${nav}/>
     </div></div><//>
@@ -374,7 +375,7 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
       <div style="margin-top:12px">${(() => { const parts = st.fig ? String(st.text).split(/\n*\[fig\]\n*/) : [st.text]; return html`<${React.Fragment}><${Rich} text=${parts[0]}/>${st.fig && html`<${Fig} key=${'f' + i} fig=${st.fig}/>`}${parts[1] && html`<${Rich} text=${parts[1]}/>`}<//>`; })()}</div>
       ${i === firstTermPage && html`<p class="o-s" style="margin-top:14px">Le parole sottolineate si possono toccare: ti dicono che cosa vogliono dire.</p>`}
       ${st.widget === 'compound' && html`<${CompoundWidget}/>`}
-      ${st.deep && html`<${Deep} key=${'d' + i} d=${st.deep}/>`}
+      <!-- IT78 -->${l.breve && i===2 && html`<${Prova78} key=${l.key} id=${l.key.slice(7)}/>`}<!-- /IT78 -->${st.deep && html`<${Deep} key=${'d' + i} d=${st.deep}/>`}
       ${st.note && html`<div class="o-note" style="margin-top:18px"><${Rich} text=${'In breve: ' + st.note} cls="sm" style=${{ fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 'inherit' }}/></div>`}
     </div>`;
     foot = html`<${Btn} cls="lg" onClick=${next}>Ho capito<//>`;

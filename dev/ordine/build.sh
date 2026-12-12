@@ -10,7 +10,7 @@ python3 -B "$D/azioni_src.py"   # controlla le lezioni di "Azioni" (con i conti 
 if [ -f "$D/../mappa/app.py" ] && [ -f "$D/../MAPPA.md" ]; then python3 -B "$D/../mappa/app.py"; fi
 python3 -B "$D/../en/mappa_en.py"   # la mappa in inglese (dev/en/mappa_en.txt → mappa_en.json): dice se manca una traduzione
 { cat "$D/p00_base.js"; printf '\n// Lezioni di "Basi della finanza" (generate da dev/ordine/basi_src.py)\nconst BASI_UNITS = '; cat "$D/basi.json"; printf ';\n// Lezioni di "Azioni" (generate da dev/ordine/azioni_src.py)\nconst AZIONI_UNITS = '; cat "$D/azioni.json"; printf ';\n// La mappa: materie, corsi e domande dei capitoli (dev/ordine/mappa.json)\nconst MAPPA = '; cat "$D/mappa.json"; printf ';\n'
-  cat "$D/p10_data.js" "$D/p20_ui.js" "$D/p30_learn.js" "$D/p35_steps.js" "$D/p37_news.js" "$D/p40_train.js" "$D/p44_motore.js" "$D/p45_serie.js" "$D/p47_arena.js" "$D/p50_more.js" "$D/p55_live.js" "$D/p60_start.js" "$D/p90_app.js"; } > "$OUT"
+  cat "$D/p10_data.js" "$D/p20_ui.js" "$D/p30_learn.js" "$D/p35_steps.js" "$D/p37_news.js" "$D/p40_train.js" "$D/p44_motore.js" "$D/p45_serie.js" "$D/p47_arena.js" "$D/p50_more.js" "$D/p55_live.js" "$D/p60_start.js" "$D/p90_app.js" "$D/p78_studio.js"; } > "$OUT"
 T="$(mktemp -d)"; cp "$OUT" "$T/ordine.mjs"; node --check "$T/ordine.mjs" && echo "ordine.js ok, $(wc -c < "$OUT") byte"; rm -rf "$T"
 # la versione inglese: stesso codice, frasi tradotte. Se nel codice italiano ci sono frasi nuove senza traduzione lo dice qui (e resta in italiano lì).
 E="$D/../en"
