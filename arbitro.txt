@@ -1,0 +1,21 @@
+
+added 39 packages in 3s
+
+ ⛅️ wrangler 4.155.0
+────────────────────
+[custom build] Running: node prepara-sito.mjs
+[custom build] sito pronto: 39 file, 3.7 MB
+[custom build] 
+Your Worker has access to the following bindings:
+Binding                                                       Resource                  Mode
+env.STANZE (Stanza)                                           Durable Object            local
+env.ORIGINI ("https://stefanocoran6-dotcom.github.i...")      Environment Variable      local
+
+⎔ Starting local server...
+[wrangler:info] ✨ Parsed 3 valid header rules.
+[wrangler:info] Ready on http://localhost:8787
+[wrangler:info] GET / 200 OK (15ms)
+arbitro: 200
+[wrangler:info] GET / 200 OK (3ms)
+[wrangler:info] GET /notizie.json 200 OK (478ms)
+[wrangler:info] GET /stanza 101 Switching Protocols (288ms)

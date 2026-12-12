@@ -1,0 +1,19 @@
+08:04:01 iPhone: iPhone 17, iOS 26.2
+08:08:03 app aperta: app.finlearn.ios
+08:08:15 copione partito · Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+08:08:15 app messa in italiano
+08:08:16 copione partito · Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+08:08:16 info {"origine":"capacitor://localhost","sicura":true,"share":"function","shareFile":true,"appunti":true,"cripto":true,"schermo":"402x874","margini":"62px / 34px","caratteri":false,"capacitor":true}
+08:08:16 ok  gira dentro l'app (Capacitor)
+08:08:16 ok  le pagine escono dall'app: capacitor://localhost
+08:08:21 foto 1-benvenuto.png
+08:08:29 foto 2-lezione.png
+08:08:32 ok  notizie chieste al sito: http://127.0.0.1:8787/notizie.json
+08:08:35 foto 3-home.png
+08:08:39 ok  sfida creata con l'arbitro: NCK8F2
+08:08:40 ok  il link dell'invito porta al sito: http://127.0.0.1:8787/#sfida=NCK8F2
+08:08:43 foto 4-sfida.png
+08:08:48 foto 5-impostazioni.png
+08:08:55 foto 6-salvataggio.png
+08:08:57 foto 9-ultima.png
+08:08:57 FINE: TUTTO BENE

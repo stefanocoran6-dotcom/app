@@ -1,0 +1,11 @@
+
+added 183 packages in 4s
+www pronta (prova): 85 file, 5.2 MB · sito: http://127.0.0.1:8787
+✔ Copying web assets from www to ios/App/App/public in 18.75ms
+✔ Creating capacitor.config.json in ios/App/App in 888.92μs
+✔ copy ios in 33.36ms
+✔ Updating iOS plugins in 988.42μs
+[info] All Capacitor plugins have a Package.swift file and will be included in Package.swift
+[info] Writing Package.swift
+✔ update ios in 18.67ms
+[info] Sync finished in 0.066s

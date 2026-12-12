@@ -1,0 +1,15 @@
+
+RegisterExecutionPolicyException /Users/runner/work/app/app/app-ios/ios/App/build/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/app/app/app-ios/ios/App
+    builtin-RegisterExecutionPolicyException /Users/runner/work/app/app/app-ios/ios/App/build/Build/Products/Debug-iphonesimulator/App.app
+
+Validate /Users/runner/work/app/app/app-ios/ios/App/build/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/app/app/app-ios/ios/App
+    builtin-validationUtility /Users/runner/work/app/app/app-ios/ios/App/build/Build/Products/Debug-iphonesimulator/App.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/app/app/app-ios/ios/App/build/Build/Products/Debug-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/app/app/app-ios/ios/App
+    /usr/bin/touch -c /Users/runner/work/app/app/app-ios/ios/App/build/Build/Products/Debug-iphonesimulator/App.app
+
+** BUILD SUCCEEDED **
+

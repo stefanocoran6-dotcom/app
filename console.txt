@@ -1,0 +1,1 @@
+2026-12-12 08:08:04.592 App[8248:30444] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/2B2AB0C6-4DFA-4D1B-B93A-4C922F24AB2E/data/Containers/Data/Application/02358318-B93D-4FA4-974F-8685FEE705FD/Library/Cookies/app.finlearn.ios.binarycookies
