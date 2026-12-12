@@ -30,6 +30,11 @@ L'app e l'arbitro delle sfide escono dallo stesso indirizzo, da un solo Worker d
 - L'indirizzo non è scritto dentro l'app: tutto è relativo alla pagina, e l'arbitro si cerca allo stesso indirizzo. Per passare a un dominio nostro basta aggiungerlo al Worker su Cloudflare. `SFIDE_HOST` in `p55_live.js` serve solo a chi apre ancora la vecchia pagina su GitHub. Attenzione: i progressi stanno nel telefono, legati all'indirizzo. Cambiare indirizzo vuol dire farli portare a mano (vedi sotto), finché non ci sono gli account veri.
 - Trasloco da GitHub: l'app è nata su `…github.io/app`. Chi apre ancora quell'indirizzo vede un avviso (`useTrasloco` in `p90_app.js`) che fa scaricare i dati e apre il nuovo indirizzo; l'avviso compare solo se il nuovo indirizzo risponde davvero. Quando il repository diventa privato la vecchia pagina si spegne: a quel punto l'avviso e `…github.io` in `ORIGINI` (`sfide/wrangler.jsonc`) si possono togliere.
 
+## L'app per iPhone
+
+Cartella `app-ios/`: l'app del sito dentro un guscio Capacitor, con le pagine dentro l'app. Come si prepara, come si prova sul simulatore e cosa manca per l'App Store: `app-ios/LEGGIMI.md`.
+Nel codice `FL_NATIVA` e `FL_WEB` (`p00_base.js`) dicono se l'app gira dentro il guscio e qual è l'indirizzo del sito; sul sito non cambiano niente.
+
 ## I dati di chi usa l'app
 
 Non ci sono account: tutto resta sul telefono, nella memoria del browser (voci `finlearn_…` e `fl2_…`). Chi entra diventa un utente "ospite" di quel telefono (`mockAuth.signInAsGuest` in `app.js`). Gli account di prova di una volta (email e password, «Continua con Google» che non collegava niente) non si possono più creare: le schermate sono state tolte e le password rimaste sui telefoni si cancellano all'avvio. Gli account veri arriveranno insieme a un server.
