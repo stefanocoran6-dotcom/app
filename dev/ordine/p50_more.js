@@ -124,7 +124,7 @@ const COACH = {
   invest: ['Rally ti spiega gli strumenti con esempi in cifre: rendimenti, costi, tempo.', ['Che differenza c\'è tra un\'azione e un\'obbligazione?', 'Quanto pesano i costi di un fondo in vent\'anni?', 'Cosa vuol dire diversificare, con un esempio']],
   work: ['Rally ti aiuta a leggere un bilancio o una notizia di economia.', ['Come capisco se un\'azienda guadagna davvero?', 'Perché un\'azienda in utile può restare senza cassa?', 'Cosa cambia per un\'azienda se salgono i tassi?']]
 };
-function coachAsk() { const g = COACH[misGet().goal] ? misGet().goal : 'zero'; return { lead: COACH[g][0], ask: [...COACH[g][1], 'Fammi tre domande sulle ultime lezioni'] }; }
+function coachAsk() { /* IT78 */if(LANG==="it") return suggerimenti79();/* /IT78 */ const g = COACH[misGet().goal] ? misGet().goal : 'zero'; return { lead: COACH[g][0], ask: [...COACH[g][1], 'Fammi tre domande sulle ultime lezioni'] }; }
 function CoachScreen({ nav }) {
   const [hist, setHist] = useState(false), [pending, setPending] = useState(null);
   const chats = K.chats || [], active = chats.find(c => c.id === K.activeChatId);
@@ -154,7 +154,7 @@ function CoachScreen({ nav }) {
 
 // ---- profilo e album ----
 // le figurine dell'album: quelle del proprio percorso, più quelle già prese nelle altre unità dei propri percorsi
-const allStickers = () => { const album = K.albumLoad(), mine = new Set(misAll()); return misCourses().flatMap(c => c.lessons).filter(l => mine.has(l) || album[l.key]); };
+const allStickers = () => { /* IT78 */if(LANG==="it")return album79(K.albumLoad()).flatMap(g=>g.lessons);/* /IT78 */ const album = K.albumLoad(), mine = new Set(misAll()); return misCourses().flatMap(c => c.lessons).filter(l => mine.has(l) || album[l.key]); };
 function ProfiloScreen({ nav }) {
   useS2(); useTick();
   const album = K.albumLoad(), now = Date.now(), all = allStickers(), have = all.filter(l => album[l.key]);
@@ -173,9 +173,9 @@ function ProfiloScreen({ nav }) {
     </div></div>
     <div style="height:24px;flex:none"></div>
     <${Sheet}>
-      <${Stats3} items=${[[streakDays(), 'giorni di fila'], [fmtInt((K.stats && K.stats.xp) || 0), 'punti XP'], [(cur ? coursePct(cur) : 0) + '%', cur ? 'di ' + misName(cur) : 'del percorso']]}/>
+      <${Stats3} items=${[[streakDays(), 'giorni di fila'], [fmtInt((K.stats && K.stats.xp) || 0), 'punti XP'], [/* IT78 */LANG==='it' ? stato79(attiva79()).percent + '%' : /* /IT78 */(cur ? coursePct(cur) : 0) + '%', /* IT78 */LANG==='it' ? attiva79().title : /* /IT78 */(cur ? 'di ' + misName(cur) : 'del percorso')]]}/>
       <div style="height:2px;background:${SEP};margin:18px 0 0"></div>
-      <${Row} icon=${Ico(LayoutGrid, 22)} ibg=${AZ} title="La mappa" sub=${`Gradino ${mappa().gradini[gradinoQui()].nome} · capitoli fatti: ${mappa().caps.filter(capFatto).length} su ${mappa().caps.length}`} chev=${true} onClick=${() => nav.go('catalogo')}/>
+      <${Row} icon=${Ico(LayoutGrid, 22)} ibg=${AZ} title=${/* IT78 */LANG==='it' ? 'Esplora' : /* /IT78 */'La mappa'} sub=${/* IT78 */LANG==='it' ? mappa().caps.filter(capFatto).length+' di '+capitoli79(mappa().caps.length)+' completati' : /* /IT78 */`Gradino ${mappa().gradini[gradinoQui()].nome} · capitoli fatti: ${mappa().caps.filter(capFatto).length} su ${mappa().caps.length}`} chev=${true} onClick=${() => nav.go('catalogo')}/>
       <${Row} icon=${Ico(Crown, 22)} ibg=${GIALLO} title="FinLearn Pro" sub=${K.isPro ? 'Attivo' : 'Provalo gratis per 7 giorni'} chev=${true} onClick=${() => nav.go('pro')}/>
       <${Row} icon=${Ico(SlidersHorizontal, 22)} title="Impostazioni" sub="Il tuo percorso, la lingua e i tuoi dati" chev=${true} last=${true} onClick=${() => nav.go('impostazioni')}/>
     <//>
@@ -184,7 +184,7 @@ function ProfiloScreen({ nav }) {
 function AlbumScreen({ nav }) {
   useS2(); useTick();
   const album = K.albumLoad(), now = Date.now(), all = allStickers(), have = all.filter(l => album[l.key]).length;
-  const groups = misCourses().flatMap(c => c.units.filter(u => misUnits(c).includes(u) || unitLessons(u).some(l => album[l.key])).map(u => ({ id: u.id, name: u.name.replace('Management', 'Mgmt'), lessons: unitLessons(u) })));
+  const groups = /* IT78 */LANG==="it" ? album79(album) : /* /IT78 */misCourses().flatMap(c => c.units.filter(u => misUnits(c).includes(u) || unitLessons(u).some(l => album[l.key])).map(u => ({ id: u.id, name: u.name.replace('Management', 'Mgmt'), lessons: unitLessons(u) })));
   const firstWith = groups.find(g => g.lessons.some(l => album[l.key])) || groups[0];
   const [gid, setGid] = useState(firstWith.id);
   const g = groups.find(x => x.id === gid) || groups[0], due = dueLessons();
@@ -336,9 +336,9 @@ function SettingsScreen({ nav, sheet: sheet0 }) {
     <div class="o-pad" style="padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 14px))">
       <div style="margin-top:18px;padding:14px 16px 12px;border:2.5px solid ${INK};border-radius:24px;box-shadow:4px 4px 0 ${INK}">
         <h2 class="o-h2" style="margin-bottom:2px">Il tuo percorso</h2>
-        ${R('Obiettivo', P.goal, () => { setPick(m.goal); setSheet('obiettivo'); })}
+        ${R('Obiettivo', /* IT78 */attiva79().title || /* /IT78 */P.goal, () => { /* IT78 */if(LANG==='it')return nav.go('obiettivo79');/* /IT78 */ setPick(m.goal); setSheet('obiettivo'); })}
         ${R('Livello', nk ? 'So già qualcosa' : 'Parto da zero', () => setSheet('livello'))}
-        ${R('La mappa', 'Tutte le materie e i tuoi percorsi', () => nav.go('catalogo'))}
+        ${R(/* IT78 */LANG==='it' ? 'Esplora' : /* /IT78 */'La mappa', 'Tutte le materie e i tuoi percorsi', () => nav.go('catalogo'))}
         ${R('Minuti al giorno', `${set.goalMin} minuti`, () => setSheet('goal'), null, true)}
         <p style="margin-top:4px;padding:10px 14px;background:${T_GR};border-radius:14px;font-size:13px;line-height:18px;font-weight:600">Da qui dipende cosa trovi in Impara, Allenati, Sfide e AI Coach. Se cambi, i progressi restano.</p></div>
       ${H('Studio')}
@@ -499,7 +499,7 @@ function MateriaScreen({ nav, id, corso }) {
   // aggiunge il corso ai propri percorsi (se non c'è già) e apre il capitolo
   const open = u => { misAddCourse(c.id);/* IT78 */ if(u && !misUnits(c).includes(u)) misAddUnits([u.id]);/* /IT78 */ s2set(x => ({ cur: c.id, started: Array.from(new Set([...(x.started || []), c.id])) })); nav.replace('percorso', { course: c.id, unit: u ? u.id : null }); };
   const vai = P => (P.mat === m ? setCi(m.corsi.indexOf(P)) : nav.go('schedaMateria', { id: P.mat.sig, corso: P.code }));
-  const gg = m.corsi.map(x => M.gradini[x.g].nome), pill = !gg.length ? 'In arrivo' : gg.length === 1 ? `Gradino ${gg[0]}` : `Da ${gg[0]} a ${gg[gg.length - 1]}`;
+  const gg = m.corsi.map(x => /* IT78 */LIVELLI79[x.g] || /* /IT78 */M.gradini[x.g].nome), pill = !gg.length ? 'In arrivo' : gg.length === 1 ? /* IT78 */LANG==='it' ? gg[0] : /* /IT78 */`Gradino ${gg[0]}` : `Da ${gg[0]} a ${gg[gg.length - 1]}`;
   const pre = C ? C.pre.map(x => ({ P: M.corsi[x[0]], da: x[1], a: x[2] })).filter(x => x.P) : [];
   const parti = C ? C.caps.reduce((out, x) => { const t = out[out.length - 1]; if (t && t[0] === x.parte) t[1].push(x); else out.push([x.parte, [x]]); return out; }, []) : [];
   return html`<${Room} color=${m.color || AZ} tabs=${false} headH=${176}
@@ -508,9 +508,9 @@ function MateriaScreen({ nav, id, corso }) {
       <div class="o-col" style="align-items:flex-start;gap:12px;margin-top:22px;max-width:200px"><h1 class="o-h1m" style=${m.nome.length > 14 ? { fontSize: 26, lineHeight: '28px' } : m.nome.length > 9 ? { fontSize: 28, lineHeight: '32px' } : null}>${m.nome}</h1><${Pill}>${pill}<//></div>`}>
     <${Sheet} pad=${false} style=${{ paddingTop: 22 }}>
       <p class="o-body">${m.frase}</p>
-      ${m.corsi.length > 1 && html`<div class="o-rowf" role="group" aria-label="I corsi della materia" style="gap:8px;flex-wrap:wrap;margin-top:16px">${m.corsi.map((x, k) => html`<button key=${x.code} type="button" class=${'o-chip' + (ci === k ? ' on' : '')} aria-pressed=${ci === k ? 'true' : 'false'} onClick=${() => setCi(k)}>${x.num} · ${M.gradini[x.g].nome}</button>`)}</div>`}
+      ${m.corsi.length > 1 && html`<div class="o-rowf" role="group" aria-label="I corsi della materia" style="gap:8px;flex-wrap:wrap;margin-top:16px">${m.corsi.map((x, k) => html`<button key=${x.code} type="button" class=${'o-chip' + (ci === k ? ' on' : '')} aria-pressed=${ci === k ? 'true' : 'false'} onClick=${() => setCi(k)}>${x.num} · ${/* IT78 */LIVELLI79[x.g] || /* /IT78 */M.gradini[x.g].nome}</button>`)}</div>`}
       ${C ? html`<div key=${C.code}>
-        <p class="o-lab" style="margin-top:18px">${corsoNome(C)} · gradino ${M.gradini[C.g].nome}</p>
+        <p class="o-lab" style="margin-top:18px">${corsoNome(C)} · ${/* IT78 */LANG==='it'?'livello':/* /IT78 */'gradino'} ${/* IT78 */LIVELLI79[C.g] || /* /IT78 */M.gradini[C.g].nome}</p>
         <h2 class="o-h2" style="font-size:22px;line-height:26px;margin:2px 0 14px">${C.title}</h2>
         <${Stats3} items=${conta3(C.caps.length, pronti, fatti)}/>
         <div style="margin-top:16px;padding:12px 14px;background:${T_BG};border-radius:16px"><p class="o-body"><b style="font-weight:800">Alla fine</b> ${C.fine}</p></div>
@@ -532,10 +532,10 @@ function MateriaScreen({ nav, id, corso }) {
 }
 // Le 5 domande rifatte dalle Impostazioni: stessa regola della registrazione
 function LevelScreen({ nav }) {
-  const m = misGet(), pl = useMemo(() => placementFor(m.goal), []), n = pl.items.length, exam = pl.course.group === 'cert';
+  const m = misGet(), pl = useMemo(() => /* IT78 */LANG==='it' ? verifica79(attiva79()) : /* /IT78 */placementFor(m.goal), []), n = pl.items.length, exam = pl.course.group === 'cert';
   const [qi, setQi] = useState(0), [sel, setSel] = useState(null), [res, setRes] = useState([]), [known, setKnown] = useState(null);
   const answer = () => { const it = pl.items[qi], ok = sel === it.q.ans, r = [...res, ok]; recordAnswer(it.q, ok); setRes(r); setSel(null); if (qi < n - 1) setQi(qi + 1); else setKnown(placementKnown(pl, r)); };
-  const apply = k => { s2set(() => ({ mis: Object.assign({}, misGet(), { known: k, level: k.length ? 'some' : 'zero' }) })); nav.back(); };
+  const apply = k => { s2set(() => ({ mis: Object.assign({}, misGet(), { known: /* IT78 */LANG==='it' ? [...(m.known||[]).filter(id=>!pl.units.some(u=>u.id===id)),...k] : /* /IT78 */k, level: k.length ? 'some' : 'zero' }) })); nav.back(); };
   if (known) { const ok = res.filter(Boolean).length, nk = known.length, startU = pl.units[nk] || pl.course.units[0];
     const text = exam ? 'Per un esame non si salta niente. Le domande che hai sbagliato le ritrovi tra i punti deboli, in Allenati.'
       : nk ? `${nk === 1 ? 'La prima unità la sai già: Rally te la segna come fatta' : `Le prime ${NUM_IT[nk] || nk} unità le sai già: Rally te le segna come fatte`}. Restano aperte, le ripassi quando vuoi.` : 'Meglio partire dalla prima unità, così non resta nessun buco.';

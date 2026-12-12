@@ -49,7 +49,7 @@ function AllenatiScreen({ nav }) {
     rally=${html`<${Rally} pose="allena" alt="Rally con la fascia in fronte" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
     head=${html`<div style="margin-top:-2px"><${AllenaSwitch} on="allenati" nav=${nav}/></div>
       <div class="o-col" style="align-items:flex-start;gap:14px;margin-top:10px;max-width:210px"><h1 class="o-h1">Allenati</h1><${Pill}>${streak > 0 ? `${plural(streak, 'giorno', 'giorni')} di fila` : 'Comincia oggi'}<//></div>`}>
-    <div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:14px">
+    <!-- IT78 --><${Sheet} pad=${false}><${Allenamento79} nav=${nav}/><div class="moreTrain79"><!-- /IT78 --><div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:14px">
       ${due.length > 0 ? html`<div style="display:flex;gap:10px;justify-content:center">${due.slice(0, 3).map(l => html`<${Sticker} key=${l.key} l=${l} state="sbiadisce" w=${96}/>`)}</div>
           <div class="o-col" style="gap:4px">${big(due.length === 1 ? 'Una figurina sta sbiadendo' : `${due.length} figurine stanno sbiadendo`)}<div class="o-body o-mut">${due.length === 1 ? 'La ravvivi' : 'Le ravvivi'} in circa ${plural(mins, 'minuto', 'minuti')}.</div></div>
           <${Btn} bg=${MENTA} onClick=${() => nav.go('pratica', { mode: 'ravviva' })}>${due.length === 1 ? 'Ravviva la figurina' : 'Ravviva le figurine'}<//>`
@@ -62,7 +62,7 @@ function AllenatiScreen({ nav }) {
           <div style="text-align:center;margin-top:-10px"><button type="button" class="o-link" onClick=${() => nav.tab('home')}>Vai alle lezioni</button></div>`}
     </div></div>
     <div style="height:24px;flex:none"></div>
-    <${Sheet}>
+    <!-- IT78 --></div><//><!-- /IT78 --><${Sheet}>
       <h2 class="o-h2" style="margin-bottom:4px">Ripassa</h2>
       <${Row} icon=${Ico(RotateCcw, 22)} title="Rifai i tuoi errori" sub=${err === 0 ? 'Nessun errore in sospeso' : err === 1 ? 'Una domanda da sistemare' : `${err} domande da sistemare`} tag=${err > 0 ? err : null} chev=${true}
         onClick=${() => (err > 0 ? nav.go('pratica', { mode: 'a_errori' }) : nav.toast('Niente da rifare: quando sbagli una domanda delle lezioni la ritrovi qui.'))}/>
@@ -243,7 +243,7 @@ function buildPractice(mode, sectionId) {
   if (mode === 'ravviva') return dueLessons().slice(0, 12).map(l => { const qs = lessonQuestions(l); return qs.length ? { q: qs[0], l } : { l, recap: true }; });
   if (mode === 'weak') { const sec = all.map(l => l.section).find(s => s.id === sectionId); const st = K.qStatsLoad(); const qs = allQuestions(sec ? sec.lessons : []);
     return sh(qs).sort((a, b) => ((st[a.key] && st[a.key].last === 0) ? 0 : 1) - ((st[b.key] && st[b.key].last === 0) ? 0 : 1)).slice(0, 8).map(q => ({ q, l: q.lesson })); }
-  const started = startedCourses(); const pool = (started.length ? started : misCourses()).flatMap(misLessons);   // solo le lezioni del proprio percorso
+  const started = startedCourses(); const pool = /* IT78 */LANG==='it' ? stato79(attiva79()).lessons : /* /IT78 */(started.length ? started : misCourses()).flatMap(misLessons);   // solo le lezioni del proprio percorso
   const done = pool.filter(l => isHad(l.key)); const src = allQuestions(done).length >= 5 ? done : pool;
   return sh(allQuestions(src)).slice(0, 10).map(q => ({ q, l: q.lesson }));
 }

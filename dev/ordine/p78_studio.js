@@ -12,9 +12,18 @@ function corsiStudio() {
       const key = id + '-' + (i + 1);
       const ans = Array.from(key + title).reduce((a,b) => a + b.charCodeAt(0),0) % 2;
       const ex = [{type:'mcq',q,options:ans ? [wrong,right] : [right,wrong],ans,exp}];
+      if(key==='studio-Nu1-1'){
+        ex[0]={type:'mcq',q:'Nora può ricevere 100 € oggi oppure 105 € fra un anno. Può far crescere i suoi soldi del 5% in un anno, senza rischi né spese. Quale offerta vale di più?',
+          options:['100 € oggi','105 € fra un anno','Si equivalgono'],ans:2,exp:'Il 5% di 100 € è 5 €. Investendo oggi, fra un anno Nora ha 105 €, proprio quanto riceverebbe aspettando.',
+          note:['Ricevere prima dà tempo per investire, ma qui i 5 € in più compensano esattamente quel tempo.','Stai confrontando due importi in date diverse. Porta prima entrambi alla stessa data.',null]};
+      }
       const flow = [{type:'ex',i:0},
         {type:'page', t:'Ora decidi tu', x:decision, deep:{t:'Rileggi il caso', x:q+'\n\n'+exp}},
         {type:'page', t:title, x:answer}];
+      if(key==='studio-Nu1-1'){
+        flow[1]={type:'page',t:'Valgono uguale!',x:ex[0].exp,deep:{t:'Per andare a fondo',x:exp}};
+        flow[2].x=decision+'\\n\\n'+answer;
+      }
       const l = {key, title, sym:m.s, minutes:2, ex, flow, breve:true, note:exp};
       return {id:key+'-u',num:i+1,name,pre:[],sections:[{id:key+'-s',name:title,lab:null,lessons:[l]}]};
     });
@@ -46,24 +55,6 @@ function apri78(nav,x,l){
   if (l) nav.go('lezione',{key:l.key});
   else nav.go('percorso',{course:c.id,unit:x.u.id});
 }
-function prosegui78(nav,route){
-  const x = route.caps.find(t=>!capFatto(t)) || route.caps[0];
-  const ls = unitLessons(x.u);
-  apri78(nav,x,ls.find(l=>!isHad(l.key))||ls[0]);
-}
-function StudioHome({nav}){
-  const s = useS2(), routes = rotte78(), pin = routes.find(r=>r.title===s.rotta78);
-  
-  const r = pin || suggerimento78(), n = r.caps.filter(capFatto).length;
-  return html`<div class="fl78 home78">
-    <button class="path78" onClick=${()=>nav.go('catalogo',{route:r.id})}>
-      <span class="icon78" style=${{background:pin?MENTA:GIALLO}}>${Ico(Compass,23)}</span>
-      <span class="o-grow"><small>${pin?'Il mio percorso':'Percorso consigliato'}</small><strong>${r.title}</strong>
-      ${pin && html`<small>${n} di ${r.caps.length} capitoli</small>`}</span>${Ico(ChevronRight,20)}
-    </button>
-    <button class="more78" onClick=${()=>nav.go('catalogo',{view:0})}>Tutti i percorsi ${Ico(LayoutGrid,16)}</button>
-  </div>`;
-}
 const pulisci78 = s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 let indice78;
 function cerca78(q){
@@ -73,78 +64,9 @@ function cerca78(q){
     const topics=pulisci78(TEMI78[x.corso.code]?.[x.n-1]||'');
     return {x,l,head,body,topics};
   }));
-  const words=pulisci78(q).split(' ').filter(Boolean);
+  const words=pulisci78(q).replace('costo medio ponderato del capitale','wacc').split(' ').filter(Boolean);
   return words.length?indice78.filter(e=>words.every(w=>e.head.includes(w)||e.body.includes(w)||e.topics.includes(w))).map(e=>({...e,programma:words.some(w=>!e.head.includes(w)&&!e.body.includes(w))})).sort((a,b)=>Number(a.programma)-Number(b.programma)||words.reduce((v,w)=>v+Number(b.head.includes(w))-Number(a.head.includes(w)),0)):[];
 }
-
-function MappaStudio({nav,view=0,route=null}){
-  const s=useS2(), M=mappa(), routes=rotte78(), r=routes[route];
-  const [tab,setTab]=useState(view), [q,setQ]=useState(''), [limit,setLimit]=useState(24);
-  const hits=useMemo(()=>q.trim()?cerca78(q):[],[q]);
-  const pin = routes.find(t=>t.title===s.rotta78);
-  const jump = t=>nav.go('catalogo',{route:t.id});
-  const go = c=>nav.go('schedaMateria',{id:c.mat.sig,corso:c.code});
-  const count = xs=>xs.filter(capFatto).length;
-  const meter = xs=>html`<span class="meter78"><i style=${{width:(100*count(xs)/xs.length)+'%'}}></i></span>`;
-  const group = (title,things,rows)=>html`<section class="section78" key=${title}>
-    <h2 class="o-h2">${title}</h2><div class="grid78">${things.map(rows)}</div></section>`;
-  const item = (key,icon,bg,title,sub,action,caps)=>html`<button type="button" class="tile78" key=${key} onClick=${action}>
-    <span class="icon78" style=${{background:bg}}>${icon}</span>
-    <span class="o-grow"><strong>${title}</strong><small>${sub}</small>${caps?.length>0 && count(caps)>0 && meter(caps)}</span>${Ico(ChevronRight,18,3)}
-    </button>`;
-  const routeRow=t=>item(t.id,t===pin?Ico(Star,21):Ico([Sprout,TrendingUp,FileText,Wallet,Coins,BarChart3,Shield,Briefcase,PieChart,TrendingUp,Percent,GraduationCap,LayoutGrid,Shield][t.id]),
-    [MENTA,AZ,GIALLO,PESCA,LILLA][t.id%5],t.title,t.goal+' · '+t.caps.length+' capitoli',()=>jump(t),t.caps);
-  const top = r ? r.title : 'La mappa';
-  const n = r ? count(r.caps) : count(M.caps);
-  const total = r ? r.caps.length : M.caps.length;
-  const here = r && r.caps.find(t=>!capFatto(t));
-  const hero = pin || suggerimento78();
-  const navs=['Percorsi','Materie','Ordine'];
-  return html`<${Room} tabs=${false} color=${r?MENTA:AZ} headH=${150}
-    rally=${html`<${Rally} pose="saluta" alt="" w=${162} style="position:absolute;right:-10px;bottom:-24px"/>`}
-    head=${html`<div class="fl78"><div class="o-rowf" style="gap:12px"><${IBtn} d=${D_BACK} onClick=${nav.back} label="Indietro"/>
-    <span class="o-lab">${r?'Percorso':M.mat.length+' materie · '+Object.keys(M.corsi).length+' corsi'}</span></div>
-    <div class="title78"><h1 style=${{fontSize:top.length>22?24:top.length>12?28:36}}>${top}</h1>
-    <small>${n} di ${total} capitoli completati</small></div></div>`}>
-    <${Sheet} pad=${false}><div class="fl78 map78">
-    ${r ? html`<p class="o-body">${r.goal}</p>${meter(r.caps)}
-      <div class="act78"><${Btn} cls="lg" bg=${MENTA} onClick=${()=>prosegui78(nav,r)}>${Ico(Play,18)} ${!here?'Ricomincia per ripassare':n?'Riprendi':'Inizia ora'}<//>
-      <button class="save78" aria-pressed=${pin===r} onClick=${()=>s2set({rotta78:pin===r?null:r.title})}>${Ico(pin===r?Check:Star,19)} ${pin===r?'Rimuovi dalla home':'Fissa in home'}</button></div>
-      ${here && html`<p class="o-s">Prossima tappa · ${here.q}</p>`}
-      <section class="section78"><h2 class="o-h2">Le tappe</h2>
-      ${r.caps.map((x,i)=>html`<div class="step78" key=${i}>
-        ${(i===0||x.corso!==r.caps[i-1].corso)&&html`<button class="subject78" onClick=${()=>go(x.corso)}>${x.corso.mat.nome} · ${x.corso.title} ${Ico(ChevronRight,15)} </button>`}
-        ${item(i,capFatto(x)?Ico(Check,20):i+1,capFatto(x)?MENTA:x===here?GIALLO:'#fff',x.q,capFatto(x)?'Completato':x.corso.app.id.startsWith('studio-')?'Caso breve · 2 min':plural(unitLessons(x.u).length,'lezione','lezioni'),()=>apri78(nav,x))}</div>`)}
-      </section>` : html`
-      <div class="tabs78" role="group" aria-label="Esplora la mappa">${navs.map((t,i)=>html`<button type="button" key=${i} aria-pressed=${tab===i && !q.trim()} onClick=${()=>{setQ('');setTab(i)}}>${t}</button>`)}</div>
-      <label class="find78"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
-        <input type="search" aria-label="Cerca nel programma" placeholder="Cerca mutuo, ETF, bilancio…" value=${q} onInput=${e=>{setQ(e.target.value);setLimit(24)}}/></label>
-      ${q.trim()?html`<p class="o-s" role="status">${hits.length?plural(hits.length,'risultato','risultati'):'Nessun risultato. Prova con una parola più breve.'}</p>
-        <div class="grid78">${hits.slice(0,limit).map(({x,l,programma})=>item(l.key,x.corso.mat.sig,x.corso.mat.color,programma?x.q:l.title,programma?'Nel programma · '+x.corso.mat.nome:x.corso.mat.nome+' · '+x.q,()=>apri78(nav,x,programma?null:l)))}</div>
-        ${hits.length>limit&&html`<button class="o-link" onClick=${()=>setLimit(limit+24)}>Mostra altri risultati</button>`}`:
-        tab===0?html`<button type="button" class="hero78" onClick=${()=>jump(hero)}>
-          <span class="eyebrow78">${pin?'Il mio percorso':hero.id===0?'Da dove iniziare':'Percorso consigliato'}</span>
-          <strong>${hero.title}</strong><small>${hero.goal}</small>
-          <span class="hint78">${count(hero.caps)} / ${hero.caps.length} capitoli ${Ico(ChevronRight,20,3)}</span>${meter(hero.caps)}
-        </button>
-        <button type="button" class="tile78" style="margin-top:16px;background:#fff2ba" onClick=${()=>nav.go('laboratori78')}>
-          <span class="icon78" style=${{background:GIALLO}}>${Ico(SlidersHorizontal,20)}</span>
-          <span class="o-grow"><strong>${Object.keys(LAB78).length} simulatori</strong><small>Prova con i tuoi numeri</small></span>${Ico(ChevronRight,18,3)}
-        </button>
-        ${group('Per tutti',routes.slice(0,7).filter(t=>t!==hero),routeRow)}
-        ${group('Per lo studio e il lavoro',routes.slice(7).filter(t=>t!==hero),routeRow)}
-        <p class="note78">Ogni lezione che completi vale anche negli altri percorsi in cui compare.</p>`:
-        tab===1?html`${M.cats.map(cat=>group(cat.nome,cat.mat,m=>{
-          const caps=m.corsi.flatMap(c=>c.caps);
-          return item(m.sig,Ico(cat.ico),m.color,m.nome,caps.length?plural(m.corsi.length,'corso','corsi')+' · '+caps.length+' capitoli':'In progettazione',()=>nav.go('schedaMateria',{id:m.sig}),caps);
-        }))}`:
-        html`<p class="o-s">Segui i quattro gradini per studiare tutto nell’ordine consigliato.</p>
-         ${M.gradini.map((g,i)=>group((i+1)+' · '+g.nome,ORDINE78[i].map(k=>M.corsi[k]).filter(Boolean),(c,j)=>item(c.code,j+1,c.mat.color,c.title,c.mat.nome+' · '+c.caps.length+' capitoli',()=>go(c),c.caps)))}`}
-    `}
-    </div><//><//>`;
-}
-SCREENS.catalogo = props=>html`<${MappaStudio} ...${props}/>`;
-
 
 function suggerimento78(){
   const cur=currentCourse(), routes=rotte78();
@@ -499,6 +421,10 @@ const LAB78 = {
   'As3-9':['Fondi propri ammissibili','milioni di €',75,225,135,'Copertura con SCR di 125 milioni','%',f=>100*f/125]
 };
 function Prova78({id}) {
+  if(id==="As2-3")return html`<${Riserva79}/>`;
+  return html`<${ProvaStandard79} id=${id}/>`;
+}
+function ProvaStandard79({id}){
   const lab=LAB78[id], source=FONTI78[id];
   const [v,setV]=useState(lab?.[4]||0);
   return html`<div class="fl78">
@@ -814,5 +740,508 @@ const CASI78 = {
   ],
 };
 const PERCORSI78 = [["Da zero", "Capire i propri soldi senza conoscenze iniziali.", "BB−", "Ba1 Ba2"], ["Il mio primo investimento", "Partire dai risparmi e scegliere gli strumenti.", "verso BBB−", "Ba1.1 Ba2.1-2 Fo1.1-7 Ob1.1-4 Az1.1 Po1.4-6 Ba2.3-4 Az1.6 IT1.1"], ["Capire le notizie", "Collegare spread, PIL e tassi alle proprie scelte.", "BB+", "Ba2.7-8 Ec1.1-5 Ob1.5-6 Ca1.1 Ca1.3 Az1.8 Ec1.8-9"], ["Casa e mutuo", "Valutare l’acquisto di una casa e confrontare mutui.", "B+", "Ba1.5-6 Nu1.1-2 Ec1.4 Ob1.6 Al1.1 IT1.4"], ["La mia pensione", "Stimare il reddito futuro e prepararsi per tempo.", "BB+", "Ba2.5 Ba2.3 Nu1.2 Fo1.1-6 Po1.4-6 Sa1.2-3 IT1.3"], ["Difendersi dall’inflazione", "Capire quanto si perde in potere d’acquisto.", "BB", "Ba1.1 Ec1.3-4 Ob1.4 Ob1.7 Al1.1-2 Az1.2 Po1.5"], ["Cripto senza fumo", "Capire gli strumenti e i rischi prima di scegliere.", "BB", "Ba1.7 Ba2.2 Ba2.4 Al1.6 De1.2 Az1.9 Po1.5"], ["Finanza per il lavoro", "Leggere i numeri che si discutono in riunione.", "BBB", "Ba2.6 Bi1.1-4 Fi1.1-4 Az1.2 Az1.5 Ec1.6-7 Ca1.1 Ca1.5"], ["La mia azienda", "Decidere come finanziare e far crescere un’impresa.", "BBB", "Ba2.6 Fi1.4 Fi1.1-3 Bi1.1-4 Az2.11 Al1.4 Fi2.2"], ["Analista di azioni", "Valutare un’impresa partendo dai conti.", "A", "Nu1.1-3 Az1 Bi1 Az2 Bi2.5-6 Fi2.1"], ["Analista di obbligazioni e credito", "Misurare rendimento e rischio di chi presta denaro.", "A", "Nu1.1-4 Ob1 Bi1.1-4 Bi1.8 Ob2 De1.4 De1.7"], ["Pronto per il colloquio", "Allenarsi sulle domande tecniche di finanza.", "BBB+", "Bi1.1-4 Az1.5 Az2.3 Az2.6-8 Fi1.1-3 Fi2.2 Ob1.2-4 De1.3 De1.6"], ["Gestore di portafoglio", "Dare obiettivi e regole alla gestione di un patrimonio.", "AA+", "Po1 Mi1 Ec2 Po2 Az3 Ob3 De3 Mi2 Sa1"], ["Dalla polizza al calcolo attuariale", "Stimare premi e riserve e mettere alla prova la solvibilità di una compagnia.", "", "As1 Nu1.1-2 Nu1.4-8 Bi1.1-4 Ob1.1-4 As2 Po1.1 Mi1.1-2 Mi2.2-3 As3"]];
+PERCORSI78.push(
+  ['Organizzare le spese','Costruire un budget e gestire le spese di ogni mese.','','Ba1.2-5'],
+  ['Proteggermi dagli imprevisti','Capire quali rischi assicurare e riconoscere le truffe.','','Ba1.7 As1'],
+  ['Finanza d’impresa','Valutare gli investimenti, il capitale e le operazioni straordinarie.','','Ba2.6 Nu1.1-2 Bi1.1-4 Fi1 Az2.3 Fi2'],
+  ['Gestione del rischio','Misurare le perdite e costruire un piano di controllo.','','Nu1.3-7 Po1 Mi1 De1 Mi2'],
+  ['Finanza quantitativa','Dai calcoli di base alle simulazioni e ai modelli statistici.','','Nu1 Nu2']
+);
 const ORDINE78 = [["Ba1"], ["Ba2", "Nu1", "Az1", "Fo1", "Ob1", "Po1", "Bi1", "Ec1", "De1", "Al1", "Ca1", "Fi1", "As1", "IT1"], ["Nu2", "Bi2", "Az2", "Fi2", "Ob2", "De2", "Fo2", "Al2", "Ec2", "Ca2", "Mi1", "As2"], ["Po2", "Az3", "Ob3", "De3", "Mi2", "Sa1", "As3"]];
+import { Home as Home79Icon, Factory as Factory79, Activity as Activity79, Sigma as Sigma79, MessageSquare as Message79, Globe as Globe79, BookOpen as Book79, Landmark as Landmark79, Hourglass as Hourglass79, ListOrdered as List79, ArrowRight as Arrow79, Search as Search79 } from 'lucide-react';
+// FinLearn 79 · un solo percorso attivo. Gli identificativi delle lezioni restano quelli della 78.
+const LIVELLI79 = ['Fondamentale','Intermedio','Avanzato','Professionale'];
+const COLORI79 = [MENTA,AZ,PESCA,LILLA];
+const AREE79 = {
+  basi:['Fondamenta','Soldi, risparmio e numeri'],
+  mercati:['Mercati e investimenti','Azioni, ETF, obbligazioni e altro'],
+  aziende:['Aziende','Bilancio e finanza d’impresa'],
+  portafoglio:['Portafoglio e rischio','Strategie, risultati e clienti'],
+  economia:['Economia e regole','Economia, cambi e assicurazioni']
+};
+const OBIETTIVI79 = [
+  ['Parto da zero',Sprout,MENTA,0],
+  ['Gestire i miei soldi',Wallet,AZ,[
+    ['Organizzare le spese',Coins,MENTA,14,'Entrate, budget e risparmi'],
+    ['Casa e mutuo',Home79Icon,PESCA,3,'Affitto, acquisto e rate'],
+    ['Preparare la pensione',CalendarDays,LILLA,4,'Contributi, TFR e previdenza'],
+    ['Proteggermi dagli imprevisti',Shield,GIALLO,15,'Assicurazioni e truffe'],
+    ['Capire le notizie',FileText,AZ,2,'Prezzi, tassi ed economia'],
+    ['Difendermi dall’inflazione',Scale,ROSA,5,'Prezzi e potere d’acquisto']
+  ]],
+  ['Iniziare a investire',TrendingUp,PESCA,[
+    ['Il mio primo investimento',Sprout,MENTA,1,'Dai risparmi ai primi acquisti'],
+    ['Fondi ed ETF',PieChart,AZ,'Fo1','Scegliere e combinare i fondi'],
+    ['Azioni',TrendingUp,PESCA,'Az1','Dall’idea all’acquisto'],
+    ['Obbligazioni',FileText,LILLA,'Ob1','Capire prezzo, rendimento e rischio'],
+    ['Cripto senza fumo',Coins,GIALLO,6,'Strumenti, rischi e truffe']
+  ]],
+  ['Capire le aziende',Factory79,GIALLO,[
+    ['Finanza per il lavoro',Briefcase,MENTA,7,'Capire i numeri in riunione'],
+    ['La mia azienda',Factory79,PESCA,8,'Prendere decisioni con i numeri'],
+    ['Leggere un bilancio',Book79,AZ,'Bi1','Utili, cassa, debiti e margini'],
+    ['Finanza d’impresa',Coins,LILLA,16,'Investimenti e finanziamenti']
+  ]],
+  ['Studiare o lavorare in finanza',GraduationCap,LILLA,[
+    ['Analisi finanziaria',BarChart3,PESCA,9,'Azioni e valutazione delle aziende'],
+    ['Obbligazioni e credito',FileText,AZ,10],
+    ['Finanza d’impresa',Briefcase,MENTA,16],
+    ['Gestione di portafoglio',PieChart,AZ,12],
+    ['Gestione del rischio',Activity79,ROSA,17],
+    ['Finanza quantitativa',Sigma79,LILLA,18],
+    ['Assicurazioni e attuariato',Shield,GIALLO,13],
+    ['Preparazione al colloquio',Message79,MENTA,11]
+  ]],
+  ['Imparare tutto',Globe79,ROSA,'all']
+];
+let elenco79;
+function rotte79(){
+  if(elenco79) return elenco79;
+  const M=mappa(), all=ORDINE78.flat().map(k=>M.corsi[k]).filter(Boolean);
+  const singoli=all.map(c=>({id:c.code,title:c.title,goal:c.mat.nome,caps:c.caps,course:c}));
+  elenco79=[...rotte78(),...singoli,{id:'all',title:'Imparare tutto',goal:'I corsi in ordine, dai primi risparmi alla gestione professionale.',caps:all.flatMap(c=>c.caps)}];
+  return elenco79;
+}
+function rotta79(id){return rotte79().find(r=>r.id===id)||rotte79()[0]}
+function attiva79(){
+  const s=s2get(), pin=rotte79().find(r=>r.title===s.rotta78);
+  if(pin) return pin;
+  const cur=currentCourse(), last=lessonByKey(s.seen?.[cur?.id]);
+  const start=suggerimento78();
+  if(last&&!start.caps.some(x=>x.u===last.unit)){
+    return rotte79().find(r=>r.course&&r.caps.some(x=>x.u===last.unit))||start;
+  }
+  return start;
+}
+function stato79(r){
+  const lessons=r.caps.flatMap(x=>unitLessons(x.u)), total=lessons.length, done=hadCount(lessons);
+  const s=s2get(), last=s.seen?.[s.cur], resume=s.focus79?.[r.title];
+  const pending=lessons.filter(l=>!isHad(l.key));
+  const next=pending.find(l=>l.key===resume)||pending.find(l=>l.key===last)||pending[0];
+  const after=pending[pending.indexOf(next)+1]||pending.find(l=>l!==next);
+  const active=next&&r.caps.find(x=>x.u===next.unit);
+  return {lessons,total,done,next,after,active,percent:total?Math.round(done*100/total):0};
+}
+function titolo79(r){return r.id===13?'Dalla polizza al calcolo attuariale':r.title}
+function memorizza79(l){
+  const r=attiva79();
+  if(r.caps.some(x=>x.u===l.unit)) s2set(s=>({focus79:{...s.focus79,[r.title]:l.key}}));
+}
+function fissa79(nav,r,open=false){
+  const {next,active}=stato79(r);
+  const mis=misGet(), course=next?.course||r.caps[0].corso.app;
+  const goal=[1,5,6,'Az1','Ob1','Fo1'].includes(r.id)?'invest':(typeof r.id==='number'&&(r.id>=7&&r.id<=13||r.id>=16))||r.course?.mat.cat==='aziende'?'work':'zero';
+  const keep=BASI.units.filter(u=>unitLessons(u).some(l=>isHad(l.key))||r.caps.some(x=>x.u===u));
+  const add=course===BASI?mis.add||[]:Array.from(new Set([...(mis.add||[]),course.id]));
+  s2set({rotta78:r.title,cur:course.id,mis:{...mis,goal,add,more:Array.from(new Set([...(mis.more||[]),...keep.map(u=>u.id)]))}});
+  nav.tab('home');
+  if(open&&next) apri78(nav,active,next);
+}
+const capitoli79=n=>plural(n,'capitolo','capitoli');
+const lezioni79=n=>plural(n,'lezione','lezioni');
+const esito79=x=>{
+  const lessons=unitLessons(x.u), n=hadCount(lessons);
+  return n===lessons.length?(doneCount(lessons)===n?'Completato':'Già acquisito'):n?n+' di '+lezioni79(lessons.length):lessons[0]?.breve?'Caso breve · 2 min':lezioni79(lessons.length);
+};
+function openLesson79(nav,l){
+  const x=mappa().caps.find(x=>x.u===l.unit);
+  if(x) apri78(nav,x,l);
+}
+function Meter79({done,total}){
+  return html`<div class="meter79" role="progressbar" aria-label="Lezioni completate" aria-valuenow=${done} aria-valuemax=${total}>
+    <span style=${{width:(done/Math.max(1,total)*100)+'%',borderRight:done&&done<total?'2px solid':0}}></span></div>`;
+}
+function Item79({icon,color=AZ,title,sub,click,card=false,selected,detail,small=false}){
+  return html`<button type="button" class=${'item79'+(card?' card79':'')+(selected?' chosen79':'')+(small?' small79':'')}
+    onClick=${click} disabled=${!click} aria-pressed=${selected}>
+    ${icon&&html`<span class="icon79" style=${{background:color}}>${typeof icon==='number'?icon:Ico(icon,21)}</span>`}
+    <span class="grow79"><strong>${title}</strong>${sub&&html`<small>${sub}</small>`}</span>
+    ${detail|| (selected?html`<span class="tick79">${Ico(Check,16,3)}</span>`:click&&Ico(ChevronRight,18,2.7))}
+  </button>`;
+}
+function Page79({nav,title,back,children,color=AZ,pose='indica',pill,foot,tabs=false,wide=false,tag}){
+  return html`<div class=${'o-scr page79'+(wide?' wide79':'')} style=${{background:color}}>
+    <div class="o-scroll"><div class="o-col wrap79">
+      <header class="o-top head79">
+        <div class="pair79"><${IBtn} d=${D_BACK} label="Indietro" onClick=${back||nav.back}/>${tag&&html`<b>${tag}</b>`}</div>
+        <h1 class=${title.length>23?'long79':''}>${title}</h1>
+        ${pill&&html`<${Pill}>${pill}<//>`}
+        <${Rally} pose=${pose} w=${184}/>
+      </header>
+      <section class="o-sheet body79">${children}${tabs&&html`<div class="o-tabpad"></div>`}</section>
+    </div></div>
+    ${foot&&html`<div class="o-foot foot79">${foot}</div>`}
+    ${tabs&&html`<div class="nav79"><${TabBar} tab="home" go=${nav.tab}/></div>`}
+  </div>`;
+}
+function Oggi79({nav}){
+  const g=giornoStato(), played=g.r.length>=GIORNO_N;
+  const review=()=>dueLessons().length?nav.go('pratica',{mode:'ravviva'}):erroriDaRifare().length?nav.go('pratica',{mode:'a_errori'}):nav.go('pratica',{mode:'mix'});
+  return html`<div><h2>Oggi</h2><div class="o-home-actions">
+    <${Btn} cls="sm" bg=${MENTA} onClick=${review}>${Ico(History,18)} Ripasso<//>
+    <${Btn} cls="sm" bg=${PESCA} onClick=${()=>played?nav.tab('sfide'):nav.go('pratica',{mode:'a_giorno'})}>
+    ${PathIco(D_TABS.sfide,18)}${played?'Sfida · '+g.r.filter(Boolean).length+'/'+GIORNO_N:'Sfida del giorno'}<//>
+  </div></div>`;
+}
+
+function Stages79({nav,r,compact=false}){
+  const {active,next}=stato79(r), index=r.caps.indexOf(active);
+  const a=compact?Math.max(0,Math.min(index-2,r.caps.length-8)):0;
+  const list=compact?r.caps.slice(a,a+8):r.caps;
+  return html`<div class="stages79">
+    ${list.map((x,j)=>{
+      const ls=unitLessons(x.u), ready=capFatto(x), current=x===active, single=ls.length===1;
+      const label=current?next.title:single?ls[0].title:x.q;
+      const sub=current?(s2get().seen?.[next.course.id]===next.key||r.caps.some(capFatto)?'Riprendi':'Inizia')+' · '+next.minutes+' min':
+        ready?(doneCount(ls)===ls.length?lezioni79(ls.length)+(single?' completata':' completate'):'Già acquisito'):single?null:esito79(x);
+      return html`<div class="step79" key=${x.u.id}>
+        <button type="button" class=${'item79'+(current?' card79 chosen79':'')} onClick=${()=>apri78(nav,x,current?next:single?ls[0]:null)}>
+          <span class="dot79" style=${{background:ready?MENTA:current?AZ:'#fff'}}>${ready?Ico(Check,18,3):j+a+1}</span>
+          <span class="grow79"><strong>${label}</strong>${sub&&html`<small>${sub}</small>`}</span>
+          ${current?Ico(Play,19):!ready&&single?html`<small>${ls[0].minutes} min</small>`:Ico(ChevronRight,17)}
+        </button>
+      </div>`;
+    })}
+  </div>`;
+}
+function Home79({nav}){
+  const state=useS2();useTick();
+  const r=attiva79(), {lessons,total,done,next,after,active}=stato79(r);
+  const name=userName(), streak=streakDays(), xp=K.stats?.xp||0;
+  const last=lessonByKey(state.seen?.[state.cur]);
+  const start=!done&&!last&&r.id===0;
+  const path=()=>nav.go('tappe79',{rid:r.id});
+  const go=()=>openLesson79(nav,next||lessons[0]);
+  const today=next||lessons[0];
+  const outside=last&&!isHad(last.key)&&!lessons.includes(last);
+  const chapters=r.caps.length;
+  return html`<div class="o-scr page79 wide79" style=${{background:AZ}}>
+    <div class="o-scroll"><div class="o-col wrap79">
+      <header class="o-top hello79">
+        <${Rally} pose="saluta" alt="Rally saluta"/>
+        <div class="stats79"><${StatPill} streak=${streak} xp=${xp}/></div>
+        <h1 class=${name.length>9?'long79':''}>Ciao${name?html`<span>,<br/>${name}!</span>`:'!'}</h1>
+        <${Pill}>${streak>1?streak+' giorni di fila':'Giorno 1'}<//>
+      </header>
+      <section class="o-sheet body79">
+        <div class="columns79">
+          <div class="main79">
+            <div class="between79"><span class="muted79">Il mio percorso</span>
+             <button class="o-link pair79" onClick=${()=>nav.go('catalogo')}>${Ico(Compass,19)} Esplora</button>
+            </div>
+            <div class="between79 title79">
+              <button class="pair79" onClick=${path}>${titolo79(r)} ${Ico(ChevronDown,21)}</button>
+              <small>${done} di ${lezioni79(total)}</small>
+            </div>
+            <${Meter79} done=${done} total=${total}/>
+            ${!next&&html`<h2 class="gap79">Percorso completato!</h2><button class="o-link" onClick=${()=>nav.go('obiettivo79')}>Scegli un altro obiettivo</button>`}
+            <div class=${start?'':'mobile79'}>
+              ${start&&html`<h2 class="gap79">Inizia da qui</h2>`}
+              <button type="button" class="item79 card79 chosen79 focus79" onClick=${go}>
+                <span class="icon79" style=${{background:AZ}}>${Ico(start?Coins:Hourglass79,23)}</span>
+                <span class="grow79"><strong>${today.title}</strong><small>${next?start?'Prima lezione':done||last===next?'Riprendi':'Inizia':'Ripassa'} · ${today.minutes} min</small></span>
+                ${Ico(Play,19)}
+              </button>
+              ${after&&html`<${Item79} small=${true} icon=${CalendarDays} color="#fff" title=${after.title} sub=${'A seguire · '+after.minutes+' min'} click=${()=>openLesson79(nav,after)}/>`}
+            </div>
+            ${!start&&html`<div class="tablet79"><${Stages79} nav=${nav} r=${r} compact=${true}/></div>`}
+            ${start&&html`<h2 class="gap79">Le tue tappe</h2>${['Ba1','Ba2'].map((k,i)=>{
+              const c=mappa().corsi[k];
+              return html`<${Item79} key=${k} icon=${i?TrendingUp:Wallet} color=${i?PESCA:MENTA} title=${c.title}
+               sub=${capitoli79(c.caps.length)+' · '+lezioni79(c.caps.flatMap(x=>unitLessons(x.u)).length)} click=${()=>nav.go('corso79',{code:k})}/>`;
+            })}`}
+            <button type="button" class="all79 pair79" onClick=${path}>${Ico(List79,19)} <strong class="grow79">Tutte le tappe</strong><small>${capitoli79(chapters)}</small>${Ico(ChevronRight,17)}</button>
+          </div>
+          <div class="extras79">
+            <${Oggi79} nav=${nav}/>
+            <div class="o-home-news"><${NewsTicker} nav=${nav}/></div>
+            ${outside&&html`<${Item79} icon=${History} color=${LILLA} title=${last.title} sub="Riprendi fuori dal percorso" click=${()=>openLesson79(nav,last)}/>`}
+            <${Item79} icon=${Book79} color="#fff" title="Lezioni e verifiche" sub=${(active||r.caps[0]).q} click=${()=>apri78(nav,active||r.caps[0])}/>
+            <${NewsHomeRow} nav=${nav}/>
+            <${Item79} icon=${Compass} color=${GIALLO} title="Cambia obiettivo" sub="Conservi i tuoi progressi." click=${()=>nav.go('obiettivo79')}/>
+          </div>
+        </div><div class="o-tabpad"></div>
+      </section>
+    </div></div><div class="nav79"><${TabBar} tab="home" go=${nav.tab}/></div>
+  </div>`;
+}
+function Scelta79({nav,back,onChoose,initial}){
+  const [a,setA]=useState(initial?.a??0), [b,setB]=useState(initial?.b??0), [sub,setSub]=useState(false);
+  const first=OBIETTIVI79[a], list=sub?first[3]:OBIETTIVI79, id=sub?list[b][3]:first[3];
+  const next=()=>{
+    if(Array.isArray(id)){setSub(true);return}
+    if(onChoose)onChoose({id,a,b});
+    else nav.go('tappe79',{rid:id,preview:true});
+  };
+  return html`<${Page79} key=${sub?'detail':'goal'} nav=${nav} back=${sub?()=>setSub(false):back||nav.back}
+    title=${sub?first[0]:'Cosa vuoi imparare?'} pose=${!sub?'saluta':a===4?'insegna':'pensa'}
+    tag=${sub?'':'Il tuo obiettivo'} color=${sub?first[2]:AZ}
+    foot=${html`<${Btn} cls="lg" bg=${sub?first[2]:AZ} onClick=${next}>${Ico(sub?Compass:Arrow79,21)} ${sub&&!onChoose?'Vedi il percorso':'Continua'}<//>`}>
+    <h2>${!sub?'Scegli da dove partire.':a===4?'Cosa vuoi approfondire?':'Cosa ti serve adesso?'}</h2>
+    ${!sub&&html`<p class="muted79">Puoi cambiare idea in qualsiasi momento.</p>`}
+    <div class="choices79">${list.map(([title,icon,color,,desc],i)=>html`<${Item79} key=${title} card=${true} small=${!desc} selected=${i===(sub?b:a)}
+      icon=${icon} color=${color} title=${title} sub=${desc} click=${()=>{if(sub)setB(i);else{setA(i);setB(0)}}}/>`)}</div>
+    ${sub&&html`<p class="muted79 center79">Le lezioni già fatte restano tue.</p>`}
+  <//>`;
+}
+function Gruppi79({r,nav}){
+  const groups=r.id===13?[
+    ['Come funziona una polizza',Shield,GIALLO,9],['Statistica e probabilità',Sigma79,AZ,7],
+    ['Bilanci e obbligazioni',Book79,MENTA,8],['Dentro una compagnia',Landmark79,LILLA,9],
+    ['Portafoglio e rischio',PieChart,PESCA,5],['Solvibilità e capitale',Scale,ROSA,9]
+  ]:LIVELLI79.map((t,i)=>[t,i+1,COLORI79[i],r.caps.filter(x=>x.corso.g===i).length]);
+  let start=0;
+  return html`<div class="group79">${groups.map(([t,ico,bg,size],i)=>{
+    const from=start;start+=size;
+    const sub=r.id===13?capitoli79(size):plural(ORDINE78[i].length,'corso','corsi')+' · '+capitoli79(size);
+    return html`<${Item79} key=${t} icon=${ico} title=${t} color=${bg} small=${true} sub=${sub}
+      click=${()=>nav.go('gruppo79',{rid:r.id,from,size,i,title:t,color:bg})}/>`;
+  })}</div>`;
+}
+function Gruppo79({nav,rid,from,size,i,title,color}){
+  useS2();
+  const caps=rotta79(rid).caps.slice(from,from+size);
+  return html`<${Page79} nav=${nav} title=${title} color=${color} pill=${capitoli79(caps.length)}>
+    ${rid==='all'?ORDINE78[i].map(code=>html`<${CourseRow79} key=${code} nav=${nav} course=${mappa().corsi[code]}/>`):
+      caps.map(x=>html`<${Item79} key=${x.u.id} title=${x.q} sub=${x.corso.mat.nome+' · '+esito79(x)} click=${()=>apri78(nav,x)}/>`)}
+  <//>`;
+}
+function Tappe79({nav,rid,preview=false,full=false}){
+  useS2();
+  const r=rotta79(rid), {lessons,total,done,percent,next}=stato79(r), active=attiva79(), changing=preview&&active!==r;
+  const groups=!full&&(rid===13||rid==='all'), credit=changing&&done>0&&!full&&!groups;
+  const go=()=>{if(preview)fissa79(nav,r,true);else openLesson79(nav,next||lessons[0])};
+  const activate=()=>fissa79(nav,r);
+  const more=()=>nav.go('tappe79',{rid,full:true,preview});
+  const exact=done*3===total*2;
+  const c=credit?MENTA:rid===13?LILLA:rid==='all'?ROSA:AZ;
+  const recognised=r.caps.filter(x=>unitLessons(x.u).some(l=>isHad(l.key)));
+  const title=credit?(exact?'Hai già fatto due terzi!':done===total?'Hai già finito!':percent<=1||percent>=99?'Sei già avanti!':'Hai già fatto il '+percent+'%!'):titolo79(r);
+  const caption=next?(changing?(done?'Continua da qui':'Inizia il percorso'):'Riprendi'):(changing?'Scegli questo percorso':'Ripassa');
+  return html`<${Page79} nav=${nav} title=${title} pose=${credit?'festa-grad':rid===13?'insegna':'indica'}
+    pill=${!credit&&(!changing?'Il mio percorso':capitoli79(r.caps.length))} tag=${credit?titolo79(r):null} color=${c}
+    foot=${preview&&html`<${Btn} cls="lg" bg=${c} onClick=${go}>${Ico(Play,20)} ${caption}<//>
+      <button class="o-link" onClick=${activate}>Usa come percorso in home</button>`} tabs=${!preview}>
+    <div class="between79 stageInfo79"><h2>${done} di ${lezioni79(total)}</h2>
+      ${preview?html`<strong>${percent}%</strong>`:html`<button class="o-link" onClick=${()=>nav.go('obiettivo79')}>Cambia obiettivo</button>`}
+    </div>
+    <${Meter79} done=${done} total=${total}/>
+    ${credit?html`<p class="copy79">${done===1?'Una lezione già acquisita vale':done+' lezioni già acquisite valgono'} anche per «${titolo79(r)}». Conservi tutti i tuoi progressi.</p>
+      ${recognised.slice(0,4).map(x=>html`<${Item79} key=${x.u.id} icon=${Check} color=${MENTA} title=${x.q} sub=${capFatto(x)?lezioni79(unitLessons(x.u).length)+' · '+esito79(x):esito79(x)} click=${()=>apri78(nav,x)}/>`)}
+      ${next&&html`<div class="notice79"><strong>${total-done===1?'Ti resta una lezione':'Ti restano '+lezioni79(total-done)}</strong><p>Si riparte da «${next.title}».</p></div>`}
+      <button class="o-link" onClick=${more}>Vedi tutte le tappe</button>`:
+      html`${(groups||preview)&&html`<p class="copy79">${r.goal}</p>`}
+      ${groups?html`<${Gruppi79} r=${r} nav=${nav}/>
+        ${rid===13&&html`<button class="o-link pair79" onClick=${()=>nav.go('sim79',{id:'As2-3'})}>${Ico(SlidersHorizontal,18)} Prova il simulatore delle riserve</button>`}
+        <button class="o-link" onClick=${more}>Vedi tutte le tappe</button>`:html`<${Stages79} r=${r} nav=${nav}/>`}`}
+  <//>`;
+}
+
+function Materie79({nav,cat}){
+  return html`<section class="cluster79">
+    <button class="pair79 category79" style=${{background:cat.color}} onClick=${()=>nav.go('area79',{id:cat.id})}>
+      ${Ico(cat.ico,20)}<strong class="grow79">${AREE79[cat.id][0]}</strong>${Ico(ChevronRight,17)}
+    </button>
+    ${cat.mat.map(m=>{
+      const caps=m.corsi.flatMap(c=>c.caps);
+      const click=m.corsi.length===1?()=>nav.go('corso79',{code:m.corsi[0].code}):()=>nav.go('area79',{id:cat.id,sig:m.sig});
+      return html`<${Item79} key=${m.sig} small=${true} title=${m.nome} click=${caps.length?click:null}
+       sub=${!caps.length?'In progettazione':plural(m.corsi.length,'corso','corsi')+' · '+capitoli79(caps.length)}/>`;
+    })}
+  </section>`;
+}
+function Esplora79({nav}){
+  useS2();
+  const M=mappa(), [q,setQ]=useState(''), [limit,setLimit]=useState(12);
+  const hits=useMemo(()=>cerca78(q),[q]), show=hits.slice(0,limit);
+  const count=M.mat.length+' materie · '+Object.keys(M.corsi).length+' corsi';
+  const change=html`<${Item79} icon=${Compass} color=${GIALLO} title="Cambia obiettivo" sub="Conservi i tuoi progressi." card=${true} click=${()=>nav.go('obiettivo79')}/>`;
+  return html`<${Page79} nav=${nav} title="Esplora" wide=${true} tabs=${true} pill=${count}>
+    <div class="search79 pair79">${Ico(Search79,21)}
+      <input type="search" aria-label="Cerca nel programma" placeholder="Cerca mutuo, ETF, WACC…" value=${q} onChange=${e=>{setQ(e.target.value);setLimit(12)}}/>
+      ${q&&html`<button aria-label="Cancella ricerca" onClick=${()=>setQ('')}>${Ico(X,20)}</button>`}
+    </div>
+    ${q.trim()?html`<div class="between79"><h2>${pulisci78(q)==='wacc'?'Costo medio ponderato del capitale':'Risultati'}</h2><small role="status">${plural(hits.length,'risultato','risultati')}</small></div>
+      ${!hits.length&&html`<p class="copy79">Prova un’altra parola, per esempio «mutuo», «ETF» o «riserve».</p>`}
+      ${[false,true].map(program=>{
+        const list=show.filter(hit=>hit.programma===program);
+        return list.length?html`<section key=${program?'topics':'lessons'}><h3 class="gap79">${program?'Nel programma':'Nelle lezioni'}</h3>
+         ${list.map(({x,l})=>html`<${Item79} key=${l.key} icon=${CAT_STILE[x.corso.mat.cat][1]} color=${x.corso.mat.color}
+           title=${program?x.q:l.title} sub=${x.corso.mat.nome+' · '+(program?x.corso.title:(l.breve?'Caso breve · ':'')+l.minutes+' min')}
+           click=${()=>apri78(nav,x,program?null:l)}/>`)}
+        </section>`:null;
+      })}
+      ${hits.length>limit&&html`<button class="o-link" onClick=${()=>setLimit(n=>n+20)}>Mostra altri risultati</button>`}
+    `:html`<div class="between79"><h2>Tutte le materie</h2><small>${capitoli79(M.caps.length)}</small></div>
+      <div class="mobile79">
+        ${M.cats.map(cat=>html`<${Item79} key=${cat.id} icon=${cat.ico} title=${AREE79[cat.id][0]} color=${cat.color} sub=${AREE79[cat.id][1]} click=${()=>nav.go('area79',{id:cat.id})}/>`)}
+        <div class="gap79">${change}</div>
+      </div>
+      <div class="tablet79 directory79">
+        ${[M.cats.slice(0,3),M.cats.slice(3)].map((cats,k)=>html`<div key=${k}>${cats.map(c=>html`<${Materie79} key=${c.id} nav=${nav} cat=${c}/>`)}${k===1&&change}</div>`)}
+      </div>`}
+  <//>`;
+}
+function CourseRow79({course:c,nav}){
+  const n=c.caps.filter(capFatto).length;
+  return html`<${Item79} small=${true} title=${c.title}
+   sub=${LIVELLI79[c.g]+' · '+(n?n+' di ':'')+capitoli79(c.caps.length)}
+   click=${()=>nav.go('corso79',{code:c.code})}/>`;
+}
+function Area79({nav,id,sig}){
+  useS2();
+  const cat=mappa().cats.find(c=>c.id===id), mats=cat.mat.filter(m=>!sig||m.sig===sig);
+  const cs=mats.flatMap(m=>m.corsi), size=cs.flatMap(c=>c.caps).length;
+  return html`<${Page79} nav=${nav} color=${cat.color} title=${sig?mats[0].nome:AREE79[id][0]} tag="Esplora"
+    pill=${plural(cs.length,'corso','corsi')+' · '+capitoli79(size)} tabs=${true}>
+    ${mats.map(m=>html`<section key=${m.sig} class="subject79">
+      <h2 class="pair79">${Ico(cat.ico,20)} ${m.nome}</h2>
+      ${!m.corsi.length&&html`<p class="muted79">In progettazione</p>`}
+      ${m.corsi.map(c=>html`<${CourseRow79} key=${c.code} course=${c} nav=${nav}/>`)}
+    </section>`)}
+  <//>`;
+}
+function Corso79({nav,code}){
+  useS2();
+  const c=mappa().corsi[code], r=rotta79(code), {done,total,active}=stato79(r);
+  return html`<${Page79} nav=${nav} title=${c.title} tag=${c.mat.nome} color=${c.mat.color} pill=${LIVELLI79[c.g]} tabs=${true}>
+    <div class="between79"><h2>${capitoli79(c.caps.length)}</h2><small>${done} di ${lezioni79(total)}</small></div>
+    <${Meter79} done=${done} total=${total}/>
+    <div class="course79">
+      ${c.caps.map((x,j)=>html`<section key=${x.n}>
+        ${x.parte&&x.parte!==c.caps[j-1]?.parte&&html`<h3 class="gap79">${x.parte}</h3>`}
+        <${Item79} small=${true} icon=${capFatto(x)?Check:x.n} color=${capFatto(x)?MENTA:x===active?AZ:'#fff'} title=${x.q}
+         sub=${esito79(x)+(LAB78[c.code+'-'+x.n]?' · Simulatore':'')} click=${()=>apri78(nav,x)}/>
+      </section>`)}
+    </div>
+    <button class="o-link" onClick=${()=>nav.go('tappe79',{rid:code,preview:true})}>Segui questo corso in home</button>
+    <button class="o-link" onClick=${()=>nav.go('schedaMateria',{id:c.mat.sig,corso:code})}>Obiettivi e prerequisiti</button>
+  <//>`;
+}
+function Riserva79(){
+  const [v,setV]=useState(150), euro=n=>n.toLocaleString('it-IT',{maximumFractionDigits:2})+' €';
+  const ris=LAB78['As2-3'][7](v), tot=v+ris;
+  return html`<div class="reserve79"><h2>Quanto accantoni?</h2>
+    <p class="copy79">Per ogni 100 € pagati nel primo anno, la compagnia stima di pagarne 130 in tutto. Quanto deve ancora versare?</p>
+    <label class="slide79"><span class="between79"><b>Pagato nel primo anno</b><strong>${euro(v)}</strong></span>
+      <input type="range" min="50" max="300" step="1" value=${v} onInput=${e=>setV(Number(e.target.value))} aria-label="Pagato nel primo anno" aria-valuetext=${euro(v)}/>
+      <span class="between79"><small>50 €</small><small>300 €</small></span></label>
+    <div class="between79"><h3>Costo totale stimato</h3><strong>${euro(tot)}</strong></div>
+    <div class="split79"><b style=${{width:v/tot*100+'%'}}>${euro(v)}</b><b>${euro(ris)}</b></div>
+    <div class="between79"><small>Già pagati</small><small>Riserva</small></div>
+    <div class="between79 result79"><b>Riserva stimata</b><output aria-live="polite">${euro(tot)} − ${euro(v)} = ${euro(ris)}</output></div>
+    <${Btn} cls="lg" bg=${LILLA} onClick=${()=>setV(v===150?200:150)}>${Ico(SlidersHorizontal,18)} Prova con ${v===150?'200':'150'} €<//>
+  </div>`;
+}
+function laboratorio79(id){
+  const [k,n]=id.split('-'),x=mappa().corsi[k].caps[n-1], l=unitLessons(x.u)[0];
+  return {x,l,id};
+}
+function Sim79({nav,id}){
+  const {x,l}=laboratorio79(id);
+  return html`<${Page79} nav=${nav} title=${l.title} pose="insegna" color=${id==='As2-3'?LILLA:x.corso.mat.color}>
+    <${Prova78} id=${id}/>
+    <button class="o-link" onClick=${()=>apri78(nav,x,l)}>Apri il caso completo</button>
+  <//>`;
+}
+function Allenamento79({nav}){
+  useS2();
+  const r=attiva79(), labs=Object.keys(LAB78).map(laboratorio79), ine=lab=>r.caps.includes(lab.x);
+  const first=labs.find(z=>ine(z)&&!capFatto(z.x))||labs.find(ine);
+  const item=({x,l,id},card)=>html`<${Item79} key=${id} icon=${CAT_STILE[x.corso.mat.cat][1]} color=${x.corso.mat.color}
+     title=${l.title} sub=${card?'Per il tuo percorso · '+r.title:x.corso.mat.nome}
+     click=${()=>nav.go('sim79',{id})} card=${card}/>`;
+  return html`<section class="train79">
+    <${Oggi79} nav=${nav}/>
+    <div class="between79 gap79"><h2>Prova con i numeri</h2><small>${labs.length} laboratori</small></div>
+    ${first&&item(first,true)}
+    <h3 class="gap79">${first?'Altri laboratori':'Laboratori'}</h3>
+    ${labs.filter(z=>z!==first).sort((a,b)=>Number(ine(b))-Number(ine(a))).slice(0,3).map(z=>item(z,false))}
+    <button class="o-link" onClick=${()=>nav.go('laboratori78')}>Tutti i laboratori</button>
+  </section>`;
+}
+Object.assign(SCREENS,{
+  catalogo:p=>html`<${Esplora79} ...${p}/>`,
+  obiettivo79:p=>html`<${Scelta79} ...${p}/>`,
+  tappe79:p=>html`<${Tappe79} ...${p}/>`,
+  area79:p=>html`<${Area79} ...${p}/>`,
+  corso79:p=>html`<${Corso79} ...${p}/>`,
+  gruppo79:p=>html`<${Gruppo79} ...${p}/>`,
+  sim79:p=>html`<${Sim79} ...${p}/>`
+});
+
+function verifica79(r){
+  const units=r.caps.slice(0,5).map(x=>x.u), items=[];
+  for(const u of units){
+    const q=K.flShuffle(allQuestions(unitLessons(u)))[0];
+    if(q)items.push({q,u});
+  }
+  // Se il percorso è corto, completa la verifica senza ripetere una domanda.
+  for(const q of K.flShuffle(allQuestions(units.flatMap(unitLessons)))){
+    if(items.length>=5)break;
+    if(!items.some(it=>it.q.key===q.key))items.push({q,u:q.lesson.unit});
+  }
+  return {course:r.caps[0].corso.app,units,items};
+}
+function Pronta79({r,onBack,create,err,busy}){
+  const {next,done,total}=stato79(r);
+  return html`<${Page79} back=${onBack} title=${r.title} tag="Il tuo percorso" color=${MENTA} pose="festa-grad"
+   foot=${html`<${Btn} cls="lg" bg=${MENTA} disabled=${busy} onClick=${create}>${busy?'Un attimo…':'Vai alla mia home'}<//>`}>
+    <h2>${capitoli79(r.caps.length)} · ${lezioni79(total)}</h2>
+    <p class="copy79">${r.goal}</p>
+    ${done>0&&html`<p class="muted79">${lezioni79(done)} già acquisite</p>`}
+    ${next&&html`<div class="notice79"><strong>Inizia da qui</strong><p>${next.title} · ${next.minutes} min</p></div>`}
+    <h3 class="gap79">Le prime tappe</h3>
+    ${r.caps.slice(0,4).map((x,i)=>html`<${Item79} key=${x.u.id} icon=${capFatto(x)?Check:i+1} color=${capFatto(x)?MENTA:AZ} title=${x.q} sub=${esito79(x)}/>`)}
+    ${err&&html`<p role="alert">${err}</p>`}
+  <//>`;
+}
+function Esempio79({id}){
+  const bike=id==='basi-1-1';
+  return html`<div class="notice79">
+    <strong>${bike?'Confrontare i prezzi':'Lo stesso valore'}</strong>
+    <div class="between79 gap79"><b>${bike?'300 €':'100 €'}</b><span>${bike?'+30 €':'+5%'}</span>${Ico(Arrow79,23)}<b>${bike?'330 €':'105 €'}</b></div>
+    <p>${bike?'Stessa bici, due negozi. Prima ancora di pagare sai che nel secondo spenderesti 30 € in più. Hai già usato l’euro come unità di conto.':'E se il tasso fosse il 3%? I 100 € diventerebbero 103 €. Aspettando, Nora avrebbe 2 € in più.'}</p>
+  </div>`;
+}
+function Intro79({onDone}){
+  const [picked,setPicked]=useState(null), [solved,setSolved]=useState(false);
+  const answers=['A pagare la bici','A confrontare i due prezzi','A conservare i risparmi'];
+  const notes=['Non hai ancora pagato nessuno. La moneta serve da mezzo di scambio quando compri.','Hai confrontato le offerte prima ancora di tirare fuori il portafoglio.','Conservare il valore serve a spendere più avanti. Qui stai confrontando due prezzi oggi.'];
+  return html`<div class="o-pad intro79">
+    <div class="question79"><div><${Pill} bg=${solved?MENTA:GIALLO}>${solved?'I due negozi':'Prima di leggere'}<//>
+    <h1>${solved?'Hai già usato i soldi!':'Una bici, un prezzo.'}</h1></div><${Rally} pose=${solved?'indica':'pensa'} w=${155}/></div>
+    ${solved?html`<p>${notes[picked]}</p><${Esempio79} id="basi-1-1"/>`:
+    html`<p>Una bici costa 300 € in un negozio e 330 € in un altro. Non l’hai ancora comprata. A cosa ti sono già serviti i soldi?</p>
+      <div class="choices79">${answers.map((answer,i)=>html`<button key=${answer} type="button" class=${'o-opt'+(i===picked?' sel':'')} aria-pressed=${i===picked} onClick=${()=>setPicked(i)}>
+        <span class="dot79">${i===picked?Ico(Check,18):i+1}</span> ${answer}</button>`)}</div>`}
+    <${Btn} cls="lg" bg=${solved?AZ:MENTA} disabled=${picked==null} onClick=${solved?onDone:()=>setSolved(true)}>${solved?'Continua':'Controlla'}<//>
+  </div>`;
+}
+function Domanda79({id,question,sel,onSel,locked}){
+  const costo=id==='studio-Fi1-3';
+  return html`<div class="o-pad intro79">
+    <div class="question79"><div><${Pill} bg=${GIALLO}>Prima di leggere<//>
+      <h1>${costo?'Quanto costa il capitale?':'Cosa scegli?'}</h1></div>
+      <${Rally} pose="pensa" w=${152}/></div>
+    ${costo?html`<p>Velonda finanzia un nuovo stabilimento. I pesi sono quelli di mercato.</p>
+      <table class="wacc79"><thead><tr><th>Fonte</th><th>Peso</th><th>Costo</th></tr></thead><tbody>
+      <tr><td>Capitale proprio</td><td>60%</td><td>10%</td></tr>
+      <tr><td>Debito</td><td>40%</td><td>5%</td></tr></tbody></table>
+      <p>Con un’aliquota del 25% e interessi interamente deducibili, qual è il costo medio ponderato del capitale?</p>`:html`<p>${question.q}</p>`}
+    <${Options} q=${question} sel=${sel} onSel=${onSel} locked=${locked}/>
+  </div>`;
+}
+
+function album79(album){
+  const active=attiva79().caps.map(x=>x.u);
+  const extra=mappa().caps.map(x=>x.u).filter(u=>!active.includes(u)&&unitLessons(u).some(l=>album[l.key]));
+  return [...active,...extra].map(u=>({id:u.id,name:u.name,lessons:unitLessons(u)}));
+}
+function suggerimenti79(){
+  const r=attiva79(), next=stato79(r).next;
+  return {lead:'Stai seguendo «'+r.title+'». Chiedi a Rally un esempio o mettiti alla prova.',
+    ask:[next?'Spiegami «'+next.title+'» con un esempio':'Ripassiamo «'+r.title+'» insieme',
+    'Quali errori si fanno più spesso in «'+r.title+'»?', 'Fammi tre domande su «'+r.title+'»']};
+}
 /* /IT78 */

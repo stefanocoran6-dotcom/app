@@ -43,6 +43,8 @@ function HomeLessons({ nav, unit, active, begun, open }) {
 }
 
 function HomeScreen({ nav }) {
+  /* IT78 */if (LANG === "it") return html`<${Home79} nav=${nav}/>`;/* /IT78 */
+
   const state = useS2(); useTick();
   const [dateOpen, setDateOpen] = useState(false), [addOpen, setAddOpen] = useState(false);
   const [picker, setPicker] = useState(null), [picked, setPicked] = useState(null);
@@ -91,8 +93,7 @@ function HomeScreen({ nav }) {
           <//>
         </div>
       </div>
-      <!-- IT78 --><${StudioHome} nav=${nav}/>
-      <!-- /IT78 --><div class="o-home-news"><${NewsTicker} nav=${nav}/></div>
+      <div class="o-home-news"><${NewsTicker} nav=${nav}/></div>
       ${unit && html`<${Row} icon=${PathIco(D_TABS.home, 22)} title="Lezioni e verifiche" sub=${unit.name} chev=${true} onClick=${open}/>`}
       <${NewsHomeRow} nav=${nav}/>
     </div></div><//>
@@ -312,13 +313,14 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
   const l = lessonByKey(lessonKey);
   const steps = useMemo(() => lessonSteps(l), [lessonKey]);
   const [i, setI] = useState(() => clamp(at | 0, 0, Math.max(0, steps.length - 1))), [sel, setSel] = useState(null), [fb, setFb] = useState(null), [res, setRes] = useState({}), [tab, setTab] = useState('case');
+  /* IT78 */const [intro79,setIntro79]=useState(l?.key==="basi-1-1"&&!at&&!isDone(l.key));/* /IT78 */
   const [matched, setMatched] = useState(false), [done, setDone] = useState(null), [left, setLeft] = useState(null);
   const scrollRef = useRef(null), wrapRef = useRef(null);
   // parole da toccare: solo nelle lezioni di base, e si spengono quando esci dalla lezione
   termStore.on = !!l && l.kind !== 'los';
   useEffect(() => () => { termStore.on = false; termOpen(null); }, []);
   const firstTermPage = useMemo(() => (l && l.kind !== 'los' ? steps.findIndex(s => s.k === 'page' && hasTerms(s.text)) : -1), [lessonKey]);
-  useEffect(() => { markSeen(l); }, [lessonKey]);
+  useEffect(() => { markSeen(l); /* IT78 */memorizza79(l);/* /IT78 */ }, [lessonKey]);
   useEffect(() => { if (scrollRef.current) scrollRef.current.scrollTop = 0; setSel(null); setFb(null); setTab('case'); setMatched(false); }, [i]);
   const st = steps[i];
   const finish = (resNow) => {
@@ -352,6 +354,7 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
   };
   // ritorno da OpenRouter: la lezione si riapre alla stessa pagina, con la chat aperta
   useEffect(() => { if (ask) askHere(); }, []);
+  /* IT78 */if(intro79)return html`<${Flow} top=${html`<${TopBar} onClose=${nav.back} title=${l.title}/>`}><${Intro79} onDone=${()=>setIntro79(false)}/><//>`;/* /IT78 */
   if (done) return html`<${LessonDone} nav=${nav} l=${l} done=${done} steps=${steps} res=${res}/>`;
   if (!st) return html`<div class="o-scr"></div>`;
   // passi interattivi (stima, leve, metti a posto, ordina, calcola): ognuno disegna il suo corpo e il suo piede
@@ -374,7 +377,7 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
       <h1 style="font-size:30px;line-height:34px;font-weight:800;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere">${st.title}</h1>
       <div style="margin-top:12px">${(() => { const parts = st.fig ? String(st.text).split(/\n*\[fig\]\n*/) : [st.text]; return html`<${React.Fragment}><${Rich} text=${parts[0]}/>${st.fig && html`<${Fig} key=${'f' + i} fig=${st.fig}/>`}${parts[1] && html`<${Rich} text=${parts[1]}/>`}<//>`; })()}</div>
       ${i === firstTermPage && html`<p class="o-s" style="margin-top:14px">Le parole sottolineate si possono toccare: ti dicono che cosa vogliono dire.</p>`}
-      ${st.widget === 'compound' && html`<${CompoundWidget}/>`}
+      <!-- IT78 -->${(l.key==="studio-Nu1-1"&&i===1)&&html`<${Esempio79} id=${l.key}/>`}<!-- /IT78 -->${st.widget === 'compound' && html`<${CompoundWidget}/>`}
       <!-- IT78 -->${l.breve && i===2 && html`<${Prova78} key=${l.key} id=${l.key.slice(7)}/>`}<!-- /IT78 -->${st.deep && html`<${Deep} key=${'d' + i} d=${st.deep}/>`}
       ${st.note && html`<div class="o-note" style="margin-top:18px"><${Rich} text=${'In breve: ' + st.note} cls="sm" style=${{ fontSize: 'inherit', lineHeight: 'inherit', fontWeight: 'inherit' }}/></div>`}
     </div>`;
@@ -393,7 +396,7 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
     foot = html`<${Btn} cls="lg" disabled=${!matched} onClick=${next}>Continua<//>`;
   } else {
     const qn = steps.filter(s => s.k === 'q').length, qk = steps.slice(0, i + 1).filter(s => s.k === 'q').length;
-    body = html`<${QuestionBody} key=${i} q=${st.q} label=${qn > 1 ? `Domanda ${qk} di ${qn}` : (l.kind === 'los' ? 'Domanda d\'esame' : 'Domanda')} sel=${sel} onSel=${setSel} locked=${locked} tab=${tab} setTab=${setTab}/>`;
+    body = /* IT78 */["studio-Nu1-1","studio-Fi1-3"].includes(l.key) ? html`<${Domanda79} id=${l.key} question=${st.q} sel=${sel} onSel=${setSel} locked=${locked}/>` :/* /IT78 */html`<${QuestionBody} key=${i} q=${st.q} label=${qn > 1 ? `Domanda ${qk} di ${qn}` : (l.kind === 'los' ? 'Domanda d\'esame' : 'Domanda')} sel=${sel} onSel=${setSel} locked=${locked} tab=${tab} setTab=${setTab}/>`;
     foot = html`<div class="o-rowf" style="gap:12px">${l.kind === 'los' && calcBtn}<div class="o-grow">${cs && tab === 'case'
       ? html`<${Btn} cls="lg" onClick=${() => setTab('ask')}>Vai alla domanda<//>` : html`<${Btn} cls="lg" disabled=${sel == null || locked} onClick=${check}>Controlla<//>`}</div></div>`;
   }

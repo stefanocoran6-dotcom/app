@@ -140,19 +140,20 @@ export function OrdineWelcome({ auth, onAuth, pre, dopo }) {
   const inReg = STEPS_REG.includes(step);
   MIS_DRAFT = inReg ? draft : null;
   useEffect(() => () => { MIS_DRAFT = null; }, []);
+  /* IT78 */const [choice,setChoice]=useState(null), picked79=rotta79(choice?.id??0);/* /IT78 */
   const P = MIS_PATHS[goal], course = inReg ? courseById(P.course) : null, N = 3, iStart = 1;
-  const first = inReg ? nextLesson(course) : null;
+  const first = inReg ? /* IT78 */stato79(picked79).next || /* /IT78 */nextLesson(course) : null;
   const enter = async fn => { setBusy(true); setErr(null); try { const r = await fn(); onAuth(r.user, r.data); } catch (e) { setErr((e && e.message) || 'Non ha funzionato, riprova.'); setBusy(false); } };
   const create = () => { const now = Date.now();
-    s2set(s => ({ onboard: { goal, start, level: true, t: now }, mis: { goal, level: start, known, more: [], add: [], t: now, go: first && !inv && !dopo ? first.key : null }, cur: P.course, settings: Object.assign({}, s.settings, { goalMin: mins }) }));
-    if (dopo) { setBusy(true); dopo.onDone(first ? first.key : null); return; }
+    s2set(s => ({ /* IT78 */rotta78:picked79.title, /* /IT78 */onboard: { goal, start, level: true, t: now }, mis: { goal, level: start, known, more: [], add: /* IT78 */first&&first.course.id!=='basi'?[first.course.id]: /* /IT78 */[], t: now, go: /* IT78 */LANG !== 'it' && /* /IT78 */first && !inv && !dopo ? first.key : null }, cur: /* IT78 */first?.course.id || /* /IT78 */P.course, settings: Object.assign({}, s.settings, { goalMin: mins }) }));
+    if (dopo) { setBusy(true); dopo.onDone(/* IT78 */LANG !== 'it' && /* /IT78 */first ? first.key : null); return; }
     enter(() => auth.guest()); };
   const quick = () => { s2set({ onboard: { dopo: true, t: Date.now() }, cur: 'basi' }); enter(() => auth.guest()); };
   const back0 = () => (dopo ? dopo.onSkip() : setStep('welcome'));
   const [cty, setCty] = useState(COUNTRY);
   const pickCountry = () => { try { localStorage.setItem('fl_country', cty); } catch (e) { /* niente */ } if (cty === COUNTRY) { setStep('goal'); return; } try { sessionStorage.setItem('fl_resume', 'goal'); } catch (e) { /* niente */ } setCountryPref(cty); };
   const pickGoal = id => { setGoal(id); setKnown([]); };
-  const fromStart = () => { if (start === 'some') { setPl(placementFor(goal)); setQi(0); setRes([]); setSel(null); setKnown([]); setStep('quiz'); } else { setKnown([]); setStep('pronta'); } };
+  const fromStart = () => { if (start === 'some') { setPl(/* IT78 */verifica79(picked79) || /* /IT78 */placementFor(goal)); setQi(0); setRes([]); setSel(null); setKnown([]); setStep('quiz'); } else { setKnown([]); setStep('pronta'); } };
   const answer = () => { const it = pl.items[qi], ok = sel === it.q.ans, r = [...res, ok];
     try { recordAnswer(it.q, ok); } catch (e) {}
     setRes(r); setSel(null);
@@ -183,6 +184,8 @@ export function OrdineWelcome({ auth, onAuth, pre, dopo }) {
       <div role="radiogroup" aria-label="Dove vivi" class="o-col" style="gap:12px;position:relative">${COUNTRIES.map(([id, t, s]) => html`<${Choice} key=${id} on=${cty === id} onClick=${() => setCty(id)} title=${t} sub=${s}/>`)}</div>
       <p class="o-body o-mut" style="margin-top:18px">Le regole su tasse, pensioni e banche cambiano da un paese all'altro, e con loro le lezioni che vedi. Lo cambi quando vuoi, in Impostazioni.</p>
       <div style="margin-top:20px"><${Btn} cls="lg" onClick=${pickCountry}>Continua<//></div></div><//>`;
+  /* IT78 */else if(step==='goal')body=html`<${Scelta79} back=${back0} initial=${choice} onChoose=${o=>{setChoice(o);pickGoal(o.a===2?'invest':o.a===3||o.a===4?'work':'zero');setStep('start')}}/>`;
+  else if(step==='pronta')body=html`<${Pronta79} r=${picked79} busy=${busy} create=${create} err=${err} onBack=${()=>setStep(start==='some'&&pl?'esito':'start')}/>`;/* /IT78 */
   else if (step === 'goal') body = html`<${Flow} top=${html`<${TopBar} onBack=${back0} n=${N} i=${0}/>`} foot=${html`<${Btn} cls="lg" onClick=${() => setStep('start')}>Continua<//>`}>
     <div class="o-pad" style="position:relative;padding-top:22px;padding-bottom:20px">${head('indica', `Passo 1 di ${N}`, 'Cosa vuoi fare con FinLearn?')}
       <div role="radiogroup" aria-label="Cosa vuoi fare con FinLearn" class="o-col" style="gap:12px;position:relative">${GOALS.map(([id, t, s, I]) => html`<${Choice} key=${id} on=${goal === id} onClick=${() => pickGoal(id)} icon=${Ico(I, 22)} title=${t} sub=${s}/>`)}</div>
@@ -209,7 +212,7 @@ export function OrdineWelcome({ auth, onAuth, pre, dopo }) {
       foot=${html`<div class="o-col" style="align-items:center;gap:2px"><div style="width:100%"><${Btn} cls="lg" onClick=${() => setStep('pronta')}>${nk ? 'Parto da qui' : 'Continua'}<//></div>
         ${nk > 0 && html`<button type="button" class="o-link" onClick=${() => { setKnown([]); setStep('pronta'); }}>Preferisco partire dall'inizio</button>`}</div>`}>
       <div class="o-pad" style="position:relative;padding-top:22px;padding-bottom:20px"><${Rally} pose="occhiolino" w=${190} alt="" style="position:absolute;right:-14px;top:-10px"/>
-        <div class="o-col" style="position:relative;align-items:flex-start;gap:12px;min-height:162px;max-width:214px"><${Pill}>${ok} ${ok === 1 ? 'giusta' : 'giuste'} su ${res.length}<//><h1 class="o-big">${nk || exam ? 'Parti da ' + startU.name : 'Parti dall\'inizio'}</h1></div>
+        <div class="o-col" style="position:relative;align-items:flex-start;gap:12px;min-height:162px;max-width:214px"><${Pill}>${ok} ${ok === 1 ? 'giusta' : 'giuste'} su ${res.length}<//><h1 class="o-big">${nk ? 'Parti da ' + startU.name : 'Parti dall\'inizio'}</h1></div>
         <p class="o-body o-mut" style="margin-bottom:14px;position:relative">${text}</p>
         ${html`<div class="o-col" style="gap:4px">${pl.units.map((u, k) => { const kn = known.includes(u.id), st = u === startU;
           return html`<div key=${u.id} class="o-rowf" style=${{ gap: 12, minHeight: st ? 62 : 58, padding: '0 10px', border: `2.5px solid ${st ? INK : '#fff'}`, borderRadius: 16, background: st ? T_AZ : '#fff', boxShadow: st ? `3px 3px 0 ${INK}` : 'none' }}>
