@@ -181,6 +181,12 @@ const TG = (function () {
     // gesti e umori di Rally
     T.gesti = JSON.parse(JSON.stringify(V.gesti || [])); risolvi(T.gesti);
     T.gesti.forEach((g) => { if (!G[g.g]) throw new Error('TG: gesto sconosciuto: ' + g.g); });
+    // mosse intere della libreria (rally_mosse.js): per un tratto Rally fa una mossa al posto dei gesti
+    T.mosse = JSON.parse(JSON.stringify(V.mosse || [])); risolvi(T.mosse);
+    T.mosse.forEach((m) => {
+      if (typeof rallyMossa !== 'function' || !R4M.clips[m.m]) throw new Error('TG: mossa sconosciuta: ' + m.m);
+      if (m._f == null) m._f = m._t + (R4M.clips[m.m].dur || 2);
+    });
     T.umori = (V.umori || []).map((u) => ({ t: tc(u.a, u.d), u: u.u })).sort((a, b) => a.t - b.t);
     // camera: (ingrandimento k attorno al punto fx,fy). Si muove poco e con uno scopo.
     const FR = RY + 172, K = [{ t: 0, k: 1.13, fx: CX, fy: FR }];   // FR: altezza del muso di Rally
@@ -357,6 +363,8 @@ const TG = (function () {
   }
 
   function rallySVG(t, uid) {
+    const M = T.mosse.find((m) => t >= m._t && t < m._f);
+    if (M) { const c = M.costume !== undefined ? M.costume : T.V.costume, p = {}; if (c !== undefined) p.costume = c; return rallyMossa(M.m, t - M._t, p, RW, uid); }
     const ps = R4M.pose('tg', t, {}), P = ps.raw, o = ps.o;
     const xs = (P._x || []).filter((x) => x.w > .02).sort((a, b) => b.w - a.w), top = xs[0];
     if (top) {
@@ -370,6 +378,7 @@ const TG = (function () {
       if (w > .5 && src.hold) o.hold = src.hold;
     }
     if (P._ptr && P._ptr.w > .03) o.hold = Object.assign({}, o.hold || {}, { R: { item: 'pointer', rot: +P._ptr.rot.toFixed(1), scale: 1.7 } });
+    if (T.V.costume && typeof conCostume === 'function') return conCostume(T.V.costume, t, () => R4M.svg(ps, RW, uid));   // costume per tutto l'episodio
     return R4M.svg(ps, RW, uid);
   }
 

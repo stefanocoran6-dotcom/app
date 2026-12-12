@@ -94,3 +94,27 @@ Icone: lampadina, fiamma, centrale, casa, moneta, barile, banca, carrello, salva
 - `node controlli.cjs`: sottotitoli sotto 0,6 s, scritte che restano meno di 1,3 s, tratti di più di 4 s senza niente di nuovo sullo schermo.
 - `tempi.py` stampa che cosa ha sentito il riconoscitore e le parole del copione che non ha sentito: se ce ne sono, la battuta si rigenera.
 - `sound.py` stampa volume, picco e di quanto gli effetti stanno sotto la voce.
+
+## Mosse e costumi di Rally (rally_mosse.js)
+
+La libreria `rally_mosse.js` si carica dopo `rally4.js` e aggiunge 35 mosse intere e 7 costumi. Le vedi tutte muoversi aprendo `mosse.html` nel browser.
+
+- **Primo gruppo (8):** corsa, arrampicata, scivolata, aggrappato, equilibrio, caduta, bandierina, ombrello.
+- **Reazioni (12):** annuisce, noNo, applauso, manoInFaccia, ballo, paura, pensa, dorme, pistole, abbraccio, spallucce, indicaSu.
+- **Con un oggetto (3):** telefono, lancioMoneta, lavagna.
+- **Movimento (5):** stella, piroetta, moonwalk, tuffo, surf.
+- **Con un costume (7):** decollo (supereroe), salutoRegale (re), incantesimo (mago), indaga (detective), galleggia (astronauta), ohOhOh (babbo), dj (dj).
+
+Oggetti nuovi da tenere in mano: bandierina, ombrello, bacchetta magica, lente, microfono (`R4_ITEMS.flag`, `umbrella`, `wand`, `lens`, `mic`).
+
+Nella scheda dell'episodio:
+
+```js
+costume: 'babbo',                                          // per tutto l'episodio (facoltativo)
+mosse: [
+  { m: 'ballo', a: 'fatto:@inizio', fino: 'fatto:@fine' }, // per quel tratto Rally fa la mossa al posto dei gesti
+  { m: 'decollo', a: 'saluto:Seguimi', costume: 'supereroe' } // senza «fino» dura quanto la mossa; costume: null per toglierlo
+]
+```
+
+Limiti: tra una mossa e i gesti non c'è dissolvenza (è uno stacco); i costumi sono disegnati per la vista frontale, nelle mosse di profilo (corsa, arrampicata, scivolata, moonwalk, tuffo, surf) è meglio non metterli. Il braccio di Rally è corto: non arriva sopra la testa.
