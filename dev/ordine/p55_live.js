@@ -7,11 +7,12 @@
 // un'app italiana e una inglese giocano la stessa partita, con la risposta giusta nella stessa posizione.
 // Questo telefono misura il proprio tempo di reazione: da quando la domanda compare sullo schermo al tocco.
 const SFIDE_HOST = 'finlearn-sfide.finlearn27.workers.dev';   // l'arbitro su Cloudflare; dallo stesso indirizzo esce anche l'app
-const SFIDE_LOCALE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const SFIDE_LOCALE = !FL_NATIVA && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 // In prova sul computer l'arbitro è su 127.0.0.1:8787. Dal vecchio indirizzo su GitHub l'arbitro è su Cloudflare.
+// Nell'app per iPhone l'arbitro è all'indirizzo del sito scritto in config-app.js (FL_WEB); senza, le sfide dal vivo restano spente.
 // Da ogni altro indirizzo (Cloudflare oggi, un dominio nostro domani) app e arbitro stanno insieme: si usa lo stesso indirizzo della pagina.
-const SFIDE_WS = SFIDE_LOCALE ? 'ws://127.0.0.1:8787' : /\.github\.io$/.test(location.hostname) ? 'wss://' + SFIDE_HOST : 'wss://' + location.host;
-const SFIDE_ON = SFIDE_LOCALE || !/SOTTODOMINIO/.test(SFIDE_HOST);
+const SFIDE_WS = FL_NATIVA ? FL_WEB.replace(/^http(s?):\/\//, 'ws$1://') : SFIDE_LOCALE ? 'ws://127.0.0.1:8787' : /\.github\.io$/.test(location.hostname) ? 'wss://' + SFIDE_HOST : 'wss://' + location.host;
+const SFIDE_ON = FL_NATIVA ? !!FL_WEB : SFIDE_LOCALE || !/SOTTODOMINIO/.test(SFIDE_HOST);
 const SFIDE_V = 1;
 const LIVE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
 const LIVE_CORSI = [
@@ -156,7 +157,7 @@ function LiveScreen({ nav, codice: cod0, nuova }) {
     setSt(s => Object.assign({}, s, { mia: k }));
     if (conn.current) conn.current.send({ t: 'risposta', i: dom.i, c: k, ms });
   };
-  const link = () => location.origin + location.pathname + '#sfida=' + codice;
+  const link = () => casaApp() + '#sfida=' + codice;
   const copy = async (t, msg) => { try { await navigator.clipboard.writeText(t); nav.toast(msg); } catch (e) { nav.toast('Il codice è ' + codice); } };
   const share = async () => {
     const url = link(), text = `Ti sfido su FinLearn: 5 domande, il punto va a chi risponde giusto per primo. Il codice è ${codice}.`;

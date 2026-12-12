@@ -96,7 +96,8 @@ function garaLeggi(hash) {
   return { mix: m[1], seme, ok, secs, nome: nomePulito(nome) };
 }
 const garaId = (mix, seme) => mix + (seme >>> 0).toString(36);
-const casaApp = () => (VECCHIA_CASA ? NUOVA_CASA : location.origin + location.pathname);   // dal vecchio indirizzo su GitHub, che si spegne, si manda quello nuovo
+// l'indirizzo dell'app da mandare agli amici: dal vecchio indirizzo su GitHub, che si spegne, si manda quello nuovo; dall'app per iPhone, il sito
+const casaApp = () => (FL_NATIVA ? FL_WEB + '/' : VECCHIA_CASA ? NUOVA_CASA : location.origin + location.pathname);
 const garaLink = (mix, seme, ok, secs, nome) => casaApp() + '#gara=1' + garaId(mix, seme) + '.' + ok + '.' + secs + '.' + encodeURIComponent(nomePulito(nome));
 // il link apre l'app: l'invito si mette da parte (si rilegge e si ricontrolla quando serve) e si toglie subito dall'indirizzo
 try { if (garaLeggi(location.hash)) { sessionStorage.setItem(GARA_INV, location.hash); history.replaceState(null, '', location.pathname + location.search); } } catch (e) { /* niente */ }

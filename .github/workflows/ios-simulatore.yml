@@ -1,0 +1,75 @@
+# FinLearn per iPhone · prova sul simulatore, su un Mac di GitHub.
+# Costruisce l'app di app-ios per il simulatore, accende in locale l'arbitro delle sfide (sfide/), apre l'app su un iPhone simulato
+# e la fa girare con il copione di app-ios/prova (benvenuto, prima lezione, notizie, sfida dal vivo, salvataggio dei progressi).
+# Foto e resoconto vanno nell'etichetta git "ios-prova", fuori dai rami: git fetch -f origin tag ios-prova && git show ios-prova:prova.log
+# Non firma niente e non manda niente ad Apple. Se qualcosa non va lo dice il resoconto: il lavoro finisce sempre "riuscito",
+# così GitHub non manda avvisi per una prova andata male.
+name: iPhone · prova sul simulatore
+on:
+  push:
+    branches: [ios]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios-simulatore
+  cancel-in-progress: true
+env:
+  WRANGLER_SEND_METRICS: "false"
+jobs:
+  simulatore:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cartella dei risultati
+        run: |
+          echo "R=$RUNNER_TEMP/risultati" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/risultati"
+          { echo "commit: $GITHUB_SHA"; sw_vers; xcodebuild -version; node -v; } > "$RUNNER_TEMP/risultati/macchina.txt" 2>&1
+      - name: L'app (cartella www) e il progetto iOS
+        id: app
+        continue-on-error: true
+        working-directory: app-ios
+        run: |
+          set -o pipefail
+          { npm ci --no-audit --no-fund && node prepara.mjs --prova && npx cap sync ios; } 2>&1 | tee "$R/preparazione.txt"
+          # solo per la prova: l'app può parlare con 127.0.0.1 (l'arbitro di prova e il regista)
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" -c "Add :NSAppTransportSecurity:NSAllowsLocalNetworking bool true" ios/App/App/Info.plist
+      - name: Costruzione per il simulatore
+        id: build
+        if: steps.app.outcome == 'success'
+        continue-on-error: true
+        working-directory: app-ios/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > "$R/build-completo.txt" 2>&1 || { tail -n 150 "$R/build-completo.txt" > "$R/build-errori.txt"; exit 1; }
+          tail -n 15 "$R/build-completo.txt" > "$R/build.txt"; rm "$R/build-completo.txt"
+      - name: Arbitro delle sfide in locale
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        working-directory: sfide
+        run: |
+          npm ci --no-audit --no-fund > "$R/arbitro.txt" 2>&1
+          nohup npx wrangler dev --port 8787 >> "$R/arbitro.txt" 2>&1 &
+          for i in $(seq 1 90); do curl -s -o /dev/null http://127.0.0.1:8787/ && break; sleep 2; done
+          curl -s -o /dev/null -w "arbitro: %{http_code}\n" http://127.0.0.1:8787/ | tee -a "$R/arbitro.txt"
+      - name: Prova sul simulatore
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        working-directory: app-ios
+        run: node prova/regista.mjs ios/App/build/Build/Products/Debug-iphonesimulator/App.app "$R"
+      - name: Risultati nell'etichetta ios-prova
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$R"
+          git init -q . && git checkout -q -b risultati
+          git add -A
+          git -c user.name="FinLearn prove" -c user.email="prove@users.noreply.github.com" commit -q -m "Prova sul simulatore di ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/tags/ios-prova

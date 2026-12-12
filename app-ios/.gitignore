@@ -1,0 +1,3 @@
+node_modules/
+# la cartella www si rifà con "node prepara.mjs": dentro ci sono copie dei file del sito
+www/

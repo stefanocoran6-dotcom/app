@@ -6,7 +6,9 @@
 // =====================================================================================================
 const NEWS = { data: '', items: [], req: null, subs: new Set(), idx: null, idxReq: null, idxErr: false, mesi: {}, mesiReq: {} };
 const newsPing = () => NEWS.subs.forEach(f => f());
-const newsJson = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null));
+// Nell'app per iPhone le notizie arrivano dal sito (FL_WEB); senza rete si legge la copia che sta dentro l'app (quella del giorno in cui è stata costruita).
+const newsGet = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null));
+const newsJson = u => (FL_WEB && /^\.\//.test(u) ? newsGet(FL_WEB + u.slice(1)).catch(() => newsGet(u)) : newsGet(u));
 const newsOk = a => a && a.id && a.titolo && Array.isArray(a.corpo);
 function newsLoad() {
   if (NEWS.req || typeof fetch === 'undefined') return;

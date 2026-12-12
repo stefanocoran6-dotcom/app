@@ -1,0 +1,25 @@
+{
+  "name": "finlearn-ios",
+  "private": true,
+  "description": "FinLearn per iPhone: l'app del sito dentro un guscio Capacitor (vedi LEGGIMI.md)",
+  "scripts": {
+    "prepara": "node prepara.mjs",
+    "sync": "node prepara.mjs && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/ios": "8.6.3",
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/nunito": "5.3.0",
+    "esbuild": "0.28.2",
+    "katex": "0.16.9",
+    "lucide-react": "0.263.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "3.4.17"
+  }
+}

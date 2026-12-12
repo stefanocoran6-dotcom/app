@@ -6,6 +6,13 @@ import { X, ChevronLeft, ChevronRight, ChevronDown, Check, Calculator, Clock, Ti
   GraduationCap, Compass, LayoutGrid, FileText, ArrowUp, Plus, TrendingUp, PieChart, Star, Zap, RotateCcw, Table2, Percent, BarChart3, Scale, Coins, Bell, Languages, Download,
   Trash2, LogOut, Info, Shuffle, User, Palette, History, Lightbulb, Share2, Mountain, CalendarDays, ListChecks, Send, Dumbbell, Shield, Tent, Medal, Repeat } from 'lucide-react';
 
+// ---- app per iPhone ----
+// Nell'app per iPhone (cartella app-ios) le pagine stanno dentro l'app e non hanno un indirizzo web: l'indirizzo del sito
+// (da dove arrivano le notizie, dove sta l'arbitro delle sfide, dove portano i link mandati agli amici) lo scrive config-app.js in window.FL_APP.
+// Sul sito FL_APP non c'è e tutto va come prima.
+const FL_NATIVA = typeof window !== 'undefined' && !!window.FL_APP;
+const FL_WEB = FL_NATIVA && /^https?:\/\/[^/\s]+$/.test(String(window.FL_APP.web || '')) ? String(window.FL_APP.web) : '';
+
 // ---- lingua e paese ----
 // LANG: 'it' = app in italiano, 'en' = app in inglese americano. L'inglese si genera con dev/en/compila.mjs (ordine_en.js), che cambia solo questa riga e sostituisce i testi.
 const LANG = 'it';

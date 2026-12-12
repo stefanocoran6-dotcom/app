@@ -6,6 +6,13 @@ import { X, ChevronLeft, ChevronRight, ChevronDown, Check, Calculator, Clock, Ti
   GraduationCap, Compass, LayoutGrid, FileText, ArrowUp, Plus, TrendingUp, PieChart, Star, Zap, RotateCcw, Table2, Percent, BarChart3, Scale, Coins, Bell, Languages, Download,
   Trash2, LogOut, Info, Shuffle, User, Palette, History, Lightbulb, Share2, Mountain, CalendarDays, ListChecks, Send, Dumbbell, Shield, Tent, Medal, Repeat } from 'lucide-react';
 
+// ---- app per iPhone ----
+// Nell'app per iPhone (cartella app-ios) le pagine stanno dentro l'app e non hanno un indirizzo web: l'indirizzo del sito
+// (da dove arrivano le notizie, dove sta l'arbitro delle sfide, dove portano i link mandati agli amici) lo scrive config-app.js in window.FL_APP.
+// Sul sito FL_APP non c'è e tutto va come prima.
+const FL_NATIVA = typeof window !== 'undefined' && !!window.FL_APP;
+const FL_WEB = FL_NATIVA && /^https?:\/\/[^/\s]+$/.test(String(window.FL_APP.web || '')) ? String(window.FL_APP.web) : '';
+
 // ---- lingua e paese ----
 // LANG: 'it' = app in italiano, 'en' = app in inglese americano. L'inglese si genera con dev/en/compila.mjs (ordine_en.js), che cambia solo questa riga e sostituisce i testi.
 const LANG = 'en';
@@ -1673,7 +1680,9 @@ const ISTEPS = { guess: GuessStep, lever: LeverStep, bucket: BucketStep, order: 
 // =====================================================================================================
 const NEWS = { data: '', items: [], req: null, subs: new Set(), idx: null, idxReq: null, idxErr: false, mesi: {}, mesiReq: {} };
 const newsPing = () => NEWS.subs.forEach(f => f());
-const newsJson = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null));
+// Nell'app per iPhone le notizie arrivano dal sito (FL_WEB); senza rete si legge la copia che sta dentro l'app (quella del giorno in cui è stata costruita).
+const newsGet = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null));
+const newsJson = u => (FL_WEB && /^\.\//.test(u) ? newsGet(FL_WEB + u.slice(1)).catch(() => newsGet(u)) : newsGet(u));
 const newsOk = a => a && a.id && a.titolo && Array.isArray(a.corpo);
 function newsLoad() {
   if (NEWS.req || typeof fetch === 'undefined') return;
@@ -3397,7 +3406,8 @@ function garaLeggi(hash) {
   return { mix: m[1], seme, ok, secs, nome: nomePulito(nome) };
 }
 const garaId = (mix, seme) => mix + (seme >>> 0).toString(36);
-const casaApp = () => (VECCHIA_CASA ? NUOVA_CASA : location.origin + location.pathname);   // dal vecchio indirizzo su GitHub, che si spegne, si manda quello nuovo
+// l'indirizzo dell'app da mandare agli amici: dal vecchio indirizzo su GitHub, che si spegne, si manda quello nuovo; dall'app per iPhone, il sito
+const casaApp = () => (FL_NATIVA ? FL_WEB + '/' : VECCHIA_CASA ? NUOVA_CASA : location.origin + location.pathname);
 const garaLink = (mix, seme, ok, secs, nome) => casaApp() + '#gara=1' + garaId(mix, seme) + '.' + ok + '.' + secs + '.' + encodeURIComponent(nomePulito(nome));
 // il link apre l'app: l'invito si mette da parte (si rilegge e si ricontrolla quando serve) e si toglie subito dall'indirizzo
 try { if (garaLeggi(location.hash)) { sessionStorage.setItem(GARA_INV, location.hash); history.replaceState(null, '', location.pathname + location.search); } } catch (e) { /* niente */ }
@@ -4060,9 +4070,9 @@ function downloadData() {
   try {
     const out = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (dataKeyOk(k)) out[k] = localStorage.getItem(k); }
     const name = `finlearn-data-${dayKey()}.json`, blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
-    // iPhone con l'app sulla schermata Home: lì lo scaricamento diretto non è affidabile, si passa da "Condividi" (dove c'è "Salva su File")
+    // iPhone con l'app sulla schermata Home, e app per iPhone: lì lo scaricamento diretto non è affidabile, si passa da "Condividi" (dove c'è "Salva su File")
     try {
-      if (navigator.standalone === true && typeof File === 'function' && navigator.canShare) { const f = new File([blob], name, { type: 'application/json' });
+      if ((navigator.standalone === true || FL_NATIVA) && typeof File === 'function' && navigator.canShare) { const f = new File([blob], name, { type: 'application/json' });
         if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(e => { if (!e || e.name !== 'AbortError') { try { saveFile(blob, name); } catch (x) {} } }); return; } }
     } catch (e) {}
     saveFile(blob, name);
@@ -4406,11 +4416,12 @@ function LevelScreen({ nav }) {
 // un'app italiana e una inglese giocano la stessa partita, con la risposta giusta nella stessa posizione.
 // Questo telefono misura il proprio tempo di reazione: da quando la domanda compare sullo schermo al tocco.
 const SFIDE_HOST = 'finlearn-sfide.finlearn27.workers.dev';   // l'arbitro su Cloudflare; dallo stesso indirizzo esce anche l'app
-const SFIDE_LOCALE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const SFIDE_LOCALE = !FL_NATIVA && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 // In prova sul computer l'arbitro è su 127.0.0.1:8787. Dal vecchio indirizzo su GitHub l'arbitro è su Cloudflare.
+// Nell'app per iPhone l'arbitro è all'indirizzo del sito scritto in config-app.js (FL_WEB); senza, le sfide dal vivo restano spente.
 // Da ogni altro indirizzo (Cloudflare oggi, un dominio nostro domani) app e arbitro stanno insieme: si usa lo stesso indirizzo della pagina.
-const SFIDE_WS = SFIDE_LOCALE ? 'ws://127.0.0.1:8787' : /\.github\.io$/.test(location.hostname) ? 'wss://' + SFIDE_HOST : 'wss://' + location.host;
-const SFIDE_ON = SFIDE_LOCALE || !/SOTTODOMINIO/.test(SFIDE_HOST);
+const SFIDE_WS = FL_NATIVA ? FL_WEB.replace(/^http(s?):\/\//, 'ws$1://') : SFIDE_LOCALE ? 'ws://127.0.0.1:8787' : /\.github\.io$/.test(location.hostname) ? 'wss://' + SFIDE_HOST : 'wss://' + location.host;
+const SFIDE_ON = FL_NATIVA ? !!FL_WEB : SFIDE_LOCALE || !/SOTTODOMINIO/.test(SFIDE_HOST);
 const SFIDE_V = 1;
 const LIVE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
 const LIVE_CORSI = [
@@ -4555,7 +4566,7 @@ function LiveScreen({ nav, codice: cod0, nuova }) {
     setSt(s => Object.assign({}, s, { mia: k }));
     if (conn.current) conn.current.send({ t: 'risposta', i: dom.i, c: k, ms });
   };
-  const link = () => location.origin + location.pathname + '#sfida=' + codice;
+  const link = () => casaApp() + '#sfida=' + codice;
   const copy = async (t, msg) => { try { await navigator.clipboard.writeText(t); nav.toast(msg); } catch (e) { nav.toast('The code is ' + codice); } };
   const share = async () => {
     const url = link(), text = `I challenge you on FinLearn: 5 questions, and the point goes to whoever answers correctly first. The code is ${codice}.`;

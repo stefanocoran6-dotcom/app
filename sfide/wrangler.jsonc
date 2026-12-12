@@ -17,7 +17,8 @@
   // il piano gratuito vuole le stanze con il salvataggio SQLite
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stanza"] }],
   // Da dove si accettano collegamenti all'arbitro. La pagina che esce da questo stesso indirizzo è sempre accettata (vedi src/index.js);
-  // qui si elencano gli altri: finché esiste, il vecchio indirizzo dell'app su GitHub. Più indirizzi si separano con una virgola. In prova sul computer vale .dev.vars.
-  "vars": { "ORIGINI": "https://stefanocoran6-dotcom.github.io" },
+  // qui si elencano gli altri: finché esiste, il vecchio indirizzo dell'app su GitHub, e l'app per iPhone (le sue pagine stanno in capacitor://localhost).
+  // Più indirizzi si separano con una virgola. In prova sul computer vale .dev.vars.
+  "vars": { "ORIGINI": "https://stefanocoran6-dotcom.github.io,capacitor://localhost" },
   "observability": { "enabled": true }
 }

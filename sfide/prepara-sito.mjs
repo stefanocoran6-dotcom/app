@@ -13,6 +13,7 @@ const CARTELLE = ['rally', 'notizie'];
 // Intestazioni di sicurezza per tutte le pagine e i file (formato _headers di Cloudflare).
 // La regola completa su quali programmi possono girare (script-src, connect-src) arriva quando le librerie esterne saranno dentro l'app:
 // oggi React, Tailwind, KaTeX e i caratteri arrivano ancora da altri siti e una regola stretta fermerebbe l'app.
+// Le notizie sono pubbliche: anche l'app per iPhone, che non sta a questo indirizzo, le può leggere da qui (Access-Control-Allow-Origin).
 const INTESTAZIONI = `/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -20,6 +21,10 @@ const INTESTAZIONI = `/*
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+/notizie.json
+  Access-Control-Allow-Origin: *
+/notizie/*
+  Access-Control-Allow-Origin: *
 `;
 
 const mancano = FILE.concat(CARTELLE).filter(f => !existsSync(join(APP, f)));

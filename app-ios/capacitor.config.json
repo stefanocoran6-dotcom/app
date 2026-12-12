@@ -1,0 +1,9 @@
+{
+  "appId": "app.finlearn.ios",
+  "appName": "FinLearn",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F4F6FA"
+  }
+}

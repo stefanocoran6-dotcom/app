@@ -214,9 +214,9 @@ function downloadData() {
   try {
     const out = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (dataKeyOk(k)) out[k] = localStorage.getItem(k); }
     const name = `finlearn-dati-${dayKey()}.json`, blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
-    // iPhone con l'app sulla schermata Home: lì lo scaricamento diretto non è affidabile, si passa da "Condividi" (dove c'è "Salva su File")
+    // iPhone con l'app sulla schermata Home, e app per iPhone: lì lo scaricamento diretto non è affidabile, si passa da "Condividi" (dove c'è "Salva su File")
     try {
-      if (navigator.standalone === true && typeof File === 'function' && navigator.canShare) { const f = new File([blob], name, { type: 'application/json' });
+      if ((navigator.standalone === true || FL_NATIVA) && typeof File === 'function' && navigator.canShare) { const f = new File([blob], name, { type: 'application/json' });
         if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(e => { if (!e || e.name !== 'AbortError') { try { saveFile(blob, name); } catch (x) {} } }); return; } }
     } catch (e) {}
     saveFile(blob, name);
