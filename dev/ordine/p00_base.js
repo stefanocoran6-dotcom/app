@@ -254,8 +254,9 @@ function ordFit() {
   } catch (e) {}
 }
 function ordFitOff() { try { const de = document.documentElement; de.classList.remove('fl-ord-fit'); de.style.removeProperty('--ord-h'); de.style.removeProperty('--ord-gap'); ordFitDone = false; } catch (e) {} }
-function useOrdFit() {
+function useOrdFit(on = true) {   // on: false per una schermata che vive dentro l'app già aperta (che lo tiene acceso lei)
   useEffect(() => {
+    if (!on) return;
     ordFit(); const t1 = setTimeout(ordFit, 250), t2 = setTimeout(ordFit, 1200);
     window.addEventListener('resize', ordFit); window.addEventListener('pageshow', ordFit);
     return () => { clearTimeout(t1); clearTimeout(t2); window.removeEventListener('resize', ordFit); window.removeEventListener('pageshow', ordFit); ordFitOff(); };

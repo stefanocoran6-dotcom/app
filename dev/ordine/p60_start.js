@@ -123,13 +123,18 @@ const NUM_IT = ['', 'una', 'due', 'tre', 'quattro', 'cinque'];
 // i passi della registrazione (in STEPS_REG il percorso scelto è già una bozza da mostrare)
 const STEPS_REG = ['goal', 'start', 'quiz', 'esito', 'pronta'], STEPS_ALL = ['country'].concat(STEPS_REG);
 
-export function OrdineWelcome({ auth, onAuth, pre }) {
-  const [step, setStep] = useState(() => { try { const r = sessionStorage.getItem('fl_resume'); if (r) { sessionStorage.removeItem('fl_resume'); return r; } } catch (e) { /* niente */ } return 'welcome'; }), [goal, setGoal] = useState('zero'), [start, setStart] = useState('zero'), [mins, setMins] = useState(10);
+// il primo passo delle domande di benvenuto (con l'app in inglese, prima si sceglie il paese)
+const welcomeFirst = () => (LANG === 'en' && !LS.raw('fl_country') ? 'country' : 'goal');
+// dopo: le domande di benvenuto fatte più tardi, dentro l'app, da chi è entrato dal link di una sfida ({ onDone(lezione), onSkip() })
+export function OrdineWelcome({ auth, onAuth, pre, dopo }) {
+  const [step, setStep] = useState(() => { try { const r = sessionStorage.getItem('fl_resume'); if (r) { sessionStorage.removeItem('fl_resume'); return r; } } catch (e) { /* niente */ } return dopo ? welcomeFirst() : 'welcome'; }), [goal, setGoal] = useState('zero'), [start, setStart] = useState('zero'), [mins, setMins] = useState(10);
   const [pl, setPl] = useState(null), [qi, setQi] = useState(0), [sel, setSel] = useState(null), [res, setRes] = useState([]), [known, setKnown] = useState([]);
   const [busy, setBusy] = useState(false), [err, setErr] = useState(null), [rest, setRest] = useState(null);   // rest: ricarica di un salvataggio
   if (!K) K = Object.assign({ losProgress: [], albumLoad: () => ({}) }, pre || {});   // prima dell'accesso: i dati dei percorsi e poco altro
   ordInjectCss();
-  useOrdFit();
+  useOrdFit(!dopo);
+  // chi apre il link di una sfida dal vivo: può giocare subito, e le domande di benvenuto le trova alla prossima apertura
+  const inv = dopo ? null : liveInvitoC();
   // durante la registrazione il percorso scelto è una bozza: le schermate lo leggono come se fosse già salvato
   const draft = useMemo(() => ({ goal, level: start, known, more: [], add: [], t: 0 }), [goal, start, known]);
   const inReg = STEPS_REG.includes(step);
@@ -139,8 +144,11 @@ export function OrdineWelcome({ auth, onAuth, pre }) {
   const first = inReg ? nextLesson(course) : null;
   const enter = async fn => { setBusy(true); setErr(null); try { const r = await fn(); onAuth(r.user, r.data); } catch (e) { setErr((e && e.message) || 'Non ha funzionato, riprova.'); setBusy(false); } };
   const create = () => { const now = Date.now();
-    s2set(s => ({ onboard: { goal, start, level: true, t: now }, mis: { goal, level: start, known, more: [], add: [], t: now, go: first ? first.key : null }, cur: P.course, settings: Object.assign({}, s.settings, { goalMin: mins }) }));
+    s2set(s => ({ onboard: { goal, start, level: true, t: now }, mis: { goal, level: start, known, more: [], add: [], t: now, go: first && !inv && !dopo ? first.key : null }, cur: P.course, settings: Object.assign({}, s.settings, { goalMin: mins }) }));
+    if (dopo) { setBusy(true); dopo.onDone(first ? first.key : null); return; }
     enter(() => auth.guest()); };
+  const quick = () => { s2set({ onboard: { dopo: true, t: Date.now() }, cur: 'basi' }); enter(() => auth.guest()); };
+  const back0 = () => (dopo ? dopo.onSkip() : setStep('welcome'));
   const [cty, setCty] = useState(COUNTRY);
   const pickCountry = () => { try { localStorage.setItem('fl_country', cty); } catch (e) { /* niente */ } if (cty === COUNTRY) { setStep('goal'); return; } try { sessionStorage.setItem('fl_resume', 'goal'); } catch (e) { /* niente */ } setCountryPref(cty); };
   const pickGoal = id => { setGoal(id); setKnown([]); };
@@ -161,18 +169,21 @@ export function OrdineWelcome({ auth, onAuth, pre }) {
         <${Rally} pose="saluta" w=${250} alt="Rally, la mascotte di FinLearn, saluta" style="margin-bottom:-6px;max-width:92%"/>
         <span class="o-hero-p"><${Pill} rot=${-8}>Ciao, sono Rally<//></span></div></div>
     <div class="o-sheet o-col" style="flex:none;padding-top:28px;padding-bottom:max(26px,calc(env(safe-area-inset-bottom) + 10px))">
-      <h1 style="font-size:30px;line-height:34px;font-weight:800;letter-spacing:-.02em;text-wrap:balance">Impara la finanza, dieci minuti al giorno</h1>
-      <p class="o-body o-mut" style="margin-top:10px;font-size:16px;line-height:23px">Dalle basi in su, con lezioni brevi, sfide e figurine da collezionare.</p>
-      <div style="margin-top:22px"><${Btn} cls="lg" onClick=${() => setStep(LANG === 'en' && !LS.raw('fl_country') ? 'country' : 'goal')}>Inizia<//></div>
+      <h1 style="font-size:30px;line-height:34px;font-weight:800;letter-spacing:-.02em;text-wrap:balance">${inv ? 'Ti hanno sfidato su FinLearn' : 'Impara la finanza, dieci minuti al giorno'}</h1>
+      <p class="o-body o-mut" style="margin-top:10px;font-size:16px;line-height:23px">${inv ? 'Cinque domande sulle basi della finanza: il punto va a chi risponde giusto per primo. Si gioca subito, senza registrarsi.' : 'Dalle basi in su, con lezioni brevi, sfide e figurine da collezionare.'}</p>
+      ${inv ? html`<div style="margin-top:22px"><${Btn} cls="lg" bg=${PESCA} disabled=${busy} onClick=${quick}>${busy ? 'Un attimo…' : 'Gioca la sfida'}<//></div>
+        ${err && html`<p class="o-s" style="color:#B3261E;font-weight:700;margin-top:8px;text-align:center" role="alert">${err}</p>`}
+        <button type="button" class="o-link" style="display:block;width:100%;margin-top:8px;text-align:center" onClick=${() => setStep(welcomeFirst())}>Prima voglio conoscere FinLearn</button>`
+        : html`<div style="margin-top:22px"><${Btn} cls="lg" onClick=${() => setStep(welcomeFirst())}>Inizia<//></div>`}
       <label class="o-link" style=${{ display: 'block', position: 'relative', marginTop: 8, textAlign: 'center', cursor: 'pointer', opacity: rest && rest.busy ? 0.5 : 1 }}>${rest && rest.busy ? 'Un attimo…' : 'Ho già un salvataggio'}
         <${RestoreInput} busy=${rest && rest.busy} onBusy=${() => setRest({ busy: true })} onErr=${t => setRest({ err: t })}/></label>
       ${rest && rest.err && html`<p role="alert" style="margin-top:4px;padding:10px 14px;background:${T_ROSA};border-radius:14px;font-size:15px;line-height:20px;font-weight:700">${rest.err}</p>`}</div></div>`;
-  else if (step === 'country') body = html`<${Flow} top=${html`<${TopBar} onBack=${() => setStep('welcome')} title=""/>`}>
+  else if (step === 'country') body = html`<${Flow} top=${html`<${TopBar} onBack=${back0} title=""/>`}>
     <div class="o-pad" style="position:relative;padding-top:22px;padding-bottom:20px">${head('indica', 'Il tuo paese', 'Dove vivi?')}
       <div role="radiogroup" aria-label="Dove vivi" class="o-col" style="gap:12px;position:relative">${COUNTRIES.map(([id, t, s]) => html`<${Choice} key=${id} on=${cty === id} onClick=${() => setCty(id)} title=${t} sub=${s}/>`)}</div>
       <p class="o-body o-mut" style="margin-top:18px">Le regole su tasse, pensioni e banche cambiano da un paese all'altro, e con loro le lezioni che vedi. Lo cambi quando vuoi, in Impostazioni.</p>
       <div style="margin-top:20px"><${Btn} cls="lg" onClick=${pickCountry}>Continua<//></div></div><//>`;
-  else if (step === 'goal') body = html`<${Flow} top=${html`<${TopBar} onBack=${() => setStep('welcome')} n=${N} i=${0}/>`} foot=${html`<${Btn} cls="lg" onClick=${() => setStep('start')}>Continua<//>`}>
+  else if (step === 'goal') body = html`<${Flow} top=${html`<${TopBar} onBack=${back0} n=${N} i=${0}/>`} foot=${html`<${Btn} cls="lg" onClick=${() => setStep('start')}>Continua<//>`}>
     <div class="o-pad" style="position:relative;padding-top:22px;padding-bottom:20px">${head('indica', `Passo 1 di ${N}`, 'Cosa vuoi fare con FinLearn?')}
       <div role="radiogroup" aria-label="Cosa vuoi fare con FinLearn" class="o-col" style="gap:12px;position:relative">${GOALS.map(([id, t, s, I]) => html`<${Choice} key=${id} on=${goal === id} onClick=${() => pickGoal(id)} icon=${Ico(I, 22)} title=${t} sub=${s}/>`)}</div>
       <p class="o-body o-mut" style="margin-top:18px">Da questa scelta dipende cosa trovi nell'app. La cambi quando vuoi, senza perdere i progressi.</p></div><//>`;
@@ -214,7 +225,7 @@ export function OrdineWelcome({ auth, onAuth, pre }) {
           <div class="o-grow o-col" style="gap:1px"><h2 style="font-size:20px;line-height:24px;font-weight:800">${P.name}</h2><span class="o-s">${pathMeta(course)}</span></div></div>
         <${PathRoute} c=${course} first=${first}/></div></div></div>
     <div class="o-foot" style="border-top:2px solid ${SEP}">${err && html`<p class="o-s" style="color:#B3261E;font-weight:700;margin-bottom:8px;text-align:center" role="alert">${err}</p>`}
-      <${Btn} cls="lg" disabled=${busy} onClick=${create}>${busy ? 'Un attimo…' : known.length && first ? 'Inizia da ' + first.title : 'Inizia la prima lezione'}<//>
+      <${Btn} cls="lg" disabled=${busy} onClick=${create}>${busy ? 'Un attimo…' : inv ? 'Vai alla sfida' : known.length && first ? 'Inizia da ' + first.title : 'Inizia la prima lezione'}<//>
       <p class="o-s" style="text-align:center;margin-top:10px">Cambi obiettivo quando vuoi, in Impostazioni.</p></div></div>`;
   return html`<div class="o-app">${body}</div>`;
 }

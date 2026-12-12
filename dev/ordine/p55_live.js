@@ -24,6 +24,8 @@ try {
   if (m) { sessionStorage.setItem(LIVE_INV, m[1].toUpperCase()); history.replaceState(null, '', location.pathname + location.search); }
 } catch (e) {}
 function liveInvito() { try { const c = sessionStorage.getItem(LIVE_INV); sessionStorage.removeItem(LIVE_INV); return c && LIVE_RE.test(c) ? c : null; } catch (e) { return null; } }
+// c'è un invito in attesa? (lo guarda e basta: lo usa l'app quando si apre)
+function liveInvitoC() { try { const c = sessionStorage.getItem(LIVE_INV); return SFIDE_ON && c && LIVE_RE.test(c) ? c : null; } catch (e) { return null; } }
 // per ogni stanza il telefono ha un codice suo, segreto: serve per rientrare nello stesso posto se cade la connessione
 function livePids() { try { return JSON.parse(localStorage.getItem(LIVE_PID) || '{}') || {}; } catch (e) { return {}; } }
 function livePidSave(codice, pid) {

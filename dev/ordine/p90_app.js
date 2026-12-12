@@ -82,7 +82,8 @@ export function OrdineApp({ kit }) {
     go(); window.addEventListener('fl-or', go); return () => window.removeEventListener('fl-or', go);
   }, []);
   // link di una sfida dal vivo (…#sfida=CODICE): si apre direttamente la stanza
-  useEffect(() => { const c = liveInvito(); if (c) { setStack([]); setTab('sfide'); nav.go('live', { codice: c }); } }, []);
+  const invRef = useRef(null), [dopo, setDopo] = useState(false);
+  useEffect(() => { const c = liveInvito(); if (c) { invRef.current = c; setStack([]); setTab('sfide'); nav.go('live', { codice: c }); } }, []);
   // link di una sfida a distanza (…#gara=…): si apre la sfida. Vale anche se il link arriva quando l'app è già aperta.
   useEffect(() => {
     const apri = g => { if (!g) return; setStack([]); setTab('sfide'); nav.go('pratica', { mode: 'a_link', invito: g }); };
@@ -98,6 +99,8 @@ export function OrdineApp({ kit }) {
     if (!st.mis || !MIS_PATHS[st.mis.goal]) s2set({ mis: misDerive(st) });
     // appena registrato: "Inizia la prima lezione" porta dritto alla lezione
     else if (st.mis.go) { const k = st.mis.go; s2set(x => ({ mis: Object.assign({}, x.mis, { go: null }) })); if (lessonByKey(k)) nav.go('lezione', { key: k }); }
+    // entrato dal link di una sfida senza le domande di benvenuto: le trova alla prima apertura senza un invito
+    if (st.onboard && st.onboard.dopo && !invRef.current) setDopo(true);
   }, []);
   const top = stack.length - 1;
   const tabScreen = tab === 'home' ? html`<${HomeScreen} nav=${nav}/>` : tab === 'allenati' ? (sub === 'test' ? html`<${TestScreen} nav=${nav}/>` : html`<${AllenatiScreen} nav=${nav}/>`)
@@ -108,6 +111,8 @@ export function OrdineApp({ kit }) {
     ${layer(top < 0, tabScreen, 'tab:' + tab + ':' + sub, false)}
     ${stack.map((e, k) => layer(k === top, SCREENS[e.name] ? SCREENS[e.name](Object.assign({ nav }, e.params)) : null, 'st' + e.id, true))}
     <${TermHost}/>
+    ${dopo && html`<${OrdineWelcome} dopo=${{ onDone: k => { setDopo(false); if (k && lessonByKey(k)) { setStack([]); setTab('home'); nav.go('lezione', { key: k }); } },
+      onSkip: () => { s2set(s => ({ onboard: Object.assign({}, s.onboard, { dopo: false }) })); setDopo(false); } }}/>`}
     ${trasl && html`<${BSheet} onClose=${traslDopo} label="FinLearn ha un nuovo indirizzo"><h2 class="o-big">FinLearn ha un nuovo indirizzo</h2>
       <p class="o-body o-mut" style="margin-top:6px">Questo indirizzo tra poco si spegne. Per portare con te i progressi bastano due passi.</p>
       <ol class="o-body" style="margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-weight:600"><li>Scarica i tuoi dati con il pulsante qui sotto.</li><li>Apri il nuovo indirizzo e tocca «Ho già un salvataggio».</li></ol>
