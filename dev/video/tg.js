@@ -234,6 +234,12 @@ const TG = (function () {
       if (s.tipo === 'bolle') { (s.chips || []).forEach((c) => { if (c._t != null) ev.push({ t: c._t, tipo: 'cartellino' }); }); if (s.tesoro && s.tesoro.scritta && s.tesoro.scritta._t != null) ev.push({ t: s.tesoro.scritta._t, tipo: 'cartellino' }); }
       if (s.mangia && s.mangia._t != null) ev.push({ t: s.mangia._t, tipo: 'sale' });
       if (s.finale && s.finale._t != null) { ev.push({ t: s.finale._t, tipo: 'numero' }); T.shakes.push(s.finale._t); }
+      // schermate da redazione
+      if (s.tipo === 'scheda') (s.chips || []).forEach((c) => { if (c._t != null) ev.push({ t: c._t, tipo: 'cartellino' }); });
+      if (s.tipo === 'possesso') { (s.nodi || []).forEach((x) => { if (x._t != null) ev.push({ t: x._t, tipo: 'passo' }); }); (s.legami || []).forEach((x) => { if (x._t != null) ev.push({ t: x._t + .2, tipo: 'cartellino' }); }); if (s.sotto && s.sotto._t != null) ev.push({ t: s.sotto._t, tipo: 'passo' }); }
+      if (s.tipo === 'documento') (s.righe || []).forEach((x) => { if (x._t != null) ev.push({ t: x._t, tipo: 'passo' }); });
+      if (s.tipo === 'tabellone') (s.righe || []).forEach((x) => { if (x.stato && x.stato._t != null) ev.push({ t: x.stato._t, tipo: 'timbro' }); });
+      if (s.tipo === 'linea') (s.punti || []).forEach((x) => { if (x._t != null) ev.push({ t: x._t, tipo: 'passo' }); });
     });
     ev.push({ t: last.t1 + .06, tipo: 'sigla' });
     const seen = {}; T.events = ev.filter((e) => e.t != null).sort((a, b) => a.t - b.t).filter((e) => { const k = e.tipo + Math.round(e.t * 20); if (seen[k]) return false; seen[k] = 1; return true; });
@@ -901,8 +907,110 @@ const TG = (function () {
     }
     return h;
   }
+  // ---------- schermate "da redazione": schede, giocatori, catena di proprietà, documento, tabellone, linea del tempo ----------
+  const timbroAt = (st, t, x, y) => (st && st._t != null && t >= st._t) ? chip(x, y, esc(st.testo), { bg: tinta(st.colore, C.menta), fs: 37, k: 2.4 - 1.4 * E.outBack(seg(t - st._t, 0, .2), 1.2), rot: -8, bd: 7, r: 12, sh: 7 }) : '';
+  const quando = (o, def) => o && o._t != null ? o._t : def;
+  // scheda: sigla (nel riquadro colorato), colore, nome, sotto (città), chips [{testo, colore, a}]
+  function scScheda(t, S) {
+    let h = tab(S.etichetta || 'WHO IS IT?', t, S.t0 + .04);
+    const k0 = pop(t, S.t0 + .1, .34, 1.5), sg = S.sigla || '';
+    h += `<div style="position:absolute;left:40px;top:92px;width:196px;height:196px;box-sizing:border-box;transform:scale(${k0.toFixed(3)});display:flex;align-items:center;justify-content:center;background:${tinta(S.colore, C.rosa)};border:7px solid ${C.ink};border-radius:24px;box-shadow:0 8px 0 ${C.ink};font:800 ${sg.length > 3 ? 52 : 66}px/1 ${DISP};letter-spacing:-.03em;color:${C.ink}">${esc(sg)}</div>`;
+    const k1 = seg(t, S.t0 + .18, S.t0 + .45);
+    h += `<div style="position:absolute;left:266px;top:96px;width:510px;opacity:${k1.toFixed(3)};transform:translateY(${px(30 * (1 - E.outBack(k1, 1.2)))})"><div style="font:800 56px/1 ${DISP};letter-spacing:-.03em;color:${C.ink}">${esc(S.nome || '')}</div>` +
+      `<div style="margin-top:14px;font:700 27px/1 ${MONO};letter-spacing:.04em;color:${C.mut}">${esc(S.sotto || '')}</div></div>`;
+    h += `<div style="position:absolute;left:40px;top:318px;display:flex;gap:14px">` + (S.chips || []).map((c) => { const k = pop(t, quando(c, S.t0 + .5), .3, 1.8);
+      return `<div style="transform:scale(${k.toFixed(3)});white-space:nowrap;font:700 27px/1 ${MONO};color:${C.ink};background:${tinta(c.colore)};border:5px solid ${C.ink};border-radius:14px;padding:10px 15px">${esc(c.testo)}</div>`; }).join('') + `</div>`;
+    return h;
+  }
+  // giocatori: banche [{nome, citta, colore, a}] in due colonne, ognuna con il suo colore fisso
+  function scGiocatori(t, S) {
+    let h = tab(S.etichetta || 'THE PLAYERS', t, S.t0 + .04);
+    const w = 362, hh = 88;
+    (S.banche || []).forEach((b, i) => {
+      const x = 30 + (i % 2) * (w + 18), y = 86 + Math.floor(i / 2) * (hh + 12), k = pop(t, quando(b, S.t0 + .12 + .1 * i), .3, 1.6);
+      h += `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${hh}px;box-sizing:border-box;transform:scale(${k.toFixed(3)});display:flex;align-items:center;gap:16px;background:#fff;border:6px solid ${C.ink};border-radius:18px;overflow:hidden">` +
+        `<div style="width:30px;flex-shrink:0;align-self:stretch;background:${tinta(b.colore)};border-right:6px solid ${C.ink}"></div>` +
+        `<div><div style="font:800 32px/1 ${DISP};letter-spacing:-.02em;white-space:nowrap;color:${C.ink}">${esc(b.nome)}</div><div style="margin-top:8px;font:700 21px/1 ${MONO};letter-spacing:.04em;color:${C.mut}">${esc(b.citta || '')}</div></div></div>`;
+    });
+    return h;
+  }
+  // possesso: nodi [{nome, colore, a}] in fila, legami [{testo, a, tratteggio}] tra un nodo e il successivo (frecce con la quota sopra),
+  // sotto {nome, colore, testo, a}: chi arriva da sotto sul primo nodo; evidenzia [{nodo, a}]; timbro {testo, colore, a}
+  function scPossesso(t, S) {
+    let h = tab(S.etichetta || 'WHO OWNS WHAT', t, S.t0 + .04);
+    const N = S.nodi || [], L = S.legami || [], n = N.length, gap = 58, W = (760 - gap * (n - 1)) / n, y = 124, hh = 116;
+    const X = (i) => 30 + i * (W + gap), tn = (i) => quando(N[i], S.t0 + .15 + .3 * i);
+    let g = '';
+    L.forEach((l, i) => {
+      if (i >= n - 1) return; const ta = quando(l, tn(i + 1) - .15), u = E.inOut(seg(t, ta, ta + .3)); if (u <= 0) return;
+      const xa = X(i) + W + 6, xb = xa + (gap - 12) * u, yy = y + hh / 2;
+      g += `<path d="M${xa} ${yy} H${xb - 6}" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"${l.tratteggio ? ' stroke-dasharray="8 11"' : ''}/>`;
+      if (u > .85) g += `<path d="M${xb - 18} ${yy - 14} L${xb} ${yy} L${xb - 18} ${yy + 14}" fill="none" ${ST(8)}/>`;
+    });
+    const so = S.sotto;
+    if (so && t >= quando(so, S.t0 + .3)) {
+      const ta = quando(so, S.t0 + .3), u = E.inOut(seg(t, ta + .15, ta + .45)), cx = X(0) + W / 2, y0 = 300, y1 = y + hh + 10;
+      if (u > 0) g += `<path d="M${cx} ${y0 - 6} V${(y0 - 6 - (y0 - 6 - y1 - 6) * u).toFixed(1)}" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" stroke-dasharray="8 11"/>` +
+        (u > .85 ? `<path d="M${cx - 14} ${y1 + 22} L${cx} ${y1 + 4} L${cx + 14} ${y1 + 22}" fill="none" ${ST(8)}/>` : '');
+    }
+    h += svgL(g);
+    N.forEach((o, i) => {
+      const k = pop(t, tn(i), .32, 1.6), ev = (S.evidenzia || []).find((e) => e.nodo === i && e._t != null && t >= e._t), b = ev ? E.bump(seg(t, ev._t, ev._t + .5)) : 0;
+      h += `<div style="position:absolute;left:${X(i).toFixed(1)}px;top:${y}px;width:${W.toFixed(1)}px;height:${hh}px;box-sizing:border-box;transform:scale(${(k * (1 + .08 * b)).toFixed(3)});display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;` +
+        `background:${tinta(o.colore)};border:6px solid ${C.ink};border-radius:18px;box-shadow:0 ${ev ? 0 : 7}px 0 ${C.ink}${ev ? `,0 0 0 9px ${C.giallo},0 0 0 15px ${C.ink}` : ''};font:800 ${o.nome.length > 9 ? 29 : 33}px/1.02 ${DISP};letter-spacing:-.02em;color:${C.ink}">${esc(o.nome)}</div>`;
+    });
+    L.forEach((l, i) => { if (i < n - 1 && l.testo) h += chip(X(i) + W + gap / 2, y - 26, esc(l.testo), { fs: 26, bg: C.giallo, k: pop(t, quando(l, tn(i + 1) - .15) + .2, .3, 1.8) }); });
+    if (so) {
+      const k = pop(t, quando(so, S.t0 + .3), .32, 1.6);
+      h += `<div style="position:absolute;left:${X(0)}px;top:300px;width:${Math.max(W, 262).toFixed(1)}px;height:74px;box-sizing:border-box;transform:scale(${k.toFixed(3)});display:flex;align-items:center;justify-content:center;white-space:nowrap;background:${tinta(so.colore, C.menta)};border:6px solid ${C.ink};border-radius:18px;font:800 29px/1 ${DISP};color:${C.ink}">${esc(so.nome)}</div>`;
+      if (so.testo) h += `<div style="position:absolute;left:${X(0) + Math.max(W, 262) + 22}px;top:322px;opacity:${seg(t, quando(so, S.t0 + .3) + .3, quando(so, S.t0 + .3) + .6).toFixed(3)};white-space:nowrap;font:700 26px/1 ${MONO};color:${C.ink}">${esc(so.testo)}</div>`;
+    }
+    h += timbroAt(S.timbro, t, 620, 338);
+    return h;
+  }
+  // documento: un foglio ufficiale (intestazione, titolo, righe [{testo, a}]) e un timbro {testo, colore, a}
+  function scDocumento(t, S) {
+    let h = `<div style="position:absolute;left:0;top:0;width:${MW}px;height:${MH}px;background:#F1F3F7"></div>` + tab(S.etichetta || 'THE REFEREE', t, S.t0 + .04);
+    const k = seg(t, S.t0 + .08, S.t0 + .4), kk = E.outBack(k, 1.3);
+    h += `<div style="position:absolute;left:46px;top:84px;width:560px;height:292px;box-sizing:border-box;transform:rotate(-2deg) translateY(${px(50 * (1 - kk))});opacity:${k > 0 ? 1 : 0};background:#fff;border:6px solid ${C.ink};border-radius:12px;box-shadow:0 8px 0 ${C.ink};padding:22px 28px;color:${C.ink}">` +
+      `<div style="font:700 21px/1 ${MONO};letter-spacing:.05em;color:${C.mut}">${esc(S.intestazione || '')}</div>` +
+      `<div style="margin:12px 0 14px;font:800 54px/1 ${DISP};letter-spacing:-.03em">${esc(S.titolo || '')}</div><div style="height:5px;background:${C.ink};margin-bottom:12px"></div>` +
+      (S.righe || []).map((r) => { const u = seg(t, quando(r, S.t0 + .4), quando(r, S.t0 + .4) + .25); return `<div style="white-space:nowrap;font:700 27px/1.45 ${MONO};opacity:${u.toFixed(3)};transform:translateX(${px(-14 * (1 - u))})">${esc(r.testo)}</div>`; }).join('') + `</div>`;
+    h += timbroAt(S.timbro, t, 650, 300);
+    return h;
+  }
+  // tabellone: righe [{nome, data, stato {testo, colore, a}, a}], una partita per riga con il suo stato
+  function scTabellone(t, S) {
+    let h = tab(S.etichetta || 'SCOREBOARD', t, S.t0 + .04);
+    (S.righe || []).forEach((r, i) => {
+      const ta = quando(r, S.t0 + .15 + .22 * i), u = seg(t, ta, ta + .25); if (u <= 0) return;
+      const st = r.stato || {}, ks = pop(t, quando(st, ta + .15), .3, 1.9);
+      h += `<div style="position:absolute;left:30px;top:${88 + i * 72}px;width:745px;height:72px;box-sizing:border-box;border-bottom:4px solid #E3E6EC;display:flex;align-items:center;opacity:${u.toFixed(3)};transform:translateX(${px(-30 * (1 - u))});color:${C.ink}">` +
+        `<div style="flex:1;font:800 29px/1 ${DISP};letter-spacing:-.02em;white-space:nowrap">${esc(r.nome)}</div>` +
+        `<div style="font:700 21px/1 ${MONO};color:${C.mut};margin-right:14px;white-space:nowrap">${esc(r.data || '')}</div>` +
+        `<div style="width:206px;box-sizing:border-box;text-align:center;transform:scale(${ks.toFixed(3)});white-space:nowrap;font:700 23px/1 ${MONO};background:${tinta(st.colore, C.grigio)};border:5px solid ${C.ink};border-radius:14px;padding:9px 6px">${esc(st.testo || '')}</div></div>`;
+    });
+    return h;
+  }
+  // linea: punti [{data, testo, colore, a}] su una linea del tempo che si allunga; le scritte si alternano sopra e sotto
+  function scLinea(t, S) {
+    let h = tab(S.etichetta || 'THE MOVES', t, S.t0 + .04);
+    const P = S.punti || [], n = P.length, xa = 100, xb = 720, yl = 226, X = (i) => xa + (xb - xa) * (n < 2 ? .5 : i / (n - 1)), tp = (i) => quando(P[i], S.t0 + .2 + .3 * i);
+    let last = -1; P.forEach((p, i) => { if (t >= tp(i)) last = i; });
+    const xe = last < 0 ? xa : last === 0 ? X(0) : lerp(X(last - 1), X(last), E.inOut(seg(t, tp(last), tp(last) + .3)));
+    let g = `<path d="M${xa - 40} ${yl} H${xb + 40}" ${ST(7)} opacity=".15"/>` + (last >= 0 ? `<path d="M${xa - 40} ${yl} H${xe.toFixed(1)}" ${ST(8)}/>` : '');
+    h += svgL(g);
+    P.forEach((p, i) => {
+      if (t < tp(i)) return; const k = pop(t, tp(i) + (i ? .2 : 0), .3, 1.8), up = i % 2 === 0, x = X(i);
+      h += `<div style="position:absolute;left:${x - 19}px;top:${yl - 19}px;width:38px;height:38px;box-sizing:border-box;border-radius:50%;transform:scale(${k.toFixed(3)});background:${tinta(p.colore, C.giallo)};border:6px solid ${C.ink}"></div>`;
+      h += `<div style="position:absolute;left:${x - 100}px;width:200px;${up ? `bottom:${MH - yl + 32}px` : `top:${yl + 32}px`};text-align:center;opacity:${seg(k, 0, .4).toFixed(3)};color:${C.ink}">` +
+        `<div style="font:700 21px/1 ${MONO};letter-spacing:.04em;color:${C.mut}">${esc(p.data || '')}</div><div style="margin-top:6px;font:800 27px/1.05 ${DISP};letter-spacing:-.02em">${esc(p.testo || '')}</div></div>`;
+    });
+    return h;
+  }
   const SCREENS = { titolo: scTitolo, numero: scNumero, catena: scCatena, scelta: scScelta, confronto: scConfronto, grafico: scGrafico, saluto: scSaluto,
-    capitolo: scCapitolo, griglia: scGriglia, formula: scFormula, mappa: scMappa, bolle: scBolle };
+    capitolo: scCapitolo, griglia: scGriglia, formula: scFormula, mappa: scMappa, bolle: scBolle,
+    scheda: scScheda, giocatori: scGiocatori, possesso: scPossesso, documento: scDocumento, tabellone: scTabellone, linea: scLinea };
 
   // ---------- lo studio ----------
   const layer = (inner, dx) => `<div style="position:absolute;left:0;top:0;width:${MW}px;height:${MH}px;transform:translateX(${px(dx)})">${inner}</div>`;
