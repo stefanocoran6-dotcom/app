@@ -1,6 +1,6 @@
-const CACHE = 'finlearn-v79';
+const CACHE = 'finlearn-v80';
 // La pagina si salva come './' e non come './index.html': su Cloudflare /index.html rimanda a /, e una risposta arrivata da un rimando non può aprire una pagina.
-const SHELL = ['./', './app.js', './ordine.js', './ordine_en.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './favicon.svg', './notizie.json', './notizie/indice.json'];
+const SHELL = ['./', './app.js', './ordine.js', './rally/casa80.webp', './ordine_en.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './favicon.svg', './notizie.json', './notizie/indice.json'];
 
 // install: scarica il guscio saltando la cache HTTP del browser, così non si salva una versione vecchia
 self.addEventListener('install', (e) => {

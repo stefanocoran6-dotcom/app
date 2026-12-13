@@ -155,7 +155,7 @@ export function OrdineWelcome({ auth, onAuth, pre, dopo }) {
   const pickGoal = id => { setGoal(id); setKnown([]); };
   const fromStart = () => { if (start === 'some') { setPl(/* IT78 */verifica79(picked79) || /* /IT78 */placementFor(goal)); setQi(0); setRes([]); setSel(null); setKnown([]); setStep('quiz'); } else { setKnown([]); setStep('pronta'); } };
   const answer = () => { const it = pl.items[qi], ok = sel === it.q.ans, r = [...res, ok];
-    try { recordAnswer(it.q, ok); } catch (e) {}
+    try { /* IT78 */if (LANG !== 'it') /* /IT78 */recordAnswer(it.q, ok); } catch (e) {}
     setRes(r); setSel(null);
     if (qi < pl.items.length - 1) setQi(qi + 1); else { setKnown(placementKnown(pl, r)); setStep('esito'); } };
   const head = (pose, lab, title, minH = 156) => html`<${Rally} pose=${pose} w=${190} alt="" style="position:absolute;right:-14px;top:-10px"/>

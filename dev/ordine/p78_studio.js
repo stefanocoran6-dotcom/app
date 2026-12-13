@@ -876,9 +876,10 @@ function Page79({nav,title,back,children,color=AZ,pose='indica',pill,foot,tabs=f
 }
 function Oggi79({nav}){
   const g=giornoStato(), played=g.r.length>=GIORNO_N;
-  const review=()=>dueLessons().length?nav.go('pratica',{mode:'ravviva'}):erroriDaRifare().length?nav.go('pratica',{mode:'a_errori'}):nav.go('pratica',{mode:'mix'});
+  const p=profilo80();
+  const review=()=>p.rip.length?ripasso80(nav,p):nav.tab('allenati');
   return html`<div><h2>Oggi</h2><div class="o-home-actions">
-    <${Btn} cls="sm" bg=${MENTA} onClick=${review}>${Ico(History,18)} Ripasso<//>
+    <${Btn} cls="sm" bg=${MENTA} onClick=${review}>${Ico(p.rip.length?History:Dumbbell,18)} ${p.rip.length?'Ripasso':'Allenati'}<//>
     <${Btn} cls="sm" bg=${PESCA} onClick=${()=>played?nav.tab('sfide'):nav.go('pratica',{mode:'a_giorno'})}>
     ${PathIco(D_TABS.sfide,18)}${played?'Sfida · '+g.r.filter(Boolean).length+'/'+GIORNO_N:'Sfida del giorno'}<//>
   </div></div>`;
@@ -1143,22 +1144,6 @@ function Sim79({nav,id}){
     <${Prova78} id=${id}/>
     <button class="o-link" onClick=${()=>apri78(nav,x,l)}>Apri il caso completo</button>
   <//>`;
-}
-function Allenamento79({nav}){
-  useS2();
-  const r=attiva79(), labs=Object.keys(LAB78).map(laboratorio79), ine=lab=>r.caps.includes(lab.x);
-  const first=labs.find(z=>ine(z)&&!capFatto(z.x))||labs.find(ine);
-  const item=({x,l,id},card)=>html`<${Item79} key=${id} icon=${CAT_STILE[x.corso.mat.cat][1]} color=${x.corso.mat.color}
-     title=${l.title} sub=${card?'Per il tuo percorso · '+r.title:x.corso.mat.nome}
-     click=${()=>nav.go('sim79',{id})} card=${card}/>`;
-  return html`<section class="train79">
-    <${Oggi79} nav=${nav}/>
-    <div class="between79 gap79"><h2>Prova con i numeri</h2><small>${labs.length} laboratori</small></div>
-    ${first&&item(first,true)}
-    <h3 class="gap79">${first?'Altri laboratori':'Laboratori'}</h3>
-    ${labs.filter(z=>z!==first).sort((a,b)=>Number(ine(b))-Number(ine(a))).slice(0,3).map(z=>item(z,false))}
-    <button class="o-link" onClick=${()=>nav.go('laboratori78')}>Tutti i laboratori</button>
-  </section>`;
 }
 Object.assign(SCREENS,{
   catalogo:p=>html`<${Esplora79} ...${p}/>`,
