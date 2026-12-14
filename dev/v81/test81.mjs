@@ -6,7 +6,7 @@ const root=new URL('../../',import.meta.url);
 const file=name=>fs.readFileSync(new URL(name,root),'utf8');
 const read=f=>file('sfide/sito/v81/'+f);
 for(const name of ['app.js','ordine.js','ordine_en.js','index.html','manifest.webmanifest','sw.js'])
- assert.equal(file('sfide/sito/'+name),file(name));
+ assert.equal(file('sfide/sito/v80/'+name),name==='sw.js'?file(name).replace('k !== CACHE',"k.startsWith('finlearn-v80') && k !== CACHE"):file(name));
 for(const file of ['app.js','ordine.js','ordine_en.js'])assert.ok(read(file).includes("from './storage81.js'"));
 assert.ok(!read('sigla.js').includes('emblem'));
 assert.ok(!read('sigla.js').includes('r3-'));
