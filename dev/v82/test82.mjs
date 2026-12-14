@@ -9,23 +9,29 @@ assert.ok(!/word\.offsetWidth|letters\[0\]\.offsetWidth/.test(sigla));
 // Esegui il componente e il timer generati con un orologio controllato.
 // La geometria del logo viene verificata separatamente sul simulatore.
 async function checkIntro(code,seen,search,full,duration,offset=0){
- let frame,position,done=0;
- const audio={paused:true,pause(){},play(){}},sound={setAttribute(){}};
+ let frame,position,scene,done=0;
+ const audio={paused:true,playbackRate:1,pause(){},play(){}},sound={setAttribute(){}};
  const parts={audio,'.audio81':sound,'.stage81':{style:{},replaceChildren(){}},'.skip81':{}};
  const root={style:{},clientWidth:393,clientHeight:852,querySelector:q=>parts[q]};
  const env={window:{matchMedia:()=>({matches:false}),addEventListener(){},removeEventListener(){}},
    document:{documentElement:{lang:'it'}},requestAnimationFrame:fn=>{frame=fn},cancelAnimationFrame(){},
    useEffect:fn=>fn(),useRef:()=>({current:root}),ordInjectCss(){},html:()=>null,LANG:'it',
    location:{search},URLSearchParams,LS:{raw:()=>seen},localStorage:{setItem(){}},
-   onComplete:()=>done++,full,record:ms=>{position=ms}};
+   onComplete:()=>done++,full,record:(name,ms)=>{scene=name;position=ms}};
  const component=code.slice(code.indexOf('export function OrdineSplash'),code.indexOf('const GOALS =',code.indexOf('export function OrdineSplash')));
- vm.runInNewContext([sigla,component,'makeSplash=()=>({}); splashFrame=(_,ms)=>record(ms); OrdineSplash({onComplete,full});'].join('\n').replaceAll('export function ','function '),env);
+ const run=`makeSplash=()=>({}); prepareFirst=()=>{};
+   firstFrame=(_,ms)=>record('coin',ms); splashFrame=(_,ms)=>record('classic',ms);
+   OrdineSplash({onComplete,full});`;
+ vm.runInNewContext([sigla,component,run].join('\n').replaceAll('export function ','function '),env);
  frame(100);
  assert.equal(position,offset);
+ assert.equal(scene,duration===3000?'coin':'classic');
+ assert.equal(!!audio.src?.startsWith('data:audio/mpeg;base64,'),scene==='coin');
  frame(100+duration/2);
  await sound.onclick();
- assert.ok(Math.abs(audio.currentTime-(offset+5720)/2000)<1e-6);
- assert.equal(audio.playbackRate,(5720-offset)/duration);
+ assert.equal(position,offset+duration/2);
+ assert.equal(audio.currentTime,position/1000);
+ assert.equal(audio.playbackRate,1);
  frame(100+duration-1); assert.equal(done,0);
  frame(100+duration); assert.equal(done,1);
 }
