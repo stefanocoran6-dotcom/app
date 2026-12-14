@@ -38,5 +38,11 @@ export function centerSplash(source,mark,swap,range){
  code=swap(code,'xx=mix(196.5,left,c);','xx=mix(196.5,logoFrame82(s,h).coin,c);');
  code=swap(code,'x=68+(42+h*98)','x=logoFrame82(s,t).coin+(42+h*98)');
  code=swap(code,'(start===958?196:97)','s.target[0]');
+ // La stessa sequenza dura 3 s solo al primo accesso. Riapertura e replay
+ // conservano sia il punto di partenza sia la velocità originale.
+ code=swap(code,'function play81(root, quick, onDone) {',
+   'function play81(root, quick, onDone, first=false) {\n const rate=first && !quick ? END/3000 : 1;');
+ code=swap(code,'now=time-start;', 'now=(time-start)*rate;');
+ code=swap(code,'audio.currentTime=now/1000;', 'audio.playbackRate=rate; audio.currentTime=now/1000;');
  return code;
 }
