@@ -26,7 +26,7 @@ function homeTransition(s,t){
  alpha(s.word,1);
 }
 
-export function centerSplash(source,mark,swap,range){
+export function centerSplash(source,mark,swap,range,firstScene,sound){
  if((mark.match(/data-x="/g)||[]).length!=='centcraft'.length)throw Error('Marchio incompleto');
  let code=range(source,'  </svg>\n  <div class="cc-word">',"  root.classList.add('isLaunching')",()=>mark+'  </svg>`;\n');
  code=swap(code,"const word=g('.cc-word');","const word=g('.word82');");
@@ -38,11 +38,14 @@ export function centerSplash(source,mark,swap,range){
  code=swap(code,'xx=mix(196.5,left,c);','xx=mix(196.5,logoFrame82(s,h).coin,c);');
  code=swap(code,'x=68+(42+h*98)','x=logoFrame82(s,t).coin+(42+h*98)');
  code=swap(code,'(start===958?196:97)','s.target[0]');
- // La stessa sequenza dura 3 s solo al primo accesso. Riapertura e replay
- // conservano sia il punto di partenza sia la velocità originale.
+ // Il primo ingresso ha una scena e una traccia proprie. La riapertura
+ // e la sigla lunga continuano ad usare i fotogrammi originali.
  code=swap(code,'function play81(root, quick, onDone) {',
-   'function play81(root, quick, onDone, first=false) {\n const rate=first && !quick ? END/3000 : 1;');
- code=swap(code,'now=time-start;', 'now=(time-start)*rate;');
- code=swap(code,'audio.currentTime=now/1000;', 'audio.playbackRate=rate; audio.currentTime=now/1000;');
- return code;
+   'function play81(root, quick, onDone, first=false) {\n const opening=first && !quick, end=opening?FIRST_END:END;');
+ code=swap(code,'if(now>=END)', 'if(now>=end)');
+ code=swap(code,'splashFrame(scene,now);','if(opening) firstFrame(scene,now); else splashFrame(scene,now);');
+ code=swap(code,'1-ease(now,5470,5720)','1-ease(now,end-250,end)');
+ code=swap(code,"scene=makeSplash(stage,'avvio');",
+   "scene=makeSplash(stage,'avvio');\n   if(opening){prepareFirst(scene); firstFrame(scene,0); audio.src='data:audio/mpeg;base64,"+sound+"';}");
+ return code+'\n'+firstScene;
 }

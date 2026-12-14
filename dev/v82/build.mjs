@@ -100,7 +100,8 @@ export function build82(site){
  const extra=['menta.svg','lilla.svg','coppa.svg','stelle.svg'];
  for(const f of [...extra,'storage82.js'])put(f,src(f));
  for(const f of ['sigla.mp3','moneta.svg','favicon.svg','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'])cpSync(join(base,f),join(site,f));
- put('sigla.js',centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range));
+ const sound=readFileSync(new URL('./moneta.mp3',import.meta.url)).toString('base64');
+ put('sigla.js',centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range,src('primo-avvio.js'),sound));
  put('index.html',swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'"));
  const manifest=JSON.parse(read('v81/manifest.webmanifest'));
  delete manifest.orientation;
@@ -111,7 +112,7 @@ export function build82(site){
  put('app.js',application);
  for(const f of ['ordine.js','ordine_en.js'])put(f,screens(read('v81/'+f),f==='ordine.js'));
  let sw=read('v81/sw.js').replaceAll('centcraft-81-','centcraft-82-').replaceAll('./storage81.js','./storage82.js').replaceAll('caches.match(','localMatch(');
- sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-c';");
+ sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-d';");
  sw=swap(sw,'const SHELL = [','const localMatch=q=>caches.open(CACHE).then(c=>c.match(q));\nconst SHELL = ['+extra.map(f=>JSON.stringify('./'+f)).join(',')+',');
  sw=swap(sw,'const u = new URL(e.request.url);',"const u = new URL(e.request.url);\n  if(u.origin===self.location.origin && /^\\/v(?:80|81)\\//.test(u.pathname))return;");
  put('sw.js',sw);
