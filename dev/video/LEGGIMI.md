@@ -45,7 +45,7 @@ Senza `tempi.js` i tempi sono stimati a 2,2 parole al secondo (il passo della vo
 
 ## La scheda dell'episodio (`video.js`)
 
-Ogni episodio è una scheda: battute, schermate e gesti scelti dalle librerie di `tg.js`. Codice nuovo serve solo quando una storia chiede un disegno che non c'è ancora. Tre esempi completi: `episodi/2026-11-10-bollette.js` (una notizia, 30 secondi), `episodi/2026-11-11-jensen-huang.js` (uno speciale di 4 minuti, a capitoli) e `episodi/2026-11-11-jensen-huang-en.js` (lo stesso speciale in inglese). Ogni episodio si salva in `episodi/` con il suo nome, poi si copia in `video.js` per montarlo.
+Ogni episodio è una scheda: battute, schermate e gesti scelti dalle librerie di `tg.js`. Codice nuovo serve solo quando una storia chiede un disegno che non c'è ancora. Esempi completi: `episodi/2026-11-10-bollette.js` (una notizia, 30 secondi), `episodi/2026-11-11-jensen-huang.js` (uno speciale di 4 minuti, a capitoli), `episodi/2026-11-11-jensen-huang-en.js` (lo stesso speciale in inglese), `episodi/2026-12-12-risiko-en.js` (uno speciale in inglese con le schermate da redazione) e `episodi/2026-12-12-settimana.js` (la settimana in cinque numeri: la vetrina dei grafici animati, con le quotazioni dei tabelloni). Ogni episodio si salva in `episodi/` con il suo nome, poi si copia in `video.js` per montarlo.
 
 - **`lingua`**: `'it'` (se manca) o `'en'`. Cambia il labiale di Rally, le scritte fisse dello studio (CAPITOLO/CHAPTER, DI/OF, Seguimi/Follow me), le parole deboli su cui un sottotitolo non deve finire e la lingua del riconoscitore vocale in `tempi.py` e `giunta.py`. Tutto il resto (battute, schermate, `rubrica`, `nastro`, `motto`) si scrive già nella lingua dell'episodio. In inglese un numero detto come una parola sola si scrive con i trattini in `dice` ("nineteen-ninety-three", "one-twenty-eight", "three-D"), così corrisponde alla parola "1993" di `mostra`; `tempi.py` riconosce le letture inglesi dei numeri (anni a coppie, "two thousand seven", "$5 trillion").
 
@@ -67,6 +67,15 @@ Ogni episodio è una scheda: battute, schermate e gesti scelti dalle librerie di
 | `griglia` | lo schermo fatto di pixel. `modo` assente: l'immagine si disegna (`disegna` {a, fino}) e un puntino si ingrandisce (`lente` {a, i, j, testo}); `modo: 'confronto'`: `sinistra` {a, testo, nota} colora un puntino alla volta, `destra` {a, testo, nota} si riempie tutta insieme su `tutti` {a}; `modo: 'pioggia'`: tanti puntini insieme (`pioggia` {a}), `chips` sotto |
 | `formula` | `etichetta`, `termini` [{testo, nota, colore, a}] uniti da `operatori` (di solito × e =); l'ultimo è il risultato, in giallo |
 | `saluto` | `segui` {a}, `motto` |
+| `contatore` | un numero che gira come un contachilometri e si ferma con un colpo: `etichetta`, `parte` (di solito 0), `valore`, `decimali`, `prima` e `dopo` (per esempio '€' o ' mld €'), `conta` {a, durata}, `chips` [{testo, colore, a}], `fonte` |
+| `barre` | `etichetta`, `barre` [{nome, valore, testo, colore, a}] (fino a 4): ogni barra cresce sulla sua parola, poi compare il suo numero (`testo`, oppure {testo, a}); `max`; `fonte` |
+| `ciambella` | `etichetta`, `fette` [{nome, valore, testo, colore, a}] (fino a 4) disegnate una dopo l'altra, con la legenda accanto; `centro` {testo, nota, a} nel buco; `fonte` |
+| `borsa` | il grafico di un indice: `etichetta`, `indice`, `chiusura`, `valori` (le chiusure in fila) con `giorni`, `soglia` {valore, testo}, `variazione` (per esempio -1.11), `traccia` {a}, `numero` {a}, `altri` [{testo, colore, a}] (fino a 2) |
+| `lancetta` | un quadrante da `min` a `max` con `zone` [{al, colore}]: la lancetta va da `parte` a `valore` su `muovi` {a}; `testo` (o {testo, a}), `nota`, `estremi` |
+| `tempo` | `etichetta`, `tappe` [{data, testo, colore, a}] (fino a 3) su una linea che si allunga |
+| `ultimora` | una fascia a strisce attraversa lo schermo, poi resta la scritta (`testo`, di solito ULTIM'ORA) con la spia; `righe` (2) arrivano su `notizia` {a} |
+| `sigla` | il logo Linea animato con la data sotto: di solito la prima schermata, da zero |
+| `mappa`, `bolle`, `scheda`, `giocatori`, `possesso`, `documento`, `tabellone`, `linea` | le schermate da redazione dello speciale sul risiko: l'Italia con le città, chi mangia chi, la scheda di un'azienda, i protagonisti, chi possiede chi, un documento con il timbro, il tabellone dei risultati, la linea del tempo. I campi sono nei commenti di `tg.js` e nell'esempio `episodi/2026-12-12-risiko-en.js` |
 | `capitolo` | lo mette da solo `tg.js`, dai `capitoli` |
 
 Ogni schermata può scegliere `camera` (`schermo`, `rally` o `resta`), `zoom` [inizio, fine] e `fy` [inizio, fine].
@@ -120,3 +129,34 @@ mosse: [
 ```
 
 Limiti: tra una mossa e i gesti non c'è dissolvenza (è uno stacco); i costumi sono disegnati per la vista frontale, nelle mosse di profilo (corsa, arrampicata, scivolata, moonwalk, tuffo, surf) è meglio non metterli. Il braccio di Rally è corto: non arriva sopra la testa.
+
+## Le 27 scene della finanza (scene_finanza.js)
+
+Scene verticali intere, ognuna con Rally, una sua mossa (a volte un costume) e una frase-gancio in alto. Le vedi muoversi in `scene.html`.
+
+sala80, caveau, bancomat, ottovolante, ring (toro contro orso), luna, salvadanaio, palladineve (interesse composto), inflazione, bolla, bollette, scartoffie, stampante (banca centrale), slot, uova (diversificazione), albero (dividendi), scale (su con le scale, giù con l'ascensore), maratona, altalena (tassi e prezzi dei bond), notte, emergenza (fondo di emergenza), benzina, sgrammatura, fila, spiaggia (FIRE), commissioni, rate (compra ora, paghi dopo).
+
+Regola: nelle scene non ci sono numeri inventati. Dove servirebbe un dato c'è un disegno o un punto interrogativo; i dati veri vanno nei sottotitoli e nelle schermate dell'episodio, con la loro fonte.
+
+Nella scheda dell'episodio, per un tratto la scena intera prende il posto dello studio. Nel TG la scena sale di 300 px: Rally poggia sul nastro e i sottotitoli stanno sul pavimento; la frase-gancio è spenta (gancio: true per accenderla).
+
+```js
+ambientazioni: [
+  { n: 'bollette', a: 'fatto:@inizio', fino: 'fatto:@fine' },            // senza «fino» dura 4 secondi
+  { n: 'luna', a: 'cripto:Bitcoin', mossa: 'stella', costume: null, gancio: true }   // mossa, costume e gancio si possono cambiare
+]
+```
+
+## Lo studio e il logo
+
+- **La Sala della Borsa** (scelta di Stefano del 13 dicembre 2026) è lo studio di tutti gli episodi: parete a led verde petrolio con candele di grafico decorative (non sono dati), bancone menta, logo sul fronte. Ai lati di Rally ci sono fino a quattro tabelloni con le quotazioni della puntata, scritte nella scheda: `quotazioni: [{ nome: 'FTSE MIB', valore: '−1,11%' }, { nome: 'STELLANTIS', valore: '+3,88%', su: true }]`. Solo dati verificati, con la fonte in un commento accanto; se `quotazioni` manca, i tabelloni non compaiono.
+- **Il logo Linea** (scelta del 13 dicembre 2026): una linea di Borsa verde attraversa la scritta e finisce in una freccia; l'etichetta «TG» è in carattere mono, il resto del nome in bianco con il bordo scuro. Si costruisce dal campo `rubrica` (`TG RALLY`, oppure `RALLY NEWS` in inglese, senza etichetta): se la rubrica cambia nome, il logo si adatta da solo. Si anima in circa un secondo nella sigla (`tipo: 'sigla'`), sta sul fronte del bancone e nel saluto finale.
+
+## Le prove (cartella `prove/`)
+
+Bozze fatte il 13 dicembre 2026 per scegliere, da aprire nel browser (servono `fonts.css` e `rally4.js` della cartella sopra):
+
+- `loghi-tg.html`: le sei proposte di logo (Stefano ha scelto la C, Linea).
+- `tipi-di-scena.html`: sei tipi di scena oltre il bancone (l'inviato, dentro il grafico, la lavagna, il duello, rispondo a voi, il primo piano).
+- `dentro-il-grafico.html`: la scena animata in cui Rally cammina, sale e scivola sulla linea del FTSE MIB della settimana. Non è ancora un modello della scheda: per usarla in un episodio va trasformata in un tipo di schermata o di ambientazione.
+- `studi-alternativi.js`: gli altri tre studi provati (Notte in città, Pop, Caveau). Si agganciava a una versione vecchia di `tg.js`: serve come riferimento per i disegni.

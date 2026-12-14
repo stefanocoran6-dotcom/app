@@ -1,0 +1,137 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:transparent}
+#p{position:relative;width:390px;height:844px;overflow:hidden;border-radius:46px;font-family:Inter}
+.wm{font-family:'Archivo Black';letter-spacing:-1.5px}
+.btn{display:block;width:100%;height:56px;border-radius:16px;border:0;font:700 17px Inter;display:flex;align-items:center;justify-content:center}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px}
+</style></head><body><div id="p"></div>
+<script src="marchio-lib.js"></script>
+<script>
+const s=(new URLSearchParams(location.search)).get('s')||'1';const P=document.getElementById('p');
+const L={
+// 1 · Splash pieno blu
+'1':()=>{P.style.background=`radial-gradient(circle at 50% 38%,#3566F2 0%,${BLU} 45%,#1B3FB8 100%)`;return statusBar('#fff')+`
+<div style="position:absolute;top:255px;left:0;right:0;display:flex;flex-direction:column;align-items:center">
+<div style="filter:drop-shadow(0 18px 30px rgba(10,20,60,.35))">${icona('A',148,W,BLU,GR,24)}</div>
+<div class="wm" style="color:#fff;font-size:44px;margin-top:30px">centcraft</div>
+<div style="color:#C7D6FF;font:500 17px Inter;margin-top:8px">The craft of money</div></div>
+<div style="position:absolute;bottom:70px;left:0;right:0;text-align:center;color:#C7D6FF;font:500 13px Inter;opacity:.8">un centesimo alla volta</div>
+<div class="home" style="background:#fff;opacity:.7"></div>`},
+// 2 · Benvenuto chiaro con pulsanti
+'2':()=>{P.style.background='#F6F8FF';return statusBar(INK)+`
+<div style="position:absolute;top:0;left:0;right:0;height:470px;background:${BLU};border-radius:0 0 44px 44px;overflow:hidden">
+${[[18,70,64],[300,80,54],[28,300,48],[318,300,62],[150,400,34],[250,40,30]].map(([x,y,z],i)=>`<div style="position:absolute;left:${x}px;top:${y}px;opacity:.13;transform:rotate(${i%2?14:-12}deg)">${segnoSolo('A',z,'#fff','#fff')}</div>`).join('')}
+<div style="position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center"><div style="filter:drop-shadow(0 16px 28px rgba(10,20,60,.35))">${icona('B',132,W,BLU,GR,24)}</div></div>
+<div class="wm" style="position:absolute;top:318px;left:0;right:0;text-align:center;color:#fff;font-size:38px">centcraft</div></div>
+<div style="position:absolute;top:500px;left:28px;right:28px">
+<div style="font:800 28px/1.15 Inter;color:${INK};letter-spacing:-.5px">L’arte dei soldi,<br>un centesimo alla volta.</div>
+<div style="font:500 16px/1.45 Inter;color:${MUT};margin-top:12px">Lezioni da 5 minuti per capire risparmio, investimenti e mercati.</div></div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px;display:grid;gap:12px">
+<div class="btn" style="background:${BLU};color:#fff">Inizia</div>
+<div class="btn" style="background:transparent;color:${BLU};border:2px solid #D6E0FF">Ho già un account</div></div>
+<div class="home" style="background:${INK};opacity:.8"></div>`},
+// 3 · Moneta (variante E), fondo sfumato con monete
+'3':()=>{P.style.background=`linear-gradient(170deg,#1E47D9 0%,${NAVY} 100%)`;return statusBar('#fff')+`
+${[[60,150,70],[300,120,46],[320,560,64],[40,600,40],[270,330,30],[80,420,26]].map(([x,y,s])=>`<div style="position:absolute;left:${x}px;top:${y}px;opacity:.16">${segnoSolo('E',s,'#fff','#fff')}</div>`).join('')}
+<div style="position:absolute;top:200px;left:0;right:0;display:flex;justify-content:center">
+<div style="width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFE7A0,#F2B93B 55%,#C98A16);box-shadow:0 20px 40px rgba(0,0,0,.35), inset 0 -6px 0 rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center">${segnoSolo('A',150,NAVY,GR)}</div></div>
+<div class="wm" style="position:absolute;top:430px;left:0;right:0;text-align:center;color:#fff;font-size:42px">centcraft</div>
+<div style="position:absolute;top:490px;left:40px;right:40px;text-align:center;color:#C7D6FF;font:500 17px/1.4 Inter">Ogni grande patrimonio comincia da un centesimo.</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:#fff;color:${NAVY}">Comincia da qui</div></div>
+<div class="home" style="background:#fff;opacity:.7"></div>`},
+// 4 · Onboarding a sinistra con monete che salgono
+'4':()=>{P.style.background='#fff';const cols=[2,3,4,6,8];return statusBar(INK)+`
+<div style="position:absolute;top:70px;left:24px;display:flex;align-items:center;gap:10px">${icona('B',40,BLU,W,GR,10)}<span class="wm" style="font-size:22px;color:${INK}">centcraft</span></div>
+<div style="position:absolute;top:150px;left:24px;right:24px;height:300px;border-radius:28px;background:#EEF3FF;overflow:hidden">
+<div style="position:absolute;bottom:26px;left:30px;right:30px;display:flex;align-items:flex-end;justify-content:space-between">
+${cols.map((n,i)=>`<div style="display:flex;flex-direction:column-reverse;gap:3px">${Array.from({length:n},()=>`<div style="width:44px;height:14px;border-radius:7px;background:linear-gradient(#F7CB57,#E2A52A);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)"></div>`).join('')}</div>`).join('')}</div>
+<svg style="position:absolute;left:0;top:0" width="342" height="300"><path d="M40,235 L105,210 L170,175 L235,130 L300,72" fill="none" stroke="${GR}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/><path d="M310,62 L292,66 L304,80 Z" fill="${GR}"/></svg></div>
+<div style="position:absolute;top:485px;left:24px;right:24px">
+<div style="font:800 32px/1.12 Inter;color:${INK};letter-spacing:-.6px">Piccoli passi.<br>Grandi interessi.</div>
+<div style="font:500 16px/1.45 Inter;color:${MUT};margin-top:12px">Impara come crescono i soldi, con esempi veri e conti fatti insieme.</div></div>
+<div style="position:absolute;bottom:112px;left:24px;display:flex;gap:6px"><span style="width:22px;height:8px;border-radius:4px;background:${BLU}"></span><span style="width:8px;height:8px;border-radius:4px;background:#D6E0FF"></span><span style="width:8px;height:8px;border-radius:4px;background:#D6E0FF"></span></div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:${BLU};color:#fff">Avanti</div></div>
+<div class="home" style="background:${INK};opacity:.8"></div>`},
+// 5 · Notte con la barra-freccia (variante D)
+'5':()=>{P.style.background=`radial-gradient(circle at 50% 30%,#1D3A9E 0%,${NAVY} 55%,#070E26 100%)`;return statusBar('#fff')+`
+<svg style="position:absolute;left:0;top:0" width="390" height="844">${[260,330,400,470].map(y=>`<line x1="30" y1="${y}" x2="360" y2="${y}" stroke="#fff" stroke-opacity=".06"/>`).join('')}
+<path d="M20,660 L90,640 L140,655 L200,600 L250,612 L320,545 L372,515" fill="none" stroke="${GR}" stroke-opacity=".35" stroke-width="3"/></svg>
+<div style="position:absolute;top:210px;left:0;right:0;display:flex;justify-content:center"><div style="filter:drop-shadow(0 0 30px rgba(34,197,94,.35))">${icona('D',150,BLU,W,GR,24)}</div></div>
+<div class="wm" style="position:absolute;top:400px;left:0;right:0;text-align:center;color:#fff;font-size:44px">centcraft</div>
+<div style="position:absolute;top:462px;left:0;right:0;text-align:center;color:${GR};font:700 14px Inter;letter-spacing:4px">THE CRAFT OF MONEY</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px;display:grid;gap:14px"><div class="btn" style="background:${GR};color:${NAVY}">Inizia gratis</div>
+<div style="text-align:center;color:#AFC0EE;font:500 15px Inter">Hai già un account? <b style="color:#fff">Accedi</b></div></div>
+<div class="home" style="background:#fff;opacity:.7"></div>`},
+// 6 · Minimale bianco, segno in negativo (variante F), scritta enorme
+'6':()=>{P.style.background='#fff';return statusBar(INK)+`
+<div style="position:absolute;top:120px;left:28px">${icona('F',84,BLU,W,GR,20)}</div>
+<div style="position:absolute;top:300px;left:28px;right:20px;font:800 50px/1 Inter;color:${INK};letter-spacing:-2px">Impara<br>i soldi<br>come un<br><span style="color:${BLU}">mestiere.</span></div>
+<div style="position:absolute;bottom:120px;left:28px;font:500 15px Inter;color:${MUT}">centcraft · lezioni brevi, conti veri</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px;display:flex;gap:12px"><div class="btn" style="background:${INK};color:#fff;flex:1">Inizia</div><div class="btn" style="background:#F1F5F9;color:${INK};width:110px">Accedi</div></div>
+<div class="home" style="background:${INK};opacity:.8"></div>`},
+// 7 · Il ¢ gigante tagliato dal bordo
+'7':()=>{P.style.background=BLU;return statusBar('#fff')+`
+<div style="position:absolute;left:-150px;top:60px">${segnoSolo('A',620,'#3A68F0','#4C7BF5')}</div>
+<div style="position:absolute;top:96px;left:28px;display:flex;align-items:center;gap:10px">${icona('A',38,W,BLU,GR,10)}<span class="wm" style="font-size:22px;color:#fff">centcraft</span></div>
+<div style="position:absolute;bottom:150px;left:28px;right:28px;font:800 46px/1.02 Inter;color:#fff;letter-spacing:-1.5px">Tutto<br>comincia<br>da un ¢.</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:#fff;color:${BLU}">Inizia</div></div>
+<div class="home" style="background:#fff;opacity:.7"></div>`},
+// 8 · Anteprima delle lezioni a ventaglio
+'8':()=>{P.style.background='#F6F8FF';const cards=[['#FDE68A','Interesse composto','Perché 100 € diventano di più'],['#BBF7D0','Cos’è un ETF','Un paniere in un solo acquisto'],['#C7D6FF','Inflazione','Perché il caffè costa di più']];return statusBar(INK)+`
+<div style="position:absolute;top:80px;left:0;right:0;display:flex;justify-content:center">${icona('A',64,BLU,W,GR,16)}</div>
+<div style="position:absolute;top:175px;left:0;right:0;height:330px">
+${[[-1,-36,-7],[1,36,7]].map(([k,dx,r])=>`<div style="position:absolute;left:${70+dx}px;top:52px;width:250px;height:250px;border-radius:26px;background:#fff;box-shadow:0 10px 26px rgba(15,30,74,.10);transform:rotate(${r}deg);overflow:hidden"><div style="height:70px;background:${k<0?'#FDE68A':'#BBF7D0'}"></div></div>`).join('')}
+<div style="position:absolute;left:70px;top:40px;width:250px;height:250px;border-radius:26px;background:#fff;box-shadow:0 14px 34px rgba(15,30,74,.16);padding:22px">
+<div style="width:52px;height:52px;border-radius:16px;background:#C7D6FF;display:flex;align-items:center;justify-content:center">${segnoSolo('A',36,INK,GR)}</div>
+<div style="font:800 21px Inter;color:${INK};margin-top:18px">Interesse composto</div><div style="font:500 14px/1.4 Inter;color:${MUT};margin-top:6px">Perché i soldi crescono sempre più in fretta</div>
+<div style="position:absolute;bottom:22px;left:22px;font:700 13px Inter;color:${BLU}">5 min · lezione</div></div></div>
+<div style="position:absolute;top:540px;left:28px;right:28px;text-align:center"><div style="font:800 28px/1.15 Inter;color:${INK};letter-spacing:-.5px">La finanza, una carta<br>alla volta.</div>
+<div style="font:500 16px/1.45 Inter;color:${MUT};margin-top:10px">Lezioni brevi, domande vere, zero gergo.</div></div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:${BLU};color:#fff">Inizia gratis</div></div>
+<div class="home" style="background:${INK};opacity:.8"></div>`},
+// 9 · Salvadanaio di vetro che si riempie
+'9':()=>{P.style.background=`linear-gradient(180deg,#EAF0FF 0%,#fff 60%)`;let monete='';const pos=[[150,560],[190,560],[230,560],[170,538],[210,538],[150,516],[190,516],[230,516],[170,494],[210,494],[190,472]];pos.forEach(([x,y])=>monete+=`<ellipse cx="${x+10}" cy="${y}" rx="22" ry="11" fill="#F2B93B" stroke="#C98A16" stroke-width="2"/>`);return statusBar(INK)+`
+<svg style="position:absolute;left:0;top:0" width="390" height="844">
+<rect x="112" y="300" width="156" height="290" rx="40" fill="#fff" stroke="${BLU}" stroke-width="6"/>
+<rect x="132" y="272" width="116" height="34" rx="12" fill="${BLU}"/>
+<rect x="165" y="282" width="50" height="8" rx="4" fill="#fff" opacity=".8"/>
+<rect x="128" y="330" width="10" height="210" rx="5" fill="#EAF0FF"/>
+${monete}
+<ellipse cx="190" cy="220" rx="26" ry="13" fill="#F2B93B" stroke="#C98A16" stroke-width="2"/>
+<path d="M190,238 L190,262" stroke="${GR}" stroke-width="5" stroke-linecap="round"/><path d="M181,256 L190,268 L199,256" fill="none" stroke="${GR}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div style="position:absolute;top:80px;left:24px;display:flex;align-items:center;gap:10px">${icona('B',36,BLU,W,GR,10)}<span class="wm" style="font-size:20px;color:${INK}">centcraft</span></div>
+<div style="position:absolute;top:620px;left:28px;right:28px;text-align:center"><div style="font:800 28px/1.15 Inter;color:${INK};letter-spacing:-.5px">Impara a farli crescere.</div>
+<div style="font:500 16px/1.45 Inter;color:${MUT};margin-top:8px">Dal primo risparmio al primo investimento.</div></div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:${BLU};color:#fff">Inizia</div></div>
+<div class="home" style="background:${INK};opacity:.8"></div>`},
+// 10 · Griglia di ¢, uno solo verde
+'10':()=>{P.style.background=NAVY;let g='';for(let r=0;r<7;r++)for(let c=0;c<5;c++){const on=(r===3&&c===2);g+=`<div style="position:absolute;left:${22+c*72}px;top:${80+r*72}px;width:60px;height:60px;border-radius:16px;background:${on?GR:'#16296A'};display:flex;align-items:center;justify-content:center;${on?'box-shadow:0 0 30px rgba(34,197,94,.55)':''}">${segnoSolo('A',40,on?NAVY:'#2B4597',on?'#fff':'#2B4597')}</div>`}
+return statusBar('#fff')+g+`
+<div style="position:absolute;top:600px;left:28px;right:28px"><div class="wm" style="font-size:36px;color:#fff">centcraft</div>
+<div style="font:500 16px/1.45 Inter;color:#AFC0EE;margin-top:6px">Ogni centesimo conta. Impara a farlo contare.</div></div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:${GR};color:${NAVY}">Inizia</div></div>
+<div class="home" style="background:#fff;opacity:.7"></div>`},
+// 11 · Conversazione
+'11':()=>{P.style.background='#fff';const bolla=(t,io)=>`<div style="align-self:${io?'flex-end':'flex-start'};max-width:270px;padding:13px 16px;border-radius:20px;${io?`background:${BLU};color:#fff;border-bottom-right-radius:6px`:`background:#F1F5F9;color:${INK};border-bottom-left-radius:6px`};font:500 16px/1.4 Inter">${t}</div>`;return statusBar(INK)+`
+<div style="position:absolute;top:70px;left:24px;right:24px;display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid #EEF2F7">${icona('A',44,BLU,W,GR,12)}<div><div class="wm" style="font-size:19px;color:${INK}">centcraft</div><div style="font:500 13px Inter;color:${GR}">● pronto quando vuoi tu</div></div></div>
+<div style="position:absolute;top:160px;left:20px;right:20px;display:flex;flex-direction:column;gap:10px">
+${bolla('Ciao! Prima di cominciare, una domanda veloce.',0)}${bolla('Quanto ne sai di soldi e investimenti?',0)}</div>
+<div style="position:absolute;top:330px;left:20px;right:20px;display:grid;gap:10px">
+${[['Zero, parto da qui','Ti spiego tutto dall’inizio'],['Qualcosa','So cos’è un conto e un mutuo'],['Parecchio','Voglio andare sul tecnico']].map(([t,d],i)=>`<div style="border:2px solid ${i===0?BLU:'#E3E8F7'};background:${i===0?'#EEF3FF':'#fff'};border-radius:18px;padding:14px 16px"><div style="font:700 16px Inter;color:${INK}">${t}</div><div style="font:500 14px Inter;color:${MUT};margin-top:3px">${d}</div></div>`).join('')}</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:${BLU};color:#fff">Continua</div></div>
+<div class="home" style="background:${INK};opacity:.8"></div>`},
+// 12 · La scala dei quattro gradini
+'12':()=>{P.style.background=`linear-gradient(180deg,${BLU} 0%,#1B3FB8 100%)`;const g=[['Risparmio','i soldi di tutti i giorni'],['Investo','i primi passi in Borsa'],['Valuto','leggere un’azienda'],['Gestisco','costruire un portafoglio']];return statusBar('#fff')+`
+<div style="position:absolute;top:80px;left:24px;display:flex;align-items:center;gap:10px">${icona('A',38,W,BLU,GR,10)}<span class="wm" style="font-size:22px;color:#fff">centcraft</span></div>
+<div style="position:absolute;top:150px;left:24px;right:24px;font:800 30px/1.12 Inter;color:#fff;letter-spacing:-.6px">Quattro gradini.<br>Sali al tuo ritmo.</div>
+${g.map(([t,d],i)=>`<div style="position:absolute;left:${24+i*30}px;top:${560-i*92}px;width:${250}px;height:78px;border-radius:20px;background:${i===0?'#fff':'rgba(255,255,255,'+(0.18-i*0.03)+')'};padding:14px 16px;border:1px solid rgba(255,255,255,.25)">
+<div style="font:800 18px Inter;color:${i===0?BLU:'#fff'}">${i+1} · ${t}</div><div style="font:500 14px Inter;color:${i===0?MUT:'#C7D6FF'};margin-top:4px">${d}</div></div>`).join('')}
+<div style="position:absolute;left:298px;top:196px;filter:drop-shadow(0 0 14px rgba(34,197,94,.6))">${segnoSolo('D',60,'#fff',GR)}</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:#fff;color:${BLU}">Parti dal primo gradino</div></div>
+<div class="home" style="background:#fff;opacity:.7"></div>`},
+};
+P.innerHTML=L[s]();
+</script></body></html>

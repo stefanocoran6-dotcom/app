@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+body{margin:0;background:#fff;font-family:'Nunito'}
+.card{position:relative;width:800px;height:1000px;display:inline-block;vertical-align:top;margin:0 12px 0 0;background:#F7F3EA;overflow:hidden}
+.card svg.base{position:absolute;left:0;top:0}
+.rally{position:absolute}
+</style></head><body>
+<script src="../video/rally4.js"></script>
+<div id="out"></div>
+<script>
+const NAVY='#16233F', GOLD='#E2A93B', GOLD2='#F3CB6B', OR='#F28C28', GR='#2BB673', CREAM='#FBF4E4';
+const shield='M120,250 H680 V560 C680,770 520,880 400,930 C280,880 120,770 120,560 Z';
+function bezant(cx,cy,r){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#oro)" stroke="${NAVY}" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="${r-11}" fill="none" stroke="${NAVY}" stroke-width="2.5" stroke-dasharray="3 5"/><text x="${cx}" y="${cy+15}" text-anchor="middle" font-family="Cardo" font-weight="700" font-size="${r*1.05}" fill="${NAVY}">¢</text>`}
+function libro(cx,cy,w){const h=w*.42;return `<g transform="translate(${cx},${cy})">
+<path d="M0,${-h*.15} C${-w*.18},${-h*.45} ${-w*.38},${-h*.42} ${-w*.5},${-h*.25} L${-w*.5},${h*.62} C${-w*.38},${h*.45} ${-w*.18},${h*.48} 0,${h*.75} Z" fill="${CREAM}" stroke="${GOLD}" stroke-width="6" stroke-linejoin="round"/>
+<path d="M0,${-h*.15} C${w*.18},${-h*.45} ${w*.38},${-h*.42} ${w*.5},${-h*.25} L${w*.5},${h*.62} C${w*.38},${h*.45} ${w*.18},${h*.48} 0,${h*.75} Z" fill="${CREAM}" stroke="${GOLD}" stroke-width="6" stroke-linejoin="round"/>
+${[0,1,2].map(i=>`<path d="M${-w*.42},${-h*.05+i*h*.2} C${-w*.3},${-h*.2+i*h*.2} ${-w*.15},${-h*.15+i*h*.2} ${-w*.07},${0+i*h*.2}" stroke="${NAVY}" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M${w*.42},${-h*.05+i*h*.2} C${w*.3},${-h*.2+i*h*.2} ${w*.15},${-h*.15+i*h*.2} ${w*.07},${0+i*h*.2}" stroke="${NAVY}" stroke-opacity=".35" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}
+</g>`}
+function freccia(pts,col,sw){const d='M'+pts.map(p=>p.join(',')).join(' L');const [a,b]=[pts[pts.length-2],pts[pts.length-1]];const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);const L=sw*2.6;const p1=[b[0]-L*Math.cos(ang-0.55),b[1]-L*Math.sin(ang-0.55)],p2=[b[0]-L*Math.cos(ang+0.55),b[1]-L*Math.sin(ang+0.55)];
+return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/><path d="M${b[0]+Math.cos(ang)*sw*.6},${b[1]+Math.sin(ang)*sw*.6} L${p1.join(',')} L${p2.join(',')} Z" fill="${col}" stroke="${col}" stroke-width="${sw*.4}" stroke-linejoin="round"/>`}
+function alloro(side){const s=side;const P0=[400+s*215,870],P1=[400+s*370,700],P2=[400+s*318,330];
+const q=(t)=>[(1-t)*(1-t)*P0[0]+2*(1-t)*t*P1[0]+t*t*P2[0],(1-t)*(1-t)*P0[1]+2*(1-t)*t*P1[1]+t*t*P2[1]];
+let g=`<path d="M${P0} Q${P1} ${P2}" stroke="${NAVY}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+for(let i=0;i<9;i++){const t=.08+i*.105;const [x,y]=q(t),[x2,y2]=q(t+.01);const ang=Math.atan2(y2-y,x2-x)*180/Math.PI;
+ for(const lato of [-1,1]){g+=`<path d="M0,0 C10,-14 34,-16 52,0 C34,16 10,14 0,0 Z" fill="${(i+(lato>0))%2?GOLD:GOLD2}" stroke="${NAVY}" stroke-width="3" transform="translate(${x} ${y}) rotate(${ang+lato*48})"/>`}}
+const [xt,yt]=q(1);g+=`<path d="M0,0 C10,-14 34,-16 52,0 C34,16 10,14 0,0 Z" fill="${GOLD2}" stroke="${NAVY}" stroke-width="3" transform="translate(${xt} ${yt}) rotate(${Math.atan2(yt-q(.98)[1],xt-q(.98)[0])*180/Math.PI})"/>`;
+return g}
+function nastro(y,testo,w=600){return `<g>
+<path d="M${400-w/2-60},${y+10} l40,-30 l20,30 l-20,30 Z" fill="${OR}" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round"/>
+<path d="M${400+w/2+60},${y+10} l-40,-30 l-20,30 l20,30 Z" fill="${OR}" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round"/>
+<path id="nst${y}" d="M${400-w/2},${y-28} Q400,${y+22} ${400+w/2},${y-28} L${400+w/2},${y+38} Q400,${y+88} ${400-w/2},${y+38} Z" fill="${CREAM}" stroke="${NAVY}" stroke-width="6" stroke-linejoin="round"/>
+<path id="tp${y}" d="M${400-w/2+30},${y+14} Q400,${y+64} ${400+w/2-30},${y+14}" fill="none"/>
+<text font-family="Cardo" font-weight="700" font-size="40" letter-spacing="6" fill="${NAVY}"><textPath href="#tp${y}" startOffset="50%" text-anchor="middle">${testo}</textPath></text></g>`}
+const defs=`<defs><radialGradient id="oro" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFE29A"/><stop offset=".6" stop-color="${GOLD}"/><stop offset="1" stop-color="#B7811F"/></radialGradient>
+<linearGradient id="blu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22345C"/><stop offset="1" stop-color="${NAVY}"/></linearGradient>
+<clipPath id="scudo"><path d="${shield}"/></clipPath></defs>`;
+
+// ---- A: stemma classico
+function A(){return `<svg class="base" width="800" height="1000" viewBox="0 0 800 1000">${defs}
+<g transform="translate(400 -6) scale(.9) translate(-400 0)">${alloro(-1)}${alloro(1)}
+<g clip-path="url(#scudo)">
+ <rect x="100" y="240" width="600" height="700" fill="url(#blu)"/>
+ <rect x="100" y="240" width="600" height="160" fill="${CREAM}"/>
+ <path d="M100,400 H700" stroke="${GOLD}" stroke-width="8"/>
+ ${bezant(250,322,50)}${bezant(400,322,50)}${bezant(550,322,50)}
+ ${freccia([[150,640],[260,560],[330,610],[470,470],[540,520],[640,430]],GR,26)}
+ ${libro(400,745,300)}
+</g>
+<path d="${shield}" fill="none" stroke="${GOLD}" stroke-width="16"/>
+<path d="${shield}" fill="none" stroke="${NAVY}" stroke-width="4" transform="translate(400 590) scale(.955) translate(-400 -590)"/>
+${nastro(905,'AB ASSE CRESCIT')}
+</g>
+<text x="400" y="975" text-anchor="middle" font-family="Cardo" font-weight="700" font-size="64" letter-spacing="12" fill="${NAVY}">CENTCRAFT</text>
+</svg>
+<div class="rally" id="rA" style="left:296px;top:14px"></div>
+<div style="position:absolute;left:0;right:0;top:960px;text-align:center"></div>`}
+
+// ---- B: sigillo a moneta
+function toro(cx,cy,s){return `<g transform="translate(${cx},${cy}) scale(${s})">
+<path d="M-70,-40 C-130,-60 -160,-120 -135,-170 C-120,-120 -95,-95 -55,-85 Z" fill="${CREAM}" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>
+<path d="M70,-40 C130,-60 160,-120 135,-170 C120,-120 95,-95 55,-85 Z" fill="${CREAM}" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>
+<path d="M-120,-30 C-150,-40 -165,-10 -145,10 C-130,22 -110,15 -100,5 Z" fill="${OR}" stroke="${NAVY}" stroke-width="7"/>
+<path d="M120,-30 C150,-40 165,-10 145,10 C130,22 110,15 100,5 Z" fill="${OR}" stroke="${NAVY}" stroke-width="7"/>
+<path d="M0,-110 C75,-110 110,-60 105,0 C100,60 70,110 0,115 C-70,110 -100,60 -105,0 C-110,-60 -75,-110 0,-110 Z" fill="${OR}" stroke="${NAVY}" stroke-width="8"/>
+<ellipse cx="0" cy="62" rx="62" ry="40" fill="#FFC58A" stroke="${NAVY}" stroke-width="6"/>
+<ellipse cx="-22" cy="62" rx="8" ry="11" fill="${NAVY}"/><ellipse cx="22" cy="62" rx="8" ry="11" fill="${NAVY}"/>
+<circle cx="-40" cy="-15" r="22" fill="#fff" stroke="${NAVY}" stroke-width="5"/><circle cx="40" cy="-15" r="22" fill="#fff" stroke="${NAVY}" stroke-width="5"/>
+<circle cx="-38" cy="-13" r="11" fill="${NAVY}"/><circle cx="38" cy="-13" r="11" fill="${NAVY}"/>
+<circle cx="-34" cy="-17" r="4" fill="#fff"/><circle cx="42" cy="-17" r="4" fill="#fff"/>
+${freccia([[-30,-95],[-8,-128],[10,-112],[38,-150]],GR,13)}
+</g>`}
+function B(){let beads='';for(let i=0;i<72;i++){const a=i/72*Math.PI*2;beads+=`<circle cx="${400+352*Math.cos(a)}" cy="${470+352*Math.sin(a)}" r="6" fill="${NAVY}"/>`}
+return `<svg class="base" width="800" height="1000" viewBox="0 0 800 1000">${defs}
+<circle cx="400" cy="470" r="375" fill="url(#oro)" stroke="${NAVY}" stroke-width="8"/>
+${beads}
+<circle cx="400" cy="470" r="268" fill="url(#blu)" stroke="${NAVY}" stroke-width="8"/>
+<circle cx="400" cy="470" r="254" fill="none" stroke="${GOLD}" stroke-width="4"/>
+<path id="giro" d="M400,470 m-305,0 a305,305 0 1,1 610,0 a305,305 0 1,1 -610,0" fill="none"/>
+<path id="giroB" d="M400,470 m-330,0 a330,330 0 0,0 660,0" fill="none"/>
+<text font-family="Cardo" font-weight="700" font-size="56" letter-spacing="8" fill="${NAVY}"><textPath href="#giro" startOffset="25%" text-anchor="middle">CENTCRAFT</textPath></text>
+<text font-family="Cardo" font-weight="700" font-size="38" letter-spacing="8" fill="${NAVY}"><textPath href="#giroB" startOffset="50%" text-anchor="middle">AB ASSE CRESCIT</textPath></text>
+<text x="92" y="483" font-family="Cardo" font-size="40" fill="${NAVY}" text-anchor="middle">✦</text><text x="708" y="483" font-family="Cardo" font-size="40" fill="${NAVY}" text-anchor="middle">✦</text>
+${toro(400,450,1.05)}
+${libro(400,622,230)}
+<text x="400" y="910" text-anchor="middle" font-family="Cardo" font-size="30" letter-spacing="10" fill="${NAVY}">MMXXVI</text>
+</svg>`}
+
+// ---- C: monogramma moderno
+function C(){const cx=400,cy=410,R=190;const a0=-0.62,a1=0.62; // varco a destra
+const p=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];
+const [x0,y0]=p(a1,R),[x1,y1]=p(-Math.PI*0.999+0,R);
+return `<svg class="base" width="800" height="1000" viewBox="0 0 800 1000">${defs}
+<rect x="110" y="120" width="580" height="580" rx="150" fill="url(#blu)"/>
+<path d="M${p(a1,R).join(',')} A${R},${R} 0 1,1 ${p(a0,R).join(',')}" fill="none" stroke="url(#oro)" stroke-width="74" stroke-linecap="round"/>
+<path d="M${p(a1,R).join(',')} A${R},${R} 0 1,1 ${p(a0,R).join(',')}" fill="none" stroke="${NAVY}" stroke-opacity=".25" stroke-width="3" stroke-dasharray="2 10" transform="translate(0 0)"/>
+${freccia([[300,470],[355,415],[392,445],[470,360],[520,300],[585,235]],GR,30)}
+<text x="400" y="860" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="118" letter-spacing="-3" fill="${NAVY}">centcraft</text>
+<text x="400" y="925" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="30" letter-spacing="2" fill="#6B7280">l’arte dei soldi</text>
+</svg>`}
+
+const out=document.getElementById('out');
+const tipo=(new URLSearchParams(location.search)).get('v')||'A';
+const card=document.createElement('div');card.className='card';card.innerHTML=({A,B,C})[tipo]();out.appendChild(card);
+if(tipo==='A'){const ps=R4M.pose('idle',0.4,{mood:'proud'});document.getElementById('rA').innerHTML=R4M.svg(ps,208,'ra');}
+</script></body></html>

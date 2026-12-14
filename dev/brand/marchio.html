@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>body{margin:0;background:#fff}</style></head><body>
+<svg id="s" width="1600" height="1240" viewBox="0 0 1600 1240" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const INK='#111827',GR='#22C55E',W='#FFFFFF',MUT='#6B7280',LINE='#E5E7EB';
+// segno ¢ in coordinate 0..100
+function segno(c,bar){const cx=53,cy=50,r=25,a=52*Math.PI/180;
+const x1=cx+r*Math.cos(-a),y1=cy+r*Math.sin(-a),x2=cx+r*Math.cos(a),y2=cy+r*Math.sin(a);
+return `<path d="M${x1},${y1} A${r},${r} 0 1,0 ${x2},${y2}" fill="none" stroke="${c}" stroke-width="10.5" stroke-linecap="round"/><line x1="49" y1="15" x2="49" y2="85" stroke="${bar}" stroke-width="5.2" stroke-linecap="round"/>`}
+function icona(x,y,size,bg,c,bar,forma='sq',bordo=''){const k=size/100;
+const fondo=forma==='sq'?`<rect width="100" height="100" rx="23" fill="${bg}" ${bordo}/>`:`<circle cx="50" cy="50" r="50" fill="${bg}" ${bordo}/>`;
+return `<g transform="translate(${x} ${y}) scale(${k})">${fondo}${segno(c,bar)}</g>`}
+const T=(x,y,t,size,col,fam='Inter',w=500,anchor='start',ls=0)=>`<text x="${x}" y="${y}" font-family="${fam}" font-weight="${w}" font-size="${size}" fill="${col}" text-anchor="${anchor}" letter-spacing="${ls}">${t}</text>`;
+let h='';
+// pannello 1: icona grande
+h+=`<rect x="0" y="0" width="1600" height="1240" fill="#F9FAFB"/>`;
+h+=`<rect x="40" y="40" width="560" height="560" rx="28" fill="${W}" stroke="${LINE}" stroke-width="2"/>`;
+h+=icona(120,110,400,INK,W,GR);
+h+=T(320,570,'Icona dell’app',24,MUT,'Inter',500,'middle');
+// pannello 2: marchio orizzontale chiaro e scuro
+h+=`<rect x="640" y="40" width="920" height="270" rx="28" fill="${W}" stroke="${LINE}" stroke-width="2"/>`;
+h+=icona(710,105,140,INK,W,GR);
+h+=T(880,215,'centcraft',112,INK,'Archivo Black',400,'start',-3);
+h+=`<rect x="640" y="330" width="920" height="270" rx="28" fill="${INK}"/>`;
+h+=icona(710,395,140,W,INK,GR);
+h+=T(880,505,'centcraft',112,W,'Archivo Black',400,'start',-3);
+// pannello 3: varianti colore
+h+=`<rect x="40" y="640" width="1060" height="300" rx="28" fill="${W}" stroke="${LINE}" stroke-width="2"/>`;
+const varianti=[[INK,W,GR,'Notte'],[GR,W,INK,'Verde'],[W,INK,GR,'Bianca'],['#F5F0E6',INK,'#16A34A','Carta']];
+varianti.forEach(([bg,c,b,n],i)=>{const x=90+i*250;h+=icona(x,680,180,bg,c,b,'sq',bg===W||bg==='#F5F0E6'?`stroke="${LINE}" stroke-width="1.5"`:'');h+=T(x+90,905,n,24,MUT,'Inter',500,'middle')});
+// pannello 4: dimensioni piccole
+h+=`<rect x="1140" y="640" width="420" height="300" rx="28" fill="${W}" stroke="${LINE}" stroke-width="2"/>`;
+[[120,1165],[60,1310],[32,1405],[16,1492]].forEach(([s,x])=>{h+=icona(x,760-s/2+30,s,INK,W,GR);h+=T(x+s/2,905,s+' px',20,MUT,'Inter',500,'middle')});
+// pannello 5: schermata home del telefono
+h+=`<rect x="40" y="980" width="1520" height="220" rx="28" fill="#1F2937"/>`;
+const finte=['#F59E0B','#3B82F6','#EF4444','#8B5CF6','#10B981','#EC4899'];
+for(let i=0;i<7;i++){const x=110+i*205;if(i===3){h+=icona(x,1010,120,INK,W,GR,'sq','stroke="#374151" stroke-width="1"');h+=T(x+60,1170,'Centcraft',26,W,'Inter',500,'middle')}else{h+=`<rect x="${x}" y="1010" width="120" height="120" rx="28" fill="${finte[i%6]}" opacity=".55"/>`;h+=`<rect x="${x+25}" y="1152" width="70" height="14" rx="7" fill="#4B5563"/>`}}
+document.getElementById('s').innerHTML=h;
+</script></body></html>

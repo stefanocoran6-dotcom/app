@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css">
+<style>
+:root{--ink:#1A1A1A;--y:#FFD43B;--m:#7EE0B5;--g:#2FBF71;--r:#FF4D4D;--p:#FFB4C8;--az:#8EC5FF;--l:#D6C8FF;--teal:#0F3D45}
+body{margin:0;background:#fff}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Bricolage Grotesque'}
+.abs{position:absolute}
+.sub{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 64px/1 'Bricolage Grotesque';color:var(--ink);background:#fff;border:7px solid var(--ink);border-radius:26px;box-shadow:0 10px 0 var(--ink);padding:22px 34px}
+.sub b{background:var(--y);padding:0 8px;border-radius:8px}
+.tag{font:700 34px/1 'IBM Plex Mono';letter-spacing:.06em;color:#fff;background:var(--ink);border-radius:12px;padding:14px 20px;display:inline-flex;align-items:center;gap:14px}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--r)}
+.card{background:#fff;border:9px solid var(--ink);border-radius:40px;box-shadow:0 14px 0 var(--ink)}
+</style></head><body>
+<script src="../rally4.js"></script>
+<script>
+const ink='#1A1A1A';
+const anello=(r,n=28)=>Array.from({length:n},(_,i)=>`${(r*Math.cos(2*Math.PI*i/n)).toFixed(1)}px ${(r*Math.sin(2*Math.PI*i/n)).toFixed(1)}px 0 ${ink}`).join(',');
+const rally=(clip,t,w,css,flip)=>`<div class="abs" style="${css};width:${w}px;${flip?'transform:scaleX(-1)':''}">${R4M.svg(R4M.pose(clip,t,{}),w,'u'+Math.random().toString(36).slice(2,7))}</div>`;
+const logo=(sc,css,scuro)=>`<div class="abs" style="${css};width:1000px;height:300px;transform-origin:0 0;transform:scale(${sc}) rotate(-3deg)"><svg class="abs" style="left:0;top:0;overflow:visible" width="1000" height="300"><path d="M20 250 L160 200 L260 230 L420 130 L520 170 L700 70 L800 100 L930 20" fill="none" stroke="${ink}" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 250 L160 200 L260 230 L420 130 L520 170 L700 70 L800 100 L930 20" fill="none" stroke="#2FBF71" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M880 0 L975 -10 L945 80 Z" fill="#2FBF71" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/></svg><div class="abs" style="left:50%;top:138px;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:26px;white-space:nowrap"><span style="transform:translateY(-20px);font:800 92px/1 'IBM Plex Mono';color:${scuro?ink:'#fff'};background:${scuro?'#FFD43B':ink};${scuro?'border:6px solid '+ink+';':''}padding:10px 18px;border-radius:14px">TG</span><span style="font:800 210px/.9 'Bricolage Grotesque';letter-spacing:-.05em;color:#fff;text-shadow:${anello(9)}">RALLY</span></div></div>`;
+const S=[];
+
+// 1. L'inviato: Rally in piazza con il microfono
+S.push(`<div class="s" style="background:linear-gradient(#8EC5FF,#BFE0FF 60%)">
+ <svg class="abs" style="left:0;top:0" width="1080" height="1920">
+  <circle cx="900" cy="230" r="90" fill="#FFD43B" stroke="${ink}" stroke-width="8"/>
+  <g stroke="${ink}" stroke-width="9" stroke-linejoin="round">
+   <path d="M90 560 L540 330 L990 560 Z" fill="#E4DDF6"/><rect x="90" y="560" width="900" height="70" fill="#D6C8FF"/>
+   ${[0,1,2,3,4,5].map(i=>`<rect x="${130+i*150}" y="630" width="70" height="560" fill="#ECE6FF"/>`).join('')}
+   <rect x="60" y="1190" width="960" height="50" fill="#D6C8FF"/><rect x="30" y="1240" width="1020" height="50" fill="#C4B5F2"/><rect x="0" y="1290" width="1080" height="640" fill="#B9A6F2"/>
+  </g>
+  <text x="540" y="610" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="44" letter-spacing="14" fill="${ink}">BORSA</text>
+ </svg>
+ ${rally('talk',.6,560,'left:250px;top:760px')}
+ <svg class="abs" style="left:640px;top:980px;overflow:visible" width="120" height="260"><g transform="rotate(18 60 130)"><rect x="42" y="70" width="36" height="170" rx="14" fill="${ink}"/><circle cx="60" cy="58" r="46" fill="#4A4F5A" stroke="${ink}" stroke-width="8"/><rect x="34" y="110" width="52" height="40" rx="8" fill="#FFD43B" stroke="${ink}" stroke-width="6"/></g></svg>
+ <div class="abs" style="left:40px;top:150px"><span class="tag"><span class="dot"></span>IN DIRETTA · PIAZZA AFFARI</span></div>
+ <div class="abs" style="left:40px;top:1340px;right:40px">
+  <div style="display:inline-block;background:#FFD43B;border:7px solid ${ink};border-radius:18px 18px 0 0;border-bottom:0;padding:12px 22px;font:700 32px/1 'IBM Plex Mono'">MILANO · VENERDÌ 11 DICEMBRE</div>
+  <div style="background:#fff;border:7px solid ${ink};border-radius:0 22px 22px 22px;box-shadow:0 12px 0 ${ink};padding:24px 30px;font:800 62px/1 'Bricolage Grotesque';letter-spacing:-.03em;white-space:nowrap">Il petrolio scende di oltre il 5%</div></div>
+ ${logo(.32,'left:700px;top:40px')}
+</div>`);
+
+// 2. Dentro il grafico: Rally cammina sulla linea della settimana
+const V=[49763,49765,50452,49788,49236], X=i=>110+i*215, Y=v=>1350-(v-49100)/1450*760;
+const d=V.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v).toFixed(0)).join(' ');
+S.push(`<div class="s" style="background:#0F3D45">
+ <div class="abs" style="inset:0;background-image:radial-gradient(rgba(126,224,181,.18) 2.4px,transparent 2.8px);background-size:20px 20px"></div>
+ <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920">
+  <path d="M60 ${Y(50000).toFixed(0)} H1020" stroke="#7EE0B5" stroke-width="5" stroke-dasharray="16 14" opacity=".6"/>
+  <path d="${d} L${X(4)} 1500 L${X(0)} 1500 Z" fill="#7EE0B5" opacity=".12"/>
+  <path d="${d}" fill="none" stroke="${ink}" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="${d}" fill="none" stroke="#FFB4C8" stroke-width="18" stroke-linejoin="round" stroke-linecap="round"/>
+  ${V.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v).toFixed(0)}" r="22" fill="#fff" stroke="${ink}" stroke-width="8"/>`).join('')}
+  ${['LUN','MAR','MER','GIO','VEN'].map((g,i)=>`<text x="${X(i)}" y="1560" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="36" fill="#E8FFF5">${g}</text>`).join('')}
+  <text x="70" y="${(Y(50000)-18).toFixed(0)}" text-anchor="start" font-family="IBM Plex Mono" font-weight="700" font-size="32" fill="#7EE0B5">50.000</text>
+ </svg>
+ ${rally('walk',.35,300,`left:${X(3)-150}px;top:${(Y(49788)-312).toFixed(0)}px;transform:rotate(12deg);transform-origin:50% 100%`)}
+ <div class="abs" style="left:60px;top:170px;font:800 64px/1 'Bricolage Grotesque';color:#E8FFF5">FTSE MIB <span style="font:700 40px 'IBM Plex Mono';color:#7EE0B5">la settimana</span></div>
+ <div class="abs card" style="left:60px;top:270px;padding:18px 30px;background:#FFB4C8;transform:rotate(-3deg);font:800 120px/1 'Bricolage Grotesque';letter-spacing:-.04em">▼ −1,11%</div>
+ <div class="sub" style="top:1660px">Venerdì chiude a <b>49.236</b></div>
+ ${logo(.3,'left:720px;top:60px',1)}
+</div>`);
+
+// 3. La lavagna: Rally spiega con il gesso
+S.push(`<div class="s" style="background:#0F3D45">
+ <div class="abs" style="left:40px;top:160px;width:1000px;height:1120px;background:#1F4D3A;border:22px solid #B07A4A;border-radius:24px;box-shadow:0 16px 0 ${ink},inset 0 0 80px rgba(0,0,0,.35);outline:8px solid ${ink}"></div>
+ <svg class="abs" style="left:40px;top:160px;overflow:visible" width="1000" height="1120">
+  <g fill="none" stroke="#F4F1E8" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+   <path d="M130 930 V300 M130 930 H900" stroke-width="9"/><path d="M110 330 L130 290 L150 330 M870 910 L910 930 L870 950" stroke-width="9"/>
+   <path d="M170 760 C330 560 560 470 850 420" stroke-width="12" stroke-dasharray="2 22"/>
+   <path d="M170 760 C330 560 560 470 850 420" stroke-width="10" stroke="#FFD43B"/>
+  </g>
+  <circle cx="230" cy="690" r="22" fill="#7EE0B5" stroke="#F4F1E8" stroke-width="6"/><circle cx="830" cy="424" r="22" fill="#8EC5FF" stroke="#F4F1E8" stroke-width="6"/>
+  <g font-family="Bricolage Grotesque" font-weight="700" fill="#F4F1E8"><text x="90" y="200" font-size="70">Più tempo, più rendimento</text><text x="90" y="262" font-size="44" fill="#FFD43B">(di solito)</text>
+   <text x="260" y="680" font-size="44">Bot 1 anno · 3,19%</text><text x="560" y="380" font-size="44">Btp 10 anni · 4,14%</text>
+   <text x="910" y="1000" font-size="38" text-anchor="end" opacity=".8">anni</text><text x="165" y="320" font-size="38" opacity=".8">rende</text></g>
+ </svg>
+ ${rally('talk',1.1,500,'left:560px;top:1130px')}
+ <div class="sub" style="top:1690px">di solito <b>chiede di più</b></div>
+ ${logo(.3,'left:40px;top:40px',1)}
+</div>`);
+
+// 4. Il duello: due cose a confronto, una sopra e una sotto
+S.push(`<div class="s" style="background:#0F3D45">
+ <div class="abs" style="left:0;top:0;width:1080px;height:960px;background:#7EE0B5;border-bottom:9px solid ${ink}"></div>
+ <div class="abs" style="left:0;top:960px;width:1080px;height:960px;background:#8EC5FF"></div>
+ <div class="abs" style="left:60px;top:260px;font:700 44px 'IBM Plex Mono'">BOT A 1 ANNO</div>
+ <div class="abs" style="left:56px;top:330px;font:800 230px/1 'Bricolage Grotesque';letter-spacing:-.05em">3,19%</div>
+ <div class="abs" style="left:60px;top:580px;font:700 38px 'IBM Plex Mono';opacity:.75">asta del 10 dicembre</div>
+ ${rally('idle',.4,380,'left:640px;top:520px')}
+ <div class="abs" style="right:60px;top:1100px;font:700 44px 'IBM Plex Mono'">BTP A 10 ANNI</div>
+ <div class="abs" style="right:56px;top:1170px;font:800 230px/1 'Bricolage Grotesque';letter-spacing:-.05em">4,14%</div>
+ <div class="abs" style="right:60px;top:1420px;font:700 38px 'IBM Plex Mono';opacity:.75">Borsa, 11 dicembre</div>
+ ${rally('celebrate',.5,380,'left:70px;top:1360px',1)}
+ <div class="abs" style="left:50%;top:960px;transform:translate(-50%,-50%) rotate(-8deg);width:210px;height:210px;border-radius:50%;background:#FFD43B;border:10px solid ${ink};box-shadow:0 12px 0 ${ink};display:flex;align-items:center;justify-content:center;font:800 110px/1 'Bricolage Grotesque'">VS</div>
+ ${logo(.3,'left:40px;top:60px')}
+</div>`);
+
+// 5. Rispondo a voi: una domanda dei follower in chat
+S.push(`<div class="s" style="background:#FFD43B">
+ <div class="abs" style="left:-560px;top:-300px;width:2200px;height:2200px;border-radius:50%;background:repeating-conic-gradient(#FFC21A 0 9deg,#FFD43B 9deg 18deg)"></div>
+ <div class="abs" style="left:40px;top:150px"><span class="tag" style="background:#fff;color:${ink};border:6px solid ${ink}">💬 RISPONDO A VOI</span></div>
+ <div class="abs card" style="left:120px;top:290px;width:840px;height:1100px;border-radius:70px;background:#F4F7FB">
+  <div style="margin:36px auto 0;width:200px;height:34px;border-radius:20px;background:${ink}"></div>
+  <div style="margin:60px 40px 0;display:flex;flex-direction:column;gap:30px">
+   <div style="align-self:flex-start;max-width:600px;background:#fff;border:6px solid ${ink};border-radius:34px 34px 34px 8px;padding:24px 30px;font:600 46px/1.2 'Bricolage Grotesque'"><div style="font:700 28px 'IBM Plex Mono';opacity:.6;margin-bottom:10px">domanda dalla chat</div>Ma i Bot conviene comprarli adesso?</div>
+   <div style="align-self:flex-end;max-width:620px;background:#7EE0B5;border:6px solid ${ink};border-radius:34px 34px 8px 34px;padding:24px 30px;font:600 46px/1.2 'Bricolage Grotesque'">Dipende da quando ti servono i soldi.</div>
+   <div style="align-self:flex-end;max-width:620px;background:#7EE0B5;border:6px solid ${ink};border-radius:34px 34px 8px 34px;padding:24px 30px;font:600 46px/1.2 'Bricolage Grotesque'">All'asta di giovedì rendevano il <b>3,192% lordo</b> a un anno.</div>
+  </div></div>
+ ${rally('wave',.5,560,'left:520px;top:1240px')}
+ <div class="sub" style="top:1720px;left:380px">Dipende da <b>quando</b></div>
+</div>`);
+
+// 6. Primo piano: il gancio iniziale, Rally gigante e un numero
+S.push(`<div class="s" style="background:#0F3D45">
+ <div class="abs" style="left:-560px;top:-120px;width:2200px;height:2200px;border-radius:50%;background:repeating-conic-gradient(#14505A 0 9deg,#0F3D45 9deg 18deg)"></div>
+ <div class="abs" style="left:-40px;top:270px;width:1160px;text-align:center;transform:rotate(-5deg);font:800 300px/.85 'Bricolage Grotesque';letter-spacing:-.06em;color:#FFB4C8;text-shadow:${anello(12)},0 22px 0 ${ink}"><div style="font-size:110px;color:#FFD43B;margin-bottom:6px">oltre</div>−5%</div>
+ <div class="abs" style="left:50%;top:150px;transform:translateX(-50%) rotate(-5deg);white-space:nowrap"><span class="tag" style="font-size:40px;background:#FFD43B;color:${ink};border:7px solid ${ink}">IL PETROLIO, IN UN GIORNO</span></div>
+ ${rally('surprise',.45,1250,'left:-90px;top:800px')}
+ <div class="sub" style="top:1690px">Venerdì: <b>oltre −5%</b></div>
+</div>`);
+document.write(S.join(''));
+</script></body></html>

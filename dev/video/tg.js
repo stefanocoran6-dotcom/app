@@ -32,7 +32,7 @@ const TG = (function () {
   let T = null;
   // lingua dell'episodio (VIDEO.lingua: 'it' o 'en'): labiale e le poche scritte fisse dello studio
   let LANG = 'it';
-  const TXT = { it: { capitolo: 'CAPITOLO', di: 'DI', segui: 'Seguimi' }, en: { capitolo: 'CHAPTER', di: 'OF', segui: 'Follow me' } };
+  const TXT = { it: { capitolo: 'CAPITOLO', di: 'DI', segui: 'Seguimi', ultimora: "ULTIM'ORA" }, en: { capitolo: 'CHAPTER', di: 'OF', segui: 'Follow me', ultimora: 'BREAKING' } };
   const tx = (k) => (TXT[LANG] || TXT.it)[k];
 
   // ---------- tempi: battute, parole, sottotitoli ----------
@@ -162,7 +162,7 @@ const TG = (function () {
     T = { V, sc, by: {}, q: {}, total: sc[sc.length - 1].t1 + 1.4, env: tempi && tempi.env ? tempi.env : null, envFps: (tempi && tempi.fps) || 30 };
     sc.forEach((s) => { T.by[s.id] = s; });
     const last = sc[sc.length - 1];
-    // schermate: modelli riusabili (titolo, numero, catena, scelta, confronto, grafico, saluto, griglia, formula, mappa, bolle)
+    // schermate: modelli riusabili (titolo, numero, catena, scelta, confronto, grafico, saluto, griglia, formula, mappa, bolle, schermate da redazione, grafici animati)
     const SCH = JSON.parse(JSON.stringify(V.schermi || []));
     risolvi(SCH);
     T.slides = SCH.map((s, i) => {
@@ -181,6 +181,12 @@ const TG = (function () {
     // gesti e umori di Rally
     T.gesti = JSON.parse(JSON.stringify(V.gesti || [])); risolvi(T.gesti);
     T.gesti.forEach((g) => { if (!G[g.g]) throw new Error('TG: gesto sconosciuto: ' + g.g); });
+    // ambientazioni della finanza (scene_finanza.js): per un tratto la scena intera prende il posto dello studio
+    T.amb = JSON.parse(JSON.stringify(V.ambientazioni || [])); risolvi(T.amb);
+    T.amb.forEach((m) => {
+      if (typeof scenaFinanza !== 'function' || !RALLY_SCENE[m.n]) throw new Error('TG: ambientazione sconosciuta: ' + m.n);
+      if (m._f == null) m._f = m._t + 4;
+    });
     // mosse intere della libreria (rally_mosse.js): per un tratto Rally fa una mossa al posto dei gesti
     T.mosse = JSON.parse(JSON.stringify(V.mosse || [])); risolvi(T.mosse);
     T.mosse.forEach((m) => {
@@ -240,6 +246,7 @@ const TG = (function () {
       if (s.tipo === 'documento') (s.righe || []).forEach((x) => { if (x._t != null) ev.push({ t: x._t, tipo: 'passo' }); });
       if (s.tipo === 'tabellone') (s.righe || []).forEach((x) => { if (x.stato && x.stato._t != null) ev.push({ t: x.stato._t, tipo: 'timbro' }); });
       if (s.tipo === 'linea') (s.punti || []).forEach((x) => { if (x._t != null) ev.push({ t: x._t, tipo: 'passo' }); });
+      eventiGrafici(s, ev);
     });
     ev.push({ t: last.t1 + .06, tipo: 'sigla' });
     const seen = {}; T.events = ev.filter((e) => e.t != null).sort((a, b) => a.t - b.t).filter((e) => { const k = e.tipo + Math.round(e.t * 20); if (seen[k]) return false; seen[k] = 1; return true; });
@@ -675,7 +682,7 @@ const TG = (function () {
   function scSaluto(t, S) {
     const V = T.V; let h = '';
     const k = pop(t, S.t0 + .08, .34, 1.5), k2 = S.segui && S.segui._t != null ? pop(t, S.segui._t, .3, 1.8) : 0;
-    h += `<div style="position:absolute;left:50%;top:128px;transform:translate(-50%,-50%) rotate(-3deg) scale(${k.toFixed(3)});white-space:nowrap;font:800 132px/1 ${DISP};letter-spacing:-.04em;color:${C.ink};background:${C.giallo};border:8px solid ${C.ink};border-radius:26px;box-shadow:0 10px 0 ${C.ink};padding:10px 34px 16px">${esc(V.rubrica)}</div>`;
+    h += logoTG(t - S.t0 + .05, .6, 410, 128, -2);
     h += `<div style="position:absolute;left:0;top:246px;width:${MW}px;text-align:center;font:700 40px/1 ${DISP};color:${C.ink};opacity:${E.out(seg(t, S.t0 + .33, S.t0 + .58)).toFixed(2)}">${esc(S.motto || 'una notizia al giorno')}</div>`;
     if (k2 > 0) h += `<div style="position:absolute;left:50%;top:346px;transform:translate(-50%,-50%) scale(${k2.toFixed(3)});display:flex;align-items:center;gap:14px;white-space:nowrap;font:700 38px/1 ${MONO};color:${C.giallo};background:${C.ink};border-radius:16px;padding:14px 24px 14px 16px">` +
       `<span style="display:inline-flex;width:44px;height:44px;border-radius:50%;background:${C.giallo};color:${C.ink};align-items:center;justify-content:center;font:800 40px/1 ${DISP}">+</span>${esc(tx('segui'))}</div>`;
@@ -1008,9 +1015,281 @@ const TG = (function () {
     });
     return h;
   }
+  // ---------- grafici animati: contatore, barre, ciambella, borsa, lancetta, tempo, ultimora, sigla ----------
+  // I numeri si scrivono nella lingua dell'episodio: 9,5 e 49.236 in italiano, 9.5 e 49,236 in inglese. Il meno è quello tipografico (−).
+  function cifre(v, dec) {
+    const s = Math.abs(v).toFixed(dec || 0), p = s.split('.'), g = LANG === 'en' ? ',' : '.', dp = LANG === 'en' ? '.' : ',';
+    return (v < 0 ? '−' : '') + p[0].replace(/\B(?=(\d{3})+(?!\d))/g, g) + (p[1] ? dp + p[1] : '');
+  }
+  const fonteNota = (t, S, t0) => S.fonte ? `<div style="position:absolute;right:34px;top:372px;font:600 25px/1 ${MONO};color:${C.mut};opacity:${E.out(seg(t, t0, t0 + .3)).toFixed(2)}">${esc(S.fonte)}</div>` : '';
+  const cartellini = (t, CH, top) => CH && CH.length ? `<div style="position:absolute;left:0;top:${top}px;width:${MW}px;transform:translateY(-50%);display:flex;justify-content:center;gap:24px">` + CH.map((c) => {
+    const k = pop(t, c._t, .3);
+    return `<div style="transform:scale(${k.toFixed(3)});white-space:nowrap;font:700 36px/1 ${DISP};color:${C.ink};background:${tinta(c.colore)};border:5px solid ${C.ink};border-radius:16px;padding:10px 20px">${esc(c.testo)}</div>`;
+  }).join('') + `</div>` : '';
+  // i tempi di ogni grafico in un posto solo: li usano sia il disegno sia i suoni (eventiGrafici)
+  const tApp = (o, def) => o && o._t != null ? o._t : def;
+  const tmp = {
+    contatore: (S) => { const A = tApp(S.conta, S.t0 + .35); return { A, D: (S.conta && S.conta.durata) || 1.2 }; },
+    barra: (S, b, i) => tApp(b, S.t0 + .35 + .3 * i),
+    fetta: (S, f, i) => tApp(f, S.t0 + .35 + .5 * i),
+    centro: (S) => { const F = S.fette || []; return tApp(S.centro, F.length ? tmp.fetta(S, F[F.length - 1], F.length - 1) + .45 : S.t0 + .5); },
+    borsa: (S) => { const A = tApp(S.traccia, S.t0 + .35); return { A, N: tApp(S.numero, A + 1.3) }; },
+    altro: (S, a, i) => tApp(a, tmp.borsa(S).N + .4 + .25 * i),
+    lancetta: (S) => tApp(S.muovi, S.t0 + .8),
+    tappa: (S, p, i) => tApp(p, S.t0 + .35 + .55 * i),
+    ultimora: (S) => tApp(S.notizia, S.t0 + .75),
+    riga: (S, r, i) => tApp(r, tmp.ultimora(S) + .12 * i),
+    scritta: (S) => tApp(S.testo, tmp.lancetta(S) + .7),
+  };
+
+  // contatore: un numero che gira come un contachilometri e si ferma con un colpo. parte (di solito 0), valore, decimali,
+  // prima e dopo (per esempio '€' o ' miliardi'), conta {a, durata} (quando comincia a girare; durata di solito 1,2 s), chips [{testo, colore, a}], fonte
+  function scContatore(t, S) {
+    let h = tab(S.etichetta || 'IL NUMERO', t, S.t0 + .02);
+    const dec = S.decimali || 0, { A, D } = tmp.contatore(S);
+    const u = E.out(seg(t, A, A + D)), fin = S.valore, F = cifre(fin, dec), pre = S.prima || '', post = S.dopo || '';
+    const V = u >= 1 ? Math.round(Math.abs(fin) * Math.pow(10, dec)) : Math.abs(lerp(S.parte || 0, fin, u)) * Math.pow(10, dec);
+    const n = [...(pre + F)].length + [...post].length * .6, fs = Math.round(Math.min(196, 720 / (.6 * n)));
+    let p = [...F].filter((c) => /\d/.test(c)).length;
+    const LH = 1.1, strip = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d) => `<span style="display:block;height:${LH}em;line-height:${LH}em">${d}</span>`).join('');
+    const cols = [...F].map((c) => {
+      if (!/\d/.test(c)) return `<span style="display:inline-block;vertical-align:top;height:${LH}em;line-height:${LH}em">${esc(c)}</span>`;
+      p--;
+      const q = Math.pow(10, p), rem = V % q, o = Math.floor(V / q) % 10 + Math.max(0, rem - (q - 1));   // come un contachilometri: una colonna gira quando quella sotto passa da 9 a 0
+      const spenta = V < q && p > dec ? .22 : 1;   // gli zeri davanti restano chiari finché non servono
+      return `<span style="display:inline-block;vertical-align:top;height:${LH}em;overflow:hidden;opacity:${spenta}"><span style="display:block;transform:translateY(${(-o * LH).toFixed(4)}em)">${strip}</span></span>`;
+    }).join('');
+    const colpo = E.bump(seg(t, A + D - .04, A + D + .32)), k0 = E.out(seg(t, S.t0 + .05, S.t0 + .3));
+    // la scritta dopo il numero è più piccola: la si abbassa perché poggi sulla stessa riga delle cifre
+    const postSpan = post ? `<span style="display:inline-block;vertical-align:top;font-size:.5em;line-height:${(2 * LH).toFixed(2)}em;height:${(2 * LH).toFixed(2)}em;letter-spacing:-.01em;white-space:pre;transform:translateY(.27em)">${esc(post)}</span>` : '';
+    h += `<div style="position:absolute;left:0;top:${Math.round(86 + (196 - fs) * .45)}px;width:${MW}px;text-align:center;white-space:nowrap;opacity:${k0.toFixed(2)};transform:scale(${(1 + .09 * colpo).toFixed(3)});` +
+      `font:800 ${fs}px/${LH} ${DISP};letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:${C.ink}">` +
+      (pre ? `<span style="display:inline-block;vertical-align:top;margin-right:.08em">${esc(pre)}</span>` : '') + cols + postSpan + `</div>`;
+    h += cartellini(t, S.chips, 326);
+    return h + fonteNota(t, S, A + D + .2);
+  }
+
+  // barre: [{nome, valore, testo, colore, a}] (fino a 4), da zero: ogni barra cresce sulla sua parola e alla fine compare il suo numero
+  // (testo, per esempio '3,19%', oppure {testo, a} per farlo arrivare quando Rally lo dice).
+  // max: il valore della barra piena (se manca, il più alto più un decimo); fonte
+  function scBarre(t, S) {
+    let h = tab(S.etichetta || 'A CONFRONTO', t, S.t0 + .02);
+    const B = (S.barre || []).slice(0, 4), max = S.max || Math.max(...B.map((b) => b.valore)) * 1.1;
+    const top = 92, bot = 356, row = (bot - top) / Math.max(B.length, 1), bh = Math.min(62, row * .6), x0 = 262, x1 = 630;
+    let g = '';
+    B.forEach((b, i) => {
+      const t0 = tmp.barra(S, b, i), k = E.outBack(seg(t, t0, t0 + .62), 1.15), cy = top + row * (i + .5);
+      const kn = E.out(seg(t, S.t0 + .1 + .06 * i, S.t0 + .35 + .06 * i));
+      h += `<div style="position:absolute;left:24px;top:${px(cy)};width:${x0 - 44}px;transform:translate(${px(-24 * (1 - kn))},-50%);opacity:${kn.toFixed(2)};text-align:right;` +
+        `font:800 33px/1.02 ${DISP};letter-spacing:-.02em;color:${C.ink}">${esc(b.nome)}</div>`;
+      g += `<rect x="${x0}" y="${(cy - bh / 2).toFixed(1)}" width="${x1 - x0}" height="${bh.toFixed(1)}" rx="14" fill="#EEF1F6" opacity="${(.9 * kn).toFixed(2)}"/>`;
+      const w = Math.max(0, (x1 - x0) * clamp(b.valore / max, 0, 1) * k);
+      if (w > 2) g += `<rect x="${x0}" y="${(cy - bh / 2 + 7).toFixed(1)}" width="${w.toFixed(1)}" height="${bh.toFixed(1)}" rx="14" fill="${C.ink}"/>` +
+        `<rect x="${x0}" y="${(cy - bh / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${bh.toFixed(1)}" rx="14" fill="${tinta(b.colore, C.az)}" ${ST(6)}/>`;
+      const TT = b.testo && (typeof b.testo === 'string' ? b.testo : b.testo.testo), kt = pop(t, tApp(typeof b.testo === 'object' ? b.testo : null, t0 + .42), .3, 1.8);
+      if (kt > 0 && TT) h += `<div style="position:absolute;left:${px(x0 + w + 18)};top:${px(cy)};transform:translateY(-50%) scale(${kt.toFixed(3)});transform-origin:0 50%;white-space:nowrap;` +
+        `font:700 32px/1 ${MONO};color:${C.ink};background:#fff;border:5px solid ${C.ink};border-radius:12px;padding:9px 13px">${esc(TT)}</div>`;
+    });
+    h = svgL(g) + h;
+    return h + fonteNota(t, S, (B.length ? tmp.barra(S, B[B.length - 1], B.length - 1) : S.t0) + .5);
+  }
+
+  // ciambella: fette [{nome, valore, testo, colore, a}] (fino a 4) che si disegnano una dopo l'altra; accanto la legenda con il testo della fetta
+  // (se manca, la percentuale arrotondata); centro {testo, nota, a} nel buco; fonte
+  function scCiambella(t, S) {
+    let h = tab(S.etichetta || 'COME SI DIVIDE', t, S.t0 + .02);
+    const F = (S.fette || []).slice(0, 4), tot = F.reduce((a, f) => a + f.valore, 0) || 1;
+    const cx = 214, cy = 230, r = 112, w = 64, circ = TAU * r;
+    let g = `<circle cx="${cx}" cy="${cy + 8}" r="${r + w / 2}" fill="${C.ink}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#EEF1F6" stroke-width="${w}"/>`;
+    let acc = 0; const bordi = [];
+    F.forEach((f, i) => {
+      const fr = f.valore / tot, t0 = tmp.fetta(S, f, i), k = E.inOut(seg(t, t0, t0 + .55)), a0 = acc;
+      if (k > 0) {
+        g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${tinta(f.colore, C.az)}" stroke-width="${w}" stroke-dasharray="${(fr * circ * k).toFixed(2)} ${circ.toFixed(2)}" transform="rotate(${(a0 * 360 - 90).toFixed(2)} ${cx} ${cy})"/>`;
+        bordi.push(a0, a0 + fr * k);
+      }
+      acc += fr;
+    });
+    bordi.forEach((a) => { const an = a * TAU - Math.PI / 2, c = Math.cos(an), s = Math.sin(an);
+      g += `<path d="M${(cx + c * (r - w / 2)).toFixed(1)} ${(cy + s * (r - w / 2)).toFixed(1)} L${(cx + c * (r + w / 2)).toFixed(1)} ${(cy + s * (r + w / 2)).toFixed(1)}" ${ST(6)}/>`; });
+    g += `<circle cx="${cx}" cy="${cy}" r="${r + w / 2}" fill="none" ${ST(7)}/><circle cx="${cx}" cy="${cy}" r="${r - w / 2}" fill="#fff" ${ST(7)}/>`;
+    h += svgL(g);
+    const C0 = S.centro, kc = C0 ? pop(t, tmp.centro(S), .32, 1.8) : 0;
+    if (kc > 0) h += `<div style="position:absolute;left:${cx - 80}px;top:${cy}px;width:160px;transform:translateY(-50%) scale(${kc.toFixed(3)});text-align:center">` +
+      `<div style="font:800 ${C0.testo.length > 4 ? 46 : 56}px/1 ${DISP};letter-spacing:-.03em;color:${C.ink}">${esc(C0.testo)}</div>` +
+      (C0.nota ? `<div style="margin-top:6px;font:700 19px/1.1 ${MONO};color:${C.mut}">${esc(C0.nota)}</div>` : '') + `</div>`;
+    F.forEach((f, i) => {
+      const k = pop(t, tmp.fetta(S, f, i) + .2, .3, 1.5), y = 150 + i * 80 - (F.length - 2) * 40;
+      if (k <= 0) return;
+      const pc = f.testo || (Math.round(f.valore / tot * 100) + '%');
+      h += `<div style="position:absolute;left:412px;top:${y}px;transform:translate(${px(40 * (1 - k))},-50%);opacity:${Math.min(1, k).toFixed(2)};display:flex;align-items:center;gap:14px;white-space:nowrap">` +
+        `<span style="width:34px;height:34px;flex:none;border-radius:9px;background:${tinta(f.colore, C.az)};border:5px solid ${C.ink}"></span>` +
+        `<span style="font:800 36px/1 ${DISP};letter-spacing:-.02em;color:${C.ink}">${esc(f.nome)}</span>` +
+        `<span style="font:700 30px/1 ${MONO};color:${C.ink};background:${C.giallo};border:4px solid ${C.ink};border-radius:10px;padding:6px 10px">${esc(pc)}</span></div>`;
+    });
+    return h + fonteNota(t, S, tmp.centro(S) + .3);
+  }
+
+  // borsa: indice, chiusura (il livello scritto), valori (le chiusure in fila) con giorni, soglia {valore, testo},
+  // variazione (numero, per esempio -1.11), traccia {a} (quando si disegna la linea), numero {a} (quando arriva la variazione), altri [{testo, colore, a}] (fino a 2)
+  function scBorsa(t, S) {
+    let h = tab(S.etichetta || 'LA BORSA', t, S.t0 + .02);
+    const V = S.valori || [0, 1], gi = S.giorni || [], up = (S.variazione || 0) >= 0, col = up ? C.menta : C.rosa, { A, N } = tmp.borsa(S);
+    const k0 = E.out(seg(t, S.t0 + .08, S.t0 + .32));
+    h += `<div style="position:absolute;left:36px;top:84px;white-space:nowrap;opacity:${k0.toFixed(2)};font:800 46px/1 ${DISP};letter-spacing:-.03em;color:${C.ink}">${esc(S.indice || '')}` +
+      (S.chiusura ? `<span style="margin-left:16px;font:700 28px/1 ${MONO};letter-spacing:0;color:${C.mut}">${esc(S.chiusura)}</span>` : '') + `</div>`;
+    const all = V.concat(S.soglia ? [S.soglia.valore] : []), lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * .18 || 1;
+    const x0 = 70, x1 = 460, y0 = 314, y1 = 168, X = (i) => x0 + (x1 - x0) * i / Math.max(1, V.length - 1), Y = (v) => y0 - (y0 - y1) * (v - lo + pad) / (hi - lo + 2 * pad);
+    const u = E.inOut(seg(t, A, A + 1.3)), m = (V.length - 1) * u;
+    let d = `M${X(0).toFixed(1)} ${Y(V[0]).toFixed(1)}`, ex2 = X(0), ey = Y(V[0]);
+    for (let i = 1; i <= Math.ceil(m) && i < V.length; i++) { const f = Math.min(1, m - (i - 1)); ex2 = lerp(X(i - 1), X(i), f); ey = lerp(Y(V[i - 1]), Y(V[i]), f); d += ` L${ex2.toFixed(1)} ${ey.toFixed(1)}`; }
+    let g = `<path d="M${x0 - 12} ${y0 + 12} H${x1 + 18}" ${ST(5)} opacity=".3"/>`;
+    if (S.soglia) g += `<path d="M${x0 - 12} ${Y(S.soglia.valore).toFixed(1)} H${x1 + 18}" fill="none" stroke="${C.ink}" stroke-width="4" stroke-dasharray="12 11" opacity=".5"/>`;
+    if (u > 0) {
+      g += `<path d="${d} L${ex2.toFixed(1)} ${y0 + 12} L${X(0).toFixed(1)} ${y0 + 12} Z" fill="${col}" opacity=".5"/>`;
+      g += `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+      V.forEach((v, i) => { if (i < m - 1e-6 || i === 0) g += `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="9" fill="#fff" ${ST(5)}/>`; });
+      g += `<circle cx="${ex2.toFixed(1)}" cy="${ey.toFixed(1)}" r="${u >= 1 ? 14 : 11}" fill="${col}" ${ST(5)}/>`;
+    }
+    h += svgL(g);
+    if (S.soglia) h += `<div style="position:absolute;left:${x1 - 90}px;top:${(Y(S.soglia.valore) - 32).toFixed(1)}px;width:110px;text-align:right;font:700 22px/1 ${MONO};color:${C.mut};opacity:${E.out(seg(t, A, A + .3)).toFixed(2)}">${esc(S.soglia.testo)}</div>`;
+    gi.forEach((g2, i) => { if (i <= m + .3) h += `<div style="position:absolute;left:${(X(i) - 40).toFixed(1)}px;top:${y0 + 24}px;width:80px;text-align:center;font:700 22px/1 ${MONO};color:${C.ink}">${esc(g2)}</div>`; });
+    const kv = pop(t, N, .34, 1.7);
+    if (kv > 0) {
+      const tri = up ? 'M0 24 L15 0 L30 24 Z' : 'M0 0 L30 0 L15 24 Z';
+      h += `<div style="position:absolute;left:640px;top:190px;transform:translate(-50%,-50%) rotate(-3deg) scale(${(kv * (1 + .06 * E.bump(seg(t, N + .3, N + .7)))).toFixed(3)});display:flex;align-items:center;gap:10px;white-space:nowrap;` +
+        `font:800 56px/1 ${DISP};letter-spacing:-.03em;color:${C.ink};background:${col};border:7px solid ${C.ink};border-radius:20px;box-shadow:0 8px 0 ${C.ink};padding:12px 18px">` +
+        `<svg width="30" height="24" viewBox="0 0 30 24" style="overflow:visible"><path d="${tri}" fill="${C.ink}"/></svg>${esc((up ? '+' : '') + cifre(S.variazione || 0, 2) + '%')}</div>`;
+    }
+    (S.altri || []).slice(0, 2).forEach((a, i) => {
+      const k = pop(t, tmp.altro(S, a, i), .3, 1.6); if (k <= 0) return;
+      h += `<div style="position:absolute;left:640px;top:${290 + 56 * i}px;transform:translate(-50%,-50%) scale(${k.toFixed(3)});white-space:nowrap;font:700 26px/1 ${MONO};color:${C.ink};background:${tinta(a.colore)};border:4px solid ${C.ink};border-radius:11px;padding:8px 12px">${esc(a.testo)}</div>`;
+    });
+    return h;
+  }
+
+  // lancetta: un quadrante da min a max con zone colorate [{al, colore}]; la lancetta parte da parte e va a valore su muovi {a};
+  // testo (quello che si legge sotto, per esempio '4-4,25%', oppure {testo, a} per farlo arrivare su una parola), nota (in alto a destra, per esempio 'prima 3,75-4%'), estremi ['3%', '5%']
+  function scLancetta(t, S) {
+    let h = tab(S.etichetta || 'IL LIVELLO', t, S.t0 + .02);
+    const lo = S.min || 0, hi = S.max == null ? 10 : S.max, cx = 292, cy = 306, r = 184, bw = 48;
+    const ang = (v) => Math.PI * (1 - clamp((v - lo) / (hi - lo), 0, 1)), Pt = (a, rr) => [cx + rr * Math.cos(a), cy - rr * Math.sin(a)];
+    const arc = (a0, a1, rr) => { const p0 = Pt(a0, rr), p1 = Pt(a1, rr); return `M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} A${rr} ${rr} 0 0 1 ${p1[0].toFixed(1)} ${p1[1].toFixed(1)}`; };
+    const Z = S.zone || [{ al: lo + (hi - lo) / 3, colore: 'lillaL' }, { al: lo + (hi - lo) * 2 / 3, colore: 'lilla' }, { al: hi, colore: 'lillaD' }];
+    const k0 = E.outBack(seg(t, S.t0 + .05, S.t0 + .45), 1.2), M = tmp.lancetta(S);
+    let g = `<g transform="translate(${cx} ${cy}) scale(${k0.toFixed(3)}) translate(${-cx} ${-cy})">`;
+    g += `<path d="${arc(Math.PI, 0, r)}" fill="none" stroke="${C.ink}" stroke-width="${bw + 14}" transform="translate(0 8)"/>`;
+    let prev = lo; Z.forEach((z) => { g += `<path d="${arc(ang(prev), ang(z.al), r)}" fill="none" stroke="${tinta(z.colore)}" stroke-width="${bw}"/>`; prev = z.al; });
+    g += `<path d="${arc(Math.PI, 0, r + bw / 2)}" fill="none" ${ST(7)}/><path d="${arc(Math.PI, 0, r - bw / 2)}" fill="none" ${ST(7)}/>`;
+    [Math.PI, 0].forEach((a) => { const p0 = Pt(a, r - bw / 2), p1 = Pt(a, r + bw / 2); g += `<path d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} L${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" ${ST(7)}/>`; });
+    for (let i = 1; i < 8; i++) { const a = Math.PI * (1 - i / 8), p0 = Pt(a, r - bw / 2 - 6), p1 = Pt(a, r - bw / 2 - (i % 2 ? 16 : 26)); g += `<path d="M${p0[0].toFixed(1)} ${p0[1].toFixed(1)} L${p1[0].toFixed(1)} ${p1[1].toFixed(1)}" ${ST(5)} opacity=".55"/>`; }
+    const um = E.outBack(seg(t, M, M + .9), 1.6), a0 = ang(S.parte == null ? lo : S.parte);
+    const a1 = lerp(a0, ang(S.valore), um), nl = r - bw / 2 - 26;
+    const ago = (a, ombra) => { const tip = Pt(a, nl), bl = Pt(a + Math.PI / 2, 12), br = Pt(a - Math.PI / 2, 12);
+      return `<path d="M${bl[0].toFixed(1)} ${bl[1].toFixed(1)} L${tip[0].toFixed(1)} ${tip[1].toFixed(1)} L${br[0].toFixed(1)} ${br[1].toFixed(1)} Z" fill="${ombra ? 'none' : C.ink}" stroke="${C.ink}" stroke-width="${ombra ? 4 : 2}" ${ombra ? 'stroke-dasharray="8 7"' : ''} stroke-linejoin="round" opacity="${ombra ? .45 : 1}"/>`; };
+    if (um > 0) g += ago(a0, true);   // dove era prima: resta una lancetta tratteggiata
+    g += ago(a1) + `<circle cx="${cx}" cy="${cy}" r="22" fill="${C.giallo}" ${ST(7)}/></g>`;
+    h += svgL(g);
+    const E2 = S.estremi || [cifre(lo, 0), cifre(hi, 0)];
+    [[cx - r, E2[0]], [cx + r, E2[1]]].forEach(([x, s]) => { h += `<div style="position:absolute;left:${x - 60}px;top:${cy + 26}px;width:120px;text-align:center;font:700 24px/1 ${MONO};color:${C.mut};opacity:${k0 > 0 ? 1 : 0}">${esc(s)}</div>`; });
+    const kt = pop(t, tmp.scritta(S), .32, 1.8), TT = S.testo && (typeof S.testo === 'string' ? S.testo : S.testo.testo);
+    if (kt > 0 && TT) h += chip(652, 200, esc(TT), { fs: TT.length > 8 ? 46 : 54, disp: true, bg: C.giallo, k: kt, sh: 7, bd: 7, rot: -3 });
+    if (S.nota) h += `<div style="position:absolute;left:512px;top:282px;width:280px;text-align:center;white-space:nowrap;font:700 25px/1 ${MONO};color:${C.mut};opacity:${E.out(seg(t, M + .3, M + .7)).toFixed(2)}">${esc(S.nota)}</div>`;
+    return h;
+  }
+
+  // tempo: tappe [{data, testo, colore, a}] (fino a 3) su una linea che si allunga: la data sopra, il fatto sotto
+  function scTempo(t, S) {
+    let h = tab(S.etichetta || 'LA SETTIMANA', t, S.t0 + .02);
+    const P = (S.tappe || []).slice(0, 3), n = P.length, y = 172, xa = 40, xb = 780;
+    const X = (i) => n === 1 ? (xa + xb) / 2 : 150 + 520 * i / (n - 1);
+    let reach = xa;
+    P.forEach((p, i) => { const ti = tmp.tappa(S, p, i); reach = Math.max(reach, lerp(i ? X(i - 1) : xa, X(i), E.inOut(seg(t, ti - .3, ti)))); });
+    if (n) { const tl = tmp.tappa(S, P[n - 1], n - 1); if (t > tl) reach = lerp(X(n - 1), xb, E.inOut(seg(t, tl, tl + .5))); }
+    let g = `<path d="M${xa} ${y} H${xb}" fill="none" stroke="${C.grigio}" stroke-width="8" stroke-dasharray="4 14" stroke-linecap="round"/>`;
+    if (reach > xa + 1) g += `<path d="M${xa} ${y} H${reach.toFixed(1)}" fill="none" ${ST(10)}/>`;
+    P.forEach((p, i) => { const k = pop(t, tmp.tappa(S, p, i), .3, 1.9); if (k > 0) g += `<circle cx="${X(i).toFixed(1)}" cy="${y}" r="${(21 * k).toFixed(2)}" fill="${tinta(p.colore, C.giallo)}" ${ST(6)}/>`; });
+    h += svgL(g);
+    P.forEach((p, i) => {
+      const ti = tmp.tappa(S, p, i), k = pop(t, ti + .05, .3, 1.6), kt = E.out(seg(t, ti + .12, ti + .4)); if (k <= 0) return;
+      h += `<div style="position:absolute;left:${X(i).toFixed(1)}px;top:${y - 58}px;transform:translate(-50%,-50%) scale(${k.toFixed(3)});white-space:nowrap;font:700 26px/1 ${MONO};color:${C.giallo};background:${C.ink};border-radius:10px;padding:9px 13px">${esc(p.data)}</div>`;
+      h += `<div style="position:absolute;left:${(X(i) - 118).toFixed(1)}px;top:${y + 40}px;width:236px;transform:translateY(${px(20 * (1 - kt))});opacity:${kt.toFixed(2)};text-align:center;text-wrap:balance;` +
+        `font:800 30px/1.1 ${DISP};letter-spacing:-.015em;color:${C.ink}">${esc(p.testo)}</div>`;
+    });
+    return h;
+  }
+
+  // ultimora: una fascia a strisce attraversa lo schermo, poi resta in alto la scritta (testo, di solito ULTIM'ORA) con la spia che lampeggia;
+  // le righe (2) del fatto arrivano su notizia {a}; una riga scritta come {testo, a} arriva sulla sua parola
+  function scUltimora(t, S) {
+    const x = t - S.t0, lab = S.testo || tx('ultimora'), sw = E.inOut(seg(x, 0, .55)), kb = E.outBack(seg(x, .32, .62), 1.3);
+    let h = '';
+    if (sw > 0 && sw < 1) h += `<div style="position:absolute;left:${px(-MW * 1.3 + 2.6 * MW * sw)};top:-40px;width:${MW}px;height:${MH + 80}px;transform:skewX(-14deg);` +
+      `background:repeating-linear-gradient(-45deg,${C.giallo} 0 34px,${C.ink} 34px 68px)"></div>`;
+    if (kb > 0) {
+      const spia = x < 2.6 ? (Math.floor(x * 4) % 2 ? .25 : 1) : 1;
+      h += `<div style="position:absolute;left:0;top:0;width:${MW}px;height:96px;transform:translateY(${px(-104 * (1 - kb))});background:repeating-linear-gradient(-45deg,${C.giallo} 0 26px,${C.ink} 26px 52px);border-bottom:7px solid ${C.ink}">` +
+        `<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;white-space:nowrap;font:800 40px/1 ${MONO};letter-spacing:.08em;color:${C.giallo};background:${C.ink};border-radius:14px;padding:12px 22px">` +
+        `<span style="width:22px;height:22px;border-radius:50%;background:#FF4D4D;opacity:${spia}"></span>${esc(lab)}</div></div>`;
+    }
+    const R = (S.righe || []).map((r) => typeof r === 'string' ? { testo: r } : r), nn = Math.max(1, ...R.map((r) => r.testo.length)), fs = Math.round(Math.min(112, 720 / (.55 * nn)));
+    h += `<div style="position:absolute;left:44px;top:${Math.round(126 + (112 - fs) * .6)}px;font:800 ${fs}px/1.02 ${DISP};letter-spacing:-.035em;color:${C.ink};white-space:nowrap">` +
+      R.map((r, i) => { const k = pop(t, tmp.riga(S, r, i), .3, 1.2);
+        return `<div style="transform:translateY(${px(40 * (1 - k))});opacity:${k > 0 ? 1 : 0}">${i === R.length - 1 ? `<span style="background:linear-gradient(transparent 56%,${C.giallo} 56%);padding:0 12px;margin-left:-12px">${esc(r.testo)}</span>` : esc(r.testo)}</div>`; }).join('') + `</div>`;
+    return h;
+  }
+
+  // ---------- il logo del TG (scelto il 12 dicembre 2026, proposta «Linea»): una linea di Borsa verde attraversa il nome ed esce in alto con la freccia ----------
+  // logoTG(x, sc, cx, cy, rot): x = secondi dall'inizio dell'animazione (grande = fermo e completo), sc = scala (1 = largo 1000 px), centro in (cx, cy)
+  const anello = (r, n) => Array.from({ length: n || 28 }, (_, i) => `${(r * Math.cos(TAU * i / (n || 28))).toFixed(1)}px ${(r * Math.sin(TAU * i / (n || 28))).toFixed(1)}px 0 ${C.ink}`).join(',');
+  const LOGO_LINEA = 'M20 250 L160 200 L260 230 L420 130 L520 170 L700 70 L800 100 L930 20';
+  function logoTG(x, sc, cx, cy, rot, scuro) {   // scuro: su fondo scuro l'etichetta TG diventa gialla
+    const nome = T.V.rubrica, m = nome.match(/^(TG)\s+(.+)$/i), tag = m ? m[1] : '', resto = m ? m[2] : nome;
+    const kl = E.inOut(seg(x, .1, .9)), kf = pop(x, .82, .3, 2), kt = pop(x, .05, .3, 1.9);
+    const fs = Math.min(210, Math.floor(1150 / Math.max(5, [...resto].length)));
+    let g = `<path d="${LOGO_LINEA}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${(1 - kl).toFixed(4)}" fill="none" stroke="${C.ink}" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/>` +
+      `<path d="${LOGO_LINEA}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${(1 - kl).toFixed(4)}" fill="none" stroke="#2FBF71" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if (kf > 0) g += `<g transform="translate(930 20) scale(${kf.toFixed(3)}) translate(-930 -20)"><path d="M880 0 L975 -10 L945 80 Z" fill="#2FBF71" stroke="${C.ink}" stroke-width="9" stroke-linejoin="round"/></g>`;
+    const lettere = [...resto].map((c, i) => { const k = pop(x, .2 + .07 * i, .32, 2);
+      return `<span style="display:inline-block;transform:translateY(${px(60 * (1 - k))}) scale(${Math.max(0, k).toFixed(3)});transform-origin:50% 90%">${c === ' ' ? '&nbsp;' : esc(c)}</span>`; }).join('');
+    return `<div style="position:absolute;left:${px(cx)};top:${px(cy)};width:1000px;height:300px;transform:translate(-50%,-50%) rotate(${rot || 0}deg) scale(${sc});pointer-events:none">` +
+      `<svg style="position:absolute;left:0;top:0;overflow:visible" width="1000" height="300" viewBox="0 0 1000 300">${g}</svg>` +
+      `<div style="position:absolute;left:50%;top:138px;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:26px;white-space:nowrap">` +
+      (tag ? `<span style="display:inline-block;transform:translateY(-20px) scale(${kt.toFixed(3)});font:800 92px/1 ${MONO};color:${scuro ? C.ink : '#fff'};background:${scuro ? C.giallo : C.ink};${scuro ? `border:6px solid ${C.ink};` : ''}padding:10px 18px;border-radius:14px">${esc(tag.toUpperCase())}</span>` : '') +
+      `<span style="font:800 ${fs}px/.9 ${DISP};letter-spacing:-.05em;color:#fff;text-shadow:${anello(9)}">${lettere}</span></div></div>`;
+  }
+  // sigla: il nome della rubrica (o testo) entra lettera per lettera, poi la data (sotto, se manca la data dell'episodio) e qualche stellina.
+  // Di solito è la prima schermata, che parte da zero
+  function scSigla(t, S) {
+    const V = T.V, x = t - S.t0, fine = 1.15;
+    let h = logoTG(x, .78, 410, 168, -2);
+    const kd = pop(t, S.t0 + fine + .5, .3, 1.8);
+    if (kd > 0) h += chip(410, 330, esc((S.sotto || V.data || '').toUpperCase()), { fs: 34, bg: C.ink, fg: C.giallo, bd: 0, k: kd, r: 12 });
+    h += svgL([[92, 84, 1], [730, 250, .8], [112, 300, .7]].map(([sx, sy, s], i) => {
+      const k = E.bump(seg(x, fine + .45 + .1 * i, fine + 1.3 + .1 * i)); if (k <= 0) return '';
+      return `<g transform="translate(${sx} ${sy}) scale(${(s * k).toFixed(3)}) rotate(${(40 * k).toFixed(1)})"><path d="M0 -30 L8 -8 L30 0 L8 8 L0 30 L-8 8 L-30 0 L-8 -8 Z" fill="${C.giallo}" ${ST(5)}/></g>`; }).join(''));
+    return h;
+  }
+
+  // i suoni dei grafici: stessi tempi del disegno
+  function eventiGrafici(s, ev) {
+    const P = (t, tipo) => { if (t != null) ev.push({ t, tipo }); };
+    switch (s.tipo) {
+      case 'contatore': { const { A, D } = tmp.contatore(s); P(A, 'sale'); P(A + D, 'numero'); T.shakes.push(A + D); (s.chips || []).forEach((c) => P(c._t, 'cartellino')); break; }
+      case 'barre': (s.barre || []).slice(0, 4).forEach((b, i) => { P(tmp.barra(s, b, i), 'sale'); if (b.testo && b.testo._t != null) P(b.testo._t, 'cartellino'); }); break;
+      case 'ciambella': (s.fette || []).slice(0, 4).forEach((f, i) => P(tmp.fetta(s, f, i), 'passo')); if (s.centro) P(tmp.centro(s), 'numero'); break;
+      case 'borsa': { const { A, N } = tmp.borsa(s); P(A, (s.variazione || 0) >= 0 ? 'sale' : 'scende'); P(N, 'numero'); T.shakes.push(N); (s.altri || []).slice(0, 2).forEach((a, i) => P(tmp.altro(s, a, i), 'cartellino')); break; }
+      case 'lancetta': { const M = tmp.lancetta(s); P(M, s.valore >= (s.parte == null ? s.min || 0 : s.parte) ? 'sale' : 'scende'); if (s.testo) P(tmp.scritta(s), 'numero'); break; }
+      case 'tempo': (s.tappe || []).slice(0, 3).forEach((p, i) => P(tmp.tappa(s, p, i), 'passo')); break;
+      case 'ultimora': P(s.t0 + .34, 'timbro'); (s.righe || []).forEach((r, i) => P(tmp.riga(s, r, i), 'cartellino')); break;
+      case 'sigla': P(s.t0 + .2, 'pioggia'); P(s.t0 + .82, 'timbro'); break;   // le lettere, poi la freccia del logo
+    }
+  }
+
   const SCREENS = { titolo: scTitolo, numero: scNumero, catena: scCatena, scelta: scScelta, confronto: scConfronto, grafico: scGrafico, saluto: scSaluto,
     capitolo: scCapitolo, griglia: scGriglia, formula: scFormula, mappa: scMappa, bolle: scBolle,
-    scheda: scScheda, giocatori: scGiocatori, possesso: scPossesso, documento: scDocumento, tabellone: scTabellone, linea: scLinea };
+    scheda: scScheda, giocatori: scGiocatori, possesso: scPossesso, documento: scDocumento, tabellone: scTabellone, linea: scLinea,
+    contatore: scContatore, barre: scBarre, ciambella: scCiambella, borsa: scBorsa, lancetta: scLancetta, tempo: scTempo, ultimora: scUltimora, sigla: scSigla };
 
   // ---------- lo studio ----------
   const layer = (inner, dx) => `<div style="position:absolute;left:0;top:0;width:${MW}px;height:${MH}px;transform:translateX(${px(dx)})">${inner}</div>`;
@@ -1020,10 +1299,29 @@ const TG = (function () {
     if (i > 0 && x < D) return layer(sl[i - 1].fn(t, sl[i - 1]), -MW * E.inOut(seg(x, 0, D))) + layer(sl[i].fn(t, sl[i]), MW * (1 - E.outBack(seg(x, 0, D), .8)));
     return layer(sl[i].fn(t, sl[i]), 0);
   }
+  // ---------- lo studio: la sala della Borsa (scelta il 12 dicembre 2026) ----------
+  // Parete a led verde petrolio con le candele di un grafico (disegno fisso, non sono dati) e, ai lati di Rally, fino a 4 tabelloni
+  // (abbastanza dentro da restare visibili anche quando la camera stringe su Rally)
+  // con le quotazioni della puntata: VIDEO.quotazioni = [{nome, valore, su}] (valore scritto come va mostrato, per esempio '−1,11%'). Solo dati verificati.
+  const SALA = { muro: '#0F3D45', fondo: '#0B2E34', pannello: '#0A2B31' };
+  const caso = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  function salaBorsa(V) {
+    let h = `<div style="position:absolute;left:-400px;top:-400px;width:1880px;height:2720px;background:${SALA.muro}"></div>`;
+    h += `<div style="position:absolute;left:0;top:0;width:1080px;height:1100px;background-image:radial-gradient(rgba(126,224,181,.16) 2.2px,transparent 2.6px);background-size:16px 16px"></div>`;
+    let c = '', x = 20, p = 560;
+    for (let i = 0; i < 26; i++) { const o = p, cl = p + (caso(i) - .47) * 90, hi = Math.min(o, cl) - 20 - caso(i + 3) * 40, lo = Math.max(o, cl) + 20 + caso(i + 5) * 40, su = cl < o, col = su ? C.menta : C.rosa;
+      c += `<path d="M${x + 14} ${hi.toFixed(1)} V${lo.toFixed(1)}" stroke="${col}" stroke-width="5" opacity=".55"/><rect x="${x}" y="${Math.min(o, cl).toFixed(1)}" width="28" height="${Math.max(8, Math.abs(cl - o)).toFixed(1)}" rx="4" fill="${col}" opacity=".55"/>`;
+      x += 41; p = cl; }
+    h += `<svg style="position:absolute;left:0;top:0" width="1080" height="1100">${c}</svg>`;
+    (V.quotazioni || []).slice(0, 4).forEach((q, i) => {
+      h += `<div style="position:absolute;${i % 2 ? 'right' : 'left'}:${i % 2 ? 92 : 74}px;top:${700 + (i >> 1) * 108}px;width:196px;padding:9px 12px;background:${SALA.pannello};border:5px solid ${C.ink};border-radius:14px;font:700 26px/1.25 ${MONO};color:#E8FFF5;white-space:nowrap">` +
+        `${esc(q.nome)}<br><span style="color:${q.su ? C.menta : C.rosa}">${q.su ? '▲' : '▼'} ${esc(q.valore)}</span></div>`;
+    });
+    return h;
+  }
   function mondo(t, uid) {
     let h = '';
-    h += `<div style="position:absolute;left:-400px;top:-400px;width:1880px;height:2720px;background:${C.az}"></div>`;
-    h += `<div style="position:absolute;left:${CX - 590}px;top:20px;width:1180px;height:1180px;border-radius:50%;background:${C.azL}"></div>`;
+    h += salaBorsa(T.V);
     // schermo appeso: cinghie, ombra, cornice
     let shake = 0; T.shakes.forEach((ts) => { const sx = t - ts; if (sx >= 0 && sx < .6) shake += 1.3 * ex(-sx * 9) * S(TAU * 3 * sx); });   // lo schermo trema quando atterra un numero
     h += `<div style="position:absolute;left:${MX + 150}px;top:-60px;width:22px;height:${MY + 70}px;background:${C.ink}"></div><div style="position:absolute;left:${MX + MW - 172}px;top:-60px;width:22px;height:${MY + 70}px;background:${C.ink}"></div>`;
@@ -1034,10 +1332,9 @@ const TG = (function () {
     // Rally
     h += `<div style="position:absolute;left:${CX - RW / 2}px;top:${RY}px;width:${RW}px">${rallySVG(t, uid)}</div>`;
     // bancone e microfono
-    h += `<div style="position:absolute;left:-400px;top:${DY + 26}px;width:1880px;height:1200px;background:${C.lilla}"></div>`;
-    h += `<div style="position:absolute;left:-400px;top:${DY}px;width:1880px;height:26px;background:${C.lillaL};border-top:8px solid ${C.ink};border-bottom:8px solid ${C.ink}"></div>`;
-    const rl = [...T.V.rubrica].length, rfs = rl <= 8 ? 250 : Math.floor(1700 / rl);   // un nome più lungo di TG RALLY si rimpicciolisce per restare intero
-    h += `<div style="position:absolute;left:-60px;top:${1500 + (250 - rfs) / 2}px;width:1200px;text-align:center;transform:rotate(-2deg);white-space:nowrap;font:800 ${rfs}px/1 ${DISP};letter-spacing:-.05em;color:${C.lillaD};opacity:.6">${esc(T.V.rubrica)}</div>`;
+    h += `<div style="position:absolute;left:-400px;top:${DY + 26}px;width:1880px;height:1200px;background:${SALA.fondo}"></div>`;
+    h += `<div style="position:absolute;left:-400px;top:${DY}px;width:1880px;height:26px;background:${C.menta};border-top:8px solid ${C.ink};border-bottom:8px solid ${C.ink}"></div>`;
+    h += logoTG(t, .98, 540, 1610, -3, true);   // il logo del TG: la linea si disegna nel primo secondo, poi resta ferma
     h += `<svg style="position:absolute;left:776px;top:${DY - 190}px;overflow:visible" width="120" height="200" viewBox="0 0 120 200">` +
       `<path d="M60 196 V120" ${ST(9)} fill="none"/><ellipse cx="60" cy="194" rx="38" ry="10" fill="${C.ink}"/>` +
       `<g transform="rotate(-16 60 120)"><rect x="38" y="36" width="44" height="90" rx="22" fill="${C.mut}" ${ST(7)}/><path d="M38 70 H82 M38 92 H82" ${ST(5)} opacity=".55"/><path d="M48 50 C50 44 56 42 62 42" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/></g></svg>`;
@@ -1074,6 +1371,11 @@ const TG = (function () {
   }
   function frame(t, uid, opt) {
     t = clamp(t, 0, T.total); const c = cam(t);
+    const am = T.amb.find((m) => t >= m._t && t < m._f);
+    if (am) {   // scena intera alzata di 300 px: il pavimento finisce sotto il nastro e i sottotitoli restano sul pavimento, non su Rally
+      const o = { gancio: am.gancio === true }; if (am.mossa) o.mossa = am.mossa; if (am.costume !== undefined) o.costume = am.costume;
+      return `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${C.az};font-family:${DISP};font-optical-sizing:auto;-webkit-font-smoothing:antialiased;color:${C.ink}">` +
+        `<div style="position:absolute;left:0;top:-300px;width:${W}px;height:${H + 300}px">${scenaFinanza(am.n, t - am._t, o)}</div>` + nastro(t) + sottotitoli(t) + `</div>`; }
     return `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${C.az};font-family:${DISP};font-optical-sizing:auto;-webkit-font-smoothing:antialiased;color:${C.ink}">` +
       `<div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0;transform:translate(${px(c.fx * (1 - c.k))},${px(c.fy * (1 - c.k))}) scale(${c.k.toFixed(4)})">${mondo(t, uid || 'r')}</div>` +
       nastro(t) + sottotitoli(t) + (opt && opt.guida ? guida() : '') + `</div>`;

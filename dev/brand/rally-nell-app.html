@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:transparent}
+#p{position:relative;width:390px;height:844px;overflow:hidden;border-radius:46px;font-family:Inter}
+.wm{font-family:'Archivo Black';letter-spacing:-1px}
+.btn{width:100%;height:56px;border-radius:16px;font:700 17px Inter;display:flex;align-items:center;justify-content:center}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px}
+.bolla{position:absolute;background:#fff;border-radius:20px;padding:12px 15px;font:600 15px/1.35 Inter;color:#0B1220;box-shadow:0 8px 22px rgba(15,30,74,.15)}
+</style></head><body><div id="p"></div>
+<script src="../video/rally4.js"></script><script src="marchio-lib.js"></script>
+<script>
+// moneta di Rally con il ¢ al posto dell'euro
+R4_COIN.svg='<g><circle cx="1.3" cy="0.6" r="8.4" fill="#A97A12"/><circle cx="0" cy="0" r="8.4" fill="#C4931C"/><circle cx="-0.6" cy="-0.6" r="7.2" fill="#F2C440"/>'+
+'<path d="M2.7 -2.9 C1.3 -4.5 -3.2 -4.1 -3.3 0 C-3.2 4.1 1.3 4.5 2.7 2.9" fill="none" stroke="#1B3FB8" stroke-width="1.6" stroke-linecap="round"/><path d="M-0.6 -5.4 V5.4" stroke="#16A34A" stroke-width="1.2" stroke-linecap="round"/>'+
+'<path d="M-5.4 -3.2 C-4.4 -5.4 -2.6 -6.4 -0.8 -6.6" fill="none" stroke="#FFF4C2" stroke-width="1.4" stroke-linecap="round"/></g>';
+const rally=(posa,mood,size,id)=>rly4SVG(mood,size,id,r4Pose(posa,{}));
+const s=(new URLSearchParams(location.search)).get('s')||'1';const P=document.getElementById('p');
+const tab=(att)=>{const t=[['Impara','M4,6 L12,2 L20,6 L12,10 Z M7,8 V13 C9,15 15,15 17,13 V8'],['Allenati','M3,12 H7 L10,5 L14,19 L17,12 H21'],['Sfide','M7,4 H17 V8 C17,11 15,13 12,13 C9,13 7,11 7,8 Z M12,13 V17 M8,20 H16'],['Coach','M5,5 H19 V15 H11 L7,19 V15 H5 Z'],['Profilo','M12,12 A4,4 0 1,0 12,4 A4,4 0 1,0 12,12 Z M4,20 C5,16 19,16 20,20']];
+return `<div style="position:absolute;left:0;right:0;bottom:0;height:88px;background:#fff;border-top:1px solid #E8ECF5;display:flex;justify-content:space-around;padding-top:10px">${t.map(([n,d],i)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px Inter;color:${i===att?BLU:'#94A3B8'}"><svg width="24" height="24" viewBox="0 0 24 24"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>${n}</div>`).join('')}</div>`};
+const L={
+'1':()=>{P.style.background=`radial-gradient(circle at 50% 38%,#3566F2 0%,${BLU} 45%,#1B3FB8 100%)`;return statusBar('#fff')+`
+<div style="position:absolute;top:255px;left:0;right:0;display:flex;flex-direction:column;align-items:center">
+<div style="filter:drop-shadow(0 18px 30px rgba(10,20,60,.35))">${icona('A',148,W,BLU,GR,24)}</div>
+<div class="wm" style="color:#fff;font-size:44px;margin-top:30px">centcraft</div>
+<div style="color:#C7D6FF;font:500 17px Inter;margin-top:8px">The craft of money</div></div>
+<div class="home" style="background:#fff;opacity:.7"></div>`},
+'2':()=>{P.style.background='#fff';return statusBar('#fff')+`
+<div style="position:absolute;top:0;left:0;right:0;height:390px;background:${BLU};border-radius:0 0 40px 40px"></div>
+<div style="position:absolute;top:64px;left:24px;display:flex;align-items:center;gap:8px">${icona('A',30,W,BLU,GR,8)}<span class="wm" style="font-size:18px;color:#fff">centcraft</span></div>
+<div style="position:absolute;top:150px;left:14px">${rally('saluta','happy',230,'r2')}</div>
+<div class="bolla" style="top:150px;left:200px;width:170px">Ciao, sono <b style="color:${BLU}">Rally</b>! Ti accompagno io.</div>
+<div style="position:absolute;top:420px;left:24px;right:24px;font:800 24px/1.2 Inter;color:${INK}">Quanto ne sai di soldi e investimenti?</div>
+<div style="position:absolute;top:500px;left:20px;right:20px;display:grid;gap:10px">
+${[['Zero, parto da qui',1],['Qualcosa',0],['Parecchio',0]].map(([t,on])=>`<div style="border:2px solid ${on?BLU:'#E3E8F7'};background:${on?'#EEF3FF':'#fff'};border-radius:16px;padding:15px 16px;font:700 16px Inter;color:${INK}">${t}</div>`).join('')}</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:${BLU};color:#fff">Continua</div></div>
+<div class="home" style="background:${INK};opacity:.8"></div>`},
+'3':()=>{P.style.background='#F6F8FF';return statusBar(INK)+`
+<div style="position:absolute;top:62px;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:8px">${icona('A',32,BLU,W,GR,9)}<span class="wm" style="font-size:19px;color:${INK}">centcraft</span></div>
+<div style="display:flex;gap:8px"><span style="background:#FFF1E0;color:#E8741A;font:800 14px Inter;padding:7px 11px;border-radius:12px">● 7 giorni</span></div></div>
+<div style="position:absolute;top:120px;left:20px;right:20px;height:220px;border-radius:26px;background:${BLU};overflow:hidden;padding:20px">
+<div style="font:600 13px Inter;color:#C7D6FF">Continua da dove eri</div>
+<div style="font:800 23px/1.15 Inter;color:#fff;margin-top:6px;width:190px">Interesse composto</div>
+<div style="font:500 14px Inter;color:#C7D6FF;margin-top:6px">Lezione 3 di 5 · 5 min</div>
+<div style="width:180px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);margin-top:16px"><div style="width:60%;height:100%;border-radius:4px;background:${GR}"></div></div>
+<div style="display:inline-flex;margin-top:20px;background:#fff;color:${BLU};font:800 15px Inter;padding:11px 20px;border-radius:14px">Riprendi</div>
+<div style="position:absolute;right:-6px;bottom:-26px">${rally('moneta','happy',190,'r3')}</div></div>
+<div style="position:absolute;top:362px;left:22px;font:800 18px Inter;color:${INK}">Oggi</div>
+<div style="position:absolute;top:396px;left:20px;right:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+${[['Ripasso','6 domande','#C7D6FF'],['Sfida del giorno','contro un amico','#BBF7D0']].map(([t,d,c])=>`<div style="background:#fff;border-radius:20px;padding:16px;border:1px solid #E8ECF5"><div style="width:40px;height:40px;border-radius:12px;background:${c};display:flex;align-items:center;justify-content:center">${segnoSolo('A',28,INK,GR)}</div><div style="font:800 16px Inter;color:${INK};margin-top:12px">${t}</div><div style="font:500 13px Inter;color:${MUT};margin-top:2px">${d}</div></div>`).join('')}</div>
+<div style="position:absolute;top:560px;left:20px;right:20px;background:#fff;border-radius:20px;padding:16px;border:1px solid #E8ECF5;display:flex;justify-content:space-between;align-items:center">
+<div><div style="font:800 16px Inter;color:${INK}">I quattro gradini</div><div style="font:500 13px Inter;color:${MUT};margin-top:2px">Sei sul primo: Risparmio</div></div>
+<div style="display:flex;gap:5px">${[1,0,0,0].map(o=>`<span style="width:26px;height:8px;border-radius:4px;background:${o?BLU:'#E3E8F7'}"></span>`).join('')}</div></div>
+${tab(0)}<div class="home" style="background:${INK};opacity:.8"></div>`},
+'4':()=>{P.style.background='#fff';return statusBar(INK)+`
+<div style="position:absolute;top:66px;left:20px;right:20px;display:flex;align-items:center;gap:14px"><span style="font:600 24px Inter;color:#94A3B8">×</span><div style="flex:1;height:10px;border-radius:5px;background:#EEF2F7"><div style="width:55%;height:100%;border-radius:5px;background:${GR}"></div></div></div>
+<div style="position:absolute;top:120px;left:24px;right:24px"><div style="font:700 13px Inter;color:${BLU};letter-spacing:.5px">INTERESSE COMPOSTO</div>
+<div style="font:800 23px/1.25 Inter;color:${INK};margin-top:10px">Metti 100 € al 10% l’anno. Dopo 2 anni, con l’interesse composto, quanto hai?</div></div>
+<div style="position:absolute;top:300px;left:20px;right:20px;display:grid;gap:12px">
+${['110 €','120 €','121 €'].map(t=>`<div style="border:2px solid #E3E8F7;border-radius:16px;padding:17px 18px;font:700 18px Inter;color:${INK}">${t}</div>`).join('')}</div>
+<div style="position:absolute;left:4px;bottom:104px">${rally('pensa','thinking',150,'r4')}</div>
+<div class="bolla" style="left:146px;bottom:178px;width:220px;border:2px solid #FFE3C4">Gli interessi del primo anno fanno interessi anche loro…</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:#E3E8F7;color:#94A3B8">Controlla</div></div>
+<div class="home" style="background:${INK};opacity:.8"></div>`},
+'5':()=>{P.style.background='#fff';return statusBar(INK)+`
+<div style="position:absolute;top:66px;left:20px;right:20px;display:flex;align-items:center;gap:14px"><span style="font:600 24px Inter;color:#94A3B8">×</span><div style="flex:1;height:10px;border-radius:5px;background:#EEF2F7"><div style="width:70%;height:100%;border-radius:5px;background:${GR}"></div></div></div>
+<div style="position:absolute;top:120px;left:24px;right:24px"><div style="font:700 13px Inter;color:${BLU};letter-spacing:.5px">INTERESSE COMPOSTO</div>
+<div style="font:800 23px/1.25 Inter;color:${INK};margin-top:10px">Metti 100 € al 10% l’anno. Dopo 2 anni, con l’interesse composto, quanto hai?</div></div>
+<div style="position:absolute;top:300px;left:20px;right:20px;display:grid;gap:12px">
+${[['110 €',0],['120 €',0],['121 €',1]].map(([t,ok])=>`<div style="border:2px solid ${ok?GR:'#E3E8F7'};background:${ok?'#ECFDF3':'#fff'};border-radius:16px;padding:17px 18px;font:700 18px Inter;color:${ok?'#15803D':INK};display:flex;justify-content:space-between">${t}${ok?'<span>✓</span>':''}</div>`).join('')}</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:#DCFCE7;border-radius:30px 30px 0 0;padding:26px 24px">
+<div style="font:800 26px Inter;color:#15803D">Esatto!</div>
+<div style="font:500 15px/1.5 Inter;color:#166534;margin-top:8px;width:215px">1° anno: 100 € + 10 € = 110 €<br>2° anno: 110 € + 11 € = <b>121 €</b><br>Gli 11 € includono l’interesse sull’interesse.</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:${GR};color:#fff">Continua</div></div></div>
+<div style="position:absolute;right:-6px;bottom:118px">${rally('festeggia','celebrating',170,'r5')}</div>
+<div class="home" style="background:${INK};opacity:.8"></div>`},
+'6':()=>{P.style.background=`radial-gradient(circle at 50% 35%,#3566F2 0%,${BLU} 50%,#1B3FB8 100%)`;let conf='';const cc=['#22C55E','#FDE68A','#FFFFFF','#FF8A1F','#7DB3FF'];for(let i=0;i<46;i++){const x=(i*83)%390,y=60+((i*137)%340),r=(i*47)%180;conf+=`<div style="position:absolute;left:${x}px;top:${y}px;width:${i%3?8:12}px;height:${i%3?14:8}px;background:${cc[i%5]};border-radius:2px;transform:rotate(${r}deg);opacity:.9"></div>`}
+return statusBar('#fff')+conf+`
+<div style="position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center"><div style="width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)"></div></div>
+<div style="position:absolute;top:130px;left:88px">${rally('moneta','proud',220,'r6')}</div>
+<div style="position:absolute;top:448px;left:24px;right:24px;text-align:center"><div style="font:700 14px Inter;color:#C7D6FF;letter-spacing:1px">GRADINO 1 COMPLETATO</div>
+<div style="font:800 32px/1.1 Inter;color:#fff;margin-top:10px">Risparmio: fatto!</div>
+<div style="font:500 16px/1.45 Inter;color:#DCE6FF;margin-top:10px">Ora si sale: tocca a Investo.</div></div>
+<div style="position:absolute;top:610px;left:24px;right:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+${[['12','lezioni'],['92%','risposte giuste'],['7','giorni di fila']].map(([n,t])=>`<div style="background:rgba(255,255,255,.14);border-radius:16px;padding:12px 6px;text-align:center"><div style="font:800 22px Inter;color:#fff">${n}</div><div style="font:500 12px Inter;color:#C7D6FF;margin-top:2px">${t}</div></div>`).join('')}</div>
+<div style="position:absolute;bottom:44px;left:24px;right:24px"><div class="btn" style="background:#fff;color:${BLU}">Sali al gradino 2</div></div>
+<div class="home" style="background:#fff;opacity:.7"></div>`},
+};
+P.innerHTML=L[s]();
+</script></body></html>

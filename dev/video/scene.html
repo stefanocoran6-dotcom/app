@@ -1,0 +1,18 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rally · scene della finanza</title>
+<style>body{margin:0;background:#0F3D45;color:#E8FFF5;font:15px/1.4 system-ui,sans-serif}h1{font-size:22px;margin:16px}
+.bar{margin:0 16px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}select{font:inherit;padding:4px 8px;border-radius:8px}
+#box{margin:0 16px 24px;width:360px;height:640px;overflow:hidden;border-radius:14px;position:relative}#st{position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale(.3333);transform-origin:0 0;overflow:hidden}</style></head>
+<body><h1>Rally · le 27 scene della finanza</h1>
+<div class="bar">Scena: <select id="sc"></select> Costume: <select id="cos"><option value="">quello della scena</option><option value="none">nessuno</option></select></div>
+<div id="box"><div id="st"></div></div>
+<script src="rally4.js"></script><script src="rally_mosse.js"></script><script src="scene_finanza.js"></script><script>
+// anteprima dal vivo della libreria scene_finanza.js (si apre nel browser, nessun server)
+const sc = document.getElementById('sc'), cos = document.getElementById('cos');
+SCENE_FINANZA.forEach((n) => sc.insertAdjacentHTML('beforeend', `<option value="${n}">${RALLY_SCENE[n].titolo}</option>`));
+RALLY_COSTUMI.forEach((c) => cos.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`));
+let t0 = performance.now(); sc.onchange = () => { t0 = performance.now(); };
+function giro(now) { const v = cos.value, o = v === '' ? {} : { costume: v === 'none' ? null : v };
+  document.getElementById('st').innerHTML = scenaFinanza(sc.value, (now - t0) / 1000, o); requestAnimationFrame(giro); }
+requestAnimationFrame(giro);
+</script></body></html>

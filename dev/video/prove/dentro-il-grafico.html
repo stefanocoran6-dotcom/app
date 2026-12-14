@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts.css">
+<style>html,body{margin:0;background:#111;overflow:hidden}#st{position:relative;width:1080px;height:1920px;overflow:hidden}.a{position:absolute}</style></head>
+<body><div id="st"></div><script src="../rally4.js"></script><script>
+// Scena «Dentro il grafico»: la linea della settimana si disegna e Rally ci cammina sopra (FTSE MIB, chiusure 7-11 dicembre 2026, notizie dell'app)
+const ink='#1A1A1A', E=R4M.ease, clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), seg=(t,a,b)=>clamp((t-a)/(b-a),0,1), lerp=(a,b,k)=>a+(b-a)*k;
+const pop=(t,t0,d=.3,s=1.7)=>t<t0?0:E.outBack(seg(t,t0,t0+d),s);
+const anello=(r,n=28)=>Array.from({length:n},(_,i)=>`${(r*Math.cos(2*Math.PI*i/n)).toFixed(1)}px ${(r*Math.sin(2*Math.PI*i/n)).toFixed(1)}px 0 ${ink}`).join(',');
+const V=[49763,49765,50452,49788,49236], G=['LUN','MAR','MER','GIO','VEN'], TX=['49.763','49.765','50.452','49.788','49.236'];
+const X=i=>165+i*180, Y=v=>1370-(v-49100)/1450*720;
+// la storia di Rally: entra camminando, saluta, cammina in piano, sale, festeggia in cima, scivola, rimbalza a giovedì, scivola, atterra, si rattrista, commenta
+const TT=[.9,2.6,4.0,5.7,6.9], SAL=[.9,1.6], CIMA=[4.0,4.9], HOP=[5.7,6.1], FINE=7.15, TOT=10.5;
+function dove(t){
+  if(t<SAL[1])return 0;
+  if(t<TT[1])return E.inOut(seg(t,SAL[1],TT[1]));
+  if(t<TT[2])return 1+E.inOut(seg(t,TT[1],TT[2]));
+  if(t<CIMA[1])return 2;
+  if(t<TT[3])return 2+E.in(seg(t,CIMA[1],TT[3]))*.8+seg(t,CIMA[1],TT[3])*.2;
+  if(t<HOP[1])return 3;
+  if(t<TT[4])return 3+E.in(seg(t,HOP[1],TT[4]))*.8+seg(t,HOP[1],TT[4])*.2;
+  return 4;
+}
+const P=u=>{const i=Math.min(3,Math.floor(u)),f=u-i;return[lerp(X(i),X(i+1),f),lerp(Y(V[i]),Y(V[i+1]),f),i];};
+function logo(){return `<div class="a" style="left:730px;top:56px;width:1000px;height:300px;transform-origin:0 0;transform:scale(.3) rotate(-3deg)"><svg class="a" style="left:0;top:0;overflow:visible" width="1000" height="300"><path d="M20 250 L160 200 L260 230 L420 130 L520 170 L700 70 L800 100 L930 20" fill="none" stroke="${ink}" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 250 L160 200 L260 230 L420 130 L520 170 L700 70 L800 100 L930 20" fill="none" stroke="#2FBF71" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M880 0 L975 -10 L945 80 Z" fill="#2FBF71" stroke="${ink}" stroke-width="9" stroke-linejoin="round"/></svg><div class="a" style="left:50%;top:138px;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:26px;white-space:nowrap"><span style="transform:translateY(-20px);font:800 92px/1 'IBM Plex Mono';color:${ink};background:#FFD43B;border:6px solid ${ink};padding:10px 18px;border-radius:14px">TG</span><span style="font:800 210px/.9 'Bricolage Grotesque';letter-spacing:-.05em;color:#fff;text-shadow:${anello(9)}">RALLY</span></div></div>`;}
+function sub(t){const S=[[.3,'Lunedì e martedì: <b>quasi fermo</b>'],[3.4,'Mercoledì <b>sopra 50.000</b>'],[4.9,'Poi <b>giù</b> due giorni di fila'],[7.2,'Venerdì chiude a <b>49.236</b>']];
+  let cur=null,t0=0;S.forEach(([a,s])=>{if(t>=a){cur=s;t0=a;}});if(!cur)return'';const k=pop(t,t0,.25,1.5);
+  return `<div class="a" style="left:50%;top:1660px;transform:translateX(-50%) scale(${k.toFixed(3)});white-space:nowrap;font:800 64px/1 'Bricolage Grotesque';color:${ink};background:#fff;border:7px solid ${ink};border-radius:26px;box-shadow:0 10px 0 ${ink};padding:22px 34px">${cur.replace(/<b>/g,'<span style="background:#FFD43B;padding:0 8px;border-radius:8px">').replace(/<\/b>/g,'</span>')}</div>`;}
+window.draw=function(t){
+  const u=dove(t), [rx,ry,ri]=P(u);
+  const shake=t>FINE&&t<FINE+.35?Math.sin(t*90)*10*(1-seg(t,FINE,FINE+.35)):0, zoom=1+.04*E.inOut(seg(t,0,TOT));
+  let h=`<div class="a" style="inset:0;background:#0F3D45"></div><div class="a" style="inset:0;background-image:radial-gradient(rgba(126,224,181,.18) 2.4px,transparent 2.8px);background-size:20px 20px"></div>`;
+  // la linea fino a Rally, i punti già raggiunti
+  let d=`M${X(0)} ${Y(V[0]).toFixed(1)}`; for(let i=1;i<=Math.floor(u);i++)d+=` L${X(i)} ${Y(V[i]).toFixed(1)}`; if(u%1)d+=` L${rx.toFixed(1)} ${ry.toFixed(1)}`;
+  const k0=E.out(seg(t,.1,.6)), s50=Y(50000);
+  let g=`<path d="M60 ${s50.toFixed(0)} H1020" stroke="#E8FFF5" stroke-width="5" stroke-dasharray="16 14" opacity="${(.6*k0).toFixed(2)}"/>`;
+  g+=`<text x="64" y="${(s50-18).toFixed(0)}" font-family="IBM Plex Mono" font-weight="700" font-size="32" fill="#7EE0B5" opacity="${k0.toFixed(2)}">50.000</text>`;
+  if(t>TT[0]){g+=`<path d="${d} L${rx.toFixed(1)} 1490 L${X(0)} 1490 Z" fill="#7EE0B5" opacity=".12"/>`;
+    g+=`<path d="${d}" fill="none" stroke="${ink}" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>`;
+    for(let i=0;i<4&&i<u;i++){const e=Math.min(1,u-i),x2=lerp(X(i),X(i+1),e),y2=lerp(Y(V[i]),Y(V[i+1]),e);   // ogni tratto con il suo colore: verde se sale, rosa se scende
+      g+=`<path d="M${X(i)} ${Y(V[i]).toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${V[i+1]>=V[i]?'#7EE0B5':'#FFB4C8'}" stroke-width="18" stroke-linecap="round"/>`;}}
+  // mercoledì supera la soglia: lampo sulla linea dei 50.000
+  const lampo=E.bump(seg(t,3.3,3.9)); if(lampo>0)g+=`<path d="M60 ${s50.toFixed(0)} H1020" stroke="#FFD43B" stroke-width="${(5+8*lampo).toFixed(1)}" opacity="${lampo.toFixed(2)}"/>`;
+  V.forEach((v,i)=>{const k=pop(t,TT[i],.3,2);if(k>0)g+=`<circle cx="${X(i)}" cy="${Y(v).toFixed(1)}" r="${(22*k).toFixed(1)}" fill="${i===4?'#FFB4C8':i===2?'#FFD43B':'#fff'}" stroke="${ink}" stroke-width="8"/>`;});
+  G.forEach((s,i)=>{const k=E.out(seg(t,.15+.06*i,.5+.06*i));g+=`<text x="${X(i)}" y="1550" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="36" fill="#E8FFF5" opacity="${(k*(t>=TT[i]?1:.45)).toFixed(2)}">${s}</text>`;});
+  h+=`<svg class="a" style="left:0;top:0;overflow:visible" width="1080" height="1920">${g}</svg>`;
+  // il valore di ogni giorno, sotto il suo punto
+  V.forEach((v,i)=>{const k=pop(t,TT[i]+.12,.3,1.8);if(k>0)h+=`<div class="a" style="left:${X(i)}px;top:${(Y(v)+64).toFixed(0)}px;transform:translate(-50%,-50%) scale(${k.toFixed(3)});font:700 30px/1 'IBM Plex Mono';color:${ink};background:${i===2?'#FFD43B':'#E8FFF5'};border:5px solid ${ink};border-radius:10px;padding:7px 10px">${TX[i]}</div>`;});
+  // Rally: ogni tratto ha il suo movimento
+  let clip='walk',ct=t,rot=0,lift=0,sx=1,sy=1,px0=rx,py0=ry;
+  if(t<SAL[0]){px0=lerp(-180,X(0),E.out(seg(t,0,SAL[0])));py0=Y(V[0]);}                       // entra da sinistra
+  else if(t<SAL[1]){clip='wave';ct=t-SAL[0];}                                                    // saluta
+  else if(t<TT[1]){lift=10*Math.abs(Math.sin(t*9));}                                            // cammina saltellando
+  else if(t<TT[2]){rot=-20;lift=6*Math.abs(Math.sin(t*7));sx=1+.04*Math.sin(t*14);}             // sale con fatica
+  else if(t<CIMA[1]){const k=seg(t,CIMA[0],CIMA[1]);clip='celebrate';ct=t-CIMA[0];lift=75*E.bump(Math.min(1,k*1.4));rot=8*Math.sin(k*Math.PI*2);  // salta e festeggia
+    if(k>.68){const q=E.bump(seg(k,.68,.9));sy=1-.16*q;sx=1+.14*q;}}
+  else if(t<TT[3]){clip='surprise';ct=t-CIMA[1];rot=28+12*Math.sin(t*20);sy=.94;}                  // scivola giù
+  else if(t<HOP[1]){const k=seg(t,HOP[0],HOP[1]);clip='jump';ct=k*.6;lift=90*E.bump(k);rot=-10*E.bump(k);}   // rimbalza su giovedì
+  else if(t<TT[4]){clip='surprise';ct=t-HOP[1];rot=360*E.inOut(seg(t,HOP[1],TT[4]))+26;}                  // scivola girando su sé stesso
+  else if(t<8.6){clip='sad';ct=t-TT[4];const q=E.bump(seg(t,TT[4],TT[4]+.3));sy=1-.2*q;sx=1+.16*q;}     // atterra e si rattrista
+  else{clip='talk';ct=t-8.6;}                                                                        // commenta guardando noi
+  const W=300, HR=W*170/160;
+  // nuvolette di polvere quando atterra, coriandoli in cima
+  const pz=seg(t,TT[4],TT[4]+.6); if(pz>0&&pz<1)[-1,1].forEach(s2=>{h+=`<div class="a" style="left:${(X(4)+s2*(60+90*pz)-30).toFixed(1)}px;top:${(Y(V[4])-40-30*pz).toFixed(1)}px;width:60px;height:60px;border-radius:50%;background:#E8FFF5;opacity:${(.8*(1-pz)).toFixed(2)};transform:scale(${(.6+pz).toFixed(2)})"></div>`;});
+  const cz=seg(t,CIMA[0]+.15,CIMA[0]+1.4); if(cz>0&&cz<1)for(let i=0;i<22;i++){const a2=i/22*Math.PI*2+i,sp=220+i*9%120,x2=X(2)+Math.cos(a2)*sp*cz,y2=Y(V[2])-60-Math.sin(a2)*sp*cz+380*cz*cz;
+    h+=`<div class="a" style="left:${x2.toFixed(1)}px;top:${y2.toFixed(1)}px;width:24px;height:36px;border-radius:5px;border:4px solid ${ink};background:${['#FFD43B','#7EE0B5','#FFB4C8','#8EC5FF'][i%4]};transform:rotate(${(i*47+cz*720).toFixed(0)}deg);opacity:${(cz<.7?1:1-(cz-.7)/.3).toFixed(2)}"></div>`;}
+  h+=`<div class="a" style="left:${(px0-W/2).toFixed(1)}px;top:${(py0-HR+14-lift).toFixed(1)}px;width:${W}px;transform:rotate(${rot.toFixed(1)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)});transform-origin:50% 95%">${R4M.svg(R4M.pose(clip,ct,{}),W,'r')}</div>`;
+  // titolo e timbro finale
+  h+=`<div class="a" style="left:64px;top:190px;opacity:${E.out(seg(t,0,.4)).toFixed(2)};transform:translateX(${(-40*(1-E.out(seg(t,0,.4)))).toFixed(1)}px);font:800 70px/1 'Bricolage Grotesque';color:#E8FFF5;white-space:nowrap">FTSE MIB <span style="font:700 40px 'IBM Plex Mono';color:#7EE0B5">la settimana</span></div>`;
+  const kf=pop(t,FINE,.34,2.2);
+  if(kf>0)h+=`<div class="a" style="left:64px;top:300px;transform:rotate(-4deg) scale(${kf.toFixed(3)});transform-origin:0 50%;white-space:nowrap;font:800 120px/1 'Bricolage Grotesque';letter-spacing:-.04em;color:${ink};background:#FFB4C8;border:9px solid ${ink};border-radius:36px;box-shadow:0 14px 0 ${ink};padding:16px 34px">▼ −1,11% <span style="font:700 34px 'IBM Plex Mono';letter-spacing:0">venerdì</span></div>`;
+  h+=logo()+sub(t);
+  document.getElementById('st').innerHTML=`<div class="a" style="inset:0;transform:translate(${shake.toFixed(1)}px,0) scale(${zoom.toFixed(4)})">${h}</div>`;
+};
+window.TOT=TOT;
+window.EVENTI=[{t:0,tipo:'apertura'}].concat(TT.map((t)=>({t,tipo:'passo'})),[{t:TT[1],tipo:'sale'},{t:3.35,tipo:'cartellino'},{t:CIMA[0],tipo:'numero'},{t:CIMA[0]+.15,tipo:'pioggia'},{t:CIMA[1],tipo:'scende'},{t:HOP[0]+.25,tipo:'passo'},{t:HOP[1],tipo:'scende'},{t:FINE,tipo:'timbro'},{t:FINE+.05,tipo:'numero'}]);
+window.ready=document.fonts.ready.then(()=>{draw(0);return true;});
+</script></body></html>
