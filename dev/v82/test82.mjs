@@ -6,12 +6,40 @@ const read=f=>fs.readFileSync(new URL('../../sfide/sito/'+f,import.meta.url),'ut
 const sigla=read('sigla.js');
 assert.ok(sigla.includes('logoFrame82') && sigla.includes('.word82 path'));
 assert.ok(!/word\.offsetWidth|letters\[0\]\.offsetWidth/.test(sigla));
+// Esegui il componente e il timer generati con un orologio controllato.
+// La geometria del logo viene verificata separatamente sul simulatore.
+async function checkIntro(code,seen,search,full,duration,offset=0){
+ let frame,position,done=0;
+ const audio={paused:true,pause(){},play(){}},sound={setAttribute(){}};
+ const parts={audio,'.audio81':sound,'.stage81':{style:{},replaceChildren(){}},'.skip81':{}};
+ const root={style:{},clientWidth:393,clientHeight:852,querySelector:q=>parts[q]};
+ const env={window:{matchMedia:()=>({matches:false}),addEventListener(){},removeEventListener(){}},
+   document:{documentElement:{lang:'it'}},requestAnimationFrame:fn=>{frame=fn},cancelAnimationFrame(){},
+   useEffect:fn=>fn(),useRef:()=>({current:root}),ordInjectCss(){},html:()=>null,LANG:'it',
+   location:{search},URLSearchParams,LS:{raw:()=>seen},localStorage:{setItem(){}},
+   onComplete:()=>done++,full,record:ms=>{position=ms}};
+ const component=code.slice(code.indexOf('export function OrdineSplash'),code.indexOf('const GOALS =',code.indexOf('export function OrdineSplash')));
+ vm.runInNewContext([sigla,component,'makeSplash=()=>({}); splashFrame=(_,ms)=>record(ms); OrdineSplash({onComplete,full});'].join('\n').replaceAll('export function ','function '),env);
+ frame(100);
+ assert.equal(position,offset);
+ frame(100+duration/2);
+ await sound.onclick();
+ assert.ok(Math.abs(audio.currentTime-(offset+5720)/2000)<1e-6);
+ assert.equal(audio.playbackRate,(5720-offset)/duration);
+ frame(100+duration-1); assert.equal(done,0);
+ frame(100+duration); assert.equal(done,1);
+}
 for(const v of ['81','82']){
  const prefix=v==='82'?'':'v'+v+'/';
  assert.ok(read(prefix+'app.js').includes("const FL_VERSION = '"+v+"';"));
 }
 for(const f of ['ordine.js','ordine_en.js']){
  const code=read(f);
+ await checkIntro(code,null,'',false,3000);
+ await checkIntro(code,'1','',false,1480,4240);
+ await checkIntro(code,'1','?sigla=iniziale',false,3000);
+ await checkIntro(code,'1','?sigla=1',false,5720);
+ await checkIntro(code,'1','',true,5720);
  for(const k of ['<${Frame82}','<${GameTop82}','<${CoachStart82}','<${News82}','<${Profile82}',"from './storage82.js'","gioca('a_scalata')","gioca('a_tempo')","gioca('serie')","gioca('a_quiz')","gioca('a_link')","nav.go('sfida'","nav.go('live'","gioca('a_giorno')"])assert.ok(code.includes(k),f+' '+k);
 }
 const scope=record=>{
