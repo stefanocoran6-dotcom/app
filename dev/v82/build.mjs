@@ -1,3 +1,4 @@
+import {avvioApp,avvioHtml} from './avvio.mjs';
 import {centerSplash} from './splash.mjs';
 // La 82 usa il programma e i motori di gioco della 81. Le versioni storiche
 // sono generate dallo stesso albero prima di sostituire i file della radice.
@@ -96,17 +97,18 @@ export function build82(site){
  for(const f of [...extra,'storage82.js'])put(f,src(f));
  for(const f of ['sigla.mp3','moneta.svg','favicon.svg','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'])cpSync(join(base,f),join(site,f));
  put('sigla.js',centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range));
- put('index.html',swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'"));
+ const page=swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'");
  const manifest=JSON.parse(read('v81/manifest.webmanifest'));
  delete manifest.orientation;
  put('manifest.webmanifest',JSON.stringify(manifest,null,2));
  let application=swap(swap(read('v81/app.js'),'./storage81.js','./storage82.js'),"const FL_VERSION = '81';","const FL_VERSION = '82';");
  application=swap(application,"const back = lesson ?", "const back = q.where==='News'?L('Torna alla notizia','Back to article'):q.where==='Allenati'?L('Torna all’esercizio','Back to practice'):lesson ?");
  application=swap(application,"lesson ? L('Lezione in pausa", "q.where==='News'||q.where==='Allenati'?back:lesson ? L('Lezione in pausa");
- put('app.js',application);
+ put('index.html',avvioHtml(page,application,src,swap));
+ put('app.js',avvioApp(application,swap));
  for(const f of ['ordine.js','ordine_en.js'])put(f,screens(read('v81/'+f),f==='ordine.js'));
  let sw=read('v81/sw.js').replaceAll('centcraft-81-','centcraft-82-').replaceAll('./storage81.js','./storage82.js').replaceAll('caches.match(','localMatch(');
- sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-b';");
+ sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-e';");
  sw=swap(sw,'const SHELL = [','const localMatch=q=>caches.open(CACHE).then(c=>c.match(q));\nconst SHELL = ['+extra.map(f=>JSON.stringify('./'+f)).join(',')+',');
  sw=swap(sw,'const u = new URL(e.request.url);',"const u = new URL(e.request.url);\n  if(u.origin===self.location.origin && /^\\/v(?:80|81)\\//.test(u.pathname))return;");
  put('sw.js',sw);

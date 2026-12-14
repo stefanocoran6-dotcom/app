@@ -1,0 +1,465 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lettura82" viewBox="0 0 393 750" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="read82-navy" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#4755a7"/>
+      <stop offset="1" stop-color="#25316a"/>
+    </linearGradient>
+    <linearGradient id="read82-bulb" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#fff391"/>
+      <stop offset="1" stop-color="#ffbc24"/>
+    </linearGradient>
+    <linearGradient id="read82-face" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#5c78d8"/>
+      <stop offset="1" stop-color="#3B50AC"/>
+    </linearGradient>
+    <radialGradient id="read82-shine">
+      <stop stop-color="#fffad0"/>
+      <stop offset="1" stop-color="#fff692" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g opacity="0.15">
+    <ellipse cx="196.5" cy="516" rx="92" ry="7" fill="#148261" stroke="none"/>
+  </g>
+  <g transform="translate(86 200.249) rotate(12) scale(0.634 0.634)">
+    <path d="M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12Z" stroke="#191b28" fill="#ffdc41" stroke-width="2" class="scintilla82"/>
+  </g>
+  <g transform="translate(335 211.135) rotate(-12) scale(0.547 0.547)">
+    <path d="M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12Z" stroke="#191b28" fill="#ffffff" stroke-width="2"/>
+  </g>
+  <g transform="translate(39 358.458) rotate(12) scale(0.801 0.801)">
+    <path d="M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12Z" stroke="#191b28" fill="#ffdc41" stroke-width="2" class="scintilla82"/>
+  </g>
+  <g transform="translate(355 337.826) rotate(-12) scale(1.096 1.096)">
+    <path d="M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12Z" stroke="#191b28" fill="#ffffff" stroke-width="2"/>
+  </g>
+  <g transform="translate(57 484.541) rotate(12) scale(0.52 0.52)">
+    <path d="M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12Z" stroke="#191b28" fill="#ffdc41" stroke-width="2"/>
+  </g>
+  <g transform="translate(291 180.801) rotate(-12) scale(0.378 0.378)">
+    <path d="M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12Z" stroke="#191b28" fill="#ffffff" stroke-width="2" class="scintilla82"/>
+  </g>
+  <g transform="translate(103 162.939) rotate(12) scale(0.253 0.253)">
+    <path d="M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12Z" stroke="#191b28" fill="#ffdc41" stroke-width="2"/>
+  </g>
+  <g transform="translate(196.5 506.601) scale(1.69 1.69) translate(-80 -163)">
+    <g>
+      <g>
+        <g transform="rotate(-2.252 117 131)">
+          <path d="M117 131 C129 129 135.5 121 137.5 110" fill="none" stroke="#D57E1A" stroke-width="5" stroke-linecap="round"/>
+          <g>
+            <clipPath id="ttrsaluta-learn">
+              <path d="M137.6 111.5 C131.4 106.6 132.4 97.4 137.6 93 C140.6 98.4 147 101 145 108.4 C144 112.2 140.4 113.4 137.6 111.5 Z"/>
+            </clipPath>
+            <path d="M137.6 111.5 C131.4 106.6 132.4 97.4 137.6 93 C140.6 98.4 147 101 145 108.4 C144 112.2 140.4 113.4 137.6 111.5 Z" fill="#B8640F"/>
+            <g clip-path="url(#ttrsaluta-learn)">
+              <ellipse cx="136.5" cy="101" rx="5" ry="9" fill="#D9821F"/>
+            </g>
+          </g>
+        </g>
+        <g>
+          <g transform="translate(0 0)">
+            <clipPath id="gLlrsaluta-learn">
+              <path d="M64 128 C71 128 77 132 77 139 V150 H53 V139 C53 132 57 128 64 128 Z"/>
+            </clipPath>
+            <path d="M64 128 C71 128 77 132 77 139 V150 H53 V139 C53 132 57 128 64 128 Z" fill="#D57E1A"/>
+            <g clip-path="url(#gLlrsaluta-learn)">
+              <ellipse cx="60" cy="138" rx="12" ry="16" fill="#F6A730"/>
+            </g>
+            <clipPath id="gLhrsaluta-learn">
+              <path d="M50 154 Q50 149 56 149 H74 Q80 149 80 154 V158 Q80 163 75 163 H55 Q50 163 50 158 Z"/>
+            </clipPath>
+            <path d="M50 154 Q50 149 56 149 H74 Q80 149 80 154 V158 Q80 163 75 163 H55 Q50 163 50 158 Z" fill="#33231B"/>
+            <g clip-path="url(#gLhrsaluta-learn)">
+              <ellipse cx="61" cy="154" rx="14" ry="6.5" fill="#563C2F"/>
+              <ellipse cx="57" cy="151.4" rx="5.2" ry="1.5" fill="#7B5A48"/>
+            </g>
+            <path d="M65 156 V163" stroke="#33231B" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g>
+          <g transform="translate(31 0)">
+            <clipPath id="gRlrsaluta-learn">
+              <path d="M64 128 C71 128 77 132 77 139 V150 H53 V139 C53 132 57 128 64 128 Z"/>
+            </clipPath>
+            <path d="M64 128 C71 128 77 132 77 139 V150 H53 V139 C53 132 57 128 64 128 Z" fill="#D57E1A"/>
+            <g clip-path="url(#gRlrsaluta-learn)">
+              <ellipse cx="60" cy="138" rx="12" ry="16" fill="#F6A730"/>
+            </g>
+            <clipPath id="gRhrsaluta-learn">
+              <path d="M50 154 Q50 149 56 149 H74 Q80 149 80 154 V158 Q80 163 75 163 H55 Q50 163 50 158 Z"/>
+            </clipPath>
+            <path d="M50 154 Q50 149 56 149 H74 Q80 149 80 154 V158 Q80 163 75 163 H55 Q50 163 50 158 Z" fill="#33231B"/>
+            <g clip-path="url(#gRhrsaluta-learn)">
+              <ellipse cx="61" cy="154" rx="14" ry="6.5" fill="#563C2F"/>
+              <ellipse cx="57" cy="151.4" rx="5.2" ry="1.5" fill="#7B5A48"/>
+            </g>
+            <path d="M65 156 V163" stroke="#33231B" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </g>
+        <g>
+          <clipPath id="torsaluta-learn">
+            <path d="M80 82 C107 82 123 99 123 118 C123 135 105 145 80 145 C55 145 37 135 37 118 C37 99 53 82 80 82 Z"/>
+          </clipPath>
+          <path d="M80 82 C107 82 123 99 123 118 C123 135 105 145 80 145 C55 145 37 135 37 118 C37 99 53 82 80 82 Z" fill="#D57E1A"/>
+          <g clip-path="url(#torsaluta-learn)">
+            <ellipse cx="72" cy="113" rx="45" ry="37" fill="#F6A730"/>
+            <ellipse cx="60" cy="98" rx="17" ry="8" fill="#FFC45C" transform="rotate(-18 60 98)"/>
+          </g>
+          <clipPath id="bersaluta-learn">
+            <path d="M80 102 C94 102 104 110 104 121 C104 132 94 140 80 140 C66 140 56 132 56 121 C56 110 66 102 80 102 Z"/>
+          </clipPath>
+          <path d="M80 102 C94 102 104 110 104 121 C104 132 94 140 80 140 C66 140 56 132 56 121 C56 110 66 102 80 102 Z" fill="#F0BE80"/>
+          <g clip-path="url(#bersaluta-learn)">
+            <ellipse cx="76.5" cy="117" rx="22" ry="18" fill="#FFE0B0"/>
+          </g>
+          <path d="M73 109 l3.5 3.5 l3.5 -3.5 l3.5 3.5 l3.5 -3.5" fill="none" stroke="#F0BE80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+          <g transform="rotate(-4 55 98)">
+            <path d="M55 94 C44 95 34 105 31 118 C29 126.5 36 131.5 40.5 126.5 C44.5 117 50.5 108.5 61 101.5 Z" fill="#D57E1A" opacity=".55" transform="translate(3.5 2.5)"/>
+            <clipPath id="aLrsaluta-learn">
+              <path d="M55 94 C44 95 34 105 31 118 C29 126.5 36 131.5 40.5 126.5 C44.5 117 50.5 108.5 61 101.5 Z"/>
+            </clipPath>
+            <path d="M55 94 C44 95 34 105 31 118 C29 126.5 36 131.5 40.5 126.5 C44.5 117 50.5 108.5 61 101.5 Z" fill="#D57E1A"/>
+            <g clip-path="url(#aLrsaluta-learn)">
+              <ellipse cx="39" cy="106" rx="9" ry="16" fill="#F6A730" transform="rotate(25 39 106)"/>
+            </g>
+            <clipPath id="ahLrsaluta-learn">
+              <path d="M28.4 127 C28.4 122.5 43.6 122.5 43.6 127 C43.6 132.5 28.4 132.5 28.4 127 Z"/>
+            </clipPath>
+            <path d="M28.4 127 C28.4 122.5 43.6 122.5 43.6 127 C43.6 132.5 28.4 132.5 28.4 127 Z" fill="#33231B"/>
+            <g clip-path="url(#ahLrsaluta-learn)">
+              <ellipse cx="34.6" cy="125.8" rx="6.4" ry="4.6" fill="#563C2F"/>
+              <ellipse cx="33" cy="124.2" rx="2.6" ry="1" fill="#7B5A48"/>
+            </g>
+            <path d="M36 125.5 V132" stroke="#33231B" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <g class="cc81-head" transform="rotate(-4 80 74)">
+            <g transform="rotate(-1.609 38 47)">
+              <clipPath id="erLrsaluta-learn">
+                <path d="M43 47 C33 39 17 40 8 50.5 C17 60.5 33 59.5 44 55 Z"/>
+              </clipPath>
+              <path d="M43 47 C33 39 17 40 8 50.5 C17 60.5 33 59.5 44 55 Z" fill="#D57E1A"/>
+              <g clip-path="url(#erLrsaluta-learn)">
+                <ellipse cx="25" cy="47.5" rx="18" ry="6.5" fill="#F6A730"/>
+              </g>
+              <clipPath id="eiLrsaluta-learn">
+                <path d="M39 49.5 C31 44.6 20.5 45.4 14 50.6 C21 55.4 31 55.4 39 53 Z"/>
+              </clipPath>
+              <path d="M39 49.5 C31 44.6 20.5 45.4 14 50.6 C21 55.4 31 55.4 39 53 Z" fill="#EF8A78"/>
+              <g clip-path="url(#eiLrsaluta-learn)">
+                <ellipse cx="26" cy="49" rx="12" ry="3" fill="#FFA898"/>
+              </g>
+            </g>
+            <g transform="rotate(1.609 122 47)">
+              <clipPath id="erRrsaluta-learn">
+                <path d="M117 47C127 39 143 40 152 50.5C143 60.5 127 59.5 116 55Z"/>
+              </clipPath>
+              <path d="M117 47C127 39 143 40 152 50.5C143 60.5 127 59.5 116 55Z" fill="#D57E1A"/>
+              <g clip-path="url(#erRrsaluta-learn)">
+                <ellipse cx="135" cy="47.5" rx="18" ry="6.5" fill="#F6A730"/>
+              </g>
+              <clipPath id="eiRrsaluta-learn">
+                <path d="M121 49.5C129 44.6 139.5 45.4 146 50.6C139 55.4 129 55.4 121 53Z"/>
+              </clipPath>
+              <path d="M121 49.5C129 44.6 139.5 45.4 146 50.6C139 55.4 129 55.4 121 53Z" fill="#EF8A78"/>
+              <g clip-path="url(#eiRrsaluta-learn)">
+                <ellipse cx="134" cy="49" rx="12" ry="3" fill="#FFA898"/>
+              </g>
+            </g>
+            <clipPath id="hnLrsaluta-learn">
+              <path d="M51 31 C40 32 27 28.5 20.5 18.5 C16.4 12 17 4.6 21.2 1.2 C24 9.4 30.4 15.4 38.4 18.2 C44.4 20.3 50.6 21.4 57 22.4 Z"/>
+            </clipPath>
+            <path d="M51 31 C40 32 27 28.5 20.5 18.5 C16.4 12 17 4.6 21.2 1.2 C24 9.4 30.4 15.4 38.4 18.2 C44.4 20.3 50.6 21.4 57 22.4 Z" fill="#E2C690"/>
+            <g clip-path="url(#hnLrsaluta-learn)">
+              <ellipse cx="37" cy="19" rx="21" ry="5.8" fill="#FFF4DE" transform="rotate(27 37 19)"/>
+              <circle cx="19.4" cy="5" r="7.6" fill="#B98F5A"/>
+              <path d="M44.6 20.8 Q42 25.8 44.8 31.2 M49.4 21.6 Q47 26.4 49.6 31.4" fill="none" stroke="#CFAE76" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <clipPath id="hnRrsaluta-learn">
+              <path d="M109 31C120 32 133 28.5 139.5 18.5C143.6 12 143 4.6 138.8 1.2C136 9.4 129.6 15.4 121.6 18.2C115.6 20.3 109.4 21.4 103 22.4Z"/>
+            </clipPath>
+            <path d="M109 31C120 32 133 28.5 139.5 18.5C143.6 12 143 4.6 138.8 1.2C136 9.4 129.6 15.4 121.6 18.2C115.6 20.3 109.4 21.4 103 22.4Z" fill="#E2C690"/>
+            <g clip-path="url(#hnRrsaluta-learn)">
+              <ellipse cx="123" cy="19" rx="21" ry="5.8" fill="#FFF4DE" transform="rotate(-27 123 19)"/>
+              <circle cx="140.6" cy="5" r="7.6" fill="#B98F5A"/>
+              <path d="M115.4 20.8 Q118 25.8 115.2 31.2 M110.6 21.6 Q113 26.4 110.4 31.4" fill="none" stroke="#CFAE76" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <clipPath id="hdrsaluta-learn">
+              <path d="M80 16 C111 16 129 34 129 58 C129 80 111 95 80 95 C49 95 31 80 31 58 C31 34 49 16 80 16 Z"/>
+            </clipPath>
+            <path d="M80 16 C111 16 129 34 129 58 C129 80 111 95 80 95 C49 95 31 80 31 58 C31 34 49 16 80 16 Z" fill="#D57E1A"/>
+            <g clip-path="url(#hdrsaluta-learn)">
+              <ellipse cx="73" cy="51" rx="51" ry="40" fill="#F6A730"/>
+              <ellipse cx="58" cy="31" rx="17" ry="7.5" fill="#FFC45C" transform="rotate(-22 58 31)"/>
+            </g>
+            <clipPath id="tfrsaluta-learn">
+              <path d="M65 25 C61 17 65 8.5 71.5 8 C70.8 12 73.4 14.4 76 12.6 C76 6.4 82 3 87.6 6 C84.6 9 86.4 12.2 89.4 12.4 C92.4 9.2 97.6 10.6 98.4 14.6 C96.6 20.4 92.4 24.2 86 25.4 C79 22.6 71.6 22.6 65 25 Z"/>
+            </clipPath>
+            <path d="M65 25 C61 17 65 8.5 71.5 8 C70.8 12 73.4 14.4 76 12.6 C76 6.4 82 3 87.6 6 C84.6 9 86.4 12.2 89.4 12.4 C92.4 9.2 97.6 10.6 98.4 14.6 C96.6 20.4 92.4 24.2 86 25.4 C79 22.6 71.6 22.6 65 25 Z" fill="#B8640F"/>
+            <g clip-path="url(#tfrsaluta-learn)">
+              <ellipse cx="79" cy="13" rx="17" ry="9" fill="#D9821F"/>
+            </g>
+            <g data-m="happy">
+              <g>
+                <clipPath id="eLrsaluta-learn">
+                  <ellipse cx="63" cy="46" rx="12" ry="13.4"/>
+                </clipPath>
+                <ellipse cx="63" cy="46" rx="12" ry="13.4" fill="#fff"/>
+                <g clip-path="url(#eLrsaluta-learn)">
+                  <ellipse cx="63" cy="32" rx="15" ry="5" fill="#EBEFF5"/>
+                  <g class="cc81-look" transform="translate(-2 3)">
+                    <circle cx="64" cy="47.2" r="7.8" fill="#4A2A15"/>
+                    <circle cx="64.4" cy="47.6" r="5.4" fill="#1A0F08"/>
+                    <circle cx="66.7" cy="44.2" r="2.9" fill="#fff"/>
+                    <circle cx="61.5" cy="49.900000000000006" r="1.25" fill="#fff"/>
+                  </g>
+                  <ellipse cx="63" cy="66" rx="17" ry="10" fill="#F6A730"/>
+                  <g transform="translate(0 0)">
+                    <g transform="translate(0 0) rotate(0 63 33)">
+                      <rect x="45" y="7" width="36" height="26" fill="#F6A730"/>
+                    </g>
+                  </g>
+                </g>
+                <clipPath id="eRrsaluta-learn">
+                  <ellipse cx="97" cy="46" rx="12" ry="13.4"/>
+                </clipPath>
+                <ellipse cx="97" cy="46" rx="12" ry="13.4" fill="#fff"/>
+                <g clip-path="url(#eRrsaluta-learn)">
+                  <ellipse cx="97" cy="32" rx="15" ry="5" fill="#EBEFF5"/>
+                  <g class="cc81-look" transform="translate(-2 3)">
+                    <circle cx="98" cy="47.2" r="7.8" fill="#4A2A15"/>
+                    <circle cx="98.4" cy="47.6" r="5.4" fill="#1A0F08"/>
+                    <circle cx="100.7" cy="44.2" r="2.9" fill="#fff"/>
+                    <circle cx="95.5" cy="49.900000000000006" r="1.25" fill="#fff"/>
+                  </g>
+                  <ellipse cx="97" cy="66" rx="17" ry="10" fill="#F6A730"/>
+                  <g transform="translate(0 0)">
+                    <g transform="translate(0 0) rotate(0 97 33)">
+                      <rect x="79" y="7" width="36" height="26" fill="#F6A730"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <ellipse cx="45" cy="72" rx="7.5" ry="4.2" fill="#FF8A73" opacity="0.38"/>
+              <ellipse cx="115" cy="72" rx="7.5" ry="4.2" fill="#FF8A73" opacity="0.38"/>
+              <clipPath id="mzrsaluta-learn">
+                <path d="M80 58 C99 58 111 66 111 77 C111 89 98 96 80 96 C62 96 49 89 49 77 C49 66 61 58 80 58 Z"/>
+              </clipPath>
+              <path d="M80 58 C99 58 111 66 111 77 C111 89 98 96 80 96 C62 96 49 89 49 77 C49 66 61 58 80 58 Z" fill="#EDB37E"/>
+              <g clip-path="url(#mzrsaluta-learn)">
+                <ellipse cx="77" cy="73" rx="30" ry="16" fill="#FFD7A6"/>
+                <ellipse cx="70" cy="63.5" rx="15" ry="3.4" fill="#FFEBCB"/>
+              </g>
+              <path d="M68.5 68 C72.5 67.6 75 71 74.4 74.8 C73.9 78 68.6 78.6 66.8 76 C65 73 65.6 68.3 68.5 68 Z" fill="#7A3418"/>
+              <path d="M91.5 68C87.5 67.6 85 71 85.6 74.8C86.1 78 91.4 78.6 93.2 76C95 73 94.4 68.3 91.5 68Z" fill="#7A3418"/>
+              <ellipse cx="70.4" cy="74" rx="2.2" ry="2.8" fill="#4E1E0B"/>
+              <ellipse cx="89.6" cy="74" rx="2.2" ry="2.8" fill="#4E1E0B"/>
+              <path d="M75 79.5 A5 5 0 1 0 85 79.5" fill="none" stroke="#C4931C" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M75.6 80.6 A4.6 4.6 0 0 0 79.2 84.4" fill="none" stroke="#FFE68A" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M75 79.5 A5 5 0 1 0 85 79.5" fill="none" stroke="#F2C440" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+              <clipPath id="mvrsaluta-learn">
+                <path d="M66 87.8 Q80 86.4 94 87.8 Q92.4 94.6 80 95.2 Q67.6 94.6 66 87.8 Z"/>
+              </clipPath>
+              <path d="M66 87.8 Q80 86.4 94 87.8 Q92.4 94.6 80 95.2 Q67.6 94.6 66 87.8 Z" fill="#5C1A0E" stroke="#5C1A0E" stroke-width="1.4" stroke-linejoin="round"/>
+              <g clip-path="url(#mvrsaluta-learn)">
+                <ellipse cx="80" cy="96.2" rx="7.5" ry="2.7" fill="#FF7B7B"/>
+                <path d="M64 85 L96 85 L96 89.9 Q80 88.5 64 89.9 Z" fill="#fff"/>
+              </g>
+              <g fill="#fff"/>
+            </g>
+            <g>
+              <g>
+                <path d="M32 43L46 46M114 46L128 43M78.2 46Q80 44 82.4 46" stroke="#252234" fill="none" stroke-width="3.8"/>
+                <ellipse cx="62" cy="47" rx="15.7" ry="15.7" fill-opacity=".08" fill="#e1faff" stroke="#252234" stroke-width="3.3"/>
+                <g transform="translate(62 47)">
+                  <path d="M-12 -4Q-10 -10 -4 -12" stroke="#ffffff" fill="none" stroke-width="1.45"/>
+                </g>
+                <ellipse cx="98" cy="47" rx="15.7" ry="15.7" fill-opacity=".08" fill="#e1faff" stroke="#252234" stroke-width="3.3"/>
+                <g transform="translate(98 47)">
+                  <path d="M-12 -4Q-10 -10 -4 -12" stroke="#ffffff" fill="none" stroke-width="1.45"/>
+                </g>
+                <ellipse cx="44" cy="45" rx="1.2" ry="1.2" fill="#ffde72" stroke="none"/>
+                <ellipse cx="116" cy="45" rx="1.2" ry="1.2" fill="#ffde72" stroke="none"/>
+              </g>
+            </g>
+          </g>
+          <g transform="rotate(-9 105 98)">
+            <clipPath id="acbRrsaluta-learn">
+              <path d="M80 82 C107 82 123 99 123 118 C123 135 105 145 80 145 C55 145 37 135 37 118 C37 99 53 82 80 82 Z" transform="rotate(95 105 98)"/>
+              <path d="M80 16 C111 16 129 34 129 58 C129 80 111 95 80 95 C49 95 31 80 31 58 C31 34 49 16 80 16 Z" transform="rotate(95 105 98) translate(0 0) rotate(-4 80 92)"/>
+            </clipPath>
+            <g clip-path="url(#acbRrsaluta-learn)" opacity=".5">
+              <g fill="#D57E1A" transform="translate(-2.73 2.47)">
+                <path d="M100.72 103.88 L115.95 119.13 A6.3 6.3 0 0 0 125.11 110.48 L110.75 94.4 A6.9 6.9 0 1 0 100.72 103.88 Z"/>
+                <g transform="translate(2.01 2.17) rotate(-24 118.4 112.5)">
+                  <path d="M112.86 115.5 L119.42 127.61 A5.9 5.9 0 0 0 129.95 122.3 L124.1 109.83 A6.3 6.3 0 1 0 112.86 115.5 Z"/>
+                  <circle cx="124.84" cy="129.18" r="7.4"/>
+                </g>
+              </g>
+            </g>
+            <clipPath id="acuRrsaluta-learn">
+              <path d="M100.72 103.88 L115.95 119.13 A6.3 6.3 0 0 0 125.11 110.48 L110.75 94.4 A6.9 6.9 0 1 0 100.72 103.88 Z"/>
+            </clipPath>
+            <path d="M100.72 103.88 L115.95 119.13 A6.3 6.3 0 0 0 125.11 110.48 L110.75 94.4 A6.9 6.9 0 1 0 100.72 103.88 Z" fill="#D57E1A"/>
+            <g clip-path="url(#acuRrsaluta-learn)">
+              <path d="M104.23 100.92 L119.46 116.17 A4.3 4.3 0 0 0 125.71 110.27 L111.35 94.2 A4.9 4.9 0 1 0 104.23 100.92 Z" fill="#F6A730"/>
+            </g>
+            <g transform="translate(2.01 2.17)">
+              <g transform="rotate(-12 118.4 112.5)">
+                <path d="M112.86 115.5 L119.42 127.61 A5.9 5.9 0 0 0 129.95 122.3 L124.1 109.83 A6.3 6.3 0 1 0 112.86 115.5 Z" fill="#D57E1A"/>
+                <clipPath id="afc2Rrsaluta-learn">
+                  <path d="M100.72 103.88 L115.95 119.13 A6.3 6.3 0 0 0 125.11 110.48 L110.75 94.4 A6.9 6.9 0 1 0 100.72 103.88 Z" transform="rotate(24 118.4 112.5) translate(-2.01 -2.17)"/>
+                </clipPath>
+                <clipPath id="afjRrsaluta-learn">
+                  <circle cx="118.4" cy="112.5" r="7.88"/>
+                </clipPath>
+                <clipPath id="affRrsaluta-learn">
+                  <path d="M112.86 115.5 L119.42 127.61 A5.9 5.9 0 0 0 129.95 122.3 L124.1 109.83 A6.3 6.3 0 1 0 112.86 115.5 Z"/>
+                </clipPath>
+                <clipPath id="afdRrsaluta-learn">
+                  <path d="M111.72 116.12 L118.28 128.23 A7.2 7.2 0 0 0 131.13 121.75 L125.28 109.27 A7.6 7.6 0 1 0 111.72 116.12 Z"/>
+                </clipPath>
+                <g clip-path="url(#afdRrsaluta-learn)">
+                  <g clip-path="url(#afjRrsaluta-learn)">
+                    <g clip-path="url(#afc2Rrsaluta-learn)">
+                      <path d="M104.23 100.92 L119.46 116.17 A4.3 4.3 0 0 0 125.71 110.27 L111.35 94.2 A4.9 4.9 0 1 0 104.23 100.92 Z" fill="#F6A730" transform="rotate(24 118.4 112.5) translate(-2.01 -2.17)"/>
+                    </g>
+                  </g>
+                </g>
+                <g clip-path="url(#affRrsaluta-learn)">
+                  <path d="M117.16 113.99 L123.72 126.11 A3.9 3.9 0 0 0 130.68 122.59 L124.83 110.12 A4.3 4.3 0 1 0 117.16 113.99 Z" fill="#F6A730"/>
+                </g>
+                <g transform="translate(124.84 129.18) rotate(119)">
+                  <g transform="rotate(0) scale(0.96) scale(-1 1)">
+                    <clipPath id="hfRrsaluta-learn">
+                      <path d="M0 -7.3 C4.6 -7.3 7.9 -4.2 7.9 0 C7.9 4.4 4.6 7.5 0 7.5 C-4.6 7.5 -7.9 4.4 -7.9 0 C-7.9 -4.2 -4.6 -7.3 0 -7.3 Z"/>
+                    </clipPath>
+                    <path d="M0 -7.3 C4.6 -7.3 7.9 -4.2 7.9 0 C7.9 4.4 4.6 7.5 0 7.5 C-4.6 7.5 -7.9 4.4 -7.9 0 C-7.9 -4.2 -4.6 -7.3 0 -7.3 Z" fill="#33231B"/>
+                    <g clip-path="url(#hfRrsaluta-learn)">
+                      <ellipse cx="-1.5" cy="-1.7" rx="7" ry="6.4" fill="#563C2F"/>
+                      <ellipse cx="0.5" cy="0.9" rx="4.9" ry="4.6" fill="#45302A"/>
+                      <ellipse cx="-3.6" cy="-4.3" rx="2.7" ry="1.15" fill="#7B5A48" transform="rotate(-28 -3.6 -4.3)"/>
+                    </g>
+                    <path d="M0.3 -6.6 Q-0.5 0.4 0.3 7.2" fill="none" stroke="#33231B" stroke-width="1.9" stroke-linecap="round"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(196.5 419.371)" class="libro82">
+    <path d="M-103 -17C-86 -19 -20 -7 0 5Q15 -4 88 -19 103 -17L103 -33Q30 -33 0 -9Q-57 -34 -103 -33Z" stroke="#191b28" fill="#f3e5b7" stroke-width="1.5"/>
+    <g transform="translate(0 0)">
+      <path d="M0 -3C-15 -29 -69 -39 -102 -37L-103 -24Q-47 -23 0 0Z" stroke="#191b28" fill="#ebd7a8" stroke-width="2"/>
+      <path d="M0 -2Q-23 -36 -94 -44L-102 -30Q-45 -30 0 -2Z" stroke="#191b28" fill="#fffbe7" stroke-width="1.8"/>
+      <path d="M-8 -7Q-52 -26 -99 -26" stroke="#b59c76" fill="none" stroke-width="1.1"/>
+      <path d="M0 -3Q-34 -43 -93 -46L-101 -35Q-49 -35 0 -3Z" stroke="#191b28" fill="#fffef7" stroke-width="1.7"/>
+    </g>
+    <g transform="scale(-1 1)">
+      <path d="M0 -3C-15 -29 -69 -39 -102 -37L-103 -24Q-47 -23 0 0Z" stroke="#191b28" fill="#ebd7a8" stroke-width="2"/>
+      <path d="M0 -2Q-23 -36 -94 -44L-102 -30Q-45 -30 0 -2Z" stroke="#191b28" fill="#fffbe7" stroke-width="1.8"/>
+      <path d="M-8 -7Q-52 -26 -99 -26" stroke="#b59c76" fill="none" stroke-width="1.1"/>
+      <path d="M0 -3Q-34 -43 -93 -46L-101 -35Q-49 -35 0 -3Z" stroke="#191b28" fill="#fffef7" stroke-width="1.7"/>
+    </g>
+    <path d="M0 -3Q27 -36 91 -44.0l8 13.0Q50 -31 0 2Z" stroke="#191b28" fill="#fffdf0" stroke-width="1.8" class="pagina82">
+      <animate attributeName="d" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.16;0.2;0.24;0.28;0.32;0.36;0.4;0.44;0.48;0.96;1" values="M0 -3Q27 -36 91 -44.0l8 13.0Q50 -31 0 2Z;M0 -3Q27 -36 91 -44.0l8 13.0Q50 -31 0 2Z;M0 -3Q25.7 -42.8 90.3 -48.3l7.9 15.8Q49.6 -37 0 2Z;M0 -3Q20.6 -59 82.3 -58.5l7.2 22.4Q45.2 -51.4 0 2Z;M0 -3Q9.4 -78.7 55.8 -70.9l4.9 30.4Q30.6 -68.9 0 2Z;M0 -3Q-4.7 -89.3 14.2 -77.6l1.3 34.7Q7.8 -78.4 0 2Z;M0 -3Q-16.9 -87.4 -28.1 -76.3l-2.5 33.9Q-15.5 -76.7 0 2Z;M0 -3Q-26.2 -71.7 -68.3 -66.5l-6 27.5Q-37.5 -62.7 0 2Z;M0 -3Q-28.4 -51.1 -87.4 -53.5l-7.7 19.1Q-48 -44.4 0 2Z;M0 -3Q-27 -36 -91 -44.0l-8 13.0Q-50 -31 0 2Z;M0 -3Q-27 -36 -91 -44.0l-8 13.0Q-50 -31 0 2Z;M0 -3Q-27 -36 -91 -44.0l-8 13.0Q-50 -31 0 2Z"/>
+    </path>
+    <path d="M-108 -25Q-48 -25 0 -2V77Q-44 53 -108 57Z" stroke="#191b28" fill="url(#read82-navy)" stroke-width="2.7"/>
+    <path d="M-104 -22Q-42 -20 -6 0L-6 68Q-50 47 -104 50Z" stroke="none" fill="url(#read82-face)"/>
+    <path d="M-101 -17Q-51 -17 -11 4V60Q-52 43 -101 45Z" stroke="#9cadff" fill="none" stroke-width="1.4"/>
+    <g transform="scale(-1 1)">
+      <path d="M-108 -25Q-48 -25 0 -2V77Q-44 53 -108 57Z" stroke="#191b28" fill="url(#read82-navy)" stroke-width="2.7"/>
+      <path d="M-104 -22Q-42 -20 -6 0L-6 68Q-50 47 -104 50Z" stroke="none" fill="url(#read82-face)"/>
+      <path d="M-101 -17Q-51 -17 -11 4V60Q-52 43 -101 45Z" stroke="#9cadff" fill="none" stroke-width="1.4"/>
+    </g>
+    <path d="M-5 -2Q0 -7 5 -2V76Q0 80 -5 76Z" stroke="#191b28" fill="#25326b" stroke-width="2.2"/>
+    <path d="M68 -21L83 -23V18L76 12L68 19Z" stroke="#191b28" fill="#ff766e" stroke-width="1.7"/>
+    <path d="M73 -15V3" stroke="#ffaba4" fill="none" stroke-width="2"/>
+    <g transform="translate(-53 14) rotate(9) scale(1.94 1.94)">
+      <ellipse cx="0" cy="0" rx="9.3" ry="9.3" fill="#ffb121" stroke="#152640" stroke-width="1.45"/>
+      <ellipse cx="0" cy="-1.4" rx="9.1" ry="8.35" fill="#ffdf40" stroke="#152640" stroke-width="1.45"/>
+      <g transform="translate(0 -1.4)">
+        <path d="M3.3 -4Q-4 -9 -5 0Q-4 9 3.3 4" stroke="#152640" fill="none" stroke-width="2.55"/>
+      </g>
+    </g>
+    <g transform="translate(44 13) rotate(-7) scale(0.87 0.87)">
+      <path d="M-21 12L-7 -4L3 3L22 -17" stroke="#ffde44" fill="#0000" stroke-width="4"/>
+      <path d="M10 -16L22 -17L21 -5" stroke="#ffde44" fill="none" stroke-width="4"/>
+    </g>
+    <g transform="translate(-106 17) rotate(-22) scale(1 1)">
+      <path d="M-12 -3 Q-12 -11 0 -11Q12 -11 12 -3V3Q11 10 0 10Q-11 10 -12 3Z" stroke="#33231b" fill="#493029" stroke-width="1.6"/>
+      <path d="M-11 -3Q-10 -10 0 -10Q11 -10 11 -3Q7 -1 0 -1Q-7 -1 -11 -3Z" stroke="none" fill="#79533e"/>
+      <path d="M0 2V9" stroke="#30221c" fill="none" stroke-width="2.2"/>
+      <path d="M-7 -6l3 -1" stroke="#a67b60" fill="none" stroke-width="2"/>
+    </g>
+    <g transform="translate(106 17) rotate(22) scale(1 1)">
+      <path d="M-12 -3 Q-12 -11 0 -11Q12 -11 12 -3V3Q11 10 0 10Q-11 10 -12 3Z" stroke="#33231b" fill="#493029" stroke-width="1.6"/>
+      <path d="M-11 -3Q-10 -10 0 -10Q11 -10 11 -3Q7 -1 0 -1Q-7 -1 -11 -3Z" stroke="none" fill="#79533e"/>
+      <path d="M0 2V9" stroke="#30221c" fill="none" stroke-width="2.2"/>
+      <path d="M-7 -6l3 -1" stroke="#a67b60" fill="none" stroke-width="2"/>
+    </g>
+  </g>
+  <g transform="translate(196.5 162.363)" class="lampada82">
+    <g class="luce82">
+      <ellipse cx="0" cy="-8" rx="104" ry="104" fill="url(#read82-shine)" stroke="none"/>
+    </g>
+    <g class="raggi82">
+      <g transform="translate(0 -10)">
+        <g transform="rotate(-110.867)">
+          <path d="M0 -38.596v-11" stroke="#ffb900" fill="none" stroke-width="4.4"/>
+        </g>
+      </g>
+      <g transform="translate(0 -10)">
+        <g transform="rotate(-73.912)">
+          <path d="M0 -38.841v-11" stroke="#ffb900" fill="none" stroke-width="4.4"/>
+        </g>
+      </g>
+      <g transform="translate(0 -10)">
+        <g transform="rotate(-36.956)">
+          <path d="M0 -38.978v-11" stroke="#ffb900" fill="none" stroke-width="4.4"/>
+        </g>
+      </g>
+      <g transform="translate(0 -10)">
+        <g transform="rotate(0)">
+          <path d="M0 -38.989v-11" stroke="#ffb900" fill="none" stroke-width="4.4"/>
+        </g>
+      </g>
+      <g transform="translate(0 -10)">
+        <g transform="rotate(36.956)">
+          <path d="M0 -38.872v-11" stroke="#ffb900" fill="none" stroke-width="4.4"/>
+        </g>
+      </g>
+      <g transform="translate(0 -10)">
+        <g transform="rotate(73.912)">
+          <path d="M0 -38.643v-11" stroke="#ffb900" fill="none" stroke-width="4.4"/>
+        </g>
+      </g>
+      <g transform="translate(0 -10)">
+        <g transform="rotate(110.867)">
+          <path d="M0 -38.331v-11" stroke="#ffb900" fill="none" stroke-width="4.4"/>
+        </g>
+      </g>
+    </g>
+    <path d="M-13 25C-13 12 -29 8 -29 -10A29 29 0 1 1 29 -10C29 8 13 12 13 25Z" stroke="#191b28" fill="url(#read82-bulb)" stroke-width="2.9"/>
+    <path d="M-21 -12Q-20 -24 -8 -29" stroke="#fffde3" fill="none" stroke-width="4.2"/>
+    <ellipse cx="-1" cy="-30" rx="2.1" ry="2.1" fill="#fffde3" stroke="none"/>
+    <rect x="-13" y="20" width="26" height="17" rx="6" fill="#f8f6e8" stroke="#191b28" stroke-width="2.6"/>
+    <rect x="-7" y="37" width="14" height="4" rx="2" fill="#191b28" stroke="#191b28" stroke-width="1.2"/>
+    <path d="M-12 30L12 27" stroke="#191b28" fill="none" stroke-width="2.5"/>
+    <g fill="#191b28" stroke="#191b28" transform="translate(0 6)">
+      <g transform="scale(0.017 -0.017) translate(-682.5 0)" stroke-width="70.58823529411764" stroke-linejoin="round">
+        <path d="M909 -30Q696 -30 542.5 66.0Q389 162 305.5 331.5Q222 501 218 720Q223 946 307.0 1114.5Q391 1283 544.0 1376.5Q697 1470 909 1470Q1012 1470 1107.5 1444.5Q1203 1419 1285 1368L1157 1169Q1105 1206 1040.5 1225.0Q976 1244 909 1244Q763 1244 667.5 1178.0Q572 1112 523.5 993.5Q475 875 474 720Q475 562 524.0 444.0Q573 326 669.5 261.0Q766 196 909 197Q1049 194 1159 271L1285 74Q1203 22 1106.5 -4.0Q1010 -30 909 -30ZM60 458V647H1006V458ZM60 791V980H1006V791Z" transform="translate(0 0)"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(196.5 641)">
+    <path d="M-6 6Q43 1 85 5" stroke="#ffe056" fill="none" stroke-width="7"/>
+    <text class="titolo82" text-anchor="middle" font-size="21" font-family="system-ui, sans-serif" font-weight="750" letter-spacing="-.6" fill="#191b28">
+      <tspan class="it82" x="0" y="0">Impara la finanza.</tspan>
+      <tspan class="en82" x="0" y="0">Learn finance.</tspan>
+    </text>
+  </g>
+  <!-- WORDMARK -->
+</svg>

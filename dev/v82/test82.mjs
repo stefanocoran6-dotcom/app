@@ -1,3 +1,4 @@
+import './test-avvio.mjs';
 // Da root, dopo node sfide/prepara-sito.mjs. Nessuna chiamata alla rete.
 import fs from 'node:fs';
 import vm from 'node:vm';
