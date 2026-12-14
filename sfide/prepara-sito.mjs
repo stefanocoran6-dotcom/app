@@ -23,6 +23,11 @@ const INTESTAZIONI = `/*
   Strict-Transport-Security: max-age=31536000
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
+
+/notizie.json
+  Access-Control-Allow-Origin: capacitor://localhost
+/notizie/*
+  Access-Control-Allow-Origin: capacitor://localhost
 `;
 
 const mancano = FILE.concat(CARTELLE).filter(f => !existsSync(join(APP, f)));

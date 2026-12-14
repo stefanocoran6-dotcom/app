@@ -1,3 +1,4 @@
+import {centerSplash} from './splash.mjs';
 // La 82 usa il programma e i motori di gioco della 81. Le versioni storiche
 // sono generate dallo stesso albero prima di sostituire i file della radice.
 import { readFileSync,writeFileSync,mkdirSync,cpSync,readdirSync } from 'node:fs';
@@ -37,6 +38,7 @@ function coach(s){
  '  <//>',s.slice(h,end),'  `;','}','',''].join('\n');
 }
 function screens(s,it){
+ s=range(s,'.cc-word{','.skip81{z-index:',()=>'');
  s=swap(s,'./storage81.js','./storage82.js');
  s=swap(s,'`;\nfunction ordInjectCss()',src('theme.css')+'\n`;\nfunction ordInjectCss()');
  s=swap(s,'const ROOM = { home: AZ, allenati: MENTA, sfide: PESCA, coach: LILLA, profilo: ROSA };',
@@ -92,7 +94,8 @@ export function build82(site){
  put('v80/sw.js',swap(read('v80/sw.js'),"k !== CACHE","k.startsWith('finlearn-v80') && k !== CACHE"));
  const extra=['menta.svg','lilla.svg','coppa.svg','stelle.svg'];
  for(const f of [...extra,'storage82.js'])put(f,src(f));
- for(const f of ['sigla.js','sigla.mp3','moneta.svg','favicon.svg','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'])cpSync(join(base,f),join(site,f));
+ for(const f of ['sigla.mp3','moneta.svg','favicon.svg','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'])cpSync(join(base,f),join(site,f));
+ put('sigla.js',centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range));
  put('index.html',swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'"));
  const manifest=JSON.parse(read('v81/manifest.webmanifest'));
  delete manifest.orientation;
@@ -103,6 +106,7 @@ export function build82(site){
  put('app.js',application);
  for(const f of ['ordine.js','ordine_en.js'])put(f,screens(read('v81/'+f),f==='ordine.js'));
  let sw=read('v81/sw.js').replaceAll('centcraft-81-','centcraft-82-').replaceAll('./storage81.js','./storage82.js').replaceAll('caches.match(','localMatch(');
+ sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-b';");
  sw=swap(sw,'const SHELL = [','const localMatch=q=>caches.open(CACHE).then(c=>c.match(q));\nconst SHELL = ['+extra.map(f=>JSON.stringify('./'+f)).join(',')+',');
  sw=swap(sw,'const u = new URL(e.request.url);',"const u = new URL(e.request.url);\n  if(u.origin===self.location.origin && /^\\/v(?:80|81)\\//.test(u.pathname))return;");
  put('sw.js',sw);

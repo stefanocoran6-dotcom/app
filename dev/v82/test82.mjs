@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const read=f=>fs.readFileSync(new URL('../../sfide/sito/'+f,import.meta.url),'utf8');
+const sigla=read('sigla.js');
+assert.ok(sigla.includes('logoFrame82') && sigla.includes('.word82 path'));
+assert.ok(!/word\.offsetWidth|letters\[0\]\.offsetWidth/.test(sigla));
 for(const v of ['81','82']){
  const prefix=v==='82'?'':'v'+v+'/';
  assert.ok(read(prefix+'app.js').includes("const FL_VERSION = '"+v+"';"));
