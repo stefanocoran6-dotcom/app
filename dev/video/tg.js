@@ -193,6 +193,15 @@ const TG = (function () {
       if (typeof rallyMossa !== 'function' || !R4M.clips[m.m]) throw new Error('TG: mossa sconosciuta: ' + m.m);
       if (m._f == null) m._f = m._t + (R4M.clips[m.m].dur || 2);
     });
+    // Recitazione predefinita dello studio. La scheda può agganciarla a parole o a secondi.
+    const volti = typeof RallyVolti !== 'undefined';
+    T.espressioni = volti && V.espressioni !== false ? 'auto' : false;
+    if (Array.isArray(V.espressioni) && V.espressioni.length) {
+      if (!volti) throw Error('Carica rally_volti.js per usare la traccia espressioni');
+      const traccia = V.espressioni.map(e => [tc(e.a,e.d),e.volto,e.x,e.y,e.durata,e.battito]).sort((a,b)=>a[0]-b[0]);
+      if (traccia[0][0] > 0) traccia.unshift([0,'benvenuto',0,0]);
+      T.espressioni = RallyVolti.track(traccia);
+    }
     T.umori = (V.umori || []).map((u) => ({ t: tc(u.a, u.d), u: u.u })).sort((a, b) => a.t - b.t);
     // camera: (ingrandimento k attorno al punto fx,fy). Si muove poco e con uno scopo.
     const FR = RY + 172, K = [{ t: 0, k: 1.13, fx: CX, fy: FR }];   // FR: altezza del muso di Rally
@@ -375,10 +384,13 @@ const TG = (function () {
     ['eL', 'eR'].forEach((k) => { if (P[k] != null && Math.abs(P[k]) < .02) P[k] = null; });
   }
 
+  function regiaVolto(t) {
+    return {volto: T.espressioni, tempoVolto: t, muto: !!T.V.senzaVoce};
+  }
   function rallySVG(t, uid) {
     const M = T.mosse.find((m) => t >= m._t && t < m._f);
-    if (M) { const c = M.costume !== undefined ? M.costume : T.V.costume, p = {}; if (c !== undefined) p.costume = c; return rallyMossa(M.m, t - M._t, p, RW, uid); }
-    const ps = R4M.pose('tg', t, {}), P = ps.raw, o = ps.o;
+    if (M) { const c = M.costume !== undefined ? M.costume : T.V.costume, p = regiaVolto(t); if (c !== undefined) p.costume = c; return rallyMossa(M.m, t - M._t, p, RW, uid); }
+    const ps = R4M.pose('tg', t, regiaVolto(t)), P = ps.raw, o = ps.o;
     const xs = (P._x || []).filter((x) => x.w > .02).sort((a, b) => b.w - a.w), top = xs[0];
     if (top) {
       const turned = P.yaw > .02, w = Math.min(1, top.w);
@@ -1373,7 +1385,7 @@ const TG = (function () {
     t = clamp(t, 0, T.total); const c = cam(t);
     const am = T.amb.find((m) => t >= m._t && t < m._f);
     if (am) {   // scena intera alzata di 300 px: il pavimento finisce sotto il nastro e i sottotitoli restano sul pavimento, non su Rally
-      const o = { gancio: am.gancio === true }; if (am.mossa) o.mossa = am.mossa; if (am.costume !== undefined) o.costume = am.costume;
+      const o = { gancio: am.gancio === true, ...regiaVolto(t) }; if (am.mossa) o.mossa = am.mossa; if (am.costume !== undefined) o.costume = am.costume;
       return `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${C.az};font-family:${DISP};font-optical-sizing:auto;-webkit-font-smoothing:antialiased;color:${C.ink}">` +
         `<div style="position:absolute;left:0;top:-300px;width:${W}px;height:${H + 300}px">${scenaFinanza(am.n, t - am._t, o)}</div>` + nastro(t) + sottotitoli(t) + `</div>`; }
     return `<div style="position:relative;width:${W}px;height:${H}px;overflow:hidden;background:${C.az};font-family:${DISP};font-optical-sizing:auto;-webkit-font-smoothing:antialiased;color:${C.ink}">` +

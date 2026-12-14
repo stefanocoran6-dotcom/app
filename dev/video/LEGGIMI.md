@@ -160,3 +160,27 @@ Bozze fatte il 13 dicembre 2026 per scegliere, da aprire nel browser (servono `f
 - `tipi-di-scena.html`: sei tipi di scena oltre il bancone (l'inviato, dentro il grafico, la lavagna, il duello, rispondo a voi, il primo piano).
 - `dentro-il-grafico.html`: la scena animata in cui Rally cammina, sale e scivola sulla linea del FTSE MIB della settimana. Non è ancora un modello della scheda: per usarla in un episodio va trasformata in un tipo di schermata o di ambientazione.
 - `studi-alternativi.js`: gli altri tre studi provati (Notte in città, Pop, Caveau). Si agganciava a una versione vecchia di `tg.js`: serve come riferimento per i disegni.
+
+## Regia delle espressioni di Rally
+
+**Regola del 14 dicembre 2026.** Rally reagisce al significato di ogni battuta. Lo sguardo anticipa il gesto, le orecchie lo seguono e il viso cambia anche nei passaggi senza voce. Verificare che la reazione sia leggibile su telefono.
+
+Aprire la [galleria di Rally](../../rally/espressioni/index.html) per vedere le 36 espressioni con i gesti. I disegni singoli nella stessa cartella hanno lo sfondo trasparente. Il personaggio, le proporzioni e i colori vengono dal rig originale.
+
+Il lettore carica `rally_volti.js` dopo `rally4.js` e `rally_mosse.js`. Nel TG la recitazione è attiva di default in base all'umore. Gli umori con effetti propri, come i cuori o le lacrime, restano disponibili. Con `espressioni: false` si può riprodurre la versione precedente. Le animazioni che usano soltanto il vecchio rig continuano a funzionare.
+
+Per dettare i tempi di ogni espressione, aggiungere alla scheda `espressioni` con una sequenza come questa. Sostituire gli appuntamenti con le scene e le parole del proprio episodio.
+
+```js
+espressioni: [
+  { a: 'hook:@inizio', volto: 'curioso', x: -3, y: -3 },
+  { a: 'hook:bank', volto: 'scettico', x: 0, y: 0 },
+  { a: 'hook:CEO', volto: 'stupito', durata: 0.21, battito: false }
+]
+```
+
+- `x` e `y` dirigono gli occhi verso destra e in basso con valori positivi. Usare circa −4…+4. A zero Rally guarda in camera.
+- `durata` è il tempo del cambio in secondi. Il valore predefinito è 0,31. `d` sposta l'appuntamento. Di solito un battito di ciglia accompagna il passaggio. Per una reazione a occhi spalancati va bene `battito: false`.
+- `senzaVoce: true` tiene la bocca in posa espressiva senza simulare parole. Con la voce attiva le forme del parlato hanno la precedenza.
+- Fuori dallo studio si può usare `rallyMossa('pensa', t, {volto:'scettico', muto:true}, 320, 'r1')`. Per una sequenza preparare una volta `RallyVolti.track([[0,'curioso'],[1.4,'stupito'],[2.6,'complice',0,0]])` e passarla come `volto`. Con `tempoVolto` si può usare un tempo indipendente dal ciclo della mossa.
+- Il catalogo è disponibile come `RallyVolti.nomi`. Una traccia può usare gli stessi nomi degli SVG nella galleria. La voce e i costumi non sono necessari.

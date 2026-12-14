@@ -552,6 +552,7 @@ function r4Blink(o, side) {
 }
 
 function r4Eye(u, m, side, o) {
+  if (o && o.volto) return RallyVolti.eye(u, side, o);
   const C = R3; o = o || {};
   const cx = side === 'L' ? 63 : 97, cy = 46;
   const es = m === 'surprised' ? 1.1 : 1; // occhio un po' più grande quando è sorpreso
@@ -636,6 +637,7 @@ function r4Eye(u, m, side, o) {
 
 // 6 forme di bocca: X riposo · A · E · O · M (m/b/p) · F (f/v)
 function r4Face(u, m, o) {
+  if (o && o.volto) m = "neutral"; // occhi e sopracciglia già animati da RallyVolti
   const C = R3; o = o || {};
   const T = o.face || {}; // trasformazioni per elemento (3/4, profilo)
   const isId = (t) => !t || (!t[0] && (t[1] == null || t[1] === 1));
@@ -679,7 +681,7 @@ function r4Face(u, m, o) {
   };
   s += brow(bL, 'eyeL', 63) + (o.hideR ? '' : hcR(brow(bR, 'eyeR', 97)));
   // guance
-  const blush = (m === 'sad' || m === 'wrong' || m === 'angry') ? .18 : (m === 'love' || m === 'smug' ? .6 :
+  const blush = o.volto ? o.volto.blush : (m === 'sad' || m === 'wrong' || m === 'angry') ? .18 : (m === 'love' || m === 'smug' ? .6 :
     (m === 'proud' || m === 'laugh') ? .55 : (m === 'nervous' || m === 'determined') ? .26 : .38);
   s += tw(`<ellipse cx="45" cy="72" rx="7.5" ry="4.2" fill="${C.cheek}" opacity="${blush}"/>`, 'cheekL', 45) +
     (o.hideR ? '' : tw(`<ellipse cx="115" cy="72" rx="7.5" ry="4.2" fill="${C.cheek}" opacity="${blush}"/>`, 'cheekR', 115));
@@ -732,6 +734,7 @@ function r4Face(u, m, o) {
   };
   mouths.correct = mouths.celebrating; mouths.walking = mouths.neutral;
   let mo = o.mouth ? r4MouthView(u, o.mouth, o.sideMuzzle ? 'side' : (o.k > 0 ? 'tq' : 'front'), o.k) : (mouths[m] || mouths.neutral);
+  if (o.volto && !o.mouth) mo = RallyVolti.lip(o.volto);
   if (o.sideMuzzle && !o.mouth) mo = r4g(mo, 48, .5, 80);
   mz += mo;
   // sbuffi dalle narici (classi animabili). Frontale come v3; arrabbiato: nuvolette fuori dal muso; profilo: davanti alla narice
@@ -1337,7 +1340,7 @@ function r4TurnFace(u, m, o, st, s, headD) {
   mz += r4g(nL, st.nosL[0], st.nosL[1], 80);
   mz += r4g(ring, st.ring[0], st.ring[1], 80);
     // nel profilo i visemi e la "O" di surprised hanno forme dedicate (10_mouth.js), se disponibili
-  const sideMouth = (o.mouth || m === 'surprised') && s >= .5 && typeof r4MouthView === 'function';
+  const sideMouth = (o.mouth || (!o.volto && m === 'surprised')) && s >= .5 && typeof r4MouthView === 'function';
   mz += (sideMouth ? r4MouthView(u, o.mouth || 'O', 'side') : r4g(P.mouth, st.mouth[0], st.mouth[1], 80)) + r4g(P.puffs, st.mouth[0], st.mouth[1], 80);
   return P.pre + mz + P.post;
 }

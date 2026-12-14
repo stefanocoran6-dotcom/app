@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rally in scena • 36 espressioni</title>
+<style>
+@font-face{font-family:Bric;src:url(../../dev/brand/fonts/bricolage-grotesque-latin-opsz-normal.woff2);font-weight:200 800}
+@font-face{font-family:Mono;src:url(../../dev/brand/fonts/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+*{box-sizing:border-box} :root{--ink:#1a1b20;--accent:#94dfc0;--paper:#fffdf6}
+body{margin:0;color:var(--ink);background:#f7f5ea;font:700 16px Bric,system-ui,sans-serif}
+main{width:min(100%,520px);margin:auto;padding:max(15px,env(safe-area-inset-top)) 16px max(21px,env(safe-area-inset-bottom))}
+h1{font-size:clamp(30px,8.5vw,39px);line-height:1;letter-spacing:-.05em;margin:0;font-weight:800}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:7px}
+header{margin-bottom:13px}.num,#badge{font:600 13px Mono,monospace;text-transform:uppercase;letter-spacing:.015em}
+#scene{border:3px solid;border-radius:26px;box-shadow:0 5px var(--ink);isolation:isolate;overflow:hidden;background:var(--accent);transition:background .22s;position:relative;text-align:center;touch-action:pan-y}
+#scene::before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 6deg at 50% 53%,#fff2 0deg 7deg,transparent 7deg 20deg);z-index:-1}
+#badge{position:absolute;left:13px;top:15px;transform:rotate(-4deg);background:var(--ink);color:var(--paper);padding:5px 9px;border-radius:6px;z-index:2}
+#hero{height:clamp(180px,32svh,310px);max-height:73vw;position:relative;display:flex;align-items:center;justify-content:center;margin:10px auto 0}
+#hero>svg,#hero>img{width:100%;height:100%;object-fit:contain}
+.sp{position:absolute;right:9%;top:26%;width:8%}.sp2{right:auto;left:9%;top:49%;width:6%}
+.row{margin:0 13px 15px}
+button{color:inherit;font:inherit;cursor:pointer;background:var(--paper);touch-action:manipulation;border:2px solid var(--ink);box-shadow:0 3px var(--ink);border-radius:16px;padding:0;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}
+button:focus-visible{outline:3px solid #264dff;outline-offset:3px}
+.row button{width:44px;height:44px;border-radius:50%;border-width:2.5px}
+#caption{font-size:clamp(23px,6.6vw,34px);letter-spacing:-.04em;font-weight:800;line-height:1}
+footer{margin:22px 0 14px} h2{margin:0;font-size:21px;letter-spacing:-.05em}
+#nextGroup,#prevGroup{min-width:36px;height:36px;border-radius:12px}
+#play{padding:0 13px;height:36px;background:#ffda4e;font-size:15px;border-radius:30px;display:flex;align-items:center;gap:5px}
+#play svg{width:15px;height:15px;fill:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#grid button{width:100%;padding:4px 1px 9px;min-width:0;font-size:clamp(12px,3.54vw,17px);letter-spacing:-.025em;font-weight:800}
+#grid button[aria-pressed=true]{background:var(--accent);box-shadow:0 3px var(--ink),inset 0 0 0 1px var(--ink)}
+#grid button>svg,#grid button>img{width:min(24vw,12svh,110px);height:min(24vw,12svh,110px);margin:0 auto 2px}
+#groups{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:18px}
+#groups button{border-radius:14px;height:26px;width:32px;font:600 13px Mono,monospace;box-shadow:0 2px var(--ink)}
+#groups button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+@media(min-width:850px) and (min-height:530px){main{width:min(92%,980px);display:grid;grid-template-columns:1fr 1fr;column-gap:34px;align-items:center;align-content:center;min-height:95svh}header{grid-column:span 2;margin-bottom:24px}#hero{height:36vw;max-height:394px}footer{margin-top:0}#grid button>svg,#grid button>img{width:min(11vw,120px);height:min(11vw,120px)}#grid button{font-size:16px}}
+@media(max-width:370px){main{padding-left:10px;padding-right:10px}.num{font-size:11px}#play{font-size:13px;padding:0 8px}h2{font-size:18px}.row button{width:38px;height:38px}#grid{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main>
+<header><h1>Rally in scena</h1><span class="num">36 espressioni</span></header>
+<section id="scene" aria-label="Rally animato">
+<span id="badge">01 / 36</span>
+<svg class="sp" viewBox="0 0 40 44"><path d="M20 2Q23 19 38 22Q23 25 20 42Q17 25 2 22Q17 19 20 2Z" fill="#ffda4e" stroke="#1a1a1a" stroke-width="2.7"/></svg>
+<svg class="sp sp2" viewBox="0 0 40 44"><path d="M20 2Q23 19 38 22Q23 25 20 42Q17 25 2 22Q17 19 20 2Z" fill="white" stroke="#1a1a1a" stroke-width="3"/></svg>
+<div id="hero" aria-hidden="true"></div>
+<div class="row"><button id="prev" aria-label="Espressione precedente"></button><span id="caption" aria-live="polite"></span><button id="next" aria-label="Espressione successiva"></button></div>
+</section>
+<section>
+<footer><button id="prevGroup" aria-label="Gruppo precedente"></button><h2 id="family"></h2><button id="nextGroup" aria-label="Gruppo successivo"></button><button id="play" aria-pressed="false"></button></footer>
+<div id="grid"></div><nav id="groups" aria-label="Gruppi di espressioni"></nav>
+</section>
+</main>
+<script src="../../dev/video/rally4.js"></script>
+<script src="../../dev/video/rally_mosse.js"></script>
+<script src="../../dev/video/rally_volti.js"></script>
+<script>
+(()=>{
+const catalogo=[["benvenuto","wave",1.22],["curioso","pensa",1.3],["ascolto","idle",0.63],["intuito","spallucce",0.75],["divertito","celebrate",1.14],["occhiolino","wave",1.76],["scettico","pensa",0.91],["sospetto","idle",1.73],["dubbioso","spallucce",0.96],["pensieroso","pensa",1.74],["perplesso","spallucce",0.74],["impassibile","idle",0.5],["stupito","surprise",0.9],["incredulo","spallucce",1.17],["allarme","paura",0.36],["panico","paura",0.76],["preoccupato","idle",0.53],["imbarazzo","idle",0.68],["complice","indicaSu",1.64],["ironico","noNo",0.54],["sfida","idle",1.56],["deciso","indicaSu",1.36],["grinta","idle",0.95],["sforzo","paura",0.57],["fiero","annuisce",1.1],["gioia","celebrate",0.95],["sollievo","idle",2.24],["tenerezza","abbraccio",1.4],["timido","idle",1.7],["meraviglia","spallucce",0.71],["deluso","sad",1.68],["stanco","idle",1.54],["sbircia","spallucce",0.84],["pazienza","spallucce",0.8],["eureka","indicaSu",1.09],["trionfo","stella",0.81]];
+const $=id=>document.getElementById(id);
+const fam=['In onda','Dubbi','Sorpresa','Carattere','Felicità','Reazioni'],colori=['#91e3bf','#ffdf77','#99c9ff','#cfbefb','#ffb5c9','#ffcb9c'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const arrow=sign=>'<svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(11 11) scale('+sign+' 1)" d="M-3 -7L4 0L-3 7"/></svg>';
+let idx=0,pagina=-1,go=false,inizio=0,last=0;
+const anim=typeof window.rallyMossa==='function'&&!!window.RallyVolti;
+const quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(anim)RALLY_REG.EXTRA.abbraccio=RALLY_REG.EXTRA.pensa=()=>'';
+function figura(i,seconds=0,live=false){
+ const [id,mossa,t]=catalogo[i];
+ if(!anim)return '<img alt="" src="'+id+'.svg">';
+ const active=live&&!quiet;
+ const stamp=active?seconds:.48;
+ const tm=active?Math.max(0,t-.23+.24*Math.sin(seconds*2.7)+.23*(1-Math.exp(-seconds*6))):t;
+ const html=rallyMossa(mossa,tm,{volto:id,muto:true,tempoVolto:stamp,costume:null},230,live?'heroFace':'mini'+i);
+ return html.replace('viewBox="0 0 160 170"','viewBox="-19 -35 198 220"');
+}
+function mostra(next){
+ idx=(next+36)%36;inizio=performance.now();last=0;
+ const blocco=Math.floor(idx/6);
+ if(pagina!==blocco){
+  pagina=blocco;$('family').textContent=fam[pagina];$('grid').replaceChildren();
+  document.documentElement.style.setProperty('--accent',colori[pagina]);
+  for(let n=pagina*6;n<pagina*6+6;n++){
+   const btn=document.createElement('button');
+   btn.innerHTML=figura(n)+'<span>'+cap(catalogo[n][0])+'</span>';
+   btn.onclick=()=>manuale(n);$('grid').appendChild(btn);
+  }
+  [...$('groups').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===pagina)));
+ }
+ [...$('grid').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===idx%6)));
+ $('badge').textContent=String(idx+1).padStart(2,'0')+' / 36';
+ $('caption').textContent=cap(catalogo[idx][0]);$('hero').innerHTML=figura(idx,0,true);
+}
+function riproduci(on){
+ go=on;$('play').setAttribute('aria-pressed',String(go));inizio=performance.now();
+ $('play').innerHTML='<svg viewBox="0 0 20 20"><path d="'+(go?'M4 3H8V17H4ZM12 3H16V17H12Z':'M4 2L18 10L4 18Z')+'"/></svg>'+(go?'Pausa':'Riproduci');
+}
+function manuale(n){riproduci(false);mostra(n)}
+fam.forEach((v,i)=>{
+ const b=document.createElement('button');b.textContent=i+1;b.style.background=colori[i];b.setAttribute('aria-label',v);
+ b.onclick=()=>manuale(i*6);$('groups').appendChild(b);
+});
+for (const [k,d] of [['prev',-1],['next',1],['prevGroup',-1],['nextGroup',1]]){
+ $(k).innerHTML=arrow(d);$(k).onclick=()=>manuale(k.endsWith('Group')?(pagina+d)*6:idx+d);
+}
+$('play').onclick=()=>riproduci(!go);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')manuale(idx+1);if(e.key==='ArrowLeft')manuale(idx-1)});
+let down;
+$('hero').onpointerdown=e=>{down=e.clientX;$('hero').setPointerCapture(e.pointerId)};
+$('hero').onpointerup=e=>{if(Math.abs(e.clientX-down)>30)manuale(idx+(e.clientX<down?1:-1))};
+function tick(t){
+ if(go && t-inizio>2040)mostra(idx+1);
+ if(anim&&!quiet&&t-last>=40){last=t;$('hero').innerHTML=figura(idx,Math.max(0,t-inizio)/1000,true)}
+ requestAnimationFrame(tick);
+}
+manuale(0);requestAnimationFrame(tick);
+})();
+</script>
+</html>

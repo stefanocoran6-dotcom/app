@@ -309,7 +309,7 @@
     const sc = A[nome]; if (!sc) throw new Error('scena sconosciuta: ' + nome);
     const o = opz || {}, mossa = o.mossa || sc.mossa, costume = o.costume !== undefined ? o.costume : sc.costume;
     let h = sc.dietro(t);
-    if (sc.rally) { const r = sc.rally, K = r.w / 160; const p = {}; if (costume !== undefined) p.costume = costume;
+    if (sc.rally) { const r = sc.rally, K = r.w / 160; const p = { volto:o.volto, tempoVolto:o.tempoVolto, muto:o.muto }; if (costume !== undefined) p.costume = costume;
       h += `<div style="position:absolute;left:${n(r.x - 80 * K)}px;top:${n(r.y - 163 * K)}px;width:${r.w}px">${rallyMossa(mossa, t, p, r.w, 'sc' + nome)}</div>`; }
     if (sc.davanti) h += sc.davanti(t);
     if (o.gancio !== false) {
