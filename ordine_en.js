@@ -6,13 +6,6 @@ import { X, ChevronLeft, ChevronRight, ChevronDown, Check, Calculator, Clock, Ti
   GraduationCap, Compass, LayoutGrid, FileText, ArrowUp, Plus, TrendingUp, PieChart, Star, Zap, RotateCcw, Table2, Percent, BarChart3, Scale, Coins, Bell, Languages, Download,
   Trash2, LogOut, Info, Shuffle, User, Palette, History, Lightbulb, Share2, Mountain, CalendarDays, ListChecks, Send, Dumbbell, Shield, Tent, Medal, Repeat } from 'lucide-react';
 
-// ---- app per iPhone ----
-// Nell'app per iPhone (cartella app-ios) le pagine stanno dentro l'app e non hanno un indirizzo web: l'indirizzo del sito
-// (da dove arrivano le notizie, dove sta l'arbitro delle sfide, dove portano i link mandati agli amici) lo scrive config-app.js in window.FL_APP.
-// Sul sito FL_APP non c'è e tutto va come prima.
-const FL_NATIVA = typeof window !== 'undefined' && !!window.FL_APP;
-const FL_WEB = FL_NATIVA && /^https?:\/\/[^/\s]+$/.test(String(window.FL_APP.web || '')) ? String(window.FL_APP.web) : '';
-
 // ---- lingua e paese ----
 // LANG: 'it' = app in italiano, 'en' = app in inglese americano. L'inglese si genera con dev/en/compila.mjs (ordine_en.js), che cambia solo questa riga e sostituisce i testi.
 const LANG = 'en';
@@ -125,6 +118,31 @@ html.fl-fig .o-app .o-tile:active:not(:disabled){transform:translate(3px,3px);bo
 .o-hero-c{position:relative;flex:none;width:min(288px,70vw);aspect-ratio:1;margin-top:auto;margin-bottom:-8px;background:#fff;border:2.5px solid ${INK};border-radius:50%;box-shadow:5px 5px 0 ${INK};display:flex;align-items:flex-end;justify-content:center}
 .o-hero-p{position:absolute;left:min(-22px,calc(20.95% - 79.2px));top:clamp(-12px,calc(28.57% - 58px),20px)}
 @supports (width:1cqh){.o-hero{min-height:190px;container-type:size}.o-hero-c{width:min(288px,70vw,calc(100cqh - 70px))}}
+/* Impara: la lezione corrente è una tappa della stessa lista. */
+.o-home-head{gap:12px;margin:-6px 0 12px}
+.o-home-head .o-link{flex:none;margin-right:-6px}
+.o-home-unit{gap:12px;min-height:46px;width:100%;padding:8px 12px;border-radius:14px;background:${T_GR};font-weight:800;line-height:20px}
+.o-home-list{margin-top:7px}
+.o-home-track{position:relative;display:flow-root}
+.o-home-track:not(:last-of-type)::after,.o-home-track:not(:first-child)::before{content:'';position:absolute;left:23px;width:3px;height:50%;background:${DIM};pointer-events:none}
+.o-home-track::before{top:0}
+.o-home-track::after{bottom:0}
+.o-home-track.passed::after,.o-home-track.passed + .o-home-track::before{background:${INK}}
+.o-home-step{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:51px;padding:6px 5px 6px 7px}
+.o-home-node{position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:center;width:36px}
+.o-home-dot{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:2.5px solid ${INK};border-radius:50%;background:#fff;font-size:15px;font-weight:800;color:${MUT}}
+.o-home-step.had .o-home-dot{background:${MENTA};color:${INK}}
+.o-home-step.had .o-t{color:${MUT}}
+.o-home-step > .o-s{flex:none;max-width:30%;text-align:right}
+.o-home-step.current{width:calc(100% + 14px);margin:2px -7px;min-height:66px;padding:9px 16px 9px 12px;background:${T_AZ};border:2.5px solid ${INK};border-radius:18px;box-shadow:3px 3px 0 ${INK};z-index:1}
+.o-home-step.current .o-home-dot{width:36px;height:36px;background:${AZ};box-shadow:2px 2px 0 ${INK};color:${INK}}
+.o-home-step.current .o-t{font-size:17px;font-weight:800}
+.o-home-step.current .o-s{color:${INK}}
+.o-home-step .o-t,.o-home-unit .o-grow,.o-home-head .o-h2{overflow-wrap:anywhere}
+.o-home-today{border-top:2px solid ${SEP};margin-top:7px;padding-top:18px}
+.o-home-actions{margin-top:15px;gap:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.o-home-actions .o-btn{padding:6px 4px;gap:7px;font-size:clamp(13px,3.8vw,15px);line-height:18px;text-align:center}
+.o-home-news{display:flow-root;margin:10px -20px 0}
 .o-sheet{position:relative;background:#fff;border:2.5px solid ${INK};border-bottom:0;border-radius:32px 32px 0 0;margin:0 -3px;padding:20px 23px 0}
 .o-row{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;padding:8px 0;border-bottom:2px solid ${SEP}}
 .o-row.last,.o-row:last-child{border-bottom:0}
@@ -234,6 +252,50 @@ html .o-app .o-coach div[style*="position: fixed"]{bottom:calc(max(92px, env(saf
 .o-art-src:last-of-type{border-bottom:0}
 @media (prefers-reduced-motion: reduce){.o-in,.o-up,.o-fade,.o-pop,.o-shake{animation:none}.o-figbar{transition:none}.o-nt{overflow-x:auto}.o-nt-run{animation:none}}
 @media (min-width:521px){body{background:#DDE3EC!important}}
+/* ---- schermi larghi: l'app guarda la larghezza e cambia forma da sola, anche girando l'iPad o allargando la finestra ----
+   fino a 599 px: telefono, com'era. Da 600: iPad, le schede in una colonna di icone a sinistra e il contenuto in una colonna leggibile.
+   Da 860: la home in due colonne. Da 1000: computer, la barra laterale con nomi e logo. Da 1100: accanto alla lezione, la scaletta e le parole della pagina.
+   Valgono solo per l'app aperta (.o-main): il benvenuto resta una colonna da telefono al centro. */
+.o-rail,.o-laside{display:none}
+.o-lesson{position:absolute;inset:0}
+@media (min-width:600px){
+.o-app.o-main{max-width:none;--rail:92px}
+.o-main .o-layer{left:var(--rail)!important}
+.o-main .o-tabs{display:none}
+.o-main .o-tabpad{height:32px}
+.o-rail{display:flex;flex-direction:column;gap:6px;position:absolute;left:0;top:0;bottom:0;width:var(--rail);padding:calc(var(--otop) + 4px) 10px 16px;background:${INK};z-index:7;overflow-y:auto}
+.o-rtab{flex:none;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:18px;font-size:11px;line-height:14px;font-weight:700;color:#fff;text-align:center}
+.o-rtab.on{font-weight:800;color:${INK}}
+.o-rail-logo,.o-rail-keys{display:none}
+.o-main .o-scroll>*{width:100%;max-width:var(--ocw,760px);margin-left:auto;margin-right:auto}
+.o-main .o-scr>.o-top,.o-main .o-scr>.o-foot{padding-left:max(20px,calc((100% - var(--ocw,760px))/2 + 20px));padding-right:max(20px,calc((100% - var(--ocw,760px))/2 + 20px))}
+.o-main .o-bs{width:100%;max-width:620px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:860px){
+.o-main .o-wide{--ocw:1120px}
+.o-home-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 40px;align-items:start}
+.o-home-b .o-home-today{border-top:0;margin-top:-6px;padding-top:0}
+.o-home-b .o-home-news{margin:10px 0 0}
+}
+@media (min-width:1000px){
+.o-app.o-main{--rail:236px}
+.o-rail{padding:calc(var(--otop) + 14px) 16px 18px}
+.o-rtab{flex-direction:row;justify-content:flex-start;gap:12px;height:52px;padding:0 16px;font-size:16px;line-height:20px}
+.o-rail-logo{display:flex;align-items:center;gap:10px;margin:0 4px 18px;color:#fff;font-size:24px;line-height:28px;font-weight:800;letter-spacing:-.02em}
+.o-rail-logo img{width:40px;height:40px;border-radius:11px}
+}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){.o-rail-keys{display:block;margin-top:auto;padding:12px 14px;border:2px solid #3A3A3A;border-radius:16px;color:#C9D0DC;font-size:13px;line-height:19px;font-weight:600}}
+@media (min-width:1100px){
+.o-main .o-lesson>.o-scr{right:330px}
+.o-main .o-laside{display:flex;flex-direction:column;gap:10px;position:absolute;top:0;right:0;bottom:0;width:330px;overflow-y:auto;padding:calc(var(--otop) + 18px) 22px 24px;background:${T_BG};border-left:2.5px solid ${INK}}
+}
+.o-laside-step{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;line-height:19px;font-weight:700}
+.o-laside-step .o-home-dot{width:28px;height:28px;font-size:13px}
+.o-laside-step.is-had .o-home-dot{background:${MENTA};color:${INK}}
+.o-laside-step.is-now{margin:2px -10px;padding:6px 10px;background:${T_AZ};border:2px solid ${INK};border-radius:14px;font-weight:800}
+.o-laside-step.is-now .o-home-dot{background:${AZ};color:${INK};box-shadow:2px 2px 0 ${INK}}
+.o-laside-word{padding:11px 13px;background:#fff;border:2px solid ${INK};border-radius:14px;font-size:14px;line-height:19px;font-weight:500}
+@media (hover:hover) and (pointer:fine){.o-main button{cursor:pointer}.o-main .o-opt:not([disabled]):not(.sel):not(.ok):not(.ko):hover{background:${T_BG}}}
 `;
 function ordInjectCss() {
   if (typeof document === 'undefined') return;
@@ -765,9 +827,17 @@ function TermHost() {
     <span class="o-lab">What it means</span><h2 style="font-size:26px;line-height:30px;font-weight:800;letter-spacing:-.02em">${d[0]}</h2>
     <p style="font-size:17px;line-height:25px;font-weight:500">${d[1]}</p><${Btn} cls="lg" style=${{ marginTop: 10 }} onClick=${close}>Got it<//></div><//>`;
 }
-// schermata "stanza": testata colorata con Rally, contenuto, barra in basso
-function Room({ color, tab, go, head, rally, children, tabs = true, headH = 160, scrollRef }) {
-  return html`<div class="o-scr" style=${{ background: color }}>
+// schermi larghi (da 600 px): le stesse schede in una colonna a sinistra, sempre visibile, anche dentro una lezione (vedi .o-rail nel CSS)
+function Rail({ tab, go }) {
+  return html`<nav class="o-rail" aria-label="App sections">
+    <div class="o-rail-logo"><img src="favicon.svg" alt=""/>finlearn</div>
+    ${TAB_NAMES.map(([id, name]) => html`<button key=${id} type="button" class=${'o-rtab' + (tab === id ? ' on' : '')} aria-current=${tab === id ? 'page' : undefined} onClick=${() => go(id)} style=${tab === id ? { background: ROOM[id] } : null}>
+      ${PathIco(D_TABS[id], 22, 2.2)}${name}</button>`)}
+    <p class="o-rail-keys">With a keyboard: 1, 2, 3 to answer, Enter to move on.</p></nav>`;
+}
+// schermata "stanza": testata colorata con Rally, contenuto, barra in basso. wide: sugli schermi larghi la colonna è più ampia (la home)
+function Room({ color, tab, go, head, rally, children, tabs = true, headH = 160, scrollRef, wide }) {
+  return html`<div class=${'o-scr' + (wide ? ' o-wide' : '')} style=${{ background: color }}>
     <div class="o-scroll" ref=${scrollRef}><div class="o-col" style="min-height:100%">
       <div class="o-top" style=${{ position: 'relative', flex: 'none', minHeight: `calc(var(--otop) + ${headH}px)` }}>
         ${rally}
@@ -814,59 +884,105 @@ function ExamDateSheet({ onClose }) {
 }
 
 const unitInitials = name => String(name).split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-// Home: il percorso dell'obiettivo scelto, la prossima lezione e le unità in fila (quelle che si sanno già, quella in corso, quelle in arrivo)
+// Impara: si parte dalla lezione aperta, finché è da finire e fa parte del percorso scelto.
+function HomeLessons({ nav, unit, active, begun, open }) {
+  const ls = unitLessons(unit);
+  // Nei capitoli lunghi la lezione attiva resta visibile. Il percorso completo conserva parti, laboratori e verifiche.
+  const start = Math.max(0, Math.min(ls.length - 5, active ? ls.indexOf(active) - 2 : ls.length - 5));
+  return html`<div class="o-home-list">
+    ${ls.slice(start, start + 5).map((l, i) => {
+      const current = l === active, done = isDone(l.key), had = isHad(l.key);
+      return html`<div key=${l.key} class=${'o-home-track' + (had ? ' passed' : '')}>
+        <button type="button" class=${'o-home-step' + (current ? ' current' : had ? ' had' : '')}
+          aria-current=${current ? 'step' : undefined} onClick=${() => nav.go('lezione', { key: l.key })}>
+          <span class="o-home-node" aria-hidden="true"><span class="o-home-dot">${had ? PathIco(D_CHECK, 20, 3) : start + i + 1}</span></span>
+          <span class="o-grow o-col" style="gap:2px"><span class="o-t">${l.title}</span>
+            ${current && html`<span class="o-s">${begun ? 'Resume' : 'Get started'} · ${l.minutes} min</span>`}</span>
+          ${current ? PathIco('M7 4l12 8-12 8z', 20, 1.5, INK, INK)
+            : html`<span class="o-s">${had ? (done ? 'Done' : 'You already know this') : l.minutes + ' min'}</span>`}
+        </button>
+      </div>`;
+    })}
+    ${ls.length > 5 && html`<button type="button" class="o-link" onClick=${open}>All lessons (${ls.length})</button>`}
+  </div>`;
+}
+
 function HomeScreen({ nav }) {
-  useS2(); useTick();
+  const state = useS2(); useTick();
   const [dateOpen, setDateOpen] = useState(false), [addOpen, setAddOpen] = useState(false);
-  const cur = currentCourse();
-  const name = userName(), streak = streakDays(), xp = (K.stats && K.stats.xp) || 0;
-  const next = nextLesson(cur), pct = coursePct(cur), ed = examDays(), begun = doneCount(misLessons(cur)) > 0;
-  const isExam = cur.group === 'cert', title = misName(cur);
+  const [picker, setPicker] = useState(null), [picked, setPicked] = useState(null);
+  const cur = currentCourse(), title = misName(cur), isExam = cur.group === 'cert';
+  const name = userName(), streak = streakDays(), xp = (K.stats && K.stats.xp) || 0, ed = examDays();
+  const units = misUnits(cur), others = misCourses().filter(c => c !== cur);
+  const last = state.seen && lessonByKey(state.seen[cur.id]);
+  const recent = last && units.includes(last.unit) ? last : null;
+  const next = recent && !isHad(recent.key) ? recent : units.length ? nextLesson(cur) : null;
+  // Sfogliare un'unità non modifica i progressi. Appena si apre una lezione, markSeen aggiorna seen anche passando dalla mappa.
+  const selected = picked && picked.seen === state.seen && units.includes(picked.unit) ? picked.unit : null;
+  const unit = selected || (next && next.unit) || (recent && recent.unit) || units[0];
+  const active = unit && (next && next.unit === unit ? next : unitLessons(unit).find(l => !isHad(l.key)));
+  const begun = !!recent || doneCount(misLessons(cur)) > 0;
+  const rest = isExam ? [] : misRest(cur);
+  const open = () => nav.go('percorso', { course: cur.id, unit: unit.id });
+  const choose = u => { setPicked({ unit: u, seen: state.seen }); setPicker(null); };
+  const review = () => dueLessons().length ? nav.go('pratica', { mode: 'ravviva' }) : nav.tab('allenati');
+  const giorno = giornoStato(), played = giorno.r.length >= GIORNO_N;
   const pill = isExam ? (ed != null && ed >= 0 ? (ed === 0 ? 'Exam today' : `Exam in ${plural(ed, 'day', 'days')}`) : 'Set your exam date') : (streak > 1 ? `${streak}-day streak` : 'Day ' + Math.max(1, streak));
-  const others = misCourses().filter(c => c !== cur), stops = misStops(cur), known = misGet().known || [];
-  const rest = isExam ? [] : misRest(cur), restN = rest.reduce((n, u) => n + unitLessons(u).length, 0);
-  const open = u => nav.go('percorso', { course: cur.id, unit: u.id }), giorno = giornoStato();
-  return html`<${Room} color=${AZ} tab="home" go=${nav.tab}
+  return html`<${Room} color=${AZ} tab="home" go=${nav.tab} wide=${true}
     rally=${html`<${Rally} pose="saluta" alt="Rally waving" style="position:absolute;right:-10px;top:calc(var(--otop) + 4px)"/>`}
     head=${html`<div style="position:absolute;right:20px;top:0"><${StatPill} streak=${streak} xp=${xp}/></div>
       <div class="o-col" style="align-items:flex-start;gap:14px;padding-top:4px;max-width:210px">
         <h1 class="o-h1" style=${name.length > 9 ? { fontSize: 32, lineHeight: '34px' } : null}>Hi${name ? html`,<br/>${name}` : '!'}</h1>
         ${isExam ? html`<button type="button" onClick=${() => setDateOpen(true)}><${Pill}>${pill}<//></button>` : html`<${Pill}>${pill}<//>`}
       </div>`}>
-    <div class="o-pad" style="position:relative;z-index:1"><div class="o-card o-col" style="gap:16px">
-      <button type="button" class="o-col" style="gap:10px;width:100%" onClick=${() => nav.go('percorso', { course: cur.id, unit: next ? next.unit.id : null })} aria-label=${`Open ${title}`}>
-        <span class="o-rowf" style="gap:10px;width:100%"><span class="o-ibox" style="width:36px;height:36px;border-radius:11px;font-size:14px;background:${misP().course === cur.id ? misP().color : AZ}">${misIcon(cur, 18)}</span>
-          <span class="o-grow" style="font-size:16px;line-height:20px;font-weight:800;text-align:left">${title}</span><span style="font-size:14px;line-height:20px;font-weight:800">${pct}%</span></span>
-        <span style="display:block;width:100%"><${Bar} pct=${pct} label=${`Path ${pct}% complete`}/></span>
-      </button>
-      ${next ? html`<div class="o-col" style="gap:4px"><div class="o-big" style=${Object.assign({ overflowWrap: 'anywhere', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, overflow: 'hidden' }, next.title.length > 44 ? { fontSize: 22, lineHeight: '27px', letterSpacing: '-.01em' } : null)}>${next.title}</div>
-          <div class="o-body o-mut">${begun ? 'Next lesson' : 'First lesson'} in ${next.unit.name}, ${next.minutes} minutes</div></div>
-        <${Btn} onClick=${() => nav.go('lezione', { key: next.key })}>${begun ? 'Resume the lesson' : 'Start the lesson'}<//>`
-      : html`<div class="o-col" style="gap:4px"><div class="o-big">Path complete</div><div class="o-body o-mut">You've finished the lessons that are ready. Keep your stickers alive by reviewing.</div></div>
-        <${Btn} onClick=${() => nav.tab('allenati')}>Go to review<//>`}
-    </div></div>
-    <${NewsTicker} nav=${nav}/>
-    <${Sheet}>
-      <h2 class="o-h2" style="margin-bottom:4px">${isExam ? `Topics in ${title}` : cur.chapters ? 'Your path, chapter by chapter' : 'Your path, unit by unit'}</h2>
-      ${stops.map(s => {
-        if (s.soon) return html`<div key=${s.soon.id} class="o-row"><span class="o-ibox" style="font-size:15px;background:${T_BG};border-style:dashed;color:${MUT}">${s.soon.num || unitInitials(s.soon.name)}</span>
-          <span class="o-grow o-col" style="gap:1px"><span class="o-t" style="color:${MUT}">${s.soon.name}</span><span class="o-s">Coming soon</span></span></div>`;
-        const u = s.u, ls = unitLessons(u), d = hadCount(ls), kn = known.includes(u.id) && doneCount(ls) < ls.length, here = next && next.unit === u;
-        if (here) return html`<button key=${u.id} type="button" class="o-rowf" onClick=${() => open(u)} style="gap:14px;width:calc(100% + 20px);min-height:62px;margin:4px -10px;padding:0 10px;background:${T_AZ};border:2.5px solid ${INK};border-radius:16px;text-align:left">
-          <span class="o-ibox" style="font-size:15px">${u.num || unitInitials(u.name)}</span><span class="o-grow o-col" style="gap:1px"><span class="o-t" style="font-weight:800">${u.name}</span><span class="o-s" style="color:${INK}">You are here: ${d} of ${plural(ls.length, 'lezione', 'lezioni')}</span></span>${PathIco(D_NEXT, 22, 2.6)}</button>`;
-        return html`<${Row} key=${u.id} icon=${html`<span style="font-size:15px">${u.num || unitInitials(u.name)}</span>`} title=${u.name}
-          sub=${kn ? `You already know this: ${plural(ls.length, 'lezione', 'lezioni')}` : `${d} of ${plural(ls.length, 'lezione', 'lezioni')}`}
-          right=${kn ? html`<span style="width:36px;height:36px;flex:none;display:flex;align-items:center;justify-content:center;background:${MENTA};border:2px solid ${INK};border-radius:50%" role="img" aria-label="You already know this">${PathIco(D_CHECK, 18, 3)}</span>` : html`<${Ring} pct=${ls.length ? d / ls.length * 100 : 0}/>`} onClick=${() => open(u)}/>`; })}
-      ${rest.length > 0 && html`<${Row} icon=${PathIco(D_PLUS, 20, 2.6)} title="Add more units" sub=${`${rest.length === 1 ? 'One more unit' : rest.length + ' more units'} from the Basics, ${plural(restN, 'lezione', 'lezioni')}`} chev=${true} onClick=${() => setAddOpen(true)}/>`}
-      ${others.length > 0 && html`<h2 class="o-h2" style="margin:22px 0 4px">Your other paths</h2>`}
-      ${others.map(c => { const ls = misLessons(c); return html`<${Row} key=${c.id} icon=${misIcon(c, 20)} title=${c.name} sub=${`${hadCount(ls)} of ${plural(ls.length, 'lezione', 'lezioni')}`} right=${html`<${Ring} pct=${coursePct(c)}/>`} onClick=${() => { s2set({ cur: c.id }); }}/>`; })}
-      <${Row} icon=${Ico(CalendarDays, 22)} ibg=${PESCA} title="Daily challenge" sub=${giorno.r.length >= GIORNO_N ? `Done today: ${giorno.r.filter(Boolean).length} of ${GIORNO_N}` : `Your turn today: ${GIORNO_N} questions, the same for everyone`} chev=${true} onClick=${() => nav.tab('sfide')}/>
+    <${Sheet}><div class="o-home-grid"><div class="o-home-a">
+      <div class="o-rowf o-home-head">
+        <h2 class="o-h2 o-grow">${others.length ? html`<button type="button" class="o-rowf" style="gap:6px" aria-haspopup="dialog" onClick=${() => setPicker('courses')}>${title}${Ico(ChevronDown, 18)}</button>` : title}</h2>
+        <button type="button" class="o-link" onClick=${() => nav.go('catalogo')}>The map</button>
+      </div>
+      ${unit && html`<button type="button" class="o-rowf o-home-unit" aria-haspopup="dialog" onClick=${() => setPicker('units')}>
+        ${PathIco(D_TABS.home, 20)}<span class="o-grow">${unit.num || units.indexOf(unit) + 1}. ${unit.name}</span>${Ico(ChevronDown, 20)}
+      </button>`}
+      ${unit && html`<${HomeLessons} nav=${nav} unit=${unit} active=${active} begun=${begun} open=${open}/>`}
+      ${!next && html`<h2 class="o-h2" style="margin-top:8px">Path complete</h2>`}
+      ${!active && next && html`<button type="button" class="o-link" onClick=${() => setPicked(null)}>Continue with ${next.unit.name}</button>`}
+      </div><div class="o-home-b">
+      <div class="o-home-today">
+        <h2 class="o-h2">Today</h2>
+        <div class="o-home-actions">
+          <${Btn} cls="sm" bg=${MENTA} onClick=${review}>${Ico(History, 18)} Review<//>
+          <${Btn} cls="sm" bg=${PESCA} onClick=${() => played ? nav.tab('sfide') : nav.go('pratica', { mode: 'a_giorno' })}>
+            ${PathIco(D_TABS.sfide, 18)}${played ? `Challenge · ${giorno.r.filter(Boolean).length}/${GIORNO_N}` : 'Daily challenge'}
+          <//>
+        </div>
+      </div>
+      <div class="o-home-news"><${NewsTicker} nav=${nav}/></div>
+      ${unit && html`<${Row} icon=${PathIco(D_TABS.home, 22)} title="Lessons and tests" sub=${unit.name} chev=${true} onClick=${open}/>`}
       <${NewsHomeRow} nav=${nav}/>
-      <${Row} icon=${Ico(LayoutGrid, 22)} ibg=${AZ} title="The map" sub=${`All of finance in ${mappa().caps.length} questions`} chev=${true} last=${true} onClick=${() => nav.go('catalogo')}/>
-    <//>
+    </div></div><//>
+    ${picker && html`<${BSheet} onClose=${() => setPicker(null)} label=${picker === 'courses' ? 'Your other paths' : 'Change topic'}>
+      <div class="o-rowf" style="gap:12px;margin-bottom:8px;flex:none">
+        <h2 class="o-h2 o-grow">${title}</h2><${Ring} pct=${coursePct(cur)}/>
+        <${IBtn} d=${D_X} label="Close" onClick=${() => setPicker(null)}/>
+      </div>
+      <div class="o-scroll" style="flex:0 1 auto;max-height:62vh">
+        ${picker === 'courses' ? html`<h3 class="o-t">Your other paths</h3>
+          ${others.map(c => { const ls = misLessons(c);
+            return html`<${Row} key=${c.id} icon=${misIcon(c, 20)} title=${misName(c)} sub=${`${hadCount(ls)} of ${plural(ls.length, 'lezione', 'lezioni')}`}
+              right=${html`<${Ring} pct=${coursePct(c)}/>`} onClick=${() => { setPicked(null); setPicker(null); s2set({ cur: c.id }); }}/>`; })}`
+        : html`${misStops(cur).map(s => {
+          if (s.soon) return html`<${Row} key=${s.soon.id} icon=${s.soon.num || unitInitials(s.soon.name)} ibg=${T_BG} title=${s.soon.name} sub="Coming soon"/>`;
+          const u = s.u, ls = unitLessons(u), d = hadCount(ls), kn = (misGet().known || []).includes(u.id) && doneCount(ls) < ls.length;
+          return html`<${Row} key=${u.id} icon=${u.num || units.indexOf(u) + 1} ibg=${u === unit ? AZ : '#fff'} title=${u.name}
+            sub=${kn ? `You already know this: ${plural(ls.length, 'lezione', 'lezioni')}` : `${d} of ${plural(ls.length, 'lezione', 'lezioni')}`}
+            right=${u === unit ? PathIco(D_CHECK, 22, 3) : html`<${Ring} pct=${ls.length ? d / ls.length * 100 : 0}/>`} onClick=${() => choose(u)}/>`; })}
+          ${rest.length > 0 && html`<${Row} icon=${PathIco(D_PLUS, 20, 2.6)} title="Add more units" sub=${rest.length === 1 ? 'One more unit' : rest.length + ' more units'} chev=${true}
+            onClick=${() => { setPicker(null); setAddOpen(true); }}/>`}`}
+      </div>
+    <//>`}
     ${dateOpen && html`<${ExamDateSheet} onClose=${() => setDateOpen(false)}/>`}
     ${addOpen && html`<${BSheet} onClose=${() => setAddOpen(false)} label="Add more units">
-      <h2 class="o-big" style="flex:none">Add more units</h2><p class="o-body o-mut" style="margin:6px 0 8px;flex:none">These are the other units of Finance Basics. The ones you add go to the end of your path.</p>
+      <h2 class="o-big" style="flex:none">Add more units</h2><p class="o-body o-mut" style="margin:6px 0 8px;flex:none">The units you choose go at the end of your path.</p>
       <div class="o-scroll" style="flex:0 1 auto;max-height:56vh">${rest.map((u, k) => html`<div key=${u.id} class=${'o-row' + (k === rest.length - 1 ? ' last' : '')}><span class="o-ibox" style="font-size:15px">${unitInitials(u.name)}</span>
         <span class="o-grow o-col" style="gap:1px"><span class="o-t">${u.name}</span><span class="o-s">${MIS_SUB[u.id] || plural(unitLessons(u).length, 'lezione', 'lezioni')}</span></span>
         <button type="button" class="o-chip" onClick=${() => { misAddUnits([u.id]); if (rest.length === 1) setAddOpen(false); }} aria-label=${`Add ${u.name}`}>Add</button></div>`)}</div>
@@ -1061,7 +1177,7 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
   const steps = useMemo(() => lessonSteps(l), [lessonKey]);
   const [i, setI] = useState(() => clamp(at | 0, 0, Math.max(0, steps.length - 1))), [sel, setSel] = useState(null), [fb, setFb] = useState(null), [res, setRes] = useState({}), [tab, setTab] = useState('case');
   const [matched, setMatched] = useState(false), [done, setDone] = useState(null), [left, setLeft] = useState(null);
-  const scrollRef = useRef(null);
+  const scrollRef = useRef(null), wrapRef = useRef(null);
   // parole da toccare: solo nelle lezioni di base, e si spengono quando esci dalla lezione
   termStore.on = !!l && l.kind !== 'los';
   useEffect(() => () => { termStore.on = false; termOpen(null); }, []);
@@ -1149,7 +1265,31 @@ function LessonScreen({ nav, lessonKey, at, ask }) {
     : fb === 'ko' ? html`<${FeedbackSheet} ok=${false} q=${conNota(st.q, sel)} left=${left} onNext=${next}/>`
     : fb === 'limit' ? html`<${LimitSheet} onPro=${() => { startPro(); setLeft(null); setFb('ko'); }} onSkip=${next}/>` : null;
   const askBtn = st.k === 'page' || st.k === 'recap' || st.k === 'q' ? html`<${IBtn} icon=${PathIco(D_TABS.coach, 22, 2.4)} onClick=${askHere} label="Ask Rally"/>` : null;
-  return html`<${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${steps.length} i=${i} right=${askBtn}/>`} foot=${foot} over=${over}>${body}<//>`;
+  return html`<div class="o-lesson" ref=${wrapRef}><${Flow} scrollRef=${scrollRef} top=${html`<${TopBar} onClose=${nav.back} n=${steps.length} i=${i} right=${askBtn}/>`} foot=${foot} over=${over}>${body}<//>
+    <${LessonAside} l=${l} i=${i} wrap=${wrapRef}/></div>`;
+}
+// Schermi larghi (da 1100 px, vedi .o-laside nel CSS): accanto alla lezione, la scaletta dell'unità e le parole della pagina con la loro spiegazione.
+// Le parole sono quelle che nella pagina si toccano (.o-term): si leggono dalla pagina stessa a ogni cambio di passo.
+function LessonAside({ l, i, wrap }) {
+  const [words, setWords] = useState([]);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const el = wrap.current; if (!el) return;
+      const ks = [...new Set([...el.querySelectorAll('.o-term[data-term]')].map(e => e.dataset.term))].filter(k => GLOSS_DEF[k]);
+      setWords(w => (w.join('|') === ks.join('|') ? w : ks));
+    }, 80);
+    return () => clearTimeout(t);
+  }, [i, l && l.key]);
+  if (!l || !l.unit) return null;
+  const ls = unitLessons(l.unit);
+  return html`<aside class="o-laside" aria-label="In this lesson">
+    <span class="o-lab">${l.unit.name}</span>
+    <div class="o-col" style="gap:2px">${ls.map((x, k) => { const now = x.key === l.key, had = !now && isHad(x.key);
+      return html`<div key=${x.key} class=${'o-laside-step' + (now ? ' is-now' : had ? ' is-had' : '')}>
+        <span class="o-home-dot">${had ? PathIco(D_CHECK, 15, 3) : k + 1}</span><span class="o-grow" style=${had ? { color: MUT } : null}>${x.title}</span></div>`; })}</div>
+    ${words.length > 0 && html`<span class="o-lab" style="margin-top:14px">Words on this page</span>
+      ${words.map(k => html`<div key=${k} class="o-laside-word"><b style="font-weight:800">${GLOSS_DEF[k][0]}</b><br/>${GLOSS_DEF[k][1]}</div>`)}`}
+  </aside>`;
 }
 // lezione finita: figurina, punti, giorni di fila
 function LessonDone({ nav, l, done, steps, res }) {
@@ -1680,9 +1820,7 @@ const ISTEPS = { guess: GuessStep, lever: LeverStep, bucket: BucketStep, order: 
 // =====================================================================================================
 const NEWS = { data: '', items: [], req: null, subs: new Set(), idx: null, idxReq: null, idxErr: false, mesi: {}, mesiReq: {} };
 const newsPing = () => NEWS.subs.forEach(f => f());
-// Nell'app per iPhone le notizie arrivano dal sito (FL_WEB); senza rete si legge la copia che sta dentro l'app (quella del giorno in cui è stata costruita).
-const newsGet = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null));
-const newsJson = u => (FL_WEB && /^\.\//.test(u) ? newsGet(FL_WEB + u.slice(1)).catch(() => newsGet(u)) : newsGet(u));
+const newsJson = u => fetch(u, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null));
 const newsOk = a => a && a.id && a.titolo && Array.isArray(a.corpo);
 function newsLoad() {
   if (NEWS.req || typeof fetch === 'undefined') return;
@@ -3406,8 +3544,7 @@ function garaLeggi(hash) {
   return { mix: m[1], seme, ok, secs, nome: nomePulito(nome) };
 }
 const garaId = (mix, seme) => mix + (seme >>> 0).toString(36);
-// l'indirizzo dell'app da mandare agli amici: dal vecchio indirizzo su GitHub, che si spegne, si manda quello nuovo; dall'app per iPhone, il sito
-const casaApp = () => (FL_NATIVA ? FL_WEB + '/' : VECCHIA_CASA ? NUOVA_CASA : location.origin + location.pathname);
+const casaApp = () => (VECCHIA_CASA ? NUOVA_CASA : location.origin + location.pathname);   // dal vecchio indirizzo su GitHub, che si spegne, si manda quello nuovo
 const garaLink = (mix, seme, ok, secs, nome) => casaApp() + '#gara=1' + garaId(mix, seme) + '.' + ok + '.' + secs + '.' + encodeURIComponent(nomePulito(nome));
 // il link apre l'app: l'invito si mette da parte (si rilegge e si ricontrolla quando serve) e si toglie subito dall'indirizzo
 try { if (garaLeggi(location.hash)) { sessionStorage.setItem(GARA_INV, location.hash); history.replaceState(null, '', location.pathname + location.search); } } catch (e) { /* niente */ }
@@ -4070,9 +4207,9 @@ function downloadData() {
   try {
     const out = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (dataKeyOk(k)) out[k] = localStorage.getItem(k); }
     const name = `finlearn-data-${dayKey()}.json`, blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' });
-    // iPhone con l'app sulla schermata Home, e app per iPhone: lì lo scaricamento diretto non è affidabile, si passa da "Condividi" (dove c'è "Salva su File")
+    // iPhone con l'app sulla schermata Home: lì lo scaricamento diretto non è affidabile, si passa da "Condividi" (dove c'è "Salva su File")
     try {
-      if ((navigator.standalone === true || FL_NATIVA) && typeof File === 'function' && navigator.canShare) { const f = new File([blob], name, { type: 'application/json' });
+      if (navigator.standalone === true && typeof File === 'function' && navigator.canShare) { const f = new File([blob], name, { type: 'application/json' });
         if (navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(e => { if (!e || e.name !== 'AbortError') { try { saveFile(blob, name); } catch (x) {} } }); return; } }
     } catch (e) {}
     saveFile(blob, name);
@@ -4416,12 +4553,11 @@ function LevelScreen({ nav }) {
 // un'app italiana e una inglese giocano la stessa partita, con la risposta giusta nella stessa posizione.
 // Questo telefono misura il proprio tempo di reazione: da quando la domanda compare sullo schermo al tocco.
 const SFIDE_HOST = 'finlearn-sfide.finlearn27.workers.dev';   // l'arbitro su Cloudflare; dallo stesso indirizzo esce anche l'app
-const SFIDE_LOCALE = !FL_NATIVA && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+const SFIDE_LOCALE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 // In prova sul computer l'arbitro è su 127.0.0.1:8787. Dal vecchio indirizzo su GitHub l'arbitro è su Cloudflare.
-// Nell'app per iPhone l'arbitro è all'indirizzo del sito scritto in config-app.js (FL_WEB); senza, le sfide dal vivo restano spente.
 // Da ogni altro indirizzo (Cloudflare oggi, un dominio nostro domani) app e arbitro stanno insieme: si usa lo stesso indirizzo della pagina.
-const SFIDE_WS = FL_NATIVA ? FL_WEB.replace(/^http(s?):\/\//, 'ws$1://') : SFIDE_LOCALE ? 'ws://127.0.0.1:8787' : /\.github\.io$/.test(location.hostname) ? 'wss://' + SFIDE_HOST : 'wss://' + location.host;
-const SFIDE_ON = FL_NATIVA ? !!FL_WEB : SFIDE_LOCALE || !/SOTTODOMINIO/.test(SFIDE_HOST);
+const SFIDE_WS = SFIDE_LOCALE ? 'ws://127.0.0.1:8787' : /\.github\.io$/.test(location.hostname) ? 'wss://' + SFIDE_HOST : 'wss://' + location.host;
+const SFIDE_ON = SFIDE_LOCALE || !/SOTTODOMINIO/.test(SFIDE_HOST);
 const SFIDE_V = 1;
 const LIVE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
 const LIVE_CORSI = [
@@ -4566,7 +4702,7 @@ function LiveScreen({ nav, codice: cod0, nuova }) {
     setSt(s => Object.assign({}, s, { mia: k }));
     if (conn.current) conn.current.send({ t: 'risposta', i: dom.i, c: k, ms });
   };
-  const link = () => casaApp() + '#sfida=' + codice;
+  const link = () => location.origin + location.pathname + '#sfida=' + codice;
   const copy = async (t, msg) => { try { await navigator.clipboard.writeText(t); nav.toast(msg); } catch (e) { nav.toast('The code is ' + codice); } };
   const share = async () => {
     const url = link(), text = `I challenge you on FinLearn: 5 questions, and the point goes to whoever answers correctly first. The code is ${codice}.`;
@@ -4895,7 +5031,7 @@ export function OrdineWelcome({ auth, onAuth, pre, dopo }) {
   // benvenuto. Sotto «Inizia» c'è «Ho già un salvataggio»: chi cambia telefono (o arriva dal vecchio indirizzo) riparte dal file di "Scarica i miei dati"
   if (!STEPS_ALL.includes(step)) body = html`<div class="o-scr" style="background:${AZ};overflow-y:auto;overflow-x:hidden">
     <div class="o-top o-hero">
-      <button type="button" class="o-link" style="position:absolute;right:16px;top:calc(var(--otop) + 5px);display:inline-flex;align-items:center;gap:6px" aria-label="Language · Lingua" onClick=${() => setLangPref(LANG === 'en' ? 'it' : 'en')}>${Ico(Languages, 18)}<span lang=${LANG === 'en' ? 'it' : 'en'}>${LANG === 'en' ? 'Italiano' : 'English'}</span></button>
+      <button type="button" class="o-link" style="position:absolute;right:16px;top:14px;display:inline-flex;align-items:center;gap:6px" aria-label="Language · Lingua" onClick=${() => setLangPref(LANG === 'en' ? 'it' : 'en')}>${Ico(Languages, 18)}<span lang=${LANG === 'en' ? 'it' : 'en'}>${LANG === 'en' ? 'Italiano' : 'English'}</span></button>
       <div style="margin-top:22px"><${Wordmark} size=${34}/></div>
       <div class="o-hero-c">
         <${Rally} pose="saluta" w=${250} alt="Rally, the FinLearn mascot, waving" style="margin-bottom:-6px;max-width:92%"/>
@@ -5065,12 +5201,33 @@ export function OrdineApp({ kit }) {
     // entrato dal link di una sfida senza le domande di benvenuto: le trova alla prima apertura senza un invito
     if (st.onboard && st.onboard.dopo && !invRef.current) setDopo(true);
   }, []);
+  // Con la tastiera (iPad con la tastiera, computer): 1-9 scelgono la risposta, Invio va avanti. Mai mentre si scrive in un campo.
+  useEffect(() => {
+    const vis = e => e.getClientRects().length > 0 && getComputedStyle(e).visibility === 'visible';
+    const onKey = ev => {
+      if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || ev.isComposing) return;
+      const t = ev.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const app = document.querySelector('.o-app.o-main'); if (!app) return;
+      const sheets = [...app.querySelectorAll('.o-bs')].filter(vis), scope = sheets.length ? sheets[sheets.length - 1] : app;
+      let b = null;
+      if (/^[1-9]$/.test(ev.key)) b = [...scope.querySelectorAll('.o-opt:not([disabled])')].filter(vis)[+ev.key - 1];
+      else if (ev.key === 'Enter' && !(t && /^(BUTTON|A)$/.test(t.tagName))) {   // il pulsante principale: in fondo al foglio aperto, oppure nella barra in fondo alla schermata
+        const box = sheets.length ? [scope] : [...scope.querySelectorAll('.o-foot')];
+        b = box.flatMap(f => [...f.querySelectorAll('.o-btn:not([disabled])')]).filter(vis).pop();
+      }
+      if (b) { ev.preventDefault(); b.click(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const top = stack.length - 1;
   const tabScreen = tab === 'home' ? html`<${HomeScreen} nav=${nav}/>` : tab === 'allenati' ? (sub === 'test' ? html`<${TestScreen} nav=${nav}/>` : html`<${AllenatiScreen} nav=${nav}/>`)
     : tab === 'sfide' ? html`<${SfideScreen} nav=${nav}/>` : tab === 'coach' ? html`<${CoachScreen} nav=${nav}/>` : html`<${ProfiloScreen} nav=${nav}/>`;
-  const layer = (on, child, key, anim) => html`<div key=${key} class=${anim ? 'o-in' : ''} style=${{ position: 'absolute', inset: 0, visibility: on ? 'visible' : 'hidden', pointerEvents: on ? 'auto' : 'none' }} aria-hidden=${on ? undefined : 'true'}>${child}</div>`;
+  const layer = (on, child, key, anim) => html`<div key=${key} class=${'o-layer' + (anim ? ' o-in' : '')} style=${{ position: 'absolute', inset: 0, visibility: on ? 'visible' : 'hidden', pointerEvents: on ? 'auto' : 'none' }} aria-hidden=${on ? undefined : 'true'}>${child}</div>`;
   const Calc = kit.TICalculator, Chat = kit.AiChatModal;
-  return html`<${React.Fragment}><div class="o-app">
+  return html`<${React.Fragment}><div class="o-app o-main">
+    <${Rail} tab=${tab} go=${nav.tab}/>
     ${layer(top < 0, tabScreen, 'tab:' + tab + ':' + sub, false)}
     ${stack.map((e, k) => layer(k === top, SCREENS[e.name] ? SCREENS[e.name](Object.assign({ nav }, e.params)) : null, 'st' + e.id, true))}
     <${TermHost}/>

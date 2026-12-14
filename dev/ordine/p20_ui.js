@@ -98,9 +98,17 @@ function TermHost() {
     <span class="o-lab">Che cosa vuol dire</span><h2 style="font-size:26px;line-height:30px;font-weight:800;letter-spacing:-.02em">${d[0]}</h2>
     <p style="font-size:17px;line-height:25px;font-weight:500">${d[1]}</p><${Btn} cls="lg" style=${{ marginTop: 10 }} onClick=${close}>Ho capito<//></div><//>`;
 }
-// schermata "stanza": testata colorata con Rally, contenuto, barra in basso
-function Room({ color, tab, go, head, rally, children, tabs = true, headH = 160, scrollRef }) {
-  return html`<div class="o-scr" style=${{ background: color }}>
+// schermi larghi (da 600 px): le stesse schede in una colonna a sinistra, sempre visibile, anche dentro una lezione (vedi .o-rail nel CSS)
+function Rail({ tab, go }) {
+  return html`<nav class="o-rail" aria-label="Sezioni dell'app">
+    <div class="o-rail-logo"><img src="favicon.svg" alt=""/>finlearn</div>
+    ${TAB_NAMES.map(([id, name]) => html`<button key=${id} type="button" class=${'o-rtab' + (tab === id ? ' on' : '')} aria-current=${tab === id ? 'page' : undefined} onClick=${() => go(id)} style=${tab === id ? { background: ROOM[id] } : null}>
+      ${PathIco(D_TABS[id], 22, 2.2)}${name}</button>`)}
+    <p class="o-rail-keys">Con la tastiera: 1, 2, 3 per rispondere, Invio per andare avanti.</p></nav>`;
+}
+// schermata "stanza": testata colorata con Rally, contenuto, barra in basso. wide: sugli schermi larghi la colonna è più ampia (la home)
+function Room({ color, tab, go, head, rally, children, tabs = true, headH = 160, scrollRef, wide }) {
+  return html`<div class=${'o-scr' + (wide ? ' o-wide' : '')} style=${{ background: color }}>
     <div class="o-scroll" ref=${scrollRef}><div class="o-col" style="min-height:100%">
       <div class="o-top" style=${{ position: 'relative', flex: 'none', minHeight: `calc(var(--otop) + ${headH}px)` }}>
         ${rally}

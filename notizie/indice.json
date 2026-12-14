@@ -1,11 +1,29 @@
 {
  "v": 1,
- "aggiornato": "2026-12-12",
+ "aggiornato": "2026-12-14",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-14-carovita-cna",
+   "data": "2026-12-14",
+   "cat": "Prezzi",
+   "titolo": "Carovita, per la CNA servono 900 euro in più per gli stessi acquisti",
+   "nastro": "Carovita, per la CNA 900 € in più nel 2026",
+   "numero": "900 €",
+   "min": 3
+  },
+  {
+   "id": "2026-12-14-wall-street-settimana",
+   "data": "2026-12-14",
+   "cat": "Stati Uniti",
+   "titolo": "Wall Street chiude la seconda settimana di fila in calo",
+   "nastro": "Wall Street, S&P 500 −3,2% in una settimana",
+   "numero": "−3,2%",
+   "min": 3
+  },
   {
    "id": "2026-12-12-carburanti-mimit",
    "data": "2026-12-12",

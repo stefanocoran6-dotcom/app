@@ -22,7 +22,8 @@ const DIZ = path.join(HERE, 'ui_en.txt');
 const args = process.argv.slice(2);
 const IO = process.argv[1] && process.argv[1].endsWith('compila.mjs');   // false quando lo importano gli script di servizio
 
-const srcOrig = fs.readFileSync(SRC, 'utf8');
+// La mappa estesa e i casi italiani hanno un proprio ciclo editoriale.
+const srcOrig = fs.readFileSync(SRC, 'utf8').replace(/\/\* IT78 \*\/[\s\S]*?\/\* \/IT78 \*\//g, '').replace(/<!-- IT78 -->[\s\S]*?<!-- \/IT78 -->/g, '');
 
 // ---------- le parti, nell'ordine di build.sh (servono solo per dire dove sta una frase) ----------
 const PARTI = ['p00_base.js', null, 'p10_data.js', 'p20_ui.js', 'p30_learn.js', 'p35_steps.js', 'p37_news.js', 'p40_train.js', 'p44_motore.js', 'p45_serie.js', 'p47_arena.js', 'p50_more.js', 'p55_live.js', 'p60_start.js', 'p90_app.js'];

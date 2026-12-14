@@ -37,6 +37,7 @@ function erroriDaRifare() {
   return out.sort((x, y) => y.t - x.t).map(x => x.q);
 }
 function AllenatiScreen({ nav }) {
+  /* IT78 */if (LANG === 'it') return html`<${Allenati80} nav=${nav}/>`;/* /IT78 */
   useS2(); useTick();
   const album = K.albumLoad();
   const due = dueLessons(), have = Object.keys(album).length, streak = streakDays();
@@ -117,20 +118,20 @@ function TestScreen({ nav }) {
   <//>`;
 }
 
-function TestIntro({ nav, kind, course, section }) {
+function TestIntro({ nav, kind, course, section /* IT78 */, prepared80 /* /IT78 */ }) {
   const c = courseById(course) || currentCourse();
   const sec = section ? c.units.flatMap(u => u.sections).find(s => s.id === section) : null;
-  const t = useMemo(() => buildTest(kind, c, sec), [kind, course, section]);
+  const t = useMemo(() => /* IT78 */prepared80 || /* /IT78 */buildTest(kind, c, sec), [kind, course, section /* IT78 */, prepared80 /* /IT78 */]);
   const needPro = kind === 'mock' && !K.isPro;
   const start = () => { if (needPro) return nav.go('pro', { why: 'test' }); nav.replace('testRun', { test: t }); };
   const info = [[EyeOff, 'Niente aiuti: le spiegazioni arrivano alla fine.'], [Flag, 'Puoi segnare una domanda e tornarci dopo.'], [Calculator, 'La calcolatrice resta a portata di mano.']];
   return html`<${Flow} top=${html`<${TopBar} onClose=${nav.back} title=""/>`}
     foot=${html`<p class="o-s" style="text-align:center;margin-bottom:10px;font-size:14px;font-weight:700">${needPro ? 'La simulazione completa è nel piano Pro.' : 'Il tempo parte subito.'}</p><${Btn} cls="lg" bg=${needPro ? GIALLO : MENTA} disabled=${!t.qs.length} onClick=${start}>${needPro ? 'Scopri Pro' : 'Inizia'}<//>`}>
-    <div class="o-pad" style="position:relative;padding-top:22px;padding-bottom:20px">
+    <div class="o-pad intro80" style="position:relative;padding-top:22px;padding-bottom:20px">
       <${Rally} pose="allena2" w=${196} alt="" style="position:absolute;right:-12px;top:-14px"/>
-      <div class="o-col" style="gap:6px;position:relative;min-height:150px;max-width:205px"><span class="o-lab">${c.name}</span><h1 class="o-big" style="overflow-wrap:anywhere">${t.title}</h1></div>
+      <div class="o-col" style="gap:6px;position:relative;min-height:150px;max-width:205px"><span class="o-lab">${/* IT78 */t.label80 || /* /IT78 */c.name}</span><h1 class="o-big" style="overflow-wrap:anywhere">${t.title}</h1></div>
       <div class="o-card s" style="position:relative;padding:6px 18px;margin-top:14px">
-        ${[['Domande', t.qs.length], ['Tempo', fmtDur(Math.round(t.secs / 60))], ['Per passare', `${t.pass} giuste`]].map(([a, b], k) => html`<div key=${a} class="o-rowf" style=${{ height: 48, justifyContent: 'space-between', gap: 12, borderBottom: k < 2 ? `2px solid ${SEP}` : 0 }}><span style="font-size:15px;font-weight:600">${a}</span><span style="font-size:18px;font-weight:800">${b}</span></div>`)}
+        ${[['Domande', t.qs.length], ['Tempo', /* IT78 */t.label80 ? fmtClock(t.secs) : /* /IT78 */fmtDur(Math.round(t.secs / 60))], ['Per passare', /* IT78 */t.pass===1?'1 giusta': /* /IT78 */`${t.pass} giuste`]].map(([a, b], k) => html`<div key=${a} class="o-rowf" style=${{ height: 48, justifyContent: 'space-between', gap: 12, borderBottom: k < 2 ? `2px solid ${SEP}` : 0 }}><span style="font-size:15px;font-weight:600">${a}</span><span style="font-size:18px;font-weight:800">${b}</span></div>`)}
       </div>
       <div class="o-col" style="gap:14px;margin-top:20px">${info.map(([I, tx]) => html`<div key=${tx} class="o-rowf" style="gap:14px"><span class="o-ibox" style="width:36px;height:36px;border-radius:11px">${Ico(I, 18, 2.4)}</span><span class="o-t" style="font-size:15px;font-weight:600">${tx}</span></div>`)}</div>
       ${kind === 'unit' && html`<div class="o-rowf" style="gap:12px;padding:12px 14px;margin-top:20px;background:${T_GIALLO};border-radius:16px"><span style="width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;background:${GIALLO};border:2px solid ${INK};border-radius:10px">${PathIco(D_STAR, 18, 2, INK, INK)}</span><span class="o-t" style="font-size:15px">${c.chapters ? 'Se passi, le figurine del capitolo diventano dorate e restano vive più a lungo.' : 'Se passi, le figurine dell\'unità diventano dorate e restano vive più a lungo.'}</span></div>`}
@@ -190,8 +191,8 @@ function TestDone({ nav, test, res, result }) {
           <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true" style="position:absolute;left:0;top:0"><circle cx="42" cy="42" r="38" fill="#fff" stroke=${INK} stroke-width="2.5"/><circle cx="42" cy="42" r="30" fill="none" stroke=${T_MENTA} stroke-width="9"/>
             ${pct > 0 && html`<circle cx="42" cy="42" r="30" fill="none" stroke=${r.passed ? MENTA : ROSA} stroke-width="9" stroke-dasharray=${`${(188.5 * pct / 100).toFixed(1)} 188.5`} transform="rotate(-90 42 42)"/>`}<circle cx="42" cy="42" r="24.5" fill="none" stroke=${INK} stroke-width="2"/></svg>
           <span style="position:relative">${pct}%</span></span>
-        <div class="o-grow o-col" style="gap:2px"><span class="o-s" style="overflow-wrap:anywhere">${t.section ? t.section.name : t.course.name}</span><span style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.02em">${r.ok} su ${r.n}</span>
-          <span class="o-s">${r.passed ? `Ne bastavano ${t.pass}.` : `Ne servono ${t.pass}.`} Tempo: ${fmtSpan(r.secs)}.</span></div></div>
+        <div class="o-grow o-col" style="gap:2px"><span class="o-s" style="overflow-wrap:anywhere">${/* IT78 */t.label80 || /* /IT78 */(t.section ? t.section.name : t.course.name)}</span><span style="font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.02em">${r.ok} su ${r.n}</span>
+          <span class="o-s">${/* IT78 */t.pass===1?'Ne basta una.': /* /IT78 */r.passed ? `Ne bastavano ${t.pass}.` : `Ne servono ${t.pass}.`} Tempo: ${fmtSpan(r.secs)}.</span></div></div>
       ${wrong.length > 0 && html`<${Btn} bg="#fff" onClick=${() => nav.go('testRev', { test: t, res, wrong })}>${wrong.length === 1 ? 'Rivedi l\'errore' : `Rivedi i ${wrong.length} errori`}<//>`}
     </div></div>
     <div style="height:24px;flex:none"></div>
@@ -202,6 +203,7 @@ function TestDone({ nav, test, res, result }) {
             <span class="o-grow o-t" style="font-size:15px;overflow-wrap:anywhere">${q.lesson.title}</span></div>`)
         : r.per.map((p, k) => html`<div key=${k} class="o-col" style="gap:6px;margin-bottom:16px"><div class="o-rowf" style="justify-content:space-between;gap:12px"><span class="o-t" style="font-size:15px;overflow-wrap:anywhere">${p.name}</span><span style="flex:none;font-size:15px;font-weight:800">${p.ok} su ${p.n}</span></div>
             <${Bar} pct=${p.ok / p.n * 100} bg=${p.ok / p.n >= 0.7 ? MENTA : p.ok / p.n >= 0.5 ? GIALLO : ROSA} h=${12}/></div>`)}
+      <!-- IT78 --><${RecuperaProva80} nav=${nav} test=${t} res=${res}/><!-- /IT78 -->
       <button type="button" class="o-rowf" onClick=${() => nav.go('deboli')} style="gap:12px;width:100%;padding:12px 16px;margin-top:14px;background:${T_GIALLO};border-radius:16px">
         <span class="o-grow o-col" style="gap:1px"><span class="o-t">Allenati sui punti deboli</span><span class="o-s" style="color:${INK}">Rally parte dagli argomenti dove sbagli di più</span></span>${!K.isPro && html`<span class="o-tag">Pro</span>`}${PathIco(D_NEXT, 22, 2.6)}</button>
       <div style="padding:20px 0 max(26px,calc(env(safe-area-inset-bottom) + 10px))"><${Btn} cls="lg" bg=${MENTA} onClick=${nav.back}>Continua<//></div>
@@ -243,8 +245,8 @@ function buildPractice(mode, sectionId) {
   if (mode === 'ravviva') return dueLessons().slice(0, 12).map(l => { const qs = lessonQuestions(l); return qs.length ? { q: qs[0], l } : { l, recap: true }; });
   if (mode === 'weak') { const sec = all.map(l => l.section).find(s => s.id === sectionId); const st = K.qStatsLoad(); const qs = allQuestions(sec ? sec.lessons : []);
     return sh(qs).sort((a, b) => ((st[a.key] && st[a.key].last === 0) ? 0 : 1) - ((st[b.key] && st[b.key].last === 0) ? 0 : 1)).slice(0, 8).map(q => ({ q, l: q.lesson })); }
-  const started = startedCourses(); const pool = (started.length ? started : misCourses()).flatMap(misLessons);   // solo le lezioni del proprio percorso
-  const done = pool.filter(l => isHad(l.key)); const src = allQuestions(done).length >= 5 ? done : pool;
+  const started = startedCourses(); const pool = /* IT78 */LANG==='it' ? stato79(attiva79()).lessons : /* /IT78 */(started.length ? started : misCourses()).flatMap(misLessons);   // solo le lezioni del proprio percorso
+  const done = pool.filter(l => isHad(l.key)); const src = /* IT78 */LANG==='it' ? pool.filter(l=>isDone(l.key)) : /* /IT78 */allQuestions(done).length >= 5 ? done : pool;
   return sh(allQuestions(src)).slice(0, 10).map(q => ({ q, l: q.lesson }));
 }
 // 'serie' è il gioco delle domande generate (p45_serie.js): passa da qui per non aggiungere una schermata nuova all'elenco dell'app

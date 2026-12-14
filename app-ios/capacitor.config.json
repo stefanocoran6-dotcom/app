@@ -1,9 +1,9 @@
 {
   "appId": "app.finlearn.ios",
-  "appName": "FinLearn",
+  "appName": "Centcraft",
   "webDir": "www",
   "ios": {
     "contentInset": "never",
-    "backgroundColor": "#F4F6FA"
+    "backgroundColor": "#85E2BC"
   }
 }
