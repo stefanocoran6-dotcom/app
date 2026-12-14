@@ -32,23 +32,17 @@
   async function tocca(t, sel) { var e = await aspetta(function () { return trova(t, sel); }, 20000, '«' + t + '»'); e.scrollIntoView({ block: 'center' }); await dormi(250); e.click(); await dormi(700); }
   var foto = function (n) { return dormi(900).then(function () { return manda('foto', { nome: n }); }); };
 
+  // L'animazione dura soltanto quanto il caricamento. Misurala prima di
+  // avviare i moduli, senza attendere la connessione al regista.
+  const word = document.querySelector('#boot[data-mode="reading"] .word82');
+  const box = word && word.getBoundingClientRect();
+  const centro = box && {dx:Math.abs((box.left+box.right-innerWidth)/2), left:box.left, right:innerWidth-box.right, width:box.width};
   async function copione() {
     try { await manda('inizio', { ua: navigator.userAgent }); } catch (e) { return; }   // nessun regista: non è una prova
     try {
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const centro = await aspetta(function () {
-          const word = document.querySelector('.word82');
-          if (!word || +word.getAttribute('opacity') < .99) return;
-          const path = Array.from(word.children);
-          if (!path.length || path.some(el => el.hasAttribute('opacity') && +el.getAttribute('opacity') < .99)) return;
-          const r = word.getBoundingClientRect();
-          if (r.width < 100) return;
-          return {dx: Math.abs((r.left+r.right-innerWidth)/2), left:r.left, right:innerWidth-r.right};
-        }, 30000, 'logo Centcraft durante la sigla');
-        await manda('foto', {nome:'0-sigla'});
-        await controlla(centro.left>0 && centro.right>0 && centro.dx < 2, 'logo intero e centrato ' + JSON.stringify(centro));
-      }
+      await controlla(centro && centro.left>0 && centro.right>0 && centro.dx<2 && centro.width>100, 'logo intero e centrato ' + JSON.stringify(centro));
       await aspetta(function () { return trova('Da zero'); }, 30000, 'la prima schermata');
+      await controlla(!document.getElementById('boot'), 'animazione terminata al benvenuto');
       var sonda = document.createElement('div'); sonda.style.cssText = 'position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';
       document.body.appendChild(sonda); var ins = getComputedStyle(sonda); var margini = ins.paddingTop + ' / ' + ins.paddingBottom; sonda.remove();
       var f = null; try { f = new File(['{}'], 'x.json', { type: 'application/json' }); } catch (e) { /* niente */ }

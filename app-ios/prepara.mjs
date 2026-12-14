@@ -48,7 +48,7 @@ function cambia(file, pezzi) {
 }
 cambia('index.html', [
   ['  <link rel="manifest" href="manifest.webmanifest" />\n', ''],
-  ['<script src="https://cdn.tailwindcss.com"></script>', '<link rel="stylesheet" href="vendor/tailwind.css" />'],
+  ['<script defer src="https://cdn.tailwindcss.com"></script>', '<link rel="stylesheet" href="vendor/tailwind.css" />'],
   // Percorsi relativi espliciti, anche su WKWebView senza import map.
   [/  <!-- Moduli ES:[^\n]*\n\s*<script type="importmap">[\s\S]*?<\/script>/, ''],
   ['<style>', `<style>

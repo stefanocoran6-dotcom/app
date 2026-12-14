@@ -1,0 +1,43 @@
+    /* La scena resta centrata anche con barre di Safari e display orizzontale. */
+    #root:not(:empty) + #boot { display:none }
+    #boot[data-mode="reading"] {
+      background: radial-gradient(ellipse closest-side, #eeffbf99, transparent),
+                  linear-gradient(#9aebcc, #71ddb3);
+      overflow:hidden;
+    }
+    #boot .lettura82 { display:block; width:100%; max-width:500px; height:100%; min-height:0 }
+    #boot[lang="it"] .en82, #boot[lang="en"] .it82 { display:none }
+    #boot button {
+      position:absolute; bottom:max(12px,env(safe-area-inset-bottom)); border:0;
+      border-radius:24px; background:#fff; color:#191b28; font:700 15px system-ui;
+      padding:12px 24px; cursor:pointer; visibility:hidden;
+      animation:riprova82 0s 12s forwards;
+    }
+    @keyframes riprova82 { to { visibility:visible } }
+    @media (prefers-reduced-motion: reduce) { #boot .pagina82 { display:none } }
+    @media (prefers-reduced-motion: no-preference) {
+      #boot .cc81-head { transform-origin:80px 74px; animation:legge82 2.8s ease-in-out infinite }
+      #boot .cc81-look { animation:sguardo82 2.8s ease-in-out infinite }
+      #boot .lampada82 { animation:idea82 2.8s ease-in-out infinite }
+      #boot .luce82, #boot .raggi82 { animation:brilla82 2.8s ease-in-out infinite }
+      #boot .scintilla82 { animation:stella82 1.4s ease-in-out infinite alternate }
+    }
+    @keyframes legge82 {
+      0%,100% { transform:rotate(-4deg) }
+      24% { transform:rotate(5deg) translateY(1px) }
+      48% { transform:rotate(-2deg) translateY(-1px) }
+      65%,74% { transform:rotate(-3deg) translateY(-3px) }
+    }
+    @keyframes sguardo82 {
+      0%,100% { transform:translate(-3px,3px) }
+      24% { transform:translate(3.5px,3px) }
+      46% { transform:translate(-2px,2px) }
+      59%,76% { transform:translate(0,-3.6px) }
+    }
+    @keyframes idea82 {
+      0%,45%,100% { transform:translate(196.5px,164px) rotate(-5deg) scale(.92) }
+      62% { transform:translate(196.5px,151px) rotate(5deg) scale(1.09) }
+      76% { transform:translate(196.5px,156px) rotate(0) scale(1) }
+    }
+    @keyframes brilla82 { 0%,38%,100% { opacity:.28 } 60%,78% { opacity:1 } }
+    @keyframes stella82 { from { transform:scale(.7) } to { transform:scale(1.18) } }

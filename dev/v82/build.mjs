@@ -1,3 +1,4 @@
+import {avvioApp,avvioHtml} from './avvio.mjs';
 import {centerSplash} from './splash.mjs';
 // La 82 usa il programma e i motori di gioco della 81. Le versioni storiche
 // sono generate dallo stesso albero prima di sostituire i file della radice.
@@ -38,11 +39,6 @@ function coach(s){
  '  <//>',s.slice(h,end),'  `;','}','',''].join('\n');
 }
 function screens(s,it){
- // Il link di anteprima mostra il primo avvio anche a chi ha già usato l'app.
- s=swap(s,"const quick=!full && !new URLSearchParams(location.search).has('sigla')",
-   "const intro=new URLSearchParams(location.search).get('sigla');\n   const quick=!full && intro===null");
- s=swap(s,'     onComplete();\n   });',
-   "     onComplete();\n   }, !full && !quick && (intro===null || intro==='iniziale'));");
  s=range(s,'.cc-word{','.skip81{z-index:',()=>'');
  s=swap(s,'./storage81.js','./storage82.js');
  s=swap(s,'`;\nfunction ordInjectCss()',src('theme.css')+'\n`;\nfunction ordInjectCss()');
@@ -100,19 +96,19 @@ export function build82(site){
  const extra=['menta.svg','lilla.svg','coppa.svg','stelle.svg'];
  for(const f of [...extra,'storage82.js'])put(f,src(f));
  for(const f of ['sigla.mp3','moneta.svg','favicon.svg','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'])cpSync(join(base,f),join(site,f));
- const sound=readFileSync(new URL('./moneta.mp3',import.meta.url)).toString('base64');
- put('sigla.js',centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range,src('primo-avvio.js'),sound));
- put('index.html',swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'"));
+ put('sigla.js',centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range));
+ const page=swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'");
  const manifest=JSON.parse(read('v81/manifest.webmanifest'));
  delete manifest.orientation;
  put('manifest.webmanifest',JSON.stringify(manifest,null,2));
  let application=swap(swap(read('v81/app.js'),'./storage81.js','./storage82.js'),"const FL_VERSION = '81';","const FL_VERSION = '82';");
  application=swap(application,"const back = lesson ?", "const back = q.where==='News'?L('Torna alla notizia','Back to article'):q.where==='Allenati'?L('Torna all’esercizio','Back to practice'):lesson ?");
  application=swap(application,"lesson ? L('Lezione in pausa", "q.where==='News'||q.where==='Allenati'?back:lesson ? L('Lezione in pausa");
- put('app.js',application);
+ put('index.html',avvioHtml(page,application,src,swap));
+ put('app.js',avvioApp(application,swap));
  for(const f of ['ordine.js','ordine_en.js'])put(f,screens(read('v81/'+f),f==='ordine.js'));
  let sw=read('v81/sw.js').replaceAll('centcraft-81-','centcraft-82-').replaceAll('./storage81.js','./storage82.js').replaceAll('caches.match(','localMatch(');
- sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-d';");
+ sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-e';");
  sw=swap(sw,'const SHELL = [','const localMatch=q=>caches.open(CACHE).then(c=>c.match(q));\nconst SHELL = ['+extra.map(f=>JSON.stringify('./'+f)).join(',')+',');
  sw=swap(sw,'const u = new URL(e.request.url);',"const u = new URL(e.request.url);\n  if(u.origin===self.location.origin && /^\\/v(?:80|81)\\//.test(u.pathname))return;");
  put('sw.js',sw);
