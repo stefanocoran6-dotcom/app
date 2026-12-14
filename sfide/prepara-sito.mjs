@@ -5,6 +5,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFile
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { build81 } from '../dev/v81/build.mjs';
+
 const QUI = dirname(fileURLToPath(import.meta.url)), APP = join(QUI, '..'), SITO = join(QUI, 'sito');
 // l'elenco è chiuso: un file nuovo dell'app va aggiunto qui, altrimenti non viene pubblicato (e questo script si ferma se manca uno di questi)
 const FILE = ['index.html', 'app.js', 'ordine.js', 'ordine_en.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'notizie.json'];
@@ -27,11 +29,12 @@ if (mancano.length) { console.error('prepara-sito: mancano ' + mancano.join(', '
 rmSync(SITO, { recursive: true, force: true }); mkdirSync(SITO, { recursive: true });
 for (const f of FILE) cpSync(join(APP, f), join(SITO, f));
 for (const c of CARTELLE) cpSync(join(APP, c), join(SITO, c), { recursive: true });
+build81(SITO);
 writeFileSync(join(SITO, '_headers'), INTESTAZIONI);
 
 // controllo: dentro non devono esserci file che non sono dell'app (sorgenti, appunti, chiavi) e nessun file enorme
 const tutti = []; const giro = d => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) giro(p); else tutti.push(p); } }; giro(SITO);
-const strani = tutti.filter(p => !/\.(html|js|json|webmanifest|svg|png|webp|jpg)$/.test(p) && !p.endsWith('_headers'));
+const strani = tutti.filter(p => !/\.(html|js|json|webmanifest|svg|png|webp|jpg)$/.test(p) && p !== join(SITO, 'v81', 'sigla.mp3') && !p.endsWith('_headers'));
 const grossi = tutti.filter(p => statSync(p).size > 20 * 1024 * 1024);
 if (strani.length || grossi.length) { console.error('prepara-sito: file inattesi: ' + strani.concat(grossi).join(', ')); process.exit(1); }
 const peso = tutti.reduce((s, p) => s + statSync(p).size, 0);
