@@ -84,11 +84,31 @@ function run(){
  }
  assert.equal(numerici,98);assert.equal(stime,29);
  const quiz=lezioni.flatMap(lessonQuestions);
- assert.equal(quiz.filter(metodoQuiz82).length,94);
+ assert.equal(quiz.filter(metodoQuiz82).length,93);
  assert.ok(Object.keys(regoleScelta82).every(key=>quiz.some(q=>q.key===key)));
  const composto=lessonByKey('basi-1-3'),num=lessonSteps(composto).find(st=>st.k==='num');
  assert.equal(metodoNum82(composto,num)[1],'2.000 × (1 + 0,10)²');
  assert.equal(num.ans,2420);
+ const [trasferisci,treAnni]=lessonQuestions(composto);
+ assert.equal(metodoQuiz82(trasferisci),null);
+ assert.equal(trasferisci.options[trasferisci.ans],'La stessa cifra');
+ assert.equal(metodoQuiz82(treAnni)[3].n,3);
+ assert.doesNotMatch(lessonSteps(composto).filter(s=>s.k==='page').map(s=>s.text).join(' '),/2\.420|1\.102,50/);
+ for(const l of lezioni)for(const step of lessonSteps(l).filter(s=>s.k==='num')){
+   const tip=indizioConto82(l,step,0);
+   assert.ok(tip?.length>20,l.key);
+ }
+ assert.match(indizioConto82(composto,num,2400),/secondo anno/);
+ assert.doesNotMatch(indizioConto82(composto,num,2400),/2\.?420|2\.?200/);
+ for(const [id,atteso] of [['quota',24],['matrice',75],['franchigia',580],['binomiale',25]]){
+   const l=lessonByKey('pratica-'+id),ex=lessonSteps(l).find(s=>s.k==='num');
+   assert.equal(ex.ans,atteso,id);
+   assert.doesNotMatch(indizioConto82(l,ex,0),new RegExp('\\b'+atteso+'\\b'));
+ }
+ for(const id of ['commissioni','matrice','effettivo','atteso']){
+   const l=lessonByKey('pratica-'+id);
+   assert.doesNotMatch(l.title,/\d/,id);
+ }
  const modelli=lezioni.map(teoriaLezione82).filter(t=>t[2]).map(t=>modelliTeoria82.get(t));
  assert.equal(modelli.length,126);
  for(const m of modelli)assert.ok(m?.regola&&m.esempio&&m.esempio.includes('='));
@@ -120,7 +140,7 @@ function run(){
      if(id==='composto')assert.equal(m[3].C,g.p.C);
    }
  }
- console.log('OK · Formule su 98 esercizi numerici, 29 stime e 94 quiz. Verificate le varianti di Allenati e delle partite.');
+ console.log('OK · Formule su 98 esercizi numerici, 29 stime e 93 quiz quantitativi. Verificate le varianti di Allenati e delle partite.');
  const pack=base.flatMap(x=>unitLessons(x.u).filter(l=>l.caso82));
  assert.equal(pack.length,52);
  assert.equal(base.flatMap(x=>unitLessons(x.u)).length,138);

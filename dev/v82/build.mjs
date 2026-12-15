@@ -116,7 +116,7 @@ export function build82(site){
  put('ordine_en.js',en);
  put('ordine_fr.js',french(en));
  let sw=read('v81/sw.js').replaceAll('centcraft-81-','centcraft-82-').replaceAll('./storage81.js','./storage82.js').replaceAll('caches.match(','localMatch(');
- sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-formule-intere1';");
+ sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-tentativo1';");
  sw=swap(sw,'const SHELL = [','const localMatch=q=>caches.open(CACHE).then(c=>c.match(q));\nconst SHELL = ["./ordine_fr.js",'+extra.map(f=>JSON.stringify('./'+f)).join(',')+',');
  sw=swap(sw,'const u = new URL(e.request.url);',"const u = new URL(e.request.url);\n  if(u.origin===self.location.origin && /^\\/v(?:80|81)\\//.test(u.pathname))return;");
  put('sw.js',sw);

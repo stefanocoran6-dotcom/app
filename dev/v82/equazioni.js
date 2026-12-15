@@ -32,7 +32,7 @@ for(const [schede,regola,esempio,legenda] of [
   [[ideeBase82["13-4"]], tex82`L=P-M+S`, tex82`L=100.000-80.000+6.000=26.000\,\text{€}`, "L è la liquidità necessaria. Al prezzo P togli il mutuo M e aggiungi le spese S."],
   [[ideeBase82["13-5"]], tex82`T=R\times n`, tex82`T=500\times 60=30.000\,\text{€}\\T=400\times 80=32.000\,\text{€}`, "T è il totale da versare, R la rata costante e n il numero di pagamenti rimasti."],
   [[ideeBase82["8-1"]], tex82`P=\frac{n\times d}{N}`, tex82`P=\frac{4\times 1.500}{200}=30\,\text{€}`, "P è il premio puro per assicurato. n è il numero atteso di danni, d il danno medio, N gli assicurati."],
-  [[ideeBase82["8-2"]], tex82`R=\min(M,\max(0,D-F))`, tex82`R=\min(600,\max(0{,}900-200))=600\,\text{€}`, "Dal danno D togli la franchigia F. Il rimborso R ha un minimo di zero e un tetto pari al massimale M."],
+  [[ideeBase82["8-2"]], tex82`R=\min(M,\max(0,D-F))`, tex82`R=\min(600,\max(0,\,900-200))=600\,\text{€}`, "Dal danno D togli la franchigia F. Il rimborso R ha un minimo di zero e un tetto pari al massimale M."],
   [[ideeBase82["8-3"]], tex82`L=p\times D`, tex82`L=0{,}01\times 10.000=100\,\text{€}`, "L è la perdita media, p la probabilità di subire il danno D. Nell’altro caso la perdita è zero."],
   [[ideeBase82["8-4"]], tex82`P=C\times i`, tex82`P=10.000\times 0{,}03=300\,\text{€}`, "P è il pagamento promesso per periodo, C la somma raccolta e i il tasso per quel periodo."],
   [[ideeBase82["9-1"]], tex82`M=\sum_{t=1}^{n}V_t(1+i)^{n-t}`, tex82`M=50(1+0{,}04)^1+50(1+0{,}04)^0=102\,\text{€}`, "M è il saldo dopo n anni. Σ somma i versamenti V fatti a fine anno t, ciascuno al tasso i per gli anni che restano."],
@@ -59,8 +59,8 @@ for(const [schede,regola,esempio,legenda] of [
   [[ideeCasi82["prenotazione"]], tex82`D=S-B-P`, tex82`D=800-200-40=560\,\text{€}`, "Dal saldo iniziale S togli i blocchi attivi B e i pagamenti P per sapere quanto hai disponibile D."],
   [[ideeCasi82["rate"]], tex82`E=A+n(R+c)-P`, tex82`E=10+5(40+2)-200=20\,\text{€}`, "L’extra E è la differenza tra i due prezzi. A è l’apertura, n il numero di rate da R euro, c la commissione su ciascuna e P il prezzo subito."],
   [[ideeCasi82["casa"]], tex82`L=C+D+S`, tex82`L=500+1.000+0=1.500\,\text{€}`, "La liquidità L comprende canone C, deposito D e altre spese iniziali S. Qui non ci sono altre spese."],
-  [[ideeCasi82["franchigia"]], tex82`R=\max(0,D-F)`, tex82`R=\max(0{,}80-100)=0\,\text{€}\\R=\max(0{,}450-100)=350\,\text{€}`, "R è il rimborso. Se dal danno D togli la franchigia F e ottieni un numero negativo, scegli zero."],
-  [[ideeCasi82["quota"], ideeRipasso82["2-4"]], tex82`V=\frac{A-D}{N}`, tex82`V=\frac{22.000-2.000}{1.000}=20\,\text{€}`, "A sono le attività e D i debiti. Dividi la differenza tra le N quote per trovare il valore V di ciascuna."],
+  [[ideeCasi82["franchigia"]], tex82`R=\max(0,D-F)`, tex82`R=\max(0,\,80-100)=0\,\text{€}\\R=\max(0,\,450-100)=350\,\text{€}`, "R è il rimborso. Se dal danno D togli la franchigia F e ottieni un numero negativo, scegli zero."],
+  [[ideeCasi82["quota"], ideeRipasso82["2-4"]], tex82`V=\frac{A-D}{N}`, tex82`V=\frac{17.000-2.000}{1.000}=15\,\text{€}`, "A sono le attività e D i debiti. Dividi la differenza tra le N quote per trovare il valore V di ciascuna."],
   [[ideeCasi82["commissioni"]], tex82`c=\frac{C}{V}`, tex82`c=\frac{3}{100}=3\%\\c=\frac{3}{300}=1\%`, "C è la commissione in euro e V il valore dell’ordine. Il rapporto c indica quanto pesa il costo."],
   [[ideeCasi82["ribilancia"]], tex82`V=T\times w`, tex82`V=500\times 0{,}40=200\,\text{€}`, "V è il valore desiderato, T il totale aggiornato e w il peso scelto."],
   [[ideeCasi82["ancora"], ideeRipasso82["3-3"]], tex82`r=\frac{T-P}{P}`, tex82`r=\frac{60-40}{40}=50\%`, "r indica il recupero richiesto. Confronta la distanza dal traguardo T con il prezzo attuale P."],
@@ -76,16 +76,16 @@ for(const [schede,regola,esempio,legenda] of [
   [[ideeCasi82["flussi"]], tex82`G=S_f-S_0-V+P`, tex82`G=415-300-100+0=15\,\text{€}`, "Dal saldo finale togli il saldo iniziale e i versamenti V. Riaggiungi i prelievi P per trovare il guadagno G."],
   [[ideeCasi82["mediana"], ideeStudio82["Nu1-4"]], tex82`k=\frac{n+1}{2}`, tex82`k=\frac{3+1}{2}=2`, "Con n dati in numero dispari, k indica la posizione centrale nella lista ordinata. La mediana è il valore in quella posizione."],
   [[ideeCasi82["dispersione"]], tex82`\sigma=\sqrt{\frac{\sum_j(x_j-\mu)^2}{N}}`, tex82`\sigma=\sqrt{\frac{(8-10)^2+(12-10)^2}{2}}=2\ \text{min}`, "Per N valori equiprobabili, somma con Σ i quadrati delle distanze dalla media μ. La radice riporta la deviazione standard σ all’unità di partenza."],
-  [[ideeCasi82["correlazione"]], tex82`\rho=\frac{\operatorname{Cov}(A,B)}{\sigma_A\sigma_B}`, tex82`\rho=\frac{6}{3\times 4}=0{,}5`, "La covarianza misura il movimento comune. Le due deviazioni standard σ misurano la dispersione delle serie e devono essere positive."],
+  [[ideeCasi82["correlazione"]], tex82`\rho=\frac{\operatorname{Cov}(A,B)}{\sigma_A\sigma_B}`, tex82`\rho=\frac{3}{3\times 4}=0{,}25`, "La covarianza misura il movimento comune. Le due deviazioni standard σ misurano la dispersione delle serie e devono essere positive."],
   [[ideeCasi82["coppia"], ideeRipasso82["3-2"]], tex82`r=w_A r_A+w_B r_B`, tex82`r=0{,}60\times 5\%+0{,}40\times (-5\%)=1\%`, "w indica il peso iniziale di ciascuna parte, r il rendimento. Il pedice identifica la parte A o B."],
   [[ideeCasi82["atteso"]], tex82`E(X)=\sum_j p_j x_j`, tex82`E(X)=0{,}25\times 20+0{,}75\times 0=5\,\text{€}`, "E(X) è il premio medio atteso. Σ somma i premi x moltiplicati per le rispettive probabilità p."],
-  [[ideeCasi82["bayes"], ideeStudio82["Nu1-6"]], tex82`P(V\mid S)=\frac{N_V}{N_S}`, tex82`P(V\mid S)=\frac{6}{15}=40\%`, "Tra le segnalazioni S conta quelle vere V. Dividi il loro numero per il totale delle segnalazioni."],
-  [[ideeCasi82["binomiale"], ideeStudio82["Nu1-7"]], tex82`p=\frac{F}{2^n}`, tex82`p=\frac{4}{2^4}=25\%`, "F conta le sequenze favorevoli. Con n prove indipendenti e due esiti equiprobabili, le sequenze possibili sono due elevato a n."],
-  [[ideeCasi82["coda"]], tex82`z=\frac{x-\mu}{\sigma}`, tex82`z=\frac{16-10}{2}=3`, "x è il dato, μ la media e σ la deviazione standard. z conta quante deviazioni separano il dato dalla media."],
-  [[ideeCasi82["campione"], ideeStudio82["Nu1-8"]], tex82`\mathrm{SE}=\frac{\sigma}{\sqrt{n}}`, tex82`\mathrm{SE}=\frac{12}{\sqrt{9}}=4\\\mathrm{SE}=\frac{12}{\sqrt{36}}=2`, "SE è l’errore standard della media. σ indica la deviazione standard della popolazione e n le osservazioni indipendenti."],
+  [[ideeCasi82["bayes"], ideeStudio82["Nu1-6"]], tex82`P(V\mid S)=\frac{N_V}{N_S}`, tex82`P(V\mid S)=\frac{7}{20}=35\%`, "Tra le segnalazioni S conta quelle vere V. Dividi il loro numero per il totale delle segnalazioni."],
+  [[ideeCasi82["binomiale"], ideeStudio82["Nu1-7"]], tex82`p=\frac{F}{2^n}`, tex82`p=\frac{5}{2^5}=15{,}625\%`, "F conta le sequenze favorevoli. Con n prove indipendenti e due esiti equiprobabili, le sequenze possibili sono due elevato a n."],
+  [[ideeCasi82["coda"]], tex82`z=\frac{x-\mu}{\sigma}`, tex82`z=\frac{13-10}{2}=1{,}5`, "x è il dato, μ la media e σ la deviazione standard. z conta quante deviazioni separano il dato dalla media."],
+  [[ideeCasi82["campione"], ideeStudio82["Nu1-8"]], tex82`\mathrm{SE}=\frac{\sigma}{\sqrt{n}}`, tex82`\mathrm{SE}=\frac{18}{\sqrt{9}}=6\,\text{€}`, "SE è l’errore standard della media. σ indica la deviazione standard della popolazione e n le osservazioni indipendenti."],
   [[ideeCasi82["intervallo"]], tex82`\mathrm{IC}=[m-e,\,m+e]`, tex82`\mathrm{IC}=[80-6,\,80+6]=[74,\,86]`, "L’intervallo IC è centrato sulla stima m e si estende del margine e in entrambe le direzioni."],
   [[ideeCasi82["test"]], tex82`p=\frac{F}{N}`, tex82`p=\frac{1}{2^3}=12{,}5\%`, "F conta gli esiti almeno altrettanto estremi nella direzione scelta. N è il numero di esiti equiprobabili."],
-  [[ideeCasi82["potenza"]], tex82`T=\frac{V}{N}`, tex82`T=\frac{32}{40}=80\%`, "T è il tasso di rilevamento osservato. V sono le anomalie individuate e N tutte le anomalie reali."],
+  [[ideeCasi82["potenza"]], tex82`T=\frac{V}{N}`, tex82`T=\frac{30}{40}=75\%`, "T è il tasso di rilevamento osservato. V sono le anomalie individuate e N tutte le anomalie reali."],
   [[ideeCasi82["retta"], ideeStudio82["Nu1-10"]], tex82`\hat y=a+b\times x`, tex82`\hat y=5+2\times 4=13\,\text{€}`, "Il cappello su y indica una previsione. a è il costo di partenza, b quello per unità e x il numero di unità."],
   [[ideeCasi82["rquadro"]], tex82`R^2=1-\frac{S_{\text{modello}}}{S_{\text{media}}}`, tex82`R^2=1-\frac{80}{200}=60\%`, "Le due S sommano gli errori al quadrato del modello e della previsione che usa sempre la media."],
   [[ideeCasi82["multipla"]], tex82`\hat y=a+b_1 x_1+b_2 x_2`, tex82`\hat y=1+2\times 4+3\times (-1)=6`, "a è la base. Ciascun coefficiente b moltiplica il dato x con lo stesso indice. Il cappello segnala una previsione."],
@@ -581,7 +581,7 @@ const speciali82=new Map([
  [stime82['4-3'][1],tex82`R(i)=\frac{150.000i}{1-(1+i)^{-300}}\\\Delta R=R(0{,}05/12)-R(0{,}03/12)`],
  [stime82['13-2'][1],tex82`\frac{3.000}{3}\times\frac{1-(1+0{,}035/12)^{-300}}{0{,}035/12}`],
  [stime82['9-1'][1],tex82`i=(1+0{,}05)^{1/12}-1\\M=200\times\frac{(1+i)^{240}-1}{i}`],
- [regoleCasi82.franchigia[1],tex82`\max(0,300-100)+\max(0,400-100)`]
+ [regoleCasi82.franchigia[1],tex82`\max(0,\,300-100)+\max(0,\,480-100)`]
 ]);
 function datiMetodo82(metodo){
  const [formula,conto,,c]=metodo;
@@ -605,7 +605,17 @@ function esitoTex82(metodo,risposta,unita,approx=false){
  const dato=punti?'\\left('+base+'\\right)\\%':base;
  return dato+(approx?'\\approx ':'=')+rhs+u;
 }
+// Dopo la conferma il ragionamento viene prima. Il conto completo
+// dell’interesse composto si può aprire senza ripetere la regola generale.
+function ContoSuRichiesta82({tex}){
+ const [aperto,apri]=useState(false);
+ return html`<div>
+   <button type="button" class="o-link" aria-expanded=${aperto} onClick=${()=>apri(!aperto)}>${aperto?'Nascondi il calcolo':'Vedi il calcolo'}</button>
+   ${aperto&&equazione82(tex)}
+ </div>`;
+}
 function rispostaTex82(q){
+ if(q.conti82&&q.key==='basi-1-3~4')return html`<${ContoSuRichiesta82} tex=${q.conti82}/>`;
  if(q.conti82)return equazione82(q.conti82);
  const metodo=metodoQuiz82(q);
  if(!metodo?.[1])return null;
@@ -616,10 +626,11 @@ function rispostaTex82(q){
    return equazione82(esitoTex82(metodo,Number(answer),'€')||datiMetodo82(metodo).dati);
  }
  const totale=c.C*(1+c.p/100)**c.n;
- return equazione82(esitoTex82(metodo,totale,'€',Math.abs(totale*100-Math.round(totale*100))>1e-6));
+ return html`<${ContoSuRichiesta82} tex=${esitoTex82(metodo,totale,'€',Math.abs(totale*100-Math.round(totale*100))>1e-6)}/>`;
 }
 function stimaFinale82(l,st){
  const m=metodoStima82(l,st);
+ if(l.key==='basi-1-3'&&m)return html`<${ContoSuRichiesta82} tex=${esitoTex82(m,st.truth,st.unit,true)}/>`;
  if(!m)return null;
  if(!['basi-12-1','basi-14-2'].includes(l.key)){
    const stima=['1-3','1-4','12-2','12-5','4-3','13-2','13-4','9-1','9-3','9-4'].includes(l.key.slice(5));

@@ -58,9 +58,9 @@ const regoleCasi82={
  casa:['Saldo = disponibilità iniziale − uscite','4.200 − 850 − 1.700 − 250'],
  stipendio:['Lordo per pagamento = lordo annuo ÷ mensilità','28.000 ÷ 14'],
  prenotazione:['Disponibile = saldo − blocchi − nuovi addebiti','620 − 100 − 45'],
- franchigia:['Rimborso per sinistro = danno oltre la franchigia','(300 − 100) + (400 − 100)'],
+ franchigia:['Rimborso per sinistro = danno oltre la franchigia','(300 − 100) + (480 − 100)'],
  sconto:['Prezzo finale = prezzo × (1 − sconto 1) × (1 − sconto 2)','200 × 0,75 × 0,90'],
- quota:['Valore per quota = (attività − debiti) ÷ quote','(85.000 − 5.000) ÷ 4.000'],
+ quota:['Valore per quota = (attività − debiti) ÷ quote','(101.000 − 5.000) ÷ 4.000'],
  commissioni:['Costo in % = totale commissioni ÷ acquisti × 100','6 × 3 ÷ 900 × 100'],
  ribilancia:['Da aggiungere = nuovo totale × peso desiderato − azioni già in portafoglio','(800 + 200) × 0,50 − 450'],
  ancora:['Recupero in % = (obiettivo − prezzo) ÷ prezzo × 100','(120 − 75) ÷ 75 × 100'],
@@ -98,7 +98,7 @@ const regoleCasi82={
  stagionale:['MAE = somma degli errori assoluti ÷ numero di errori','(40 + 20 + 30) ÷ 3'],
  alberi:['Divario in punti = accuratezza iniziale in % − accuratezza di verifica in %','96 − (170 ÷ 200 × 100)'],
  cluster:['Distanza = √(scarto orizzontale² + scarto verticale²)','√(3² + 4²)'],
- matrice:['Richiamo in % = anomalie rilevate ÷ anomalie reali × 100','28 ÷ (28 + 7) × 100'],
+ matrice:['Richiamo in % = anomalie rilevate ÷ anomalie reali × 100','27 ÷ (27 + 9) × 100'],
  futuro:['Media = somma dei dati di addestramento ÷ numero dei dati usati','(10 + 12 + 20) ÷ 3'],
  sopravvissuti:['Perdita = capitale iniziale − ricavo complessivo','3 × 100 − (120 + 110 + 40)'],
  backtest:['Probabilità di almeno un allarme = 1 − probabilità di nessun allarme','(1 − 0,90²) × 100','Per le due prove indipendenti moltiplica tra loro le probabilità di evitare l’allarme. Togli il prodotto da 1 e passa alla percentuale.']
@@ -410,7 +410,7 @@ function metodoQuiz82(q){
    const rule=regolePartita82[q.key.split(':')[1]];
    return rule?[rule]:null;
  }
- if(q.key==='basi-1-3')return composto82(1000,5,2);
+ if(q.key==='basi-1-3')return null; // La prima domanda verifica il concetto.
  if(q.key==='basi-1-3#1')return composto82(2000,4,3);
  if(q.key==='pratica-effettivo')return composto82(1000,6,2,'semestre');
  if(q.key==='pratica-sconto-tempo')return ['C = M ÷ (1 + i)ⁿ','1.210 ÷ (1 + 0,10)²','M è il premio futuro, i il tasso di un anno e n il numero di anni. Dividi per 1,10 due volte per risalire al capitale C di oggi.'];
@@ -418,37 +418,72 @@ function metodoQuiz82(q){
  const rule=regoleScelta82[q.key];
  return rule?[rule]:null;
 }
-// Il conto compare prima di rispondere, il risultato solo nella correzione.
-function Formula82({metodo,title='Formula',guide=false,modello}){
- const [open,setOpen]=useState(guide);
+// La formula appartiene alla spiegazione o a un aiuto aperto di proposito.
+// I dati del problema restano fuori da questa scheda.
+function Formula82({metodo,title='Formula',modello,esempio}){
  if(!metodo)return null;
- const [formula,conto,aiuto,c]=metodo;
- const {regola,dati}=datiMetodo82(metodo);
+ const [formula]=metodo;
+ const {regola}=datiMetodo82(metodo);
  return html`<section class="metodo82" aria-label="Formula da usare">
    <div class="regola82"><span class="titoloF82">${title}</span>
-    <div class=${c?'simboli82':'testoF82'}>${equazione82(modello?.regola||regola,formula)}</div>
-    ${!c&&regoleTex82.has(formula)&&html`<span class="sottoF82">${modello?.legenda||formula}</span>`}
-    ${modello&&html`<strong class="esempioEq82">${equazione82(modello.esempio)}</strong>`}
-    ${c&&html`<span class="sottoF82">C = ${c.steps[0][1]} · i = ${c.steps[1][1].split(' = ')[0]} · n = ${c.steps[2][1]}</span>`}
+    <div class="testoF82">${equazione82(modello?.regola||regola,formula)}</div>
+    ${modello?.legenda&&html`<span class="sottoF82">${modello.legenda}</span>`}
+    ${modello&&esempio&&html`<${React.Fragment}>
+      <p>${esempio}</p><strong class="esempioEq82">${equazione82(modello.esempio)}</strong>
+    <//>`}
    </div>
-   ${conto&&html`<button class="passi82" type="button" aria-expanded=${open} onClick=${()=>setOpen(!open)}>
-      ${open?'Nascondi i passaggi':c?'Simboli e passaggi':'Vedi i passaggi'}${Ico(open?ChevronDown:ChevronRight,20,2.7)}</button>`}
-   ${open&&html`<div class="sviluppo82">
-       ${c&&html`<${React.Fragment}>
-       <dl>${c.steps.map(([sim,v,lab])=>html`<div key=${sim}><dt>${sim}</dt><dd>${lab} <strong>${v}</strong></dd></div>`)}</dl>
-       <p>Il numero 1 rappresenta il capitale intero. Per esprimere il tasso in decimali, dividi la percentuale per 100.</p>
-       <//>`}
-       <strong class="contiF82">${equazione82(dati,conto)}</strong><p>${aiuto}</p>
-       ${c&&c.n>1&&html`<p>Al termine del primo ${c.periodo} hai <strong>${c.first}</strong>. È su questa cifra che calcoli gli interessi del secondo ${c.periodo}.</p>`}
-   </div>`}
  </section>`;
 }
-function FormulaQuiz82({q}){
- const metodo=metodoQuiz82(q);
- return metodo?html`<${Formula82} key=${q.key} metodo=${metodo}/>`:null;
+function indizioConto82(l,st,val){
+ if(l.key==='basi-1-3'){
+   if(val===2400)return 'Su quale cifra hai calcolato gli interessi del secondo anno? Controlla se hai incluso ciò che hai guadagnato nel primo.';
+   if(val===420||val===400)return 'Stai cercando il saldo del conto. Che fine fanno i soldi che avevi depositato all’inizio?';
+   if(val===2200)return 'Hai fatto crescere il deposito per un anno. Quanto tempo manca alla data che ti interessa?';
+   return 'Alla fine del primo anno lasci tutto sul conto. Qual è la base di partenza del secondo anno?';
+ }
+ return st.hint||metodoNum82(l,st)?.[2]||'Quale grandezza devi trovare? Controlla in quale unità esprimerla.';
+}
+function spiegaSaldo82(val){
+ if(val===2400)return 'Hai calcolato il 10% due volte sul deposito iniziale, come nell’interesse semplice.';
+ if(val===420||val===400)return 'Il saldo comprende anche i 2.000 € che avevi depositato.';
+ if(val===2200)return 'Ti sei fermato alla fine del primo anno.';
+ return 'Per il secondo anno parti dal saldo aggiornato.';
+}
+function indizioQuiz82(q){
+ if(q.key==='basi-1-3')return 'Immagina due conti. Dopo il trasferimento, quali soldi restano sul conto che paga gli interessi?';
+ if(q.key==='basi-1-3#1')return 'Segna sul calendario ogni fine anno. Quante volte cambia il saldo prima di arrivare alla scadenza?';
+ const richiamo={
+   'basi-1-2':'Devi indicare il guadagno oppure il denaro che ritrovi alla fine? Prova a descrivere la differenza.',
+   'basi-1-2#1':'Immagina che il capitale sia di cento euro. Che cosa significa la parola «annuo»?',
+   'basi-1-4':'Pensa a quanti beni potevi comprare all’inizio e a quanti puoi comprarne alla fine.',
+   'basi-3-3':'Parti da cento euro e immagina di perderne la metà. Su quale somma misuri il recupero?',
+   'pratica-quota':'Immagina di ricostruire il fondo partendo dal valore che hai scelto per una singola quota. Ritorni al patrimonio iniziale?',
+   'pratica-campione':'Se la numerosità cambia, di quanto cambia la sua radice quadrata?',
+   'pratica-rate':'Traccia una linea del tempo. Quali somme escono subito e quali paghi a ogni scadenza?',
+   'pratica-commissioni':'La commissione è in euro. Rispetto a quale importo vuoi misurarne il peso?',
+   'pratica-effettivo':'Alla fine del primo semestre, dove finiscono gli interessi appena accreditati?',
+   'pratica-binomiale':'Prova a disegnare una casella per ogni tiro. In quanti posti puoi mettere l’unico errore?',
+   'pratica-matrice':'Quali pagamenti vengono classificati correttamente se il modello risponde sempre «regolare»?',
+   'pratica-potenza':'Guarda prima se il pagamento era regolare, poi decidi se il controllo ha fatto scattare un allarme.',
+   'pratica-potenza#1':'Immagina cento prove in cui il segnale esiste. Dividile fra quelle in cui lo vedi e quelle in cui ti sfugge.'
+ };
+ if(richiamo[q.key])return richiamo[q.key];
+ if(metodoQuiz82(q))return 'Rileggi che cosa devi trovare. Controlla la grandezza di partenza e in quali unità sono espresse le alternative.';
+ return 'Quale dettaglio della situazione rende una delle risposte più adatta delle altre? Se vuoi, rileggi la teoria prima di scegliere.';
+}
+function Riprova82({consiglio,riprova,soluzione}){
+ return html`<${BSheet} label="Un indizio" onClose=${riprova}>
+   <div class="o-col" style="gap:12px">
+     <span class="o-lab">Un indizio</span>
+     <h2 style="font-size:26px;line-height:30px">Riproviamo insieme?</h2>
+     <p style="font-size:17px;line-height:24px">${consiglio}</p>
+     <${Btn} cls="lg" bg=${MENTA} onClick=${riprova}>Riprova<//>
+     <button type="button" class="o-link" onClick=${soluzione}>Vedi la spiegazione</button>
+   </div>
+ <//>`;
 }
 function PrimoComposto82(){
- const [anno,cambia]=useState(2);
+ const [anno,cambia]=useState(1);
  const inizio=1000*1.05**(anno-1), interessi=inizio*0.05, saldo=inizio+interessi, extra=interessi-50;
  return html`<section class="anno82">
    <div class="annoScelta82" role="group" aria-label="Scegli un anno">
@@ -469,32 +504,52 @@ function riscriviComposto82(){
  if(!l)return;
  const [stima,primo,grafico,teoria,num]=l.flow;
  stima.q='Lasci 1.000 € sul conto per 30 anni al 5% fisso annuo. Gli interessi restano investiti. Senza costi, imposte o altri movimenti, a quanto arrivi? Prova a stimarlo.';
- stima.after='Con gli interessi reinvestiti arrivi a circa **4.322 €**. Se guadagnassi sempre 50 € all’anno avresti 2.500 €. Scopriamo perché i risultati sono così diversi.';
- primo.t='Perché il secondo anno guadagni di più?';
- primo.x='Il tasso resta al 5%. Quello che cambia è la cifra su cui lo calcoli. Con l’**interesse composto**, gli interessi che lasci sul conto si aggiungono al capitale.\n\nTocca un anno per seguire i tuoi 1.000 €.';
+ stima.after='Se guadagnassi sempre 50 € all’anno arriveresti a 2.500 €. La differenza nasce perché ogni anno anche gli interessi precedenti producono nuovi interessi.';
+ primo.t='Segui i primi tre anni';
+ primo.x='Parti dai 1.000 € della tua stima. Passa dall’anno 1 all’anno 2 e confronta le righe **All’inizio** e **Interessi al 5%**. Perché cambiano gli interessi se la percentuale è la stessa?';
  primo.widget='primoComposto82';delete primo.fig;
  grafico.x='Fai scorrere gli anni. In bianco trovi il deposito iniziale. Le due fasce azzurre separano gli interessi sul deposito da quelli sugli interessi già maturati.';
- teoria.t='Come si legge la formula';
- teoria.x='Cerchi il **montante**, cioè la somma che hai alla fine. In questo esempio il tasso resta fisso e gli interessi si aggiungono al saldo ogni anno.';
- l.note='Per trovare solo gli interessi guadagnati sottrai al montante il capitale iniziale. In simboli, I = M − C.';
+ teoria.t='Saldo o guadagno?';
+ teoria.x='Immagina di chiudere il conto e riprendere tutto il denaro. Quello che la banca ti restituisce è il **montante**, cioè il saldo finale.\n\nOra separa i soldi che avevi versato. In assenza di altri movimenti, costi e imposte, ciò che resta è quanto hai **guadagnato** in interessi.';
+ l.note='Quando leggi «quanto hai in totale?», includi il deposito. Quando leggi «quanto hai guadagnato?», conta solo la crescita.';
  num.q='Depositi 2.000 € al 10% annuo composto. Lasci gli interessi sul conto. Quanto hai in totale dopo 2 anni, senza costi né imposte?';
- num.exp='**Hai guadagnato 420 € di interessi.** Il primo anno maturano 200 €. Il secondo anno il 10% si applica ai 2.200 € già sul conto. I 20 € in più rispetto all’interesse semplice sono il rendimento dei primi 200 € di interessi.';
- l.ex[0].exp='Il primo anno guadagni 50 €. Il secondo anno, oltre agli stessi 50 €, maturano 2,50 € sui primi interessi. Il saldo comprende anche i 1.000 € che avevi depositato.';
- l.ex[0].q='Lasci 1.000 € al 5% annuo composto per due anni. Qual è il saldo finale, interessi inclusi?';
- l.ex[0].note=['Hai calcolato due volte il 5% sui 1.000 € iniziali. Nel secondo anno maturano interessi anche sui primi 50 €.','','Hai trovato il saldo del primo anno. Moltiplica per 1,05 ancora una volta.'];
+ num.exp='Il primo anno guadagni 200 €. Il secondo anno il 10% si applica ai 2.200 € sul conto e produce 220 €. Dei 420 € di interessi complessivi, gli ultimi 20 € nascono proprio dai primi 200 € reinvestiti.';
+ Object.assign(l.ex[0],{
+   q:'Alla fine del primo anno trasferisci tutti gli interessi su un conto che non rende. Sul conto iniziale lasci il deposito, allo stesso tasso positivo. Rispetto al primo anno, quanti interessi maturano nel secondo?',
+   options:['Di più','La stessa cifra','Zero'],ans:1,
+   note:['Gli interessi trasferiti sono fuori dal conto che paga il rendimento.','','Il capitale iniziale è ancora sul conto che rende.'],
+   exp:'All’inizio dei due anni la banca trova sul conto la stessa cifra. A parità di tasso, paga lo stesso interesse. È il reinvestimento che fa crescere la base di calcolo.'
+ });
  l.ex[1].note=['Il 4% si applica al saldo aggiornato, che aumenta dopo ogni anno.','Ti sei fermato al secondo anno. Per il terzo usa come base 2.163,20 €.',''];
  l.ex[1].exp='Gli interessi si aggiungono al saldo per tre anni. Dopo due anni hai 2.163,20 €. È su questa cifra che matura il rendimento del terzo anno. Arrotonda solo il risultato finale.';
 }
 riscriviComposto82();
-function LibroComposto82(){
- return html`<${React.Fragment}>
-  <${Formula82} metodo=${composto82(1000,5,2)} guide=${true}/>
-  <div class="libro82">
-   <h2>Quanto hai dopo due anni?</h2>
-   <p>${equazione82(tex82`M=1.000\times(1+0{,}05)^2=1.102{,}50\,\text{€}`)}</p>
-   <p>Con l’interesse semplice aggiungi sempre 50 € all’anno e arrivi a 1.100 €. Qui il secondo anno hai guadagnato altri <strong>2,50 €</strong> sui 50 € del primo anno.</p>
-   <p>Con un tasso semestrale conteresti i semestri. Ad esempio, in due anni avresti quattro periodi. Tasso e numero di periodi devono riferirsi alla stessa durata.</p>
-   <a href="https://openstax.org/books/contemporary-mathematics/pages/6-4-compound-interest" target="_blank" rel="noopener noreferrer">Approfondisci su OpenStax ↗</a>
-  </div>
- <//>`;
+
+// Il corso storico ha già il richiamo generale nella scheda iniziale.
+// Nei punti in cui ripeteva la stessa relazione, leggiamo invece i dati.
+// Manteniamo il resto della pagina, inclusi grafici e formule diverse.
+function applicazioni82(){
+ const lezioni=BASI_UNITS.flatMap(u=>u.lessons);
+ const aggiorna=(id,n,da,a)=>{
+   const p=lezioni.find(l=>l.key==='basi-'+id)?.flow?.[n];
+   if(p?.type==='page')p.x=p.x.replace(da,()=>a);
+ };
+ aggiorna('1-2',2,/Il conto si può scrivere in una riga:[\s\S]*$/,
+   'Per distinguere gli interessi dal montante, guarda la parte che si aggiunge ogni anno. Ogni fetta vale 50 €. Dopo tre anni ne hai tre uguali.');
+ aggiorna('1-5',1,/Per i conti di tutti i giorni basta una sottrazione:[\s\S]*?(?=\[fig\])/,
+   'Guarda come cambia il potere d’acquisto se a parità di rendimento cambiano i prezzi.\n\n');
+ aggiorna('7-4',1,/sì: basta una divisione\.[\s\S]*?al mese\./,
+   'sì. Elena parte da zero e mette via la stessa somma ogni mese. Senza interessi, la sua quota mensile è\n\n$$\\frac{6.000}{24}=250\\,\\text{€}$$');
+ aggiorna('12-5',1,/Ogni anno matura così:[\s\S]*?(?=Tre cose)/,
+   'La quota che matura durante l’anno dipende dalla retribuzione utile ai fini del TFR. La rivalutazione riguarda invece le somme accumulate negli anni precedenti.\n\n');
+ aggiorna('9-2',3,/Si chiama \*\*prezzo medio di carico\*\*:[\s\S]*?a quota\./,
+   'Per trovare il **prezzo medio di carico**, dai a ciascuna delle 30,5 quote la stessa parte dei 300 € versati.\n\n$$\\frac{300}{30{,}5}\\approx 9{,}84\\,\\text{€}$$');
+ aggiorna('9-3',1,/^\*\*Per sapere[\s\S]*?(?=Il tasso si scrive)/,
+   'La **regola del 72** stima il tempo di raddoppio con un tasso positivo costante. È una scorciatoia, quindi il risultato è indicativo.\n\n');
+ aggiorna('14-2',2,/\$\$[^$]+\$\$\n\nIl risultato è la pensione lorda di un anno. Il coefficiente dipende solo dall'età a cui esci\./,
+   'Nella tabella, a ciascuna età corrisponde una percentuale. A parità di montante, un coefficiente più alto dà una pensione annua lorda più alta.');
+ aggiorna('15-3',1,/\$\$[^$]+\$\$/,'Confronta titoli della stessa durata. In caso contrario, una parte della differenza potrebbe dipendere dal tempo che manca al rimborso.');
+ aggiorna('15-4',1,/Il suo valore si esprime in punti[\s\S]*?\$\$[^$]+\$\$/,
+   'Un aumento di 100 punti pesa molto di più su un indice che parte da 1.000 che su uno che parte da 10.000. La variazione percentuale permette di confrontare i due movimenti.');
 }
+applicazioni82();

@@ -85,7 +85,6 @@ function Missione82({l,st,top,onNext,scrollRef}){
      <div class="round82"><b>SFIDA CON RALLY</b><span>${round+1} / 2</span></div>
      <h2>${won?'Obiettivo centrato!':round?'Fai la tua previsione':'Trova il valore giusto'}</h2>
      <p>${story}</p>
-     <${Formula82} title=${label+' · x = '+control.toLowerCase()+(unit?' ('+unit+')':'')} metodo=${[formule82[st.id].replaceAll('□','x').replaceAll('^x','ˣ')]}/>
      ${!won&&html`<${StrumentiConto82} scheda=${teoriaLezione82(l)}/>`}
      <div class="bersaglio82" style=${{background:won?'#c4f7dc':round?'#e7e1ff':'#dceeff'}}>
        <small>${label} · Obiettivo</small><strong>${valore82(target,out)}</strong>
@@ -109,7 +108,10 @@ function Missione82({l,st,top,onNext,scrollRef}){
        tried?round?html`<p class="esito82"><strong>${eq(x)}</strong>${current<target?'Questo risultato è troppo basso.':'Hai superato il bersaglio.'} Riprova con un’altra cifra.</p>`:
         html`<p>${equal?'Ci sei, verifica la scelta.':current<target?'Sei sotto l’obiettivo. Guarda come cambia il risultato.':'Hai superato il bersaglio. Puoi correggere la scelta.'}</p>`:null}</div>
      ${!won&&html`<button class="o-link" aria-expanded=${help} onClick=${()=>hint(!help)}>${help?'Nascondi il metodo':'Come si calcola?'}</button>`}
-     ${help&&!won&&html`<p class="esito82">${tip}</p>`}
+     ${help&&!won&&html`<${React.Fragment}>
+       <${Formula82} title=${label+' · x = '+control.toLowerCase()+(unit?' ('+unit+')':'')} metodo=${[formule82[st.id].replaceAll('□','x').replaceAll('^x','ˣ')]}/>
+       <p class="esito82">${tip}</p>
+     <//>`}
    </section>
  <//>`;
 }
