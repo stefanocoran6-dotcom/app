@@ -155,3 +155,15 @@
 .o-app .box82 .arena82 h2{max-width:54%}
 @media(min-width:600px){.o-app .arena82 .cup82{right:6%}}
 @media(max-width:599px){.o-main .o-tabs:after{content:'';position:absolute;inset:auto -12px calc(-1 * max(12px,env(safe-area-inset-bottom))) -12px;height:max(12px,env(safe-area-inset-bottom));background:#ffffffed;pointer-events:none}}
+.locale82{display:inline-flex;align-items:center;justify-content:center;position:relative;gap:6px;min-height:44px;font-size:15px;font-weight:800;cursor:pointer}
+.locale82 select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.locale82:focus-within{outline:2px solid;outline-offset:3px;border-radius:8px}
+.o-app .land82 .chip82{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.15;padding-block:6px;height:auto}
+@media(max-width:365px){
+ .o-main .o-tabs{padding-inline:3px;gap:0}
+ .o-main .o-tab{font-size:9.5px;letter-spacing:-.03em;padding-inline:0;min-width:0}
+ .o-main .o-tab span{white-space:nowrap}
+ .o-app .box82 .land82 h1{font-size:clamp(24px,8vw,29px);overflow-wrap:anywhere}
+ .o-app .box82 .land82 .chip82{font-size:12px}
+ .o-app .land82>img,.o-app .daily82>img{right:-3%}
+}

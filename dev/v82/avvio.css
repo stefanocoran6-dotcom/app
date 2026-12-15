@@ -6,7 +6,7 @@
       overflow:hidden;
     }
     #boot .lettura82 { display:block; width:100%; max-width:500px; height:100%; min-height:0 }
-    #boot[lang="it"] .en82, #boot[lang="en"] .it82 { display:none }
+    #boot:not([lang="en"]) .en82, #boot:not([lang="it"]) .it82, #boot:not([lang="fr"]) .fr82 { display:none }
     #boot button {
       position:absolute; bottom:max(12px,env(safe-area-inset-bottom)); border:0;
       border-radius:24px; background:#fff; color:#191b28; font:700 15px system-ui;

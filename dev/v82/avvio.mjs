@@ -14,7 +14,7 @@ function preparaAvvio82(boot,localStorage,sessionStorage,lang){
  }
  boot.dataset.mode=mode;
  boot.lang=lang;
- boot.setAttribute('aria-label',lang==='en'?'Loading Centcraft':'Apertura di Centcraft');
+ boot.setAttribute('aria-label',lang==='fr'?'Ouverture de Centcraft':lang==='en'?'Loading Centcraft':'Apertura di Centcraft');
  if(mode==='reading'){
    const picture=document.getElementById('illustrazione82').content.cloneNode(true);
    boot.replaceChildren(picture);
@@ -61,7 +61,7 @@ export function avvioHtml(page,app,src,swap){
  page=swap(page,'<script src="https://cdn.tailwindcss.com">','<script defer src="https://cdn.tailwindcss.com">');
  page=swap(page,'  </style>',src('avvio.css')+'  </style>');
  return swap(page,base[0],`  <template id="illustrazione82">${art}
-    <button type="button"><span class="it82">Riprova</span><span class="en82">Retry</span></button>
+    <button type="button"><span class="it82">Riprova</span><span class="en82">Retry</span><span class="fr82">Réessayer</span></button>
   </template>
   <div id="root"></div>${base[1].replace('id="boot"','id="boot" role="status"')}
   <script id="avvio82">

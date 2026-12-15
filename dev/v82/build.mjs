@@ -1,3 +1,4 @@
+import {application as languageApp, international, chooser, french} from './locale.mjs';
 import {avvioApp,avvioHtml} from './avvio.mjs';
 import {centerSplash} from './splash.mjs';
 // La 82 usa il programma e i motori di gioco della 81. Le versioni storiche
@@ -104,12 +105,17 @@ export function build82(site){
  let application=swap(swap(read('v81/app.js'),'./storage81.js','./storage82.js'),"const FL_VERSION = '81';","const FL_VERSION = '82';");
  application=swap(application,"const back = lesson ?", "const back = q.where==='News'?L('Torna alla notizia','Back to article'):q.where==='Allenati'?L('Torna all’esercizio','Back to practice'):lesson ?");
  application=swap(application,"lesson ? L('Lezione in pausa", "q.where==='News'||q.where==='Allenati'?back:lesson ? L('Lezione in pausa");
+ application=languageApp(application);
  put('index.html',avvioHtml(page,application,src,swap));
  put('app.js',avvioApp(application,swap));
- for(const f of ['ordine.js','ordine_en.js'])put(f,screens(read('v81/'+f),f==='ordine.js'));
+ const it=chooser(screens(read('v81/ordine.js'),true));
+ const en=international(chooser(screens(read('v81/ordine_en.js'),false)),it);
+ put('ordine.js',it);
+ put('ordine_en.js',en);
+ put('ordine_fr.js',french(en));
  let sw=read('v81/sw.js').replaceAll('centcraft-81-','centcraft-82-').replaceAll('./storage81.js','./storage82.js').replaceAll('caches.match(','localMatch(');
- sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-e';");
- sw=swap(sw,'const SHELL = [','const localMatch=q=>caches.open(CACHE).then(c=>c.match(q));\nconst SHELL = ['+extra.map(f=>JSON.stringify('./'+f)).join(',')+',');
+ sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-lang1';");
+ sw=swap(sw,'const SHELL = [','const localMatch=q=>caches.open(CACHE).then(c=>c.match(q));\nconst SHELL = ["./ordine_fr.js",'+extra.map(f=>JSON.stringify('./'+f)).join(',')+',');
  sw=swap(sw,'const u = new URL(e.request.url);',"const u = new URL(e.request.url);\n  if(u.origin===self.location.origin && /^\\/v(?:80|81)\\//.test(u.pathname))return;");
  put('sw.js',sw);
 }
