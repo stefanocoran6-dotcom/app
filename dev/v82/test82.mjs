@@ -36,7 +36,39 @@ function run(){
  assert.equal(TAB_NAMES.map(t=>t[0]).join('/'),'home/allenati/news/coach/profilo');
  assert.equal(GIORNO_N,7);assert.equal(SCALATA_N,27);assert.equal(QUIZ_N,20);assert.equal(TEMPO_S,60);
  assert.equal(mappa().caps.length,261);
- assert.equal(mappa().caps.flatMap(x=>unitLessons(x.u)).length,372);
+ assert.equal(mappa().caps.flatMap(x=>unitLessons(x.u)).length,424);
+ const base=['Ba1','Ba2','Nu1','Nu2'].flatMap(c=>mappa().corsi[c].caps);
+ assert.equal(base.length,32);
+ const pack=base.flatMap(x=>unitLessons(x.u).filter(l=>l.caso82));
+ assert.equal(pack.length,52);
+ assert.equal(base.flatMap(x=>unitLessons(x.u)).length,138);
+ assert.equal(new Set(pack.map(l=>l.key)).size,52);
+ assert.equal(new Set(pack.map(l=>l.unit)).size,32);
+ assert.equal(new Set(pack.flatMap(lessonQuestions).map(q=>q.key)).size,104);
+ for(const l of pack){
+   assert.equal(lessonByKey(l.key),l);
+   assert.ok(cerca78(l.title).some(t=>t.l===l),l.key);
+   const steps=lessonSteps(l);
+   assert.equal(steps.map(s=>s.k).join('/'),'q/page/num/page/mission82/q');
+   const n=steps[2];
+   assert.ok(n.hint&&n.exp&&n.q&&n.ans>=0&&+n.ans.toFixed(n.dec)===n.ans);
+   for(const q of lessonQuestions(l))assert.ok(q.options[q.ans]&&q.exp&&new Set(q.options).size===3);
+   const first=lessonQuestions(l)[0];
+   assert.ok(first.note.length===3&&first.note.every((x,j)=>j===first.ans?!x:x.length>16));
+   assert.ok(new Set(first.note).size===3);
+   const [,,,,out,low,step,count,a,b,calc,tip,why]=prove82[steps[4].id];
+   const options=Array.from({length:count+1},(_,i)=>+(low+i*step).toFixed(6));
+   assert.ok([a,b].every(v=>options.includes(v))&&a!==b&&a!==low&&tip&&why,l.key);
+   const choices=scelte82(steps[4].id);
+   assert.equal(new Set(choices).size,3);
+   assert.ok(choices.includes(b)&&choices.every(x=>x!==a&&options.includes(x)),l.key);
+   assert.ok(formule82[steps[4].id].includes('□'));
+   const values=options.map(calc);
+   assert.ok(values.every(Number.isFinite));
+   assert.equal(new Set(values.map(y=>valore82(y,out))).size,values.length,l.key);
+   if(l.fonte82)assert.ok(fontiCasi82[l.fonte82][1].startsWith('https://'));
+ }
+ console.log('OK · Fondamenta · 4 corsi, 32 capitoli, 138 lezioni. Verificati 52 nuovi casi, 104 quiz e 104 bersagli.');
  for(const r of rotte79()){
    s2set({ans:{},basi:[],seen:{},chapter81:{},focus79:{},cur:'basi',rotta78:r.title,mis:{goal:'zero',level:'zero',known:[],more:[],add:[]}});
    const p=profilo80(r);

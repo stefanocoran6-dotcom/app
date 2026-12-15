@@ -1,0 +1,19 @@
+dialog.calc82{position:fixed;inset:var(--visY,0) 0 auto;margin:0 auto;width:100%;height:var(--visH,100dvh);max-width:100%;max-height:none;box-sizing:border-box;padding:max(8px,env(safe-area-inset-top)) 9px max(10px,env(safe-area-inset-bottom));background:#0b152d70;color:#121b2f;z-index:2000;border:0;overscroll-behavior:contain;overflow:hidden;font:700 16px/1.2 'Bricolage Grotesque',system-ui,sans-serif}
+dialog.calc82[open]{display:flex;align-items:center;justify-content:center}
+dialog.calc82::backdrop{background:transparent}
+.calc82 *{box-sizing:border-box}
+.calc82 section{background:white;border-radius:25px;box-shadow:0 12px 50px #08173446;border:2px solid #121b2f;display:flex;flex-direction:column;max-height:100%;width:min(386px,100%);overflow:hidden}
+.calc82 header{display:flex;flex:none;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;font-size:18px}
+.calc82 header button,.calc82 .insert82{width:auto;height:auto;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:#121b2f;color:white;font:800 15px/1.2 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;border:none;padding:0 13px;border-radius:15px;flex:none}
+.calc82 .insert82{margin:8px 12px 10px;background:#96e8c7;color:#121b2f}
+.calc82 .insert82:disabled{opacity:.5}
+.calc82 .display82{margin:0 12px;flex:none}
+.calc82 .display82>div{margin:0!important}
+.calc82 .display82>div>div{display:flex;align-items:center;gap:5px;justify-content:space-between}
+.calc82 .display82 .truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calc82 .keys82{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:16px 13px 10px;scroll-padding:14px;touch-action:pan-y}
+.calc82 .keys82>div:first-child{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.calc82 .keys82 button{position:relative;text-align:center}
+.calc82 .keys82 button span{position:absolute;pointer-events:none}
+.calc82 .keys82>div+div{margin-top:11px;text-align:center}
+@media(max-height:520px){.calc82 header{padding:4px 10px}.calc82 .display82>div{padding-block:3px!important}.calc82 .display82 .truncate:last-child{font-size:24px!important}.calc82 .insert82{margin-block:4px}}
