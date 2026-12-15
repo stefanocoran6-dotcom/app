@@ -1,141 +1,135 @@
 {
  "v": 1,
- "data": "2026-12-14",
+ "data": "2026-12-15",
  "articoli": [
   {
-   "id": "2026-12-14-carovita-cna",
-   "cat": "Prezzi",
-   "nastro": "Carovita, per la CNA 900 € in più nel 2026",
-   "titolo": "Carovita, per la CNA servono 900 euro in più per gli stessi acquisti",
-   "evid": "900 euro in più",
-   "sommario": "Uno studio della CNA, l'associazione degli artigiani e delle piccole imprese, stima quanto costa in più nel 2026 comprare le stesse cose del 2025. Le famiglie con figli spendono oltre mille euro in più.",
-   "numero": "900 €",
-   "nota": "in più sul 2025",
-   "didascalia": "Quanto spende in più nel 2026 una famiglia media per comprare le stesse cose del 2025, secondo una stima della CNA su dati Istat e Inps",
+   "id": "2026-12-15-gas-sotto-70",
+   "cat": "Bollette",
+   "nastro": "Gas all'ingrosso sotto i 70 € al MWh",
+   "titolo": "Gas all'ingrosso sotto i 70 euro, non succedeva da settembre",
+   "evid": "sotto i 70 euro",
+   "sommario": "Lunedì 14 dicembre il prezzo del gas sul mercato di Amsterdam, il riferimento per l'Europa, è sceso sotto i 70 euro per megawattora. Per le bollette conta però la media di tutto il mese.",
+   "numero": "< 70 €",
+   "nota": "al megawattora",
+   "didascalia": "Il prezzo del gas da consegnare a gennaio sul mercato di Amsterdam a fine giornata, lunedì 14 dicembre 2026: sotto questa soglia per la prima volta da settembre",
    "breve": [
-    "Secondo la CNA, nel 2026 una famiglia media spende circa 900 € in più per comprare le stesse cose dell'anno prima; per le coppie con figli il conto supera i 1.100 €.",
-    "Circa tre quarti dell'aumento vengono da casa e bollette (351 €), trasporti (166 €) e cibo (159 €).",
-    "A novembre, secondo i dati provvisori dell'Istat citati dalla CNA, il gasolio costava il 32% in più di un anno prima e la benzina il 14,9% in più."
+    "Lunedì 14 dicembre il prezzo del gas per gennaio sul mercato di Amsterdam è sceso sotto i 70 € per megawattora, per la prima volta da settembre.",
+    "È il prezzo all'ingrosso, quello pagato tra grandi aziende: non è il prezzo che le famiglie vedono in bolletta.",
+    "Per i circa 2,3 milioni di clienti nel servizio di tutela della vulnerabilità, l'Arera calcola il prezzo ogni mese con la media del mercato all'ingrosso italiano: per novembre era di 90,12 € per megawattora."
    ],
    "corpo": [
     {
      "h": "Il fatto",
      "p": [
-      "Domenica 13 dicembre l'agenzia ANSA e altri giornali hanno riportato uno studio della CNA, la Confederazione nazionale dell'artigianato. La CNA ha calcolato quanto deve spendere in più una famiglia nel 2026 per comprare esattamente le stesse cose che comprava nel 2025. Per farlo ha usato dati dell'Istat e dell'Inps.",
-      "Il risultato, secondo la CNA, è di circa 900 € in più per una famiglia media. In tutta Italia fanno circa 24 miliardi di euro."
+      "Lunedì 14 dicembre il prezzo del gas sul mercato di Amsterdam è sceso sotto i 70 € per **megawattora**, l'unità con cui si misura l'energia venduta all'ingrosso. Secondo l'ANSA e FIRSTonline non accadeva da settembre.",
+      "Il prezzo in questione è quello di un contratto che fissa in anticipo il prezzo del gas da consegnare a gennaio. Il mercato di Amsterdam, chiamato TTF, è quello che tutta l'Europa usa come riferimento."
      ]
     },
     {
-     "h": "Chi paga di più",
+     "h": "Prezzo all'ingrosso e bolletta",
      "p": [
-      "Le famiglie con figli sono le più colpite, perché comprano di più. Secondo la stima della CNA, una coppia con un figlio spende 1.106 € in più, una coppia con due figli 1.174 € e una coppia con tre o più figli oltre 1.200 €.",
-      "La CNA ricorda anche un dato dell'Istat sul terzo trimestre: per le famiglie che spendono meno l'**inflazione**, cioè l'aumento dei prezzi, era del 4,4%, mentre per quelle che spendono di più era del 2,9%."
+      "Questo è il prezzo pagato tra grandi aziende che comprano e vendono gas. In bolletta una famiglia paga anche il trasporto, gli oneri e le tasse, e il prezzo della materia prima dipende dal contratto che ha firmato.",
+      "Chi ha un contratto nel mercato libero paga il prezzo deciso dal venditore: se è un prezzo fisso, non cambia con il mercato; se è variabile, segue un indice dei prezzi all'ingrosso, nei modi scritti nel contratto."
      ]
     },
     {
-     "h": "Dove crescono i prezzi",
+     "h": "I clienti vulnerabili",
      "p": [
-      "Secondo la CNA, circa tre quarti dell'aumento vengono da tre voci: la casa con le bollette (351 €), i trasporti (166 €) e il cibo (159 €).",
-      "Tra i prezzi di novembre, che l'Istat ha diffuso in forma provvisoria, la CNA segnala il gasolio, aumentato del 32% in un anno, e la benzina, aumentata del 14,9%. Anche alcuni regali costano di più: computer, portatili e tablet sono saliti del 31,1%, tanto che un acquisto da 500 € nel 2025 ora costa circa 655 €."
-     ]
-    },
-    {
-     "h": "Che cosa vuol dire",
-     "p": [
-      "Lunedì 30 novembre l'Istat ha stimato che a novembre i prezzi erano in media più alti del 5,5% rispetto a un anno prima. Quando i prezzi salgono più degli stipendi e delle pensioni, con gli stessi soldi si compra meno: si perde **potere d'acquisto**.",
-      "La CNA ricorda che anche la tredicesima di dicembre, pur essendo più alta in euro, compra meno cose di prima per colpa dei prezzi più alti. Le cifre della CNA sono stime dell'associazione, non il conto preciso di ogni famiglia."
+      "Per i circa 2,3 milioni di clienti rimasti nel servizio di tutela della vulnerabilità, il prezzo lo calcola l'Arera, l'autorità pubblica che controlla i mercati dell'energia. Lo fa ogni mese, con la media del prezzo sul mercato all'ingrosso italiano, che è diverso da quello di Amsterdam.",
+      "Per novembre l'Arera ha fissato la materia prima a 90,12 € per megawattora. Il valore di dicembre lo comunicherà entro i primi due giorni lavorativi di gennaio: conterà l'andamento di tutto il mese, non quello di un solo giorno."
      ]
     }
    ],
-   "perche": "Lo studio aiuta a capire dove va a finire il caro prezzi nel bilancio di una famiglia: soprattutto bollette, trasporti e cibo. Sono le voci da guardare per capire quanto pesa l'inflazione sulle proprie spese.",
+   "perche": "Il prezzo del gas all'ingrosso è uno dei numeri da guardare per capire dove vanno le bollette, ma arriva alle famiglie con un ritardo e solo in parte. Per chi ha un contratto a prezzo variabile, o è cliente vulnerabile, conta la media del mese.",
    "fonti": [
     {
      "nome": "ANSA",
-     "titolo": "Lo studio della CNA sul carovita: 900 euro in più nel 2026 per gli stessi consumi (13 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/pmi/2026/12/13/cna-il-carovita-ridisegna-il-natale-900-euro-in-piu-nel-2026-per_87f32e0d-c80d-4140-8de7-e9b6afcb3034.html"
+     "titolo": "Borse europee piatte, il gas scende sotto i 70 euro ad Amsterdam (14 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/14/borsa-leuropa-piatta-con-wall-street-scivolano-stellantis-e-ferrari_05da142a-555c-4572-b034-4c86dbc6f668.html"
     },
     {
-     "nome": "La Voce del Nordest",
-     "titolo": "Carovita e Natale: i conti della CNA per famiglie e regali (13 dicembre)",
-     "url": "https://www.lavocedelnordest.eu/il-carovita-ridisegna-il-natale-900-euro-in-piu-nel-2026-per-gli-stessi-consumi/"
+     "nome": "FIRSTonline",
+     "titolo": "Le Borse del 14 dicembre: gas europeo al minimo da fine settembre (14 dicembre)",
+     "url": "https://www.firstonline.info/borse-14-dicembre-quasi-tutte-in-rialzo-sulla-ripresa-del-tech-a-piazza-affari-ancora-ko-stellantis-lazio-boom-dopo-il-derby/"
     },
     {
-     "nome": "Antenna Sud",
-     "titolo": "Per la CNA alle famiglie servono 900 euro in più nel 2026 (13 dicembre)",
-     "url": "https://www.antennasud.com/carovita-nel-2026-alle-famiglie-servono-900-euro-in-piu-per-stessi-consumi/"
+     "nome": "Arera",
+     "titolo": "Il prezzo della materia prima gas per i vulnerabili di novembre e come si calcola (2 dicembre)",
+     "url": "https://www.arera.it/comunicati-stampa/dettaglio/gas-arera-comunica-il-valore-della-materia-prima-del-servizio-di-tutela-della-vulnerabilita-per-novembre-2026"
     }
    ]
   },
   {
-   "id": "2026-12-14-wall-street-settimana",
-   "cat": "Stati Uniti",
-   "nastro": "Wall Street, S&P 500 −3,2% in una settimana",
-   "titolo": "Wall Street chiude la seconda settimana di fila in calo",
-   "evid": "seconda settimana di fila",
-   "sommario": "Venerdì 11 dicembre la Borsa americana ha recuperato un po', grazie ai titoli tecnologici. Ma nella settimana i principali indici hanno perso tra il 2,5% e il 3,5%.",
-   "numero": "−3,2%",
-   "nota": "S&P 500 in 5 giorni",
-   "didascalia": "Quanto ha perso l'indice S&P 500, le 500 maggiori società americane, nella settimana da lunedì 7 a venerdì 11 dicembre 2026",
+   "id": "2026-12-15-borsa-stellantis",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano ferma e Stellantis −6%",
+   "titolo": "Borsa, Milano chiude ferma e Stellantis perde il 6%",
+   "evid": "Stellantis perde il 6%",
+   "sommario": "Lunedì 14 dicembre Piazza Affari ha chiuso quasi senza variazioni. Ha pesato il forte calo di Stellantis, che ha annunciato meno produzione in alcune fabbriche del Nord America.",
+   "numero": "+0,04%",
+   "nota": "a 49.257 punti",
+   "didascalia": "La variazione del FTSE MIB, l'indice principale della Borsa di Milano, nella seduta di lunedì 14 dicembre 2026",
    "breve": [
-    "Nella settimana chiusa venerdì 11 dicembre l'S&P 500 ha perso il 3,2%, il Dow Jones il 3,5% e il Nasdaq il 2,5%.",
-    "Per l'S&P 500 e il Dow Jones è la seconda settimana di fila in calo.",
-    "Venerdì 11 dicembre il Nasdaq è salito dell'1,09%, l'S&P 500 dello 0,28%, mentre il Dow Jones è sceso dello 0,31%."
+    "Lunedì 14 dicembre il FTSE MIB di Milano ha chiuso in rialzo dello 0,04%, a 49.257 punti: in pratica è rimasto fermo.",
+    "Stellantis ha perso il 6% ed è scesa a 2,92 €, dopo l'annuncio di un taglio della produzione in diversi stabilimenti del Nord America. Ferrari ha perso il 2,88%.",
+    "Lo spread è rimasto poco sopra i 100 punti base e il BTP a dieci anni rendeva intorno al 4,13%. In settimana si riunisce la BCE."
    ],
    "corpo": [
     {
      "h": "Il fatto",
      "p": [
-      "**Wall Street** è il nome con cui si indica la Borsa di New York. Venerdì 11 dicembre l'S&P 500, l'**indice** delle 500 maggiori società quotate negli Stati Uniti, ha chiuso a 7.066,17 punti, in rialzo dello 0,28%. Il Nasdaq, dove pesano molto le società tecnologiche, è salito dell'1,09%. Il Dow Jones, che segue 30 grandi società, è sceso dello 0,31%.",
-      "Il piccolo recupero di venerdì non è bastato. Secondo i dati dell'agenzia AP, nella settimana l'S&P 500 ha perso il 3,2%, il Dow Jones il 3,5% e il Nasdaq il 2,5%. Secondo la CNBC, per l'S&P 500 e il Dow Jones è la seconda settimana di fila con il segno meno."
+      "Lunedì 14 dicembre, prima seduta della settimana, la Borsa di Milano ha chiuso quasi in parità. Il FTSE MIB, l'**indice** che riassume l'andamento delle principali società quotate a Piazza Affari, è salito dello 0,04% e si è fermato a 49.257 punti.",
+      "Nelle prime ore la Borsa era in rialzo, poi ha perso slancio. Anche le altre Borse europee si sono mosse poco: Francoforte ha guadagnato lo 0,17%, Parigi ha perso lo 0,17% e anche Londra ha chiuso in calo."
      ]
     },
     {
-     "h": "Perché è scesa",
+     "h": "Il calo di Stellantis",
      "p": [
-      "Le fonti indicano due motivi. Il primo sono i tassi: mercoledì 9 dicembre la **Fed**, la **banca centrale** degli Stati Uniti, ha alzato il suo tasso di riferimento al 4-4,25%, per frenare l'inflazione. Tassi più alti rendono più caro prendere soldi in prestito, per le famiglie e per le aziende.",
-      "Il secondo motivo sono i dubbi su come verranno pagati i grandi investimenti nell'intelligenza artificiale, cioè i centri dati e i chip che servono a farla funzionare. Secondo gli operatori citati dalle agenzie, con tassi alti trovare quei soldi è più difficile. Venerdì 11 dicembre i titoli tecnologici hanno in parte recuperato."
+      "Il titolo più debole è stato Stellantis, il gruppo dell'auto nato dall'unione di Fiat Chrysler e Peugeot. In mattinata le sue **azioni** salivano, poi hanno chiuso in calo del 6%, a 2,92 €.",
+      "Secondo l'ANSA e FIRSTonline, a pesare è stato l'annuncio di un taglio della produzione in diversi stabilimenti del gruppo in Nord America. È sceso anche il resto del settore dell'auto: Ferrari ha perso il 2,88%, dopo che la banca d'affari Barclays ha abbassato il suo giudizio sul titolo.",
+      "Il titolo migliore è stato Amplifon, la società degli apparecchi acustici, salita di circa il 4%."
      ]
     },
     {
-     "h": "Il petrolio",
+     "h": "Titoli di Stato ed euro",
      "p": [
-      "Venerdì 11 dicembre il prezzo del petrolio è sceso con forza, fino al livello più basso da agosto. Le azioni delle società petrolifere sono calate, mentre quelle delle compagnie aeree sono salite, perché per loro il carburante pesa molto sui costi."
+      "Lo **spread**, cioè la differenza di rendimento tra i **BTP** italiani a dieci anni e i titoli di Stato tedeschi, è rimasto poco sopra i 100 **punti base**, dove si trova da alcune settimane. Il BTP a dieci anni rendeva intorno al 4,13%.",
+      "L'euro è sceso dello 0,3% rispetto al dollaro: per un euro servivano circa 1,075 dollari."
      ]
     },
     {
-     "h": "Perché conta anche in Italia",
+     "h": "Che cosa succede adesso",
      "p": [
-      "Le Borse sono collegate tra loro. Venerdì 11 dicembre anche le Borse europee, Milano compresa, hanno chiuso in calo, con gli stessi timori sull'intelligenza artificiale e sui tassi americani.",
-      "Molti fondi e **etf** venduti in Italia, soprattutto quelli che investono in azioni di tutto il mondo, contengono una parte grande di società americane. Per questo l'andamento di Wall Street si vede anche nei risparmi di chi non ha mai comprato un'azione americana direttamente."
+      "Mercoledì 16 e giovedì 17 dicembre si riunisce a Francoforte il consiglio direttivo della BCE, la **banca centrale** dei Paesi dell'euro, che decide sui tassi di interesse. È uno degli appuntamenti più seguiti dai mercati in questa settimana."
      ]
     }
    ],
-   "perche": "Chi ha un fondo o un etf sulle azioni mondiali possiede, senza saperlo, molte società americane. Capire perché Wall Street sale o scende aiuta a leggere i movimenti dei propri risparmi senza farsi prendere dal panico.",
+   "perche": "La Borsa ferma nasconde movimenti forti su singole società: chi ha risparmi in fondi o azioni dell'auto ha visto un calo netto in un solo giorno. In settimana conta la decisione della BCE, che influenza i tassi di mutui e prestiti.",
    "fonti": [
     {
-     "nome": "AP (La Nación)",
-     "titolo": "Come hanno chiuso i principali indici americani venerdì 11 dicembre, con i dati della settimana",
-     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
+     "nome": "ANSA",
+     "titolo": "Borsa, Europa piatta con Wall Street, scivolano Stellantis e Ferrari (14 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/14/borsa-leuropa-piatta-con-wall-street-scivolano-stellantis-e-ferrari_05da142a-555c-4572-b034-4c86dbc6f668.html"
     },
     {
-     "nome": "Times Brasil (CNBC)",
-     "titolo": "Il Nasdaq sale grazie alla tecnologia, ma la settimana resta in perdita (11 dicembre)",
-     "url": "https://timesbrasil.com.br/investimentos/bolsa/nasdaq-sobe-1-impulsionado-pela-alta-das-acoes-de-tecnologia-mas-indice-registra-semana-de-perdas/"
+     "nome": "FIRSTonline",
+     "titolo": "Le Borse del 14 dicembre: a Piazza Affari ancora giù Stellantis (14 dicembre)",
+     "url": "https://www.firstonline.info/borse-14-dicembre-quasi-tutte-in-rialzo-sulla-ripresa-del-tech-a-piazza-affari-ancora-ko-stellantis-lazio-boom-dopo-il-derby/"
     },
     {
-     "nome": "Option Finance",
-     "titolo": "Wall Street chiude in rialzo una settimana difficile; petrolio in forte calo (11 dicembre)",
-     "url": "https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-11-wall-street-termine-une-semaine-eprouvante-sur-une-note-positive.html"
+     "nome": "Borse.it",
+     "titolo": "Chiusura cauta per le Borse europee, a Milano scivola Stellantis (14 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-cauta-per-le-borse-ue-in-attesa-di-banche-centrali-e-oracle-a-milano-scivola-stellantis"
     },
     {
-     "nome": "Milano Finanza",
-     "titolo": "Il commento di chiusura della Borsa di Milano: pesano tassi americani e investimenti nell'intelligenza artificiale (11 dicembre)",
-     "url": "https://www.milanofinanza.it/news/borsa-commento-di-chiusura-202612111828016228"
+     "nome": "l'Adige",
+     "titolo": "Borsa, Milano chiude in marginale rialzo: FTSE MIB +0,04% (14 dicembre)",
+     "url": "https://www.ladige.it/attualita/borsa-milano-chiude-in-marginale-rialzo-ftse-mib-0-04-jq4oc4jc"
     },
     {
-     "nome": "Soldionline",
-     "titolo": "Borse europee in rosso tra dubbi sull'intelligenza artificiale e tassi americani (11 dicembre)",
-     "url": "https://www.soldionline.it/notizie/mercati-esteri/borse-europee-in-rosso-cosa-ce-dietro-la-tensione-su-ia-e-tassi-usa"
+     "nome": "Banca d'Italia",
+     "titolo": "Calendario: riunione di politica monetaria della BCE del 16 e 17 dicembre",
+     "url": "https://www.bancaditalia.it/media/agenda/2026-12-16_riunione-del-consiglio-direttivo-della-bce-politica-monetaria/"
     }
    ]
   }

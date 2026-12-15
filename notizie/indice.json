@@ -1,11 +1,29 @@
 {
  "v": 1,
- "aggiornato": "2026-12-14",
+ "aggiornato": "2026-12-15",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-15-gas-sotto-70",
+   "data": "2026-12-15",
+   "cat": "Bollette",
+   "titolo": "Gas all'ingrosso sotto i 70 euro, non succedeva da settembre",
+   "nastro": "Gas all'ingrosso sotto i 70 € al MWh",
+   "numero": "< 70 €",
+   "min": 2
+  },
+  {
+   "id": "2026-12-15-borsa-stellantis",
+   "data": "2026-12-15",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano chiude ferma e Stellantis perde il 6%",
+   "nastro": "Borsa, Milano ferma e Stellantis −6%",
+   "numero": "+0,04%",
+   "min": 2
+  },
   {
    "id": "2026-12-14-carovita-cna",
    "data": "2026-12-14",
