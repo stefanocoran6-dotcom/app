@@ -39,6 +39,56 @@ function run(){
  assert.equal(mappa().caps.flatMap(x=>unitLessons(x.u)).length,424);
  const base=['Ba1','Ba2','Nu1','Nu2'].flatMap(c=>mappa().corsi[c].caps);
  assert.equal(base.length,32);
+ const lezioni=base.flatMap(x=>unitLessons(x.u));
+ assert.equal(corsiBase82.map(code=>contaLezioni82(mappa().corsi[code])).join(','),'48,39,30,21');
+ const verifica=(m,chiave)=>{
+   assert.ok(m&&m.slice(0,3).length===3&&m.slice(0,3).every(x=>typeof x==='string'&&x.trim()),chiave);
+   assert.doesNotMatch(m.join(' '),/NaN|undefined|Infinity|\^/,chiave);
+   let level=0;
+   for(const c of m[1]){
+     if('(['.includes(c))level++;
+     if(')]'.includes(c))level--;
+     assert.ok(level>=0,chiave);
+   }
+   assert.equal(level,0,chiave);
+ };
+ let numerici=0,stime=0;
+ for(const l of lezioni)for(const st of lessonSteps(l)){
+   if(st.k==='num'){verifica(metodoNum82(l,st),l.key);numerici++}
+   if(st.k==='guess'&&metodoStima82(l,st)){verifica(metodoStima82(l,st),l.key);stime++}
+ }
+ assert.equal(numerici,98);assert.equal(stime,29);
+ const quiz=lezioni.flatMap(lessonQuestions);
+ assert.equal(quiz.filter(metodoQuiz82).length,94);
+ assert.ok(Object.keys(regoleScelta82).every(key=>quiz.some(q=>q.key===key)));
+ const composto=lessonByKey('basi-1-3'),num=lessonSteps(composto).find(st=>st.k==='num');
+ assert.equal(metodoNum82(composto,num)[1],'2.000 × 1,10²');
+ assert.equal(num.ans,2420);
+ assert.equal(importo82(1000*1.05**3),'1.157,63 €');
+ for(const seed of [0,1,37,194,336,526,8099]){
+   for(const [id,[topic]] of Object.entries(CONTI80))for(let liv=0;liv<3;liv++){
+     const q=genera80({key:'conto80-'+id+'-'+liv,topic,id,liv,numeric:true},seed);
+     verifica(metodoAllenati82(q),q.key);
+     assert.ok(esitoConto82(q).length>45,q.key);
+     if(id==='tempo'&&liv===1){
+       const {C,p,n}=q.capitalizzazione82;
+       assert.ok(Math.abs(C*(1+p/100)**n-q.ans)<=.005001);
+       assert.equal(metodoAllenati82(q)[3].n,n);
+     }
+   }
+   for(const src of lessonQuestions(composto)){
+     const q=variante80(src,seed),{C,p,n}=metodoQuiz82(q)[3];
+     assert.equal(euro80(C*(1+p/100)**n),q.options[q.ans]);
+   }
+   for(const id of Object.keys(GEN.STAMPI)){
+     const g=GEN.crea(id,seed);
+     if(!g)continue;
+     const q=GEN.testo(g,'it'),m=metodoQuiz82(q);
+     assert.ok(m?.[0],id);
+     if(id==='composto')assert.equal(m[3].C,g.p.C);
+   }
+ }
+ console.log('OK · Formule su 98 esercizi numerici, 29 stime e 94 quiz. Verificate le varianti di Allenati e delle partite.');
  const pack=base.flatMap(x=>unitLessons(x.u).filter(l=>l.caso82));
  assert.equal(pack.length,52);
  assert.equal(base.flatMap(x=>unitLessons(x.u)).length,138);

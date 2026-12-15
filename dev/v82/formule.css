@@ -1,0 +1,59 @@
+.metodo82,.anno82{color:#121b2f;background:#e1f7ee;border-radius:18px;border:2px solid #142038;overflow:hidden;text-align:left;overflow-wrap:anywhere;line-height:1.28;margin:14px 0;flex:none}
+.regola82{padding:12px 14px;display:grid;gap:4px}
+.titoloF82{color:#15563e;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.simboli82{font-weight:800;letter-spacing:-.02em;font-size:clamp(24px,6.6vw,32px);line-height:1.3}
+.simboli82 sup{position:relative;font-size:.67em;top:-.45em;vertical-align:baseline;line-height:0}
+.simboli82 mark{background:#ffdf63;padding:0 4px;color:inherit;border-radius:6px}
+.testoF82{font-size:clamp(16px,4.7vw,21px);line-height:1.2;font-weight:800;text-wrap:pretty}
+.sottoF82{font-size:15px;font-weight:700}
+.metodo82 .passi82{background:#c2efd9;color:#134933;display:flex;align-items:center;justify-content:space-between;font-size:16px;min-height:44px;padding:8px 14px;width:100%;font-weight:800;gap:6px}
+.sviluppo82,.libro82{display:grid;gap:12px;padding:14px;background:white}
+.o-app .sviluppo82 p,.o-app .libro82 p,.o-app .anno82 p{color:#162136;font-weight:550;font-size:17px;line-height:1.35;margin:0}
+.sviluppo82 dl{margin:0;display:grid;gap:8px}
+.sviluppo82 dl>div{display:flex;gap:10px;align-items:center}
+.sviluppo82 dt{font-weight:800;border-radius:10px;background:#d9ecff;display:grid;place-items:center;min-width:34px;height:34px;font-size:20px}
+.sviluppo82 dl>div:last-child dt{background:#ffdf63}
+.sviluppo82 dd{margin:0;font-size:15px;font-weight:600;line-height:1.25}
+.sviluppo82 dd strong{display:block;font-size:17px}
+.sviluppo82 .contiF82{font-size:19px;font-weight:800;background:#fff2b0;display:block;padding:10px;border-radius:12px}
+.o-app .libro82{padding:4px 0 0}.libro82 h2{font-size:22px;font-weight:800;line-height:1.1}.libro82 a{font-size:15px;text-decoration:underline;color:#16477d}
+.anno82{background:white}
+.annoScelta82{display:flex;gap:6px;padding:8px;background:#d9ecff}
+.annoScelta82 button{display:block;flex:1;padding:8px 4px;min-height:44px;font-weight:800;text-align:center;border-radius:12px;font-size:16px}
+.annoScelta82 button[aria-pressed=true]{background:#142038;color:white}
+.riga82{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:16px;padding:10px 12px}
+.riga82 strong{font-weight:800;font-size:19px}
+.totF82{background:#c2efd9;font-weight:800}.o-app .anno82 p{padding:14px}
+.svolgi82 .metodo82{margin-bottom:8px}
+.o-app .missione82 .metodo82 {margin:0}.missione82 .metodo82 .regola82{padding:9px 13px}.missione82 .testoF82{font-size:17px}
+.o-app .o-foot:has(.rispostaF82){padding-top:7px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.svolgi82 .aiuto82>div{margin-top:0}
+.svolgi82 .aiuto82>div>button:only-child{width:100%}
+@media(max-height:760px){
+ .o-app .rispostaF82 .o-numd{min-height:43px;padding-block:4px;font-size:24px}
+ .o-app .rispostaF82 .o-key{height:44px}
+ .o-app .rispostaF82 .o-keys{gap:5px}
+ .o-app .rispostaF82{gap:6px!important}
+ .o-app .svolgi82 .o-rich.q{font-size:19px;line-height:1.26}
+ .o-app .svolgi82 .regola82{padding-block:8px}
+}
+@media(max-height:665px){
+ .o-app .o-foot:has(.rispostaF82){padding-inline:14px}
+ .o-app .rispostaF82 .o-keys{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .o-app .rispostaF82 .o-key{height:40px}
+ .o-app .rispostaF82 .o-btn{min-height:46px;height:46px}
+}
+@media(max-height:470px){
+ .o-app .o-scr:has(.rispostaF82){overflow-y:auto;display:block}
+ .o-app .o-scr:has(.rispostaF82)>.o-scroll{overflow:visible}
+}
+
+.percheF82{white-space:pre-line;font-size:17px;font-weight:550;line-height:1.4;margin-top:12px}
+@media(max-height:665px){
+ .o-app .o-scroll .svolgi82{padding:5px 14px 12px!important}
+ .o-app .svolgi82 .o-rich.q{font-size:17px;line-height:1.2}
+ .o-app .svolgi82 .metodo82{margin-top:4px}
+ .o-app .svolgi82 .sottoF82{font-size:14px}
+ .o-app .svolgi82 .regola82{gap:2px;padding:6px 10px}
+ .o-app .svolgi82 .simboli82{font-size:22px}
+}

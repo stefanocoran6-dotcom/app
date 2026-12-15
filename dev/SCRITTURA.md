@@ -6,6 +6,16 @@ Semplice è la lingua: parole di tutti i giorni, frasi brevi, un termine nuovo a
 
 Vale per i corsi nuovi (Azioni e i prossimi). Le prime lezioni scritte così sono le sei che aprono «Costa tanto o poco?», da `az-5-01` a `az-5-06`.
 
+## Ogni esercizio deve insegnare il ragionamento
+
+Regola per tutti i corsi, dal 15 dicembre 2026.
+
+- Prima della risposta rendi visibile la formula quando serve un calcolo. Spiega in parole semplici che cosa cerchiamo, che cosa rappresentano i simboli e quali unità usare.
+- Metti i passaggi a portata di un tocco. Sostituisci i dati del caso nella formula e spiega il motivo di ogni operazione. Lascia a chi studia l’ultimo calcolo.
+- Dopo la risposta, anche se corretta, mostra lo svolgimento e il significato del risultato. Per gli errori più comuni indica il passaggio da rivedere. Nelle domande di ragionamento spiega quale dato decide la risposta e perché.
+- Per esempio, con 2.000 € al 10% annuo composto, dopo un anno hai 2.200 €. Durante il secondo, i primi 200 € di interessi fruttano altri 20 €. Mostra così come si arriva a 2.420 € e perché 2.400 € sarebbe il risultato con interesse semplice.
+- Se cambiano i dati, aggiorna anche formula e svolgimento. Arrotonda solo alla fine. Prova il percorso su uno schermo piccolo, compresa la correzione.
+
 ## Perché una lezione sembra banale
 
 La diagnosi è stata fatta sulla prima stesura della lezione sul P/E. Era corretta e completa. Era anche piatta, per sei motivi.

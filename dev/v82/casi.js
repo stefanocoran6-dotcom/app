@@ -33,7 +33,7 @@ function Aiuto82({st,setS}){
  };
  return html`<div class="aiuto82">
    <div><button type="button" onClick=${()=>show(true)}>${Ico(Calculator,18)} Calcolatrice</button>
-    <button type="button" aria-expanded=${tip} onClick=${()=>hint(!tip)}>${tip?'Nascondi':'Un indizio'}</button></div>
+    ${st.hint&&html`<button type="button" aria-expanded=${tip} onClick=${()=>hint(!tip)}>${tip?'Nascondi':'Un indizio'}</button>`}</div>
    ${tip&&html`<p>${st.hint}</p>`}
    ${open&&html`<${K.TICalculator} onInsert=${insert} answerMode=${true} onClose=${()=>show(false)}/>`}
  </div>`;
@@ -75,7 +75,7 @@ function Missione82({l,st,top,onNext,scrollRef}){
  const eq=n=>{
    const term=n<0?'('+valore82(n)+')':valore82(n);
    const op=Math.abs(calc(n)-Number(calc(n).toFixed(2)))>1e-8?' ≈ ':' = ';
-   const raw=formule82[st.id].replaceAll('□',term);
+   const raw=superscritti82(formule82[st.id].replaceAll('□',term));
    return raw+op+valore82(calc(n),out);
  };
  return html`<${Flow} top=${top} scrollRef=${scrollRef} foot=${foot}>
@@ -83,6 +83,7 @@ function Missione82({l,st,top,onNext,scrollRef}){
      <div class="round82"><b>SFIDA CON RALLY</b><span>${round+1} / 2</span></div>
      <h2>${won?'Obiettivo centrato!':round?'Fai la tua previsione':'Trova il valore giusto'}</h2>
      <p>${story}</p>
+     <${Formula82} title=${label+' · x = '+control.toLowerCase()+(unit?' ('+unit+')':'')} metodo=${[formule82[st.id].replaceAll('□','x').replaceAll('^x','ˣ')]}/>
      <div class="bersaglio82" style=${{background:won?'#c4f7dc':round?'#e7e1ff':'#dceeff'}}>
        <small>${label} · Obiettivo</small><strong>${valore82(target,out)}</strong>
        <${Rally} pose=${pose} w=${84} alt="Rally"/>
