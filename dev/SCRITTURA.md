@@ -10,6 +10,8 @@ Vale per i corsi nuovi (Azioni e i prossimi). Le prime lezioni scritte così son
 
 Regola per tutti i corsi, dal 15 dicembre 2026.
 
+- Prima di ogni nuovo argomento presenta il concetto, la formula se serve e un esempio svolto con dati diversi dalla domanda. Solo dopo proponi l’esercizio. Se la lezione ha già una buona introduzione teorica, integrala senza aggiungere una schermata doppia.
+- Negli esercizi con un conto lascia la calcolatrice a portata di mano, anche durante una stima o una scelta tra offerte. Il risultato si può inserire nei campi numerici. Chiudendo la calcolatrice o rileggendo la teoria, chi studia deve ritrovare intatta la propria risposta.
 - Prima della risposta rendi visibile la formula quando serve un calcolo. Spiega in parole semplici che cosa cerchiamo, che cosa rappresentano i simboli e quali unità usare.
 - Metti i passaggi a portata di un tocco. Sostituisci i dati del caso nella formula e spiega il motivo di ogni operazione. Lascia a chi studia l’ultimo calcolo.
 - Dopo la risposta, anche se corretta, mostra lo svolgimento e il significato del risultato. Per gli errori più comuni indica il passaggio da rivedere. Nelle domande di ragionamento spiega quale dato decide la risposta e perché.
@@ -31,12 +33,12 @@ Banale non vuol dire facile. Vuol dire che chi legge non cambia idea su niente.
 
 ## Le cinque mosse
 
-Ogni lezione le ha tutte: la trappola per prima, le altre nell'ordine che serve alla lezione. Si segnano con `mossa='…'` sul passo.
+Dopo la teoria e l’esempio si passa alla prima domanda, poi alle altre mosse nell’ordine utile alla lezione. Si segnano con `mossa='…'` sul passo.
 
 | Mossa | Che cosa fa | Con quale passo | Nella lezione del P/E |
 |---|---|---|---|
-| `trappola` | Una domanda prima di leggere, dove l'istinto sbaglia | `G` con tre risposte, primo passo della lezione | «Quale delle tre è l'affare?» Quasi tutti dicono quella col P/E più basso |
-| `perche` | Il meccanismo si prova con le mani; la formula arriva dopo, come riassunto | `LV`, oppure `P` con un disegno | Prezzo fermo, utili che crescono: 5 anni col 15%, 10 con l'8% |
+| `trappola` | Un caso nuovo in cui l’intuizione può ingannare | `G` con tre risposte, primo esercizio dopo l’esempio | «Quale delle tre è l'affare?» Quasi tutti dicono quella col P/E più basso |
+| `perche` | Si prova il meccanismo con i numeri e si rilegge la formula già spiegata | `LV`, oppure `P` con un disegno | Prezzo fermo, utili che crescono: 5 anni col 15%, 10 con l'8% |
 | `rovescio` | Il caso in cui anche la regola appena imparata si rompe | `P`, seguita da `BK` o `OR` | Utili gonfiati, anno record: finto affare, finta cara, numero onesto |
 | `mondo` | Un fatto vero, con data e fonte | `P(..., mossa='mondo', fonte='sigla')` | Cisco, marzo 2000: P/E intorno a 200, 25 anni per rivedere il prezzo |
 | `decisione` | Una domanda da analista: tirare fuori dal numero quello che serve per decidere | `Q(..., mossa='decisione')` | «Compri solo se il P/E scende da 22 a 11 in cinque anni: di quanto devono crescere gli utili?» |
@@ -76,9 +78,9 @@ Prima di tenere una frase, quattro domande.
 
 ## Che cosa controlla il build
 
-Una lezione che dichiara la sua `idea` deve avere:
+Il controllo storico dei dati di Azioni riguarda il contenuto dopo la scheda introduttiva. Per le lezioni che dichiarano la loro `idea` verifica quanto segue.
 
-- come primo passo una trappola a tre risposte;
+- come primo esercizio una trappola a tre risposte;
 - tutte e cinque le mosse;
 - la fonte di ogni fatto vero in `FONTI_AZIONI.md`;
 - un «perché no» per ogni risposta sbagliata di ogni domanda.
@@ -89,7 +91,7 @@ Se manca qualcosa, `azioni_src.py` si ferma. A ogni build stampa quante lezioni 
 
 1. Per ogni lezione, l'idea da rovesciare: una riga (le prime, capitolo per capitolo, stanno nella mappa dei percorsi).
 2. I numeri nel file del mondo (`azioni_dati.py`), con i loro controlli.
-3. La trappola e la decisione, prima del testo.
+3. La teoria, l’esempio svolto e poi le domande.
 4. Il fatto vero: cercato, controllato, scritto in `FONTI_AZIONI.md`.
 5. Il testo, mossa per mossa. Poi il test della frase banale su ogni pagina.
 6. Build, giro da studente nel browser, foto sul telefono.

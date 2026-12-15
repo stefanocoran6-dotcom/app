@@ -41,6 +41,29 @@ function run(){
  assert.equal(base.length,32);
  const lezioni=base.flatMap(x=>unitLessons(x.u));
  assert.equal(corsiBase82.map(code=>contaLezioni82(mappa().corsi[code])).join(','),'48,39,30,21');
+ const conGuida=lezioni.filter(l=>lessonSteps(l)[0].k!=='page');
+ assert.equal(conGuida.length,123);
+ for(const l of lezioni){
+   const t=teoriaLezione82(l);
+   assert.ok(t&&t[0]&&t[1].length>=50&&t[3].length>=40,l.key);
+   assert.doesNotMatch(t.join(' '),/NaN|undefined|Infinity/,l.key);
+   const p=lessonSteps(l)[0];
+   if(p.k==='num'||p.k==='guess'&&metodoStima82(l,p)||p.k==='q'&&metodoQuiz82(p.q))assert.ok(t[2],l.key);
+ }
+ assert.equal(teoriaLezione82(lessonByKey('pratica-rate')),ideeCasi82.rate);
+ assert.equal(teoriaLezione82(lessonByKey('basi-4-5')),ideeBase82['4-5']);
+ assert.ok(teoriaLezione82(lessonByKey('studio-Nu1-2'))[2].includes('(1 + i)²'));
+ assert.equal(teoriaLezione82(lessonByKey('basi-1-3'))[2],'M = C × (1 + i)ⁿ');
+ for(const id in CONTI80)for(let liv=0;liv<3;liv++){
+   const q=genera80({key:'conto80-'+id+'-'+liv,numeric:true,topic:CONTI80[id][0],id,liv},73);
+   const t=teoriaGiro82(q);
+   assert.ok(t[0]&&t[1]&&t[2]&&t[3],id);
+ }
+ for(const id in STORIE80)for(const q of storia80(id))assert.ok(teoriaGiro82(q)?.[2],q.key);
+ const [confronto,limite]=storia80('mutuo',true);
+ assert.equal(teoriaGiro82(confronto),confrontoMutui82);
+ assert.ok(teoriaGiro82(limite)[2].includes('limite'));
+ console.log('OK · Fondamenta · 123 nuove aperture, 15 lezioni già teoriche, 48 allenamenti e 3 storie con guida.');
  const verifica=(m,chiave)=>{
    assert.ok(m&&m.slice(0,3).length===3&&m.slice(0,3).every(x=>typeof x==='string'&&x.trim()),chiave);
    assert.doesNotMatch(m.join(' '),/NaN|undefined|Infinity|\^/,chiave);

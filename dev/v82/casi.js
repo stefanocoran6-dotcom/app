@@ -24,18 +24,16 @@ function FonteCaso82({l}){
  const source=fontiCasi82[l.fonte82];
  return source&&html`<div class="fonte82"><a href=${source[1]} target="_blank" rel="noopener noreferrer">${source[0]} ↗</a></div>`;
 }
-function Aiuto82({st,setS}){
- const [open,show]=useState(false),[tip,hint]=useState(false);
- const insert=val=>{
-   const n=Number(val.replace(',','.'));
-   if(!Number.isFinite(n))return;
-   setS(String(+n.toFixed(st.dec)).replace('.',','));
- };
+function Aiuto82({l,st}){
+ const [leggi,rileggi]=useState(false),[tip,hint]=useState(false);
+ const scheda=teoriaLezione82(l);
  return html`<div class="aiuto82">
-   <div><button type="button" onClick=${()=>show(true)}>${Ico(Calculator,18)} Calcolatrice</button>
-    ${st.hint&&html`<button type="button" aria-expanded=${tip} onClick=${()=>hint(!tip)}>${tip?'Nascondi':'Un indizio'}</button>`}</div>
+   <div>
+    ${scheda&&html`<button type="button" onClick=${()=>rileggi(true)}>${Ico(Book79,17)} Teoria</button>`}
+    ${st.hint&&html`<button type="button" aria-expanded=${tip} onClick=${()=>hint(!tip)}>${tip?'Nascondi':'Un indizio'}</button>`}
+   </div>
    ${tip&&html`<p>${st.hint}</p>`}
-   ${open&&html`<${K.TICalculator} onInsert=${insert} answerMode=${true} onClose=${()=>show(false)}/>`}
+   ${leggi&&html`<${Rileggi82} scheda=${scheda} onClose=${()=>rileggi(false)}/>`}
  </div>`;
 }
 const valore82=(n,u='')=>n.toLocaleString('it-IT',{maximumFractionDigits:2})+(u==='%'?u:u?' '+u:'');
@@ -84,6 +82,7 @@ function Missione82({l,st,top,onNext,scrollRef}){
      <h2>${won?'Obiettivo centrato!':round?'Fai la tua previsione':'Trova il valore giusto'}</h2>
      <p>${story}</p>
      <${Formula82} title=${label+' · x = '+control.toLowerCase()+(unit?' ('+unit+')':'')} metodo=${[formule82[st.id].replaceAll('□','x').replaceAll('^x','ˣ')]}/>
+     ${!won&&html`<${StrumentiConto82} scheda=${teoriaLezione82(l)}/>`}
      <div class="bersaglio82" style=${{background:won?'#c4f7dc':round?'#e7e1ff':'#dceeff'}}>
        <small>${label} · Obiettivo</small><strong>${valore82(target,out)}</strong>
        <${Rally} pose=${pose} w=${84} alt="Rally"/>

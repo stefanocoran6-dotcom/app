@@ -1,0 +1,61 @@
+.primaIdea82{padding-block:12px 22px}
+.idea82{color:#141c2e;display:grid;min-width:0;gap:15px;text-align:left;overflow-wrap:anywhere;line-height:1.35}
+.idea82 .capoIdea82{display:flex;align-items:center;gap:7px;min-height:84px;justify-content:space-between}
+.capoIdea82>div{flex:1}
+.idea82 .capoIdea82 img{max-width:24%;object-fit:contain;flex:none}
+.capoIdea82 span,.legge82 small{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.065em;text-transform:uppercase;line-height:1.25}
+.capoIdea82 span{padding:5px 9px;border-radius:8px;background:#ffe06a}
+.o-app .idea82 h1{font-size:clamp(23px,6.6vw,31px);letter-spacing:-.03em;line-height:1.07;font-weight:800;margin:8px 0 0;text-wrap:pretty}
+.o-app .idea82 p{margin:0;font-size:clamp(16px,4.35vw,19px);font-weight:550;line-height:1.37}
+.legge82{display:grid;gap:6px;border:2px solid #142038;background:#e1f7ee;padding:13px 15px;border-radius:17px}
+.legge82 small{color:#14563e}
+.legge82 strong{white-space:pre-line}
+.simboliIdea82{margin-top:4px;padding-top:10px;border-top:1px solid #abdec9;display:grid;grid-template-columns:repeat(auto-fit,minmax(141px,1fr));gap:7px 4px;font-size:14px;font-weight:620;letter-spacing:-.02em}
+.simboliIdea82 b{display:inline-block;min-width:17px;font-size:16px;font-weight:800}
+.esempioIdea82{padding:14px 15px;border-radius:17px;background:#e6f1ff;display:grid;gap:8px}
+.o-app .idea82 .esempioIdea82 h2{margin:0;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.esempioIdea82 dl{margin:0}
+.esempioIdea82 dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px;padding:8px 0;border-top:1px solid #bccfe8;font-size:16px;font-weight:600}
+.esempioIdea82 dl>div:last-child{padding-bottom:0}
+.esempioIdea82 dd{margin:0;font-weight:800}
+.o-app .idea82 .percheIdea82{border-left:4px solid #ffd43b;padding-left:12px;font-weight:650}
+.o-app .strumentiConto82{margin:12px 0;flex:none}
+.o-app .strumentiConto82>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.o-app .strumentiConto82>div>button,.o-app .ripassoIdea82>button{display:flex;gap:6px;min-height:44px;align-items:center;justify-content:center;flex:1 auto;padding:8px;border-radius:13px;background:#d9ecff;font-size:16px;line-height:1.15;font-weight:800;color:#141c2e}
+.o-app .strumentiConto82>div>.teoriaBtn82{background:#edf0f5}
+.o-app .strumentiConto82 small{display:block;color:#a03116;font-size:15px;margin-top:8px;font-weight:700}
+.o-app .missione82 .strumentiConto82,.o-app .o-foot .strumentiConto82{margin:0}
+.o-app .ripassoIdea82{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(94vw,480px);max-width:100%;height:auto;max-height:90vh;max-height:90dvh;border-radius:23px;border:2px solid #141c2e;background:white;color:#141c2e}
+.o-app .ripassoIdea82[open]{display:flex;flex-direction:column}
+.ripassoIdea82::backdrop{background:#10182b80}
+.scorriIdea82{overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 8px;min-height:0}
+.o-app .ripassoIdea82>button{flex:none;background:#9ce7c4;margin:12px 14px 14px}
+@media(max-width:365px),(max-height:680px){
+ .o-app .primaIdea82{padding:5px 14px 16px}
+ .idea82{gap:11px}
+ .idea82 .capoIdea82{min-height:65px}
+ .legge82,.esempioIdea82{padding:11px 12px}
+ .simboliIdea82{grid-template-columns:1fr 1fr;gap:6px 12px}
+ .simboliIdea82>div{display:flex;align-items:baseline}
+ .o-app .strumentiConto82>div>button{font-size:15px}
+}
+.piedeIdea82{display:grid;gap:8px}
+.o-app .idea82 .esempioIdea82 p,.o-app .idea82>.percheIdea82{font-size:16px;line-height:1.35}
+@media(max-height:680px){
+ .o-app .o-foot:has(.piedeIdea82){padding-block:6px max(8px,env(safe-area-inset-bottom))}
+ .piedeIdea82{gap:6px}
+}
+.controllaTeoria82{display:grid;grid-template-columns:1fr 1.16fr;gap:8px;align-items:stretch}
+.o-app .controllaTeoria82 .strumentiConto82>div,.o-app .controllaTeoria82 .calcolaBtn82{height:100%}
+.o-app .controllaTeoria82 .o-btn{padding-inline:6px}
+.o-app .strumentiConto82 .legge82 small{color:#14563e;font-size:12px;margin:0}
+.o-app .strumentiConto82>small[role=alert]{padding:6px 0}
+@media(max-width:360px){.o-app .controllaTeoria82 .strumentiConto82 .calcolaBtn82{padding:4px;gap:4px;font-size:14px}}
+
+@media(max-height:680px){
+ .o-app .play80 .numero80>p{margin:10px 0 12px;font-size:17px}
+ .o-app .numero80 label{margin:12px 0 5px}
+ .o-app .play80 .label80{margin-bottom:10px}
+ .o-app .numero80 .metodo82{margin-block:10px}
+ .o-app .numero80 .regola82{padding:9px 12px}
+}
