@@ -57,3 +57,14 @@
  .o-app .svolgi82 .regola82{gap:2px;padding:6px 10px}
  .o-app .svolgi82 .simboli82{font-size:22px}
 }
+
+/* Le equazioni restano nei riquadri esistenti, con una riga per identità. */
+.rigaTex82{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;line-height:1.35;letter-spacing:normal;padding:3px 0}
+.rigaTex82 .katex{display:inline-block;font-size:1.12em;vertical-align:middle}
+.rigaTex82 math{display:block;margin:0;font-family:math;white-space:nowrap}
+.rigaTex82 .katex-mathml{display:block}
+.rigaTex82 .katex-mathml math mtext{white-space:nowrap}
+.legge82,.esempioIdea82,.regola82,.sviluppo82,.libro82{min-width:0;grid-template-columns:minmax(0,1fr)}
+.legendaEq82{font-size:15px;font-weight:550;line-height:1.38}
+.esempioEq82{display:block;min-width:0;font-size:18px}
+.simboli82 .rigaTex82 math mrow:first-child>mi:first-child{background-color:#ffdf63}

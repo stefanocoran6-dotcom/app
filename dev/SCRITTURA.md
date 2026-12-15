@@ -8,12 +8,17 @@ Vale per i corsi nuovi (Azioni e i prossimi). Le prime lezioni scritte così son
 
 ## Ogni esercizio deve insegnare il ragionamento
 
+Quando approfondisci una spiegazione, conserva il layout dell’app, la sequenza delle schermate, i comandi e il numero di esercizi. Usa gli spazi esistenti per definire le parole nuove, spiegare il motivo di ciascuna operazione e interpretare il risultato. Nella correzione indica quale passaggio rivedere e perché.
+
 Regola per tutti i corsi, dal 15 dicembre 2026.
 
 - Prima di ogni nuovo argomento presenta il concetto, la formula se serve e un esempio svolto con dati diversi dalla domanda. Solo dopo proponi l’esercizio. Se la lezione ha già una buona introduzione teorica, integrala senza aggiungere una schermata doppia.
 - Negli esercizi con un conto lascia la calcolatrice a portata di mano, anche durante una stima o una scelta tra offerte. Il risultato si può inserire nei campi numerici. Chiudendo la calcolatrice o rileggendo la teoria, chi studia deve ritrovare intatta la propria risposta.
 - Prima della risposta rendi visibile la formula quando serve un calcolo. Spiega in parole semplici che cosa cerchiamo, che cosa rappresentano i simboli e quali unità usare.
-- Metti i passaggi a portata di un tocco. Sostituisci i dati del caso nella formula e spiega il motivo di ogni operazione. Lascia a chi studia l’ultimo calcolo.
+- In ogni concetto quantitativo conserva la formula completa in LaTeX. Scrivi la relazione generale, chiarisci simboli, unità e ipotesi e poi mostra la stessa relazione con i dati inseriti. Mantieni parentesi, potenze, radici e frazioni. Non sostituire l’espressione con una serie di operazioni isolate.
+- Per l’interesse composto mostra prima \(M=C\times(1+i)^n\), poi \(M=100\times(1+0{,}10)^2=121\,\text{€}\). Spiega da dove viene il 21º euro di interessi. I saldi dei singoli anni possono seguire come controllo.
+- Mantieni visibile il risultato nell’esempio svolto. Negli esercizi lascia l’ultimo calcolo a chi studia, poi riprendi l’espressione completa nella correzione. Confronta le unità dei tassi con quelle dei periodi. Usa \(\approx\) quando si tratta di una stima o di un arrotondamento.
+- Nelle schede di Fondamenta registra nello stesso modello la formula in LaTeX, l’esempio completo e la lettura dei simboli. Controlla la resa su telefono. Per i concetti puramente qualitativi usa un esempio concreto.
 - Dopo la risposta, anche se corretta, mostra lo svolgimento e il significato del risultato. Per gli errori più comuni indica il passaggio da rivedere. Nelle domande di ragionamento spiega quale dato decide la risposta e perché.
 - Per esempio, con 2.000 € al 10% annuo composto, dopo un anno hai 2.200 €. Durante il secondo, i primi 200 € di interessi fruttano altri 20 €. Mostra così come si arriva a 2.420 € e perché 2.400 € sarebbe il risultato con interesse semplice.
 - Se cambiano i dati, aggiorna anche formula e svolgimento. Arrotonda solo alla fine. Prova il percorso su uno schermo piccolo, compresa la correzione.

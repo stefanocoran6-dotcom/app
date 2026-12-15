@@ -2,7 +2,7 @@
 export function strumenti82(s,src,swap){
  const calc='function TICalculator({\n  onClose\n}) {';
  s=swap(s,calc,src('calcolatrice.js')+'\nfunction TICalculator({onClose,onInsert,answerMode}) {');
- s=swap(s,'RichText, TICalculator, AiChatModal,','RichText, TICalculator, CalcChat82, AiChatModal,');
+ s=swap(s,'RichText, TICalculator, AiChatModal,','RichText, TICalculator, CalcChat82, AiChatModal, ensureKatex,');
  const input=`React.createElement('input', { 'aria-label': L('Scrivi all\\'AI Coach',`;
  if(s.split(input).length!==3)throw Error('Manca una delle due chat');
  s=s.replaceAll(input,()=>`FL_LANG==='it'&&React.createElement(CalcChat82,{edit:setMsg}),\n        `+input);
@@ -25,7 +25,7 @@ export function italiano82(s,src,swap,lessons){
  s=s.replaceAll('.compose82 button','.compose82>button');
  s=swap(s,'`;\nfunction ordInjectCss()',src('calcolatrice.css')+'\n'+src('casi.css')+'\n'+src('formule.css')+'\n'+src('teoria.css')+'\n`;\nfunction ordInjectCss()');
  s=swap(s,'<input aria-label="AI Coach"', '<${K.CalcChat82} edit=${setQ}/><input aria-label="AI Coach"');
- s=swap(s,'const BASI_LIST = ', 'const RACCOLTA82 = '+JSON.stringify(lessons)+';\n'+src('casi.js')+'\n'+src('missioni.js')+'\n'+src('formule.js')+'\n'+src('teoria.js')+'\nconst BASI_LIST = ');
+ s=swap(s,'const BASI_LIST = ', 'const RACCOLTA82 = '+JSON.stringify(lessons)+';\n'+src('casi.js')+'\n'+src('missioni.js')+'\n'+src('formule.js')+'\n'+src('teoria.js')+'\n'+src('equazioni.js')+'\nconst BASI_LIST = ');
  s=swap(s,'lab:null,lessons:[l]', 'lab:null,lessons:[l,...aggiunte82(key)]');
  s=swap(s,'lessons[0]?.breve?', 'lessons.length===1&&lessons[0]?.breve?');
  s=swap(s,"<strong>${LAB78[id]?'Caso breve con simulatore':'Caso breve'} · ${l.minutes} min</strong>", "<strong>${unitLessons(u).length>1?lezioni79(unitLessons(u).length):(LAB78[id]?'Caso breve con simulatore':'Caso breve')+' · '+l.minutes+' min'}</strong>");
@@ -44,8 +44,13 @@ export function italiano82(s,src,swap,lessons){
     const motivo=val===2400?'Hai usato la base iniziale due volte. Il secondo anno anche i primi 200 € di interessi rendono il 10%.':val===420?'Hai trovato gli interessi guadagnati. Il saldo comprende anche i 2.000 € che avevi depositato.':val===2200?'Sei alla fine del primo anno. Ora applica il 10% ai 2.200 € ottenuti.':'';
     if(motivo)q.exp=motivo+'\\n\\n'+st.exp;
   }
+  if(fb&&metodo)q.conti82=esitoTex82(metodo,st.ans,st.unit,metodo[0].includes('≈'));
   const over = fb ?`);
  s=swap(s,s.slice(begin,end),num);
+
+ s=swap(s,"formula,unita,...extra});","formula,unita,arrotondato82:Math.abs(ans*100-Math.round(ans*100))>1e-6,...extra});");
+ s=swap(s,'<${Rich} text=${q.exp} cls="sm"/></div>`}', '${rispostaTex82(q)}<${Rich} text=${q.exp} cls="sm"/></div>`}');
+ s=swap(s,'<${Rich} text=${st.after} cls="sm"/>','${stimaFinale82(l,st)}<${Rich} text=${st.after} cls="sm"/>');
  // Mantieni visibile il procedimento anche nei ripassi e nelle varianti generate.
  s=swap(s,'const short = !q.lesson?.caso82','const short = !metodoQuiz82(q) && !q.lesson?.caso82');
  s=swap(s,'<div style=${{ marginTop: short ? 18 : 16,', '<${FormulaQuiz82} q=${q}/><div style=${{ marginTop: short ? 18 : 16,');
@@ -58,7 +63,7 @@ export function italiano82(s,src,swap,lessons){
  s=swap(s,"'[('+u+' × (600 − '","'['+u+' × (600 − '");
  s=swap(s,'<div style="margin-top:14px"><${Options} q=${q} sel=${sel} onSel=${onSel}', '<${FormulaQuiz82} q=${q}/><div style="margin-top:14px"><${Options} q=${q} sel=${sel} onSel=${onSel}');
  s=swap(s,"'Ogni anno anche gli interessi maturano interessi. '+fmt80(a)+' × (1 + '+p+'%)^'+n+' = '+euro80(tot)+'.'", "esitoConto82(q)");
- s=swap(s,'<div class="formula80">${q.exp}</div>','<div class="formula80">${superscritti82(q.exp)}</div><div class="percheF82">${esitoConto82(q)}</div>');
+ s=swap(s,'<div class="formula80">${q.exp}</div>','<div class="formula80">${equazione82(esitoTex82(metodoAllenati82(q),q.ans,q.unita,q.arrotondato82),superscritti82(q.exp))}</div><div class="percheF82">${esitoConto82(q)}</div>');
  s=swap(s,"function GuessStep({ st, top, onNext, scrollRef })","function GuessStep({ st, l, top, onNext, scrollRef })");
  const a=s.indexOf('function GuessStep('),b=s.indexOf('const body = html`',a);
  const g=s.indexOf('<${Rich} text=${st.q} cls="q"/>',b);
@@ -106,7 +111,8 @@ export function italiano82(s,src,swap,lessons){
     </div>\`}>
 `);
  s=swap(s,'    ${q.offerte.map(({r,y},i)=>html`<button', '    <${Formula82} metodo=${[q.fig==="limite"?"Margine mensile = limite − rata":confrontoMutui82[2]]}/>\n    ${q.offerte.map(({r,y},i)=>html`<button');
- s=swap(s,'    foot = html`<${Btn} cls="lg" onClick=${next}>Ho capito<//>`;', '    if(i===0&&scheda82?.[2])body=html`<${React.Fragment}>${body}<div class="o-pad"><${Formula82} metodo=${[scheda82[2]]}/></div><//>`;\n    foot = html`<${Btn} cls="lg" onClick=${next}>Ho capito<//>`;');
+ s=swap(s,'    foot = html`<${Btn} cls="lg" onClick=${next}>Ho capito<//>`;', '    if(i===0&&scheda82?.[2])body=html`<${React.Fragment}>${body}<div class="o-pad"><${Formula82} metodo=${[scheda82[2]]} modello=${modelliTeoria82.get(scheda82)}/></div><//>`;\n    foot = html`<${Btn} cls="lg" onClick=${next}>Ho capito<//>`;');
+ s=s.replaceAll('<${Rich} text=${conNota(q,sel).exp||\'\'} cls="sm"/>', ()=>'<${React.Fragment}>${rispostaTex82(q)}<${Rich} text=${conNota(q,sel).exp||\'\'} cls="sm"/><//>');
  // Conteggi calcolati dai capitoli reali, senza cambiare l’ordine dei corsi.
  s=swap(s,"+capitoli79(c.caps.length)}\n   click=", "+capitoli79(c.caps.length)+(corsiBase82.includes(c.code)?' · '+lezioni79(contaLezioni82(c)):'')}\n   click=");
  s=swap(s,"+capitoli79(size)} tabs=", "+capitoli79(size)+(cs.length&&cs.every(c=>corsiBase82.includes(c.code))?' · '+lezioni79(cs.reduce((t,c)=>t+contaLezioni82(c),0)):'')} tabs=");

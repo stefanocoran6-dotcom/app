@@ -231,8 +231,8 @@ const importo82=n=>cifraF82(n,2)+' €';
 function composto82(C,p,n,periodo='anno'){
  const i=p/100, fattore=(1+i).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:5});
  const P=p.toLocaleString('it-IT')+'%', N=n===1?periodo:periodo==='anno'?'anni':'semestri';
- return ['M = C × (1 + i)ⁿ',superscritti82(cifraF82(C)+' × '+fattore+'^'+n),
-   'Il numero in alto dice quante volte moltiplicare. '+(n<=3?'Scrivi '+cifraF82(C)+' × '+Array(n).fill(fattore).join(' × ')+'.':'Con la calcolatrice usa il tasto della potenza per elevare '+fattore+' a '+n+'.'),
+ return ['M = C × (1 + i)ⁿ',superscritti82(cifraF82(C)+' × (1 + '+i.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:5})+')^'+n),
+   'La parentesi conserva il capitale e aggiunge il rendimento. L’esponente '+n+' conta i periodi in cui maturano gli interessi. Arrotonda solo il risultato finale.',
    {C,p,n,fattore,first:importo82(C*(1+i)),periodo,steps:[
     ['C',cifraF82(C)+' €','capitale iniziale'],
     ['i',P+' = '+i.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:5}),'tasso per '+periodo],
@@ -356,13 +356,8 @@ const ragiona82={
 function esitoConto82(q){
  const dati=q.capitalizzazione82;
  if(!dati)return ragiona82[q.id][q.liv];
- const {C,p,n}=dati, k=1+p/100;
- const righe=Array.from({length:n},(_,j)=>{
-   const da=C*k**j,a=C*k**(j+1);
-   const op=[da,a].every(x=>Math.abs(x*100-Math.round(x*100))<1e-6)?' = ':' ≈ ';
-   return 'Anno '+(j+1)+' · '+importo82(da)+' × '+cifraF82(k,2)+op+importo82(a);
- });
- return righe.join('\n')+'\n\nIl primo anno maturano '+importo82(C*p/100)+'. Il secondo anno questi interessi producono a loro volta '+importo82(C*(p/100)**2)+'. Gli importi mostrati sono arrotondati ai centesimi. Nel calcolo tieni tutte le cifre fino alla fine.';
+ const {C,p,n}=dati, totale=C*(1+p/100)**n;
+ return 'Il saldo finale è '+importo82(totale)+'. Il primo anno maturano '+importo82(C*p/100)+'. Il secondo anno questi interessi producono a loro volta '+importo82(C*(p/100)**2)+'. Il tasso è lo stesso. Cresce la somma su cui lo applichi. Arrotonda solo il risultato finale.';
 }
 // Per le partite generate la correzione completa (dati, passaggi e motivo
 // dell’errore) è già prodotta dal generatore a partire dallo stesso problema.
@@ -418,19 +413,22 @@ function metodoQuiz82(q){
  if(q.key==='basi-1-3')return composto82(1000,5,2);
  if(q.key==='basi-1-3#1')return composto82(2000,4,3);
  if(q.key==='pratica-effettivo')return composto82(1000,6,2,'semestre');
- if(q.key==='pratica-sconto-tempo')return ['C = M ÷ (1 + i)ⁿ','1.210 ÷ 1,10²','M è il premio futuro, i il tasso di un anno e n il numero di anni. Dividi per 1,10 due volte per risalire al capitale C di oggi.'];
+ if(q.key==='pratica-sconto-tempo')return ['C = M ÷ (1 + i)ⁿ','1.210 ÷ (1 + 0,10)²','M è il premio futuro, i il tasso di un anno e n il numero di anni. Dividi per 1,10 due volte per risalire al capitale C di oggi.'];
  if(q.key==='basi-1-2'&&!q.variant)return ['I = C × i × n','5.000 × 0,02 × 3','C è il capitale prestato. Usa il tasso i in decimale e moltiplica per gli anni n. Si chiedono solo gli interessi I.'];
  const rule=regoleScelta82[q.key];
  return rule?[rule]:null;
 }
 // Il conto compare prima di rispondere, il risultato solo nella correzione.
-function Formula82({metodo,title='Formula',guide=false}){
+function Formula82({metodo,title='Formula',guide=false,modello}){
  const [open,setOpen]=useState(guide);
  if(!metodo)return null;
  const [formula,conto,aiuto,c]=metodo;
+ const {regola,dati}=datiMetodo82(metodo);
  return html`<section class="metodo82" aria-label="Formula da usare">
    <div class="regola82"><span class="titoloF82">${title}</span>
-    <div class=${c?'simboli82':'testoF82'}>${c?html`<${React.Fragment}><mark>M</mark> = C × (1 + i)<sup>n</sup><//>`:formula}</div>
+    <div class=${c?'simboli82':'testoF82'}>${equazione82(modello?.regola||regola,formula)}</div>
+    ${!c&&regoleTex82.has(formula)&&html`<span class="sottoF82">${modello?.legenda||formula}</span>`}
+    ${modello&&html`<strong class="esempioEq82">${equazione82(modello.esempio)}</strong>`}
     ${c&&html`<span class="sottoF82">C = ${c.steps[0][1]} · i = ${c.steps[1][1].split(' = ')[0]} · n = ${c.steps[2][1]}</span>`}
    </div>
    ${conto&&html`<button class="passi82" type="button" aria-expanded=${open} onClick=${()=>setOpen(!open)}>
@@ -438,9 +436,9 @@ function Formula82({metodo,title='Formula',guide=false}){
    ${open&&html`<div class="sviluppo82">
        ${c&&html`<${React.Fragment}>
        <dl>${c.steps.map(([sim,v,lab])=>html`<div key=${sim}><dt>${sim}</dt><dd>${lab} <strong>${v}</strong></dd></div>`)}</dl>
-       <p>Il numero 1 rappresenta il 100% del capitale. Dividi la percentuale per 100 e aggiungila a 1. Ottieni <strong>${'1 + '+c.steps[1][1].split(' = ')[1]+' = '+c.fattore}</strong>.</p>
+       <p>Il numero 1 rappresenta il capitale intero. Per esprimere il tasso in decimali, dividi la percentuale per 100.</p>
        <//>`}
-       <strong class="contiF82">${conto}</strong><p>${aiuto}</p>
+       <strong class="contiF82">${equazione82(dati,conto)}</strong><p>${aiuto}</p>
        ${c&&c.n>1&&html`<p>Al termine del primo ${c.periodo} hai <strong>${c.first}</strong>. È su questa cifra che calcoli gli interessi del secondo ${c.periodo}.</p>`}
    </div>`}
  </section>`;
@@ -471,7 +469,7 @@ function riscriviComposto82(){
  if(!l)return;
  const [stima,primo,grafico,teoria,num]=l.flow;
  stima.q='Lasci 1.000 € sul conto per 30 anni al 5% fisso annuo. Gli interessi restano investiti. Senza costi, imposte o altri movimenti, a quanto arrivi? Prova a stimarlo.';
- stima.after='Moltiplichi per 1,05 una volta all’anno. Con 1.000 × 1,05³⁰ arrivi a circa **4.322 €**. Se guadagnassi 50 € fissi all’anno avresti 2.500 €. Scopriamo da dove arriva la differenza.';
+ stima.after='Con gli interessi reinvestiti arrivi a circa **4.322 €**. Se guadagnassi sempre 50 € all’anno avresti 2.500 €. Scopriamo perché i risultati sono così diversi.';
  primo.t='Perché il secondo anno guadagni di più?';
  primo.x='Il tasso resta al 5%. Quello che cambia è la cifra su cui lo calcoli. Con l’**interesse composto**, gli interessi che lasci sul conto si aggiungono al capitale.\n\nTocca un anno per seguire i tuoi 1.000 €.';
  primo.widget='primoComposto82';delete primo.fig;
@@ -480,19 +478,20 @@ function riscriviComposto82(){
  teoria.x='Cerchi il **montante**, cioè la somma che hai alla fine. In questo esempio il tasso resta fisso e gli interessi si aggiungono al saldo ogni anno.';
  l.note='Per trovare solo gli interessi guadagnati sottrai al montante il capitale iniziale. In simboli, I = M − C.';
  num.q='Depositi 2.000 € al 10% annuo composto. Lasci gli interessi sul conto. Quanto hai in totale dopo 2 anni, senza costi né imposte?';
- num.exp='**Anno 1**  ·  2.000 × 1,10 = 2.200 €.\n**Anno 2**  ·  2.200 × 1,10 = **2.420 €**.\n\nHai guadagnato 420 €. I 20 € in più rispetto all’interesse semplice sono il 10% dei primi 200 € di interessi.';
+ num.exp='**Hai guadagnato 420 € di interessi.** Il primo anno maturano 200 €. Il secondo anno il 10% si applica ai 2.200 € già sul conto. I 20 € in più rispetto all’interesse semplice sono il rendimento dei primi 200 € di interessi.';
+ l.ex[0].exp='Il primo anno guadagni 50 €. Il secondo anno, oltre agli stessi 50 €, maturano 2,50 € sui primi interessi. Il saldo comprende anche i 1.000 € che avevi depositato.';
  l.ex[0].q='Lasci 1.000 € al 5% annuo composto per due anni. Qual è il saldo finale, interessi inclusi?';
  l.ex[0].note=['Hai calcolato due volte il 5% sui 1.000 € iniziali. Nel secondo anno maturano interessi anche sui primi 50 €.','','Hai trovato il saldo del primo anno. Moltiplica per 1,05 ancora una volta.'];
  l.ex[1].note=['Il 4% si applica al saldo aggiornato, che aumenta dopo ogni anno.','Ti sei fermato al secondo anno. Per il terzo usa come base 2.163,20 €.',''];
- l.ex[1].exp='**Anno 1**  ·  2.000 × 1,04 = 2.080 €.\n**Anno 2**  ·  2.080 × 1,04 = 2.163,20 €.\n**Anno 3**  ·  2.163,20 × 1,04 ≈ **2.249,73 €**.\n\nIl saldo cresce tre volte. Arrotonda solo alla fine.';
+ l.ex[1].exp='Gli interessi si aggiungono al saldo per tre anni. Dopo due anni hai 2.163,20 €. È su questa cifra che matura il rendimento del terzo anno. Arrotonda solo il risultato finale.';
 }
 riscriviComposto82();
 function LibroComposto82(){
  return html`<${React.Fragment}>
   <${Formula82} metodo=${composto82(1000,5,2)} guide=${true}/>
   <div class="libro82">
-   <h2>Due anni, due moltiplicazioni</h2>
-   <p>1.000 × 1,05 × 1,05 = <strong>1.102,50 €</strong></p>
+   <h2>Quanto hai dopo due anni?</h2>
+   <p>${equazione82(tex82`M=1.000\times(1+0{,}05)^2=1.102{,}50\,\text{€}`)}</p>
    <p>Con l’interesse semplice aggiungi sempre 50 € all’anno e arrivi a 1.100 €. Qui il secondo anno hai guadagnato altri <strong>2,50 €</strong> sui 50 € del primo anno.</p>
    <p>Con un tasso semestrale conteresti i semestri. Ad esempio, in due anni avresti quattro periodi. Tasso e numero di periodi devono riferirsi alla stessa durata.</p>
    <a href="https://openstax.org/books/contemporary-mathematics/pages/6-4-compound-interest" target="_blank" rel="noopener noreferrer">Approfondisci su OpenStax ↗</a>

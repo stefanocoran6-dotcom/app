@@ -67,6 +67,8 @@ function run(){
  const verifica=(m,chiave)=>{
    assert.ok(m&&m.slice(0,3).length===3&&m.slice(0,3).every(x=>typeof x==='string'&&x.trim()),chiave);
    assert.doesNotMatch(m.join(' '),/NaN|undefined|Infinity|\^/,chiave);
+   const {regola,dati}=datiMetodo82(m);
+   assert.ok(regola&&dati,chiave+" "+m[1]);
    let level=0;
    for(const c of m[1]){
      if('(['.includes(c))level++;
@@ -85,8 +87,15 @@ function run(){
  assert.equal(quiz.filter(metodoQuiz82).length,94);
  assert.ok(Object.keys(regoleScelta82).every(key=>quiz.some(q=>q.key===key)));
  const composto=lessonByKey('basi-1-3'),num=lessonSteps(composto).find(st=>st.k==='num');
- assert.equal(metodoNum82(composto,num)[1],'2.000 × 1,10²');
+ assert.equal(metodoNum82(composto,num)[1],'2.000 × (1 + 0,10)²');
  assert.equal(num.ans,2420);
+ const modelli=lezioni.map(teoriaLezione82).filter(t=>t[2]).map(t=>modelliTeoria82.get(t));
+ assert.equal(modelli.length,126);
+ for(const m of modelli)assert.ok(m?.regola&&m.esempio&&m.esempio.includes('='));
+ assert.equal(modelliTeoria82.get(ideeBase82['1-3']).esempio,String.raw`M=100\times (1+0{,}10)^2=121\,\text{€}`);
+ for(const [id,f] of Object.entries(formule82))assert.ok(contoTex82(f),id);
+ for(const q of quiz.filter(metodoQuiz82))assert.ok(datiMetodo82(metodoQuiz82(q)).regola,q.key);
+
  assert.equal(importo82(1000*1.05**3),'1.157,63 €');
  for(const seed of [0,1,37,194,336,526,8099]){
    for(const [id,[topic]] of Object.entries(CONTI80))for(let liv=0;liv<3;liv++){

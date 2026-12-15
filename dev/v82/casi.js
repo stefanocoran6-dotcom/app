@@ -74,7 +74,11 @@ function Missione82({l,st,top,onNext,scrollRef}){
    const term=n<0?'('+valore82(n)+')':valore82(n);
    const op=Math.abs(calc(n)-Number(calc(n).toFixed(2)))>1e-8?' ≈ ':' = ';
    const raw=superscritti82(formule82[st.id].replaceAll('□',term));
-   return raw+op+valore82(calc(n),out);
+   const conto=contoTex82(raw);
+   const v=valore82(calc(n)).replace(',','{,}');
+   const suffix=out==='%'?'':out?'\\,\\text{'+out+'}':'';
+   const risultato=conto&&(conto+(op.includes('≈')?'\\approx ':'=')+v+suffix);
+   return equazione82(risultato,raw+op+valore82(calc(n),out));
  };
  return html`<${Flow} top=${top} scrollRef=${scrollRef} foot=${foot}>
    <section class="missione82 o-pad">
