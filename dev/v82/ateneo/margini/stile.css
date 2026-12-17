@@ -43,3 +43,24 @@
 .scala87::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px solid #213b55}
 .scala87>div{border-radius:8px;position:absolute;top:0;bottom:0}
 @media(max-width:370px){.percorso86 .fasi87 button,.percorso86 .scenari87 button{font-size:14px}.piano87{padding:11px}.riga87{font-size:13px}}
+
+.invito83.porta86.imb88{background:#f1edff;border-color:#cfc1f6}
+.graf88{margin:18px auto 6px;max-width:480px;line-height:1.35;font-size:15px}
+.graf88 figcaption{text-align:center;font-weight:800}
+.graf88 svg{display:block;color:#35415b;font-size:13px;font-weight:650;fill:currentColor}
+.leg88,.rami88{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:14px}
+.leg88>div{border-top:3px solid #5f37b4;padding:7px 0;color:#563299;font-weight:700}
+.leg88>div+div{border-top:3px dashed #10705a;color:#0b7059}
+.leg88 b,.rami88 strong{display:block;font-size:21px;font-weight:850;font-variant-numeric:tabular-nums}
+.rami88>div{border:1px solid #cfe1dd;background:#edf9f5;padding:13px;border-radius:16px;line-height:1.5}
+.rami88>div.si88{background:#f2effe;border-color:#ded6f5}
+.rami88 small{display:block;font-size:14px}
+.rami88 b{display:block;margin-top:12px}
+.percorso86 .barra88{font-size:16px;font-weight:750;display:block;margin:10px 0 2px}
+.percorso86 .barra88 input{width:100%;display:block;height:42px;accent-color:#5f37b4}
+.piano87 p{margin:10px 0 14px}
+@media(max-width:370px){.leg88,.rami88 small{font-size:13px}.rami88>div{padding:10px}.rami88 strong{font-size:19px}}
+
+.p84.percorso86 button.opz84[aria-pressed=true]:hover,.p84.percorso86 button.opz84[aria-pressed=true]:focus{background:#193653;color:#fff}
+.percorso86 .graf88{margin:18px auto 10px}
+

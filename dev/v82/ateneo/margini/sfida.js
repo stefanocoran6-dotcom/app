@@ -47,7 +47,7 @@ function Compito86({s,a,q,nav}){
  const successiva=scegli86(s,m,s.livello,q.tipo);
  const tutte=g&&g.risposte.length===g.elenco.length;
  const risolti=g?.risposte.filter(x=>x.ok).length;
- const finale=m.id==='finale'||m===consiglio87;
+ const finale=m.id==='finale'||m===consiglio87||m===bivio88;
  const piu=altro86(s,q);
  const attuali=s.esiti?.[q.uid]?.voti;
  const rank=livello86(s,m);
@@ -59,6 +59,7 @@ function Compito86({s,a,q,nav}){
     <div class="problema84"><p>${q.caso}</p><${Dati86} righe=${q.dati}/></div>
     ${q.numeri.length>0&&a.formulario!==false&&html`<${Formulario86} m=${m} q=${q}/>`}
     <details class="guida86" onToggle=${aiuto}><summary>Metodo ed esempio · con aiuto</summary><${Metodo86} m=${m}/>
+      ${m===bivio88&&html`<div><h3>Un esempio con dati diversi</h3><${Passi86} righe=${m.calcoli(m.esempio)}/></div>`}
       ${!finale&&html`<div><h3>Un esempio con dati diversi</h3><${Passi86} righe=${m.simula(m.esempio).passaggi}/></div>`}
     </details>
     <h2>${q.domanda}</h2>

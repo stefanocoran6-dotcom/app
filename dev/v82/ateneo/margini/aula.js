@@ -1,14 +1,15 @@
 function Porta86({nav,l,code,breve=false}){
- return html`<${Portale87} key="prima" nav=${nav} l=${l} code=${code} breve=${breve}/><${Portale87} key="dopo" nav=${nav} l=${l} code=${code} breve=${breve} banca=${true}/>`;
+ return html`<${Portale87} key="nuovo" nav=${nav} l=${l} code=${code} breve=${breve} banca="rimborsi"/><${Portale87} key="prima" nav=${nav} l=${l} code=${code} breve=${breve}/><${Portale87} key="dopo" nav=${nav} l=${l} code=${code} breve=${breve} banca=${true}/>`;
 }
 function Portale87({nav,l,code,breve,banca=false}){
- const list=(banca?tassi87:moduli86).filter(m=>l?m.chiavi.includes(l.key):code?m.code===code||m.chiavi.some(k=>lessonByKey(k)?.course?.code===code):true);
+ const nuovo=banca==='rimborsi';
+ const list=gruppo88(banca).filter(m=>l?m.chiavi.includes(l.key):code?m.code===code||m.chiavi.some(k=>lessonByKey(k)?.course?.code===code):true);
  if(!list.length)return null;
  const m=(l||code)&&list.length===1?list[0]:null;
- const vai=()=>m?nav.go('studio86',{id:m.id}):nav.go(banca?'tassi87':'margini86',{});
- return html`<button class=${banca?'invito83 porta86 tassi87':'invito83 porta86'} type="button" onClick=${vai}>
-  <span><small>${m?'Lezione e simulatore':banca?'Depositi, obbligazioni e swap':breve?'Sfida individuale · 5 casi':'Dal bilancio ai futures · 3 livelli'}</small>
-   <strong>${m?m.tema:banca?'Rischio di tasso':'Sfide sui margini'}</strong></span>
+ const vai=()=>m?nav.go('studio86',{id:m.id}):nav.go(nuovo?'rimborsi88':banca?'tassi87':'margini86',{});
+ return html`<button class=${nuovo?'invito83 porta86 imb88':banca?'invito83 porta86 tassi87':'invito83 porta86'} type="button" onClick=${vai}>
+  <span><small>${m?'Lezione e simulatore':nuovo?'Mutui, obbligazioni e coperture':banca?'Depositi, obbligazioni e swap':breve?'Sfida individuale · 5 casi':'Dal bilancio ai futures · 3 livelli'}</small>
+   <strong>${m?m.tema:nuovo?'Rimborsi anticipati':banca?'Rischio di tasso':'Sfide sui margini'}</strong></span>
   <span aria-hidden="true">→</span>
  <//>`;
 }
@@ -49,15 +50,16 @@ function Riprendi86({s,nav,banca=false}){
  return html`<button type="button" class="btn84 soft84" onClick=${()=>nav.go('prova86',{})}>Riprendi · ${q.titolo}${a.serie?' · Giro misto':''}</button>`;
 }
 function Ingresso86({nav,banca=false}){
- const gruppo=banca?tassi87:moduli86;
+ const nuovo=banca==='rimborsi',gruppo=gruppo88(banca);
  const attinente=a=>temi86[codici86[a?.uid]?.tema]?.banca===banca;
  const s=leggiStato86(useS2()),records=Object.values(s.esiti||{}).filter(attinente),due=ripassi86(s,Date.now()).filter(attinente);
  const n=records.filter(x=>x.solo).length;
  const altre=Object.values(s.bozze||{}).filter(x=>attinente(x)&&!x.serie);
- const giro=s.bozze?.[banca?"giroBanca":"giro"]||attinente(s.attuale)&&s.attuale?.serie?.risposte.length<s.attuale?.serie?.elenco.length;
- return html`<${Page79} nav=${nav} title=${banca?'Rischio di tasso':'Sfide sui margini'} color=${banca?'#ccdefe':'#b4eace'} pose="allena" pill="5 temi · 3 livelli">
+ const giro=s.bozze?.[nomeGiro88(banca)]||attinente(s.attuale)&&s.attuale?.serie?.risposte.length<s.attuale?.serie?.elenco.length;
+ return html`<${Page79} nav=${nav} title=${nuovo?'Rimborsi anticipati':banca?'Rischio di tasso':'Sfide sui margini'} color=${nuovo?'#e1d8ff':banca?'#ccdefe':'#b4eace'} pose="allena" pill="5 temi · 3 livelli">
   <div class="p84 percorso86">
-   ${banca?html`<p>Sei nella tesoreria di Banca Riva. I prestiti rendono di più, ma i clienti spostano i depositi. Scopri quanto guadagnerà la banca nei prossimi dodici mesi e quanto valgono oggi le sue promesse.</p>`:html`<p>Di ogni euro di vendite quanto rimane all’impresa? E quanti soldi servono per tenere aperta una posizione? La parola è la stessa. Cambiano il rischio e il conto da fare.</p>`}
+   ${nuovo?html`<p>Velonda vuole restituire un prestito in anticipo. Perché la banca potrebbe preferire aspettare? Segui il denaro dai mutui delle famiglie fino alla decisione di chi gestisce il rischio.</p>
+   <button class="btn84 soft84" type="button" onClick=${()=>nav.go('bivio88',{})}>Prova il caso interattivo · Il bivio di Velonda →</button>`:banca?html`<p>Sei nella tesoreria di Banca Riva. I prestiti rendono di più, ma i clienti spostano i depositi. Scopri quanto guadagnerà la banca nei prossimi dodici mesi e quanto valgono oggi le sue promesse.</p>`:html`<p>Di ogni euro di vendite quanto rimane all’impresa? E quanti soldi servono per tenere aperta una posizione? La parola è la stessa. Cambiano il rischio e il conto da fare.</p>`}
    <div class="metriche84"><div><b>${records.length} / ${Object.values(codici86).filter(attinente).length}</b>prove affrontate</div><div><b>${n}</b>corrette senza aiuti</div></div>
    <${Riprendi86} s=${s} nav=${nav} banca=${banca}/>
    ${altre.length>0&&html`<details><summary>Altre prove in sospeso · ${altre.length}</summary>
@@ -67,7 +69,7 @@ function Ingresso86({nav,banca=false}){
    <${Livelli86} s=${s}/>
    <button class="btn84" type="button" onClick=${()=>apriProva86(nav,s,iniziaGiro86(s,banca))}>${giro?'Riprendi il giro misto':'Inizia il giro misto · 5 casi'}</button>
    <small>Un caso per tema. Per prepararti prima della sfida, apri una lezione e modifica i dati dell’esempio.</small>
-   ${banca&&html`<button type="button" class="link84" onClick=${()=>nav.go('studio86',{id:'banca'})}>Ripassa le basi del margine d’interesse →</button>`}
+   ${banca===true&&html`<button type="button" class="link84" onClick=${()=>nav.go('studio86',{id:'banca'})}>Ripassa le basi del margine d’interesse →</button>`}
    <button type="button" class="btn84 soft84" onClick=${()=>nav.go('carte87',{banca})}>Ripassa con le flashcard</button>
    <h2>Studia un tema</h2>
    <div class="indice86">${gruppo.map((m,i)=>{
@@ -77,8 +79,9 @@ function Ingresso86({nav,banca=false}){
        <small>${viste} di ${m.prove.length} · ${s.diari?.[m.id]?.fase?'Riprendi · ':''}Livello ${s.livello||livello86(s,m)}</small></span><b aria-hidden="true">→</b>
      </button>`;
    })}</div>
-   <button class="btn84 finale86" type="button" onClick=${()=>nav.go(banca?'riva87':'comitato86',{})}>${banca?'Comitato di Banca Riva':'Caso finale · Il piano di Velonda'}</button>
-   <button class="link84" type="button" onClick=${()=>nav.replace(banca?'margini86':'tassi87',{})}>${banca?'Vai alle sfide sui margini':'Vai al rischio di tasso'} →</button>
+   <button class="btn84 finale86" type="button" onClick=${()=>nav.go(nuovo?'bivio88':banca?'riva87':'comitato86',{})}>${nuovo?'Caso finale · Il bivio di Velonda':banca?'Comitato di Banca Riva':'Caso finale · Il piano di Velonda'}</button>
+   <button class="link84" type="button" onClick=${()=>nav.replace(nuovo?'tassi87':banca?'margini86':'tassi87',{})}>${nuovo?'Ripassa il rischio di tasso':banca?'Vai alle sfide sui margini':'Vai al rischio di tasso'} →</button>
+   ${!nuovo&&html`<button class="link84" type="button" onClick=${()=>nav.replace('rimborsi88',{})}>Vai ai rimborsi anticipati →</button>`}
    <details><summary>Come funziona il punteggio</summary>
     <p>Conta l’ultimo tentativo per ciascuna traccia. Il punteggio automatico valuta numeri e scelte. La motivazione ha una griglia separata. Il calendario ripropone gli errori e le risposte assistite il giorno successivo, poi distanzia i successi fino a 30 giorni.</p>
     <p>I livelli sono interni a Centcraft, progetto indipendente. Esempi e contratti sono simulati. Il salvataggio è locale e separato dai punti delle lezioni.</p>
