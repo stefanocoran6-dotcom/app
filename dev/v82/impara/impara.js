@@ -39,7 +39,17 @@ function Learn82({nav}){
  const traccia=useRef(null);
  useEffect(()=>{
    const el=traccia.current,adesso=el?.querySelector('[aria-current]');
-   if(adesso)el.scrollLeft=Math.max(0,adesso.offsetLeft-(el.clientWidth-adesso.offsetWidth)/2);
+   if(!adesso)return;
+   // Ricentra alla rotazione senza ostacolare lo scorrimento manuale.
+   const centra=()=>{if(el.clientWidth)el.scrollLeft=Math.max(0,adesso.offsetLeft-(el.clientWidth-adesso.offsetWidth)/2)};
+   centra();
+   if(typeof ResizeObserver==='undefined'){
+    window.addEventListener('resize',centra);
+    return ()=>window.removeEventListener('resize',centra);
+   }
+   const osserva=new ResizeObserver(centra);
+   osserva.observe(el);
+   return ()=>osserva.disconnect();
  },[e?.id]);
  const gruppo=sezione91(x), svolti=gruppo.filter(a=>p.esiti.get(a)).length;
  const rimaste=p.fila.slice(1,3);
