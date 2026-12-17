@@ -36,7 +36,66 @@ function run(){
  assert.equal(TAB_NAMES.map(t=>t[0]).join('/'),'home/allenati/news/coach/profilo');
  assert.equal(GIORNO_N,7);assert.equal(SCALATA_N,27);assert.equal(QUIZ_N,20);assert.equal(TEMPO_S,60);
  assert.equal(mappa().caps.length,261);
- assert.equal(mappa().caps.flatMap(x=>unitLessons(x.u)).length,424);
+ assert.equal(mappa().caps.flatMap(x=>unitLessons(x.u)).length,527);
+ const mercati=mappa().caps.filter(x=>x.corso.mat.cat==='mercati');
+ assert.equal(mercati.length,103);
+ assert.equal(new Set(mercati.map(x=>x.corso.code)).size,13);
+ const mercato=mercati.flatMap(x=>unitLessons(x.u)), casi=mercato.filter(l=>l.breve);
+ assert.equal(mercato.length,263);
+ assert.equal(new Set(mercato.map(l=>l.key)).size,263);
+ assert.equal(casi.length,93);
+ assert.equal(casi.filter(l=>l.contoCaso82).length,89);
+ let giochi=0;
+ for(const x of mercati){
+   const nuove=unitLessons(x.u).filter(l=>l.mercato82);
+   assert.equal(nuove.length,1);
+   const [l]=nuove, k=x.corso.code+'-'+x.n;
+   assert.equal(l.mercato82,k);
+   assert.equal(lessonByKey(l.key),l);
+   assert.ok(cerca78(l.title).some(e=>e.l.key===l.key),k);
+   const steps=lessonSteps(l), num=steps[1];
+   assert.match(steps.map(s=>s.k).join('/'),/^q\/num\/page\/(bucket\/|order\/)?q$/,k);
+   assert.ok(Number.isFinite(num.ans)&&num.ans>=0&&num.soluzione&&num.exp,k);
+   assert.equal(indizioConto82(l,num,0),num.hint,k);
+   assert.equal(metodoNum82(l,num)[1],num.soluzione,k);
+   if(steps.length===5){
+     giochi++;
+     const g=steps[3];
+     assert.ok(g.items.length>=3&&g.t&&g.after,k);
+     if(g.k==='bucket')for(const [item,i,why] of g.items)assert.ok(item&&g.buckets[i]&&why,k);
+     else assert.equal(new Set(g.items).size,g.items.length,k);
+   }
+   const qs=lessonQuestions(l);
+   assert.equal(qs.length,2);
+   qs.forEach((q,i)=>{
+     assert.equal(indizioQuiz82(q),l.ex[i].hint,k);
+     assert.equal(new Set(q.options).size,3);
+     assert.equal(q.note[q.ans],'',k);
+     assert.equal(q.note.filter(Boolean).length,2,k);
+   });
+ }
+ assert.equal(giochi,50);
+ for(const l of mercato.filter(l=>l.mercato82||l.breve)){
+   const t=teoriaLezione82(l), m=modelliTeoria82.get(t);
+   assert.ok(t?.[1]&&t[3],l.key);
+   assert.doesNotMatch(t.join(' '),/NaN|undefined|Infinity/,l.key);
+   if(l.mercato82||l.contoCaso82)assert.ok(m?.regola&&m.legenda&&m.esempio,l.key);
+ }
+ assert.equal(new Set(Object.keys(borsa82).map(k=>k.split('-')[0])).size,13);
+ for(const [k,m] of Object.entries(borsa82)){
+   assert.ok(lessonByKey('mercati-'+k),k);
+   const [a,b,step,start,goal]=m.scala, esiti=[];
+   assert.ok(!datiBorsa82(m,start).win,k);
+   for(let i=0;i<=Math.round((b-a)/step);i++){
+     const v=+(a+i*step).toFixed(5), d=datiBorsa82(m,v);
+     assert.ok(d.high>d.low&&Number.isFinite(d.ty),k);
+     assert.doesNotMatch(d.eq+d.points,/NaN|undefined|Infinity|@/,k);
+     if(d.win)esiti.push(v);
+   }
+   assert.equal(esiti.join(','),({'Az3-4':'30,70','De3-2':'54,66'})[k]||String(goal),k);
+ }
+ assert.equal(datiBorsa82(borsa82['Ob1-2'],10).y.toFixed(2),'100.00');
+ console.log('OK · Mercati · 103 lezioni, 93 casi, 50 giochi e 13 grafici.');
  const base=['Ba1','Ba2','Nu1','Nu2'].flatMap(c=>mappa().corsi[c].caps);
  assert.equal(base.length,32);
  const lezioni=base.flatMap(x=>unitLessons(x.u));

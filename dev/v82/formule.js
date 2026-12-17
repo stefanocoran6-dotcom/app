@@ -104,6 +104,7 @@ const regoleCasi82={
  backtest:['Probabilità di almeno un allarme = 1 − probabilità di nessun allarme','(1 − 0,90²) × 100','Per le due prove indipendenti moltiplica tra loro le probabilità di evitare l’allarme. Togli il prodotto da 1 e passa alla percentuale.']
 };
 const metodoNum82=(l,st)=>{
+ if(l.mercato82)return [l.schedaMercato82[2],st.soluzione,st.hint];
  if(l.key==='basi-1-3'&&st.n===4)return composto82(2000,10,2);
  if(!l.caso82)return l.key.startsWith('basi-')?regoleBase82[l.key.slice(5)+'/'+st.n]:null;
  const [rule,calc,tip]=regoleCasi82[l.key.slice(8)]||[];
@@ -450,6 +451,7 @@ function spiegaSaldo82(val){
  return 'Per il secondo anno parti dal saldo aggiornato.';
 }
 function indizioQuiz82(q){
+ if(q.lesson?.mercato82)return q.lesson.ex[q.key.endsWith('#1')?1:0].hint;
  if(q.key==='basi-1-3')return 'Immagina due conti. Dopo il trasferimento, quali soldi restano sul conto che paga gli interessi?';
  if(q.key==='basi-1-3#1')return 'Segna sul calendario ogni fine anno. Quante volte cambia il saldo prima di arrivare alla scadenza?';
  const richiamo={

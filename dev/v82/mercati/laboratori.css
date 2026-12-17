@@ -1,0 +1,31 @@
+.o-app .borsa82{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:620px;margin:0 auto;padding-block:10px 24px;color:#142038}
+.borsa82 .capoIdea82{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.o-app .borsa82 h1{font-size:clamp(23px,6.6vw,31px);font-weight:800;line-height:1.06;letter-spacing:-.03em;margin:8px 0 0;text-wrap:pretty}
+.o-app .borsa82 p{margin:0;font-size:17px;font-weight:550;line-height:1.36}
+.borsa82 .grafico82{padding:14px;background:#e6f3ff;border-radius:20px;border:2px solid #142038}
+.grafico82>div,.sceltaBorsa82,.estremi82,.o-app .borsa82 .between82{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.grafico82>div:first-child{align-items:flex-end;font-size:14px;font-weight:700;line-height:1.18}
+.grafico82>div:first-child>div:last-child{color:#086246;text-align:right}
+.grafico82 strong{display:block;font-weight:850;font-size:clamp(19px,5.4vw,25px);white-space:nowrap;letter-spacing:-.025em;margin-top:3px}
+.linea82{margin-block:8px 4px;align-items:stretch!important}
+.linea82 svg{flex:1;min-width:0;align-self:center}
+.linea82 small{display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding-block:2px;white-space:nowrap}
+.grafico82 small{font-weight:700;font-size:12px;line-height:1.12}
+.estremi82{text-align:center}
+.estremi82 span{white-space:nowrap}
+.sceltaBorsa82 label{display:grid;gap:2px;flex:1;min-width:0;place-items:center;font-size:15px;line-height:1.25;text-align:center;font-weight:700}
+.sceltaBorsa82 b{font-size:22px;letter-spacing:-.02em}
+.o-app .sceltaBorsa82 button{display:grid;place-items:center;flex:none;width:46px;height:46px;border:2px solid #142038;background:#fff;border-radius:14px;box-shadow:0 3px #142038;font-size:24px;font-weight:800}
+.o-app .sceltaBorsa82 button:disabled{opacity:.35}
+.o-app .sceltaBorsa82 button:active{transform:translateY(2px);box-shadow:none}
+.sceltaBorsa82 input{min-width:0;width:100%;height:34px;accent-color:#142038}
+.esitoBorsa82:not(:empty){border-radius:15px;background:#d9f6e8;padding:12px 14px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.esitoBorsa82:empty{display:none}
+.o-app .borsa82 .o-link{min-height:44px}
+.o-app .borsa82 .capoIdea82 img{flex:none}
+.o-app .borsa82 .between82{flex-wrap:wrap}
+.o-app .idea82>p,.o-app .legendaEq82{white-space:pre-line}
+.o-app .borsaLabel82{margin-bottom:10px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;background:#ffdf70;color:#142038;padding:5px 9px;border-radius:10px}
+@media(max-height:700px){.o-app .borsa82{gap:9px;padding-top:0}.o-app .borsa82 p{font-size:16px}.borsa82 .grafico82{padding:10px}.o-app .borsa82 .capoIdea82 img{max-width:56px}}
+.page79 .card79+.subject79{margin-top:22px}
+.page79 .head79 .o-pill{text-wrap:balance}

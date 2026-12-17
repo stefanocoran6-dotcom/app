@@ -615,6 +615,7 @@ function ContoSuRichiesta82({tex}){
  </div>`;
 }
 function rispostaTex82(q){
+ if(q.lesson?.contoCaso82)return equazione82(q.lesson.contoCaso82);
  if(q.conti82&&q.key==='basi-1-3~4')return html`<${ContoSuRichiesta82} tex=${q.conti82}/>`;
  if(q.conti82)return equazione82(q.conti82);
  const metodo=metodoQuiz82(q);

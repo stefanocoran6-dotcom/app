@@ -149,6 +149,7 @@ const ideeRipasso82={
  '6-3':['Le fasi del ciclo','Il ciclo economico alterna fasi di espansione e contrazione dell’attività. Il PIL reale misura la produzione al netto delle variazioni dei prezzi.','','Se i prezzi raddoppiano ma si produce la stessa quantità, il valore in euro aumenta anche senza crescita reale.']
 };
 function teoriaLezione82(l){
+ if(l?.schedaMercato82)return l.schedaMercato82;
  const k=l?.key||'';
  if(k.startsWith('basi-'))return ideeBase82[k.slice(5)]||ideeRipasso82[k.slice(5)];
  if(k.startsWith('pratica-'))return ideeCasi82[k.slice(8)];

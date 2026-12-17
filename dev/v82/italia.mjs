@@ -46,7 +46,7 @@ export function italiano82(s,src,swap,lessons){
  num=swap(num,"setFb(Math.abs(val - st.ans) <= (st.tol || 0) + 1e-9 ? 'ok' : 'ko')",
    'Math.abs(val-st.ans)<=(st.tol||0)+1e-9?setFb("ok"):metodo&&!fase82?faseNum82(1):setFb("ko")');
  num=swap(num,'const over = fb ?',`if(fb&&metodo){
-    q.conti82=esitoTex82(metodo,st.ans,st.unit,metodo[0].includes('≈'));
+    q.conti82=st.soluzione||esitoTex82(metodo,st.ans,st.unit,metodo[0].includes('≈'));
     if(l.key==='basi-1-3')q.exp='**Saldo finale di '+withUnit(st.ans,st.unit,ansDec)+'.** '+(ok?'':spiegaSaldo82(val)+' ')+st.exp;
   }
   const over = !fb&&fase82===1 ? html\`<\${Riprova82} consiglio=\${indizioConto82(l,st,val)}
@@ -115,7 +115,7 @@ export function italiano82(s,src,swap,lessons){
  s=swap(s,'    foot = html`<${Btn} cls="lg" onClick=${next}>Ho capito<//>`;', '    if(i===0&&scheda82?.[2]&&!st.text?.includes("$$"))body=html`<${React.Fragment}>${body}<div class="o-pad"><${Formula82} esempio=${scheda82[3]} metodo=${[scheda82[2]]} modello=${modelliTeoria82.get(scheda82)}/></div><//>`;\n    foot = html`<${Btn} cls="lg" onClick=${next}>Ho capito<//>`;');
  s=s.replaceAll('<${Rich} text=${conNota(q,sel).exp||\'\'} cls="sm"/>', ()=>'<${React.Fragment}>${rispostaTex82(q)}<${Rich} text=${conNota(q,sel).exp||\'\'} cls="sm"/><//>');
  // Conteggi calcolati dai capitoli reali, senza cambiare l’ordine dei corsi.
- s=swap(s,"+capitoli79(c.caps.length)}\n   click=", "+capitoli79(c.caps.length)+(corsiBase82.includes(c.code)?' · '+lezioni79(contaLezioni82(c)):'')}\n   click=");
- s=swap(s,"+capitoli79(size)} tabs=", "+capitoli79(size)+(cs.length&&cs.every(c=>corsiBase82.includes(c.code))?' · '+lezioni79(cs.reduce((t,c)=>t+contaLezioni82(c),0)):'')} tabs=");
+ s=swap(s,"+capitoli79(c.caps.length)}\n   click=", "+capitoli79(c.caps.length)+(mostraTotale82(c)?' · '+lezioni79(contaLezioni82(c)):'')}\n   click=");
+ s=swap(s,"+capitoli79(size)} tabs=", "+capitoli79(size)+(cs.length&&cs.every(mostraTotale82)?' · '+lezioni79(cs.reduce((t,c)=>t+contaLezioni82(c),0)):'')} tabs=");
  return s;
 }
