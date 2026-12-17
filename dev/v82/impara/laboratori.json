@@ -1,0 +1,258 @@
+[
+  {
+    "key": "az-2-04",
+    "id": "fabbrica",
+    "titolo": "Quando la fabbrica copre i costi?",
+    "obiettivo": "Calcolare il punto di pareggio e valutare una commessa con ore limitate.",
+    "screen": "studio86",
+    "params": {
+      "id": "fabbrica"
+    }
+  },
+  {
+    "key": "az-9-04",
+    "id": "leva",
+    "titolo": "Quando scatta il reintegro?",
+    "obiettivo": "Trovare la soglia e scegliere tra versare denaro e ridurre la posizione.",
+    "screen": "studio86",
+    "params": {
+      "id": "leva"
+    }
+  },
+  {
+    "key": "studio-Ob1-7",
+    "id": "richiamo",
+    "titolo": "Il diritto di richiamo",
+    "obiettivo": "Confrontare gli incassi alla stessa data se il prestito finisce prima.",
+    "screen": "studio86",
+    "params": {
+      "id": "richiamo"
+    }
+  },
+  {
+    "key": "studio27-I-058.1",
+    "id": "flussi",
+    "titolo": "Quattro prestiti a confronto",
+    "obiettivo": "Separare interessi e capitale e osservare cosa cambia se sale l’indice.",
+    "screen": "flussi90",
+    "params": {}
+  },
+  {
+    "key": "studio27-I-069.3",
+    "id": "mutui",
+    "titolo": "Quando tornano i soldi dei mutui?",
+    "obiettivo": "Ricostruire i rimborsi anticipati e stimare la vita media del prestito.",
+    "screen": "studio86",
+    "params": {
+      "id": "mutui"
+    }
+  },
+  {
+    "key": "studio-Ob2-2",
+    "id": "albero",
+    "titolo": "Il prezzo del diritto di richiamo",
+    "obiettivo": "Stabilire in quale ramo conviene rimborsare e ricavare il prezzo oggi.",
+    "screen": "studio86",
+    "params": {
+      "id": "albero"
+    }
+  },
+  {
+    "key": "mercati-Ob2-2",
+    "id": "nodo",
+    "titolo": "Il nodo mancante",
+    "obiettivo": "Calcolare il valore nascosto dopo la decisione di chi ha il diritto.",
+    "screen": "nodo89",
+    "params": {}
+  },
+  {
+    "key": "studio27-II-027.4",
+    "id": "calibra",
+    "titolo": "Tre scadenze, un solo albero",
+    "obiettivo": "Ricavare i tassi dei nodi e verificare che riproducano i prezzi di partenza.",
+    "screen": "studio86",
+    "params": {
+      "id": "calibra"
+    }
+  },
+  {
+    "key": "studio27-II-027.7",
+    "id": "percorsi",
+    "titolo": "Chi arriva alla terza cedola?",
+    "obiettivo": "Individuare i pagamenti cancellati dal richiamo e risalire al prezzo.",
+    "screen": "studio86",
+    "params": {
+      "id": "percorsi"
+    }
+  },
+  {
+    "key": "studio27-II-028.8",
+    "id": "spread",
+    "titolo": "Quale spread spiega il prezzo?",
+    "obiettivo": "Stimare lo spread corretto per le opzioni e isolare l’effetto della volatilità.",
+    "screen": "studio86",
+    "params": {
+      "id": "spread"
+    }
+  },
+  {
+    "key": "studio27-II-026.10",
+    "id": "curva",
+    "titolo": "Il tasso breve sale, il lungo scende",
+    "obiettivo": "Misurare la perdita quando i tassi si muovono diversamente per scadenza.",
+    "screen": "studio86",
+    "params": {
+      "id": "curva"
+    }
+  },
+  {
+    "key": "mercati-Ob2-8",
+    "id": "offerte",
+    "titolo": "Le due offerte",
+    "obiettivo": "Confrontare i prezzi al netto dei costi e motivare una scelta per il cliente.",
+    "screen": "offerte89",
+    "params": {}
+  },
+  {
+    "key": "studio-Ob3-6",
+    "id": "profilo",
+    "titolo": "Quando il guadagno si accorcia",
+    "obiettivo": "Verificare il limite di perdita con tassi in salita e in discesa.",
+    "screen": "studio86",
+    "params": {
+      "id": "profilo"
+    }
+  },
+  {
+    "key": "mercati-De1-2",
+    "id": "futures",
+    "titolo": "Margini sui futures",
+    "obiettivo": "Calcolare i versamenti giornalieri e verificare se la cassa basta.",
+    "screen": "studio86",
+    "params": {
+      "id": "futures"
+    }
+  },
+  {
+    "key": "mercati-De2-1",
+    "id": "azioni",
+    "titolo": "Esercitare o aspettare?",
+    "obiettivo": "Valutare una put e una call su azioni confrontando le scelte a ogni nodo.",
+    "screen": "studio86",
+    "params": {
+      "id": "azioni"
+    }
+  },
+  {
+    "key": "mercati-De2-7",
+    "id": "swap",
+    "titolo": "Quanto vale lo swap oggi?",
+    "obiettivo": "Ricostruire i pagamenti delle due parti e il valore residuo del contratto.",
+    "screen": "studio86",
+    "params": {
+      "id": "swap"
+    }
+  },
+  {
+    "key": "studio27-II-032.5",
+    "id": "caplet",
+    "titolo": "Un tetto e un minimo sulla rata",
+    "obiettivo": "Valutare caplet e floorlet e stimare il costo della protezione.",
+    "screen": "studio86",
+    "params": {
+      "id": "caplet"
+    }
+  },
+  {
+    "key": "studio-De3-3",
+    "id": "copertura",
+    "titolo": "Uno swap o nuova raccolta?",
+    "obiettivo": "Dimensionare la copertura degli interessi e verificare il vincolo di cassa.",
+    "screen": "studio86",
+    "params": {
+      "id": "copertura"
+    }
+  },
+  {
+    "key": "mercati-De3-3",
+    "id": "ribilancia",
+    "titolo": "Il prestito finisce, lo swap continua",
+    "obiettivo": "Ricalibrare lo swap dopo un rimborso e misurare il rischio residuo.",
+    "screen": "studio86",
+    "params": {
+      "id": "ribilancia"
+    }
+  },
+  {
+    "key": "mercati-De3-7",
+    "id": "bivio",
+    "titolo": "Il bivio di Velonda",
+    "obiettivo": "Difendere una scelta quando il richiamo cambia l’efficacia della copertura.",
+    "screen": "bivio88",
+    "params": {}
+  },
+  {
+    "key": "studio27-I-036.6",
+    "id": "conto",
+    "titolo": "Quanto resta di 100 € di vendite?",
+    "obiettivo": "Ricostruire i margini di bilancio e giustificare una rettifica dell’utile.",
+    "screen": "studio86",
+    "params": {
+      "id": "conto"
+    }
+  },
+  {
+    "key": "studio27-II-013.1",
+    "id": "banca",
+    "titolo": "Tassi in rialzo, margine in calo?",
+    "obiettivo": "Stimare il margine di interesse tenendo conto delle date di revisione.",
+    "screen": "studio86",
+    "params": {
+      "id": "banca"
+    }
+  },
+  {
+    "key": "studio27-II-013.5",
+    "id": "raccolta",
+    "titolo": "Quando i depositi cambiano strada",
+    "obiettivo": "Distinguere il costo della raccolta dal bisogno immediato di liquidità.",
+    "screen": "studio86",
+    "params": {
+      "id": "raccolta"
+    }
+  },
+  {
+    "key": "aula-Fi1-7",
+    "id": "finale",
+    "titolo": "Il piano di Velonda",
+    "obiettivo": "Scegliere una commessa sostenibile per utile, capacità produttiva e cassa.",
+    "screen": "comitato86",
+    "params": {}
+  },
+  {
+    "key": "aula-Mi2-3",
+    "id": "eve",
+    "titolo": "Più interessi, meno patrimonio?",
+    "obiettivo": "Confrontare la variazione del margine annuo con quella del valore economico.",
+    "screen": "studio86",
+    "params": {
+      "id": "eve"
+    }
+  },
+  {
+    "key": "aula-Mi2-6",
+    "id": "riva",
+    "titolo": "Comitato di Banca Riva",
+    "obiettivo": "Difendere un piano che protegga il margine e il patrimonio in più scenari.",
+    "screen": "riva87",
+    "params": {}
+  },
+  {
+    "key": "aula-IT1-2",
+    "id": "confronto",
+    "titolo": "BTP Italia o BTP€i?",
+    "obiettivo": "Distinguere gli indici dei prezzi e le date di pagamento della rivalutazione.",
+    "screen": "confronto90",
+    "params": {}
+  }
+]
