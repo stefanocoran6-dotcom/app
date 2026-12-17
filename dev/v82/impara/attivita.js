@@ -1,15 +1,7 @@
 function Stages79({nav,r,compact=false}){
- const s=useS2(),p=piano91(r,s),e=p.prossimo,index=r.caps.indexOf(e?.x);
+ const p=piano91(r,useS2()),index=r.caps.indexOf(p.prossimo?.x);
  const start=compact?Math.max(0,Math.min(index-2,r.caps.length-8)):0;
- return html`<div class="stages79">
-  ${r.caps.slice(start,compact?start+8:undefined).map((x,i)=>{
-    const attiva=x===e?.x, fatto=sezione91(x).every(a=>p.esiti.get(a)), c=chapter81(x.u);
-    return html`<div class="step79" key=${x.u.id}>
-     <${Item79} icon=${fatto?Check:attiva?Play:start+i+1} color=${fatto?MENTA:attiva?AZ:'#fff'} title=${x.q}
-       sub=${c.done+'/'+c.list.length+' lezioni'+breve91(x,s)} card=${attiva} click=${()=>apri78(nav,x)}/>
-    </div>`;
-  })}
- </div>`;
+ return html`<${Capitoli92} nav=${nav} caps=${r.caps.slice(start,compact?start+8:undefined)} p=${p} offset=${start} origine=${!r.course}/>`;
 }
 function Fine91({nav,l}){
  const r=percorsoDi91(l),p=piano91(r),a=p.lista.find(e=>e.l===l),e=a&&dopo91(r,a);

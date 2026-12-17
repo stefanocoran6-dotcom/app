@@ -4,15 +4,6 @@
 .guida91 .meta91{display:block;color:#193e37}
 .o-app .guida91 .land82>img{max-height:210px;object-fit:contain;right:-4%;bottom:0}
 .guida91 .land82{padding:10px 0 12px}
-.o-app .traccia91{display:flex;flex-wrap:wrap;margin:5px 0 10px;justify-content:flex-start}
-.traccia91 button{display:grid;place-items:center;min-height:44px;min-width:44px;flex:0 0 14.28%;position:relative}
-.traccia91 button:before{content:'';position:absolute;inset:calc(50% - 1.5px) 0 auto;height:3px;background:#dce4ec}
-.traccia91 button:first-child:before{left:50%}
-.traccia91 button:last-child:before{right:50%}
-.traccia91 button span,.num91{height:34px;width:34px;position:relative;display:grid;place-items:center;border:1.6px solid #d2dbe4;background:#fff;border-radius:50%;font-weight:780;font-size:16px}
-.traccia91 .oggi91 span{color:white;background:#142038;border-color:#142038}
-.traccia91 .fatto91 span,.fatta91 .num91{background:#9befcf;border-color:#5ac89d}
-.traccia91 .rivedi91 span,.avviso91{background:#fff1c1;border-color:#ffc951}
 .conta91{display:flex;flex-wrap:wrap;gap:4px 14px;padding-bottom:15px}
 .conta91 b{font-weight:800;color:#141d30}
 .o-app .vai91,.o-app .avviso91{width:100%;display:flex;align-items:center;text-align:left;gap:10px;border-radius:16px;padding:13px 15px;margin:12px 0 4px;color:#142038;min-height:44px}
@@ -30,10 +21,6 @@
 .extra91 .invito83{margin:10px 0 13px}
 .cap91{padding-bottom:18px}
 .cap91 .between79{padding-bottom:8px}
-.o-app .riga91{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px 4px;border-bottom:1px solid #dee4eb}
-.o-app .riga91.scelta91{border:2px solid #142038;box-shadow:2px 3px #142038;background:#e4faef;padding:14px;border-radius:19px;margin:8px 0}
-.riga91.scelta91 .num91{color:#fff;background:#142038;border-color:#142038}
-.azione91{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:800;padding-top:10px;color:#10563f}
 .sessione91{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
 .schermo91{position:relative;flex:1;min-height:0}
 .uscita91{background:#fff;border-top:1px solid #dde4ed;padding:8px 16px max(12px,env(safe-area-inset-bottom))}
@@ -44,14 +31,75 @@
 .fine91 .extra91{margin-top:3px}
 .o-app .premi91>div{min-width:0;flex-shrink:1!important}
 .premi91 .o-s{white-space:normal!important;overflow-wrap:anywhere}
-@media(max-width:365px){.traccia91 button{flex-basis:16.66%}.o-app .guida91 .land82 h1.long82{font-size:23px}.cap91 small,.conta91{font-size:13px}.o-app .riga91{gap:9px}.o-app .riga91.scelta91{padding:11px}}
-@media(min-width:700px){.traccia91 button{flex-basis:12.5%}.o-app .guida91 .land82>img{right:2%;max-height:225px}}
-
-
 .o-app .titolo91{font-size:clamp(22px,6.4vw,27px);line-height:1.1;overflow-wrap:anywhere}
 .schermo91 .intro80>img{right:0!important;max-width:40%;object-fit:contain}
-.o-app .traccia91{position:relative;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
-.o-app .traccia91 button{flex:1 0 42px;min-width:42px}
-.o-app .traccia91 button span{width:32px;height:32px}
-@media(min-width:700px){.o-app .traccia91 button{flex-basis:47px}}
+/* Stessa moneta e stessa segnaletica in home, negli indici e nel capitolo. */
+.o-app .traccia91{position:relative;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-block:4px 10px;justify-content:flex-start;gap:0}
+.o-app .traccia91 button{flex:1 0 44px;min-width:44px}
+.o-app .traccia91 button.oggi91{min-width:50px}
+.traccia91 .oggi91 .coin81{background:#fff;border-radius:50%}
+.o-app .traccia91 button span{width:34px;height:34px;font-size:16px}
+.o-app .traccia91 .fatto91 span,.fatta91 .num91{background:#9befcf;border-color:#5ac89d}
+.o-app .traccia91 .fatto91:before{background:#6fe6b3}
+.o-app .traccia91 .rivedi91 span,.rivedi91 .num91,.avviso91{background:#fff1c1;border-color:#ffc951}
+.o-app .segui91{flex-wrap:wrap}
+.segui91 .o-link{margin-left:auto;font-size:14px}
+.indice92 .item79{min-height:62px;padding:12px 0;text-align:left;gap:10px}
+.o-app .indice92 .icon79{font-size:15px;border:2px solid #141d30;border-radius:50%;width:34px;height:34px;flex-shrink:0}
+.o-app .indice92 .corso92 .icon79{border-color:transparent;overflow:visible}
+.indice92 .coin81{transform:scale(1.09)}
+.indice92 .riprendi92{display:block;color:#35435a}
+.indice92 .qui92 .item79{background:#edf5ff;border-radius:12px}
+.o-app .sceltaCap92{max-height:62vh;flex:0 1 auto;padding-bottom:10px}
+.o-app .corsoNome92{font-size:15px;font-weight:800;line-height:1.22;overflow-wrap:anywhere;max-width:62%}
+.nomeCap92{align-items:flex-start;gap:10px;margin-top:12px;max-width:min(400px,64%)}
+.nomeCap92 button{min-height:42px}
+.cap91 .between79{padding-bottom:10px}
+.pre92{margin:0 0 18px;font-weight:720}
+.pre92 summary{cursor:pointer;padding:10px 0}
+.pre92>div{font-weight:500}
+.o-app .linea92 .riga91{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;text-align:left;width:100%;position:relative;padding:10px 4px 10px 0;min-height:62px}
+.linea92 .riga91:not(:last-child):before{content:'';position:absolute;left:22px;top:50px;bottom:-18px;border-left:4px dotted #172135}
+.linea92 .riga91.fatta91:before{border-left-style:solid}
+.o-app .linea92 .num91{display:grid;place-items:center;justify-self:center;position:relative;height:40px;width:40px;border-radius:50%;font-weight:780;font-size:16px;border:2px solid #131c30;background-color:#fff;box-shadow:0 0 0 3px #fff}
+.o-app .linea92 .fatta91 .num91{background:#a1efd2}
+.o-app .linea92 .rivedi91 .num91{background:#fff1c1}
+.linea92 .riga91.scelta91{padding-block:12px 14px}
+.o-app .linea92 .scelta91 .num91{margin-top:12px;width:48px;height:48px;font-size:18px}
+.o-app .linea92 .scelta91 .conC92{border:none}
+.linea92 .scheda92{min-width:0;align-self:center}
+.linea92 .scheda92 small{margin-top:4px}
+.linea92 .scelta91 .scheda92{border:2.5px solid #191b21;box-shadow:4px 4px #191b21;border-radius:21px;padding:14px 15px 15px;background:#fff}
+.linea92 .scelta91 strong{font-size:19px;line-height:1.2;letter-spacing:-.01em;margin:0}
+.linea92 .azione91{display:block;margin-top:12px;font-size:16px;font-weight:800;text-align:center;padding:12px 6px;border-radius:14px;background:#8fc5ff;color:#142038}
+.o-app .indice92 button:focus-visible,.o-app .linea92 button:focus-visible,.o-app .traccia91 button:focus-visible{outline:3px solid #2066b5;outline-offset:-3px}
+@media(max-width:365px){
+ .o-app .guida91 .land82 h1.long82{font-size:23px}
+ .cap91 small,.conta91{font-size:13px}
+ .o-app .linea92 .riga91{gap:10px}
+ .linea92 .scelta91 .scheda92{padding:12px}
+ .linea92 .scelta91 strong{font-size:18px}
+}
+@media(min-width:700px){
+ .o-app .guida91 .land82>img{right:2%;max-height:225px}
+ .o-app .traccia91 button{flex-basis:47px}
+ .indice92 .item79 strong{font-size:16.5px}
+ .indice92 .item79 .grow79 small{font-size:14px}
+}
+
+.mag92 .fasi90 button:disabled{opacity:.52}
+.mag92 .fonte90{display:block;padding:10px 0}
+.mag92 .lotti92{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.mag92 .lotti92>div{border:1.5px solid #162339;border-radius:12px;padding:8px 0;text-align:center}
+.mag92 .venduto92{background:#ffdfbd}
+.mag92 .rimasto92{background:#b4f1d7}
+.mag92 .lotti92 b{font-size:21px}
+.mag92 .lotti92 small{font-size:13px;color:#182236}
+.mag92 .tabella92{width:100%;border-spacing:0;font-size:15px;line-height:1.28;text-align:right}
+.tabella92 caption{font-size:17px;font-weight:800;text-align:left;padding-bottom:8px}
+.tabella92 td,.tabella92 th{border-bottom:1px solid #d5dce7;padding:10px 4px;vertical-align:bottom}
+.tabella92 th{font-weight:750}
+.tabella92 th:first-child{text-align:left}
+.tabella92 .acceso92{background:#ddf9ee}
+@media(max-width:365px){.mag92 .tabella92{font-size:13px}.mag92 .fasi90 button{font-size:14px}.mag92 .problema84{padding:12px}.mag92 .lotti92 small{font-size:12px}}
 

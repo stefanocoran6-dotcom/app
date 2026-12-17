@@ -31,6 +31,12 @@ function sezione91(x){
    const m=moduliPer91[key];
    if(m)add('modulo:'+m.id,m.screen==='studio86'?'Laboratorio':m.id==='nodo'?'Trova il valore':m.id==='confronto'?'Confronto':m.id==='flussi'?'Simulatore':'Decisione',m.titolo,m.obiettivo,m.screen,m.params);
    const casi=casiLezione91.get(key)||[];
+   if(key==='aula-Bi1-5')add('magazzino:base','Laboratorio','FIFO, LIFO e costo medio','Assegna i costi ai telai venduti e confronta i margini.','magazzino92',{id:'base'});
+   if(key==='aula-Bi2-6'){
+    add('magazzino:riserva','Laboratorio','La riserva LIFO','Riconcilia le scorte e il margine di due imprese.','magazzino92',{id:'riserva'});
+    const caso=casi.find(v=>v.id==='II-015.3');
+    add('caso:'+caso.id,'Caso pratico',caso.focus,'Motiva la rettifica delle scorte e dei costi.','scelta84',{id:caso.id});
+   }
    if(assegnati.has(l)){
     const c=casi.find(v=>v.g==='R'||v.g==='CC')||casi[0];
     add('caso:'+c.id,c.g==='R'?'Trova l’errore':'Caso pratico',c.focus,c.g==='R'?'Correggi il ragionamento e valuta la tua risposta.':'Motiva la scelta, poi confrontala con la soluzione.','scelta84',{id:c.id});
@@ -58,6 +64,7 @@ function esito91(e,s){
  const id=e.params.id, t=leggiStato86(s);
  switch(e.screen){
  case 'lezione':return Number(isHad(e.key));
+ case 'magazzino92':return s.magazzino92?.[id]?.esito||0;
  case 'scelta84':{
    const a=s.prove84?.[id];
    return Number.isInteger(a?.voto)?(a.voto<2||a.scelta>0?2:1):0;
@@ -117,7 +124,7 @@ function piano91(r,s=s2get()){
 }
 function segna91(r,e){
  if(!e||statoPasso91(e,s2get()))return;
- s2set(s=>({cammino91:{...s.cammino91,ultima:r.id,posizioni:{...s.cammino91?.posizioni,[r.id]:e.id}}}));
+ s2set(s=>({cammino91:{...s.cammino91,ultima:r.id,capitoli:{...s.cammino91?.capitoli,[unitLessons(e.x.u)[0].key]:e.id},posizioni:{...s.cammino91?.posizioni,[r.id]:e.id}}}));
 }
 function ricorda91(l){
  if(!l||isHad(l.key))return;

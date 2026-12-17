@@ -19,12 +19,12 @@ export function integra91(s){
   return JSON.stringify(Object.fromEntries(rows.map(x=>[x.key,x])));
  };
  const codice=['const titoliPer91='+elenco('mappa',34)+',moduliPer91='+elenco('laboratori',27)+';',
-    ...['piano','impara','attivita','console91','esperimenti91'].map(k=>get(k+'.js'))].join('\n');
+    ...['piano','impara','capitoli','attivita','console91','esperimenti91','magazzino','riserva'].map(k=>get(k+'.js'))].join('\n');
  tratto('function Learn82({nav})','function related82(',()=>'');
  tratto('function Corso79({nav,code})','function Riserva79(',()=>'');
  tratto('function Stages79({nav,','function Hero81(',()=>'');
  uno('`;\nfunction ordInjectCss()',get('stile.css')+'\n`;\nfunction ordInjectCss()');
- uno('const SCREENS = {',codice+'\nconst SCREENS = {\n  attivita91:p=>html`<${Attivita91} ...${p}/>`,esperimento91:p=>html`<${Esperimento91} ...${p}/>`,riprendi91:p=>html`<${Riprendi91} ...${p}/>`,');
+ uno('const SCREENS = {',codice+'\nconst SCREENS = {\n  magazzino92:p=>html`<${Magazzino92} ...${p}/>`,attivita91:p=>html`<${Attivita91} ...${p}/>`,esperimento91:p=>html`<${Esperimento91} ...${p}/>`,riprendi91:p=>html`<${Riprendi91} ...${p}/>`,');
  // La visita via URL non modifica la scelta del corso da seguire.
  uno('   const atlante=new Map',String.raw`   const destinazione=/^#impara-([A-Za-z]+\d+)(?:-(\d+))?$/.exec(location.hash);
    if(destinazione){
@@ -46,16 +46,27 @@ export function integra91(s){
   .replace(/const caption=.*?;\n/,"const caption=tappa?(piano.aperto||done?'Continua il percorso':'Inizia il percorso'):'Torna a Impara';\n")
   .replace('<${Meter79} done=${done} total=${total}/>','<${Meter79} done=${done} total=${total}/><div class="sintesi91">${piano.fatte} di ${piano.attivita} attività svolte</div>${!preview&&html`<${Vai91} nav=${nav} r=${r} e=${tappa}/><${Avviso91} p=${piano} nav=${nav}/>`}'));
  uno('  <h2 class="section82">Allenamento libero</h2>','  <${Avviso91} p=${piano91(attiva79(),s)} nav=${nav}/>\n  <h2 class="section82">Allenamento libero</h2>');
- tratto('      ${u.sections.map((sec, si) => { const d = hadCount','    <//>\n    ${pick &&',()=>'      <${Capitolo91} u=${u} nav=${nav} curRef=${curRef}/>\n');
- tratto('function PercorsoScreen({','// «Prima di cominciare»',t=>t
-   .replace('max-width:225px','max-width:min(400px,64%)')
-   .replace('w=${206} alt="Rally indica la prossima lezione" style="position:absolute;right:-20px;top:calc(var(--otop) + 6px)"','w=${180} alt="" style="position:absolute;max-width:40%;right:0;bottom:-10px"')
-   .replace(/class="o-h1m" style=.*?>\$\{u.name\}/,'class="o-h1m titolo91">${u.name}'));
- tratto('function Temi78({u})','function ',t=>t
-   .replace('const topics=TEMI78[code][n-1];','const topics=TEMI78[code][n-1],passi=sezione91(mappa().corsi[code].caps[n-1]),nAtt=passi.length-unitLessons(u).length;')
-   .replace(/<strong>.*?<\/strong>/,'<strong>${lezioni79(unitLessons(u).length)} · ${nAtt} attività</strong>')
-   .replace(/<p>\$\{l\.schedaMercato82.*/,'<p>${passi.filter(a=>a.screen!=="lezione").slice(0,3).map(a=>a.titolo).join(" · ")}</p>')
-   .replace(/<small>\$\{l\.schedaMercato82.*/,'<small>Argomenti previsti dal programma</small>'));
+ // Identica presentazione dai percorsi, dal programma e dalla scheda materia.
+ tratto('function PercorsoScreen({','// «Prima di cominciare»',()=>'');
+ tratto('function Temi78({u})','function ',()=>'');
+ uno('  const groups=!full&&','  if(r.course&&!preview)return html`<${Corso79} nav=${nav} code=${r.id}/>`;\n  const groups=!full&&');
+ tratto('      caps.map((x,j)=>html`<${Item79} key=${x.u.id} icon=${icon81(x.u,j+1)}','\n  <//>`;',()=>
+  '      html`<${Capitoli92} nav=${nav} caps=${caps} p=${piano91(rotta79(rid))} origine=${true}/>`}');
+ uno("const capFatto = x => { const ls = x.u ? unitLessons(x.u) : []; return ls.length > 0 && ls.every(l => isHad(l.key)); };",
+  "const capFatto = x => {const s=s2get();return !!x.u&&sezione91(x).every(a=>statoPasso91(a,s));};");
+ tratto('        ${parti.map(([t, caps], pk) =>','        <div style="padding:12px 0 max(30px',
+  ()=>'        <${Capitoli92} nav=${nav} caps=${C.caps} apri=${x=>open(x.u)} raggruppa=${true}/>\n');
+ tratto('function MateriaScreen({','// Le 5 domande',t=>t
+   .replace(/  const parti = C \?.*\n/,'')
+   .replace('open(daFare ? daFare.u : null)','daFare ? open(daFare.u) : nav.go("corso79",{code:C.code})')
+   .replace("${!mine ? 'Aggiungi alla mia app e inizia'", "${!daFare ? 'Rivedi il corso' : !mine ? 'Aggiungi alla mia app e inizia'"));
+ // Il laboratorio si apre direttamente. Un argomento del programma genera
+ // al massimo una riga di ripiego per capitolo, dopo le lezioni pertinenti.
+ tratto('function cerca78(q){','function suggerimento78',t=>t
+  .replace('  return words.length?', '  const lezioni=words.length?')
+  .replace(/\n}\s*$/,"\n  return risultati92(words,lezioni);\n}\n"));
+ uno("${program?'Nel programma':'Nelle lezioni'}","${program?'Nel programma':'Lezioni e attività'}");
+ tratto('         ${list.map(({x,l})=>html`<${Item79}', '        </section>`:null;',()=> '         ${list.map(hit=>html`<${Risultato92} key=${hit.att?.id||hit.l.key} hit=${hit} nav=${nav}/>`)}\n');
  tratto('function LessonDone({','  const conf =',t=>t.replace(/  const goOn = .*\n/,''));
  uno('w=${300} alt="Rally festeggia con il cappello da laureato"','w=${210} alt="Rally festeggia con il cappello da laureato"');
  uno('class="o-pop" style="font-size:44px;line-height:48px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-top:-18px;position:relative">Lezione finita!', 'class="o-pop" style="font-size:34px;line-height:39px;font-weight:800;letter-spacing:-.02em;text-align:center;margin-top:-12px;position:relative">Lezione finita!');
