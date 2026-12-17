@@ -1,0 +1,78 @@
+[
+ [
+  "Il **conto economico** racconta un periodo, di solito un anno: quanto l'azienda ha incassato dalle vendite, i **ricavi**, e quanto ha speso, i **costi**. Quello che resta è l'**utile**.\\n\\nSi scende a gradini:\\n\\n• ricavi meno costo dei prodotti venduti = **margine lordo**\\n• meno costi di struttura, come stipendi e affitti = **risultato operativo**\\n• meno interessi e imposte = **utile netto**",
+  "Il **conto economico** (income statement) misura il risultato di un periodo. A dicembre Velonda consegna una bici per 900 € a un cliente che paga a febbraio. Il cliente ne ottiene il controllo a dicembre e il prezzo è certo. Quando nasce il ricavo?\\n\\nA dicembre Velonda registra 900 € di **ricavi** (revenue) e un credito. A febbraio entrano i soldi e si chiude il credito. Registrare un altro ricavo raddoppierebbe la vendita.\\n\\nÈ il principio di **competenza economica** (accrual accounting). Anche i **costi** (expenses) possono precedere o seguire i pagamenti. Se la bici era a magazzino per 600 €, quando viene venduta quei 600 € diventano costo del venduto. Restano 300 € di margine lordo, anche se il cliente non ha ancora pagato.\\n\\nIn un conto economico semplificato sottrai dai ricavi il costo dei beni venduti, poi le altre spese operative. Ottieni il risultato operativo. Sottrai gli interessi netti passivi e le imposte per arrivare al risultato netto. Un valore negativo indica una perdita."
+ ],
+ [
+  "Il **margine netto** è l'utile diviso i ricavi: \\\\(\\\\dfrac{84}{1.000} =\\\\) **8,4%**. Dice quanti centesimi restano all'azienda per ogni euro venduto.",
+  "Il **margine netto** (net profit margin) indica quanti centesimi di utile restano per ogni euro di ricavi. Dividi l’utile netto U per i ricavi R dello stesso anno. Entrambi sono in euro. Moltiplica per 100 per esprimere il rapporto come percentuale.\\n\\n$$m_{\\\\mathrm{netto}}=\\\\frac{U}{R}\\\\times100$$\\n\\n$$m_{\\\\mathrm{netto}}=\\\\frac{1000-600-250-30-36}{1000}\\\\times100=8{,}4\\\\%$$\\n\\nL’utile di 84 € rappresenta meno di un decimo dei ricavi. I 150 € di risultato operativo sono più alti perché precedono interessi e imposte. Se i ricavi fossero nulli, il rapporto sarebbe indefinito."
+ ],
+ [
+  "Velonda incassa 300 milioni l'anno: 240 dalle bici nuove, 60 da batterie, ricambi e riparazioni.",
+  "Velonda registra ricavi annui di 300 milioni, 240 dalle bici nuove e 60 da batterie, ricambi e riparazioni."
+ ],
+ [
+  "Velonda incassa 300 milioni. Ecco dove vanno, strada facendo.",
+  "Velonda registra 300 milioni di euro di ricavi annui. Un cliente può aver ricevuto la bici senza avere ancora saldato la fattura. Segui il valore della vendita lungo il conto economico."
+ ],
+ [
+  "| Tolti i pezzi | 120 | 40% |",
+  "| Tolto il costo del venduto | 120 | 40% |"
+ ],
+ [
+  "Il secondo è il **margine operativo**: quanto rende l'attività, prima di banche e Stato. È il più usato per confrontare aziende che fanno lo stesso mestiere, perché non dipende da quanti debiti hanno.\\n\\n",
+  "Nell’esempio il costo del venduto comprende i pezzi e il montaggio. Le altre spese operative di 96 milioni sono fisse nell’intervallo considerato. In un’impresa reale anche il costo del venduto può contenere costi fissi di produzione.\\n\\nIl **margine operativo** (operating margin) divide il risultato operativo O per i ricavi R. Tutte le voci sono in milioni di euro dello stesso anno.\\n\\n$$m_{\\\\mathrm{op}}=\\\\frac{O}{R}\\\\times100$$\\n\\n$$m_{\\\\mathrm{op}}=\\\\frac{300-180-96}{300}\\\\times100=8\\\\%$$\\n\\nGli interessi sul debito restano fuori dal numeratore. Il confronto con un’altra impresa richiede però criteri omogenei per ammortamenti e spese. Una diversa classificazione di una spesa può cambiare il margine lordo senza spostare l’utile operativo.\\n\\n"
+ ],
+ [
+  "Basta un calo del 33%.",
+  "Il calo fino alla soglia è di un terzo. Un calo del 33% lascia il prezzo a 8,04 €, ancora sopra gli 8 €. A 8 € il vincolo è rispettato esattamente."
+ ],
+ [
+  "Il debito resta fermo; il valore no.",
+  "Per isolare il movimento del prezzo, teniamo fermo il debito. Trascuriamo per ora interessi, dividendi e commissioni."
+ ],
+ [
+  "Negli Stati Uniti la legge chiede almeno il 50% all'inizio e almeno il 25% di mantenimento, e molti intermediari chiedono di più. In Europa ogni intermediario fissa le sue soglie.",
+  "Nel contratto simulato di Nora il margine iniziale (initial margin) è il 50% e quello di mantenimento (maintenance margin) il 25%. Le condizioni effettive possono variare con il titolo, il contratto e le regole applicabili. Un intermediario può aumentare il requisito."
+ ],
+ [
+  "Negli Stati Uniti la legge chiede almeno il 50%.",
+  "Nel contratto di Nora vale il 50%. Verifica il requisito previsto per il singolo conto."
+ ],
+ [
+  "Sotto quella soglia arriva il richiamo di margine.",
+  "Sotto la soglia il contratto può prevedere un reintegro o una liquidazione."
+ ],
+ [
+  "Quando i tuoi soldi scendono sotto il margine di mantenimento arriva il **richiamo di margine**: l'intermediario ti chiede di versare altri soldi, o altri titoli, in fretta.\\n\\n",
+  "Il **richiamo di margine** (margin call) è una richiesta di garanzie aggiuntive. Qui scatta se la quota propria cade sotto il 25%. In altri contratti può esserci anche una vendita forzata senza preavviso.\\n\\nChiamiamo Q il numero di azioni, P il prezzo corrente in euro e D il debito in euro. Il valore della posizione è Q per P. Il capitale di Nora è il valore meno il debito. Alla soglia P* la quota di capitale sul valore corrente è esattamente il minimo richiesto.\\n\\n$$\\\\frac{QP^*-D}{QP^*}=m_m$$\\n\\nMoltiplica per il valore della posizione e raccogli i termini in P*. Il debito deve coincidere con la frazione del valore non coperta dal capitale minimo.\\n\\n$$QP^*(1-m_m)=D=QP_0(1-m_i)$$\\n\\nDividi per Q e per uno meno il margine di mantenimento. La quantità si cancella perché il prestito iniziale è proporzionale alle azioni acquistate.\\n\\n"
+ ],
+ [
+  "Il prezzo sotto cui succede:",
+  "La soglia in euro per azione è"
+ ],
+ [
+  "Per Nora:\\n\\n$$P^*",
+  "Per Nora il debito iniziale di 6.000 € rimane costante.\\n\\n$$P^*"
+ ],
+ [
+  "Se non versa, l'intermediario può vendere le sue azioni anche senza chiederle niente, al prezzo che trova.",
+  "Come calcoli il versamento V per ripristinare il minimo? Supponi che il bonifico riduca il debito euro per euro. Manca la differenza tra capitale richiesto e disponibile, con un minimo di zero.\\n\\n$$V=\\\\max\\\\left(0,m_mQP-(QP-D)\\\\right)$$\\n\\nA 7,60 € per azione, con 1.000 azioni e debito di 6.000 €, servono\\n\\n$$V=\\\\max\\\\left(0,0{,}25\\\\cdot1000\\\\cdot7{,}60-(1000\\\\cdot7{,}60-6000)\\\\right)=300\\\\ \\\\text{€}$$\\n\\nDopo il versamento il debito scende a 5.700 €. Restano 1.900 € su 7.600 €, esattamente il 25%. Se la soglia da ripristinare fosse più alta, 300 € non basterebbero.\\n\\nSe non versa, l’intermediario può vendere le azioni al prezzo disponibile."
+ ],
+ [
+  "Con 50% e 25% il richiamo arriva dopo un calo del 33%.",
+  "Con il 50% iniziale, il 25% di mantenimento e il debito invariato, il richiamo scatta solo se il calo supera un terzo."
+ ],
+ [
+  "cioè il 94%: basta un calo di circa il 6%, invece del 33%.",
+  "circa il 94,12%. Un calo del 6% supera la soglia di perdita del 5,88% circa. Nel contratto iniziale il calo deve superare un terzo."
+ ],
+ [
+  "Bastava che quelle azioni perdessero il 22,5% perché i soldi di Archegos sparissero.",
+  "Questa è una proporzione indicativa. Con esposizioni tutte lunghe, senza coperture e con debito fisso, un ribasso uniforme del 22,5% assorbirebbe 36 miliardi su 160. Il rischio effettivo dipende anche da direzione, derivati, garanzie e concentrazione delle posizioni."
+ ],
+ [
+  "Con la leva 2 si guadagna il doppio meno gli interessi, e si perde il doppio più gli interessi. E anche quando l'azione sta ferma, chi ha la leva perde.",
+  "Tutti i rendimenti e il costo del prestito coprono lo stesso anno. Con capitale iniziale C di 6.000 €, valore iniziale V di 12.000 €, debito D di 6.000 €, rendimento totale R del 10% e tasso i del 5%, ottieni\\n\\n$$R_{\\\\text{tuo}}=\\\\frac{0{,}10\\\\cdot12000-0{,}05\\\\cdot6000}{6000}=0{,}15=15\\\\%$$\\n\\nIl risultato dell’investimento è 1.200 €. Gli interessi assorbono 300 €. I 900 € residui remunerano soltanto i 6.000 € di capitale proprio. Con leva iniziale 2 ogni punto di rendimento in più aggiunge due punti al rendimento del capitale proprio. A rendimento nullo resta il costo del prestito. Questa tabella presuppone che Nora arrivi alla scadenza senza dover vendere prima."
+ ]
+]

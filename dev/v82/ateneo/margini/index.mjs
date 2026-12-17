@@ -1,0 +1,51 @@
+import {readFileSync} from 'node:fs';
+import {integraMix86} from './mix.mjs';
+const get=f=>readFileSync(new URL(f,import.meta.url),'utf8');
+export const materie86=['conto','fabbrica','banca','leva','futures'];
+export function correggi86(s){
+ for(const [a,b] of JSON.parse(get('rettifiche.json'))){
+   if(s.split(a).length!==2)throw Error('Rivedere la correzione '+a.slice(0,70));
+   s=s.replace(a,()=>b);
+ }
+ return s;
+}
+export function integra86(s,swap){
+ s=correggi86(s);
+ const tassi=['raccolta','curva','eve','swap','copertura'];
+ for(const [a,b] of JSON.parse(get('revisioni87.json'))){
+   if(s.split(a).length!==2)throw Error('Rivedere la correzione di rischio '+a.slice(0,70));
+   s=s.replace(a,()=>b);
+ }
+ const modelli=['const moduli86=[];',...materie86.map(n=>get(n+'.js')),get('finale.js'),"const tassi87=[];","{const moduli86=tassi87;",...tassi.map(n=>get(n+'.js')),"}",get('comitato.js'),get('motore.js')].join('\n');
+ s=swap(s,'const aula83=',modelli+'\nconst aula83=');
+ const ui=get('aula.js')+'\n'+get('sfida.js')+'\n'+get('ponte.js')+'\n'+get('carte.js');
+ s=swap(s,'const SCREENS = {',ui+'\nconst SCREENS = {\n carte87:p=>html`<${Carte87} ...${p}/>`,tassi87:p=>html`<${Ingresso86} ...${p} banca=${true}/>`,riva87:p=>html`<${Consiglio87} ...${p}/>`,margini86:p=>html`<${Ingresso86} ...${p}/>`,studio86:p=>html`<${Studio86} ...${p}/>`,prova86:p=>html`<${Prova86} ...${p}/>`,comitato86:p=>html`<${Comitato86} ...${p}/>`,');
+ s=swap(s,'`;\nfunction ordInjectCss()',get('stile.css')+'\n`;\nfunction ordInjectCss()');
+ const link='<${Porta86} nav=${nav}/>';
+ const short='<${Porta86} nav=${nav} breve=${true}/>';
+ const lesson='<${Porta86} nav=${nav} l=${l}/>';
+ const sezione='<h2 class="section82">Allenamento libero</h2>';
+ const sfide='<h2 class="o-h2" style="margin-top:26px;margin-bottom:4px">Uno contro uno</h2>';
+ s=swap(s,sezione,sezione+'\n  '+link);
+ s=swap(s,sfide,short+'\n  '+sfide);
+ const corso='<${Invito84} code=${code} nav=${nav}/>';
+ s=swap(s,corso,'<${Porta86} nav=${nav} code=${code}/>'+corso);
+ const iniziale='<div class="o-pad primaIdea82"><${Avvio83} l=${l}/>';
+ s=swap(s,iniziale,iniziale+lesson);
+ const ancora='${i === firstTermPage && html`';
+ s=swap(s,ancora,'${i===firstTermPage&&html`'+lesson+'`}\n      '+ancora);
+ const end='<${DopoLezione84} nav=${nav} l=${l}/>';
+ s=swap(s,end,lesson+end);
+ s=swap(s,"if(location.hash!=='#mercati'||location.search.includes('code='))return;",`if(location.search.includes('code='))return;
+   const sezione=new Map([['#margini','margini86'],['#tassi','tassi87'],['#comitato','riva87'],['#tris','trisMix86']]).get(location.hash);
+   if(sezione){
+     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+     nav.tab('allenati');
+     if(sezione==='riva87')nav.go('tassi87');
+     nav.go(sezione);
+     return;
+   }
+   if(location.hash!=='#mercati')return;`);
+ return integraMix86(s,swap);
+}
+

@@ -1,0 +1,45 @@
+.invito83.porta86{background:#e2f6ec;border-color:#a1dbbf;margin:13px 0 11px;display:flex;align-items:center;text-align:left;width:100%;padding:13px 15px;line-height:1.35;font-size:17px;border-radius:17px;justify-content:space-between;color:#151c30;position:relative}
+.porta86 small,.porta86 strong{display:block}
+.porta86 small{font-size:13px;font-weight:650;margin-bottom:3px}
+.porta86>span:last-child{font-size:23px}
+.p84.percorso86 .dati86{margin:0;display:grid;grid-template-columns:minmax(0,1fr);font-size:16px}
+.dati86>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;border-bottom:1px solid #18305720;padding:10px 0}
+.dati86 dt{font-weight:620;flex:1 1 36%}
+.dati86 dd{margin:0;font-weight:780;flex:0 1 auto;font-variant-numeric:tabular-nums}
+.dati86 div:last-child{border:0}
+.percorso86 .indice86{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.percorso86 .tema86{border:1.5px solid #d5deea;background:#fff;border-radius:18px;padding:14px;display:grid;grid-template-columns:42px minmax(0,1fr) 19px;gap:12px;align-items:center;text-align:left;transition:background .12s}
+.percorso86 .tema86:hover{background:#f2f7fb}
+.tema86 strong{font-size:18px;line-height:1.22;display:block;margin:3px 0 6px}
+.tema86 .num86{border-radius:14px;display:grid;place-items:center;aspect-ratio:1;font-size:20px;font-weight:820}
+.percorso86 .livelli86{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.percorso86 .livelli86 button{text-align:center;justify-content:center;padding:11px 6px;font-size:15px}
+.percorso86 .finale86{background:#ffe5a0}
+.percorso86 .passo86{padding:10px 0 0;border-top:1px solid #e1e8f1}
+.percorso86 .passo86:first-child{border-top:0}
+.percorso86 .storico86{border-bottom:1px solid #d5dce7;padding:12px 0}
+.percorso86 .guida86{border:1px solid #d5dce7;border-radius:14px;padding:1px 12px}
+.percorso86 .guida86[open]{padding-bottom:14px}
+.percorso86 details[open] h3{margin-top:14px}
+.percorso86 .griglia86 .giudica84 button{font-size:15px}
+.percorso86 .formulario86{border-inline-start:3px solid #68c9ab;padding-left:12px;min-width:0}
+.percorso86 .formulario86 summary{font-size:14px;cursor:pointer}
+.percorso86 .formulario86>div{min-width:0}
+@media(max-width:370px){.percorso86 .tema86{grid-template-columns:34px minmax(0,1fr) 12px;gap:9px;padding:11px}.percorso86 .livelli86 button{font-size:14px}.percorso86 .griglia86 .giudica84 button{font-size:14px;padding:5px}}
+
+
+.invito83.porta86.tassi87{background:#e8f1ff;border-color:#accbf2}
+.p84 .fasi87,.p84 .scenari87{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.p84 .scenari87{grid-template-columns:repeat(2,minmax(0,1fr))}
+.percorso86 .fasi87 button,.percorso86 .scenari87 button{justify-content:center;text-align:center;padding:11px 5px;font-size:15px;min-height:44px}
+.curva87{padding:10px 8px;margin:12px auto;width:100%;max-width:426px;border-radius:17px;background:#fff;color:#152341}
+.curva87 figcaption{font-size:15px;font-weight:800;text-align:center}
+.curva87 svg{display:block;max-width:100%;margin:auto}
+.curva87 small{padding:2px 6px}
+.piano87{padding:14px;border:1px solid #d5e0eb;border-radius:17px}
+.riga87{margin-top:12px;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.riga87>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.scala87{margin:5px 0 2px;background:#e6edf2;border-radius:7px;height:10px;position:relative}
+.scala87::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1.5px solid #213b55}
+.scala87>div{border-radius:8px;position:absolute;top:0;bottom:0}
+@media(max-width:370px){.percorso86 .fasi87 button,.percorso86 .scenari87 button{font-size:14px}.piano87{padding:11px}.riga87{font-size:13px}}
