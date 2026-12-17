@@ -48,6 +48,7 @@ function Esperimento88({d,set}){
     <span>${v.call?'100 € subito':'105 € fra un anno'}</span>
    </div>`)}</div>
   </div>
+  <details><summary>Segui il richiamo sull’albero dei tassi</summary><${Albero89} m=${m} d=${d} solo=${true}/></details>
   <div class="memo84"><h3>Una prova sulla curvatura</h3>
    <p>Confronta due movimenti di 50 pb dal punto scelto. Al ribasso guadagni ${n84(z.basso.rich-z.rich,4)} €. Al rialzo perdi ${n84(z.rich-z.alto.rich,4)} €.</p>
    <${Dati86} righe=${[['Duration effettiva',n84(z.durata,3)+' anni'],['Convessità effettiva',n84(z.conv,3)+' anni²']]}/>

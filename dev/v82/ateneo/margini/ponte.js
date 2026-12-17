@@ -1,10 +1,10 @@
 function Ponte87({m,nav}){
- const nuovi=m.banca==='rimborsi',gruppo=nuovi?rimborsi88:tassi87;
+ const rami=m.banca==='alberi',nuovi=m.banca==='rimborsi',gruppo=rami?alberi89:nuovi?rimborsi88:tassi87;
  const i=gruppo.indexOf(m),base=m.id==='banca';
  if(!base&&i<0)return null;
  const avanti=gruppo[i+1];
  return html`<div class="memo84"><p>${base?'Cosa cambia se una parte dei depositi esce dalla banca?':m.ponte}</p>
-  <button type="button" class="link84" onClick=${()=>avanti?nav.go('studio86',{id:avanti.id}):nav.go(nuovi?'bivio88':'riva87',{})}>${avanti?avanti.tema:nuovi?'Il bivio di Velonda':'Comitato di Banca Riva'} →</button>
+  <button type="button" class="link84" onClick=${()=>avanti?nav.go('studio86',{id:avanti.id}):nav.go(rami?'offerte89':nuovi?'bivio88':'riva87',{})}>${avanti?avanti.tema:rami?'Le due offerte':nuovi?'Il bivio di Velonda':'Comitato di Banca Riva'} →</button>
  </div>`;
 }
 function Grafico87({d}){

@@ -47,7 +47,7 @@ function Compito86({s,a,q,nav}){
  const successiva=scegli86(s,m,s.livello,q.tipo);
  const tutte=g&&g.risposte.length===g.elenco.length;
  const risolti=g?.risposte.filter(x=>x.ok).length;
- const finale=m.id==='finale'||m===consiglio87||m===bivio88;
+ const finale=m.id==='finale'||m===consiglio87||m===bivio88||m===offerte89;
  const piu=altro86(s,q);
  const attuali=s.esiti?.[q.uid]?.voti;
  const rank=livello86(s,m);
@@ -88,6 +88,7 @@ function Compito86({s,a,q,nav}){
      <b>${nome} · ${n84(y,2)} ${u}</b>
      <small>${esito.valori[i]?'Corretto':'Da ricontrollare'} · Hai scritto ${a.campi[i]} ${u}</small>
      ${!esito.valori[i]&&html`<p>${h}</p>`}</div>`)}
+    ${q.diagramma&&html`<${SoluzioneGrafica89} m=${m} q=${q}/>`}
     <h3>Svolgimento</h3><${Passi86} righe=${q.soluzione}/>
     ${q.opzioni.length>0&&a.ordine.map((j,i)=>html`<div key=${j} class=${'nota84 '+(j===0?'giusta84':j===a.scelta?'errore84':'')}>
      <small>${['A','B','C'][i]} · ${j===0?'Risposta corretta':'Perché non funziona'}${a.scelta===j?' · La tua scelta':''}</small>

@@ -40,7 +40,7 @@ moduli86.push((()=>{
   const scarto=A=>['Scarto per il mandato','Valore meno richiesta per titolo, in euro di oggi. '+(Pc>=A?'Il dossier può passare alla verifica del credito.':'La richiesta supera il massimo teorico.'),T`S=${p('min')}-${t(A)}\approx ${t(Pc-A,2)}`];
   const soglia=100*((100+c)/k-1);
   const confine=['Tasso di pareggio','Con il prezzo di richiamo di '+eu(k)+' il tasso di pareggio è '+pc(soglia)+'. Verifica i rami usando il valore prima dell’arrotondamento.',T`r^*_{\%}=100\left(\frac{100+${c}}{${k}}-1\right)\approx ${t(soglia,2)}`];
-  return {dati,vb,va,P,Pc,Pp,O,U,soglia,nodi,base,call,opzione,put,protezione,scarto,confine};
+  return {diagramma:{c,k,b,alto:a,a0:r},dati,vb,va,P,Pc,Pp,O,U,soglia,nodi,base,call,opzione,put,protezione,scarto,confine};
  };
  const simula=({c,k,b})=>{
   const z=modello(c,k,b,8,3),quanti=[z.vb,z.va].filter(x=>x>k+1e-8).length;
@@ -51,7 +51,7 @@ moduli86.push((()=>{
  };
  const numeroP=z=>['Prezzo richiamabile oggi',z.Pc,EUR,'Limita il valore in ciascun nodo, aggiungi la cedola alla media e sconta al primo tasso.'];
  const numeroO=z=>['Diritto di Velonda oggi',z.O,EUR,'La cedola comune si annulla. Sconta il risparmio medio dei rami senza arrotondare i prezzi prima della differenza.'];
- const calcolo=(nome,z)=>({livello:1,tipo:'calcolo',titolo:nome,caso:titolo+'Il tesoriere vuole isolare il costo della clausola per la banca.',dati:z.dati,
+ const calcolo=(nome,z)=>({livello:1,tipo:'calcolo',titolo:nome,caso:titolo+'Il tesoriere vuole isolare il costo della clausola per la banca.',diagramma:z.diagramma,dati:z.dati,
   domanda:'Ricostruisci i prezzi con e senza la clausola e il valore del solo diritto di Velonda.',indizio:'Parti dall’ultimo pagamento ancora possibile. Chiediti se Velonda preferirà estinguerlo in ciascun ramo.',
   numeri:[['Prezzo ordinario oggi',z.P,EUR,'Togli la clausola, sconta il rimborso finale con i due tassi distinti e includi anche la prima cedola.'],numeroP(z),numeroO(z)],opzioni:[],soluzione:[...z.nodi,z.base,z.call,z.opzione],
   difesa:'Che cosa rende preziosa o inutile la clausola in questo albero?',
@@ -64,7 +64,7 @@ moduli86.push((()=>{
   difesa:'Che cosa accadrebbe se la scelta passasse a Riva?',modello:x?'La banca conserverebbe il titolo da 105 € dopo la cedola perché restituirlo le darebbe soltanto 102 €.':'La banca lo restituirebbe per 103 € invece di tenere una promessa che vale 98 €.'});
  const errore=(x,z)=>({livello:2,tipo:'errore',titolo:x?'La nota del controllore':'Il foglio delle cedole',
   caso:titolo+(x?'Il collega calcola la media dei valori dopo la cedola, la limita a K e poi aggiunge la cedola.':'Il collega somma la prima cedola al valore residuo in ogni ramo e limita il totale a K. Poi fa la media.')+' Sconta al tasso del primo anno.',
-  dati:z.dati,domanda:'Ricalcola il prezzo corretto. In quale direzione sbaglia il collega e perché?',indizio:'Rileggi quando Velonda sceglie e cosa ha già versato in quel momento.',
+  diagramma:z.diagramma,dati:z.dati,domanda:'Ricalcola il prezzo corretto. In quale direzione sbaglia il collega e perché?',indizio:'Rileggi quando Velonda sceglie e cosa ha già versato in quel momento.',
   numeri:[numeroP(z)],opzioni:[
    x?['Sovrastima perché decide una volta sola.','La media vincola i rami alla stessa scelta, riducendo il potere dell’emittente.']:['Sottostima perché limita anche la cedola.','Il vincolo è sul solo residuo. Il foglio cancella parte dei diritti della banca.'],
    x?['Sottostima perché ignora il tasso medio.','La media dei tassi prima dello sconto non rispetta i due valori di continuazione.']:['Sovrastima perché conta due volte la cedola.','La cedola è presente una volta per ramo e i pesi sommano a uno.'],
@@ -74,7 +74,7 @@ moduli86.push((()=>{
 
  const inverso=(x,z)=>({livello:2,tipo:'inverso',titolo:x?'L’ipotesi dell’officina':'La soglia del prestito',
   caso:titolo+'Alla prima data utile osservi il ramo basso. Il comitato vuole sapere quale tasso di mercato avrebbe reso Velonda indifferente.',
-  dati:z.dati,domanda:'Trova la soglia annuale in percentuale e il valore di continuazione nel ramo osservato. Che cosa farà Velonda?',indizio:'Uguaglia il prezzo di richiamo al valore del pagamento ancora da fare, riportato alla data della decisione.',
+  diagramma:z.diagramma,dati:z.dati,domanda:'Trova la soglia annuale in percentuale e il valore di continuazione nel ramo osservato. Che cosa farà Velonda?',indizio:'Uguaglia il prezzo di richiamo al valore del pagamento ancora da fare, riportato alla data della decisione.',
   numeri:[['Tasso di pareggio',z.soglia,'%','Il capitale da investire al pareggio è K. Togli uno al fattore di crescita e converti in percentuale.'],['Continuazione nel ramo basso',z.vb,EUR,'Usa il tasso osservato e il pagamento finale senza applicare il minimo.']],
   opzioni:[x?['Richiama perché il tasso è sotto la soglia.','Continuare costa più di K nel ramo osservato.']:['Aspetta perché il tasso è sopra la soglia.','Continuare costa meno di K nel ramo osservato.'],
    x?['Aspetta perché il tasso è sotto la soglia.','Un tasso basso aumenta il valore attuale del debito da estinguere.']:['Richiama perché il tasso è sopra la soglia.','Il valore di continuazione scende quando il tasso sale.'],
@@ -83,7 +83,7 @@ moduli86.push((()=>{
   modello:'Le due alternative avrebbero uguale valore, pur con incassi in date diverse. Per convenzione qui si prosegue. Un costo aggiuntivo per estinguere rafforzerebbe la scelta di aspettare.'});
  const confronto=(x,z)=>({livello:3,tipo:'confronto',titolo:x?'La clausola del fornitore':'Il contratto della filiale',
   caso:titolo+'Un secondo contratto alternativo dà solo alla banca la facoltà di vendita, alla stessa data e allo stesso K. Un venditore sostenuto da una commissione descrive i due diritti come equivalenti.',
-  dati:[...z.dati,['Frequenza storica del ramo alto',x?'65%':'35%']],
+  diagramma:z.diagramma,dati:[...z.dati,['Frequenza storica del ramo alto',x?'65%':'35%']],
   domanda:'Quanto valgono oggi i due diritti considerati separatamente? Quale ha maggior valore nel modello?',indizio:'Tieni fermi i pesi di valutazione. Calcola il vantaggio di ciascun titolare rispetto al prestito ordinario.',
   numeri:[numeroO(z),['Protezione della banca oggi',z.U,EUR,'Calcola in ciascun ramo la parte positiva di K meno il valore residuo. Pesa e sconta.']],
   opzioni:[x?['Il richiamo vale di più.','Il risparmio nel ramo basso supera la protezione nel ramo alto.']:['La vendita vale di più.','Il beneficio della protezione nel ramo alto supera quello del richiamo nel ramo basso.'],
@@ -96,7 +96,7 @@ moduli86.push((()=>{
   const z=modello(c,k,b,a,r),w=modello(c,h,b,a,r);
   return {livello:3,tipo:'decisione',titolo:x?'Il verbale di dicembre':'La bozza di settembre',
    caso:titolo+'Banca Riva avvia la verifica del credito solo se il prezzo richiesto non supera il valore teorico richiamabile. Il direttore, premiato sul volume, chiede di presentare solo il prezzo ordinario. La bozza alternativa cambia soltanto K.',
-   dati:[...z.dati,['Richiesta per titolo',eu(A)],['K della bozza alternativa',eu(h)],['Titoli già venduti',x?'750':'320']],
+   diagramma:z.diagramma,secondoK:h,dati:[...z.dati,['Richiesta per titolo',eu(A)],['K della bozza alternativa',eu(h)],['Titoli già venduti',x?'750':'320']],
    domanda:'Calcola lo scarto fra valore richiamabile e richiesta per un titolo, prima con K originale e poi con la bozza. Quale versione passa la selezione?',
    indizio:'Confronta ogni volta il valore del debito residuo con il nuovo K. La quantità già collocata non modifica il contratto.',
    numeri:[['Scarto originale',z.Pc-A,EUR,'Dal prezzo richiamabile sottrai la richiesta per titolo, con il segno.'],['Scarto della bozza',w.Pc-A,EUR,'Ripeti il minimo per ciascun ramo usando il secondo K. La richiesta è invariata.']],

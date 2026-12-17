@@ -4,8 +4,8 @@ const capacita86={calcolo:'Calcola',scelta:'Scegli il metodo',errore:'Scopri l�
 const colori86=['#ffe0ba','#b9ead4','#cddfff','#dcd5ff','#f9d4c8','#f8eab2'];
 const voci86=['Metodo','Risultato','Motivazione','Limiti'];
 const rubrica86=['Ho scelto i dati pertinenti, specificando ipotesi e denominatore.','Ho controllato il risultato, il segno e le unità o la conseguenza della scelta.','Ho spiegato il nesso tra i dati e la decisione, considerando l’alternativa.','Ho indicato un cambiamento concreto che potrebbe ribaltare il giudizio.'];
-const temi86=Object.fromEntries([...moduli86,finale86,...tassi87,consiglio87,...rimborsi88,bivio88].map((m,i)=>{
- m.banca=(rimborsi88.includes(m)||m===bivio88)?'rimborsi':tassi87.includes(m)||m===consiglio87;const n={};m.colore=colori86[i%colori86.length];
+const temi86=Object.fromEntries([...moduli86,finale86,...tassi87,consiglio87,...rimborsi88,bivio88,...alberi89,offerte89].map((m,i)=>{
+ m.banca=(alberi89.includes(m)||m===offerte89)?'alberi':(rimborsi88.includes(m)||m===bivio88)?'rimborsi':tassi87.includes(m)||m===consiglio87;const n={};m.colore=colori86[i%colori86.length];
  m.prove.forEach(q=>{
    const k=q.tipo;
    n[k]=(n[k]||0)+1;
@@ -13,7 +13,7 @@ const temi86=Object.fromEntries([...moduli86,finale86,...tassi87,consiglio87,...
  });
  return [m.id,m];
 }));
-const codici86=Object.fromEntries([...moduli86,finale86,...tassi87,consiglio87,...rimborsi88,bivio88].flatMap(m=>m.prove.map(q=>[q.uid,q])));
+const codici86=Object.fromEntries([...moduli86,finale86,...tassi87,consiglio87,...rimborsi88,bivio88,...alberi89,offerte89].flatMap(m=>m.prove.map(q=>[q.uid,q])));
 function livello86(s,m){
  for(const l of [1,2]){
   const risolti=new Set(m.prove.filter(q=>q.livello===l&&s.esiti?.[q.uid]?.solo).map(q=>q.tipo));
@@ -71,8 +71,8 @@ function altro86(s,q){
 function ripassi86(s,oggi){
  return Object.values(s.esiti||{}).filter(x=>x.ripasso<=oggi&&codici86[x.uid]).sort((a,b)=>a.ripasso-b.ripasso);
 }
-function gruppo88(banca){return banca==='rimborsi'?rimborsi88:banca?tassi87:moduli86}
-function nomeGiro88(banca){return banca==='rimborsi'?'giroRimborsi':banca?'giroBanca':'giro'}
+function gruppo88(banca){return banca==='alberi'?alberi89:banca==='rimborsi'?rimborsi88:banca?tassi87:moduli86}
+function nomeGiro88(banca){return banca==='alberi'?'giroAlberi':banca==='rimborsi'?'giroRimborsi':banca?'giroBanca':'giro'}
 function iniziaGiro86(s,banca=false){
  const elenco=mescola86(gruppo88(banca).map(m=>m.id),((s.turno||0)+241)*18557);
  return prossimoGiro86(s,{banca,elenco,risposte:[],livello:s.livello||0});

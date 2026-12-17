@@ -29,7 +29,17 @@ const carte87=[
  ["profilo", "Il prezzo sale di 1 al ribasso dei tassi e perde 2 al rialzo simmetrico. Che segno ha la convessità effettiva?", "Negativo su questo intervallo. La media dei due prezzi è inferiore al prezzo iniziale. Ripeti il confronto con un altro intervallo per capire se attraversi una soglia di esercizio."],
  ["profilo", "Per misurare la duration effettiva basta scontare due volte i vecchi flussi?", "Un titolo richiamabile può cambiare data di rimborso quando muovi i tassi. Rivalutalo in entrambi gli scenari aggiornando l’esercizio e mantenendo coerenti le altre ipotesi, incluso lo spread."],
  ["ribilancia", "Dopo un’estinzione la banca ha meno crediti ma conserva lo stesso swap. Quale rischio controlli?", "Lo swap può reagire più dei crediti residui. Ricalcola la sensibilità in euro di entrambe le posizioni alla stessa data. Il saldo può cambiare segno."],
- ["ribilancia", "Due portafogli hanno lo stesso rischio in euro per punto base. Anche le perdite a 200 punti base coincidono?", "Una sensibilità locale uguale non vincola la curvatura. Un’opzione può modificare i flussi solo in uno dei portafogli. Rivaluta entrambi sullo stesso scenario ampio."]
+ ["ribilancia", "Due portafogli hanno lo stesso rischio in euro per punto base. Anche le perdite a 200 punti base coincidono?", "Una sensibilità locale uguale non vincola la curvatura. Un’opzione può modificare i flussi solo in uno dei portafogli. Rivaluta entrambi sullo stesso scenario ampio."],
+ ["calibra", "Cambiano le ipotesi di volatilità ma i tre prezzi degli zero coupon sono gli stessi. Che cosa deve restare fermo?", "Dopo la calibrazione ogni zero deve tornare al prezzo osservato. Anche un titolo fatto solo di quei flussi certi conserva il suo valore. Possono invece cambiare i tassi nei singoli nodi e il prezzo di un’opzione."],
+ ["calibra", "Il tasso del nodo alto e quello del nodo basso sono uguali. È per forza un errore?", "Con volatilità nulla i tassi della stessa colonna coincidono. In colonne diverse possono ancora cambiare perché cambia il tasso a termine implicito nella curva."],
+ ["percorsi", "Due strade si uniscono al centro. Quanti incassi centrali ricevi se il ramo basso ha già rimborsato?", "Quel ramo non genera altri flussi. Resta il percorso alto e poi basso. Con pesi uguali per ogni biforcazione ha peso di valutazione pari a un quarto."],
+ ["percorsi", "Perché calcolare un nodo che scoprirai essere irraggiungibile?", "Per decidere se chiudere prima serve il costo di continuare. Risali ipotizzando che il contratto sia vivo. Poi segui le scelte da oggi e conta solo gli incassi raggiungibili."],
+ ["spread", "A parità di modello il prezzo calcolato supera la quotazione. Come correggi lo spread?", "Nel modello additivo sui tassi brevi, aumenta lo spread per scontare di più. A ogni tentativo riesamina l’esercizio. Se il prezzo finisce sotto la quotazione restringi l’intervallo dall’altro lato."],
+ ["spread", "Uno spread corretto per le opzioni negativo dimostra un errore di calcolo?", "Il prezzo può superare il valore del modello a spread nullo. Confronta curva, clausole, volatilità e convenzioni di prezzo prima di interpretare il numero."],
+ ["azioni", "La put vale 25 € se eserciti e 20 € se aspetti. Chi può scegliere il primo valore prima della scadenza?", "Il titolare della put americana. Una put europea richiede di attendere la scadenza. La scelta riguarda il contratto e non implica che l’azione smetta di muoversi."],
+ ["azioni", "Perché il peso del rialzo non coincide necessariamente con la frequenza dei rialzi passati?", "Il peso di valutazione rende coerente il prezzo del titolo con la replica e il tasso privo di rischio. La frequenza passata descrive i dati osservati. Le due quantità rispondono a domande diverse."],
+ ["caplet", "Il pagamento è già noto nell’anno due. Perché il suo valore può essere minore?", "Il contratto versa il denaro nell’anno tre. Se il tasso dell’ultimo periodo è positivo, il valore alla data di fissaggio è inferiore al pagamento futuro positivo."],
+ ["caplet", "Con un tasso fissato esattamente allo strike chi paga la differenza?", "La differenza è zero sia per il caplet sia per il floorlet. Prima del fissaggio entrambi i diritti possono avere valore se il modello ammette tassi sopra e sotto la soglia."]
 ].map(([tema,domanda,risposta],i)=>({id:tema+'-'+(i%2+1),tema,domanda,risposta}));
 function mazzo87(st,banca,oggi){
  const carte=carte87.filter(c=>temi86[c.tema].banca===banca);
@@ -47,7 +57,7 @@ function Carte87({nav,banca=false}){
  const [i,vai]=useState(0),[aperta,gira]=useState(false),c=giro[i],box=useRef(null);
  const alto=()=>{const el=box.current?.closest('.o-scroll');if(el)el.scrollTop=0};
  const vota=k=>{aggiorna86(st=>ripeti87(st,c.id,k,Date.now()));gira(false);vai(i+1);alto()};
- return html`<${Page79} nav=${nav} title="Ripasso con le flashcard" pill=${banca==='rimborsi'?'Rimborsi anticipati':banca?'Rischio di tasso':'Margini'} pose="insegna" color="#ded9ff">
+ return html`<${Page79} nav=${nav} title="Ripasso con le flashcard" pill=${banca==='alberi'?'Alberi binomiali':banca==='rimborsi'?'Rimborsi anticipati':banca?'Rischio di tasso':'Margini'} pose="insegna" color="#ded9ff">
   <div class="p84 percorso86" ref=${box}>
    <${Avanza86} n=${i} max=${5}/>
    ${c?html`<div class="p84">
