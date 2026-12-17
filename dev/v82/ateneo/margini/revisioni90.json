@@ -1,0 +1,50 @@
+[
+ [
+  "Un'**obbligazione** è un prestito che fai a un'azienda o a uno Stato. In cambio ricevi:\\n\\n• una **cedola**, cioè l'interesse pagato a scadenze fisse;\\n• il **rimborso** del capitale alla scadenza.\\n\\nUn BTP a 10 anni con cedola 3% su 1.000 € ti paga 30 € l'anno e ti restituisce 1.000 € dopo 10 anni.",
+  "Con un’**obbligazione** (bond) presti denaro a chi la emette. Le condizioni del prestito stabiliscono chi paga, quando e quanto.\\n\\nPrendi un BTP ordinario a dieci anni, nominale 1.000 € e tasso fisso annuo 3%. Il nominale è la base del calcolo. La cedola è il pagamento periodico degli interessi.\\n\\nLa cedola semestrale è metà degli interessi di un anno.\\n\\n$$C=\\\\frac{N i}{2}=\\\\frac{1000\\\\cdot 0{,}03}{2}=15\\\\text{ €}$$\\n\\nN è il nominale in euro e i il tasso annuo in decimali. Due cedole da 15 € danno 30 € lordi all’anno. Alla scadenza, insieme all’ultima cedola, sono dovuti anche i 1.000 € di capitale."
+ ],
+ [
+  "Rispetto a un'azione sai già quanto incasserai, se chi ha emesso il titolo paga. I rischi sono due:\\n\\n• che l'emittente **non paghi** (rischio di credito);\\n• che i **tassi salgano**: le nuove obbligazioni rendono di più e la tua, se la vendi prima della scadenza, vale meno.",
+  "Per questo BTP conosci in anticipo gli importi promessi. Un BOT invece non paga cedole. Un CCTeu aggiorna il tasso e un prestito con ammortamento restituisce il capitale a più riprese.\\n\\nConsidera due rischi del BTP ordinario. L’emittente potrebbe non pagare (**rischio di credito**). Se il rendimento richiesto dal mercato aumenta, gli stessi flussi futuri valgono meno oggi (**rischio di tasso**). Vendendo prima della scadenza potresti incassare meno di quanto hai speso."
+ ],
+ [
+  "Obbligazione = prestito. Cedole fisse e rimborso a scadenza; il prezzo scende quando i tassi salgono.",
+  "Leggi il contratto. Con flussi fissi e invariati, un rendimento richiesto più alto riduce il prezzo. Cedole e rimborsi possono seguire regole diverse."
+ ],
+ [
+  "I tassi d'interesse scendono. Che cosa succede di solito al prezzo delle obbligazioni già in circolazione?",
+  "Il rendimento richiesto dal mercato scende. I pagamenti promessi da un titolo a tasso fisso senza opzioni restano identici. Come cambia il prezzo?"
+ ],
+ [
+  "Le obbligazioni già emesse pagano cedole più alte di quelle nuove, quindi valgono di più: il prezzo **sale**. Tassi e prezzi delle obbligazioni si muovono in direzioni opposte.",
+  "Il prezzo **sale**. Se per ottenere gli stessi incassi futuri accetti un rendimento minore, puoi pagare di più oggi. Una cedola variabile potrebbe invece adeguarsi al nuovo tasso."
+ ],
+ [
+  "Novembre 2011, piena crisi del debito: lo spread tra BTP e Bund tocca il suo record. Quanti punti base?",
+  "In uno scenario di forte tensione sui mercati, il rendimento italiano a dieci anni supera quello tedesco di 5,74 punti percentuali. A quanti punti base corrisponde il divario?"
+ ],
+ [
+  "**574 punti base**, il 9 novembre 2011: per prestare soldi all'Italia per dieci anni il mercato chiedeva il 5,74% in più che alla Germania. Il 10 novembre 2026 lo spread era a 102. Quel numero è un termometro: dice quanto è considerato rischioso prestare a uno Stato rispetto a un altro.",
+  "**574 punti base**. Un punto percentuale equivale a cento punti base. Qui la differenza di rendimento è 5,74 × 100 = 574 punti base. Da sola non dice quale dei due rendimenti si è mosso."
+ ],
+ [
+  "**Lo spread è la differenza tra il rendimento dei titoli di Stato italiani a dieci anni, i BTP, e quello dei titoli tedeschi, i Bund.**\\n\\nSi misura in **punti base**: 100 punti base sono un punto percentuale.\\n\\n$$\\\\text{spread} = \\\\text{BTP} - \\\\text{Bund}$$\\n\\nLa Germania fa da paragone perché i suoi titoli sono considerati i più sicuri dell'area euro. Lo **spread** è quindi il premio che il mercato chiede per prestare all'Italia invece che alla Germania.\\n\\nPerché finisce nei telegiornali:\\n\\n• se sale, lo Stato paga interessi più alti sui titoli nuovi, e quei soldi escono dal bilancio pubblico;\\n• con il tempo salgono anche i tassi che le banche chiedono su mutui e prestiti;\\n• chi ha già dei BTP vede scendere il loro prezzo.",
+  "Lo **spread** è una differenza. Per confrontare BTP e Bund a dieci anni sottrai al rendimento italiano quello tedesco. Con entrambi i rendimenti in forma decimale ottieni i punti base moltiplicando per 10.000.\\n\\n$$s=(y_{IT}-y_{DE})\\\\cdot 10000$$\\n\\nPrima il BTP rende il 4% e il Bund il 3%.\\n\\n$$s_0=(0{,}04-0{,}03)\\\\cdot 10000=100$$\\n\\nPoi scendono entrambi, al 3,8% e al 2,5%.\\n\\n$$s_1=(0{,}038-0{,}025)\\\\cdot 10000=130$$\\n\\nLo spread aumenta di 30 punti base. A parità di data e flussi un BTP fisso vale di più, perché il suo rendimento è diminuito. Il Bund è sceso di più. Se invece il rendimento tedesco resta fermo e quello italiano sale, il prezzo del BTP scende e una nuova emissione comparabile può costare di più allo Stato."
+ ],
+ [
+  "Il 10 novembre 2026 il BTP a dieci anni rendeva il 4,27% e il Bund il 3,25%. Quanto valeva lo spread, in punti base?",
+  "In un esempio il BTP a dieci anni rende il 4,27% e il Bund alla stessa scadenza il 3,25%. Qual è lo spread in punti base?"
+ ],
+ [
+  "Il **rating** è un voto sulla capacità di uno Stato, o di un'azienda, di restituire i propri debiti. Lo danno agenzie private: le più seguite sono S&P, Moody's e Fitch.\\n\\nLa scala va da AAA, il massimo, fino a D, che vuol dire mancato pagamento. La linea che conta sta a metà.\\n\\n| Fascia | Voti di S&P |\\n|---|---|\\n| Investment grade | da AAA a BBB− |\\n| Speculativa | da BB+ in giù |\\n\\nMolti fondi possono comprare solo titoli **investment grade**. Chi scende sotto quella linea perde una parte dei compratori, e paga tassi più alti.\\n\\nAll'inizio di novembre 2026 l'Italia ha BBB+ da S&P e da Fitch, e Baa2 da Moody's, che nella sua scala vale BBB: pochi gradini sopra la linea.\\n\\nAccanto al voto c'è l'**outlook**: positivo, stabile o negativo. Dice in che direzione il voto potrebbe muoversi.",
+  "Il **rating** è un voto sulla capacità di uno Stato, o di un'azienda, di restituire i propri debiti. Lo danno agenzie private: le più seguite sono S&P, Moody's e Fitch.\\n\\nLa scala di S&P va da AAA, il massimo, fino a D, che vuol dire mancato pagamento. La linea che conta sta a metà.\\n\\n| Fascia | Voti di S&P |\\n|---|---|\\n| Investment grade | da AAA a BBB− |\\n| Speculativa | da BB+ in giù |\\n\\nAlcuni fondi possono detenere solo titoli **investment grade**. Per controllare una posizione leggi quali valutazioni contano, come si combinano e quali termini sono previsti dopo un declassamento.\\n\\nL’**outlook** indica una possibile direzione del giudizio. Il rating resta un’opinione sul rischio di credito, non una promessa di rimborso."
+ ],
+ [
+  "Se lo spread sale con i Bund fermi, è salito il rendimento dei BTP. I titoli già in circolazione, che pagano cedole più basse, valgono meno. Se lo tieni fino alla scadenza ricevi comunque tutto il capitale.",
+  "A rendimento del Bund invariato, lo spread più ampio implica un rendimento del BTP più alto. A parità di flussi e data, il prezzo del BTP fisso scende. A scadenza è dovuto il nominale, che può differire dal prezzo pagato e resta soggetto al rischio di credito."
+ ],
+ [
+  "BBB− è l'ultimo gradino dell'investment grade. Con BB+ si entra nella fascia speculativa: molti fondi non possono più tenere quei titoli e devono venderli.",
+  "Nella scala di S&P, BBB− è l’ultimo gradino investment grade e BB+ il primo speculativo. I requisiti del singolo mandato determinano se e quando il fondo deve vendere."
+ ]
+]
