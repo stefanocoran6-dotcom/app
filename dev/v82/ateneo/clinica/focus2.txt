@@ -1,0 +1,355 @@
+711|Conciliare riparto equo e riservatezza dei richiedenti
+712|Documentare la revisione del profilo di rischio
+713|Distinguere le responsabilità del dipendente e del supervisore
+714|Controllare i rinnovi degli incarichi esterni retribuiti
+715|Comunicare gli effetti di un filtro errato
+716|Prevenire giudizi discordanti dopo la revisione del modello
+717|Valutare la precedenza nelle sottoscrizioni del consulente
+718|Verificare i benefici ricevuti dal broker
+719|Applicare le regole sui tempi dell’esame CFA
+720|Verificare le comunicazioni pubbliche dei candidati CFA
+721|Gestire le istruzioni fondate su informazioni riservate
+722|Valutare l’equità dei servizi a pagamento
+723|Rendere comparabili le previsioni per il piano strategico
+724|Verificare la rappresentatività del campione valutario
+725|Distinguere livello e crescita della produzione potenziale
+726|Tradurre i guadagni di produttività in attese azionarie
+727|Confrontare previsioni congiunturali discordanti
+728|Incorporare il ciclo nelle stime pluriennali
+729|Confrontare la tenuta dei redditi reali all’inflazione
+730|Stimare i tempi degli stimoli fiscali e monetari
+731|Interpretare l’aumento della pendenza della curva
+732|Individuare le reazioni internazionali a un apprezzamento valutario
+733|Stimare il rendimento obbligazionario prima della scadenza
+734|Distinguere i rischi del debito sovrano locale
+735|Costruire previsioni di rendimento per un indice nazionale
+736|Valutare i rischi degli azionisti esteri di minoranza
+737|Differenziare le prospettive dei comparti immobiliari locali
+738|Selezionare modelli valutari per orizzonte temporale
+739|Spiegare il divario tra volatilità implicita e storica
+740|Adattare la duration agli scenari di inflazione
+741|Individuare chi può modificare i pesi strategici
+742|Includere il reddito futuro nel confronto patrimoniale
+743|Riconoscere il criterio di efficienza del portafoglio
+744|Misurare il rischio di non finanziare borse promesse
+745|Verificare la definizione delle classi di attività
+746|Individuare esposizioni comuni alla stretta creditizia
+747|Dimensionare la riserva liquida prima del contributo
+748|Determinare i pesi del portafoglio mondiale
+749|Scegliere una struttura di replica con esclusioni
+750|Confrontare regole di riequilibrio in diverse fasi
+751|Rivedere i pesi efficienti al variare delle correlazioni
+752|Minimizzare il rischio con rendimento minimo vincolante
+753|Rivalutare il rischio familiare dopo la perdita d’impiego
+754|Giustificare gli scostamenti dal portafoglio mondiale
+755|Simulare perdite simultanee in uno scenario inflazionistico
+756|Stimare il ricavato di una vendita urgente
+757|Distinguere i limiti di rischio assoluto e relativo
+758|Integrare nel mandato le reazioni alle perdite
+759|Verificare l’esposizione ai tassi dopo ordini simultanei
+760|Individuare i rischi di una rendita vitalizia rivalutabile
+761|Ripartire le risorse di un piano sovrafinanziato
+762|Verificare la copertura contro variazioni della pendenza
+763|Valutare obiettivi familiari con priorità diverse
+764|Verificare la parità di rischio tra azioni e obbligazioni
+765|Adattare le fasce di riequilibrio ai costi fiscali
+766|Stimare la liquidità di un mercato di nicchia
+767|Collocare i fondi in conti fiscalmente diversi
+768|Rivedere i pesi dopo la perdita di contributi
+769|Documentare la durata di uno scostamento tattico
+770|Rilevare il conformismo nelle previsioni del comitato
+771|Valutare il ruolo delle azioni nella dotazione
+772|Delimitare l’universo azionario di un mandato europeo
+773|Riconciliare il rendimento netto del fondo azionario
+774|Misurare l’efficacia del dialogo con le partecipate
+775|Valutare la scalabilità di una strategia azionaria attiva
+776|Verificare l’idoneità dell’indice per le imprese nordiche
+777|Riconoscere i limiti della replica nei mandati obbligazionari
+778|Valutare l’interazione fra tassi pubblici e spread
+779|Confrontare i costi di liquidazione di blocchi obbligazionari
+780|Verificare il contributo dello scorrimento sulla curva
+781|Confrontare il fabbisogno di cassa con diverse leve
+782|Ordinare le obbligazioni per rendimento dopo le imposte
+783|Destinare l’eccedenza senza compromettere le borse assegnate
+784|Costruire una copertura pluriennale senza reinvestire le cedole
+785|Mantenere scadenze obbligazionarie scalari dopo un rimborso
+786|Selezionare attività alternative per redditi sensibili all’inflazione
+787|Verificare la protezione del portafoglio nelle crisi
+788|Individuare rischi comuni tra attività quotate e private
+789|Confrontare commissioni su capitale impegnato e investito
+790|Verificare l’idoneità dell’ente a investire in infrastrutture
+791|Valutare il peso del capitale privato in recessione
+792|Simulare squilibri tra richiami e distribuzioni
+793|Verificare l’affidabilità delle rivalutazioni dopo cambi di personale
+794|Confrontare la concentrazione mondiale di ricchezza e reddito
+795|Valutare il risparmio potenziale nelle fasi della vita
+796|Ricalibrare il rendimento richiesto dopo minori versamenti
+797|Confrontare rendimenti reali con tassazione differita e annuale
+798|Personalizzare il mandato dopo la vendita dell’impresa
+799|Garantire continuità gestionale nei cambi di presidenza
+800|Definire l’obiettivo reale della dotazione universitaria
+801|Confrontare i fabbisogni di cassa degli investitori istituzionali
+802|Distinguere vincoli fiscali e prudenziali sugli investimenti esteri
+803|Valutare la vulnerabilità congiunta di piano e promotore
+804|Rivedere il mandato di una cassa chiusa
+805|Stabilire quali enti sottoporre a prove di liquidità
+806|Confrontare le passività di banche e assicurazioni
+807|Isolare l’impatto degli ordini dai movimenti settoriali
+808|Confrontare riferimenti di prezzo per i costi d’esecuzione
+809|Ricostruire il costo di una vendita parzialmente eseguita
+810|Spiegare la domanda di instradamento elettronico degli ordini
+811|Ricostruire il miglior intervallo denaro-lettera fra sedi
+812|Identificare la funzione di un algoritmo di quotazione
+813|Scegliere come negoziare riservatamente un blocco obbligazionario
+814|Valutare il vantaggio degli aggiornamenti a bassa latenza
+815|Intercettare ordini sovradimensionati prima dell’invio al mercato
+816|Indagare cancellazioni sospette prima di esecuzioni opposte
+817|Simulare i rischi pluriennali del finanziamento portuale
+818|Mappare la concentrazione del rischio idrico
+819|Integrare i costi sociali nella valutazione della diga
+820|Individuare lacune nella protezione dei magazzini dagli allagamenti
+821|Rilevare concentrazioni nascoste tra divisioni
+822|Valutare il rinnovo del mandato dopo nuove commissioni
+823|Verificare dati e responsabilità nell’attribuzione geografica
+824|Separare le responsabilità per rendimento e rischio
+825|Rintracciare operazioni concluse tra due rendiconti
+826|Riconciliare le componenti settoriali del rendimento attivo
+827|Spiegare il ritardo sull’indice durante il calo dei tassi
+828|Attribuire le deviazioni di rischio dall’indice
+829|Isolare l’effetto della nuova politica di investimento
+830|Scegliere un riferimento per la copertura pensionistica
+831|Abbinare il riferimento replicabile alla diagnosi di stile
+832|Verificare la replicabilità di un indice retrospettivo
+833|Isolare la distorsione dovuta a un indice inadeguato
+834|Confrontare fondi chiusi in fasi diverse
+835|Interpretare tempi di recupero e indici di performance
+836|Valutare l’attendibilità dello Sharpe per strategie illiquide
+837|Verificare la persistenza dei risultati del gestore
+838|Individuare carenze nei controlli operativi del gestore
+839|Classificare l’errore statistico nel mancato rinnovo
+840|Distinguere cambiamenti di stile e instabilità delle stime
+841|Spiegare i tempi di recupero dopo perdite contenute
+842|Verificare la coerenza tra processo dichiarato e decisioni
+843|Favorire il dissenso motivato fra analisti
+844|Valutare i costi della personalizzazione del mandato
+845|Verificare la flessibilità contrattuale nella sostituzione del gestore
+846|Confrontare strutture di compenso con bonus variabile
+847|Determinare quando matura il premio sul massimo storico
+848|Interpretare la dichiarazione di conformità GIPS
+849|Definire il perimetro dell’impresa secondo i GIPS
+850|Calcolare il rendimento giornaliero GIPS con apporti esterni
+851|Applicare la gerarchia GIPS delle fonti di valutazione
+852|Confrontare le ponderazioni dei compositi con apporti tardivi
+853|Valutare la discrezionalità dei mandati secondo i GIPS
+854|Gestire le sovrapposizioni tra compositi GIPS
+855|Gestire ingressi e uscite dai compositi GIPS
+856|Verificare la tempestività degli aggiornamenti dei rapporti GIPS
+857|Valutare la portabilità dei risultati dopo un’acquisizione
+858|Delimitare la portata della verifica GIPS
+859|Completare la replica azionaria con opzioni europee
+860|Determinare pareggio e guadagno della call coperta
+861|Determinare perdita e pareggio della put protettiva
+862|Confrontare i delta sopra lo strike prima della scadenza
+863|Proteggere una vendita allo scoperto dal rialzo
+864|Costruire una strategia ribassista con rischio limitato
+865|Valutare il decadimento temporale tra scadenze diverse
+866|Rappresentare la forma del sorriso di volatilità
+867|Proteggere il ricavo azionario senza premio netto
+868|Rivalutare la copertura con put dopo un rialzo
+869|Ridurre la sensibilità pluriennale ai tassi senza disinvestire
+870|Convertire i flussi del debito in euro
+871|Ottenere un’esposizione azionaria temporanea prima degli afflussi
+872|Scegliere una copertura sulla variabilità trimestrale dell’indice
+873|Correggere simultaneamente beta azionario e sensibilità obbligazionaria
+874|Distinguere il ribilanciamento dalle previsioni sui tassi
+875|Valutare l’effetto della copertura valutaria sulla diversificazione
+876|Definire una regola di copertura valutaria neutrale
+877|Pianificare la copertura multivalutaria con margini limitati
+878|Valutare il costo delle opzioni prima del referendum
+879|Adeguare il carry trade al limite di volatilità
+880|Costruire le due gambe del rinnovo valutario
+881|Ridurre il costo della copertura sugli incassi in sterline
+882|Dimensionare la copertura incrociata di più valute
+883|Individuare i rischi residui dei contratti per differenziale
+884|Valutare le prove documentali nell’udienza disciplinare CFA
+885|Distinguere gli obblighi nell’uso della ricerca esterna
+886|Giudicare la retrodatazione di controlli mai eseguiti
+887|Valutare gli inviti dei fornitori durante una gara
+888|Distinguere gli abusi negli scambi incrociati e successivi
+889|Verificare l’efficacia dei blocchi con deroghe frequenti
+890|Tutelare la riservatezza fra clienti concorrenti
+891|Adattare il riparto proporzionale ai lotti minimi
+892|Valutare gli obblighi di lealtà durante il preavviso
+893|Correggere le carenze nella vigilanza delegata alle filiali
+894|Verificare ipotesi esterne sui recuperi creditizi
+895|Controllare la coerenza temporale di grafici e commenti
+896|Gestire acquisti personali in presenza di ordini pendenti
+897|Verificare la completezza del registro degli ordini personali
+898|Correggere l’attribuzione aziendale della qualifica CFA
+899|Aggiornare le qualifiche professionali nei profili pubblici
+900|Organizzare una revisione indipendente delle prassi commerciali
+901|Distinguere servizi personalizzati e accesso anticipato alle raccomandazioni
+902|Precisare i benefici dell’adesione all’Asset Manager Code
+903|Valutare il ritardo nelle rettifiche dei rendiconti
+904|Valutare i vantaggi offerti dal broker al gestore
+905|Prevenire alterazioni dei saldi dei clienti
+906|Spiegare differenze persistenti tra indici sullo stesso universo
+907|Individuare le cause degli scambi negli indici fondamentali
+908|Confrontare le esigenze operative della replica temporanea
+909|Costruire un campione di azioni poco liquide
+910|Verificare la robustezza della frequenza di riequilibrio
+911|Riconciliare gli scostamenti nonostante la replica integrale
+912|Confrontare analisi contrattuale e selezione quantitativa
+913|Tradurre valutazioni individuali in pesi con fornitori comuni
+914|Tradurre il rallentamento edilizio in pesi azionari globali
+915|Separare la qualità aziendale dall’appartenenza settoriale
+916|Valutare la fattibilità del rinnovo del consiglio
+917|Verificare la redditività di operazioni su coppie azionarie
+918|Definire quando abbandonare una tesi di investimento
+919|Correggere le distorsioni nelle simulazioni basate sui bilanci
+920|Riconciliare classificazioni di stile da posizioni e rendimenti
+921|Conciliare investimenti concentrati pluriennali e riscatti mensili
+922|Classificare un processo con giudizi qualitativi e ottimizzazione
+923|Collegare divergenze nei pesi e nei rendimenti
+924|Ripartire il rischio attivo tra posizioni correlate
+925|Rivedere i pesi con vincoli di rischio simultanei
+926|Stimare la capacità operativa di segnali brevi
+927|Verificare l’efficienza entro i vincoli del mandato europeo
+928|Distinguere la gestione del beta dalla selezione azionaria
+929|Scegliere la copertura che richiede meno riallineamenti
+930|Verificare la copertura di pagamenti multipli
+931|Riallineare le scadenze in uno shock decennale isolato
+932|Individuare rischi residui tra curve pubbliche e societarie
+933|Spiegare gli scostamenti ai rinnovi dell’indice obbligazionario
+934|Replicare un indice obbligazionario con tagli minimi elevati
+935|Selezionare un riferimento per obbligazioni societarie in euro
+936|Scomporre il movimento di prezzo lungo la curva
+937|Confrontare la previsione direzionale con i tassi impliciti
+938|Isolare una variazione della pendenza rispetto all’indice
+939|Valutare il costo della maggiore convessità
+940|Determinare il segno dei contributi attivi per scadenza
+941|Confrontare strategie su curve estere con copertura
+942|Valutare lo scorrimento con costi di finanziamento variabili
+943|Individuare concentrazioni creditizie tra fornitori dello stesso cliente
+944|Confrontare i premi di titoli richiamabili e ordinari
+945|Valutare lo spread dopo una dismissione aziendale
+946|Tradurre uno scenario macroeconomico in scelte creditizie aggregate
+947|Pianificare i riscatti giornalieri di un fondo societario
+948|Dimensionare la protezione CDS in una crisi energetica
+949|Distinguere gli obiettivi delle strategie su CDS
+950|Costruire una coppia di CDS su scadenze diverse
+951|Confrontare obbligazioni internazionali dello stesso gruppo
+952|Verificare le perdite estreme di una tranche intermedia
+953|Isolare l’effetto del modello sullo spread corretto
+954|Stabilire l’urgenza degli ordini in base alla motivazione
+955|Valutare la fattibilità di un acquisto graduale
+956|Scegliere un riferimento con uguale peso per minuto
+957|Pianificare il completamento della vendita prima della chiusura
+958|Selezionare un algoritmo sensibile ai volumi effettivi
+959|Verificare la trasferibilità dei sistemi tra mercati
+960|Correggere il prezzo medio di una vendita frazionata
+961|Confrontare algoritmi di acquisto con diversi residui
+962|Documentare la scelta di un intermediario collegato
+963|Valutare le fonti di liquidità per pagamenti imminenti
+964|Verificare il premio di illiquidità in presenza di leva
+965|Valutare il costo opportunità della riserva universitaria
+966|Neutralizzare i conflitti nella selezione competitiva dei gestori
+967|Confrontare futures e acquisti diretti sul mercato locale
+968|Ripristinare temporaneamente i pesi con futures
+969|Valutare la riduzione delle emissioni della dotazione
+970|Spiegare il ritardo delle valutazioni private
+971|Selezionare la partecipazione adatta al controllo operativo
+972|Aggiornare DPI, RVPI e TVPI dopo una distribuzione
+973|Verificare i pesi strategici basati su perizie trimestrali
+974|Definire le responsabilità del gestore dopo l’esternalizzazione contabile
+975|Riconciliare i premi anticipati con il riparto finale
+976|Verificare la fattibilità dei risparmi produttivi dopo l’acquisizione
+977|Tradurre i vincoli contrattuali in previsioni di cassa
+978|Confrontare il valore delle alternative di uscita
+979|Abbinare il capitale privato alle fasi aziendali
+980|Confrontare la diluizione futura delle quote dei fondatori
+981|Verificare la sostenibilità dell’acquisizione industriale con leva
+982|Scegliere criteri di valutazione secondo la maturità aziendale
+983|Selezionare un riferimento per startup mediche
+984|Valutare il rifinanziamento della rata finale
+985|Confrontare cedola e partecipazione al rialzo azionario
+986|Individuare i vantaggi contrattuali del finanziamento unitranche
+987|Verificare il rispetto della leva con EBITDA rettificato
+988|Valutare il premio di subordinazione al netto dei costi
+989|Confrontare l’incertezza temporale di fusioni e liquidazioni
+990|Stimare l’effetto della finanza ponte sui creditori subordinati
+991|Valutare il rischio di finanziare acquisti opportunistici
+992|Verificare i diritti concorrenti sulla garanzia immobiliare
+993|Confrontare i rischi di recupero dei crediti ristrutturati
+994|Stimare la liquidabilità di un edificio con prelazione
+995|Valutare la diversificazione immobiliare di imprenditori turistici
+996|Rettificare la valutazione di uffici interamente locati
+997|Confrontare la flessibilità dei tempi di raccolta
+998|Isolare il rischio immobiliare da leva e perizie
+999|Confrontare i ricavi eolici in condizioni di vento scarso
+1000|Scegliere un veicolo infrastrutturale per un piccolo ente
+1001|Valutare il rifinanziamento dopo l’avvio della metropolitana
+1002|Correggere i flussi terminali di una concessione stradale
+1003|Verificare la copertura pensionistica con tariffe idriche indicizzate
+1004|Scegliere un modello di coordinamento patrimoniale multigenerazionale
+1005|Confrontare gli incentivi economici dei consulenti
+1006|Coordinare i professionisti nella donazione familiare
+1007|Verificare i requisiti della consulenza transfrontaliera
+1008|Distinguere gli interessi dei fratelli nell’impresa ereditata
+1009|Accertare la comprensione delle perdite nella coppia
+1010|Ricostruire la disponibilità effettiva del patrimonio internazionale
+1011|Prevenire gli stalli nelle assemblee familiari
+1012|Ordinare le rinunce al diminuire dei versamenti
+1013|Rivedere le coperture familiari lungo il ciclo vitale
+1014|Confrontare le fonti di finanziamento degli studi
+1015|Verificare la riserva familiare per imprevisti concomitanti
+1016|Abbinare gli strumenti alle scadenze degli obiettivi
+1017|Allocare la capienza limitata del conto esente
+1018|Confrontare le prestazioni pensionistiche nette dopo il trasferimento
+1019|Separare gli effetti dell’eredità dai risultati di gestione
+1020|Distinguere i rischi sul reddito della restauratrice
+1021|Ripartire la protezione del reddito tra riserva e polizza
+1022|Individuare il rischio di inflazione specifico della famiglia
+1023|Coprire rate universitarie prestabilite in sterline
+1024|Valutare la rilevanza fiscale del permesso di soggiorno
+1025|Aggiornare il piano della famiglia ricomposta
+1026|Pianificare il passaggio generazionale e il pensionamento
+1027|Valutare la liquidità dei compensi aziendali differiti
+1028|Confrontare modalità di trasferimento della casa abitata
+1029|Verificare la fattibilità dei conguagli tra eredi
+1030|Progettare una fondazione familiare per borse di studio
+1031|Spiegare lo scoperto nonostante l’avanzo mensile
+1032|Valutare il rischio sul risparmio destinato al rogito
+1033|Confrontare premi monetari pagabili in date diverse
+1034|Verificare il nesso causale tra pubblicità e vendite
+1035|Identificare il destinatario del pagamento sul mercato secondario
+1036|Passare dal valore operativo al valore azionario
+1037|Misurare il rendimento nel giorno dello stacco
+1038|Spiegare l’addebito per acquisti tra date cedolari
+1039|Individuare quando coincidono due metodi di attualizzazione
+1040|Ricostruire il rendimento realizzato vendendo uno zero coupon
+1041|Valutare l’effetto dell’emissione sulle quote esistenti
+1042|Verificare l’arbitraggio su ETF a mercato estero chiuso
+1043|Individuare il rischio della copertura dopo l’annullamento dell’acquisto
+1044|Valutare l’esercizio anticipato nel modello binomiale
+1045|Distinguere convenienza dell’esercizio e profitto della put
+1046|Passare dal canone lordo al reddito operativo netto
+1047|Collegare tasso di capitalizzazione e valore del negozio
+1048|Classificare un anticipo ricevuto prima della consegna
+1049|Spiegare il trattamento dei ricavi delle controllate
+1050|Individuare i costi rilevanti nella scelta del progetto
+1051|Attribuire il valore netto delle sinergie di fusione
+1052|Confrontare i contributi alla varianza di fondi incorrelati
+1053|Valutare la concentrazione settoriale tra lavoro e risparmi
+1054|Misurare la gestione con versamenti decisi dal cliente
+1055|Distinguere perdite estreme a parità di soglia
+1056|Verificare la liquidità disponibile con patrimonio vincolato
+1057|Evitare duplicazioni nel calcolo del PIL
+1058|Misurare la produttività dopo l’allungamento dei turni
+1059|Selezionare il lato della quotazione per acquistare dollari
+1060|Valutare la flessibilità della put sugli incassi incerti
+1061|Applicare la franchigia assoluta a sinistri distinti
+1062|Distinguere incasso del premio e margine assicurativo
+1063|Valutare l’effetto patrimoniale della revisione dei sinistri
+1064|Confrontare rendimenti con costi e imposte differenti
+1065|Gestire l’incentivo del distributore prima della raccomandazione

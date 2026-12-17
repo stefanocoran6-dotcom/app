@@ -1,0 +1,355 @@
+1|Confrontare rendimenti reinvestiti su orizzonti diversi
+2|Isolare le attese d’inflazione nel divario tra rendimenti
+3|Confrontare saldi con frequenze di capitalizzazione diverse
+4|Separare la performance del gestore dall’effetto dei versamenti
+5|Rettificare un indice di prezzo dopo un frazionamento
+6|Valutare incassi con scadenze e rischi diversi
+7|Individuare i dati mancanti per stimare la crescita implicita
+8|Verificare l’equivalenza tra contratti valutari e portafogli replicanti
+9|Valutare la sensibilità delle statistiche a un valore estremo
+10|Descrivere come gli shock simmetrici modificano la distribuzione
+11|Verificare l’effetto delle unità di misura sulla dipendenza
+12|Scegliere una misura degli scostamenti sotto obiettivo
+13|Determinare il segno della covarianza tra utili
+14|Valutare l’approssimazione normale per insolvenze rare
+15|Parametrizzare una simulazione congiunta in recessione
+16|Individuare i dati per stimare il rischio dopo l’allarme
+17|Ricampionare rendimenti mensili con dipendenza temporale
+18|Impostare un test sul superamento della spesa prevista
+19|Interpretare risultati discordanti nei test su costi appaiati
+20|Verificare la coerenza di covarianze stimate su periodi diversi
+21|Valutare come la correlazione modifica il rischio del portafoglio
+22|Collegare l’avversione al rischio alla composizione del portafoglio
+23|Simulare uno shock storico dopo variazioni del portafoglio
+24|Simulare spese annuali preservando la dipendenza tra attività
+25|Verificare la precisione delle simulazioni di eventi rari
+26|Stimare la pendenza della retta dei costi
+27|Verificare la coerenza dei test nella regressione semplice
+28|Confrontare l’incertezza del danno individuale e medio
+29|Interpretare l’intervallo di confidenza dell’alfa del gestore
+30|Verificare il contributo predittivo di testi successivamente revisionati
+31|Valutare la convenienza di produrre in perdita
+32|Classificare un mercato con offerta differenziata e libero ingresso
+33|Valutare un aumento della produzione a prezzo unico
+34|Stimare il margine dopo uno sconto imitabile
+35|Delimitare il mercato rilevante tra servizi di trasporto
+36|Datare il minimo ciclico con indicatori discordanti
+37|Interpretare la divergenza tra produzione e credito
+38|Formulare previsioni con indicatori anticipatori e occupazionali
+39|Confrontare i tempi di attuazione degli stimoli economici
+40|Valutare la sensibilità del bilancio alle scadenze del debito
+41|Individuare misure di sostegno accessibili alle famiglie incapienti
+42|Distinguere la manovra discrezionale dagli effetti della recessione
+43|Confrontare mandati monetari con prezzi e occupazione divergenti
+44|Ricostruire la trasmissione monetaria ai prezzi delle importazioni
+45|Identificare i vincoli monetari con cambio fisso
+46|Valutare lo stimolo fiscale con tassi in aumento
+47|Classificare le relazioni tra paesi lungo una filiera
+48|Misurare la regionalizzazione degli acquisti esteri
+49|Individuare l’istituzione competente per controversie tariffarie multilaterali
+50|Distinguere le fasi del rischio geopolitico lungo una rotta
+51|Tracciare gli effetti indiretti dei limiti alle esportazioni
+52|Confrontare l’esposizione dei margini al deprezzamento valutario
+53|Distinguere gli effetti settoriali dell’abolizione di un dazio
+54|Identificare i beneficiari della rendita da contingentamento
+55|Classificare il grado di integrazione economica tra Stati
+56|Determinare il cambio reale con inflazione divergente
+57|Prevedere gli effetti di un intervento valutario non sterilizzato
+58|Selezionare misure per frenare gli afflussi esteri temporanei
+59|Selezionare le quotazioni applicabili a una conversione triangolare
+60|Interpretare i punti a termine tramite i tassi
+61|Scegliere la forma societaria secondo la responsabilità patrimoniale
+62|Identificare il debitore dopo la cessione delle azioni
+63|Confrontare accesso al capitale e trasparenza della quotazione
+64|Analizzare gli incentivi al rischio in prossimità dell’insolvenza
+65|Individuare i soggetti coinvolti dal trasferimento aziendale
+66|Valutare la rilevanza degli indicatori ambientali per settore
+67|Identificare conflitti nelle operazioni con parti correlate
+68|Correggere gli incentivi commerciali distorti dai resi
+69|Stimare i costi indiretti dei difetti produttivi
+70|Confrontare i cicli monetari di imprese stagionali
+71|Verificare la liquidità disponibile alla scadenza degli stipendi
+72|Liberare liquidità dal circolante rispettando i vincoli commerciali
+73|Separare le componenti di un investimento obbligatorio
+74|Selezionare il criterio per progetti alternativi di scala diversa
+75|Correggere gli incentivi che ignorano la cannibalizzazione delle vendite
+76|Spiegare il valore della flessibilità nella scelta del combustibile
+77|Scegliere il tasso di attualizzazione con debito temporaneo
+78|Valutare i costi commerciali del rischio finanziario
+79|Confrontare strutture finanziarie al variare della deducibilità degli interessi
+80|Riesaminare la leva obiettivo dopo un’acquisizione
+81|Valutare la sostenibilità delle vendite alla scadenza brevettuale
+82|Ricondurre i costi di controllo al modello commerciale
+83|Organizzare una valutazione del credito ripetibile e aggiornabile
+84|Selezionare dati rilevanti per un finanziatore a breve
+85|Riconciliare utili divergenti tra presentazione e bilancio depositato
+86|Distinguere nuovi impegni dagli effetti contabili dei leasing
+87|Verificare la crescita della quota di mercato
+88|Determinare i ricavi maturati con premi contrattuali incerti
+89|Classificare i costi sostenuti prima dell’avvio produttivo
+90|Rendere confrontabili i risultati dopo cessioni e rettifiche
+91|Valutare l’inclusione di un convertibile nell’utile diluito
+92|Misurare la redditività operativa per euro venduto
+93|Verificare il calo degli ammortamenti delle attività immateriali
+94|Verificare la realizzazione delle sinergie dopo un’acquisizione
+95|Classificare obbligazioni identiche con diverse finalità di gestione
+96|Individuare nelle note il rischio di rimborso anticipato
+97|Uniformare stati patrimoniali di imprese di dimensioni diverse
+98|Riconciliare utile e liquidità in presenza di investimenti
+99|Distinguere pagamenti fiscali, investimenti e finanziamenti nel rendiconto
+100|Ricostruire i pagamenti ai fornitori dai consumi
+101|Confrontare flussi operativi con interessi classificati diversamente
+102|Confrontare la generazione di cassa operativa rispetto alle vendite
+103|Spiegare la divergenza tra flussi liberi aziendali e azionari
+104|Valutare l’effetto della svalutazione delle scorte sulla liquidità
+105|Confrontare i margini con costi decrescenti e criteri diversi
+106|Separare gli effetti contabili delle rimanenze dalla ripresa commerciale
+107|Distinguere i criteri di iscrizione delle testate per origine
+108|Determinare il risultato della cessione di un brevetto svalutato
+109|Verificare il rinnovo degli impianti a valore netto invariato
+110|Confrontare le rilevazioni iniziali delle parti nel leasing
+111|Individuare costi del personale assenti dai pagamenti correnti
+112|Verificare il fabbisogno monetario per obbligazioni e premi
+113|Distinguere le differenze fiscali reversibili da quelle permanenti
+114|Valutare la recuperabilità fiscale delle perdite in scadenza
+115|Spiegare gli scarti tra aliquote fiscali contabili e monetarie
+116|Valutare la persistenza dei benefici fiscali nel margine previsto
+117|Distinguere attendibilità del bilancio e andamento economico
+118|Classificare la gravità delle distorsioni informative di bilancio
+119|Confrontare nel tempo gli utili con ammortamenti diversi
+120|Individuare controlli prioritari sugli accantonamenti discrezionali
+121|Spiegare i limiti dei controlli sulla rappresentazione dei ricavi
+122|Verificare la qualità delle rettifiche ricorrenti all’utile
+123|Valutare la fondatezza di nuove stime della vita utile
+124|Verificare la competenza temporale delle vendite di dicembre
+125|Distinguere cause aziendali e settoriali del calo dei margini
+126|Scegliere indicatori per scorte, liquidità e sostenibilità finanziaria
+127|Spiegare il divario tra margini e incassi rallentati
+128|Scomporre il ROE dopo un riacquisto a debito
+129|Selezionare un indicatore di redditività specifico per banche
+130|Aggiornare l’utile previsto con minore rotazione e agevolazioni scadute
+131|Raccordare i prospetti previsionali rispettando la liquidità minima
+132|Ridurre il condizionamento gerarchico nelle previsioni di gruppo
+133|Stimare la trasferibilità dei rincari ai clienti
+134|Prevedere il margine con prezzi calanti e costi rigidi
+135|Fissare l’orizzonte previsionale attorno alla scadenza brevettuale
+136|Verificare le priorità di distribuzione tra classi azionarie
+137|Spiegare valutazioni divergenti di una partecipazione privata
+138|Individuare le fonti dei diritti di voto privilegiati
+139|Attribuire la responsabilità delle verifiche nel voto delegato
+140|Identificare i fondi raccolti dall’emittente al debutto
+141|Verificare la trasparenza di un ordine eseguito internamente
+142|Stimare i tempi di vendita di una partecipazione consistente
+143|Scegliere un indice per valutare la selezione azionaria
+144|Distinguere gli effetti di raggruppamento, riacquisto e dividendo
+145|Attribuire il dividendo negli scambi alla data di stacco
+146|Ricostruire il rendimento complessivo con dividendi reinvestiti
+147|Valutare la sensibilità della stima alla durata della concessione
+148|Associare i flussi operativi alla corretta misura di valore
+149|Interpretare divergenze tra valutazioni patrimoniali, finanziarie e comparative
+150|Riconciliare modelli valutativi con distribuzioni inferiori alla cassa disponibile
+151|Stimare il valore finale durante l’avvio degli impianti
+152|Verificare la sostenibilità della crescita dopo le ultime aperture
+153|Adattare la valutazione delle privilegiate alle clausole opzionali
+154|Valutare il multiplo degli utili con reinvestimenti diversi
+155|Scegliere un multiplo per alberghi indebitati in perdita
+156|Selezionare imprese comparabili per il multiplo dei ricavi
+157|Confrontare multipli ciclici con chiusure contabili sfalsate
+158|Verificare le previsioni di cassa con dilazioni commerciali
+159|Stimare la capacità distributiva con dividendi irregolari
+160|Ricavare il valore azionario dai risultati operativi previsti
+161|Verificare quali servizi competono per il pubblico cinematografico
+162|Valutare i limiti della classificazione settoriale per ricavi
+163|Misurare concentrazione e redditività dopo fusioni settoriali
+164|Collegare cambiamenti esterni e forze competitive negli imballaggi
+165|Verificare la difendibilità di un vantaggio nei tempi
+166|Distinguere potere di prezzo e composizione delle vendite
+167|Verificare la leva prevista durante l’espansione commerciale
+168|Documentare la creazione di valore di una nuova pista
+169|Confrontare giudizio sul titolo e decisione di portafoglio
+170|Identificare le ipotesi responsabili di valutazioni divergenti
+171|Ricavare dalla regressione il parametro necessario al CAPM
+172|Verificare un possibile arbitraggio con due fattori
+173|Confrontare rischi obbligazionari con valute e garanzie diverse
+174|Valutare le conseguenze di un ritardo informativo contrattuale
+175|Determinare il rimborso esercitabile dopo un ammortamento parziale
+176|Classificare un’emissione obbligazionaria per mercato di collocamento
+177|Verificare l’ammissibilità di un titolo all’indice obbligazionario
+178|Determinare quando adeguare la replica alla scadenza residua
+179|Distinguere i flussi all’emittente nelle operazioni di mercato
+180|Individuare coperture per un blocco della carta commerciale
+181|Individuare il rischio di liquidità nei pronti contro termine
+182|Confrontare l’accesso al rifinanziamento durante una stretta creditizia
+183|Identificare le entrate destinate al rimborso del prestito comunale
+184|Determinare esito e prezzo nelle aste uniformi
+185|Valutare un’obbligazione con regolamento tra due cedole
+186|Confrontare prezzi sopra la pari per durata residua
+187|Stimare il prezzo di un’obbligazione illiquida mediante comparabili
+188|Ordinare rendimenti effettivi con capitalizzazioni annuali e semestrali
+189|Verificare lo spread a scadenza sopra la pari
+190|Dedurre dal prezzo il margine richiesto sul variabile
+191|Confrontare depositi e titoli quotati a sconto
+192|Ricavare il secondo fattore di sconto dai prezzi
+193|Valutare una cedola finale con tassi a termine
+194|Ordinare tassi alla pari, a pronti e impliciti
+195|Distinguere le componenti del rendimento dopo ribassi dei tassi
+196|Confrontare il rischio di tasso per orizzonti diversi
+197|Correggere la duration di Macaulay di un’obbligazione cedolare
+198|Confrontare perdite monetarie per variazioni di un punto base
+199|Confrontare la sensibilità percentuale dei prezzi per cedola
+200|Interpretare prezzi ottenuti con variazioni simmetriche del rendimento
+201|Correggere le stime lineari per obbligazioni con convessità positiva
+202|Distinguere portafogli esposti a movimenti divergenti della curva
+203|Stimare la curvatura del prezzo di un’obbligazione richiamabile
+204|Correggere il guadagno previsto con convessità negativa
+205|Misurare l’esposizione a un rialzo localizzato della curva
+206|Spiegare lo scarto tra duration empirica e teorica
+207|Valutare la perdita attesa con esposizione e recupero crescenti
+208|Verificare la comparabilità dei giudizi dopo notizie rilevanti
+209|Isolare l’effetto dell’illiquidità nelle oscillazioni degli spread
+210|Individuare le vulnerabilità regionali ai ritardi dei trasferimenti
+211|Verificare la solvibilità con crediti verso parti correlate
+212|Interpretare indicatori di sostenibilità discordanti dopo un rifinanziamento
+213|Spiegare rating diversi tra prestiti dello stesso emittente
+214|Collegare la cartolarizzazione dei prestiti al rischio sistemico
+215|Localizzare un’interruzione dei pagamenti nei crediti ceduti
+216|Identificare le fonti di rimborso delle obbligazioni garantite
+217|Distinguere le protezioni sensibili al calo degli interessi
+218|Spiegare la destinazione dei rimborsi nella fase rotativa
+219|Applicare la priorità dei pagamenti dopo una violazione
+220|Prevedere i ritardi nelle classi ipotecarie a rimborso sequenziale
+221|Confrontare le possibilità di rivalsa dopo l’insolvenza ipotecaria
+222|Ripartire rimborsi accelerati tra classi di titoli ipotecari
+223|Valutare il rimborso finale dopo la perdita dell’inquilino
+224|Individuare i rischi residui della copertura del grano
+225|Identificare l’esposizione creditizia dopo la compensazione centrale
+226|Selezionare una copertura valutaria per un incasso condizionato
+227|Determinare il risultato del venditore di una put
+228|Verificare l’attivazione della protezione creditizia dopo un declassamento
+229|Spiegare la tensione di cassa nella copertura petrolifera
+230|Assegnare i ruoli nello swap tra emittente e sottoscrittore
+231|Verificare un arbitraggio azionario con costi di prestito
+232|Spiegare lo scarto tra quotazione a termine e aspettative
+233|Distinguere prezzo pattuito e valore dell’acquisto a termine
+234|Determinare il regolamento anticipato di un FRA
+235|Confrontare i flussi intermedi di future e forward
+236|Ordinare future e forward con tassi correlati al sottostante
+237|Ricavare il tasso fisso di uno swap alla pari
+238|Determinare il segno del valore residuo dello swap
+239|Confrontare il valore temporale di due call americane
+240|Distinguere le esigenze di ribilanciamento delle repliche azionarie
+241|Isolare gli effetti delle variazioni sul premio della call
+242|Correggere la parità tra opzioni per dividendi certi
+243|Ricavare il premio della call dal prezzo forward
+244|Assegnare i pesi di valutazione nell’albero binomiale
+245|Spiegare valutazioni concordi della put con previsioni diverse
+246|Classificare l’esposizione economica di un fondo chiuso
+247|Scegliere una struttura di partecipazione a una singola acquisizione
+248|Attribuire i primi incassi secondo l’accordo di distribuzione
+249|Confrontare fondi con uguali multipli e distribuzioni diverse
+250|Calcolare le commissioni durante il recupero del massimo storico
+251|Classificare la strategia di acquisizione dai fondatori uscenti
+252|Spiegare il compenso richiesto sul debito subordinato con opzioni
+253|Verificare la diversificazione con perizie private ritardate
+254|Confrontare il rischio di rilocazione per scadenze contrattuali
+255|Calcolare il rendimento immobiliare con manutenzione straordinaria
+256|Confrontare rischi infrastrutturali in fasi progettuali diverse
+257|Individuare le minacce ai flussi delle concessioni ospedaliere
+258|Confrontare il valore del rinvio nei raccolti
+259|Spiegare il rendimento dei futures con rame stabile
+260|Verificare la diversificazione agricola con risorse idriche condivise
+261|Valutare l’idoneità di un fondo alle spese mensili
+262|Selezionare un mandato con vincoli individuali di custodia
+263|Individuare cause comuni di perdita tra strategie diverse
+264|Verificare i diritti di riscossione associati a un token
+265|Distinguere i diritti finanziari di strumenti digitali diversi
+266|Attribuire la responsabilità di protezione delle chiavi private
+267|Simulare l’impatto delle ricompense digitali sul portafoglio
+268|Abbinare titoli indicizzati a impegni con scadenze diverse
+269|Ordinare piani a rendimento uguale secondo l’avversione al rischio
+270|Determinare il peso ottimo al raddoppio dell’avversione
+271|Correggere la covarianza tra serie ordinate separatamente
+272|Aggiornare il rischio di portafoglio dopo l’aggiunta dell’oro
+273|Verificare il beneficio di sostituire una quota prudente
+274|Individuare il tratto efficiente della frontiera di minima varianza
+275|Descrivere la relazione rischio-rendimento con prestito più oneroso
+276|Verificare i requisiti della retta del mercato dei capitali
+277|Spiegare il trattamento del rischio aziendale nel CAPM
+278|Correggere il modello per movimenti residui comuni
+279|Verificare il beta di un titolo molto volatile
+280|Tracciare la retta del CAPM per singoli titoli
+281|Confrontare rendimenti richiesti dopo l’aumento del premio di mercato
+282|Interpretare gli scostamenti dalla retta dei titoli
+283|Scegliere una misura di performance a volatilità uniformata
+284|Valutare il contributo marginale al rischio di portafoglio
+285|Riesaminare il mandato dopo una donazione vincolata
+286|Confrontare i fabbisogni di liquidità degli investitori istituzionali
+287|Valutare un ribasso degli attivi nei piani pensionistici garantiti
+288|Spiegare la contrazione del margine nella gestione patrimoniale
+289|Spiegare lo sconto persistente dei fondi chiusi quotati
+290|Individuare lacune decisionali nelle deroghe al mandato
+291|Rendere verificabili gli obiettivi di performance del mandato
+292|Verificare la compatibilità tra rendimento necessario e perdita sostenibile
+293|Distinguere propensione dichiarata e capacità di assorbire perdite
+294|Formalizzare vincoli di cessione, imposte ed esclusioni settoriali
+295|Misurare la diversificazione tra indici azionari sovrapposti
+296|Verificare i vincoli prima del riequilibrio degli attivi illiquidi
+297|Tradurre nel mandato gli obiettivi di azionariato attivo
+298|Selezionare interventi per ostacoli cognitivi ed emotivi
+299|Distinguere vincoli contrattuali e riluttanza a realizzare perdite
+300|Verificare spiegazioni alternative dei rialzi persistenti dopo notizie
+301|Impostare la gestione del rischio per spese museali
+302|Definire interventi in caso di superamento dei limiti
+303|Ripartire le responsabilità nella vigilanza sulle negoziazioni
+304|Verificare la compatibilità dei limiti locali e consolidati
+305|Valutare la redistribuzione dei limiti di rischio tra comparti
+306|Ricostruire la sequenza di perdite dopo un guasto
+307|Combinare misure di protezione per danni di gravità diversa
+308|Valutare eticamente i rimedi per addebiti indebiti
+309|Spiegare la funzione pubblica di un codice professionale
+310|Verificare la credibilità degli impegni di un albo
+311|Spiegare il contagio reputazionale tra intermediari finanziari
+312|Determinare come correggere dati errati già distribuiti
+313|Individuare gli incentivi residui alla vendita inadeguata
+314|Applicare norme concorrenti agli omaggi dei fornitori
+315|Verificare l’efficacia di una comunicazione simultanea ai clienti
+316|Individuare l’organo competente per l’udienza disciplinare CFA
+317|Collocare le regole sulla qualifica nella disciplina CFA
+318|Distinguere i presidi per ordini personali e documentazione
+319|Valutare l’attribuzione di un rapporto acquistato da terzi
+320|Verificare indipendenza e competenza prima dell’analisi di derivati
+321|Applicare gli standard CFA alle anticipazioni sugli utili
+322|Valutare l’utilizzabilità di conclusioni ricavate da fonti miste
+323|Individuare controlli sulle possibili fughe di informazioni
+324|Classificare la diffusione di notizie false senza effetti
+325|Valutare la presentazione commerciale di un singolo mandato
+326|Riesaminare l’adeguatezza dopo un cambiamento dell’orizzonte finanziario
+327|Delimitare la trasmissione autorizzata dei dati riservati
+328|Distinguere le attività consentite durante il preavviso
+329|Prevenire trasferimenti impropri incentivati da un concorrente
+330|Confrontare omaggi retrospettivi e compensi subordinati a risultati
+331|Verificare l’applicabilità di un modello a prestiti agricoli
+332|Organizzare l’archivio delle revisioni di un giudizio
+333|Individuare gli obblighi informativi al cambio di strategia
+334|Stabilire la precedenza tra ordini familiari e dei clienti
+335|Selezionare controlli preventivi sulle operazioni personali
+336|Gestire una partecipazione personale nella selezione dei fornitori
+337|Delimitare i commenti consentiti dopo l’esame CFA
+338|Verificare le dichiarazioni pubblicitarie sulla qualifica CFA
+339|Valutare la vigilanza sugli ordini segnalati come anomali
+340|Verificare la comunicazione di incassi ancora in trattativa
+341|Validare un modello di previsione mensile della cassa
+342|Interpretare il coefficiente della copertura a leva costante
+343|Diagnosticare anomalie nei residui per vendite e tempo
+344|Impostare il confronto ANOVA per la significatività complessiva
+345|Costruire un test congiunto sui canali pubblicitari
+346|Identificare l’incertezza esclusa dalle previsioni condizionate dei margini
+347|Correggere la stima dell’effetto pubblicitario durante le festività
+348|Interpretare la dispersione crescente dei residui di manutenzione
+349|Riesaminare la significatività con errori di previsione persistenti
+350|Diagnosticare coefficienti instabili in presenza di regressori simili
+351|Individuare le osservazioni influenti sulla pendenza stimata
+352|Confrontare settori diversi dalla categoria di riferimento
+353|Interpretare l’effetto dei ritardi nel modello logistico
+354|Valutare la riconversione dei ricavi logaritmici in euro
+355|Scegliere una tendenza per abbonamenti a crescita percentuale

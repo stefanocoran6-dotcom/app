@@ -1,0 +1,369 @@
+1|Ba1|basi-1-1|A cosa servono i soldi|I soldi nel tempo
+2|Ba1|basi-1-2|Interesse semplice|I soldi nel tempo
+3|Ba1|basi-1-3|L'interesse composto|I soldi nel tempo
+4|Ba1|basi-1-4|L'inflazione|I soldi nel tempo
+5|Ba1|basi-1-5|Tasso reale|I soldi nel tempo
+6|Ba1|pratica-spesa|Il pacco è più piccolo. E il prezzo?|I soldi nel tempo
+7|Ba1|pratica-sconto|La trappola del secondo sconto|I soldi nel tempo
+8|Ba1|basi-7-1|Dove vanno i tuoi soldi|Entrate e uscite
+9|Ba1|basi-7-2|Un budget in tre parti|Entrate e uscite
+10|Ba1|basi-7-3|Il fondo di emergenza|Entrate e uscite
+11|Ba1|basi-7-4|Un obiettivo, una cifra, una data|Entrate e uscite
+12|Ba1|pratica-scadenze|Il mese in cui il conto va sotto|Entrate e uscite
+13|Ba1|pratica-riserva|Per quanto tempo bastano i risparmi?|Entrate e uscite
+14|Ba1|pratica-abbonamento|Mensile o annuale?|Entrate e uscite
+15|Ba1|basi-12-1|Dal lordo al netto|Lo stipendio
+16|Ba1|basi-12-2|I contributi: dove vanno|Lo stipendio
+17|Ba1|basi-12-3|L'IRPEF e gli scaglioni|Lo stipendio
+18|Ba1|basi-12-4|Detrazioni e deduzioni|Lo stipendio
+19|Ba1|basi-12-5|Il TFR|Lo stipendio
+20|Ba1|basi-11-1|Quanto ti costa il conto|La banca e i pagamenti
+21|Ba1|basi-11-2|Debito, credito, prepagata|La banca e i pagamenti
+22|Ba1|basi-11-3|Bonifici, IBAN e addebiti diretti|La banca e i pagamenti
+23|Ba1|basi-11-4|Se la banca fallisce|La banca e i pagamenti
+24|Ba1|basi-11-5|Pagare online e con il telefono|La banca e i pagamenti
+25|Ba1|pratica-prenotazione|Il mistero dei 150 € spariti|La banca e i pagamenti
+26|Ba1|basi-4-1|Come funziona un prestito|Debiti e prestiti
+27|Ba1|basi-4-2|TAN e TAEG|Debiti e prestiti
+28|Ba1|basi-4-3|Il mutuo: fisso o variabile|Debiti e prestiti
+29|Ba1|basi-4-4|Quando il debito lavora contro di te|Debiti e prestiti
+30|Ba1|basi-4-5|Comprare a rate|Debiti e prestiti
+31|Ba1|basi-4-6|Compra ora, paga dopo|Debiti e prestiti
+32|Ba1|basi-4-7|La cessione del quinto|Debiti e prestiti
+33|Ba1|pratica-rate|Il telefono da 50 € al mese|Debiti e prestiti
+34|Ba1|basi-13-1|Affitto o acquisto|La casa
+35|Ba1|basi-13-2|Quanto mutuo ti puoi permettere|La casa
+36|Ba1|basi-13-3|L'anticipo e le garanzie|La casa
+37|Ba1|basi-13-4|I costi oltre il prezzo|La casa
+38|Ba1|basi-13-5|Cambiare mutuo|La casa
+39|Ba1|pratica-casa|Le chiavi di casa e i soldi bloccati|La casa
+40|Ba1|basi-8-1|Come funziona un'assicurazione|Proteggersi
+41|Ba1|basi-8-2|Franchigia e massimale|Proteggersi
+42|Ba1|basi-8-3|Che cosa assicurare davvero|Proteggersi
+43|Ba1|basi-8-4|Riconoscere una truffa|Proteggersi
+44|Ba1|basi-8-5|Phishing e furto d'identità|Proteggersi
+45|Ba1|basi-8-6|Polizze vita: protezione o investimento?|Proteggersi
+46|Ba1|basi-8-7|Reclami: a chi rivolgersi|Proteggersi
+47|Ba1|pratica-franchigia|La bici, la grandine e la polizza|Proteggersi
+48|Ba2|basi-2-1|Azioni|Gli strumenti
+49|Ba2|basi-2-5|Conti, depositi e liquidità|Gli strumenti
+50|Ba2|pratica-quota|Chi ha comprato la fetta più grande?|Gli strumenti
+51|Ba2|basi-2-3|Rischio e rendimento|Rischio, tempo e costi
+52|Ba2|basi-3-2|Diversificare con i numeri|Rischio, tempo e costi
+53|Ba2|basi-3-3|L'orizzonte temporale|Rischio, tempo e costi
+54|Ba2|basi-3-4|I costi|Rischio, tempo e costi
+55|Ba2|pratica-commissioni|Quanto pesa una commissione fissa?|Rischio, tempo e costi
+56|Ba2|basi-9-1|Tutto subito o un po' alla volta|Investire passo passo
+57|Ba2|basi-9-2|Comprare a prezzi diversi|Investire passo passo
+58|Ba2|basi-9-3|La regola del 72|Investire passo passo
+59|Ba2|basi-9-4|Dividere e riequilibrare|Investire passo passo
+60|Ba2|pratica-ribilancia|Rimetti in equilibrio i due salvadanai|Investire passo passo
+61|Ba2|basi-10-1|Le perdite fanno più male|La testa dell'investitore
+62|Ba2|basi-10-3|Vendere nel momento peggiore|La testa dell'investitore
+63|Ba2|basi-10-4|Sentirsi più bravi del mercato|La testa dell'investitore
+64|Ba2|pratica-ancora|Il prezzo che ti resta in testa|La testa dell'investitore
+65|Ba2|basi-14-1|La pensione pubblica|La pensione
+66|Ba2|basi-14-2|Come si calcola la pensione|La pensione
+67|Ba2|basi-14-3|I fondi pensione|La pensione
+68|Ba2|basi-14-4|TFR: in azienda o nel fondo?|La pensione
+69|Ba2|pratica-pensione|Il mese che manca alla pensione|La pensione
+70|Ba2|basi-5-1|Lo stato patrimoniale|Leggere un'azienda
+71|Ba2|basi-5-2|Il conto economico|Leggere un'azienda
+72|Ba2|basi-5-3|Utile non è cassa|Leggere un'azienda
+73|Ba2|basi-5-4|Prezzo e valore|Leggere un'azienda
+74|Ba2|pratica-fattura|Il bar pieno e il conto vuoto|Leggere un'azienda
+75|Ba2|basi-6-2|I cambi|L'economia intorno
+76|Ba2|pratica-cambio|La vacanza costa di più a prezzo fermo|L'economia intorno
+77|Ba2|basi-15-1|PIL, inflazione, disoccupazione|Capire le notizie
+78|Ba2|basi-15-2|Deficit e debito pubblico|Capire le notizie
+79|Ba2|basi-15-4|Gli indici di Borsa|Capire le notizie
+80|Ba2|pratica-titolo|Il titolo di giornale che inganna|Capire le notizie
+81|Ba2|finale-Ba2|Prova finale · Il prezzo dell’attesa|Capire le notizie
+82|Nu1|pratica-sconto-tempo|Il premio del quiz lo vuoi adesso?|Quanto vale oggi un euro di domani?
+83|Nu1|studio-Nu1-2|Quando cade la prima rata?|Quanto vale una fila di pagamenti?
+84|Nu1|pratica-rendita|Il robot che deposita a mezzanotte|Quanto vale una fila di pagamenti?
+85|Nu1|pratica-perpetua|La borsa di studio che dura per sempre|Quanto vale una fila di pagamenti?
+86|Nu1|studio-Nu1-3|Il rendimento che resta|Quanto ho guadagnato davvero?
+87|Nu1|pratica-flussi|Il giorno in cui hai versato di più|Quanto ho guadagnato davvero?
+88|Nu1|pratica-mediana|Il cantante che fa salire gli stipendi|Come racconto mille numeri con tre?
+89|Nu1|pratica-dispersione|Due corrieri, lo stesso tempo medio|Come racconto mille numeri con tre?
+90|Nu1|studio-Nu1-5|Due titoli insieme|Due cose si muovono insieme?
+91|Nu1|pratica-correlazione|Gelati, occhiali e una causa nascosta|Due cose si muovono insieme?
+92|Nu1|pratica-bayes|Il rilevatore di banconote false|Quanto è probabile?
+93|Nu1|studio-Nu1-7|Scegliere una distribuzione|Che forma ha il caso?
+94|Nu1|pratica-binomiale|La tripletta di Rally|Che forma ha il caso?
+95|Nu1|pratica-coda|Il giorno fuori dalla campana|Che forma ha il caso?
+96|Nu1|pratica-campione|Quanti scontrini devi leggere?|Posso fidarmi di un campione?
+97|Nu1|pratica-intervallo|Il bersaglio invisibile|Posso fidarmi di un campione?
+98|Nu1|pratica-test|La moneta di Rally è truccata?|È bravura o fortuna?
+99|Nu1|pratica-potenza|Allarme in filiale|È bravura o fortuna?
+100|Nu1|finale-Nu1|Prova finale · Il gestore guadagna e il cliente no?|Una retta tra due variabili
+101|Nu2|studio-Nu2-2|Le impronte nei residui|Quando il modello mente
+102|Nu2|studio-Nu2-3|Dalle probabilità alle quote|Sì o no?
+103|Nu2|pratica-soglia|La fila dei controlli|Sì o no?
+104|Nu2|studio-Nu2-4|Il passato e la previsione|Il passato dice qualcosa del futuro?
+105|Nu2|studio-Nu2-5|Imparare senza memorizzare|Le macchine imparano?
+106|Nu2|studio-Nu2-6|Contare gli errori utili|Dai dati grezzi a un segnale
+107|Nu2|studio-Nu2-7|Una strategia troppo bella|E se provo la strategia sul passato?
+108|Nu2|pratica-backtest|La strategia vincente fra cento tentativi|E se provo la strategia sul passato?
+109|Nu2|finale-Nu2|Prova finale · La strategia che legge il futuro|E se provo la strategia sul passato?
+110|Az1|az-1-02|Che cosa ti spetta, e che cosa no|Cos'è un pezzo di azienda?
+111|Az1|az-1-04|Come un'azienda arriva in Borsa|Cos'è un pezzo di azienda?
+112|Az1|az-1-07|Comprare un'azienda straniera|Cos'è un pezzo di azienda?
+113|Az1|mercati-Az1-1|Di chi è il porto?|Cos'è un pezzo di azienda?
+114|Az1|az-2-03|Costi fissi, costi variabili|Cosa fa e come guadagna?
+115|Az1|az-2-04|Il punto di pareggio|Cosa fa e come guadagna?
+116|Az1|az-3-04|Chi può entrare|In che campo gioca?
+117|Az1|az-4-01|Che cos'è un vantaggio|È più forte delle altre?
+118|Az1|az-4-04|Quanto dura un vantaggio|È più forte delle altre?
+119|Az1|mercati-Az1-4|Più ricavi da meno clienti|È più forte delle altre?
+120|Az1|az-5-07|Il P/B: il prezzo contro i conti|Costa tanto o poco?
+121|Az1|az-5-08|Il P/S: il prezzo contro le vendite|Costa tanto o poco?
+122|Az1|az-5-17|Il metodo patrimoniale|Costa tanto o poco?
+123|Az1|mercati-Az1-5|Utili in salita, prezzo in discesa|Costa tanto o poco?
+124|Az1|az-6-01|Chi c'è tra te e la Borsa|Come la compro?
+125|Az1|az-6-02|Due prezzi, non uno|Come la compro?
+126|Az1|az-6-04|Lo stop non è un paracadute|Come la compro?
+127|Az1|az-6-05|Come nasce il prezzo|Come la compro?
+128|Az1|az-6-06|Quanto costa comprare|Come la compro?
+129|Az1|az-6-07|Un mercato fatto bene, e chi vigila|Come la compro?
+130|Az1|az-7-01|Il dividendo non è un regalo|Cosa mi spetta da socio?
+131|Az1|az-7-05|L'aumento di capitale: tre strade|Cosa mi spetta da socio?
+132|Az1|mercati-Az1-7|Quando il dividendo compra altre azioni|Cosa mi spetta da socio?
+133|Az1|az-8-01|Il prezzo non è tutto|Come misuro com'è andata?
+134|Az1|az-8-03|Chi entra, chi esce|Come misuro com'è andata?
+135|Az1|mercati-Az1-8|Un bonifico può falsare il risultato?|Come misuro com'è andata?
+136|Az1|az-9-01|Lungo e corto|A leva e al ribasso: perché fa male
+137|Az1|az-9-02|Il prestito dei titoli|A leva e al ribasso: perché fa male
+138|Az1|az-9-03|Comprare a margine|A leva e al ribasso: perché fa male
+139|Az1|az-9-04|La leva nei due sensi|A leva e al ribasso: perché fa male
+140|Az1|mercati-Az1-9|L’indice recupera. E il fondo a leva?|A leva e al ribasso: perché fa male
+141|Az1|az-10-01|Quanto sa il mercato|Posso battere il mercato?
+142|Az1|az-10-03|Le anomalie|Posso battere il mercato?
+143|Az1|az-10-05|E i grafici?|Posso battere il mercato?
+144|Az1|mercati-Az1-10|Il torneo delle strategie fortunate|Posso battere il mercato?
+145|Az1|finale-Az1|Prova finale · Una rivale di Velonda in vendita|Posso battere il mercato?
+146|Az2|studio-Az2-1|Due prezzi per Pedalta|Che valore sto cercando?
+147|Az2|mercati-Az2-3|Un solo tasso per due finanziatori|Da dove viene il tasso?
+148|Az2|studio-Az2-4|La bici che ruba vendite|Come prevedo i numeri?
+149|Az2|mercati-Az2-8|Il concorrente ha più debiti|Il confronto con le altre
+150|Az2|studio-Az2-10|Quanto resta della fabbrica|E se guardo solo quello che possiede?
+151|Az2|mercati-Az2-10|Quanto vale una quota della holding?|E se guardo solo quello che possiede?
+152|Az2|mercati-Az2-12|Il prezzo regge due futuri diversi?|Il caso finale
+153|Az2|finale-Az2|Prova finale · Quanto offrire per Velonda?|Il caso finale
+154|Az3|mercati-Az3-1|Con i guadagni compri di più?|A cosa servono le azioni in un portafoglio?
+155|Az3|mercati-Az3-3|Bravo a scegliere titoli o settori?|Provo a batterlo: con quale idea?
+156|Az3|mercati-Az3-4|Quanto rischi quando il mercato scende?|Come si costruisce un portafoglio attivo?
+157|Az3|finale-Az3|Prova finale · Quanto vale la scelta dei titoli?|Il caso: tre mandati
+158|Ob1|mercati-Ob1-1|Il 6% arriva tutto a giugno?|Presto mille euro: cosa mi torna?
+159|Ob1|mercati-Ob1-2|Il prezzo di una sola promessa|Perché oggi costa 96?
+160|Ob1|studio-Ob1-3|La cedola inganna|Quanto mi rende davvero?
+161|Ob1|mercati-Ob1-3|Dove dorme la prima cedola?|Quanto mi rende davvero?
+162|Ob1|mercati-Ob1-6|Disegna una cedola che valga 100|Perché due anni rendono meno di dieci?
+163|Ob1|mercati-Ob1-7|Tasso fermo, interessi in discesa|Non tutte pagano allo stesso modo
+164|Ob1|mercati-Ob1-9|Quando rientra l’euro medio?|Cosa c'è dentro un titolo «impacchettato»?
+165|Ob1|studio-Ob1-10|Tre prestiti per Nora|Il caso: tre obbligazioni per Nora
+166|Ob1|finale-Ob1|Prova finale · Una cedola da incassare a metà viaggio|Il caso: tre obbligazioni per Nora
+167|Ob2|mercati-Ob2-4|Un corridoio per la cedola|Tetti, pavimenti e convertibili
+168|Ob2|studio-Ob2-5|Una curva che ruota|Da dove viene la forma della curva?
+169|Ob2|mercati-Ob2-5|La gobba che sfugge alla pendenza|Da dove viene la forma della curva?
+170|Ob2|mercati-Ob2-6|Quante imprese arrivano al secondo anno?|Quanto vale il rischio di non essere ripagati?
+171|Ob2|finale-Ob2|Prova finale · Chi beneficia del richiamo?|Il caso: l'obbligazione richiamabile di Velonda
+172|Ob3|studio-Ob3-4|Un movimento relativo|Scommettere sulla curva
+173|Ob3|mercati-Ob3-6|Quanti contratti servono davvero?|Il caso: un mandato obbligazionario dall'inizio alla fine
+174|Ob3|finale-Ob3|Prova finale · Il fondo e le tre scadenze|Il caso: un mandato obbligazionario dall'inizio alla fine
+175|Fo1|mercati-Fo1-1|Cento titoli e un solo guasto|Perché comprare tutto insieme?
+176|Fo1|mercati-Fo1-2|Chi ha spostato i pesi dell’indice?|Chi sceglie i titoli: una persona o un indice?
+177|Fo1|mercati-Fo1-3|La quota scende, il conto si riempie|Che cos'è un ETF?
+178|Fo1|studio-Fo1-4|Pagare ogni anno|Quanto mi costa davvero?
+179|Fo1|mercati-Fo1-4|Il costo nascosto tra denaro e lettera|Quanto mi costa davvero?
+180|Fo1|studio-Fo1-5|La valuta sulla schermata|Come lo scelgo?
+181|Fo1|studio-Fo1-6|Due fondi, una posizione|Come li metto insieme?
+182|Fo1|mercati-Fo1-6|Rimettere in equilibrio senza vendere|Come li metto insieme?
+183|Fo1|mercati-Fo1-7|Lo sconto che può sparire|Cosa può andare storto?
+184|Fo1|studio-Fo1-8|Il piano di Nora|Il caso: il primo portafoglio di Nora
+185|Fo1|mercati-Fo1-8|Nora e il mistero del prezzo medio|Il caso: il primo portafoglio di Nora
+186|Fo1|finale-Fo1|Prova finale · Un ordine o dodici?|Il caso: il primo portafoglio di Nora
+187|Fo2|studio-Fo2-4|Una settimana fra due gestori|A cosa serve a un gestore?
+188|Fo2|mercati-Fo2-5|Il prezzo di un mandato su misura|Chi lavora nel risparmio gestito?
+189|Fo2|finale-Fo2|Prova finale · Lo sconto che svanisce allo sportello|Chi lavora nel risparmio gestito?
+190|De1|mercati-De1-1|Quanto è costato davvero il caffè?|Posso bloccare oggi il prezzo di domani?
+191|De1|mercati-De1-2|La telefonata prima della raccolta|E se l'altro non paga?
+192|De1|studio-De1-4|Cambiare il debito|Il mio debito è a tasso variabile: posso cambiarlo?
+193|De1|mercati-De1-4|Quanto debito è ancora variabile?|Il mio debito è a tasso variabile: posso cambiarlo?
+194|De1|studio-De1-7|Pagare prima della crisi|Assicurarsi contro un fallimento
+195|De1|mercati-De1-8|Il grano del porto e quello del mulino|Chi c'è dall'altra parte?
+196|De1|studio-De1-9|Tre rischi in fabbrica|Il caso: Velonda copre alluminio, dollari e tasso
+197|De1|finale-De1|Prova finale · Alluminio, dollari e interessi|Il caso: Velonda copre alluminio, dollari e tasso
+198|De2|studio-De2-2|Dentro Black e Scholes|La formula più famosa
+199|De2|studio-De2-4|Leggere il premio al contrario|Che volatilità si aspetta il mercato?
+200|De2|studio-De2-5|Un tetto sul prestito|Opzioni su future e su tassi
+201|De2|mercati-De2-6|Un euro oggi o un euro fra un anno?|Un forward su qualunque cosa
+202|De2|studio-De2-7|Rifare lo swap|Quanto vale uno swap oggi?
+203|De2|studio-De2-8|Una put su Velonda|Il caso: prezzare e coprire una put su Velonda
+204|De2|mercati-De2-8|Velonda alla chiusura del mercato|Il caso: prezzare e coprire una put su Velonda
+205|De2|finale-De2|Prova finale · Chi replica la protezione?|Il caso: prezzare e coprire una put su Velonda
+206|De3|studio-De3-2|Una scommessa sul movimento|Scommettere sulla direzione o sulla calma
+207|De3|mercati-De3-6|La volatilità sale e il future perde|Comprare e vendere volatilità
+208|De3|mercati-De3-7|Il fondo perde sui titoli e migliora|Il caso: tre clienti, tre coperture
+209|De3|finale-De3|Prova finale · Proteggere il capitale senza restare senza cassa|Il caso: tre clienti, tre coperture
+210|Al1|studio-Al1-5|Un fondo quasi neutrale|Fondi speculativi: cosa fanno davvero?
+211|Al1|studio-Al1-7|Il massimo precedente|Come si entra, e quanto costa?
+212|Al1|studio-Al1-8|Il tempo nel multiplo|Come misuro una cosa che non ha un prezzo ogni giorno?
+213|Al1|finale-Al1|Prova finale · Il richiamo di capitale prima della retta|Il caso: quanto «altro» mettere
+214|Al2|mercati-Al2-3|Possiedi il 20%. Ti spetta sempre il 20%?|Quanto vale una startup, e un'acquisizione a debito?
+215|Al2|mercati-Al2-4|Guadagnare sul grano mentre i prezzi scendono|Materie prime a fondo
+216|Al2|finale-Al2|Prova finale · La trattativa per Pedalta|Il caso: un fondo compra Pedalta
+217|Bi1|studio-Bi1-2|Il cliente paga fra tre mesi|Gli utili diventano cassa?
+218|Bi1|studio-Bi1-3|La fabbrica a credito|Cosa possiede, cosa deve?
+219|Bi1|studio-Bi1-6|Il costo della pressa|Quanto valgono impianti e marchi?
+220|Bi1|studio-Bi1-7|Le imposte rinviate|Tasse: quelle pagate e quelle a bilancio
+221|Bi1|studio-Bi1-9|Vendite sospette|Posso fidarmi di questi numeri?
+222|Bi1|finale-Bi1|Prova finale · Vendite record, conto in rosso?|Il caso: il bilancio di Velonda dalla prima all'ultima pagina
+223|Bi2|studio-Bi2-2|Una pensione promessa|Quanto costano davvero i dipendenti?
+224|Bi2|studio-Bi2-3|La fattura in dollari|Un gruppo, molte valute
+225|Bi2|studio-Bi2-4|Due bilanci speciali|Leggere una banca e un'assicurazione
+226|Bi2|studio-Bi2-7|Pari utili, diverse casse|Il caso: due aziende che sembrano uguali e non lo sono
+227|Bi2|finale-Bi2|Prova finale · Le biciclette rimaste in famiglia|Il caso: due aziende che sembrano uguali e non lo sono
+228|Fi1|studio-Fi1-2|Il beneficio del debito|Con che soldi lo pago?
+229|Fi1|aula-Fi1-2|La leva sotto stress|Con che soldi lo pago?
+230|Fi1|studio-Fi1-3|Il prezzo dei finanziamenti|Quanto costa quel denaro?
+231|Fi1|aula-Fi1-3|Quanto pesano soci e creditori?|Quanto costa quel denaro?
+232|Fi1|studio-Fi1-4|Quanti giorni finanziare|E la cassa di tutti i giorni?
+233|Fi1|studio-Fi1-5|L’utile per azione sale da solo|Quanto restituire ai soci?
+234|Fi1|aula-Fi1-5|Il prezzo del riacquisto|Quanto restituire ai soci?
+235|Fi1|studio-Fi1-7|La fabbrica elettrica|Il caso: lo stabilimento delle bici elettriche
+236|Fi1|aula-Fi1-7|Fabbrica grande, cassa sufficiente?|Il caso: lo stabilimento delle bici elettriche
+237|Fi1|finale-Fi1|Prova finale · Quale impianto crea più valore?|Il caso: lo stabilimento delle bici elettriche
+238|Fi2|studio-Fi2-1|Il costo marginale|Quanto costa davvero il capitale?
+239|Fi2|studio-Fi2-4|Un budget stretto|Investimenti difficili
+240|Fi2|aula-Fi2-4|Due anni, due vincoli|Investimenti difficili
+241|Fi2|studio-Fi2-5|Una multa già prevista|Proprietà, consiglio e sostenibilità nell'analisi
+242|Fi2|studio-Fi2-6|Velonda compra Pedalta?|Il caso: Velonda compra Pedalta?
+243|Fi2|finale-Fi2|Prova finale · La sinergia e il prezzo della firma|Il caso: Velonda compra Pedalta?
+244|Po1|studio-Po1-1|Metà e metà|Perché due titoli rischiano meno di uno?
+245|Po1|studio-Po1-2|Una scelta dominata|Qual è la combinazione migliore?
+246|Po1|studio-Po1-4|Il rischio sopportabile|Quanto rischio posso e voglio prendere?
+247|Po1|studio-Po1-5|Cosa pesa davvero|Come divido tra le classi?
+248|Po1|studio-Po1-6|Usare i nuovi versamenti|Come lo tengo in ordine?
+249|Po1|finale-Po1|Prova finale · Il rogito di Nora e il futuro|Il caso: il portafoglio di Nora
+250|Po2|studio-Po2-2|Pesi fragili|Ottimizzare, e i suoi difetti
+251|Po2|studio-Po2-3|Il surplus si riduce|Coprire impegni e obiettivi
+252|Po2|studio-Po2-4|Il costo della correzione|I vincoli del mondo vero
+253|Po2|studio-Po2-5|Liquidità sotto pressione|Quanto «altro» metterci?
+254|Po2|studio-Po2-6|Stessi soldi, calendari diversi|Il caso: un fondo pensione e una famiglia
+255|Po2|finale-Po2|Prova finale · Stesso mercato, due bilanci|Il caso: un fondo pensione e una famiglia
+256|Mi1|studio-Mi1-3|La scelta del settore|Da dove viene il risultato?
+257|Mi1|studio-Mi1-4|Il rendimento spiegato|Cosa spiega i rendimenti?
+258|Mi1|studio-Mi1-5|Molte idee simili|Quanto vale un gestore attivo?
+259|Mi1|aula-Mi1-7|Vendere quote dopo una perdita|Il caso: due fondi con lo stesso rendimento
+260|Mi1|finale-Mi1|Prova finale · Due nove per cento molto diversi|Il caso: due fondi con lo stesso rendimento
+261|Mi2|studio-Mi2-1|Il limite aggregato|Che cos'è il rischio, per chi gestisce?
+262|Mi2|studio-Mi2-3|Partire dalla rottura|E in un giorno pessimo?
+263|Mi2|studio-Mi2-4|Un limite quasi pieno|Mettere limiti
+264|Mi2|studio-Mi2-5|Il prezzo della lentezza|Quanto costa comprare e vendere?
+265|Mi2|studio-Mi2-6|Il rapporto al comitato|Il caso: un anno nell'ufficio rischi
+266|Mi2|finale-Mi2|Prova finale · La posizione oltre il limite|Il caso: un anno nell'ufficio rischi
+267|Sa1|studio-Sa1-2|La durata del prelievo|Basteranno i soldi?
+268|Sa1|studio-Sa1-3|Il lavoro da proteggere|Quanto vale il lavoro di una vita?
+269|Sa1|studio-Sa1-4|Il prelievo fiscale|Le tasse cambiano tutto
+270|Sa1|studio-Sa1-5|L’azienda di famiglia|Troppo di una cosa sola
+271|Sa1|studio-Sa1-6|Un dono sostenibile|Passare il patrimonio
+272|Sa1|studio-Sa1-7|La cifra a cui sei legato|La testa del cliente, e la mia
+273|Sa1|studio-Sa1-8|Il fondo in pensione|Fondi pensione
+274|Sa1|studio-Sa1-9|Spendere senza impoverire|Fondazioni, fondi di dotazione, fondi sovrani
+275|Sa1|aula-Sa1-9|Una spesa meno instabile|Fondazioni, fondi di dotazione, fondi sovrani
+276|Sa1|studio-Sa1-10|Un bilancio da difendere|Banche e assicurazioni
+277|Sa1|studio-Sa1-11|Due politiche scritte|Il caso: una famiglia e una fondazione
+278|Sa1|finale-Sa1|Prova finale · Due mandati, un imprevisto|Il caso: una famiglia e una fondazione
+279|Ec1|aula-Ec1-1|Una bici, tre conti|Il PIL è salito dello 0,1%: e quindi?
+280|Ec1|studio-Ec1-2|Il magazzino anticipa la frenata|Perché l'economia va a onde?
+281|Ec1|studio-Ec1-3|I prezzi rallentano|Perché i prezzi salgono?
+282|Ec1|aula-Ec1-3|Due famiglie, lo stesso listino|Perché i prezzi salgono?
+283|Ec1|studio-Ec1-4|Dalla banca centrale alla rata|Cosa può fare la banca centrale?
+284|Ec1|aula-Ec1-4|Quando cambia davvero la rata|Cosa può fare la banca centrale?
+285|Ec1|studio-Ec1-5|Un deficit più piccolo|Cosa può fare lo Stato?
+286|Ec1|studio-Ec1-6|Il rincaro conveniente|Chi decide il prezzo di una cosa?
+287|Ec1|aula-Ec1-6|Il prezzo è davvero il colpevole?|Chi decide il prezzo di una cosa?
+288|Ec1|studio-Ec1-7|Quanti concorrenti contano|Quanta concorrenza c'è?
+289|Ec1|studio-Ec1-8|Il costo di fare tutto|Perché i paesi commerciano, e litigano?
+290|Ec1|studio-Ec1-9|Una notizia, tre effetti|Il caso: leggere un anno di notizie
+291|Ec1|finale-Ec1|Prova finale · Tre riunioni, tre fotografie del ciclo|Il caso: leggere un anno di notizie
+292|Ec2|studio-Ec2-2|Il costo di una regola|Regole: a cosa servono e quanto costano
+293|Ec2|aula-Ec2-2|Vale la pena controllare?|Regole: a cosa servono e quanto costano
+294|Ec2|studio-Ec2-3|Prevedere con dati disponibili|Come si costruisce una previsione?
+295|Ec2|studio-Ec2-4|Il rendimento reale atteso|Dal ciclo ai mercati
+296|Ec2|aula-Ec2-5|Una classifica che si ribalta|Che rendimento aspettarsi da ogni classe?
+297|Ec2|studio-Ec2-6|Dieci anni nello scenario|Il caso: le ipotesi di mercato per i prossimi dieci anni
+298|Ec2|finale-Ec2|Prova finale · Una disinflazione già nei prezzi?|Il caso: le ipotesi di mercato per i prossimi dieci anni
+299|Ca1|studio-Ca1-3|Difendere la parità|Cosa decide una banca centrale sul cambio?
+300|Ca1|studio-Ca1-4|Le importazioni rincarano|Un cambio debole aiuta?
+301|Ca1|finale-Ca1|Prova finale · Il cambio migliore passa da Londra?|Cosa succede al mio investimento all'estero?
+302|Ca2|studio-Ca2-1|Il cambio implicito|Da dove viene il cambio a termine?
+303|Ca2|studio-Ca2-3|Il rendimento sparisce al cambio|Guadagnare sulla differenza dei tassi
+304|Ca2|studio-Ca2-4|Il finanziamento estero|Cosa muove un cambio nel lungo periodo?
+305|Ca2|studio-Ca2-5|Le riserve e le scadenze|Controlli, interventi, crisi
+306|Ca2|studio-Ca2-6|Velonda incassa in dollari|Il caso: Velonda vende in dollari
+307|As1|studio-As1-1|Un guaio raro e costoso|Perché pagare per un guaio che forse non arriva?
+308|As1|aula-As1-1|Mille case sullo stesso argine|Perché pagare per un guaio che forse non arriva?
+309|As1|aula-As1-2|Quale clausola si applica prima?|Cosa c'è scritto in una polizza?
+310|As1|studio-As1-3|Il prezzo prima delle spese|Come nasce il prezzo di una polizza?
+311|As1|aula-As1-3|Le spese che crescono col premio|Come nasce il prezzo di una polizza?
+312|As1|studio-As1-4|Chi compra per primo|Perché la compagnia vuole sapere tutto di me?
+313|As1|aula-As1-4|Cambiano le persone o le abitudini?|Perché la compagnia vuole sapere tutto di me?
+314|As1|studio-As1-5|La casa assicurata a metà|Casa, auto, danni agli altri
+315|As1|aula-As1-5|Il costo di ricostruire oggi|Casa, auto, danni agli altri
+316|As1|studio-As1-6|Protezione per vent’anni|Proteggere chi resta, o risparmiare?
+317|As1|aula-As1-6|Tre uscite dalla stessa polizza|Proteggere chi resta, o risparmiare?
+318|As1|studio-As1-7|Quando inizia la copertura|Salute, infortuni, non autosufficienza
+319|As1|aula-As1-7|Quando scatta la rendita di assistenza|Salute, infortuni, non autosufficienza
+320|As1|studio-As1-8|Il preventivo non è la liquidazione|È successo: e adesso chi paga?
+321|As1|aula-As1-8|Il documento che cambia la perizia|È successo: e adesso chi paga?
+322|As1|studio-As1-9|La riserva di Nora|Il caso: cosa assicura Nora, e cosa no
+323|As1|aula-As1-9|Due danni nello stesso mese|Il caso: cosa assicura Nora, e cosa no
+324|As1|finale-As1|Prova finale · Tre danni, due polizze|Il caso: cosa assicura Nora, e cosa no
+325|As2|aula-As2-1|La cassa corre più del servizio|Come guadagna chi incassa prima e paga dopo?
+326|As2|studio-As2-2|Un euro di premio basta?|I premi bastano a pagare i sinistri?
+327|As2|aula-As2-2|Quanto deve scendere il costo medio?|I premi bastano a pagare i sinistri?
+328|As2|studio-As2-3|Il triangolo dei sinistri|Quanto mettere da parte per i sinistri di domani?
+329|As2|aula-As2-3|L’anno che distorce la riserva|Quanto mettere da parte per i sinistri di domani?
+330|As2|studio-As2-4|Leggere una tavola di mortalità|Una promessa a quarant'anni: quanto vale oggi?
+331|As2|aula-As2-4|Una rendita con due scadenze|Una promessa a quarant'anni: quanto vale oggi?
+332|As2|studio-As2-5|Durate a confronto|Dove investe una compagnia, e perché?
+333|As2|aula-As2-5|Durata allineata, conto in rosso|Dove investe una compagnia, e perché?
+334|As2|studio-As2-6|Quanto passa al riassicuratore|E se il guaio è troppo grosso per una sola?
+335|As2|aula-As2-6|Quanti eventi ha colpito la grandine?|E se il guaio è troppo grosso per una sola?
+336|As2|studio-As2-7|Un utile da distribuire nel tempo|Come si legge il bilancio di una compagnia?
+337|As2|aula-As2-7|Quanto margine appartiene a quest’anno?|Come si legge il bilancio di una compagnia?
+338|As2|studio-As2-8|Patrimonio e redditività|Quanto vale una compagnia?
+339|As2|studio-As2-9|Danni contro vita|Il caso: due compagnie a confronto
+340|As2|finale-As2|Prova finale · Il portafoglio che sembra redditizio|Il caso: due compagnie a confronto
+341|As3|aula-As3-1|Dal bilancio al capitale utilizzabile|Quanto capitale serve per reggere un anno nero?
+342|As3|studio-As3-2|Il costo della promessa|Quanto valgono gli impegni, ai prezzi di oggi?
+343|As3|aula-As3-2|Due scenari per la stessa promessa|Quanto valgono gli impegni, ai prezzi di oggi?
+344|As3|studio-As3-3|Un capitale per due rischi|Quali rischi contano, e quanto?
+345|As3|aula-As3-3|Dal rischio di base al requisito|Quali rischi contano, e quanto?
+346|As3|studio-As3-4|Un modello da dimostrare|Formula uguale per tutti o modello fatto in casa?
+347|As3|aula-As3-4|Il modello che conosceva il futuro|Formula uguale per tutti o modello fatto in casa?
+348|As3|studio-As3-5|Capitale utilizzabile|Con quale capitale si copre il requisito?
+349|As3|studio-As3-6|Il dividendo e l’indice|Cosa fa muovere l'indice di solvibilità?
+350|As3|aula-As3-6|Chi ha spostato l’indice?|Cosa fa muovere l'indice di solvibilità?
+351|As3|studio-As3-7|Una soglia interna|Chi controlla, e cosa si racconta fuori?
+352|As3|aula-As3-7|Un segnale prima della crisi|Chi controlla, e cosa si racconta fuori?
+353|As3|studio-As3-8|Solvente ma senza cassa|Solvibile non vuol dire liquida: e la cassa?
+354|As3|aula-As3-8|Il buco di cassa delle undici|Solvibile non vuol dire liquida: e la cassa?
+355|As3|studio-As3-9|La riunione dopo la tempesta|Il caso: un anno nel comitato rischi
+356|As3|aula-As3-9|Difendi il piano in comitato|Il caso: un anno nel comitato rischi
+357|As3|finale-As3|Prova finale · Riaprire il margine di sicurezza|Il caso: un anno nel comitato rischi
+358|IT1|aula-IT1-1|Due cassetti per le imposte|Quante tasse pago su quello che guadagno?
+359|IT1|studio-IT1-2|Un BOT senza cedola|Quali strumenti esistono solo qui?
+360|IT1|aula-IT1-2|Il rischio del secondo BOT|Quali strumenti esistono solo qui?
+361|IT1|studio-IT1-3|Il TFR nel fondo|Come mi costruisco una pensione di scorta?
+362|IT1|aula-IT1-3|Il fondo e la busta paga|Come mi costruisco una pensione di scorta?
+363|IT1|studio-IT1-4|La base dell’imposta|Cosa cambia se compro casa?
+364|IT1|aula-IT1-4|Quanto portare al rogito|Cosa cambia se compro casa?
+365|IT1|studio-IT1-5|A chi porti il reclamo?|Chi mi tutela, e a chi mi rivolgo?
+366|IT1|aula-IT1-5|Due reclami alla stessa banca|Chi mi tutela, e a chi mi rivolgo?
+367|IT1|studio-IT1-6|Il patrimonio da ricostruire|Come passo i soldi a chi viene dopo?
+368|IT1|finale-IT1|Prova finale · Due contestazioni allo stesso sportello|Come passo i soldi a chi viene dopo?
+369|Et1|finale-Et1|Prova finale · La notizia arrivata prima del mercato|Il comitato sotto pressione

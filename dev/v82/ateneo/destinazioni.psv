@@ -1,0 +1,382 @@
+10|Nu1|4|I-005.2|Media e varianza
+12|Nu1|4|I-005.4|Deviazione standard
+14|Nu1|7|I-006.2|Variabili casuali
+15|Nu1|7|I-006.3|Probabilità condizionata
+19|Nu1|9|I-007.3|Ipotesi statistica
+23|Nu1|7|I-009.1|Rendimenti storici
+25|Nu1|7|I-009.3|Distribuzioni di probabilità
+32|Ec1|7|I-012.2|Domanda e offerta
+33|Ec1|7|I-012.3|Ricavo marginale
+34|Ec1|7|I-012.4|Interdipendenza strategica
+37|Ec1|2|I-013.2|Prestiti e garanzie
+39|Ec1|5|I-014.1|Tassi e disavanzo
+41|Ec1|5|I-014.3|Bilancio pubblico
+42|Ec1|5|I-014.4|Bilancio e ciclo
+45|Ec1|4|I-015.3|Inflazione e cambio
+46|Ec1|4|I-015.4|Domanda aggregata
+47|Ec1|8|I-016.1|Interessi nazionali
+48|Ec1|8|I-016.2|Commercio internazionale
+49|Ec1|8|I-016.3|Relazioni internazionali
+50|Ec1|8|I-016.4|Incertezza economica
+51|Ec1|8|I-016.5|Interdipendenza commerciale
+52|Ec1|8|I-016.6|Rendimento atteso
+54|Ec1|8|I-017.2|Prezzi relativi
+55|Ec1|8|I-017.3|Barriere commerciali
+58|Ca1|2|I-018.3|Flussi finanziari esteri
+61|Fi1|6|I-020.1|Proprietà e debito
+65|Fi1|6|I-021.2|Ruoli aziendali
+76|Fi1|1|I-024.4|Investimenti irreversibili
+79|Fi1|2|I-025.3|Arbitraggio e leva
+80|Fi1|2|I-025.4|Costo del capitale
+83|Bi1|10|I-027.1|Prospetti contabili
+85|Bi1|10|I-027.3|Informativa societaria
+86|Bi1|10|I-027.4|Principi di bilancio
+94|Bi1|3|I-029.2|Prezzo di acquisizione
+95|Bi1|3|I-029.3|Attività finanziarie
+97|Bi1|3|I-029.5|Equazione patrimoniale
+101|Bi1|2|I-030.4|Categorie del rendiconto
+106|Bi1|5|I-032.3|Giacenze e rotazione
+109|Bi1|6|I-033.3|Ammortamenti e investimenti
+112|Bi1|8|I-034.3|Passività a lungo termine
+115|Bi1|7|I-035.3|Utile ante imposte
+116|Bi1|7|I-035.4|Imposte sul reddito
+118|Bi1|9|I-036.2|Principi contabili
+119|Bi1|9|I-036.3|Stime contabili
+120|Bi1|9|I-036.4|Conflitti e remunerazioni
+121|Bi1|9|I-036.5|Governo societario
+122|Bi1|9|I-036.6|Utile operativo
+132|Bi2|7|I-038.2|Errori di giudizio
+134|Bi2|7|I-038.4|Prezzi e volumi
+141|Az1|6|I-041.2|Ordine di negoziazione
+168|Az2|12|I-049.1|Ricerca azionaria
+169|Az2|12|I-049.2|Ruoli degli analisti
+170|Az2|12|I-049.3|Flussi prospettici
+174|Ob1|1|I-051.2|Diritti dei creditori
+176|Ob1|7|I-052.2|Residenza e imposte
+177|Ob1|8|I-053.1|Rischio di credito
+178|Ob1|8|I-053.2|Pesi di indice
+180|Ob1|8|I-054.1|Scadenza dei prestiti
+182|Ob1|8|I-054.3|Classi di rating
+183|Ob1|8|I-055.1|Debito pubblico
+184|Ob1|8|I-055.2|Mercato primario
+187|Ob1|2|I-056.3|Rendimenti confrontabili
+190|Ob1|7|I-058.1|Indice di riferimento
+191|Ob1|7|I-058.2|Convenzioni di calendario
+194|Ob1|6|I-059.3|Scadenze e cedole
+199|Ob1|4|I-061.2|Duration modificata
+200|Ob1|4|I-062.1|Approssimazione lineare
+201|Ob1|4|I-062.2|Variazione dei tassi
+204|Ob2|5|I-063.2|Rivalutazione per scenari
+206|Ob2|5|I-063.4|Regressione dei prezzi
+209|Ob1|5|I-064.3|Rendimento differenziale
+210|Ob1|5|I-065.1|Entrate e spese pubbliche
+214|Ob1|9|I-067.1|Finanziamento dei crediti
+215|Ob1|9|I-067.2|Flussi dei prestiti
+216|Ob1|9|I-068.1|Garanzie e insolvenza
+218|Ob1|9|I-068.3|Ammortamento dei prestiti
+219|Ob1|9|I-068.4|Tranche subordinate
+220|Ob1|9|I-069.1|Vita media del capitale
+221|Ob1|9|I-069.2|Rate e garanzie
+222|Ob1|9|I-069.3|Flussi di mutuo
+223|Ob1|9|I-069.4|Reddito operativo immobiliare
+225|De1|8|I-070.2|Rischio di controparte
+226|De1|1|I-071.1|Pagamenti futuri
+236|De1|2|I-075.2|Reinvestimento dei margini
+237|De1|4|I-076.1|Scadenze dei pagamenti
+246|Al1|7|I-080.1|Classi di attività
+247|Al1|7|I-080.2|Intermediazione finanziaria
+253|Al1|4|I-082.3|Correlazione e illiquidità
+258|Al1|2|I-084.1|Rendimento reale
+262|Al1|5|I-085.2|Gestione collettiva
+264|Al1|6|I-086.1|Contabilità delle transazioni
+266|Al1|6|I-086.3|Custodia dei titoli
+268|Po1|2|I-087.1|Rischio e rendimento
+271|Po1|2|I-087.4|Statistiche campionarie
+276|Po1|3|I-088.2|Portafoglio di mercato
+282|Po1|3|I-088.8|Rendimento richiesto
+285|Po1|5|I-089.2|Obiettivi di investimento
+295|Po1|7|I-090.6|Diversificazione delle esposizioni
+297|Po1|7|I-090.8|Obiettivi non finanziari
+301|Mi2|1|I-092.1|Incertezza e perdita
+306|Mi2|1|I-092.6|Fabbisogno di liquidità
+310|Et1|1|I-093.3|Asimmetria informativa
+316|Et1|1|I-094.1|Responsabilità professionale
+317|Et1|1|I-094.2|Codice e standard
+318|Et1|6|I-094.3|Principi di condotta
+345|Nu2|2|II-002.2|Ipotesi e restrizioni
+349|Nu2|2|II-003.3|Correlazione e residui
+351|Nu2|3|II-004.1|Residui e leva statistica
+352|Nu2|3|II-004.2|Variabili binarie
+354|Nu2|4|II-005.1|Logaritmi e regressione
+355|Nu2|4|II-005.2|Crescita percentuale
+356|Nu2|4|II-005.3|Media e covarianza
+358|Nu2|4|II-005.5|Residui e ritardi
+360|Nu2|4|II-005.7|Errori di previsione
+361|Nu2|4|II-005.8|Parametri di regressione
+363|Nu2|4|II-005.10|Stazionarietà delle serie
+364|Nu2|4|II-005.11|Ipotesi statistiche
+366|Nu2|4|II-005.13|Varianza condizionata
+367|Nu2|4|II-005.14|Radici unitarie
+368|Nu2|4|II-005.15|Modelli autoregressivi
+373|Nu2|6|II-007.1|Variabili e campioni
+376|Nu2|6|II-007.4|Statistica descrittiva
+377|Nu2|6|II-007.5|Variabili esplicative
+379|Nu2|6|II-007.7|Trattamento dei testi
+381|Ca2|2|II-008.2|Quotazioni valutarie
+383|Ca2|2|II-008.4|Attualizzazione dei flussi
+390|Ca2|2|II-008.11|Tassi e flussi esteri
+393|Ec2|1|II-009.1|PIL reale
+394|Ec2|1|II-009.2|Profitti aggregati
+395|Ec2|1|II-009.3|PIL potenziale
+398|Ec2|1|II-009.6|Fattori produttivi
+399|Ec2|1|II-009.7|Occupazione e popolazione
+401|Ec2|1|II-009.9|Rendimenti del capitale
+402|Ec2|1|II-009.10|PIL reale pro capite
+403|Ec2|1|II-009.11|Esternalità positive
+404|Ec2|1|II-009.12|Vantaggio comparato
+406|Bi2|1|II-010.2|Perimetro di consolidamento
+409|Bi2|2|II-011.2|Patrimonio e utile
+410|Bi2|2|II-011.3|Azioni diluite
+415|Bi2|3|II-012.3|Conversione dei ricavi
+416|Bi2|3|II-012.4|Valuta funzionale
+417|Bi2|3|II-012.5|Bilancio in valuta
+418|Bi2|3|II-012.6|Conversione dei prospetti
+419|Bi2|3|II-012.7|Inflazione e cambi
+420|Bi2|3|II-012.8|Utile prima delle imposte
+423|Bi2|4|II-013.1|Attività e passività
+425|Bi2|4|II-013.3|Indicatori bancari
+427|Bi2|4|II-013.5|Modello di intermediazione
+435|Bi2|5|II-014.7|Accruals e persistenza
+439|Bi2|5|II-014.11|Attività e debiti
+441|Bi2|5|II-014.13|Informativa societaria
+449|Fi1|5|II-016.3|Utili distribuibili
+450|Fi1|5|II-016.4|Incentivi dei dirigenti
+452|Fi1|5|II-016.6|Imposte societarie e personali
+453|Fi1|5|II-016.7|Payout e utili
+454|Fi1|5|II-016.8|Dividendi e riacquisti
+455|Fi1|5|II-016.9|Ordini e liquidità
+457|Fi1|5|II-016.11|Patrimonio netto per azione
+461|Fi2|5|II-017.1|Voti e controllo
+467|Fi2|1|II-018.3|Premio per il rischio
+474|Fi2|3|II-019.4|Prospetti pro forma
+477|Fi2|3|II-019.7|Costi e leva
+491|Az2|5|II-021.6|Formula di Gordon
+492|Az2|5|II-021.7|Valore senza crescita
+500|Az2|5|II-021.15|Riferimenti di cella
+506|Az2|6|II-022.5|Crescita delle vendite
+511|Az2|6|II-022.10|Fasi di crescita
+512|Az2|6|II-022.11|Previsioni dei flussi
+514|Az2|6|II-022.13|Valore per azione
+522|Az2|8|II-023.8|Regressione multipla
+524|Az2|8|II-023.10|P/E e crescita
+530|Az2|8|II-023.16|Bilanci comparabili
+531|Az2|8|II-023.17|Rendimenti storici
+537|Az2|9|II-024.5|Patrimonio per azione
+538|Az2|9|II-024.6|Rendite crescenti
+539|Az2|9|II-024.7|Modello a regime
+540|Az2|9|II-024.8|Vantaggio competitivo
+541|Az2|9|II-024.9|Valore attuale
+542|Az2|9|II-024.10|Utile economico
+543|Az2|9|II-024.11|Variazioni del patrimonio
+544|Az2|11|II-025.1|Mercati azionari
+545|Az2|11|II-025.2|Titolarità delle quote
+547|Az2|11|II-025.4|Premio al rischio
+548|Az2|11|II-025.5|Costo del capitale proprio
+550|Az2|11|II-025.7|Metodi di valutazione
+551|Az2|11|II-025.8|Reddito normalizzato
+552|Az2|11|II-025.9|Multipli di mercato
+554|Ob2|5|II-026.2|Prezzi dei flussi
+555|Ob2|5|II-026.3|Tassi a termine
+557|Ob2|5|II-026.5|Swap sui tassi
+558|Ob2|5|II-026.6|Tassi di riferimento
+559|Ob2|5|II-026.7|Mercato monetario
+560|Ob2|5|II-026.8|Premi a termine
+562|Ob2|5|II-026.10|Volatilità dei tassi
+564|Ob2|2|II-027.1|Legge del prezzo unico
+567|Ob2|2|II-027.4|Alberi binomiali
+569|Ob2|2|II-027.6|Sconto dei flussi
+570|Ob2|2|II-027.7|Probabilità dei percorsi
+571|Ob2|2|II-027.8|Simulazione Monte Carlo
+572|Ob2|2|II-027.9|Curva dei rendimenti
+576|Ob2|3|II-028.4|Volatilità dei tassi
+579|Ob2|3|II-028.7|Spread obbligazionario
+580|Ob2|3|II-028.8|Prezzo delle opzioni
+582|Ob2|3|II-028.10|Duration effettiva
+583|Ob2|3|II-028.11|Duration per scadenza
+584|Ob2|3|II-028.12|Curvatura del prezzo
+585|Ob2|3|II-028.13|Tasso variabile
+588|Ob2|3|II-028.16|Replicazione di flussi
+589|Ob2|3|II-028.17|Debito e azioni
+592|Ob2|6|II-029.3|Matrice di transizione
+593|Ob2|6|II-029.4|Probabilità condizionate
+594|Ob2|6|II-029.5|Recupero in insolvenza
+596|Ob2|6|II-029.7|Curva dei rendimenti
+597|Ob2|6|II-029.8|Priorità dei pagamenti
+601|Ob2|7|II-030.4|Protezione creditizia
+602|Ob2|7|II-030.5|Prezzi relativi
+605|De2|6|II-031.3|Tassi impliciti
+606|De2|6|II-031.4|Cedole e rateo
+608|De2|6|II-031.6|Attualizzazione in due valute
+609|De2|6|II-031.7|Rendimento azionario totale
+611|De2|8|II-032.2|Pesi neutrali al rischio
+614|De2|8|II-032.5|Albero dei tassi
+615|De2|8|II-032.6|Moto dei prezzi
+618|De2|8|II-032.9|Valore dei futures
+624|Al2|4|II-033.1|Mercati fisici
+625|Al2|4|II-033.2|Cicli produttivi
+626|Al2|4|II-033.3|Flussi finanziari
+629|Al2|4|II-033.6|Premio per rischio
+630|Al2|4|II-033.7|Margini e rinnovo
+632|Al2|4|II-033.9|Accordi di scambio
+633|Al2|4|II-033.10|Pesi degli indici
+636|Al2|1|II-034.3|Reddito delle locazioni
+638|Al2|1|II-034.5|Prezzi e perizie
+639|Al2|2|II-035.1|Società immobiliari
+642|Al2|2|II-035.4|Reddito immobiliare
+643|Al2|2|II-035.5|Liquidità delle quote
+644|Al2|5|II-036.1|Posizioni lunghe e corte
+647|Al2|5|II-036.4|Valore relativo
+648|Al2|5|II-036.5|Esposizioni direzionali
+649|Al2|5|II-036.6|Rischi non tradizionali
+650|Al2|5|II-036.7|Diversificazione fra gestori
+651|Al2|5|II-036.8|Regressione dei rendimenti
+652|Al2|5|II-036.9|Rischio di portafoglio
+655|Ec2|4|II-037.3|Risparmio intertemporale
+657|Ec2|4|II-037.5|Inflazione attesa
+658|Ec2|4|II-037.6|Ciclo del credito
+659|Ec2|4|II-037.7|Margine operativo
+660|Ec2|4|II-037.8|Utilità marginale
+668|Mi1|5|II-038.5|Decisioni attive
+673|Fo2|1|II-039.4|Prezzi denaro e lettera
+678|Mi1|4|II-040.1|Premi fattoriali
+680|Mi1|4|II-040.3|Modello fattoriale
+681|Mi1|4|II-040.4|Regressione multipla
+686|Mi2|2|II-041.2|Distribuzione delle perdite
+690|Mi2|2|II-041.6|Perdite ipotetiche
+691|Mi2|2|II-041.7|Beta, duration e delta
+695|Mi2|2|II-041.11|Rischio incrementale
+696|Mi2|2|II-041.12|Vincoli istituzionali
+698|Nu2|7|II-042.2|Serie storiche finanziarie
+699|Nu2|7|II-042.3|Rendimenti cumulati
+701|Nu2|7|II-042.5|Dati di mercato
+702|Nu2|7|II-042.6|Campionamento casuale
+703|Nu2|7|II-042.7|Variabili casuali
+705|Et1|5|II-043.1|Obblighi professionali
+723|Ec2|3|III-001.1|Rendimenti attesi
+725|Ec2|3|III-001.3|Produttività dei fattori
+726|Ec2|3|III-001.4|PIL potenziale
+727|Ec2|3|III-001.5|Ciclo economico
+728|Ec2|3|III-001.6|Scorte e produzione
+730|Ec2|3|III-001.8|Politica economica
+731|Ec2|3|III-001.9|Rendimenti per scadenza
+732|Ec2|3|III-001.10|Bilancia dei pagamenti
+736|Ec2|5|III-002.4|Rischio azionario
+737|Ec2|5|III-002.5|Canone netto
+739|Ec2|5|III-002.7|Varianza dei rendimenti
+740|Ec2|5|III-002.8|Pesi strategici
+745|Po2|1|III-003.5|Rischio di mercato
+746|Po2|1|III-003.6|Fattori comuni
+748|Po2|1|III-003.8|Capitalizzazione di mercato
+754|Po2|2|III-004.4|Allocazione strategica
+755|Po2|2|III-004.5|Distribuzioni di probabilità
+769|Po2|4|III-005.4|Pesi obiettivo
+771|Az3|1|III-006.1|Dividendo e prezzo
+772|Az3|1|III-006.2|Classificazione di titoli
+777|Ob3|1|III-007.1|Cedole e scadenze
+779|Ob3|1|III-007.3|Scambi e prezzi
+781|Ob3|1|III-007.5|Finanziamento garantito
+782|Ob3|1|III-007.6|Rendimento netto
+785|Ob3|1|III-007.9|Rischio di reinvestimento
+786|Po2|5|III-008.1|Diversificazione dei rischi
+787|Po2|5|III-008.2|Correlazioni in crisi
+788|Po2|5|III-008.3|Fattori di rischio
+791|Po2|5|III-008.6|Pesi strategici
+794|Sa1|1|III-009.1|Patrimonio personale
+799|Sa1|8|III-010.1|Clienti e mandati
+802|Sa1|8|III-010.4|Forme istituzionali
+805|Sa1|8|III-010.7|Finalità istituzionali
+810|Mi2|5|III-011.4|Struttura dei mercati
+811|Mi2|5|III-011.5|Libro degli ordini
+812|Mi2|5|III-011.6|Intermediari finanziari
+813|Mi2|5|III-011.7|Meccanismi di negoziazione
+814|Mi2|5|III-011.8|Priorità degli ordini
+815|Mi2|5|III-011.9|Mercati regolamentati
+818|Sa1|9|III-012.2|Rischi non finanziari
+819|Sa1|9|III-012.3|Analisi delle esposizioni
+820|Sa1|9|III-012.4|Investimenti illiquidi
+822|Mi1|3|III-013.1|Rendimento attivo
+824|Mi1|3|III-013.3|Contributi al risultato
+825|Mi1|3|III-013.4|Composizione del portafoglio
+827|Mi1|3|III-013.6|Sensibilità obbligazionarie
+829|Mi1|3|III-013.8|Mandato e flussi
+830|Mi1|3|III-013.9|Valore delle passività
+834|Mi1|3|III-013.13|Valutazione dei fondi
+840|Mi1|6|III-014.3|Esposizioni fattoriali
+843|Mi1|6|III-014.6|Distorsioni cognitive
+844|Mi1|6|III-014.7|Veicoli collettivi
+845|Mi1|6|III-014.8|Mandato fiduciario
+849|Mi1|7|III-015.2|Mandati di gestione
+850|Mi1|7|III-015.3|Rendimenti ponderati
+851|Mi1|7|III-015.4|Prezzo equo
+853|Mi1|7|III-015.6|Mandati e deleghe
+856|Mi1|7|III-015.9|Storico dei rendimenti
+857|Mi1|7|III-015.10|Continuità del mandato
+858|Mi1|7|III-015.11|Conformità degli intermediari
+860|De3|1|III-016.2|Opzioni di acquisto
+862|De3|1|III-016.4|Sensibilità delle opzioni
+863|De3|1|III-016.5|Vendita allo scoperto
+865|De3|1|III-016.7|Valore temporale
+866|De3|1|III-016.8|Volatilità implicita
+879|De3|5|III-018.5|Rischio di cambio
+882|De3|5|III-018.8|Correlazione fra cambi
+883|De3|5|III-018.9|Regimi di cambio
+884|Et1|8|III-019.1|Funzione degli standard
+903|Et1|8|III-028.2|Codici professionali
+906|Az3|2|PM-001.1|Pesi per flottante
+912|Az3|3|PM-002.1|Analisi delle imprese
+914|Az3|3|PM-002.3|Ciclo e settori
+915|Az3|3|PM-002.4|Premio per rischio
+916|Az3|3|PM-002.5|Diritti di voto
+917|Az3|3|PM-002.6|Prezzi e negoziazione
+919|Az3|3|PM-002.8|Validazione dei modelli
+920|Az3|3|PM-002.9|Caratteristiche dei titoli
+921|Az3|4|PM-003.1|Mandato e vincoli
+922|Az3|4|PM-003.2|Pesi attivi
+926|Az3|4|PM-003.6|Costi di esecuzione
+935|Ob3|2|PM-004.7|Vincoli di mandato
+937|Ob3|4|PM-005.2|Tassi a termine
+939|Ob3|4|PM-005.4|Convessità e opzioni
+941|Ob3|4|PM-005.6|Tassi e cambio
+944|Ob3|5|PM-006.2|Opzioni di richiamo
+946|Ob3|5|PM-006.4|Ciclo del credito
+951|Ob3|5|PM-006.9|Credito e rischio Paese
+953|Ob3|5|PM-006.11|Modelli di rischio
+958|Mi2|5|PM-007.5|Liquidità e urgenza
+959|Mi2|5|PM-007.6|Strutture di mercato
+964|Sa1|9|PM-008.2|Rendimenti di periodo
+969|Sa1|9|PM-008.7|Mandato istituzionale
+971|Al1|7|MP-001.2|Impegni di capitale
+973|Al1|7|MP-001.4|Rischio di liquidità
+974|Al1|7|MP-002.1|Struttura dei fondi
+977|Al1|7|MP-002.4|Analisi dell’impresa
+978|Al1|7|MP-002.5|Valutazione alla cessione
+979|Al2|3|MP-003.1|Capitale di rischio
+983|Al2|3|MP-003.5|Orizzonte di investimento
+985|Al1|4|MP-004.2|Priorità dei creditori
+986|Al1|4|MP-004.3|Subordinazione dei prestiti
+988|Al1|4|MP-004.5|Struttura del capitale
+990|Fi2|3|MP-005.2|Ordine dei creditori
+991|Fi2|3|MP-005.3|Squilibri di liquidità
+993|Fi2|3|MP-005.5|Rischio di evento
+997|Al2|1|MP-006.4|Rendita fondiaria
+998|Al2|1|MP-006.5|Rischio immobiliare
+1000|Al1|3|MP-007.2|Struttura dei fondi
+1003|Al1|3|MP-007.5|Rischio di domanda
+1004|Sa1|1|PW-001.1|Servizi di investimento
+1005|Sa1|1|PW-001.2|Compensi del consulente
+1006|Sa1|1|PW-001.3|Obiettivi patrimoniali
+1010|Sa1|7|PW-002.3|Segmentazione patrimoniale
+1018|Sa1|11|PW-004.3|Previdenza e fiscalità
+1024|Sa1|7|PW-006.1|Ordinamenti giuridici
+1025|Sa1|7|PW-006.2|Bilancio economico familiare
+1030|Sa1|6|PW-007.3|Patrimonio spendibile

@@ -35,14 +35,133 @@ function run(){
  K={flShuffle:a=>a,albumLoad:()=>({}),losProgress:[]};
  assert.equal(TAB_NAMES.map(t=>t[0]).join('/'),'home/allenati/news/coach/profilo');
  assert.equal(GIORNO_N,7);assert.equal(SCALATA_N,27);assert.equal(QUIZ_N,20);assert.equal(TEMPO_S,60);
- assert.equal(mappa().caps.length,261);
- assert.equal(mappa().caps.flatMap(x=>unitLessons(x.u)).length,527);
+ assert.equal(mappa().caps.length,269);
+ assert.equal(mappa().caps.flatMap(x=>unitLessons(x.u)).length,1089);
+ const m=mappa(), all=m.caps.flatMap(x=>unitLessons(x.u));
+ assert.equal(Object.keys(m.corsi).length,35);
+ assert.equal(m.mat.filter(x=>x.corsi.length).length,17);
+ assert.equal(m.caps.filter(x=>unitLessons(x.u).length<2).length,0);
+ assert.equal(new Set(all.map(l=>l.key)).size,1089);
+ assert.equal(new Set(rotta79('all').caps.map(x=>x.u)).size,269);
+ assert.equal(all.filter(l=>l.campus83).length,145);
+ assert.equal(all.filter(l=>l.esame83).length,35);
+ // Ricalcolo separato. Gli esiti delle schede sono salvati come numeri decimali.
+ const controlla={
+  Ba1:x=>Math.max(x-1770,0),Ba2:x=>x*25/26,Nu1:x=>(x-76)*1.25,Nu2:x=>2.5*x,
+  Az1:x=>x/8,Az2:x=>2*x-4,Az3:x=>.4*x-2,Ob1:x=>x*20/21,Ob2:x=>Math.min(x,102),Ob3:x=>500*x,
+  Fo1:x=>3*x+10,Fo2:x=>x*1.25-100,De1:x=>100*x-230000,De2:x=>Math.max(94-x,-6),De3:x=>100*Math.max(0,x-100),
+  Al1:x=>80000-x,Al2:x=>84-x,Bi1:x=>150-x,Bi2:x=>.3*x,Fi1:x=>(x-90)/1.1,Fi2:x=>48-x,
+  Po1:x=>Math.max(0,105-x),Po2:x=>x*1.25,Mi1:x=>x-8,Mi2:x=>Math.max(0,x-180),Sa1:x=>x/5+10,
+  Ec1:x=>x+20,Ec2:x=>Math.round((x-4)*100/1.04)/100,Ca1:x=>10*x/11,Ca2:x=>Math.max(8800,100*x-200),
+  As1:x=>Math.max(0,Math.min(x,3500)-500),As2:x=>x/5+20,As3:x=>x*1.25,IT1:x=>Math.max(0,50000-x)
+ };
+ for(const code of Object.keys(m.corsi)){
+  const differenti=new Set();
+  for(let i=0;i<4;i++){
+   const v=variante83(code,i);
+   assert.ok(v.regola&&v.domanda&&v.soluzione&&v.indizio,code);
+   differenti.add(v.domanda);
+   assert.doesNotMatch(v.soluzione+v.domanda,/undefined|NaN|[@~]|\. –$/,code);
+   if(code==='Et1')continue;
+   const n=Number(aula83.varianti[code][5].split(' ')[i*2]);
+   assert.ok(Math.abs(controlla[code](n)-v.valore)<1e-6,code+' '+i);
+  }
+  assert.equal(differenti.size,4,code);
+ }
+ console.log('OK · 35 esempi e 105 varianti. Ricalcolati 136 risultati numerici, inclusi i 34 esempi.');
+
+ const approfondite=all.filter(l=>l.appro83);
+ assert.equal(approfondite.length,382);
+ assert.equal(new Set(approfondite.map(l=>l.appro83.numero)).size,382);
+ assert.equal(all.filter(l=>schedaRipasso83(l)).length,1054);
+ for(const l of approfondite){
+   assert.equal(passiAula83(l).map(s=>s.k).join('/'),'page/page/richiamo83',l.key);
+   assert.ok(l.appro83.orale.every(s=>s.length>15),l.key);
+   assert.ok(l.appro83.previsione&&l.appro83.esempio&&l.appro83.pre,l.key);
+   assert.equal(lessonByKey(l.key),l);
+ }
+ for(const l of all.filter(l=>l.esame83))assert.equal(unitLessons(l.unit).at(-1).key,l.key);
+ assert.equal(all.filter(l=>l.aula83).length,527);
+ assert.equal(corso84.casi.length,1065);
+ assert.equal(corso84.critiche.length,369);
+ assert.equal(new Set(tutte84.map(x=>x.k)).size,1089);
+ for(const x of tutte84){
+   assert.equal(lessonByKey(x.k)?.key,x.k,x.id);
+   for(const k of x.altri)assert.equal(lessonByKey(k)?.key,k,x.id);
+   assert.ok(x.focus.length>6&&x.focus!==x.q);
+   assert.ok(visibili84({}, {lezione:x.k},0).some(c=>c.id===x.id),x.id);
+ }
+ assert.equal(Object.keys(laboratori84).length,9);
+ for(const [id,l] of Object.entries(laboratori84)){
+  assert.equal(perId84.get(origine85(id)).c,l.code,id);
+  assert.equal(l.prove.length,3,id);
+  if(l.selezione){
+   assert.equal(l.selezione[1].length,3,id);
+   assert.equal(l.dibattiti.length,3,id);
+   for(const a of l.prove){
+    const m=l.fn(a);
+    assert.ok(m.entries.every(e=>Number.isFinite(e.y)&&e.tex&&e.h),id);
+    assert.ok(m.replica?.length&&m.replica.every(x=>x[0]&&x[1]),id);
+   }
+  }
+ }
+ console.log('Clinica • 1065 casi + 369 correzioni, 1089 attività con rientro, 9 laboratori');
+ for(const l of all){
+  assert.equal(lessonByKey(l.key),l);
+  if(l.aula83){
+   assert.equal(passiAula83(l).at(-1).k,'richiamo83');
+   assert.equal(l.aula83.orale.length,4);
+   if(l.aula83.n>=402){
+    const t=teoriaLezione82(l);assert.ok(t?.[1]&&t[3],l.key);
+    if(l.contoCaso82)assert.ok(modelliTeoria82.get(t)?.esempio,l.key);
+   }
+  }
+  if(l.campus83){
+   const qs=lessonQuestions(l);
+   assert.equal(qs.length,1,l.key);
+   const q=qs[0];assert.equal(q.options.length,3);assert.equal(new Set(q.options).size,3);
+   assert.ok(q.exp&&!q.note[q.ans]&&q.note.filter(Boolean).length===2,l.key);
+   assert.equal(passiAula83(l).at(-1).k,l.campus83.n>=544?'autonomia83':'q',l.key);
+   assert.ok(passiAula83(l).filter(s=>s.k==='page').length>=3,l.key);
+  }
+  if(l.esame83){
+   assert.equal(passiAula83(l)[0].dati.length,7);
+   assert.equal(rotta79(l.esame83).caps.at(-1).u,l.unit);
+  }
+ }
+ for(const s of ['g=(1-p)\\times\\text{ROE}','\\frac{3}{\\frac{2}{7}}','\\tfrac12\\Gamma x^2','A\\quad\\text{se }y>0']){
+   assert.doesNotMatch(inChiaro82(s),/times|frac|big|quad|Gamma|\\/);
+ }
+ for(const [id,rows] of [[544,[2,1.75,.75]],[545,[1,1.5,1.5]],[546,[8.2,9,10.8]]]){
+   for(let i=0;i<3;i++)assert.equal(problema83(id,i).valore.toFixed(5),rows[i].toFixed(5));
+ }
+ const noRisk=calcolaBeta83(.5,0,108.5),withTax=calcolaBeta83(.5,.2,108.5);
+ assert.equal(withTax.van.toFixed(2),'0.22');assert.equal(noRisk.van.toFixed(2),'-0.46');
+ for(let i=0;i<=15;i++)for(let j=0;j<=8;j++)for(let f=412;f<=456;f++){
+   const k=calcolaBeta83(i/10,j/20,f/4);
+   const e=1/(1+i/10),d=1-e;
+   const independent=(.08*e+.11*d*(1-j/20));
+   assert.ok(Math.abs(k.k-independent)<1e-10);
+   assert.ok(Math.abs(k.van-(f/4/(1+independent)-100))<1e-9);
+ }
+ const old='studio-Bi1-1',lm=lessonByKey(old);
+ s2set({mis:{goal:'zero',level:'zero',known:[],more:[],add:[]},cur:'basi',basi:[old],seen:{},ans:{}});
+ assert.equal(chapter81(lm.unit).id,old);
+ assert.equal(chapter81(lm.unit).next.key,'aula-Bi1-1');
+ ricordaPasso83('aula-Bi1-1',2,{});assert.equal(s2get().passi83['aula-Bi1-1'].i,2);
+ ricordaPasso83('aula-Bi1-1',null);assert.ok(!s2get().passi83['aula-Bi1-1']);
+ const now=Date.now();
+ programma83(old,false,now);assert.equal(scaduti83(s2get(),now).length,0);
+ assert.ok(scaduti83(s2get(),now+86400000*2).includes(old));
+ programma83(old,true,now);assert.equal(s2get().ripassi83[old].livello,1);
+ s2set({basi:[],ripassi83:{}});
+ console.log('OK · Ateneo · 1089 lezioni, 269 capitoli, 35 prove scritte, 1054 schede di ripasso, 6.480 scenari WACC.');
  const mercati=mappa().caps.filter(x=>x.corso.mat.cat==='mercati');
  assert.equal(mercati.length,103);
  assert.equal(new Set(mercati.map(x=>x.corso.code)).size,13);
  const mercato=mercati.flatMap(x=>unitLessons(x.u)), casi=mercato.filter(l=>l.breve);
- assert.equal(mercato.length,263);
- assert.equal(new Set(mercato.map(l=>l.key)).size,263);
+ assert.equal(mercato.filter(l=>l.aula83).length,263);
+ assert.equal(new Set(mercato.map(l=>l.key)).size,452);
  assert.equal(casi.length,93);
  assert.equal(casi.filter(l=>l.contoCaso82).length,89);
  let giochi=0;
@@ -98,8 +217,8 @@ function run(){
  console.log('OK · Mercati · 103 lezioni, 93 casi, 50 giochi e 13 grafici.');
  const base=['Ba1','Ba2','Nu1','Nu2'].flatMap(c=>mappa().corsi[c].caps);
  assert.equal(base.length,32);
- const lezioni=base.flatMap(x=>unitLessons(x.u));
- assert.equal(corsiBase82.map(code=>contaLezioni82(mappa().corsi[code])).join(','),'48,39,30,21');
+ const lezioni=base.flatMap(x=>unitLessons(x.u)).filter(l=>!l.esame83&&!l.appro83);
+ assert.equal(corsiBase82.map(code=>contaLezioni82(mappa().corsi[code])).join(','),'49,40,38,46');
  const conGuida=lezioni.filter(l=>lessonSteps(l)[0].k!=='page');
  assert.equal(conGuida.length,123);
  for(const l of lezioni){
@@ -202,7 +321,7 @@ function run(){
  console.log('OK · Formule su 98 esercizi numerici, 29 stime e 93 quiz quantitativi. Verificate le varianti di Allenati e delle partite.');
  const pack=base.flatMap(x=>unitLessons(x.u).filter(l=>l.caso82));
  assert.equal(pack.length,52);
- assert.equal(base.flatMap(x=>unitLessons(x.u)).length,138);
+ assert.equal(base.flatMap(x=>unitLessons(x.u)).length,173);
  assert.equal(new Set(pack.map(l=>l.key)).size,52);
  assert.equal(new Set(pack.map(l=>l.unit)).size,32);
  assert.equal(new Set(pack.flatMap(lessonQuestions).map(q=>q.key)).size,104);
@@ -229,7 +348,7 @@ function run(){
    assert.equal(new Set(values.map(y=>valore82(y,out))).size,values.length,l.key);
    if(l.fonte82)assert.ok(fontiCasi82[l.fonte82][1].startsWith('https://'));
  }
- console.log('OK · Fondamenta · 4 corsi, 32 capitoli, 138 lezioni. Verificati 52 nuovi casi, 104 quiz e 104 bersagli.');
+ console.log('OK · Fondamenta · 4 corsi, 32 capitoli, 138 lezioni iniziali e 35 attività aggiuntive. Verificati 52 nuovi casi, 104 quiz e 104 bersagli.');
  for(const r of rotte79()){
    s2set({ans:{},basi:[],seen:{},chapter81:{},focus79:{},cur:'basi',rotta78:r.title,mis:{goal:'zero',level:'zero',known:[],more:[],add:[]}});
    const p=profilo80(r);

@@ -1,0 +1,1065 @@
+1|I-001.1|Nu1|pratica-montagne|Confrontare percorsi di rendimento distinguendo media annua e crescita del capitale|I|1|Percentuali composte
+2|I-001.2|Az2|studio-Az2-3|Spiegare il compenso richiesto per inflazione, attesa e rischio|I|1|Potere d’acquisto
+3|I-002.1|Az1|az-8-05|Ricostruire rendimenti comparabili da prezzi, distribuzioni e spese|I|2|Variazioni percentuali
+4|I-003.1|Mi1|aula-Mi1-1|Separare l’effetto dei versamenti dalla performance ottenuta dal gestore|I|3|Valore futuro
+5|I-003.2|Az1|az-8-02|Costruire un indice e misurare come i pesi ne alterano la performance|I|3|Media ponderata
+6|I-004.1|Az1|az-5-13|Scontare i flussi attesi per valutare azioni e titoli di debito|I|4|Capitalizzazione composta
+7|I-004.2|Az2|mercati-Az2-2|Risolvere prezzo e flussi per individuare tassi o crescita impliciti|I|4|Valore attuale
+8|I-004.3|Ob1|studio-Ob1-6|Sommare flussi replicanti per ricavare prezzi a termine e opzioni coerenti|I|4|Equivalenza finanziaria
+9|I-005.1|Nu1|studio-Nu1-4|Scegliere indicatori di posizione e dispersione resistenti ai dati estremi|I|5|Ordinamento delle osservazioni
+10|I-005.2|Nu1|studio27-I-005.2|Valutare asimmetria e frequenza degli estremi tramite i momenti superiori|I|5|Media e varianza
+11|I-005.3|Po1|aula-Po1-1|Passare dalla covarianza alla correlazione e interpretare il legame misurato|I|5|Scarti dalla media
+12|I-005.4|Nu1|studio27-I-005.4|Confrontare variabilità relativa e dispersione dei soli risultati sfavorevoli|I|5|Deviazione standard
+13|I-006.1|Nu1|pratica-atteso|Stimare media, varianza e covarianza prima di osservare nuovi segnali|I|6|Probabilità degli scenari
+14|I-006.2|Nu1|studio27-I-006.2|Ricavare e interpretare i momenti delle distribuzioni usate in finanza|I|6|Variabili casuali
+15|I-006.3|Nu1|studio27-I-006.3|Ricalcolare media, varianza e covarianza dopo aver osservato un evento|I|6|Probabilità condizionata
+16|I-006.4|Nu1|studio-Nu1-6|Aggiornare la probabilità di uno scenario finanziario con il metodo bayesiano|I|6|Probabilità congiunte
+17|I-007.1|Nu1|studio-Nu1-8|Collegare disegno campionario, limite centrale e precisione degli intervalli|I|7|Errore standard
+18|I-007.2|Nu1|studio-Nu1-9|Progettare un test e discutere significatività, errori e potenza|I|7|Distribuzione campionaria
+19|I-007.3|Nu1|studio27-I-007.3|Scegliere e applicare test parametrici o basati sui ranghi|I|7|Ipotesi statistica
+20|I-008.1|Po1|aula-Po1-1|Aggregare medie e dipendenze per misurare rendimento e rischio del portafoglio|I|8|Varianze e pesi
+21|I-008.2|Po2|aula-Po2-2|Individuare la combinazione meno volatile e costruire la frontiera efficiente|I|8|Varianza di portafoglio
+22|I-008.3|Po1|aula-Po1-2|Scegliere la combinazione ottima lungo la retta di allocazione del capitale|I|8|Premio per il rischio
+23|I-009.1|Nu1|studio27-I-009.1|Rivalutare un investimento replicando shock osservati nei dati passati|I|9|Rendimenti storici
+24|I-009.2|Nu1|studio-Nu1-8|Ricampionare rendimenti con reinserimento per stimare l’incertezza di una decisione|I|9|Campionamento casuale
+25|I-009.3|Nu1|studio27-I-009.3|Generare scenari Monte Carlo per misurare esiti e rischi finanziari|I|9|Distribuzioni di probabilità
+26|I-010.1|Nu1|studio-Nu1-10|Stimare la retta che minimizza gli errori quadratici e interpretarne i coefficienti|I|10|Scarti e medie
+27|I-010.2|Nu1|pratica-rquadro|Diagnosticare una regressione tramite residui, coefficienti, adattamento e analisi della varianza|I|10|Residui di regressione
+28|I-010.3|Nu1|pratica-retta|Produrre previsioni con intervalli e valutare trasformazioni della regressione semplice|I|10|Equazione della retta
+29|I-010.4|Az2|aula-Az2-3-1|Stimare il beta e interpretare il rendimento richiesto dal CAPM|I|10|Correlazione e volatilità
+30|I-011.1|Nu2|pratica-matrice|Distinguere applicazioni finanziarie di grandi archivi, apprendimento automatico e intelligenza artificiale|I|11|Dati di addestramento
+31|I-012.1|Ec1|aula-Ec1-7|Calcolare pareggio e arresto produttivo considerando scala e potere di mercato|I|12|Costi fissi e variabili
+32|I-012.2|Ec1|studio27-I-012.2|Distinguere i mercati in base a concorrenti, differenziazione e barriere|I|12|Domanda e offerta
+33|I-012.3|Ec1|studio27-I-012.3|Determinare prezzo e produzione di un’impresa in concorrenza monopolistica|I|12|Ricavo marginale
+34|I-012.4|Ec1|studio27-I-012.4|Prevedere le scelte di prezzo e quantità fra pochi rivali interdipendenti|I|12|Interdipendenza strategica
+35|I-012.5|Az1|mercati-Az1-3|Diagnosticare la struttura di mercato usando concentrazione e limiti degli indici|I|12|Quote di mercato
+36|I-013.1|Ba2|basi-6-3|Riconoscere le fasi del ciclo dai cambiamenti dell’attività economica|I|13|PIL reale
+37|I-013.2|Ec1|studio27-I-013.2|Ricostruire le alternanze fra espansione creditizia e restrizione dei finanziamenti|I|13|Prestiti e garanzie
+38|I-013.3|Ec1|aula-Ec1-2|Interpretare segnali ciclici di imprese, famiglie, edilizia e scambi esteri|I|13|Indicatori economici
+39|I-014.1|Ec1|studio27-I-014.1|Confrontare interventi della banca centrale e decisioni di bilancio pubblico|I|14|Tassi e disavanzo
+40|I-014.2|Ec1|aula-Ec1-5|Valutare obiettivi fiscali e sostenibilità del debito rispetto al PIL|I|14|Saldo primario
+41|I-014.3|Ec1|studio27-I-014.3|Confrontare effetti e limiti di imposte, trasferimenti e spesa pubblica|I|14|Bilancio pubblico
+42|I-014.4|Ec1|studio27-I-014.4|Riconoscere l’orientamento fiscale distinguendo misure deliberate, ciclo e ritardi attuativi|I|14|Bilancio e ciclo
+43|I-015.1|Ba2|basi-6-1|Identificare obiettivi e funzioni operative delle banche centrali|I|15|Moneta e credito
+44|I-015.2|Ba2|basi-6-1|Seguire la trasmissione monetaria dai tassi a credito, crescita, prezzi e cambi|I|15|Interessi bancari
+45|I-015.3|Ec1|studio27-I-015.3|Confrontare regimi monetari e valutare credibilità e limiti della banca centrale|I|15|Inflazione e cambio
+46|I-015.4|Ec1|studio27-I-015.4|Prevedere gli effetti combinati di bilancio pubblico e politica monetaria|I|15|Domanda aggregata
+47|I-016.1|Ec1|studio27-I-016.1|Distinguere cooperazione e competizione nelle relazioni economiche fra Stati|I|16|Interessi nazionali
+48|I-016.2|Ec1|studio27-I-016.2|Collegare frammentazione geopolitica, integrazione internazionale e catene di fornitura|I|16|Commercio internazionale
+49|I-016.3|Ec1|studio27-I-016.3|Distinguere i mandati di Fondo monetario, Banca mondiale e OMC|I|16|Relazioni internazionali
+50|I-016.4|Ec1|studio27-I-016.4|Riconoscere eventi geopolitici e canali di trasmissione del rischio|I|16|Incertezza economica
+51|I-016.5|Ec1|studio27-I-016.5|Valutare come sanzioni e altri strumenti geopolitici colpiscano diverse economie|I|16|Interdipendenza commerciale
+52|I-016.6|Ec1|studio27-I-016.6|Tradurre uno shock geopolitico in scenari per gli investimenti|I|16|Rendimento atteso
+53|I-017.1|Ec1|aula-Ec1-8|Valutare benefici della specializzazione e costi effettivi dello scambio internazionale|I|17|Costo opportunità
+54|I-017.2|Ec1|studio27-I-017.2|Confrontare come dazi, contingenti e incentivi alle esportazioni redistribuiscono il benessere|I|17|Prezzi relativi
+55|I-017.3|Ec1|studio27-I-017.3|Spiegare le motivazioni di accordi commerciali e diversi gradi di integrazione|I|17|Barriere commerciali
+56|I-018.1|Ca1|studio-Ca1-1|Leggere il mercato valutario distinguendo variazioni nominali e reali dei cambi|I|18|Rapporti fra valute
+57|I-018.2|Ca1|aula-Ca1-4|Spiegare come regime valutario e cambio influenzino commercio e flussi finanziari|I|18|Prezzi delle importazioni
+58|I-018.3|Ca1|studio27-I-018.3|Individuare gli obiettivi pubblici dei vincoli ai trasferimenti di capitale|I|18|Flussi finanziari esteri
+59|I-019.1|Ca1|aula-Ca1-1|Derivare un cambio incrociato controllando unità e direzione della conversione|I|19|Inversione dei cambi
+60|I-019.2|Ca1|aula-Ca1-2|Ricostruire quotazioni a termine da tassi e punti interpretando premi e sconti|I|19|Parità coperta dei tassi
+61|I-020.1|Fi1|studio27-I-020.1|Confrontare forme d’impresa per responsabilità, controllo e accesso ai finanziamenti|I|20|Proprietà e debito
+62|I-020.2|Az1|az-1-01|Spiegare come un emittente societario separi patrimonio, proprietà e direzione|I|20|Capitale dei soci
+63|I-020.3|Az1|az-1-06|Confrontare le condizioni di finanziamento delle società quotate e private|I|20|Mercato azionario
+64|I-021.1|Az1|az-1-01|Ricostruire diritti e incentivi di finanziatori e soci in caso di crisi|I|21|Credito e partecipazioni
+65|I-021.2|Fi1|studio27-I-021.2|Confrontare gli interessi di chi finanzia, governa e lavora nell’impresa|I|21|Ruoli aziendali
+66|I-021.3|Fi2|aula-Fi2-5|Valutare fattori ambientali, sociali e di governo nelle decisioni d’investimento|I|21|Rischi operativi
+67|I-022.1|Fi1|aula-Fi1-6|Riconoscere conflitti quando chi decide opera per conto di altri|I|22|Delega e incentivi
+68|I-022.2|Fi1|aula-Fi1-6|Scegliere controlli societari che limitino abusi e interessi contrapposti|I|22|Organi societari
+69|I-022.3|Fi1|studio-Fi1-6|Collegare la qualità del governo societario a rischi, costi e benefici|I|22|Conflitto d’interessi
+70|I-023.1|Fi1|aula-Fi1-4|Ricostruire e confrontare il ciclo monetario di imprese con politiche diverse|I|23|Crediti, scorte e debiti
+71|I-023.2|Bi1|aula-Bi1-10|Giudicare la capacità di pagamento di imprese con scadenze differenti|I|23|Saldi di cassa
+72|I-023.3|Fi1|aula-Fi1-4|Scegliere come gestire circolante e liquidità bilanciando costi e continuità|I|23|Ciclo operativo
+73|I-024.1|Bi2|aula-Bi2-7|Classificare gli investimenti aziendali secondo obiettivo e impiego di risorse|I|24|Flussi di investimento
+74|I-024.2|Fi1|studio-Fi1-1|Confrontare progetti usando valore attuale netto, tasso interno e rendimento operativo|I|24|Flussi incrementali
+75|I-024.3|Fi1|aula-Fi1-1|Distinguere decisioni di investimento razionali ed errori nella selezione dei progetti|I|24|Costo opportunità
+76|I-024.4|Fi1|studio27-I-024.4|Individuare il valore della flessibilità nelle decisioni industriali future|I|24|Investimenti irreversibili
+77|I-025.1|Az2|aula-Az2-3-3|Stimare il costo complessivo del capitale mediante pesi di mercato|I|25|Rendimenti e imposte
+78|I-025.2|Az2|aula-Az2-3-3|Collegare rischio operativo, indebitamento e costo delle fonti di capitale|I|25|Leva finanziaria
+79|I-025.3|Fi1|studio27-I-025.3|Ricostruire le proposizioni di Modigliani e Miller sotto diverse ipotesi fiscali|I|25|Arbitraggio e leva
+80|I-025.4|Fi1|studio27-I-025.4|Distinguere struttura finanziaria ottima e obiettivo adottato dalla società|I|25|Costo del capitale
+81|I-026.1|Az1|az-2-01|Spiegare da dove provengono ricavi, margini e valore per il cliente|I|26|Ricavi e costi
+82|I-026.2|Az1|az-2-01|Distinguere modelli d’impresa con incassi ricorrenti, transazionali o misti|I|26|Fonti di ricavo
+83|I-027.1|Bi1|studio27-I-027.1|Organizzare un’analisi di bilancio dalla domanda iniziale alla revisione delle conclusioni|I|27|Prospetti contabili
+84|I-027.2|Bi1|aula-Bi1-10|Definire quali decisioni di credito e investimento richiedano un’analisi finanziaria|I|27|Bilancio aziendale
+85|I-027.3|Bi1|studio27-I-027.3|Integrare documenti regolamentari, note, relazione gestionale e giudizio di revisione|I|27|Informativa societaria
+86|I-027.4|Bi1|studio27-I-027.4|Valutare comparabilità e cambiamenti nel tempo fra sistemi contabili differenti|I|27|Principi di bilancio
+87|I-027.5|Bi2|aula-Bi2-5|Scegliere fonti integrative affidabili per controllare i dati dei bilanci periodici|I|27|Fonti documentali
+88|I-028.1|Bi1|aula-Bi1-1|Attribuire i ricavi alle prestazioni e interpretare gli effetti delle scelte contabili|I|28|Competenza economica
+89|I-028.2|Bi2|aula-Bi2-6|Valutare il trattamento dei costi immediati e di quelli capitalizzati|I|28|Ammortamenti e competenza
+90|I-028.3|Bi2|studio-Bi2-6|Rettificare i risultati per componenti straordinarie, dismissioni e cambiamenti contabili|I|28|Risultato operativo
+91|I-028.4|Az1|az-5-05|Stimare utile per azione base e diluito escludendo gli strumenti antidiluitivi|I|28|Utili e azioni
+92|I-028.5|Az1|az-2-02|Valutare i margini con conti economici percentualizzati e indici di redditività|I|28|Costi e fatturato
+93|I-029.1|Bi2|aula-Bi2-6|Interpretare rilevazione e note sulle risorse immateriali dell’impresa|I|29|Costo e ammortamento
+94|I-029.2|Bi1|studio27-I-029.2|Ricostruire contabilizzazione dell’avviamento e informazioni rilevanti nelle note|I|29|Prezzo di acquisizione
+95|I-029.3|Bi1|studio27-I-029.3|Distinguere classificazione, valutazione e informative sugli strumenti finanziari in bilancio|I|29|Attività finanziarie
+96|I-029.4|Bi1|studio-Bi1-8|Interpretare classificazione e informazioni integrative delle passività a lunga scadenza|I|29|Debito finanziario
+97|I-029.5|Bi1|studio27-I-029.5|Confrontare strutture patrimoniali riportando le voci al totale delle attività|I|29|Equazione patrimoniale
+98|I-030.1|Bi1|aula-Bi1-3|Seguire una stessa operazione nei tre prospetti di bilancio|I|30|Competenza e cassa
+99|I-030.2|Bi1|aula-Bi1-2|Preparare il rendiconto dei flussi con metodo diretto e indiretto|I|30|Variazioni patrimoniali
+100|I-030.3|Bi1|aula-Bi1-2|Ricostruire incassi e pagamenti partendo dalla riconciliazione indiretta dell’utile|I|30|Capitale circolante
+101|I-030.4|Bi1|studio27-I-030.4|Distinguere il trattamento dei flussi secondo principi internazionali e statunitensi|I|30|Categorie del rendiconto
+102|I-031.1|Bi1|studio-Bi1-10|Leggere rendiconti tradizionali e riclassificati in percentuale delle grandezze finanziarie|I|31|Flussi di cassa
+103|I-031.2|Az2|mercati-Az2-6|Passare dalla cassa operativa ai flussi liberi e agli indici di copertura|I|31|Flussi e investimenti
+104|I-032.1|Bi1|studio-Bi1-5|Valutare scorte a rischio di svalutazione e conseguenze sugli indicatori|I|32|Costo delle scorte
+105|I-032.2|Bi1|aula-Bi1-5|Quantificare l’effetto dei prezzi variabili sui diversi criteri di valorizzazione delle scorte|I|32|Costo del venduto
+106|I-032.3|Bi1|studio27-I-032.3|Esaminare informative di magazzino e individuare segnali di scorte problematiche|I|32|Giacenze e rotazione
+107|I-033.1|Bi2|aula-Bi2-6|Confrontare beni immateriali comprati, sviluppati internamente o acquisiti con altre imprese|I|33|Capitalizzazione dei costi
+108|I-033.2|Bi1|aula-Bi1-6|Rettificare bilanci e indici dopo perdite di valore o dismissioni di beni|I|33|Valore contabile netto
+109|I-033.3|Bi1|studio27-I-033.3|Esaminare le note sulle immobilizzazioni materiali e immateriali di un’impresa|I|33|Ammortamenti e investimenti
+110|I-034.1|Bi1|aula-Bi1-8|Ricostruire le differenti conseguenze contabili del leasing per le due parti|I|34|Debito e attualizzazione
+111|I-034.2|Bi2|aula-Bi2-2|Confrontare i trattamenti contabili di piani pensionistici e compensi azionari|I|34|Obblighi verso dipendenti
+112|I-034.3|Bi1|studio27-I-034.3|Leggere note e prospetti relativi a debiti durevoli e pagamenti azionari|I|34|Passività a lungo termine
+113|I-035.1|Bi1|aula-Bi1-7|Riconciliare risultato contabile, imponibile e imposte distinguendo differenze temporanee e permanenti|I|35|Imposta corrente
+114|I-035.2|Bi1|aula-Bi1-7|Spiegare origine e trattamento analitico delle attività e passività fiscali differite|I|35|Base fiscale
+115|I-035.3|Bi1|studio27-I-035.3|Confrontare aliquota legale, carico fiscale di bilancio e imposte pagate|I|35|Utile ante imposte
+116|I-035.4|Bi1|studio27-I-035.4|Interpretare note su imposte differite e cause degli scarti di aliquota|I|35|Imposte sul reddito
+117|I-036.1|Bi2|aula-Bi2-5|Separare attendibilità dell’informativa e persistenza dei risultati economici e finanziari|I|36|Cassa e competenza
+118|I-036.2|Bi1|studio27-I-036.2|Collocare l’informativa finanziaria lungo una scala di qualità e attendibilità|I|36|Principi contabili
+119|I-036.3|Bi1|studio27-I-036.3|Distinguere politiche contabili prudenti da criteri che anticipano risultati favorevoli|I|36|Stime contabili
+120|I-036.4|Bi1|studio27-I-036.4|Riconoscere incentivi e circostanze che favoriscono abusi nella comunicazione finanziaria|I|36|Conflitti e remunerazioni
+121|I-036.5|Bi1|studio27-I-036.5|Analizzare limiti e incentivi di chi sorveglia l’attendibilità del bilancio|I|36|Governo societario
+122|I-036.6|Bi1|studio27-I-036.6|Riconoscere come misure alternative e presentazione orientino la lettura dei risultati|I|36|Utile operativo
+123|I-036.7|Bi2|aula-Bi2-6|Individuare scelte e stime che spostano utili, cassa e valori patrimoniali|I|36|Competenza e valutazione
+124|I-036.8|Bi2|aula-Bi2-5|Verificare anomalie nei conti mediante riscontri indipendenti e confronti temporali|I|36|Crediti e fatturato
+125|I-037.1|Bi1|aula-Bi1-9|Scegliere tecniche di analisi del bilancio chiarendo impieghi e limiti|I|37|Prospetti contabili
+126|I-037.2|Bi1|studio-Bi1-4|Misurare efficienza, liquidità, solidità patrimoniale e redditività attraverso indici coerenti|I|37|Saldi e flussi
+127|I-037.3|Bi1|aula-Bi1-4|Spiegare i legami fra indici per valutare la solidità dell’impresa|I|37|Indici di bilancio
+128|I-037.4|Az1|az-4-03|Attribuire le variazioni del rendimento dei soci alle componenti DuPont|I|37|Margine e leva
+129|I-037.5|Bi2|aula-Bi2-4|Scegliere indicatori adatti alle caratteristiche operative del singolo settore|I|37|Rischio di credito
+130|I-037.6|Az1|az-2-05|Proiettare gli utili usando margini e altri rapporti economici plausibili|I|37|Ricavi e costi
+131|I-038.1|Az2|mercati-Az2-4|Costruire prospetti previsionali coerenti a partire dalle vendite attese|I|38|Prospetti collegati
+132|I-038.2|Bi2|studio27-I-038.2|Correggere le distorsioni cognitive nelle previsioni degli analisti|I|38|Errori di giudizio
+133|I-038.3|Az1|az-3-03|Tradurre le pressioni concorrenziali individuate da Porter in prezzi e costi|I|38|Potere contrattuale
+134|I-038.4|Bi2|studio27-I-038.4|Prevedere fatturato e costi settoriali e aziendali isolando le variazioni dei prezzi|I|38|Prezzi e volumi
+135|I-038.5|Az2|studio-Az2-5|Motivare la durata della previsione analitica e il passaggio alla fase stabile|I|38|Valore terminale
+136|I-039.1|Az1|az-1-03|Distinguere categorie di azioni dai diritti che attribuiscono ai soci|I|39|Capitale proprio
+137|I-039.2|Az1|az-1-06|Confrontare liquidità, trasparenza e formazione del prezzo delle partecipazioni private e quotate|I|39|Mercato secondario
+138|I-040.1|Az1|az-1-03|Confrontare voto e partecipazione economica fra classi azionarie e ordinamenti|I|40|Diritti del socio
+139|I-040.2|Az1|az-7-06|Ricostruire il percorso del voto e le responsabilità degli intermediari coinvolti|I|40|Assemblea dei soci
+140|I-041.1|Az1|az-1-05|Seguire denaro e titoli fra emissione e successivi scambi azionari|I|41|Azioni di nuova emissione
+141|I-041.2|Az1|studio27-I-041.2|Distinguere scambi azionari in borsa, fuori mercato e bilaterali|I|41|Ordine di negoziazione
+142|I-041.3|Az1|az-5-04|Valutare la liquidità tramite flottante, volumi giornalieri e costi di scambio|I|41|Azioni in circolazione
+143|I-041.4|Az1|az-8-02|Classificare gli indici azionari per universo, ponderazione e distribuzioni incluse|I|41|Titoli e pesi
+144|I-042.1|Az1|az-7-04|Spiegare effetti e impieghi di distribuzioni, riacquisti, frazionamenti e raggruppamenti|I|42|Numero di azioni
+145|I-042.2|Az1|az-6-08|Associare le date del dividendo al diritto di incassarlo|I|42|Regolamento degli scambi
+146|I-042.3|Az1|az-1-08|Separare la variazione della quotazione dal rendimento azionario comprensivo dei dividendi|I|42|Prezzo di acquisto
+147|I-043.1|Az1|az-5-01|Confrontare quotazione osservata e valore stimato di una partecipazione|I|43|Prezzo dell’azione
+148|I-043.2|Az1|az-5-11|Distinguere patrimonio contabile, valore di mercato dei soci e valore operativo|I|43|Bilancio e debito
+149|I-043.3|Az1|az-5-03|Scegliere fra metodi patrimoniali, relativi e finanziari spiegandone i limiti|I|43|Flussi attesi
+150|I-044.1|Az2|mercati-Az2-6|Abbinare flussi, remunerazione richiesta e dati contabili ai modelli di valutazione azionaria|I|44|Valore attuale
+151|I-044.2|Az1|az-5-16|Attualizzare flussi con crescita costante o a fasi per stimare un’azione|I|44|Crescita composta
+152|I-044.3|Az2|studio-Az2-2|Individuare ipotesi di crescita insostenibili nei modelli a una o più fasi|I|44|Rendimento richiesto
+153|I-044.4|Az1|az-5-16|Valutare una privilegiata perpetua e discutere le clausole che ne modificano il valore|I|44|Rendita perpetua
+154|I-045.1|Az1|az-5-10|Valutare azioni tramite multipli comparabili e fondamentali attesi|I|45|Prezzo su utili
+155|I-045.2|Az1|az-5-12|Calcolare multipli azionari e d’impresa abbinandoli a grandezze coerenti|I|45|Capitalizzazione e debito
+156|I-045.3|Az1|az-5-18|Selezionare imprese comparabili per settore e determinanti economiche del rendimento|I|45|Modello d’impresa
+157|I-045.4|Az1|az-5-06|Confrontare multipli storici, correnti e prospettici nella stima di un titolo|I|45|Utile per azione
+158|I-046.1|Az2|mercati-Az2-4|Collegare previsioni contabili e stima azionaria spiegando la struttura del modello|I|46|Prospetti societari
+159|I-046.2|Az1|az-5-03|Valutare l’adeguatezza del modello alle caratteristiche economiche della società|I|46|Metodi di valutazione
+160|I-046.3|Az2|studio-Az2-12|Ricavare un prezzo azionario dalle proiezioni di bilancio e interpretarlo|I|46|Valore delle attività
+161|I-047.1|Az1|az-3-03|Organizzare l’analisi di settore e individuare le pressioni concorrenziali|I|47|Struttura del mercato
+162|I-047.2|Az1|az-3-01|Raggruppare aziende per settore o caratteristiche economiche e confrontare le classificazioni|I|47|Attività aziendali
+163|I-047.3|Az1|az-3-02|Stimare dimensioni, dinamica, margini e spostamenti di quote nel settore|I|47|Vendite aggregate
+164|I-047.4|Az1|az-3-03|Integrare le cinque forze competitive con i fattori esterni del modello PESTLE|I|47|Barriere all’ingresso
+165|I-048.1|Az1|az-4-02|Spiegare come un’impresa difenda la sua posizione contro i concorrenti|I|48|Margine operativo
+166|I-048.2|Az1|az-2-01|Valutare fonti di crescita, redditività operativa e capacità di imporre prezzi|I|48|Prezzi e quantità
+167|I-048.3|Fi1|aula-Fi1-1|Giudicare insieme fabbisogno operativo, investimenti fissi e struttura dei finanziamenti|I|48|Flussi di cassa
+168|I-049.1|Az2|studio27-I-049.1|Organizzare una relazione societaria completa di ipotesi, rischi e valutazione|I|49|Ricerca azionaria
+169|I-049.2|Az2|studio27-I-049.2|Distinguere obiettivi e conclusioni della ricerca per intermediari e gestori|I|49|Ruoli degli analisti
+170|I-049.3|Az2|studio27-I-049.3|Spiegare valutazioni divergenti ricostruendo ipotesi commerciali, operative, finanziarie e d’investimento|I|49|Flussi prospettici
+171|I-050.1|Az2|studio-Az2-3|Stimare il rendimento dei soci collegando regressione di mercato e CAPM|I|50|Premio di mercato
+172|I-050.2|Mi1|aula-Mi1-4|Spiegare come i fattori remunerati entrano nei prezzi senza arbitraggio|I|50|Esposizione ai fattori
+173|I-051.1|Ob1|studio-Ob1-1|Leggere le condizioni economiche di un titolo di debito|I|51|Prestito e scadenza
+174|I-051.2|Ob1|studio27-I-051.2|Distinguere impegni e divieti nel contratto obbligazionario|I|51|Diritti dei creditori
+175|I-052.1|Ob1|studio-Ob1-7|Confrontare calendari di rimborso e diritti che modificano i pagamenti|I|52|Cedola e capitale
+176|I-052.2|Ob1|studio27-I-052.2|Valutare gli effetti fiscali e normativi sull’accesso al mercato obbligazionario|I|52|Residenza e imposte
+177|I-053.1|Ob1|studio27-I-053.1|Associare operatori e prenditori di fondi ai segmenti obbligazionari|I|53|Rischio di credito
+178|I-053.2|Ob1|studio27-I-053.2|Distinguere universi e criteri degli indici obbligazionari|I|53|Pesi di indice
+179|I-053.3|Ob1|mercati-Ob1-8|Confrontare emissione e successivi scambi per obbligazioni e azioni|I|53|Intermediari finanziari
+180|I-054.1|Ob1|studio27-I-054.1|Confrontare come banche e imprese finanziano esigenze temporanee|I|54|Scadenza dei prestiti
+181|I-054.2|Ob1|studio-Ob1-8|Ricostruire garanzie, fabbisogno e rischi di un pronti contro termine|I|54|Garanzia reale
+182|I-054.3|Ob1|studio27-I-054.3|Distinguere finanziamento obbligazionario di imprese solide e speculative|I|54|Classi di rating
+183|I-055.1|Ob1|studio27-I-055.1|Confrontare le modalità di raccolta dei diversi enti pubblici|I|55|Debito pubblico
+184|I-055.2|Ob1|studio27-I-055.2|Confrontare collocamento e scambio del debito pubblico e privato|I|55|Mercato primario
+185|I-056.1|Ob1|studio-Ob1-2|Valutare il titolo dal rendimento anche tra due stacchi|I|56|Valore attuale
+186|I-056.2|Ob1|studio-Ob1-4|Collegare prezzo obbligazionario, cedola, vita residua e rendimento|I|56|Flussi scontati
+187|I-056.3|Ob1|studio27-I-056.3|Stimare il prezzo di obbligazioni poco scambiate mediante una matrice|I|56|Rendimenti confrontabili
+188|I-057.1|Nu1|pratica-effettivo|Rendere confrontabili rendimenti obbligazionari con diverse frequenze di capitalizzazione|I|57|Interesse composto
+189|I-057.2|Ob1|mercati-Ob1-10|Confrontare misure di rendimento e differenziali dei bond a tasso fisso|I|57|Rendimento a scadenza
+190|I-058.1|Ob1|studio27-I-058.1|Misurare il margine richiesto su un prestito a tasso variabile|I|58|Indice di riferimento
+191|I-058.2|Ob1|studio27-I-058.2|Convertire e interpretare i rendimenti degli strumenti monetari|I|58|Convenzioni di calendario
+192|I-059.1|Ob2|studio-Ob2-1|Usare la struttura dei tassi a pronti per prezzare cedole e rimborso|I|59|Fattori di sconto
+193|I-059.2|Ob1|studio-Ob1-6|Passare tra curve a pronti, implicite e alla pari per valutare titoli|I|59|Capitalizzazione composta
+194|I-059.3|Ob1|studio27-I-059.3|Spiegare perché le diverse curve dei tassi divergono|I|59|Scadenze e cedole
+195|I-060.1|Ob3|studio-Ob3-1|Attribuire il rendimento di un’obbligazione a cedole, reinvestimento e prezzo|I|60|Capitale reinvestito
+196|I-060.2|Ob3|mercati-Ob3-2|Collegare durata finanziaria e orizzonte al rendimento di detenzione|I|60|Rischio di reinvestimento
+197|I-060.3|Ob3|mercati-Ob3-2|Determinare il tempo medio finanziario ponderando i pagamenti attualizzati|I|60|Valore attuale
+198|I-061.1|Ob1|mercati-Ob1-4|Tradurre la sensibilità del prezzo in duration monetaria e valore per punto base|I|61|Prezzo di mercato
+199|I-061.2|Ob1|studio27-I-061.2|Isolare il contributo di scadenza, cedola e rendimento alla sensibilità|I|61|Duration modificata
+200|I-062.1|Ob1|studio27-I-062.1|Stimare la curvatura prezzo-rendimento e interpretarne la correzione|I|62|Approssimazione lineare
+201|I-062.2|Ob1|studio27-I-062.2|Stimare la variazione percentuale di prezzo includendo la convessità|I|62|Variazione dei tassi
+202|I-062.3|Ob3|studio-Ob3-3|Aggregare duration e convessità di portafoglio identificando le ipotesi fragili|I|62|Pesi di mercato
+203|I-063.1|Ob2|mercati-Ob2-3|Motivare misure effettive di rischio per obbligazioni con opzioni interne|I|63|Rimborso anticipato
+204|I-063.2|Ob2|studio27-I-063.2|Prevedere l’effetto di uno shock con duration e convessità effettive|I|63|Rivalutazione per scenari
+205|I-063.3|Ob3|mercati-Ob3-3|Misurare la sensibilità a spostamenti di singoli nodi della curva|I|63|Tassi per scadenza
+206|I-063.4|Ob2|studio27-I-063.4|Confrontare duration stimata dai dati e duration ricavata dal modello|I|63|Regressione dei prezzi
+207|I-064.1|Ob1|studio-Ob1-5|Separare frequenza di insolvenza, perdita condizionata ed esposizione|I|64|Probabilità condizionata
+208|I-064.2|Ba2|basi-15-3|Valutare utilità e limiti del giudizio di affidabilità creditizia|I|64|Rischio di perdita
+209|I-064.3|Ob1|studio27-I-064.3|Distinguere pressioni economiche, di liquidità e aziendali sui premi creditizi|I|64|Rendimento differenziale
+210|I-065.1|Ob1|studio27-I-065.1|Valutare capacità e volontà di rimborso di governi ed enti territoriali|I|65|Entrate e spese pubbliche
+211|I-066.1|Fi2|aula-Fi2-1|Combinare qualità del business e dati finanziari nel giudizio creditizio|I|66|Rischio operativo
+212|I-066.2|Ob1|mercati-Ob1-5|Calcolare indici di capacità di servizio del debito aziendale|I|66|Utile operativo
+213|I-066.3|Al1|mercati-Al1-4|Ordinare le pretese dei creditori e spiegarne l’impatto sul merito creditizio|I|66|Priorità dei pagamenti
+214|I-067.1|Ob1|studio27-I-067.1|Spiegare perché la cartolarizzazione può favorire emittenti, investitori ed economia|I|67|Finanziamento dei crediti
+215|I-067.2|Ob1|studio27-I-067.2|Descrivere come i crediti diventano titoli e chi interviene|I|67|Flussi dei prestiti
+216|I-068.1|Ob1|studio27-I-068.1|Confrontare obbligazioni garantite e titoli derivati dalla cessione dei crediti|I|68|Garanzie e insolvenza
+217|I-068.2|Ob1|studio-Ob1-9|Valutare le protezioni che assorbono le perdite nelle cartolarizzazioni|I|68|Ordine delle perdite
+218|I-068.3|Ob1|studio27-I-068.3|Confrontare flussi e rischi delle cartolarizzazioni prive di garanzia ipotecaria|I|68|Ammortamento dei prestiti
+219|I-068.4|Ob1|studio27-I-068.4|Ricostruire distribuzione dei flussi e perdite nelle obbligazioni su portafogli creditizi|I|68|Tranche subordinate
+220|I-069.1|Ob1|studio27-I-069.1|Analizzare come il rimborso anticipato sposta i tempi fra tranche|I|69|Vita media del capitale
+221|I-069.2|Ob1|studio27-I-069.2|Riconoscere le clausole dei mutui residenziali destinati a cartolarizzazione|I|69|Rate e garanzie
+222|I-069.3|Ob1|studio27-I-069.3|Confrontare trasferimento diretto dei flussi ipotecari e strutture a tranche|I|69|Flussi di mutuo
+223|I-069.4|Ob1|studio27-I-069.4|Individuare rischi peculiari dei titoli garantiti da immobili commerciali|I|69|Reddito operativo immobiliare
+224|I-070.1|De1|studio-De1-1|Individuare il sottostante e gli elementi contrattuali che generano pagamenti derivati|I|70|Prezzo di consegna
+225|I-070.2|De1|studio27-I-070.2|Confrontare negoziazione bilaterale e mercati organizzati dei derivati|I|70|Rischio di controparte
+226|I-071.1|De1|studio27-I-071.1|Confrontare impegni e diritti nei principali contratti derivati finanziari|I|71|Pagamenti futuri
+227|I-071.2|De1|studio-De1-3|Ricostruire risultati di compratori e venditori di call e put|I|71|Premio e strike
+228|I-071.3|De3|mercati-De3-1|Separare gli obblighi a termine dai pagamenti subordinati a eventi|I|71|Diritti contrattuali
+229|I-072.1|De1|studio-De1-8|Pesare vantaggi e rischi operativi dei derivati|I|72|Rischio del sottostante
+230|I-072.2|De1|mercati-De1-9|Confrontare le coperture usate dalle imprese con quelle degli investitori|I|72|Esposizione netta
+231|I-073.1|De1|studio-De1-5|Ricavare prezzi coerenti con repliche e assenza di arbitraggio|I|73|Prezzi a pronti
+232|I-073.2|Al2|studio-Al2-4|Distinguere costo di mantenimento e aspettative sul prezzo futuro|I|73|Trasporto e finanziamento
+233|I-074.1|De2|studio-De2-6|Distinguere valore e prezzo di consegna durante la vita del forward|I|74|Attualizzazione dei flussi
+234|I-074.2|Ob1|studio-Ob1-6|Derivare tassi impliciti e applicarli agli accordi futuri sui tassi|I|74|Fattori di sconto
+235|I-075.1|De1|studio-De1-2|Confrontare valore e quotazione di future e contratti a termine|I|75|Margini giornalieri
+236|I-075.2|De1|studio27-I-075.2|Spiegare gli scarti di prezzo fra future e forward|I|75|Reinvestimento dei margini
+237|I-076.1|De1|studio27-I-076.1|Confrontare i flussi di uno swap con una sequenza di contratti forward|I|76|Scadenze dei pagamenti
+238|I-076.2|De2|mercati-De2-7|Distinguere il tasso equo dello swap dal suo valore corrente|I|76|Valore attuale
+239|I-077.1|De2|studio-De2-1|Separare valore di esercizio, convenienza immediata e valore del tempo|I|77|Prezzo di esercizio
+240|I-077.2|De1|mercati-De1-6|Confrontare le repliche prive di arbitraggio di impegni e diritti condizionati|I|77|Portafoglio replicante
+241|I-077.3|De2|mercati-De2-4|Prevedere l’effetto delle principali variabili sui prezzi delle opzioni|I|77|Volatilità e scadenza
+242|I-078.1|De1|studio-De1-6|Verificare l’equivalenza fra call e put europee tramite portafogli alternativi|I|78|Valore attuale dello strike
+243|I-078.2|De3|mercati-De3-1|Usare la parità fra opzioni europee e posizione a termine|I|78|Parità put-call
+244|I-079.1|De2|mercati-De2-1|Valutare un derivato su un albero a due esiti|I|79|Attualizzazione di scenari
+245|I-079.2|Ob2|studio-Ob2-2|Illustrare il senso dei pesi di valutazione neutrali al rischio|I|79|Probabilità e sconto
+246|I-080.1|Al1|studio27-I-080.1|Ordinare gli investimenti alternativi per caratteristiche economiche e categorie|I|80|Classi di attività
+247|I-080.2|Al1|studio27-I-080.2|Confrontare investimenti diretti, coinvestimenti e partecipazione attraverso fondi alternativi|I|80|Intermediazione finanziaria
+248|I-080.3|Al1|mercati-Al1-7|Interpretare diritti dei partecipanti e remunerazione dei gestori alternativi|I|80|Contratto di gestione
+249|I-081.1|Al1|mercati-Al1-8|Scegliere indicatori adeguati per confrontare la performance di attività illiquide|I|81|Capitalizzazione composta
+250|I-081.2|Al1|mercati-Al1-7|Passare dal rendimento lordo di un fondo alternativo a quello netto|I|81|Soglia di incentivo
+251|I-082.1|Al2|studio-Al2-6|Spiegare la struttura economica degli investimenti in capitale privato|I|82|Diritti dei soci
+252|I-082.2|Al1|mercati-Al1-4|Confrontare i profili di credito delle forme di debito privato|I|82|Rango del debito
+253|I-082.3|Al1|studio27-I-082.3|Valutare il contributo del capitale privato alla diversificazione|I|82|Correlazione e illiquidità
+254|I-083.1|Al1|studio-Al1-1|Individuare i caratteri economici dei beni immobili|I|83|Proprietà e locazione
+255|I-083.2|Al1|mercati-Al1-1|Interpretare rischio e rendimento dell’investimento immobiliare|I|83|Reddito operativo
+256|I-083.3|Al1|studio-Al1-3|Riconoscere i tratti distintivi delle attività infrastrutturali|I|83|Concessioni e tariffe
+257|I-083.4|Al1|mercati-Al1-3|Valutare rischi, ricavi e sostenibilità finanziaria di un’infrastruttura|I|83|Flusso di progetto
+258|I-084.1|Al1|studio27-I-084.1|Confrontare terreni non sviluppati, foreste e superfici agricole come investimenti|I|84|Rendimento reale
+259|I-084.2|Al1|studio-Al1-2|Collegare le caratteristiche delle materie prime al rendimento degli strumenti negoziati|I|84|Prezzi spot e future
+260|I-084.3|Al1|mercati-Al1-2|Attribuire rischi, rendimento e diversificazione delle risorse naturali|I|84|Ciclo economico
+261|I-085.1|Al1|mercati-Al1-5|Distinguere strategie dei fondi speculativi e investimenti tradizionali|I|85|Vendita allo scoperto
+262|I-085.2|Al1|studio27-I-085.2|Confrontare i veicoli disponibili per accedere ai fondi speculativi|I|85|Gestione collettiva
+263|I-085.3|Al2|mercati-Al2-5|Individuare le fonti di diversificazione e perdita nelle strategie speculative|I|85|Esposizione lorda e netta
+264|I-086.1|Al1|studio27-I-086.1|Spiegare come un registro distribuito supporta transazioni finanziarie|I|86|Contabilità delle transazioni
+265|I-086.2|Al1|studio-Al1-6|Confrontare diritti e fonti di valore delle attività digitali e tradizionali|I|86|Rischio di rimborso
+266|I-086.3|Al1|studio27-I-086.3|Distinguere accesso diretto e intermediato alle attività digitali|I|86|Custodia dei titoli
+267|I-086.4|Al1|mercati-Al1-6|Valutare i rischi e il contributo di portafoglio delle attività digitali|I|86|Liquidità di mercato
+268|I-087.1|Po1|studio27-I-087.1|Confrontare le caratteristiche delle classi di investimento nella costruzione del portafoglio|I|87|Rischio e rendimento
+269|I-087.2|Nu1|pratica-atteso|Collegare l’avversione al rischio alla scelta fra combinazioni alternative|I|87|Valore atteso
+270|I-087.3|Po1|aula-Po1-2|Scegliere sulla retta di allocazione in base all’utilità personale|I|87|Rendimento e volatilità
+271|I-087.4|Po1|studio27-I-087.4|Stimare media, varianza e dipendenza dai rendimenti osservati|I|87|Statistiche campionarie
+272|I-087.5|Po1|aula-Po1-1|Ricavare la volatilità di portafoglio da pesi e correlazioni|I|87|Varianza e covarianza
+273|I-087.6|Nu1|pratica-coppia|Mostrare come correlazioni imperfette riducono la volatilità aggregata|I|87|Rischio individuale
+274|I-087.7|Po1|aula-Po1-2|Distinguere minimo rischio globale e tratto efficiente della frontiera|I|87|Varianza di portafoglio
+275|I-088.1|Po1|aula-Po1-2|Valutare combinazioni di un’attività sicura e un portafoglio rischioso|I|88|Rendimento in eccesso
+276|I-088.2|Po1|studio27-I-088.2|Distinguere retta di allocazione e retta del mercato dei capitali|I|88|Portafoglio di mercato
+277|I-088.3|Po1|aula-Po1-3|Separare rischio comune e diversificabile e spiegare quale sia remunerato|I|88|Diversificazione delle esposizioni
+278|I-088.4|Mi1|aula-Mi1-4|Spiegare come i modelli fattoriali generano rendimenti osservabili|I|88|Retta di regressione
+279|I-088.5|Az2|aula-Az2-3-1|Calcolare e interpretare l’esposizione di un titolo al mercato|I|88|Covarianza e varianza
+280|I-088.6|Az2|studio-Az2-3|Ricostruire ipotesi e relazione rischio-rendimento prevista dal CAPM|I|88|Beta di mercato
+281|I-088.7|Po1|studio-Po1-3|Stimare il rendimento atteso coerente con il beta dell’attività|I|88|Premio di mercato
+282|I-088.8|Po1|studio27-I-088.8|Usare la retta dei titoli per valutare rendimenti anomali|I|88|Rendimento richiesto
+283|I-088.9|Mi1|studio-Mi1-2|Scegliere e calcolare indicatori di rendimento corretto per il rischio|I|88|Premio e volatilità
+284|I-089.1|Mi2|aula-Mi2-4|Motivare la scelta dei titoli considerando il portafoglio nel suo insieme|I|89|Correlazione dei rendimenti
+285|I-089.2|Po1|studio27-I-089.2|Ordinare le decisioni dalla definizione del mandato alla revisione del portafoglio|I|89|Obiettivi di investimento
+286|I-089.3|Po2|aula-Po2-6|Collegare tipologie di investitori alle rispettive esigenze patrimoniali|I|89|Orizzonte di investimento
+287|I-089.4|Sa1|aula-Sa1-8|Confrontare chi sostiene il rischio nei diversi piani pensionistici|I|89|Contributi e prestazioni
+288|I-089.5|Fo2|studio-Fo2-5|Descrivere ruoli e modelli di servizio nella gestione del risparmio|I|89|Intermediazione finanziaria
+289|I-089.6|Ba2|basi-2-4|Spiegare come un fondo comune differisce dagli altri veicoli collettivi|I|89|Valore della quota
+290|I-090.1|Sa1|aula-Sa1-11|Giustificare la necessità di un mandato scritto di investimento|I|90|Delega e responsabilità
+291|I-090.2|Sa1|aula-Sa1-11|Identificare le sezioni operative di una politica di investimento|I|90|Obiettivi del cliente
+292|I-090.3|Po1|aula-Po1-4|Tradurre esigenze del cliente in obiettivi di ritorno e rischio|I|90|Patrimonio e scadenze
+293|I-090.4|Po1|aula-Po1-4|Distinguere risorse finanziarie e disponibilità emotiva ad assumere rischio|I|90|Capacità di perdita
+294|I-090.5|Sa1|aula-Sa1-1|Adattare le attività in portafoglio ai vincoli specifici del cliente|I|90|Vincoli di mandato
+295|I-090.6|Po1|studio27-I-090.6|Specificare le classi di attività prima di assegnare i pesi|I|90|Diversificazione delle esposizioni
+296|I-090.7|Po1|studio-Po1-7|Tradurre le indicazioni del mandato in allocazione e costruzione di portafoglio|I|90|Mandato scritto
+297|I-090.8|Po1|studio27-I-090.8|Inserire criteri ambientali, sociali e di governance nella pianificazione patrimoniale|I|90|Obiettivi non finanziari
+298|I-091.1|Sa1|aula-Sa1-7|Distinguere distorsioni del ragionamento e reazioni emotive nelle decisioni|I|91|Preferenze individuali
+299|I-091.2|Az1|az-10-04|Riconoscere i principali pregiudizi comportamentali negli ordini di investimento|I|91|Decisioni incerte
+300|I-091.3|Ba2|basi-10-2|Collegare decisioni distorte degli investitori ad anomalie collettive di mercato|I|91|Valore fondamentale
+301|I-092.1|Mi2|studio27-I-092.1|Definire lo scopo della gestione dei rischi|I|92|Incertezza e perdita
+302|I-092.2|Mi2|aula-Mi2-1|Individuare processi e strumenti di un sistema di gestione dei rischi|I|92|Misure di rischio
+303|I-092.3|Mi2|aula-Mi2-1|Attribuire responsabilità e controlli nella supervisione del rischio|I|92|Delega e indipendenza
+304|I-092.4|Po1|aula-Po1-4|Tradurre la tolleranza alle perdite in decisioni di gestione del rischio|I|92|Soglia di perdita
+305|I-092.5|Mi2|aula-Mi2-1|Assegnare capacità di rischio alle attività rispettando il limite complessivo|I|92|Perdita consolidata
+306|I-092.6|Mi2|studio27-I-092.6|Collegare rischi finanziari e operativi in uno stesso scenario|I|92|Fabbisogno di liquidità
+307|I-092.7|Mi2|aula-Mi2-6|Scegliere misure e interventi per controllare le esposizioni al rischio|I|92|Scenario di perdita
+308|I-093.1|Et1|aula-Et1-1-1|Spiegare come i valori etici orientano una decisione professionale|I|93|Interessi dei soggetti
+309|I-093.2|Et1|aula-Et1-1-1|Collegare il codice etico all’identità e alle responsabilità professionali|I|93|Valori condivisi
+310|I-093.3|Et1|studio27-I-093.3|Spiegare come una professione costruisce fiducia con competenza e responsabilità|I|93|Asimmetria informativa
+311|I-093.4|Et1|aula-Et1-1-1|Motivare standard etici elevati nella gestione del denaro altrui|I|93|Asimmetria informativa
+312|I-093.5|Et1|aula-Et1-1-2|Riconoscere comportamenti professionali appropriati nella gestione degli investimenti|I|93|Indipendenza di giudizio
+313|I-093.6|Et1|aula-Et1-4-2|Individuare pressioni e incentivi che ostacolano la condotta etica|I|93|Conflitto di interessi
+314|I-093.7|Et1|aula-Et1-1-1|Distinguere obblighi giuridici e condotte richieste dagli standard etici|I|93|Fonti degli obblighi
+315|I-093.8|Et1|aula-Et1-8-2|Organizzare fatti, alternative e conseguenze in una decisione etica|I|93|Parti interessate
+316|I-094.1|Et1|studio27-I-094.1|Ricostruire il procedimento disciplinare professionale del CFA Institute|I|94|Responsabilità professionale
+317|I-094.2|Et1|studio27-I-094.2|Identificare i sei principi etici e le sette famiglie di standard|I|94|Codice e standard
+318|I-094.3|Et1|studio27-I-094.3|Collegare i doveri professionali a ogni articolazione degli standard|I|94|Principi di condotta
+319|I-095.1|Et1|aula-Et1-1-2|Applicare i requisiti di professionalità a pressioni sull’indipendenza di giudizio|I|95|Indipendenza e competenza
+320|I-095.2|Et1|aula-Et1-1-2|Predisporre tutele per prevenire violazioni degli obblighi di professionalità|I|95|Pressioni commerciali
+321|I-095.3|Et1|aula-Et1-1-1|Classificare le condotte coerenti o incompatibili con i doveri professionali|I|95|Standard di professionalità
+322|I-096.1|Et1|aula-Et1-2-1|Applicare il dovere di integrità nel trattamento delle informazioni di mercato|I|96|Informazioni rilevanti
+323|I-096.2|Et1|aula-Et1-8-2|Progettare controlli per prevenire abusi e manipolazioni dei mercati|I|96|Barriere informative
+324|I-096.3|Et1|aula-Et1-2-2|Distinguere scambi legittimi e comportamenti lesivi dell’integrità dei prezzi|I|96|Prezzo e volumi
+325|I-097.1|Et1|aula-Et1-3-1|Applicare gli obblighi verso il cliente nella scelta degli investimenti|I|97|Mandato del cliente
+326|I-097.2|Et1|aula-Et1-3-2|Raccomandare procedure che tutelino gli interessi e l’equità fra clienti|I|97|Ripartizione degli ordini
+327|I-097.3|Et1|aula-Et1-3-2|Riconoscere decisioni conformi o lesive dei diritti dei clienti|I|97|Trattamento equo
+328|I-098.1|Et1|aula-Et1-4-1|Applicare gli obblighi verso il datore durante una transizione lavorativa|I|98|Proprietà dei dati
+329|I-098.2|Et1|aula-Et1-8-1|Stabilire procedure per prevenire inadempimenti dei doveri verso il datore|I|98|Responsabilità di supervisione
+330|I-098.3|Et1|aula-Et1-4-2|Riconoscere quando un compenso esterno viola gli obblighi verso il datore|I|98|Accordi retributivi
+331|I-099.1|Et1|aula-Et1-5-1|Applicare i requisiti di diligenza nella formazione di una raccomandazione|I|99|Fonti indipendenti
+332|I-099.2|Et1|aula-Et1-5-1|Predisporre procedure che garantiscano raccomandazioni documentate e comprensibili|I|99|Raccolta delle evidenze
+333|I-099.3|Et1|aula-Et1-5-2|Distinguere comunicazione corretta e rappresentazione ingannevole delle analisi|I|99|Fatti e previsioni
+334|I-100.1|Et1|aula-Et1-6-1|Applicare gli standard sui conflitti nelle relazioni commerciali con intermediari|I|100|Incentivi indiretti
+335|I-100.2|Et1|aula-Et1-6-1|Definire procedure per prevenire e rendere trasparenti i conflitti|I|100|Benefici da segnalazioni
+336|I-100.3|Et1|aula-Et1-6-1|Classificare comportamenti conformi e violazioni nella gestione dei conflitti|I|100|Interessi personali
+337|I-101.1|Et1|aula-Et1-6-2|Applicare i doveri di membri e candidati in situazioni controverse|I|101|Qualifiche professionali
+338|I-101.2|Et1|aula-Et1-6-2|Progettare controlli contro l’uso improprio di titolo e informazioni d’esame|I|101|Regole della qualifica
+339|I-102.1|Et1|aula-Et1-8-2|Valutare politiche aziendali e comportamenti rispetto a più standard concorrenti|I|102|Obblighi professionali
+340|I-102.2|Et1|aula-Et1-8-2|Motivare perché una condotta complessa rispetta o viola gli standard|I|102|Analisi del caso
+341|II-001.1|Nu2|pratica-multipla|Scegliere quando spiegare una performance mediante diversi fattori e impostare la stima|II|1|Regressione semplice
+342|II-001.2|Nu2|pratica-multipla|Costruire una regressione multipla interpretando gli effetti a parità di altre condizioni|II|1|Variabili e coefficienti
+343|II-001.3|Nu2|pratica-ventaglio|Collegare configurazioni anomale dei residui alle ipotesi violate dal modello|II|1|Residui di regressione
+344|II-002.1|Nu2|pratica-corretto|Giudicare quanto spiega una regressione attraverso varianze e indicatori di adattamento|II|2|Scomposizione della varianza
+345|II-002.2|Nu2|studio27-II-002.2|Verificare congiuntamente se più coefficienti aggiungono informazione alla regressione|II|2|Ipotesi e restrizioni
+346|II-002.3|Nu2|pratica-multipla|Prevedere il rendimento con coefficienti stimati e valori ipotizzati dei fattori|II|2|Intercetta e pendenze
+347|II-003.1|Nu2|pratica-multipla|Valutare gli effetti di scelte errate nella specificazione della regressione|II|3|Regressori e residui
+348|II-003.2|Nu2|pratica-ventaglio|Distinguere forme di eteroschedasticità e conseguenze per i test statistici|II|3|Varianza degli errori
+349|II-003.3|Nu2|studio27-II-003.3|Riconoscere dipendenza seriale negli errori e conseguenze sui test|II|3|Correlazione e residui
+350|II-003.4|Nu2|pratica-gemelle|Rilevare regressori quasi ridondanti e valutarne l’effetto sulle stime|II|3|Regressione multipla
+351|II-004.1|Nu2|studio27-II-004.1|Individuare osservazioni che modificano sensibilmente la regressione stimata|II|4|Residui e leva statistica
+352|II-004.2|Nu2|studio27-II-004.2|Inserire categorie qualitative in regressione spiegando il gruppo di riferimento|II|4|Variabili binarie
+353|II-004.3|Nu2|pratica-odds|Costruire un modello logistico e tradurre i coefficienti in probabilità|II|4|Probabilità e odds
+354|II-005.1|Nu2|studio27-II-005.1|Stimare il livello futuro con tendenze lineari e logaritmiche|II|5|Logaritmi e regressione
+355|II-005.2|Nu2|studio27-II-005.2|Scegliere la tendenza adatta ai dati riconoscendo i limiti dell’estrapolazione|II|5|Crescita percentuale
+356|II-005.3|Nu2|studio27-II-005.3|Valutare quando media e covarianze sono stabili nel tempo|II|5|Media e covarianza
+357|II-005.4|Nu2|pratica-autoregressione|Usare più ritardi autoregressivi per prevedere i due periodi successivi|II|5|Serie e ritardi
+358|II-005.5|Nu2|studio27-II-005.5|Controllare l’idoneità di un modello autoregressivo con le autocorrelazioni residue|II|5|Residui e ritardi
+359|II-005.6|Nu2|pratica-autoregressione|Calcolare il livello verso cui una serie tende a ritornare|II|5|Equilibrio autoregressivo
+360|II-005.7|Nu2|studio27-II-005.7|Confrontare modelli previsivi su dati nuovi mediante l’errore quadratico medio in radice|II|5|Errori di previsione
+361|II-005.8|Nu2|studio27-II-005.8|Spiegare perché i parametri stimati possono cambiare tra periodi|II|5|Parametri di regressione
+362|II-005.9|Nu2|pratica-autoregressione|Confrontare la persistenza degli shock in passeggiate casuali e serie stazionarie|II|5|Innovazioni casuali
+363|II-005.10|Nu2|studio27-II-005.10|Riconoscere radici unitarie e trasformare i livelli per modellarne le variazioni|II|5|Stazionarietà delle serie
+364|II-005.11|Nu2|studio27-II-005.11|Costruire il test di radice unitaria dalla rappresentazione autoregressiva|II|5|Ipotesi statistiche
+365|II-005.12|Nu2|pratica-stagionale|Diagnosticare la stagionalità e usare ritardi stagionali nella previsione|II|5|Periodicità delle serie
+366|II-005.13|Nu2|studio27-II-005.13|Prevedere la varianza condizionata con gli shock passati in un modello ARCH|II|5|Varianza condizionata
+367|II-005.14|Nu2|studio27-II-005.14|Controllare stazionarietà e cointegrazione prima di regredire due serie|II|5|Radici unitarie
+368|II-005.15|Nu2|studio27-II-005.15|Motivare il modello temporale adatto a uno specifico investimento|II|5|Modelli autoregressivi
+369|II-006.1|Nu2|pratica-cluster|Separare apprendimento supervisionato, scoperta di strutture e reti profonde|II|6|Dati con etichette
+370|II-006.2|Nu2|pratica-alberi|Individuare modelli che memorizzano il campione e limitarne la complessità|II|6|Campioni di addestramento
+371|II-006.3|Nu2|pratica-alberi|Abbinare regressioni penalizzate, SVM, vicini, alberi e insiemi ai problemi supervisionati|II|6|Classificazione e regressione
+372|II-006.4|Nu2|pratica-cluster|Scegliere tra componenti principali, raggruppamento gerarchico e K-means|II|6|Distanze e variabilità
+373|II-007.1|Nu2|studio27-II-007.1|Organizzare un progetto di analisi dalla domanda fino alla valutazione|II|7|Variabili e campioni
+374|II-007.2|Nu2|pratica-futuro|Trasformare dati grezzi in osservazioni confrontabili senza introdurre distorsioni|II|7|Dati mancanti
+375|II-007.3|Nu2|pratica-matrice|Valutare le prestazioni di un algoritmo con misure coerenti col problema|II|7|Errori di classificazione
+376|II-007.4|Nu2|studio27-II-007.4|Scegliere grafici e statistiche per esplorare i dati iniziali|II|7|Statistica descrittiva
+377|II-007.5|Nu2|studio27-II-007.5|Ricavare dai testi variabili informative e selezionare quelle utili|II|7|Variabili esplicative
+378|II-007.6|Nu2|pratica-alberi|Progettare l’addestramento e la scelta degli iperparametri preservando il test|II|7|Addestramento e verifica
+379|II-007.7|Nu2|studio27-II-007.7|Pulire ed esplorare documenti prima di costruire previsioni finanziarie|II|7|Trattamento dei testi
+380|II-008.1|Ca1|aula-Ca1-2|Misurare e spiegare lo scarto denaro-lettera dei cambi a pronti e termine|II|8|Quotazioni a due vie
+381|II-008.2|Ca2|studio27-II-008.2|Verificare un arbitraggio triangolare usando tre cambi realmente negoziabili|II|8|Quotazioni valutarie
+382|II-008.3|Ca1|aula-Ca1-2|Distinguere prezzo a termine e cambio corrente quantificando premio o sconto|II|8|Tassi e convenzioni valutarie
+383|II-008.4|Ca2|studio27-II-008.4|Ricalcolare il valore corrente di un contratto valutario a termine|II|8|Attualizzazione dei flussi
+384|II-008.5|Ca2|aula-Ca2-2|Spiegare parità finanziarie, potere d’acquisto ed effetto Fisher internazionale|II|8|Tassi nominali e inflazione
+385|II-008.6|Ca2|aula-Ca2-2|Collegare previsioni valutarie coerenti con diverse condizioni di parità|II|8|Parità dei tassi
+386|II-008.7|Ca2|aula-Ca2-2|Confrontare previsioni del cambio ottenute da prezzi, tassi e quotazioni|II|8|Cambio a termine
+387|II-008.8|Ca2|studio-Ca2-2|Scegliere metodi per stimare il cambio di equilibrio di lungo termine|II|8|Prezzi relativi
+388|II-008.9|Ca2|aula-Ca2-3|Misurare il profitto del carry trade confrontandolo con la parità scoperta|II|8|Finanziamento in valuta
+389|II-008.10|Ca2|aula-Ca2-4|Interpretare la pressione sui cambi generata dai flussi internazionali|II|8|Bilancia dei pagamenti
+390|II-008.11|Ca2|studio27-II-008.11|Confrontare la risposta valutaria alle politiche monetarie e di bilancio|II|8|Tassi e flussi esteri
+391|II-008.12|Ca1|aula-Ca1-3|Valutare efficacia e obiettivi di interventi valutari e vincoli ai capitali|II|8|Riserve della banca centrale
+392|II-008.13|Ca2|aula-Ca2-5|Riconoscere segnali quantitativi di una possibile crisi valutaria|II|8|Riserve e scadenze
+393|II-009.1|Ec2|studio27-II-009.1|Confrontare vincoli e motori della crescita nelle economie mature ed emergenti|II|9|PIL reale
+394|II-009.2|Ec2|studio27-II-009.2|Collegare crescita sostenibile dell’economia e apprezzamento azionario di lungo periodo|II|9|Profitti aggregati
+395|II-009.3|Ec2|studio27-II-009.3|Tradurre la crescita potenziale in implicazioni per azioni e obbligazioni|II|9|PIL potenziale
+396|II-009.4|Ec2|aula-Ec2-1|Separare gli effetti di capitale per addetto e innovazione sulla produttività|II|9|Prodotto per addetto
+397|II-009.5|Ec2|aula-Ec2-1|Prevedere il prodotto potenziale combinando contributi di capitale, lavoro e produttività|II|9|Contabilità della crescita
+398|II-009.6|Ec2|studio27-II-009.6|Valutare se la scarsità delle risorse limita la crescita|II|9|Fattori produttivi
+399|II-009.7|Ec2|studio27-II-009.7|Stimare il contributo di demografia, immigrazione e partecipazione alla crescita|II|9|Occupazione e popolazione
+400|II-009.8|Ec2|aula-Ec2-1|Spiegare il contributo alla crescita di macchinari, competenze e tecnologia|II|9|Funzione di produzione
+401|II-009.9|Ec2|studio27-II-009.9|Distinguere le previsioni dei modelli classici, neoclassici ed endogeni di crescita|II|9|Rendimenti del capitale
+402|II-009.10|Ec2|studio27-II-009.10|Verificare quando i redditi dei paesi tendono a convergere|II|9|PIL reale pro capite
+403|II-009.11|Ec2|studio27-II-009.11|Giustificare incentivi pubblici alla produzione privata di tecnologia e conoscenza|II|9|Esternalità positive
+404|II-009.12|Ec2|studio27-II-009.12|Stimare gli effetti dell’apertura commerciale su investimenti, utili, lavoro e crescita|II|9|Vantaggio comparato
+405|II-010.1|Bi2|aula-Bi2-1|Applicare classificazione, valutazione e informativa IFRS a partecipazioni, acquisizioni e veicoli strutturati|II|10|Controllo e influenza
+406|II-010.2|Bi2|studio27-II-010.2|Confrontare IFRS e US GAAP negli investimenti finanziari e societari|II|10|Perimetro di consolidamento
+407|II-010.3|Bi2|aula-Bi2-1|Misurare l’effetto delle scelte contabili sulle partecipazioni e sugli indici|II|10|Bilancio consolidato
+408|II-011.1|Ba1|pratica-stipendio|Distinguere componenti immediate, differite e azionarie della remunerazione|II|11|Costo del lavoro
+409|II-011.2|Bi2|studio27-II-011.2|Ricostruire gli effetti dei pagamenti azionari sui prospetti contabili|II|11|Patrimonio e utile
+410|II-011.3|Bi2|studio27-II-011.3|Prevedere spese e diluizione da piani azionari nella valutazione|II|11|Azioni diluite
+411|II-011.4|Bi2|aula-Bi2-2|Tracciare nei prospetti i cambiamenti degli impegni pensionistici aziendali|II|11|Valore attuale
+412|II-011.5|Bi2|aula-Bi2-2|Incorporare nei modelli valutativi prestazioni, contributi e deficit previdenziali|II|11|Impegni attuariali
+413|II-012.1|Bi2|aula-Bi2-3|Distinguere moneta locale, valuta funzionale e valuta di presentazione del gruppo|II|12|Unità di conto
+414|II-012.2|Bi2|aula-Bi2-3|Contabilizzare differenze cambio su transazioni estere e discuterne l’informativa|II|12|Crediti monetari
+415|II-012.3|Bi2|studio27-II-012.3|Separare crescita locale e variazione valutaria nelle vendite consolidate|II|12|Conversione dei ricavi
+416|II-012.4|Bi2|studio27-II-012.4|Scegliere il metodo di conversione valutaria e prevederne gli effetti nei prospetti|II|12|Valuta funzionale
+417|II-012.5|Bi2|studio27-II-012.5|Convertire i prospetti della controllata e riconciliare gli scarti risultanti|II|12|Bilancio in valuta
+418|II-012.6|Bi2|studio27-II-012.6|Confrontare gli indici finanziari ottenuti con due metodi di conversione valutaria|II|12|Conversione dei prospetti
+419|II-012.7|Bi2|studio27-II-012.7|Analizzare conversione dei bilanci iperinflazionati e impatto sugli indici consolidati|II|12|Inflazione e cambi
+420|II-012.8|Bi2|studio27-II-012.8|Ricostruire l’aliquota fiscale effettiva di un gruppo internazionale|II|12|Utile prima delle imposte
+421|II-012.9|Az1|mercati-Az1-2|Giudicare la persistenza della crescita distinguendo componenti del fatturato|II|12|Prezzi e volumi
+422|II-012.10|Bi2|aula-Bi2-3|Stimare l’esposizione ai cambi dei risultati nei diversi paesi operativi|II|12|Ricavi e costi locali
+423|II-013.1|Bi2|studio27-II-013.1|Spiegare le peculiarità di bilancio e finanziamento degli intermediari finanziari|II|13|Attività e passività
+424|II-013.2|As3|aula-As3-5|Collegare vigilanza e vincoli patrimoniali ai rischi degli intermediari|II|13|Rischio di insolvenza
+425|II-013.3|Bi2|studio27-II-013.3|Valutare una banca con le sei dimensioni CAMELS e relativi limiti|II|13|Indicatori bancari
+426|II-013.4|Bi2|aula-Bi2-4|Esprimere un giudizio bancario integrando indicatori di bilancio e informazioni qualitative|II|13|Rettifiche e patrimonio
+427|II-013.5|Bi2|studio27-II-013.5|Integrare nell’analisi bancaria fattori ulteriori rispetto agli indici tradizionali|II|13|Modello di intermediazione
+428|II-013.6|As2|aula-As2-9|Valutare una compagnia assicurativa con indicatori tecnici, finanziari e patrimoniali|II|13|Premi e riserve
+429|II-014.1|Bi2|aula-Bi2-5|Applicare un percorso strutturato per giudicare la qualità dell’informativa finanziaria|II|14|Tre prospetti contabili
+430|II-014.2|Bi2|aula-Bi2-5|Individuare scelte e omissioni che rendono i bilanci meno affidabili|II|14|Competenza economica
+431|II-014.3|Bi1|aula-Bi1-9|Selezionare controlli per verificare l’attendibilità dei prospetti e delle note|II|14|Politiche contabili
+432|II-014.4|Bi2|aula-Bi2-5|Formulare un giudizio documentato sull’affidabilità del bilancio di una società|II|14|Qualità contabile
+433|II-014.5|Bi2|studio-Bi2-5|Interpretare i segnali che distinguono utili solidi da risultati fragili|II|14|Utile e cassa
+434|II-014.6|Bi2|studio-Bi2-6|Separare gli utili ripetibili dagli effetti economici isolati|II|14|Gestione ordinaria
+435|II-014.7|Bi2|studio27-II-014.7|Spiegare come la quota di accruals modifica il ritorno alla redditività normale|II|14|Accruals e persistenza
+436|II-014.8|Bi2|aula-Bi2-5|Valutare la qualità del risultato d’esercizio con indizi concorrenti|II|14|Crediti e ricavi
+437|II-014.9|Bi2|aula-Bi2-7|Verificare la solidità dei flussi di cassa operativi di un’impresa|II|14|Rendiconto finanziario
+438|II-014.10|Bi1|aula-Bi1-9|Individuare segnali di qualità nelle attività e nelle passività dichiarate|II|14|Rilevazione patrimoniale
+439|II-014.11|Bi2|studio27-II-014.11|Valutare l’attendibilità dello stato patrimoniale attraverso verifiche sulle principali voci|II|14|Attività e debiti
+440|II-014.12|Bi2|aula-Bi2-6|Riconoscere segnali di cassa poco ripetibile o mal classificata|II|14|Cassa operativa
+441|II-014.13|Bi2|studio27-II-014.13|Individuare dove cercare informazioni sui rischi di una società|II|14|Informativa societaria
+442|II-015.1|Bi1|aula-Bi1-10|Organizzare l’analisi di bilancio intorno a una decisione finanziaria concreta|II|15|Lettura dei prospetti
+443|II-015.2|Bi2|aula-Bi2-6|Spiegare come le discrezionalità contabili alterano confronti e decisioni di investimento|II|15|Costi e ammortamenti
+444|II-015.3|Bi2|aula-Bi2-6|Proporre rettifiche motivate per confrontare imprese con politiche e standard diversi|II|15|Comparabilità contabile
+445|II-015.4|Bi1|aula-Bi1-5|Ricalcolare prospetti e indici dopo un cambiamento di metodo o stima|II|15|Ammortamento e rimanenze
+446|II-015.5|Bi2|aula-Bi2-6|Interpretare gli effetti congiunti delle rettifiche di valori, utili e flussi|II|15|Raccordo fra prospetti
+447|II-016.1|Az1|az-7-04|Misurare come distribuzioni in denaro, azioni gratuite e frazionamenti incidono sui soci|II|16|Azioni in circolazione
+448|II-016.2|Az1|az-7-03|Confrontare teorie dei dividendi e implicazioni per il valore azionario|II|16|Payout e valore
+449|II-016.3|Fi1|studio27-II-016.3|Interpretare i segnali associati a nuovi dividendi, aumenti, riduzioni e sospensioni|II|16|Utili distribuibili
+450|II-016.4|Fi1|studio27-II-016.4|Spiegare il ruolo dei conflitti di agenzia nella politica distributiva|II|16|Incentivi dei dirigenti
+451|II-016.5|Az1|az-5-15|Distinguere i vincoli concreti che orientano le decisioni sui dividendi|II|16|Utili e investimenti
+452|II-016.6|Fi1|studio27-II-016.6|Calcolare il prelievo complessivo sugli utili nei diversi sistemi fiscali|II|16|Imposte societarie e personali
+453|II-016.7|Fi1|studio27-II-016.7|Simulare dividendi stabili e distribuzioni proporzionali agli utili|II|16|Payout e utili
+454|II-016.8|Fi1|studio27-II-016.8|Interpretare l’evoluzione internazionale delle scelte di remunerazione degli azionisti|II|16|Dividendi e riacquisti
+455|II-016.9|Fi1|studio27-II-016.9|Confrontare le diverse modalità operative di riacquisto dei titoli propri|II|16|Ordini e liquidità
+456|II-016.10|Az1|az-7-03|Confrontare l’utile per azione dopo riacquisti finanziati con cassa oppure debito|II|16|EPS e interessi
+457|II-016.11|Fi1|studio27-II-016.11|Misurare la variazione del patrimonio per azione dopo un riacquisto|II|16|Patrimonio netto per azione
+458|II-016.12|Az1|az-7-03|Motivare la scelta tra dividendi monetari e acquisti di azioni proprie|II|16|Distribuzioni agli azionisti
+459|II-016.13|Az1|az-5-09|Verificare la copertura dei dividendi con utili e cassa libera|II|16|Dividendi e investimenti
+460|II-016.14|Az1|az-7-02|Riconoscere i segnali di un dividendo difficile da mantenere|II|16|Capacità di distribuzione
+461|II-017.1|Fi2|studio27-II-017.1|Collegare differenze internazionali nella proprietà alle scelte di governo societario|II|17|Voti e controllo
+462|II-017.2|Fi1|aula-Fi1-6|Valutare l’efficacia dei controlli e degli organi di governo societario|II|17|Conflitti di interesse
+463|II-017.3|Fi2|aula-Fi2-5|Identificare opportunità e rischi ESG rilevanti per i risultati aziendali|II|17|Rischio e materialità
+464|II-017.4|Fi2|aula-Fi2-5|Stimare il peso economico delle esposizioni ESG di una società|II|17|Costo atteso
+465|II-018.1|Fi2|aula-Fi2-1|Separare le determinanti macroeconomiche e aziendali del costo del capitale|II|18|Tassi e premi
+466|II-018.2|Fi2|aula-Fi2-1|Confrontare metodi per stimare il rendimento richiesto dai creditori|II|18|Spread di credito
+467|II-018.3|Fi2|studio27-II-018.3|Costruire stime storiche e prospettiche del premio azionario|II|18|Premio per il rischio
+468|II-018.4|Az2|mercati-Az2-2|Confrontare approcci alternativi alla stima del rendimento richiesto dagli azionisti|II|18|Costo del capitale proprio
+469|II-018.5|Fi2|aula-Fi2-1|Stimare il costo delle fonti per società quotate e private|II|18|Rischio di credito
+470|II-018.6|Az2|aula-Az2-3-2|Confrontare leva finanziaria e costo medio del capitale con imprese simili|II|18|Pesi di mercato
+471|II-019.1|Fi2|studio-Fi2-3|Distinguere le operazioni di ristrutturazione e gli obiettivi degli emittenti|II|19|Perimetro aziendale
+472|II-019.2|Fi2|studio-Fi2-2|Impostare l’esame preliminare di una ristrutturazione societaria|II|19|Sinergie e costi
+473|II-019.3|Fi2|aula-Fi2-2|Stimare e confrontare il valore delle imprese coinvolte nella ristrutturazione|II|19|Valore autonomo e sinergie
+474|II-019.4|Fi2|studio27-II-019.4|Ricalcolare EPS, leva su EBITDA e WACC dopo una ristrutturazione|II|19|Prospetti pro forma
+475|II-019.5|Fi2|aula-Fi2-6|Valutare investimenti in partecipazioni, joint venture e acquisizioni|II|19|Valore attuale netto
+476|II-019.6|Fi2|aula-Fi2-3|Giudicare la convenienza di cessioni e scissioni aziendali|II|19|Flussi incrementali
+477|II-019.7|Fi2|studio27-II-019.7|Valutare riorganizzazioni dei costi e modifiche della struttura patrimoniale|II|19|Costi e leva
+478|II-020.1|Az1|az-5-01|Distinguere valore intrinseco e prezzo indagando le ragioni dello scarto|II|20|Prezzo di mercato
+479|II-020.2|Az1|az-5-02|Confrontare il valore in continuità con il ricavato della liquidazione|II|20|Attività e debiti
+480|II-020.3|Az1|az-5-02|Scegliere la nozione di valore pertinente per una società quotata|II|20|Valore intrinseco
+481|II-020.4|Az1|az-5-18|Individuare decisioni professionali che richiedono una valutazione azionaria|II|20|Azioni e prezzi
+482|II-020.5|Az1|az-3-03|Formulare domande su settore, clienti, concorrenti e vantaggi difendibili|II|20|Struttura del mercato
+483|II-020.6|Az1|az-5-03|Distinguere stime autonome da confronti relativi con esempi aziendali|II|20|Valore e multipli
+484|II-020.7|Az2|mercati-Az2-1|Valutare il gruppo per divisioni e interpretare lo sconto da conglomerato|II|20|Debito netto
+485|II-020.8|Az1|az-5-03|Scegliere il metodo di valutazione coerente con impresa e dati disponibili|II|20|Flussi e patrimonio
+486|II-021.1|Az1|az-5-16|Scegliere tra dividendi, cassa libera e utile residuo in base all’impresa|II|21|Attualizzazione dei flussi
+487|II-021.2|Az1|az-5-13|Valutare un’azione con dividendi e realizzo su uno o più periodi|II|21|Valore attuale
+488|II-021.3|Az1|az-5-14|Applicare Gordon collegando valore e ipotesi sui dividendi futuri|II|21|Rendita perpetua crescente
+489|II-021.4|Az1|az-5-16|Prezzare una privilegiata perpetua a dividendo fisso senza richiamo|II|21|Rendita perpetua costante
+490|II-021.5|Az2|studio-Az2-2|Giustificare la scelta di Gordon esplorando condizioni favorevoli e punti deboli|II|21|Crescita perpetua
+491|II-021.6|Az2|studio27-II-021.6|Ricavare la crescita implicita dei dividendi dal prezzo osservato|II|21|Formula di Gordon
+492|II-021.7|Az2|studio27-II-021.7|Isolare il valore delle opportunità di crescita nel prezzo e nel P/E prospettico|II|21|Valore senza crescita
+493|II-021.8|Az1|az-5-15|Derivare da Gordon i multipli giustificati sugli utili passati e attesi|II|21|Payout e crescita
+494|II-021.9|Az2|mercati-Az2-2|Ricavare il rendimento richiesto da modelli di sconto dei dividendi|II|21|Dividendi e rendimento
+495|II-021.10|Az1|az-5-18|Giudicare la quotazione confrontandola con il valore attuale dei dividendi|II|21|Valore intrinseco
+496|II-021.11|Az1|az-5-16|Descrivere il passaggio dalla crescita accelerata alla maturità aziendale|II|21|Ciclo di impresa
+497|II-021.12|Az1|az-5-16|Motivare modelli a due fasi, tre fasi, H o previsioni analitiche|II|21|Dividendi variabili
+498|II-021.13|Az2|studio-Az2-5|Spiegare metodi alternativi per stimare il valore finale nel modello dei dividendi|II|21|Orizzonte di previsione
+499|II-021.14|Az1|az-5-16|Valutare le azioni con dividendi a più fasi e modello H|II|21|Attualizzazione e crescita
+500|II-021.15|Az2|studio27-II-021.15|Costruire un foglio di previsione dei dividendi e valutazione delle azioni|II|21|Riferimenti di cella
+501|II-021.16|Az2|mercati-Az2-5|Ricavare la crescita sostenibile scomponendo la redditività con DuPont|II|21|ROE e utili trattenuti
+502|II-022.1|Az2|mercati-Az2-6|Confrontare la valutazione della cassa per tutti i finanziatori e per i soci|II|22|Flussi dopo investimenti
+503|II-022.2|Az2|studio-Az2-6|Spiegare la prospettiva del proprietario implicita nella valutazione tramite FCFE|II|22|Cassa disponibile ai soci
+504|II-022.3|Az2|mercati-Az2-6|Ricostruire FCFF e FCFE partendo da utile, EBIT, EBITDA o cassa operativa|II|22|Imposte e circolante
+505|II-022.4|Az2|studio-Az2-6|Calcolare la cassa libera aziendale e quella degli azionisti|II|22|Investimenti e finanziamenti
+506|II-022.5|Az2|studio27-II-022.5|Proiettare la cassa libera aziendale e azionaria con ipotesi operative|II|22|Crescita delle vendite
+507|II-022.6|Az2|studio-Az2-6|Collegare distribuzioni, emissioni e variazioni della leva ai futuri flussi liberi|II|22|Finanziamento netto
+508|II-022.7|Az1|az-5-09|Confrontare i modelli basati su dividendi e cassa disponibile ai soci|II|22|Politica di distribuzione
+509|II-022.8|Az1|az-5-12|Verificare se utile netto ed EBITDA rappresentano bene la cassa libera|II|22|Ammortamenti e investimenti
+510|II-022.9|Az2|studio-Az2-7|Misurare la sensibilità del valore da flussi liberi alle ipotesi|II|22|Tasso di attualizzazione
+511|II-022.10|Az2|studio27-II-022.10|Scegliere modelli dei flussi liberi con crescita stabile, doppia o tripla fase|II|22|Fasi di crescita
+512|II-022.11|Az2|studio27-II-022.11|Valutare un’impresa scegliendo e applicando il modello di cassa libera adatto|II|22|Previsioni dei flussi
+513|II-022.12|Az2|mercati-Az2-7|Confrontare metodi di stima del valore terminale in modelli plurifase|II|22|Flussi terminali
+514|II-022.13|Az2|studio27-II-022.13|Giudicare il prezzo azionario partendo da una valutazione dei flussi liberi|II|22|Valore per azione
+515|II-023.1|Az1|az-5-10|Confrontare i multipli dei concorrenti con quelli ricavati dai fondamentali attesi|II|23|Multipli di prezzo
+516|II-023.2|As2|aula-As2-8|Determinare e interpretare un multiplo giustificato da ipotesi economiche|II|23|Redditività e crescita
+517|II-023.3|Az1|az-7-02|Spiegare utilità e limiti dei multipli azionari e del rendimento da dividendi|II|23|Valori per azione
+518|II-023.4|Az1|az-5-18|Calcolare multipli alternativi del prezzo e rendimento del dividendo|II|23|Utili e dividendi
+519|II-023.5|Az2|studio-Az2-8|Stimare utili ordinari e normalizzare l’EPS eliminando le distorsioni|II|23|Utile per azione
+520|II-023.6|Az1|az-5-06|Giustificare l’uso del rapporto utili su prezzo nell’analisi relativa|II|23|Rapporto prezzo utili
+521|II-023.7|Az1|az-5-15|Spiegare quali fondamentali determinano multipli azionari e rendimento da dividendi|II|23|Margini e crescita
+522|II-023.8|Az2|studio27-II-023.8|Prevedere il P/E con regressioni trasversali giudicandone i limiti|II|23|Regressione multipla
+523|II-023.9|Az1|az-5-15|Ricavare P/E, P/B e P/S giustificati dai fondamentali previsti|II|23|Payout, ROE e margini
+524|II-023.10|Az2|studio27-II-023.10|Calcolare il PEG e giudicare confronti fra imprese con diversa crescita|II|23|P/E e crescita
+525|II-023.11|Az2|mercati-Az2-7|Determinare il valore terminale applicando multipli in un modello plurifase|II|23|Multiplo di uscita
+526|II-023.12|Az1|az-5-18|Giudicare il prezzo azionario usando più multipli confrontabili|II|23|Multipli azionari
+527|II-023.13|Az1|az-5-10|Stimare il prezzo dai concorrenti giustificando le somiglianze economiche|II|23|Margini e crescita
+528|II-023.14|Az1|az-5-09|Distinguere le misure di cassa nei multipli e valutarne i difetti|II|23|Rendiconto dei flussi
+529|II-023.15|Az1|az-5-12|Interpretare multipli operativi e limiti del rapporto fra EV ed EBITDA|II|23|Valore operativo
+530|II-023.16|Az2|studio27-II-023.16|Isolare le distorsioni nei confronti di valore tra paesi|II|23|Bilanci comparabili
+531|II-023.17|Az2|studio27-II-023.17|Usare segnali di persistenza dei rendimenti nella valutazione relativa|II|23|Rendimenti storici
+532|II-023.18|Az1|az-5-10|Scegliere media, mediana o media armonica ponderata per sintetizzare multipli|II|23|Statistica descrittiva
+533|II-024.1|Az2|studio-Az2-9|Quantificare valore economico e di mercato aggiunto oltre al reddito residuo|II|24|Costo del capitale
+534|II-024.2|Az2|mercati-Az2-9|Riconoscere quando gli utili oltre la remunerazione richiesta aiutano a valutare|II|24|Patrimonio netto
+535|II-024.3|Az2|mercati-Az2-9|Valutare gli extrautili e confrontare quando emerge il valore nei diversi modelli|II|24|Attualizzazione degli utili
+536|II-024.4|Az2|studio-Az2-9|Collegare il reddito residuo alla redditività e al capitale iniziale|II|24|Redditività dei soci
+537|II-024.5|Az2|studio27-II-024.5|Derivare dagli extrautili il rapporto giustificato fra prezzo e patrimonio|II|24|Patrimonio per azione
+538|II-024.6|Az2|studio27-II-024.6|Valutare gli extrautili a crescita costante e con fasi successive|II|24|Rendite crescenti
+539|II-024.7|Az2|studio27-II-024.7|Estrarre dal prezzo sul patrimonio la crescita attesa del reddito residuo|II|24|Modello a regime
+540|II-024.8|Az2|studio27-II-024.8|Motivare la persistenza degli extrautili dopo il periodo di previsione|II|24|Vantaggio competitivo
+541|II-024.9|Az2|studio27-II-024.9|Confrontare stime basate su extrautili, dividendi e flussi liberi|II|24|Valore attuale
+542|II-024.10|Az2|studio27-II-024.10|Difendere la scelta del reddito residuo indicando benefici e vulnerabilità|II|24|Utile economico
+543|II-024.11|Az2|studio27-II-024.11|Individuare rettifiche contabili necessarie per stimare correttamente gli extrautili|II|24|Variazioni del patrimonio
+544|II-025.1|Az2|studio27-II-025.1|Distinguere come quotazione e trasparenza condizionano la valutazione aziendale|II|25|Mercati azionari
+545|II-025.2|Az2|studio27-II-025.2|Definire finalità e priorità della valutazione di aziende private|II|25|Titolarità delle quote
+546|II-025.3|Az2|mercati-Az2-11|Normalizzare utili e flussi di imprese gestite dal proprietario|II|25|Conto economico
+547|II-025.4|Az2|studio27-II-025.4|Motivare rettifiche al tasso richiesto per valutare imprese private|II|25|Premio al rischio
+548|II-025.5|Az2|studio27-II-025.5|Confrontare CAPM ordinario, ampliato e costruzione progressiva dei premi per imprese private|II|25|Costo del capitale proprio
+549|II-025.6|Az2|studio-Az2-11|Quantificare quanto incidono controllo e negoziabilità sul prezzo delle quote|II|25|Sconti percentuali
+550|II-025.7|Az2|studio27-II-025.7|Selezionare il metodo reddituale, patrimoniale o comparativo per un’impresa privata|II|25|Metodi di valutazione
+551|II-025.8|Az2|studio27-II-025.8|Stimare un’impresa privata capitalizzando o attualizzando redditi sostenibili|II|25|Reddito normalizzato
+552|II-025.9|Az2|studio27-II-025.9|Valutare imprese private da quotazioni e transazioni comparabili discutendone i limiti|II|25|Multipli di mercato
+553|II-026.1|Ob1|studio-Ob1-6|Collegare forma della curva, tassi impliciti, rendimento promesso e risultato effettivo|II|26|Capitalizzazione composta
+554|II-026.2|Ob2|studio27-II-026.2|Estrarre progressivamente i tassi a pronti dai rendimenti alla pari|II|26|Prezzi dei flussi
+555|II-026.3|Ob2|studio27-II-026.3|Esplicitare quale evoluzione dei tassi impliciti giustifichi una posizione attiva|II|26|Tassi a termine
+556|II-026.4|Ob2|mercati-Ob2-1|Valutare i guadagni da scorrimento verso scadenze più brevi|II|26|Prezzo di rimborso
+557|II-026.5|Ob2|studio27-II-026.5|Spiegare costruzione e impiego valutativo della curva dei tassi swap|II|26|Swap sui tassi
+558|II-026.6|Ob2|studio27-II-026.6|Misurare e interpretare il differenziale tra swap e titolo pubblico|II|26|Tassi di riferimento
+559|II-026.7|Ob2|studio27-II-026.7|Interpretare differenziali monetari come segnali di tensione creditizia e liquidità|II|26|Mercato monetario
+560|II-026.8|Ob2|studio27-II-026.8|Collegare le teorie della curva alle implicazioni sui tassi futuri|II|26|Premi a termine
+561|II-026.9|Ob3|mercati-Ob3-3|Misurare e gestire esposizioni a livello, pendenza e curvatura dei rendimenti|II|26|Duration per scadenza
+562|II-026.10|Ob2|studio27-II-026.10|Spiegare come la volatilità per scadenza si trasmette ai prezzi|II|26|Volatilità dei tassi
+563|II-026.11|Ec1|aula-Ec1-9|Tradurre segnali macroeconomici in scenari di curva e premi creditizi|II|26|Ciclo economico
+564|II-027.1|Ob2|studio27-II-027.1|Giustificare prezzi obbligazionari coerenti con portafogli che replicano i flussi|II|27|Legge del prezzo unico
+565|II-027.2|Ob2|studio-Ob2-1|Ricostruire il prezzo coerente di un’obbligazione ordinaria scontando ogni pagamento|II|27|Curva a pronti
+566|II-027.3|Ob2|mercati-Ob2-2|Rappresentare i futuri percorsi dei tassi con un albero binomiale|II|27|Sconto su periodi
+567|II-027.4|Ob2|studio27-II-027.4|Adattare i nodi dell’albero ai prezzi osservati lungo la curva|II|27|Alberi binomiali
+568|II-027.5|Ob2|mercati-Ob2-8|Risolvere l’albero dai nodi finali sommando e scontando i flussi|II|27|Pesi neutrali al rischio
+569|II-027.6|Ob2|studio27-II-027.6|Confrontare il prezzo ottenuto dalla curva con quello dell’albero calibrato|II|27|Sconto dei flussi
+570|II-027.7|Ob2|studio27-II-027.7|Calcolare valori per percorso e aggregarli attraverso un albero dei tassi|II|27|Probabilità dei percorsi
+571|II-027.8|Ob2|studio27-II-027.8|Simulare tassi a termine mediante estrazioni casuali per valutare titoli|II|27|Simulazione Monte Carlo
+572|II-027.9|Ob2|studio27-II-027.9|Scegliere un modello dinamico per la struttura dei tassi|II|27|Curva dei rendimenti
+573|II-028.1|Ob2|studio-Ob2-3|Riconoscere le facoltà contrattuali che rendono incerti i flussi obbligazionari|II|28|Diritti contrattuali
+574|II-028.2|Ob2|studio-Ob2-8|Scomporre obbligazioni richiamabili e rimborsabili nei diritti incorporati|II|28|Valore delle opzioni
+575|II-028.3|Ob2|mercati-Ob2-8|Integrare la scelta di esercizio nel prezzo coerente con l’albero|II|28|Induzione a ritroso
+576|II-028.4|Ob2|studio27-II-028.4|Prevedere gli effetti della volatilità sulle opzioni obbligazionarie incorporate|II|28|Volatilità dei tassi
+577|II-028.5|Ob2|mercati-Ob2-3|Misurare come movimenti e rotazioni della curva influenzano l’esercizio anticipato|II|28|Rifinanziamento del debito
+578|II-028.6|Ob2|mercati-Ob2-8|Calcolare il valore condizionale di obbligazioni richiamabili o rimborsabili anticipatamente|II|28|Albero dei tassi
+579|II-028.7|Ob2|studio27-II-028.7|Determinare il premio di rendimento depurato dal valore delle opzioni|II|28|Spread obbligazionario
+580|II-028.8|Ob2|studio27-II-028.8|Interpretare la sensibilità del premio corretto per opzioni alla volatilità|II|28|Prezzo delle opzioni
+581|II-028.9|Ob2|mercati-Ob2-3|Ricavare la duration effettiva rivalutando un’obbligazione con opzione incorporata|II|28|Prezzi sotto shock
+582|II-028.10|Ob2|studio27-II-028.10|Confrontare la sensibilità di bond ordinari, richiamabili e con put|II|28|Duration effettiva
+583|II-028.11|Ob2|studio27-II-028.11|Usare sensibilità unilaterali e locali per titoli con esercizio anticipato|II|28|Duration per scadenza
+584|II-028.12|Ob2|studio27-II-028.12|Spiegare differenze di convessità fra obbligazioni con e senza opzioni|II|28|Curvatura del prezzo
+585|II-028.13|Ob2|studio27-II-028.13|Stimare il prezzo del debito variabile con tetti o pavimenti|II|28|Tasso variabile
+586|II-028.14|Ob2|studio-Ob2-4|Riconoscere le clausole che distinguono un prestito convertibile|II|28|Azioni e obbligazioni
+587|II-028.15|Ob2|studio-Ob2-4|Isolare valore di conversione, pavimento obbligazionario e premio pagato|II|28|Rapporto di conversione
+588|II-028.16|Ob2|studio27-II-028.16|Costruire una valutazione coerente delle scelte incorporate nella convertibile|II|28|Replicazione di flussi
+589|II-028.17|Ob2|studio27-II-028.17|Confrontare profili di perdita e partecipazione al rialzo della convertibile|II|28|Debito e azioni
+590|II-029.1|Ob2|studio-Ob2-6|Riconciliare esposizione, probabilità e severità della perdita nella rettifica creditizia|II|29|Perdita attesa
+591|II-029.2|Ba2|basi-15-3|Distinguere punteggi per debitori e giudizi sul merito creditizio|II|29|Rischio di insolvenza
+592|II-029.3|Ob2|studio27-II-029.3|Stimare il rendimento atteso includendo migrazioni fra classi di merito|II|29|Matrice di transizione
+593|II-029.4|Ob2|studio27-II-029.4|Confrontare insolvenza da deterioramento patrimoniale e modelli a intensità|II|29|Probabilità condizionate
+594|II-029.5|Ob2|studio27-II-029.5|Dedurre prezzo e differenziale di rendimento da parametri creditizi|II|29|Recupero in insolvenza
+595|II-029.6|Ob3|studio-Ob3-5|Attribuire movimenti dei differenziali di credito ai possibili fattori economici|II|29|Premio creditizio
+596|II-029.7|Ob2|studio27-II-029.7|Interpretare la forma dei premi creditizi lungo le diverse durate|II|29|Curva dei rendimenti
+597|II-029.8|Ob2|studio27-II-029.8|Confrontare analisi dei debiti cartolarizzati e dei prestiti a imprese|II|29|Priorità dei pagamenti
+598|II-030.1|Ob2|studio-Ob2-7|Identificare parametri dei CDS su singoli debitori e indici|II|30|Trasferimento del credito
+599|II-030.2|De1|mercati-De1-7|Riconoscere eventi coperti e ricostruire il regolamento di un CDS|II|30|Clausole di default
+600|II-030.3|Ob2|mercati-Ob2-7|Spiegare come probabilità, recupero e premi determinano il prezzo dei CDS|II|30|Attualizzazione dei flussi
+601|II-030.4|Ob2|studio27-II-030.4|Gestire esposizioni attraverso CDS su più punti della curva creditizia|II|30|Protezione creditizia
+602|II-030.5|Ob2|studio27-II-030.5|Valutare scostamenti tra CDS, prestiti, debito e strumenti azionari|II|30|Prezzi relativi
+603|II-031.1|De1|mercati-De1-5|Determinare prezzi e valori coerenti dei contratti a termine azionari|II|31|Dividendi e finanziamento
+604|II-031.2|De1|mercati-De1-5|Ricostruire il costo di detenzione con e senza flussi intermedi|II|31|Capitalizzazione del costo
+605|II-031.3|De2|studio27-II-031.3|Valutare contratti a termine sui tassi confrontando futures e accordi bilaterali|II|31|Tassi impliciti
+606|II-031.4|De2|studio27-II-031.4|Ricavare prezzi e valori dei contratti futuri su obbligazioni|II|31|Cedole e rateo
+607|II-031.5|De2|mercati-De2-7|Calcolare il tasso equo e il valore corrente di uno swap|II|31|Fattori di sconto
+608|II-031.6|De2|studio27-II-031.6|Stimare costo iniziale e valore successivo di uno swap valutario|II|31|Attualizzazione in due valute
+609|II-031.7|De2|studio27-II-031.7|Ricostruire pagamenti e valore di uno swap su rendimenti azionari|II|31|Rendimento azionario totale
+610|II-032.1|De2|mercati-De2-1|Interpretare nodi, probabilità e sconto nel modello binomiale delle opzioni|II|32|Valori contingenti
+611|II-032.2|De2|studio27-II-032.2|Spiegare il prezzo europeo come valore scontato dei pagamenti ponderati|II|32|Pesi neutrali al rischio
+612|II-032.3|De1|studio-De1-6|Riconoscere e costruire un arbitraggio fra opzioni e sottostante|II|32|Parità fra opzioni
+613|II-032.4|De2|mercati-De2-1|Valutare opzioni europee e americane con due periodi binomiali|II|32|Esercizio anticipato
+614|II-032.5|De2|studio27-II-032.5|Valutare un’opzione sui tassi attraversando due periodi dell’albero|II|32|Albero dei tassi
+615|II-032.6|De2|studio27-II-032.6|Riconoscere le condizioni richieste dalla valutazione di Black, Scholes e Merton|II|32|Moto dei prezzi
+616|II-032.7|De2|mercati-De2-2|Interpretare una call come acquisto parzialmente finanziato del sottostante|II|32|Portafoglio replicante
+617|II-032.8|De2|mercati-De2-2|Applicare Black, Scholes e Merton ad azioni e cambi europei|II|32|Opzioni europee
+618|II-032.9|De2|studio27-II-032.9|Spiegare il prezzo di opzioni europee sui futures secondo Black|II|32|Valore dei futures
+619|II-032.10|De2|mercati-De2-5|Applicare il modello di Black a opzioni su tassi e swap|II|32|Pagamenti indicizzati
+620|II-032.11|De2|mercati-De2-3|Interpretare le sensibilità delle opzioni rispetto ai fattori di prezzo|II|32|Variazioni marginali
+621|II-032.12|De2|studio-De2-3|Costruire e ribilanciare una posizione neutrale al delta|II|32|Sensibilità al sottostante
+622|II-032.13|De2|mercati-De2-3|Spiegare come il gamma rende instabile la copertura lineare|II|32|Variazione del delta
+623|II-032.14|De2|mercati-De2-4|Deducere la volatilità implicita dal premio e motivarne l’uso operativo|II|32|Premio di mercato
+624|II-033.1|Al2|studio27-II-033.1|Confrontare caratteristiche economiche e fisiche delle famiglie di materie prime|II|33|Mercati fisici
+625|II-033.2|Al2|studio27-II-033.2|Ricostruire filiere e tempi dalla produzione alla consegna delle materie prime|II|33|Cicli produttivi
+626|II-033.3|Al2|studio27-II-033.3|Spiegare perché scorte e consumo cambiano la valutazione rispetto ai titoli|II|33|Flussi finanziari
+627|II-033.4|Al1|mercati-Al1-2|Riconoscere ruoli e incentivi degli operatori nei futures su merci|II|33|Contratti future
+628|II-033.5|Al1|studio-Al1-2|Leggere premi e sconti a termine nelle diverse configurazioni della curva|II|33|Prezzo a pronti
+629|II-033.6|Al2|studio27-II-033.6|Confrontare spiegazioni economiche del rendimento dei futures su merci|II|33|Premio per rischio
+630|II-033.7|Al2|studio27-II-033.7|Scomporre il rendimento di un future su merci integralmente collateralizzato|II|33|Margini e rinnovo
+631|II-033.8|Al1|studio-Al1-2|Confrontare rendimenti da rinnovo su curve ascendenti e discendenti|II|33|Convergenza dei prezzi
+632|II-033.9|Al2|studio27-II-033.9|Modificare mediante swap l’esposizione ai prezzi delle materie prime|II|33|Accordi di scambio
+633|II-033.10|Al2|studio27-II-033.10|Spiegare gli effetti delle regole di costruzione degli indici sulle merci|II|33|Pesi degli indici
+634|II-034.1|Al2|mercati-Al2-1|Distinguere caratteristiche immobiliari che orientano la scelta del metodo valutativo|II|34|Canoni e costi
+635|II-034.2|Al2|studio-Al2-1|Collegare reddito e tassi immobiliari al valore e alla diversificazione|II|34|Capitalizzazione dei canoni
+636|II-034.3|Al2|studio27-II-034.3|Confrontare rischi, locazioni e domanda nei diversi immobili commerciali|II|34|Reddito delle locazioni
+637|II-034.4|Al2|mercati-Al2-1|Progettare controlli preliminari e scegliere tecniche di stima immobiliare|II|34|Reddito operativo immobiliare
+638|II-034.5|Al2|studio27-II-034.5|Individuare distorsioni nella costruzione degli indici di valori immobiliari|II|34|Prezzi e perizie
+639|II-035.1|Al2|studio27-II-035.1|Distinguere le categorie di titoli immobiliari negoziati pubblicamente|II|35|Società immobiliari
+640|II-035.2|Al2|studio-Al2-2|Giustificare e calcolare il patrimonio immobiliare unitario da redditi prospettici|II|35|Tasso di capitalizzazione
+641|II-035.3|Al2|mercati-Al2-2|Spiegare quali rettifiche rendono confrontabili i flussi operativi immobiliari|II|35|Fondi da operazioni
+642|II-035.4|Al2|studio27-II-035.4|Confrontare il valore di un REIT con tre tecniche di stima|II|35|Reddito immobiliare
+643|II-035.5|Al2|studio27-II-035.5|Confrontare vantaggi e limiti di investimenti immobiliari quotati e privati|II|35|Liquidità delle quote
+644|II-036.1|Al2|studio27-II-036.1|Classificare strategie dei fondi speculativi in base alle fonti di rendimento|II|36|Posizioni lunghe e corte
+645|II-036.2|Al2|mercati-Al2-5|Valutare come attuare e inserire strategie azionarie alternative in portafoglio|II|36|Esposizione azionaria
+646|II-036.3|Al2|studio-Al2-5|Analizzare costruzione e funzione di strategie legate a eventi societari|II|36|Probabilità di completamento
+647|II-036.4|Al2|studio27-II-036.4|Valutare costruzione e rischi delle strategie di convergenza dei prezzi|II|36|Valore relativo
+648|II-036.5|Al2|studio27-II-036.5|Valutare le strategie flessibili basate su opportunità e scenari macroeconomici|II|36|Esposizioni direzionali
+649|II-036.6|Al2|studio27-II-036.6|Valutare rischi specifici e ruolo delle strategie alternative specialistiche|II|36|Rischi non tradizionali
+650|II-036.7|Al2|studio27-II-036.7|Analizzare costi e benefici di portafogli distribuiti fra gestori alternativi|II|36|Diversificazione fra gestori
+651|II-036.8|Al2|studio27-II-036.8|Ricavare esposizioni dei fondi speculativi mediante modelli fattoriali|II|36|Regressione dei rendimenti
+652|II-036.9|Al2|studio27-II-036.9|Stimare l’effetto dell’aggiunta di fondi speculativi a investimenti tradizionali|II|36|Rischio di portafoglio
+653|II-037.1|Ec2|aula-Ec2-6|Distinguere gli effetti economici su tempi, flussi, tassi e premi richiesti|II|37|Valore dei flussi
+654|II-037.2|Ec1|aula-Ec1-9|Spiegare perché revisioni delle attese muovono oggi i prezzi|II|37|Informazione e prezzi
+655|II-037.3|Ec2|studio27-II-037.3|Legare crescita potenziale e instabilità al livello medio dei tassi reali brevi|II|37|Risparmio intertemporale
+656|II-037.4|Ec2|aula-Ec2-4|Ricostruire gli effetti del ciclo su politica monetaria, curva e rendimenti obbligazionari|II|37|Divario di produzione
+657|II-037.5|Ec2|studio27-II-037.5|Scomporre il differenziale tra rendimento nominale e rendimento indicizzato|II|37|Inflazione attesa
+658|II-037.6|Ec2|studio27-II-037.6|Collegare la fase ciclica a spread e risultati dei titoli rischiosi|II|37|Ciclo del credito
+659|II-037.7|Ec2|studio27-II-037.7|Valutare come domanda e concorrenza influenzano la solvibilità aziendale|II|37|Margine operativo
+660|II-037.8|Ec2|studio27-II-037.8|Collegare protezione dei consumi e premio richiesto dagli azionisti|II|37|Utilità marginale
+661|II-037.9|Ec2|aula-Ec2-6|Distinguere l’effetto del ciclo sugli utili prossimi e di lungo periodo|II|37|Ciclo economico
+662|II-037.10|Az1|az-5-06|Spiegare come variano i multipli azionari nelle fasi del ciclo|II|37|Utili normalizzati
+663|II-037.11|Al2|studio-Al2-1|Spiegare quali variabili economiche incidono sugli investimenti immobiliari commerciali|II|37|Reddito delle locazioni
+664|II-038.1|Mi1|aula-Mi1-3|Misurare il contributo gestionale rispetto al portafoglio di riferimento|II|38|Pesi e rendimenti
+665|II-038.2|Az3|mercati-Az3-5|Calcolare il rapporto informativo previsto e realizzato distinguendolo dallo Sharpe|II|38|Rischio attivo
+666|II-038.3|Mi1|aula-Mi1-5|Interpretare la legge della gestione attiva e i suoi coefficienti|II|38|Rischio relativo
+667|II-038.4|Az3|mercati-Az3-5|Usare l’efficienza relativa per selezionare gestori e dimensionare il rischio|II|38|Rapporto informativo
+668|II-038.5|Mi1|studio27-II-038.5|Confrontare scelte di tempo e di titoli tramite la legge fondamentale|II|38|Decisioni attive
+669|II-038.6|Mi1|aula-Mi1-5|Individuare vantaggi e limiti pratici della legge della gestione attiva|II|38|Indipendenza delle scommesse
+670|II-039.1|Fo2|mercati-Fo2-1|Spiegare come gli intermediari autorizzati creano e rimborsano quote ETF|II|39|Paniere sottostante
+671|II-039.2|Fo2|mercati-Fo2-3|Ricostruire una negoziazione di quote ETF tra investitori sul mercato|II|39|Prezzi di acquisto e vendita
+672|II-039.3|Fo2|studio-Fo2-2|Identificare fonti di scostamento variabile fra ETF e indice|II|39|Deviazione standard
+673|II-039.4|Fo2|studio27-II-039.4|Collegare la forbice dei prezzi ETF ai costi del sottostante|II|39|Prezzi denaro e lettera
+674|II-039.5|Fo1|studio-Fo1-3|Spiegare perché le quote ETF trattano sopra o sotto il patrimonio|II|39|Valore netto unitario
+675|II-039.6|Fo2|studio-Fo2-3|Calcolare l’incidenza delle diverse spese di un ETF durante il possesso|II|39|Costi di negoziazione
+676|II-039.7|Fo1|studio-Fo1-7|Distinguere rischi di sottostante, negoziazione e struttura nella scelta degli ETF|II|39|Replica degli indici
+677|II-039.8|Fo2|mercati-Fo2-4|Scegliere impieghi degli ETF coerenti con obiettivi e vincoli del portafoglio|II|39|Esposizione azionaria
+678|II-040.1|Mi1|studio27-II-040.1|Collegare ipotesi della teoria dei prezzi senza arbitraggio e rendimenti multifattoriali|II|40|Premi fattoriali
+679|II-040.2|Ca2|aula-Ca2-1|Dimostrare se prezzi discordanti consentano un guadagno privo di rischio|II|40|Portafogli equivalenti
+680|II-040.3|Mi1|studio27-II-040.3|Calcolare rendimenti attesi da esposizioni e premi di più fattori|II|40|Modello fattoriale
+681|II-040.4|Mi1|studio27-II-040.4|Confrontare modelli con fattori economici, caratteristiche societarie o componenti statistiche|II|40|Regressione multipla
+682|II-040.5|Mi1|aula-Mi1-4|Interpretare coefficienti e residui di un modello a più fattori|II|40|Regressione multipla
+683|II-040.6|Mi1|aula-Mi1-4|Mostrare perché più dimensioni di rischio migliorano la lettura delle esposizioni|II|40|Diversificazione del rischio
+684|II-040.7|Az3|mercati-Az3-5|Attribuire il rischio relativo e leggere scarti di replica ed efficienza|II|40|Scarti dal riferimento
+685|II-041.1|Mi2|aula-Mi2-2|Leggere una soglia di perdita probabilistica su un orizzonte definito|II|41|Quantili delle perdite
+686|II-041.2|Mi2|studio27-II-041.2|Confrontare ipotesi dei metodi storico, parametrico e simulato per stimare il VaR|II|41|Distribuzione delle perdite
+687|II-041.3|Mi2|aula-Mi2-2|Stimare e interpretare il VaR con tre diverse tecniche|II|41|Quantili empirici
+688|II-041.4|Mi2|aula-Mi2-2|Motivare utilità e limiti del VaR nella lettura delle perdite estreme|II|41|Coda distributiva
+689|II-041.5|Mi2|aula-Mi2-2|Utilizzare indicatori complementari per descrivere le perdite oltre il VaR|II|41|Perdita condizionata
+690|II-041.6|Mi2|studio27-II-041.6|Confrontare sensibilità e scenari con soglie probabilistiche di rischio|II|41|Perdite ipotetiche
+691|II-041.7|Mi2|studio27-II-041.7|Usare esposizioni azionarie, obbligazionarie e opzionali per correggere rischi di mercato|II|41|Beta, duration e delta
+692|II-041.8|Mi2|aula-Mi2-3|Applicare sensibilità e scenari per individuare esposizioni critiche|II|41|Stress di mercato
+693|II-041.9|Mi2|aula-Mi2-3|Valutare vantaggi e fragilità delle sensibilità locali e degli stress|II|41|Rischi non lineari
+694|II-041.10|Mi2|aula-Mi2-1|Definire limiti di rischio, posizione, scenario e perdita per i mandati|II|41|Aggregazione del rischio
+695|II-041.11|Mi2|studio27-II-041.11|Usare il rischio aggiuntivo per distribuire capitale tra strategie|II|41|Rischio incrementale
+696|II-041.12|Mi2|studio27-II-041.12|Confrontare indicatori di rischio per banche, gestori, pensioni e assicurazioni|II|41|Vincoli istituzionali
+697|II-042.1|Nu2|pratica-sopravvissuti|Spiegare perché verificare una strategia su periodi passati|II|42|Strategia di investimento
+698|II-042.2|Nu2|studio27-II-042.2|Organizzare e confrontare diverse procedure di verifica storica delle strategie|II|42|Serie storiche finanziarie
+699|II-042.3|Nu2|studio27-II-042.3|Leggere indicatori e grafici dei risultati di una strategia simulata|II|42|Rendimenti cumulati
+700|II-042.4|Nu2|pratica-sopravvissuti|Riconoscere dati futuri, sopravvivenza e selezione opportunistica nelle prove storiche|II|42|Distorsioni del campione
+701|II-042.5|Nu2|studio27-II-042.5|Interpretare una prova costruita su uno scenario storico di mercato|II|42|Dati di mercato
+702|II-042.6|Nu2|studio27-II-042.6|Confrontare simulazioni da dati storici e da estrazioni modellate|II|42|Campionamento casuale
+703|II-042.7|Nu2|studio27-II-042.7|Motivare parametri e scelte di simulazione interpretandone gli esiti|II|42|Variabili casuali
+704|II-042.8|Po2|aula-Po2-2|Misurare quanto la conclusione dipende dai parametri adottati|II|42|Scenari alternativi
+705|II-043.1|Et1|studio27-II-043.1|Ricostruire vigilanza e procedimento disciplinare professionale del CFA Institute|II|43|Obblighi professionali
+706|II-043.2|Et1|aula-Et1-1-1|Associare le responsabilità etiche ai singoli standard e alle loro sezioni|II|43|Codice di condotta
+707|II-044.1|Et1|aula-Et1-1-2|Giudicare dilemmi di professionalità, indipendenza e integrità del professionista|II|44|Indipendenza di giudizio
+708|II-044.2|Et1|aula-Et1-1-2|Progettare procedure che proteggano l’autonomia professionale da pressioni esterne|II|44|Controlli di condotta
+709|II-045.1|Et1|aula-Et1-2-1|Distinguere ricerca lecita e condotte che violano l’integrità dei mercati|II|45|Informazioni pubbliche e riservate
+710|II-045.2|Et1|aula-Et1-2-2|Proporre barriere e verifiche contro scambi manipolativi o informati illecitamente|II|45|Integrità del mercato
+711|II-046.1|Et1|aula-Et1-3-2|Applicare obblighi verso clienti con esigenze, ordini o interessi differenti|II|46|Interesse del cliente
+712|II-046.2|Et1|aula-Et1-3-2|Prevenire violazioni di equità e diligenza nella gestione dei clienti|II|46|Procedure di allocazione
+713|II-047.1|Et1|aula-Et1-4-2|Riconoscere conflitti con il datore di lavoro durante incarichi e transizioni|II|47|Lealtà professionale
+714|II-047.2|Et1|aula-Et1-8-1|Definire controlli per incarichi esterni e responsabilità di supervisione|II|47|Autorizzazioni professionali
+715|II-048.1|Et1|aula-Et1-5-1|Verificare diligenza, comunicazione e tracciabilità delle raccomandazioni finanziarie|II|48|Fonti di ricerca
+716|II-048.2|Et1|aula-Et1-5-2|Progettare controlli sulla fondatezza delle analisi e sulle comunicazioni|II|48|Processo di ricerca
+717|II-049.1|Et1|aula-Et1-6-1|Riconoscere incentivi distorsivi e priorità improprie nelle operazioni personali|II|49|Conflitto di interessi
+718|II-049.2|Et1|aula-Et1-6-1|Impostare procedure per prevenire e rendere trasparenti i conflitti|II|49|Gestione dei conflitti
+719|II-050.1|Et1|aula-Et1-6-2|Giudicare l’uso della qualifica e gli obblighi nel programma CFA|II|50|Regole della qualifica
+720|II-050.2|Et1|aula-Et1-6-2|Proporre procedure per proteggere integrità del programma e uso della qualifica|II|50|Comunicazioni professionali
+721|II-051.1|Et1|aula-Et1-8-2|Valutare procedure aziendali e azioni individuali rispetto agli obblighi etici|II|51|Standard di condotta
+722|II-051.2|Et1|aula-Et1-8-2|Giustificare la conformità o violazione con fatti e regola applicabile|II|51|Fatti e responsabilità
+723|III-001.1|Ec2|studio27-III-001.1|Organizzare le ipotesi sui mercati prima di definire i pesi|III|1|Rendimenti attesi
+724|III-001.2|Ec2|aula-Ec2-3|Riconoscere distorsioni e instabilità delle previsioni finanziarie|III|1|Serie storiche
+725|III-001.3|Ec2|studio27-III-001.3|Distinguere uno shock esterno transitorio da un cambiamento della crescita potenziale|III|1|Produttività dei fattori
+726|III-001.4|Ec2|studio27-III-001.4|Trasferire la crescita strutturale nelle previsioni di rendimento|III|1|PIL potenziale
+727|III-001.5|Ec2|studio27-III-001.5|Confrontare indicatori anticipatori, modelli statistici e giudizio economico|III|1|Ciclo economico
+728|III-001.6|Ec2|studio27-III-001.6|Separare effetti ciclici immediati e aspettative di lungo periodo|III|1|Scorte e produzione
+729|III-001.7|Ec2|aula-Ec2-6|Confrontare le risposte delle diverse attività all’inflazione nelle fasi cicliche|III|1|Rendimento reale
+730|III-001.8|Ec2|studio27-III-001.8|Ricostruire come bilancio pubblico e tassi modificano la domanda aggregata|III|1|Politica economica
+731|III-001.9|Ec2|studio27-III-001.9|Leggere inclinazione della curva, prospettive cicliche e politiche economiche|III|1|Rendimenti per scadenza
+732|III-001.10|Ec2|studio27-III-001.10|Seguire la trasmissione internazionale di tassi, cambi e domanda|III|1|Bilancia dei pagamenti
+733|III-002.1|Ob3|studio-Ob3-1|Formulare più previsioni per il rendimento delle obbligazioni|III|2|Prezzo e cedola
+734|III-002.2|Ca2|aula-Ca2-5|Valutare il rischio sovrano dei titoli emergenti con indicatori macroeconomici|III|2|Debito in valuta
+735|III-002.3|Ec2|studio-Ec2-5|Stimare il rendimento azionario aggregato da utili, multipli e distribuzioni|III|2|Utile per azione
+736|III-002.4|Ec2|studio27-III-002.4|Identificare vulnerabilità specifiche delle azioni nei paesi emergenti|III|2|Rischio azionario
+737|III-002.5|Ec2|studio27-III-002.5|Prevedere rendimenti immobiliari considerando domanda locale e nuova offerta|III|2|Canone netto
+738|III-002.6|Ca2|aula-Ca2-2|Confrontare previsioni del cambio fondate su prezzi e rendimenti|III|2|Quotazione valutaria
+739|III-002.7|Ec2|studio27-III-002.7|Scegliere tra modelli storici e prospettici della volatilità|III|2|Varianza dei rendimenti
+740|III-002.8|Ec2|studio27-III-002.8|Motivare variazioni di un portafoglio internazionale dopo sorprese macroeconomiche|III|2|Pesi strategici
+741|III-003.1|Sa1|aula-Sa1-11|Assegnare responsabilità e controlli nelle decisioni di allocazione|III|3|Deleghe del mandato
+742|III-003.2|Po2|studio-Po2-1|Costruire il bilancio economico personale includendo redditi e obblighi futuri|III|3|Valore attuale
+743|III-003.3|Po2|aula-Po2-6|Distinguere mandati centrati sul patrimonio, sugli impegni o sui traguardi|III|3|Obiettivi finanziari
+744|III-003.4|Po2|aula-Po2-6|Associare a ciascun mandato una misura di rischio pertinente|III|3|Vincoli di spesa
+745|III-003.5|Po2|studio27-III-003.5|Definire classi di investimento coerenti con i rischi sistematici|III|3|Rischio di mercato
+746|III-003.6|Po2|studio27-III-003.6|Confrontare pesi per classi e ripartizione delle esposizioni fattoriali|III|3|Fattori comuni
+747|III-003.7|Po1|aula-Po1-7|Proporre pesi compatibili con priorità e limiti del cliente|III|3|Riserva e orizzonte
+748|III-003.8|Po2|studio27-III-003.8|Usare il mercato mondiale come punto di partenza strategico|III|3|Capitalizzazione di mercato
+749|III-003.9|Fo1|studio-Fo1-2|Tradurre la strategia in mandati attivi, repliche e strumenti disponibili|III|3|Fondi e indici
+750|III-003.10|Po1|aula-Po1-6|Valutare opportunità e costi delle politiche di ribilanciamento|III|3|Pesi obiettivo
+751|III-004.1|Po2|aula-Po2-2|Esaminare robustezza e limiti dell’ottimizzazione media-varianza|III|4|Varianza e covarianza
+752|III-004.2|Po1|aula-Po1-2|Difendere una combinazione efficiente ottenuta ottimizzando rischio e rendimento|III|4|Frontiera efficiente
+753|III-004.3|Po2|aula-Po2-1|Giudicare il portafoglio rispetto alle altre esposizioni del cliente|III|4|Capitale umano
+754|III-004.4|Po2|studio27-III-004.4|Motivare deviazioni personali rispetto ai pesi del mercato mondiale|III|4|Allocazione strategica
+755|III-004.5|Po2|studio27-III-004.5|Stressare una ripartizione con scenari simulati e ipotesi alternative|III|4|Distribuzioni di probabilità
+756|III-004.6|Po2|aula-Po2-5|Incorporare tempi di smobilizzo e richiami nella scelta delle attività|III|4|Flussi di cassa
+757|III-004.7|Mi2|aula-Mi2-1|Confrontare limiti di rischio assoluti e relativi a un indice|III|4|Scarti dal benchmark
+758|III-004.8|Po1|aula-Po1-4|Tradurre tolleranza personale e capacità finanziaria in limiti di investimento|III|4|Obiettivi e vincoli
+759|III-004.9|Mi1|aula-Mi1-4|Usare esposizioni fattoriali per costruire e diagnosticare un portafoglio|III|4|Sensibilità ai fattori
+760|III-004.10|Po2|aula-Po2-3|Collegare importo, scadenza e sensibilità degli impegni agli investimenti|III|4|Attualizzazione dei flussi
+761|III-004.11|Po2|aula-Po2-6|Confrontare soluzioni di investimento orientate alla copertura degli impegni|III|4|Attività e passività
+762|III-004.12|Po2|aula-Po2-3|Progettare una ripartizione che protegga il valore del surplus|III|4|Duration monetaria
+763|III-004.13|Po1|aula-Po1-7|Costruire portafogli dedicati a traguardi con priorità diverse|III|4|Calendario delle spese
+764|III-004.14|Po1|aula-Po1-5|Valutare regole empiriche di allocazione rispetto ad alternative quantitative|III|4|Pesi e volatilità
+765|III-004.15|Po1|aula-Po1-6|Scegliere calendario e soglie considerando costi e scostamenti|III|4|Ribilanciamento di portafoglio
+766|III-005.1|Po2|aula-Po2-5|Adattare i pesi a dimensione, liquidità, orizzonte e vincoli esterni|III|5|Mandato di gestione
+767|III-005.2|Po2|aula-Po2-4|Considerare l’effetto delle imposte su investimenti e ribilanciamenti|III|5|Costo fiscale
+768|III-005.3|Po1|aula-Po1-7|Rivedere la strategia dopo modifiche degli impegni finanziari|III|5|Capacità di rischio
+769|III-005.4|Po2|studio27-III-005.4|Valutare variazioni tattiche rispetto alla composizione strategica|III|5|Pesi obiettivo
+770|III-005.5|Sa1|aula-Sa1-7|Individuare distorsioni psicologiche e correggere le scelte di allocazione|III|5|Preferenze del cliente
+771|III-006.1|Az3|studio27-III-006.1|Spiegare il ruolo delle azioni in un patrimonio diversificato|III|6|Dividendo e prezzo
+772|III-006.2|Az3|studio27-III-006.2|Suddividere l’universo azionario per mandati omogenei e confrontabili|III|6|Classificazione di titoli
+773|III-006.3|Az1|az-10-02|Stimare l’impatto di proventi e spese sul risultato azionario|III|6|Rendimento totale
+774|III-006.4|Az1|az-7-06|Esaminare voto e dialogo del gestore con le società partecipate|III|6|Diritti azionari
+775|III-006.5|Az3|studio-Az3-4|Argomentare quanto discostarsi dalla replica di un indice azionario|III|6|Gestione attiva
+776|III-006.6|Az1|az-8-04|Scegliere un termine di confronto coerente con il portafoglio azionario|III|6|Indici di mercato
+777|III-007.1|Ob3|studio27-III-007.1|Distinguere le funzioni delle obbligazioni e i mandati corrispondenti|III|7|Cedole e scadenze
+778|III-007.2|Ob3|studio-Ob3-6|Interpretare rischio, rendimento e correlazioni dei portafogli obbligazionari|III|7|Duration e spread
+779|III-007.3|Ob3|studio27-III-007.3|Confrontare liquidità e difficoltà operative dei segmenti obbligazionari|III|7|Scambi e prezzi
+780|III-007.4|Ob3|studio-Ob3-1|Scomporre il rendimento obbligazionario su un orizzonte dato|III|7|Valore dei flussi
+781|III-007.5|Ob3|studio27-III-007.5|Valutare metodi e rischi della leva sui titoli a reddito fisso|III|7|Finanziamento garantito
+782|III-007.6|Ob3|studio27-III-007.6|Adattare il portafoglio obbligazionario al regime fiscale del cliente|III|7|Rendimento netto
+783|III-007.7|Po2|aula-Po2-6|Spiegare come investire tenendo conto delle passività promesse|III|7|Attualizzazione delle passività
+784|III-007.8|Ob3|studio-Ob3-2|Sincronizzare gli incassi obbligazionari con le uscite programmate|III|7|Scadenza dei titoli
+785|III-007.9|Ob3|studio27-III-007.9|Valutare rischi e benefici di una scala di scadenze obbligazionarie|III|7|Rischio di reinvestimento
+786|III-008.1|Po2|studio27-III-008.1|Individuare il contributo degli investimenti alternativi a un portafoglio diversificato|III|8|Diversificazione dei rischi
+787|III-008.2|Po2|studio27-III-008.2|Confrontare titoli obbligazionari e alternativi durante un ribasso azionario|III|8|Correlazioni in crisi
+788|III-008.3|Po2|studio27-III-008.3|Confrontare classificazioni tradizionali e fattoriali includendo investimenti alternativi|III|8|Fattori di rischio
+789|III-008.4|Al1|studio-Al1-9|Valutare condizioni e caratteristiche specifiche delle diverse attività alternative|III|8|Vincoli dei fondi
+790|III-008.5|Po2|aula-Po2-5|Giudicare l’idoneità di un fondo alternativo per il cliente|III|8|Fabbisogno di liquidità
+791|III-008.6|Po2|studio27-III-008.6|Confrontare metodi per dimensionare investimenti alternativi in portafoglio|III|8|Pesi strategici
+792|III-008.7|Po2|aula-Po2-5|Pianificare la liquidità necessaria per gli impegni nei fondi privati|III|8|Richiami di capitale
+793|III-008.8|Al1|mercati-Al1-9|Sorvegliare il programma di investimenti alternativi nel tempo|III|8|Flussi e valutazioni
+794|III-009.1|Sa1|studio27-III-009.1|Distinguere componenti e origini della ricchezza privata nelle diverse economie|III|9|Patrimonio personale
+795|III-009.2|Po2|aula-Po2-1|Collegare fasi della vita, capitale umano e patrimonio finanziario|III|9|Redditi futuri
+796|III-009.3|Sa1|aula-Sa1-5|Giustificare rischio e vincoli del cliente considerando stipendio e investimenti|III|9|Reddito da lavoro
+797|III-009.4|Sa1|aula-Sa1-4|Valutare come inflazione e diverse imposte modificano le decisioni personali|III|9|Rendimento netto reale
+798|III-009.5|Sa1|aula-Sa1-11|Redigere un mandato personale distinguendolo da quello istituzionale|III|9|Priorità dei clienti
+799|III-010.1|Sa1|studio27-III-010.1|Identificare caratteristiche ricorrenti degli investitori istituzionali|III|10|Clienti e mandati
+800|III-010.2|Sa1|aula-Sa1-11|Spiegare come un ente struttura la propria politica di investimento|III|10|Vincoli istituzionali
+801|III-010.3|Po2|aula-Po2-6|Ricostruire beneficiari, scadenze, impegni e liquidità di istituzioni diverse|III|10|Struttura delle passività
+802|III-010.4|Sa1|studio27-III-010.4|Distinguere vincoli normativi e fiscali per tipo di istituzione|III|10|Forme istituzionali
+803|III-010.5|Sa1|aula-Sa1-8|Valutare un piano pensionistico considerando promotore, beneficiari e copertura|III|10|Prestazione definita
+804|III-010.6|Sa1|aula-Sa1-11|Valutare la coerenza di un mandato istituzionale con la missione|III|10|Politica di investimento
+805|III-010.7|Sa1|studio27-III-010.7|Confrontare portafogli di fondazioni, università, fondi pensione e fondi sovrani|III|10|Finalità istituzionali
+806|III-010.8|Sa1|aula-Sa1-10|Interpretare le scelte di bilancio di banche e assicurazioni|III|10|Sensibilità ai tassi
+807|III-011.1|Mi2|aula-Mi2-5|Separare commissioni, impatto, ritardi e costi delle quantità ineseguite|III|11|Ordini di borsa
+808|III-011.2|Fo2|mercati-Fo2-3|Calcolare spread effettivo e costo rispetto al prezzo ponderato per volumi|III|11|Denaro e lettera
+809|III-011.3|Mi2|aula-Mi2-5|Confrontare l’esecuzione reale con un ordine teorico immediato|III|11|Prezzo di decisione
+810|III-011.4|Mi2|studio27-III-011.4|Individuare perché gli scambi si sono spostati verso sistemi elettronici|III|11|Struttura dei mercati
+811|III-011.5|Mi2|studio27-III-011.5|Spiegare gli effetti della dispersione degli ordini fra sedi|III|11|Libro degli ordini
+812|III-011.6|Mi2|studio27-III-011.6|Distinguere gli operatori elettronici per finalità e modalità operative|III|11|Intermediari finanziari
+813|III-011.7|Mi2|studio27-III-011.7|Confrontare il funzionamento e gli usi dei sistemi elettronici|III|11|Meccanismi di negoziazione
+814|III-011.8|Mi2|studio27-III-011.8|Spiegare il vantaggio economico di una latenza ridotta|III|11|Priorità degli ordini
+815|III-011.9|Mi2|studio27-III-011.9|Analizzare rischi degli scambi automatizzati e presidi di vigilanza|III|11|Mercati regolamentati
+816|III-011.10|Et1|aula-Et1-2-2|Riconoscere condotte abusive osservabili nella sorveglianza degli scambi|III|11|Manipolazione di mercato
+817|III-012.1|Sa1|aula-Sa1-10|Valutare i rischi finanziari di una strategia istituzionale|III|12|Limiti e passività
+818|III-012.2|Sa1|studio27-III-012.2|Ricostruire rischi ambientali e sociali di un investimento istituzionale|III|12|Rischi non finanziari
+819|III-012.3|Sa1|studio27-III-012.3|Valutare congiuntamente conseguenze finanziarie e non finanziarie del mandato|III|12|Analisi delle esposizioni
+820|III-012.4|Sa1|studio27-III-012.4|Mitigare i rischi di partecipazioni dirette istituzionali di lunga durata|III|12|Investimenti illiquidi
+821|III-012.5|Mi2|aula-Mi2-1|Diagnosticare carenze del sistema aziendale di gestione dei rischi|III|12|Presidi e deleghe
+822|III-013.1|Mi1|studio27-III-013.1|Collegare misurazione dei risultati, attribuzione delle cause e valutazione professionale|III|13|Rendimento attivo
+823|III-013.2|Mi1|aula-Mi1-3|Definire controlli per un’attribuzione aderente al processo decisionale|III|13|Scostamenti dal benchmark
+824|III-013.3|Mi1|studio27-III-013.3|Distinguere fonti di rischio e rendimento a diversi livelli decisionali|III|13|Contributi al risultato
+825|III-013.4|Mi1|studio27-III-013.4|Confrontare attribuzioni basate su rendimenti, posizioni o singole transazioni|III|13|Composizione del portafoglio
+826|III-013.5|Mi1|aula-Mi1-3|Interpretare la scomposizione del risultato relativo tra scelte gestionali|III|13|Pesi e rendimenti
+827|III-013.6|Mi1|studio27-III-013.6|Interpretare contributi di curva, spread e selezione al risultato obbligazionario|III|13|Sensibilità obbligazionarie
+828|III-013.7|Po1|aula-Po1-5|Scegliere come ripartire il rischio tra decisioni e strumenti|III|13|Contributi al rischio
+829|III-013.8|Mi1|studio27-III-013.8|Separare gli effetti delle decisioni del proprietario da quelle delegate|III|13|Mandato e flussi
+830|III-013.9|Mi1|studio27-III-013.9|Impostare un confronto di performance fondato sugli impegni futuri|III|13|Valore delle passività
+831|III-013.10|Az1|az-8-02|Classificare gli indici patrimoniali usati per confrontare i rendimenti|III|13|Ponderazione degli indici
+832|III-013.11|Az1|az-8-04|Verificare quanto un benchmark rappresenti la strategia dichiarata|III|13|Universo investibile
+833|III-013.12|Mi1|aula-Mi1-6|Mostrare come un benchmark inadatto alteri il giudizio sul gestore|III|13|Rendimento relativo
+834|III-013.13|Mi1|studio27-III-013.13|Identificare ostacoli al confronto dei risultati degli investimenti alternativi|III|13|Valutazione dei fondi
+835|III-013.14|Mi1|aula-Mi1-2|Calcolare Sortino, appraisal, cattura dei movimenti e profondità e durata dei ribassi|III|13|Rischio e rendimento
+836|III-013.15|Mi1|aula-Mi1-2|Valutare quando gli indicatori di performance diventano fuorvianti|III|13|Rapporti di performance
+837|III-013.16|Mi1|aula-Mi1-6|Distinguere capacità persistente del gestore e risultati fortuiti|III|13|Alfa e incertezza
+838|III-014.1|Mi1|aula-Mi1-6|Pianificare selezione del gestore e verifiche organizzative e operative|III|14|Mandati di gestione
+839|III-014.2|Mi1|studio-Mi1-6|Confrontare i costi di assumere o scartare erroneamente un gestore|III|14|Test di ipotesi
+840|III-014.3|Mi1|studio27-III-014.3|Confrontare lo stile dedotto da rendimenti e partecipazioni effettive|III|14|Esposizioni fattoriali
+841|III-014.4|Mi1|studio-Mi1-7|Valutare il gestore durante rialzi, ribassi e tempi di recupero|III|14|Rendimento cumulato
+842|III-014.5|Mi1|aula-Mi1-6|Verificare la coerenza tra metodo dichiarato e decisioni del gestore|III|14|Stile di gestione
+843|III-014.6|Mi1|studio27-III-014.6|Limitare le distorsioni comportamentali nelle decisioni del gruppo di investimento|III|14|Distorsioni cognitive
+844|III-014.7|Mi1|studio27-III-014.7|Confrontare costi e flessibilità di fondi comuni e gestioni individuali|III|14|Veicoli collettivi
+845|III-014.8|Mi1|studio27-III-014.8|Confrontare forme contrattuali della gestione e incentivi delle clausole|III|14|Mandato fiduciario
+846|III-014.9|Al1|mercati-Al1-7|Distinguere tre strutture di remunerazione legate ai risultati|III|14|Commissioni variabili
+847|III-014.10|Al1|mercati-Al1-7|Applicare un contratto di commissioni a diversi risultati del fondo|III|14|Soglia di rendimento
+848|III-015.1|Et1|aula-Et1-7-1|Spiegare a chi giovano i GIPS e quali risultati disciplinano|III|15|Rendicontazione della gestione
+849|III-015.2|Mi1|studio27-III-015.2|Definire perimetro societario e discrezionalità nella conformità GIPS|III|15|Mandati di gestione
+850|III-015.3|Mi1|studio27-III-015.3|Trattare liquidità, costi e flussi esterni nei rendimenti GIPS|III|15|Rendimenti ponderati
+851|III-015.4|Mi1|studio27-III-015.4|Applicare l’ordine preferenziale delle fonti di valutazione secondo i GIPS|III|15|Prezzo equo
+852|III-015.5|Et1|aula-Et1-7-2|Aggregare i rendimenti dei portafogli usando le ponderazioni GIPS|III|15|Media ponderata
+853|III-015.6|Mi1|studio27-III-015.6|Stabilire se i vincoli di un cliente lasciano discrezionalità gestionale|III|15|Mandati e deleghe
+854|III-015.7|Et1|aula-Et1-7-1|Raggruppare portafogli secondo strategia, obiettivi e mandato GIPS|III|15|Definizione di composite
+855|III-015.8|Et1|aula-Et1-7-1|Datare ingressi, trasferimenti e cessazioni dei mandati nei composite|III|15|Portafogli discrezionali
+856|III-015.9|Mi1|studio27-III-015.9|Verificare le informazioni obbligatorie nella presentazione dei risultati GIPS|III|15|Storico dei rendimenti
+857|III-015.10|Mi1|studio27-III-015.10|Valutare quando collegare uno storico dopo cambiamenti di società|III|15|Continuità del mandato
+858|III-015.11|Mi1|studio27-III-015.11|Illustrare limiti, finalità e svolgimento della verifica GIPS|III|15|Conformità degli intermediari
+859|III-016.1|De3|mercati-De3-1|Replicare l’esposizione a un’attività attraverso opzioni e finanziamento|III|16|Parità put-call
+860|III-016.2|De3|studio27-III-016.2|Ricostruire profitto, pareggio e rischi della vendita coperta di call|III|16|Opzioni di acquisto
+861|III-016.3|De3|studio-De3-1|Valutare protezione, costo e pareggio di una put sull’attività posseduta|III|16|Opzioni di vendita
+862|III-016.4|De3|studio27-III-016.4|Confrontare delta di put protettiva, call coperta e copertura a termine|III|16|Sensibilità delle opzioni
+863|III-016.5|De3|studio27-III-016.5|Confrontare acquisto di call e vendita di put su posizione corta|III|16|Vendita allo scoperto
+864|III-016.6|De3|mercati-De3-2|Valutare costi, rischi, pareggi e risultati di spread, straddle e collar|III|16|Payoff delle opzioni
+865|III-016.7|De3|studio27-III-016.7|Motivare l’uso di combinazioni di opzioni con scadenze differenti|III|16|Valore temporale
+866|III-016.8|De3|studio27-III-016.8|Interpretare curvature e asimmetrie della volatilità implicita per strike|III|16|Volatilità implicita
+867|III-016.9|De1|mercati-De1-3|Scegliere opzioni coerenti con obiettivi di protezione e rendimento|III|16|Costo del premio
+868|III-016.10|De3|studio-De3-7|Dimensionare posizioni in opzioni per ottenere il rischio azionario desiderato|III|16|Esposizione azionaria
+869|III-017.1|De3|mercati-De3-3|Regolare il rischio di tasso tramite swap, future e contratti a termine|III|17|Duration e DV01
+870|III-017.2|De3|mercati-De3-5|Modificare il rischio valutario con contratti a termine, future e swap|III|17|Cambio a termine
+871|III-017.3|De3|studio-De3-4|Gestire l’esposizione azionaria tramite swap, future e contratti a termine|III|17|Beta di portafoglio
+872|III-017.4|De3|studio-De3-6|Usare contratti su volatilità e varianza distinguendo i rischi residui|III|17|Varianza realizzata
+873|III-017.5|De3|studio-De3-3|Centrare obiettivi di sensibilità azionaria e di tasso mediante derivati|III|17|Beta e duration
+874|III-017.6|De3|mercati-De3-4|Usare derivati per allocazione, ribilanciamento e lettura delle attese|III|17|Contratti derivati
+875|III-018.1|Ca1|studio-Ca1-5|Misurare come il cambio modifica risultato e rischio del portafoglio|III|18|Rendimenti in valuta
+876|III-018.2|Ca1|aula-Ca1-5|Confrontare gradi di copertura valutaria rispetto agli obiettivi strategici|III|18|Esposizione netta
+877|III-018.3|Ca2|aula-Ca2-6|Proporre una politica valutaria coerente con mercati e vincoli del cliente|III|18|Flussi in valuta
+878|III-018.4|Ca2|aula-Ca2-3|Confrontare strategie valutarie fondamentali, tecniche, di carry e di volatilità|III|18|Differenziali di tasso
+879|III-018.5|De3|studio27-III-018.5|Rivedere posizioni valutarie tattiche al variare dei segnali economici|III|18|Rischio di cambio
+880|III-018.6|De3|studio-De3-5|Aggiornare la copertura con contratti a termine e swap valutari|III|18|Nozionale di copertura
+881|III-018.7|De3|mercati-De3-5|Ridisegnare la protezione valutaria confrontando costo e partecipazione ai rialzi|III|18|Valore dei forward
+882|III-018.8|De3|studio27-III-018.8|Dimensionare una copertura indiretta o aggregata per più valute|III|18|Correlazione fra cambi
+883|III-018.9|De3|studio27-III-018.9|Individuare ostacoli alla gestione dei cambi nei mercati emergenti|III|18|Regimi di cambio
+884|III-019.1|Et1|studio27-III-019.1|Ricostruire responsabilità e fasi di un procedimento disciplinare professionale|III|19|Funzione degli standard
+885|III-019.2|Et1|aula-Et1-1-1|Collegare ogni dovere del codice alle sue specifiche disposizioni|III|19|Responsabilità professionale
+886|III-020.1|Et1|aula-Et1-1-2|Valutare l’indipendenza professionale di chi accetta un beneficio|III|20|Conflitto di interessi
+887|III-020.2|Et1|aula-Et1-1-2|Proporre controlli che proteggano autonomia e competenza del professionista|III|20|Obiettività del giudizio
+888|III-021.1|Et1|aula-Et1-2-1|Distinguere ricerca lecita e uso improprio di informazioni riservate|III|21|Rilevanza delle notizie
+889|III-021.2|Et1|aula-Et1-8-2|Predisporre barriere contro operazioni basate su informazioni sensibili|III|21|Integrità del mercato
+890|III-022.1|Et1|aula-Et1-3-1|Giudicare se una proposta rispetta interessi e vincoli del cliente|III|22|Profilo e mandato
+891|III-022.2|Et1|aula-Et1-3-2|Definire procedure per assegnare equamente ordini parzialmente eseguiti|III|22|Ordini aggregati
+892|III-023.1|Et1|aula-Et1-4-1|Riconoscere i limiti di lealtà verso il datore di lavoro|III|23|Riservatezza e archivi
+893|III-023.2|Et1|aula-Et1-4-2|Organizzare autorizzazioni preventive per compensi esterni potenzialmente conflittuali|III|23|Compensi accessori
+894|III-024.1|Et1|aula-Et1-5-1|Verificare solidità e tracciabilità delle conclusioni di un’analisi|III|24|Affidabilità delle fonti
+895|III-024.2|Et1|aula-Et1-5-2|Stabilire presidi per comunicare costi, rischi e ipotesi|III|24|Rendimento netto
+896|III-025.1|Et1|aula-Et1-6-1|Individuare incentivi occulti dietro un consiglio finanziario|III|25|Relazioni commerciali
+897|III-025.2|Et1|aula-Et1-6-1|Progettare disclosure e controlli preventivi sui conflitti di interesse|III|25|Benefici da segnalazione
+898|III-026.1|Et1|aula-Et1-6-2|Valutare dichiarazioni pubbliche su qualifiche professionali ed esami sostenuti|III|26|Qualifiche e certificazioni
+899|III-026.2|Et1|aula-Et1-6-2|Prevenire comunicazioni che compromettono l’integrità di qualifiche ed esami|III|26|Riservatezza delle prove
+900|III-027.1|Et1|aula-Et1-8-2|Valutare decisioni e procedure applicando insieme più standard professionali|III|27|Doveri del comitato
+901|III-027.2|Et1|aula-Et1-8-2|Motivare il giudizio etico collegando fatti, obblighi ed eccezioni|III|27|Standard di condotta
+902|III-028.1|Et1|aula-Et1-8-1|Illustrare i vantaggi organizzativi di un codice per gestori|III|28|Governance del gestore
+903|III-028.2|Et1|studio27-III-028.2|Ricondurre i sei principi dei gestori a responsabilità concrete|III|28|Codici professionali
+904|III-028.3|Et1|aula-Et1-8-1|Esaminare la conformità operativa del gestore al codice societario|III|28|Controlli e deleghe
+905|III-028.4|Et1|aula-Et1-8-1|Ideare controlli aziendali per prevenire condotte vietate ai gestori|III|28|Segnalazioni e controlli
+906|PM-001.1|Az3|studio27-PM-001.1|Confrontare indici per esposizione a fattori e capitalizzazione di mercato|PM|1|Pesi per flottante
+907|PM-001.2|Az1|az-8-02|Distinguere strategie azionarie indicizzate secondo regole di costruzione differenti|PM|1|Composizione degli indici
+908|PM-001.3|Fo2|mercati-Fo2-4|Scegliere come acquistare esposizione a un indice azionario|PM|1|Quote e derivati
+909|PM-001.4|Az3|studio-Az3-2|Confrontare replica integrale, campione stratificato e portafoglio ottimizzato|PM|1|Pesi dell’indice
+910|PM-001.5|Az3|mercati-Az3-2|Diagnosticare gli scostamenti variabili dall’indice e limitarne le cause|PM|1|Dispersione degli scarti
+911|PM-001.6|Fo2|mercati-Fo2-2|Scomporre rendimento e rischio della replica azionaria|PM|1|Rendimento totale
+912|PM-002.1|Az3|studio27-PM-002.1|Confrontare selezione discrezionale e modelli quantitativi di gestione attiva|PM|2|Analisi delle imprese
+913|PM-002.2|Az3|studio-Az3-3|Motivare una selezione attiva partendo dai fondamentali aziendali|PM|2|Multipli azionari
+914|PM-002.3|Az3|studio27-PM-002.3|Tradurre una previsione macroeconomica in posizioni azionarie settoriali|PM|2|Ciclo e settori
+915|PM-002.4|Az3|studio27-PM-002.4|Progettare scelte azionarie attive tramite esposizioni fattoriali|PM|2|Premio per rischio
+916|PM-002.5|Az3|studio27-PM-002.5|Analizzare una campagna azionaria per incidere sulle scelte societarie|PM|2|Diritti di voto
+917|PM-002.6|Az3|studio27-PM-002.6|Distinguere strategie statistiche da opportunità dovute alla microstruttura|PM|2|Prezzi e negoziazione
+918|PM-002.7|Az1|az-5-18|Costruire una strategia azionaria attiva fondata sui bilanci|PM|2|Valutazione fondamentale
+919|PM-002.8|Az3|studio27-PM-002.8|Sviluppare regole quantitative per una strategia azionaria replicabile|PM|2|Validazione dei modelli
+920|PM-002.9|Az3|studio27-PM-002.9|Classificare lo stile di investimento di portafogli azionari|PM|2|Caratteristiche dei titoli
+921|PM-003.1|Az3|studio27-PM-003.1|Tradurre convinzioni del gestore in regole di portafoglio|PM|3|Mandato e vincoli
+922|PM-003.2|Az3|studio27-PM-003.2|Confrontare metodi di costruzione di un portafoglio azionario attivo|PM|3|Pesi attivi
+923|PM-003.3|Az3|studio-Az3-4|Distinguere distanza dei pesi e volatilità del risultato relativo|PM|3|Pesi e rendimenti
+924|PM-003.4|Po1|aula-Po1-5|Ripartire il rischio disponibile tra decisioni del gestore|PM|3|Contributi al rischio
+925|PM-003.5|Mi2|aula-Mi2-4|Misurare come limiti diversi modificano le posizioni azionarie ammissibili|PM|3|Rischio di mercato
+926|PM-003.6|Az3|studio27-PM-003.6|Valutare effetti di dimensione, liquidità e rotazione sulle posizioni|PM|3|Costi di esecuzione
+927|PM-003.7|Az3|mercati-Az3-5|Giudicare l’efficienza della costruzione rispetto al mandato assegnato|PM|3|Rischio attivo
+928|PM-003.8|Az3|studio-Az3-5|Confrontare profili long only, estesi, long-short e neutrali con copertura azionaria|PM|3|Esposizione lorda e netta
+929|PM-004.1|Ob3|mercati-Ob3-2|Confrontare soluzioni obbligazionarie per coprire un’unica passività certa|PM|4|Duration di Macaulay
+930|PM-004.2|Ob3|mercati-Ob3-2|Scegliere tecniche di copertura per una o più uscite|PM|4|Valore attuale
+931|PM-004.3|Po2|aula-Po2-3|Provare strategie di copertura sotto curve dei tassi differenti|PM|4|Duration di attività e passività
+932|PM-004.4|Ob3|mercati-Ob3-2|Individuare rischi residui dopo avere immunizzato le passività|PM|4|Sensibilità monetaria
+933|PM-004.5|Ob3|studio-Ob3-3|Riconoscere gli ostacoli alla replica di un indice obbligazionario|PM|4|Scadenze e sensibilità
+934|PM-004.6|Ob3|mercati-Ob3-3|Confrontare vie passive per ottenere esposizione obbligazionaria|PM|4|Campione e indice
+935|PM-004.7|Ob3|studio27-PM-004.7|Difendere un riferimento rappresentativo del mandato obbligazionario|PM|4|Vincoli di mandato
+936|PM-005.1|Ob3|mercati-Ob3-1|Scomporre gli effetti della curva sul rendimento obbligazionario|PM|5|Duration e prezzi
+937|PM-005.2|Ob3|studio27-PM-005.2|Costruire il portafoglio quando la previsione coincide con i forward|PM|5|Tassi a termine
+938|PM-005.3|Ob3|mercati-Ob3-4|Tradurre divergenze su livello, pendenza e curvatura in posizioni|PM|5|Pendenza e curvatura
+939|PM-005.4|Ob3|studio27-PM-005.4|Selezionare esposizioni coerenti con la volatilità attesa dei tassi|PM|5|Convessità e opzioni
+940|PM-005.5|Ob3|mercati-Ob3-3|Confrontare le sensibilità per scadenza con quelle del riferimento|PM|5|Duration per nodo
+941|PM-005.6|Ob3|studio27-PM-005.6|Costruire operazioni relative su curve denominate in valute diverse|PM|5|Tassi e cambio
+942|PM-005.7|Ob3|mercati-Ob3-4|Stimare rischio e rendimento di una posizione sulla curva|PM|5|Valore per punto base
+943|PM-006.1|Ob3|mercati-Ob3-5|Mappare i rischi di portafogli esposti ai differenziali creditizi|PM|6|Rischio di insolvenza
+944|PM-006.2|Ob3|studio27-PM-006.2|Confrontare misure dello spread isolando le opzioni incorporate|PM|6|Opzioni di richiamo
+945|PM-006.3|Ob1|mercati-Ob1-5|Costruire una selezione creditizia basata sui singoli emittenti|PM|6|Copertura degli interessi
+946|PM-006.4|Ob3|studio27-PM-006.4|Determinare esposizioni creditizie partendo dallo scenario macroeconomico|PM|6|Ciclo del credito
+947|PM-006.5|Ob1|mercati-Ob1-8|Gestire l’illiquidità nelle negoziazioni di titoli di credito|PM|6|Differenziale denaro e lettera
+948|PM-006.6|Ob3|mercati-Ob3-5|Misurare e mitigare perdite estreme in un portafoglio crediti|PM|6|Dipendenza fra insolvenze
+949|PM-006.7|Ob2|studio-Ob2-7|Usare contratti di protezione per modificare l’esposizione creditizia attiva|PM|6|Premio del CDS
+950|PM-006.8|Ob3|studio-Ob3-5|Tradurre una previsione sugli spread in posizioni creditizie alternative|PM|6|Sensibilità allo spread
+951|PM-006.9|Ob3|studio27-PM-006.9|Selezionare esposizioni creditizie tra mercati di Paesi differenti|PM|6|Credito e rischio Paese
+952|PM-006.10|Ob1|studio-Ob1-9|Confrontare tranche strutturate e obbligazioni societarie nel portafoglio|PM|6|Priorità dei rimborsi
+953|PM-006.11|Ob3|studio27-PM-006.11|Valutare dati, risultati e limiti degli strumenti per gestori obbligazionari|PM|6|Modelli di rischio
+954|PM-007.1|Az1|az-6-03|Collegare la ragione dello scambio alla modalità di esecuzione|PM|7|Tipologie di ordine
+955|PM-007.2|Az1|az-6-03|Selezionare dati utili per decidere come negoziare|PM|7|Libro degli ordini
+956|PM-007.3|Fo2|mercati-Fo2-3|Confrontare riferimenti per giudicare il prezzo di esecuzione|PM|7|Prezzo di decisione
+957|PM-007.4|Az1|az-6-03|Difendere una strategia esecutiva coerente con un ordine concreto|PM|7|Impatto sul prezzo
+958|PM-007.5|Mi2|studio27-PM-007.5|Scegliere la famiglia di algoritmi adatta allo scambio|PM|7|Liquidità e urgenza
+959|PM-007.6|Mi2|studio27-PM-007.6|Confrontare vincoli esecutivi nei mercati a pronti e derivati|PM|7|Strutture di mercato
+960|PM-007.7|Mi2|aula-Mi2-5|Quantificare costi espliciti, scostamenti di prezzo e mancata esecuzione|PM|7|Costo opportunità
+961|PM-007.8|Az1|mercati-Az1-6|Valutare la qualità di uno scambio rispetto alla decisione iniziale|PM|7|Scarto di attuazione
+962|PM-007.9|Et1|aula-Et1-8-1|Verificare trasparenza, controlli e conservazione dei registri di negoziazione|PM|7|Responsabilità di supervisione
+963|PM-008.1|Po2|aula-Po2-5|Selezionare strumenti per fronteggiare fabbisogni di liquidità del portafoglio|PM|8|Calendario degli incassi
+964|PM-008.2|Sa1|studio27-PM-008.2|Valutare il premio per vincoli prolungati di liquidità|PM|8|Rendimenti di periodo
+965|PM-008.3|Po2|aula-Po2-6|Ricalibrare l’allocazione conciliando rendimento, rischio e impegni di cassa|PM|8|Mandato e liquidità
+966|PM-008.4|Et1|aula-Et1-6-1|Applicare i doveri professionali durante la scelta di un gestore|PM|8|Conflitto di interessi
+967|PM-008.5|De3|mercati-De3-4|Confrontare costo e rischio di esposizioni fisiche e sintetiche|PM|8|Future su indice
+968|PM-008.6|De3|studio-De3-4|Usare derivati per ribilanciare o correggere tatticamente il portafoglio|PM|8|Beta del portafoglio
+969|PM-008.7|Sa1|studio27-PM-008.7|Integrare fattori ambientali, sociali e di governance nei mandati istituzionali|PM|8|Mandato istituzionale
+970|MP-001.1|Al1|mercati-Al1-9|Confrontare strutture, prezzi e liquidità dei mercati pubblici e privati|MP|1|Quote e valutazioni
+971|MP-001.2|Al1|studio27-MP-001.2|Selezionare veicoli e modalità per investire in mercati privati|MP|1|Impegni di capitale
+972|MP-001.3|Al1|mercati-Al1-8|Interpretare capitale restituito, residuo e totale rispetto ai versamenti|MP|1|Richiami e distribuzioni
+973|MP-001.4|Al1|studio27-MP-001.4|Confrontare rischio e rendimento strategico degli attivi privati e quotati|MP|1|Rischio di liquidità
+974|MP-002.1|Al1|studio27-MP-002.1|Descrivere i compiti del socio gestore di un fondo privato|MP|2|Struttura dei fondi
+975|MP-002.2|Al1|mercati-Al1-7|Valutare incentivi e rendimento netto del sottoscrittore di fondi privati|MP|2|Commissioni e soglie
+976|MP-002.3|Al2|mercati-Al2-6|Riconoscere imprese adatte al capitale privato e possibili leve di crescita|MP|2|Margini e debito
+977|MP-002.4|Al1|studio27-MP-002.4|Collegare verifiche preliminari e piano industriale alla decisione privata|MP|2|Analisi dell’impresa
+978|MP-002.5|Al1|studio27-MP-002.5|Confrontare vie di uscita dal capitale privato e valori realizzabili|MP|2|Valutazione alla cessione
+979|MP-003.1|Al2|studio27-MP-003.1|Associare strategie di capitale privato alle fasi dell’impresa|MP|3|Capitale di rischio
+980|MP-003.2|Al2|studio-Al2-3|Distinguere finanziamento iniziale e capitale destinato alla crescita|MP|3|Valore preinvestimento
+981|MP-003.3|Al2|studio-Al2-6|Spiegare acquisizioni di controllo finanziate con capitale proprio e debito|MP|3|Leva finanziaria
+982|MP-003.4|Al2|mercati-Al2-6|Valutare partecipazioni nelle fasi iniziali, di crescita e di acquisizione|MP|3|Multipli di uscita
+983|MP-003.5|Al2|studio27-MP-003.5|Posizionare il capitale privato rispetto alle altre classi di investimento|MP|3|Orizzonte di investimento
+984|MP-004.1|Al1|studio-Al1-4|Pianificare il finanziamento privato lungo il ciclo dell’investimento|MP|4|Servizio del debito
+985|MP-004.2|Al1|studio27-MP-004.2|Selezionare prestiti a leva, obbligazioni speculative o convertibili nelle operazioni private|MP|4|Priorità dei creditori
+986|MP-004.3|Al1|studio27-MP-004.3|Distinguere debito mezzanino e finanziamento privato in tranche unica|MP|4|Subordinazione dei prestiti
+987|MP-004.4|Al1|mercati-Al1-3|Interpretare coperture e rapporti finanziari nella valutazione del credito privato|MP|4|Flussi disponibili
+988|MP-004.5|Al1|studio27-MP-004.5|Confrontare rischio e rendimento del debito privato con altre esposizioni|MP|4|Struttura del capitale
+989|MP-005.1|Al2|studio-Al2-5|Riconoscere rischi di operazioni condizionate a eventi societari straordinari|MP|5|Scenari probabilistici
+990|MP-005.2|Fi2|studio27-MP-005.2|Esaminare alternative finanziarie e strategie su emittenti in difficoltà|MP|5|Ordine dei creditori
+991|MP-005.3|Fi2|studio27-MP-005.3|Analizzare investimenti complessi generati da dislocazioni finanziarie|MP|5|Squilibri di liquidità
+992|MP-005.4|Al2|studio-Al2-5|Verificare dati e stimare il valore in operazioni straordinarie|MP|5|Valore condizionato
+993|MP-005.5|Fi2|studio27-MP-005.5|Confrontare situazioni speciali e credito privato nell’allocazione strategica|MP|5|Rischio di evento
+994|MP-006.1|Al1|mercati-Al1-1|Illustrare i tratti distintivi del possesso immobiliare diretto|MP|6|Canoni e spese
+995|MP-006.2|Al2|studio-Al2-1|Collegare valore immobiliare, variabili economiche e ruolo nel portafoglio|MP|6|Reddito operativo immobiliare
+996|MP-006.3|Al2|mercati-Al2-1|Affiancare alla stima immobiliare verifiche operative e documentali|MP|6|Attualizzazione dei flussi
+997|MP-006.4|Al2|studio27-MP-006.4|Distinguere rischi e opportunità di foreste e terreni agricoli|MP|6|Rendita fondiaria
+998|MP-006.5|Al2|studio27-MP-006.5|Confrontare immobili privati e altre attività nell’allocazione di lungo periodo|MP|6|Rischio immobiliare
+999|MP-007.1|Al1|studio-Al1-3|Collegare ricavi infrastrutturali, costi fissi e rischio di domanda|MP|7|Margine operativo
+1000|MP-007.2|Al1|studio27-MP-007.2|Selezionare veicoli e modalità per accedere alle infrastrutture|MP|7|Struttura dei fondi
+1001|MP-007.3|Al1|mercati-Al1-3|Seguire il ruolo di soci e creditori nelle fasi del progetto|MP|7|Servizio del debito
+1002|MP-007.4|Al1|mercati-Al1-3|Verificare ipotesi e valutare economicamente un progetto infrastrutturale|MP|7|Copertura delle rate
+1003|MP-007.5|Al1|studio27-MP-007.5|Confrontare profili infrastrutturali con gli altri investimenti strategici|MP|7|Rischio di domanda
+1004|PW-001.1|Sa1|studio27-PW-001.1|Distinguere modelli commerciali di consulenza patrimoniale per segmento di clientela|PW|1|Servizi di investimento
+1005|PW-001.2|Sa1|studio27-PW-001.2|Spiegare ricavi e incentivi dei fornitori di gestione patrimoniale|PW|1|Compensi del consulente
+1006|PW-001.3|Sa1|studio27-PW-001.3|Coordinare consulenti professionali nel servizio a una famiglia|PW|1|Obiettivi patrimoniali
+1007|PW-001.4|Et1|aula-Et1-3-1|Valutare obblighi e controlli nella gestione di patrimoni privati|PW|1|Adeguatezza al cliente
+1008|PW-002.1|Sa1|aula-Sa1-7|Analizzare come comportamento e relazioni familiari influenzano le scelte patrimoniali|PW|2|Distorsioni comportamentali
+1009|PW-002.2|Sa1|aula-Sa1-7|Adattare colloquio, consulenza ed educazione al profilo del cliente privato|PW|2|Profilazione della clientela
+1010|PW-002.3|Sa1|studio27-PW-002.3|Distinguere esigenze dei grandi patrimoni da quelle di altri clienti|PW|2|Segmentazione patrimoniale
+1011|PW-002.4|Sa1|aula-Sa1-11|Costruire e aggiornare regole condivise per le decisioni familiari|PW|2|Governance e deleghe
+1012|PW-003.1|Sa1|aula-Sa1-1|Formulare un piano finanziario coerente con più obiettivi individuali|PW|3|Scadenze e flussi
+1013|PW-003.2|Sa1|aula-Sa1-2|Gestire congiuntamente le esposizioni finanziarie familiari fino alla pensione|PW|3|Reddito e patrimonio
+1014|PW-003.3|Sa1|aula-Sa1-4|Misurare come le imposte influenzano il raggiungimento degli obiettivi familiari|PW|3|Rendimento netto
+1015|PW-003.4|Sa1|aula-Sa1-1|Proporre una riserva liquida coerente con le priorità della famiglia|PW|3|Calendario delle spese
+1016|PW-004.1|Po1|studio-Po1-7|Difendere una proposta di portafoglio adatta al cliente privato|PW|4|Profilo e obiettivi
+1017|PW-004.2|Po2|aula-Po2-4|Confrontare efficienza fiscale delle attività e raccomandare assetti mirati|PW|4|Differimento di imposta
+1018|PW-004.3|Sa1|studio27-PW-004.3|Valutare pensionamento e prelievi tra ordinamenti giuridici e fiscali|PW|4|Previdenza e fiscalità
+1019|PW-004.4|Mi1|studio-Mi1-1|Giudicare dai rendiconti se il portafoglio raggiunge gli obiettivi personali|PW|4|Valutazione dei risultati
+1020|PW-005.1|Po2|aula-Po2-1|Individuare quali eventi minacciano il valore del lavoro futuro|PW|5|Capitale umano
+1021|PW-005.2|Sa1|aula-Sa1-3|Proporre tutele per le perdite di reddito lavorativo|PW|5|Bisogni dei superstiti
+1022|PW-005.3|Sa1|aula-Sa1-2|Proteggere il potere d’acquisto mediante pianificazione e investimenti|PW|5|Rendimento reale
+1023|PW-005.4|Fo1|mercati-Fo1-5|Adeguare il portafoglio alle valute di redditi, attività e impegni|PW|5|Rendimento in valuta
+1024|PW-006.1|Sa1|studio27-PW-006.1|Valutare residenza legale e cittadinanza nella gestione patrimoniale internazionale|PW|6|Ordinamenti giuridici
+1025|PW-006.2|Sa1|studio27-PW-006.2|Integrare capitale umano e patrimonio in assetti familiari complessi|PW|6|Bilancio economico familiare
+1026|PW-006.3|Sa1|aula-Sa1-5|Ridurre rischi congiunti di reddito e patrimonio degli imprenditori|PW|6|Partecipazioni concentrate
+1027|PW-006.4|Po2|aula-Po2-1|Adattare patrimonio e capitale umano alle carriere di professionisti e dirigenti|PW|6|Reddito variabile
+1028|PW-007.1|Sa1|aula-Sa1-6|Pianificare donazioni in vita preservando la sostenibilità del donante|PW|7|Vincoli di spesa
+1029|PW-007.2|IT1|aula-IT1-6|Organizzare trasferimenti successori rispettando beneficiari e vincoli patrimoniali|PW|7|Massa ereditaria
+1030|PW-007.3|Sa1|studio27-PW-007.3|Integrare filantropia e continuità del patrimonio tra generazioni|PW|7|Patrimonio spendibile
+Ba1|CC-Ba1|Ba1|finale-Ba1|Il giorno in cui manca la cassa|CC|0|Proteggersi
+Ba2|CC-Ba2|Ba2|basi-2-2|Il denaro del rogito|CC|0|Gli strumenti
+Nu1|CC-Nu1|Nu1|studio-Nu1-1|Confrontare date diverse|CC|0|Quanto vale oggi un euro di domani?
+Nu2|CC-Nu2|Nu2|studio-Nu2-1|La causa delle vendite basse|CC|0|Cosa spiega un rendimento?
+Az1|CC-Az1|Az1|az-1-01|Chi incassa il prezzo|CC|0|Cos'è un pezzo di azienda?
+Az2|CC-Az2|Az2|mercati-Az2-1|Valore per i soci|CC|0|Che valore sto cercando?
+Az3|CC-Az3|Az3|studio-Az3-1|Dopo il dividendo|CC|0|A cosa servono le azioni in un portafoglio?
+Ob1|CC-Ob1|Ob1|studio-Ob1-1|Interessi già maturati|CC|0|Presto mille euro: cosa mi torna?
+Ob2|CC-Ob2|Ob2|studio-Ob2-1|Date e fattori di sconto|CC|0|Perché un solo tasso non basta più?
+Ob3|CC-Ob3|Ob3|studio-Ob3-1|Vendere prima della scadenza|CC|0|A cosa servono le obbligazioni in un portafoglio?
+Fo1|CC-Fo1|Fo1|studio-Fo1-1|Nuove quote|CC|0|Perché comprare tutto insieme?
+Fo2|CC-Fo2|Fo2|studio-Fo2-1|Prezzi in orari diversi|CC|0|Chi crea le quote di un ETF?
+De1|CC-De1|De1|studio-De1-1|Un ordine cancellato|CC|0|Posso bloccare oggi il prezzo di domani?
+De2|CC-De2|De2|studio-De2-1|Esercitare o aspettare|CC|0|L'albero a più passi
+De3|CC-De3|De3|studio-De3-1|Protezione e premio|CC|0|Costruire un profilo di guadagno
+Al1|CC-Al1|Al1|studio-Al1-1|Che cosa resta del canone|CC|0|Mattoni: conviene investire in immobili?
+Al2|CC-Al2|Al2|studio-Al2-1|Il tasso del perito|CC|0|Quanto vale un immobile?
+Bi1|CC-Bi1|Bi1|studio-Bi1-1|Il cliente paga in anticipo|CC|0|Guadagna davvero?
+Bi2|CC-Bi2|Bi2|studio-Bi2-1|Il fatturato del gruppo|CC|0|Quando un'azienda ne possiede un'altra
+Fi1|CC-Fi1|Fi1|studio-Fi1-1|Il valore di una rinuncia|CC|0|Conviene costruire lo stabilimento?
+Fi2|CC-Fi2|Fi2|studio-Fi2-2|Una fusione troppo cara|CC|0|Comprare un'altra azienda
+Po1|CC-Po1|Po1|aula-Po1-1|Uguale peso, diverso rischio|CC|0|Perché due titoli rischiano meno di uno?
+Po2|CC-Po2|Po2|studio-Po2-1|Stipendio e risparmi|CC|0|Da dove parto?
+Mi1|CC-Mi1|Mi1|studio-Mi1-1|Giudicare il gestore|CC|0|Com'è andata davvero?
+Mi2|CC-Mi2|Mi2|studio-Mi2-2|La dimensione della perdita|CC|0|Quanto posso perdere in un giorno brutto?
+Sa1|CC-Sa1|Sa1|studio-Sa1-1|Il patrimonio vincolato|CC|0|Chi ho davanti?
+Ec1|CC-Ec1|Ec1|studio-Ec1-1|Il telaio e la bici|CC|0|Il PIL è salito dello 0,1%: e quindi?
+Ec2|CC-Ec2|Ec2|studio-Ec2-1|Ore lavorate e produttività|CC|0|Perché alcuni paesi crescono e altri no?
+Ca1|CC-Ca1|Ca1|studio-Ca1-2|Dallo sportello del cliente|CC|0|Chi scambia valute, e come?
+Ca2|CC-Ca2|Ca2|finale-Ca2|L’incasso che può saltare|CC|0|Il caso: Velonda vende in dollari
+As1|CC-As1|As1|studio-As1-2|Due sinistri nello stesso anno|CC|0|Cosa c'è scritto in una polizza?
+As2|CC-As2|As2|studio-As2-1|Il premio di dicembre|CC|0|Come guadagna chi incassa prima e paga dopo?
+As3|CC-As3|As3|studio-As3-1|Il patrimonio dopo la grandine|CC|0|Quanto capitale serve per reggere un anno nero?
+IT1|CC-IT1|IT1|studio-IT1-1|Confrontare i rendimenti netti|CC|0|Quante tasse pago su quello che guadagno?
+Et1|CC-Et1|Et1|aula-Et1-6-1|Un premio da dichiarare|CC|0|Conflitti, qualifiche e fiducia

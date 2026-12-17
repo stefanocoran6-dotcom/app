@@ -1,0 +1,240 @@
+{
+ "it": [
+  [
+   "Si chiama **tassazione separata**: il TFR non si somma agli altri redditi dell'anno, altrimenti finirebbe tutto nello scaglione più alto. Si applica un'aliquota media calcolata sugli anni di lavoro, che per i redditi medi e bassi sta di solito tra il 23% e il 27%.",
+   "Il TFR lasciato in azienda matura in più anni. In Italia si applica di norma la **tassazione separata**, con regole proprie per determinare imponibile e aliquota. Perché conta il tempo? Concentrare più anni di reddito in uno potrebbe far ricadere una parte dell’importo in scaglioni superiori. Nell’IRPEF progressiva ogni aliquota riguarda solo la quota nello scaglione corrispondente. Riferimento per l’Italia, 2026, TUIR artt. 11, 17 e 19."
+  ],
+  [
+   "Perché sommato allo stipendio dell'anno finirebbe nello scaglione più alto",
+   "Per tenere conto del fatto che il TFR matura in più anni"
+  ],
+  [
+   "Il TFR matura in molti anni ma arriva tutto insieme. Sommato al reddito dell'ultimo anno verrebbe tassato con le aliquote più alte: per questo la legge gli applica un'aliquota media a parte.",
+   "Il trattamento matura in più periodi anche quando lo incassi insieme. Tassazione separata significa calcolare l’imposta con regole distinte. Superare una soglia IRPEF farebbe cambiare aliquota soltanto sulla parte eccedente."
+  ],
+  [
+   "Un **ETF** è un fondo che si compra e si vende in borsa come un'azione e che di solito **replica un indice**, cioè un paniere di titoli scelto con una regola fissa (per esempio le 500 maggiori aziende americane).\\n\\n• Un fondo **attivo** ha un gestore che sceglie i titoli e costa di più, spesso tra l'1% e il 2% l'anno.\\n• Un ETF che replica un indice non sceglie nulla e costa meno, spesso tra lo 0,1% e lo 0,3% l'anno.\\n\\nIn entrambi i casi hai molti titoli diversi con una sola operazione.",
+   "Un **ETF** (exchange-traded fund) è un fondo le cui quote si scambiano in borsa. Come sono scelti i titoli? Leggi il mandato.\\n\\n• Un ETF **indicizzato** cerca di seguire un indice. Può acquistare tutti i componenti, usarne un campione o ricorrere a contratti derivati.\\n• Un ETF **attivo** lascia al gestore scelte entro i limiti del mandato.\\n\\nSe due fondi costano lo 0,2% e lo 0,6% annuo su 1.000 € stabili, la spesa annua stimata è 2 € e 6 €. Leggi anche costi di negoziazione e differenza tra prezzo di acquisto e di vendita. Essere quotati da solo non garantisce spese basse o diversificazione."
+  ],
+  [
+   "Compra i titoli dell'indice, senza scegliere",
+   "Cerca di seguirne l’andamento"
+  ],
+  [
+   "Compra i titoli che compongono l'indice, nelle stesse proporzioni, **senza scegliere**. Per questo costa poco. Non garantisce il capitale: se l'indice scende, scende anche l'ETF.",
+   "L’obiettivo è seguire l’indice. Tecnica di replica, spese e tempi degli scambi possono creare scarti. Se il mercato perde valore, anche la quota può perdere valore."
+  ],
+  [
+   "Un fondo mette insieme i soldi di tanti e compra molti titoli. Un ETF è un fondo quotato in borsa che replica un indice e costa poco.",
+   "Una quota dà accesso al patrimonio del fondo. La sigla ETF segnala la negoziazione in borsa. Per conoscere strategia e costi servono mandato e documento informativo."
+  ],
+  [
+   "È una stima, non un conto preciso, ma per i tassi che si incontrano di solito sbaglia di pochi mesi.",
+   "Quanto sbaglia la stima? Al 2% la regola dà 36 anni. Il tempo teorico deriva da \\\\((1+i)^n=2\\\\), dove \\\\(i\\\\) è il tasso annuo in decimali e \\\\(n\\\\) il tempo in anni. Quindi \\\\(n=\\\\frac{\\\\ln(2)}{\\\\ln(1+i)}=\\\\frac{\\\\ln(2)}{\\\\ln(1+0{,}02)}\\\\approx35{,}003\\\\). Il logaritmo permette di ricavare l’esponente. Lo scarto è quasi un anno. Con soli accrediti annuali il primo saldo sopra il doppio si vede al 36° accredito."
+  ],
+  [
+   "**Finché non vendi, un calo è un numero su uno schermo. Diventa una perdita vera nel momento in cui vendi.**",
+   "**Il patrimonio perde valore appena il prezzo scende.** Se il costo era 100 € e il titolo vale 70 €, oggi hai 30 € in meno. La vendita a 70 € realizza la perdita che già osservi. Finché resti investito, il valore può salire o scendere ancora."
+  ],
+  [
+   "Finora i grandi mercati hanno sempre recuperato: a volte in pochi mesi, a volte dopo molti anni. Non è una garanzia per il futuro. Ma per chi ha molto tempo davanti un calo è un tratto di strada, non la fine del viaggio.",
+   "Un orizzonte lungo lascia più tempo per assorbire oscillazioni. Il recupero resta incerto. Un titolo può anche perdere tutto il suo valore. Rivedi il piano se cambiano i tuoi bisogni o i rischi che puoi sostenere."
+  ],
+  [
+   "Un calo diventa una perdita vera solo quando vendi. Tempo, fondo di emergenza e un piano scritto aiutano a restare fermi.",
+   "Una perdita di valore riduce subito il patrimonio. Vendere la realizza. Mantenere il titolo lascia aperta la possibilità di recuperare o di perdere ancora."
+  ],
+  [
+   "un calo trasforma una perdita sulla carta in una perdita vera, e spesso fa perdere la risalita.",
+   "un calo realizza la perdita e ti esclude da una possibile risalita."
+  ],
+  [
+   "La regola è questa: se il tasso pagato sul debito è più alto della crescita, il debito sale da solo, e per fermarlo serve un avanzo primario. Se la crescita supera il tasso, il debito scende da solo.",
+   "A saldo primario nullo e senza altre variazioni, se il PIL nominale cresce più del tasso medio sul debito, il rapporto debito/PIL diminuisce anche se il debito in euro cresce. Un disavanzo primario può ribaltare il risultato. Con debito 120, PIL 100, interessi al 4% e crescita nominale al 2%, il debito può arrivare a 122,4 lasciando il rapporto al 120%. Poiché gli interessi sono 4,8 serve un avanzo primario di 2,4."
+  ],
+  [
+   "Il deficit è di un anno, il debito si accumula. Si misurano sul PIL. Il debito scende se la crescita supera il tasso pagato, oppure con un avanzo primario.",
+   "Il deficit è un flusso annuo, il debito uno stock a una data. La variazione del rapporto debito/PIL dipende dal tasso medio, dalla crescita nominale, dal saldo primario e da altre eventuali variazioni del debito."
+  ],
+  [
+   "Prestito se vuoi una cifra certa e una data. Socio se credi nelle tre sedi e accetti di poter perdere tutto",
+   "Prestito per scadenze definite ma con rischio di insolvenza. Socio per partecipare ai risultati e alle perdite."
+  ],
+  [
+   "Sono due contratti diversi. Con il prestito sai quanto incassi e quando riavrai i soldi, qualunque cosa succeda alle tre sedi. Da socio hai il 10% di quello che avanzerà: niente se le sedi vanno male, molto più del 6% se vanno bene. La scelta dipende da quanto credi nel progetto e da quanto puoi permetterti di perdere.",
+   "Il prestito stabilisce importi dovuti e date. Se la pizzeria non ha liquidità potresti incassare in ritardo o perdere parte del credito. Il 10% del socio indica una quota di proprietà. Dividendi ed eventuale residuo dopo i debiti dipendono dai risultati e dalle decisioni di distribuzione."
+  ],
+  [
+   "Il ROE, utile diviso patrimonio netto, si scompone in tre pezzi: margine netto, rotazione delle attività e leva. I primi due sono bravura, il terzo è una scelta: con più debiti il ROE sale, e sale anche il rischio. Pedalta ha il ROE più alto per margini e rotazione, non per debiti. Apple, nel 2025, ha un ROE del 152% anche perché ha ricomprato tante azioni da restringere il patrimonio netto. Un vantaggio vero si vede in margini e rotazione più alti dei concorrenti, per anni.",
+   "Il rendimento del capitale proprio (ROE) equivale a margine netto per rotazione delle attività per leva. A parità di attività, senza imposte, se il rendimento operativo supera il costo del debito, la leva aumenta il ROE. Se gli interessi pesano di più, la leva lo riduce. Con attività di 100, risultato operativo di 6, debito e mezzi propri di 50 ciascuno e interessi di 7, il ROE scende dal 6% senza debito a −2%. Confronta margini, rotazione e rischio prima di attribuire il risultato alla bravura dei gestori."
+  ],
+  [
+   "Gli scaglioni del 2026:",
+   "Italia · Anno d’imposta 2026. Per l’IRPEF lorda ordinaria, applica le aliquote dell’articolo 11 del TUIR a ciascuna fascia di imponibile."
+  ],
+  [
+   "da 28.000 a 50.000",
+   "oltre 28.000 e fino a 50.000"
+  ],
+  [
+   "Il reddito su cui si fa il conto non è la RAL: è l'imponibile fiscale, cioè la RAL meno i contributi.",
+   "Nell’esempio l’unica entrata è lo stipendio. Sottrai dalla retribuzione annua lorda (RAL) i contributi obbligatori a carico del lavoratore. Altri redditi e oneri deducibili possono cambiare l’imponibile reale."
+  ],
+  [
+   "Chi trova il primo lavoro dal 1° luglio 2026 ha 60 giorni per decidere. Se non sceglie, il TFR va a un fondo pensione.",
+   "In Italia, per i dipendenti privati di prima assunzione dal 1° luglio 2026 a cui si applica l’adesione automatica, ci sono 60 giorni dall’assunzione per rinunciarvi e scegliere un’alternativa. Senza rinuncia scatta l’adesione alla previdenza complementare. Vedi INPS, messaggio 3021 del 2026. Il TFR conferito al fondo segue le regole del fondo."
+  ],
+  [
+   "Dai le dimissioni dopo quattro anni. Che cosa succede al TFR che hai maturato?",
+   "Hai lasciato il TFR nel regime ordinario, senza versarlo a un fondo. Dai le dimissioni dopo quattro anni. Che cosa succede al TFR maturato?"
+  ],
+  [
+   "Dal 20 novembre 2026 è credito a tutti gli effetti",
+   "Chi ti concede il tempo per pagare?"
+  ],
+  [
+   "Per anni questi pagamenti sono rimasti fuori dalle regole dei prestiti. Con le nuove norme europee, in vigore in Italia dal 20 novembre 2026, non è più così.\\n\\nQuando la dilazione la concede una società diversa dal negozio, valgono le regole del credito ai consumatori:\\n\\n• chi la concede deve prima **verificare che tu possa restituire**, guardando anche i debiti che hai già;\\n• deve dirti con chiarezza costi e totale;\\n• i tuoi ritardi possono finire nelle banche dati del credito, dove li vedrà anche la banca a cui chiederai un mutuo.\\n\\nResta fuori solo la dilazione che il venditore ti concede di tasca sua, **gratis** e per **non più di 50 giorni**.",
+   "Italia · Quadro al 17 dicembre 2026. Considera un acquisto soggetto alle nuove regole del D.Lgs. 212/2025. Se una finanziaria offre il credito al cliente per comprare dal negozio, la gratuità da sola non esclude le tutele. Prima di concederlo deve valutare se il cliente può rimborsare il debito.\\n\\nSe invece il negozio concede direttamente un rinvio gratuito, controlla il canale e la durata dalla consegna. Per l’esclusione ordinaria qui studiata valgono al massimo **50 giorni**. Per i grandi venditori online non PMI nei contratti a distanza interessati, senza offerta o acquisto del credito da terzi, si scende a **14 giorni**. In entrambi i casi sono ammesse solo eventuali spese limitate per ritardo. Una commissione per ottenere la dilazione cambia la risposta.\\n\\nUn identico rinvio gratuito di 30 giorni può quindi rientrare nell’esclusione del piccolo negozio e superare il limite del grande venditore online. Per un contratto reale conta anche la data. Il termine di adeguamento è il 20 novembre 2026 o, se successivo, il novantesimo giorno dall’entrata in vigore delle disposizioni attuative della Banca d’Italia. Per i contratti anteriori verifica il regime transitorio."
+  ],
+  [
+   "Vale la regola del credito?",
+   "Applica le nuove regole a un piccolo negozio. Quali acquisti rientrano nel credito ai consumatori?"
+  ],
+  [
+   "Il negozio ti fa pagare a fine mese, senza costi",
+   "Il piccolo negozio ti concede direttamente 30 giorni dalla consegna, senza costi"
+  ],
+  [
+   "Fuori dalle regole resta solo quello che è insieme gratuito, breve e concesso dal venditore.",
+   "Chiedi chi finanzia l’acquisto, quali sono i costi e quanti giorni passano dalla consegna. Per lo stesso rinvio, un grande venditore online può avere una soglia diversa."
+  ],
+  [
+   "Compra ora, paga dopo è un debito senza interessi: gratis se paghi puntuale, ma le rate si sommano. Dal 20 novembre 2026 segue le regole del credito.",
+   "Anche un debito senza interessi riduce il denaro disponibile nei prossimi mesi. Verifica costi, soggetto che finanzia, durata e regole applicabili."
+  ],
+  [
+   "Dal 20 novembre 2026, che cosa deve fare la società che ti concede tre rate su un acquisto?",
+   "Per un contratto soggetto alle nuove regole del credito ai consumatori, che cosa deve fare la finanziaria prima di concederti tre rate?"
+  ],
+  [
+   "Se paghi puntuale non costa nulla. Ma le rate dei prossimi mesi sono soldi già promessi: si sommano tra loro e al resto delle spese fisse.",
+   "Anche se nel tuo contratto non ci sono interessi né commissioni, le rate impegnano le entrate future. Sommale alle altre spese fisse prima di decidere."
+  ],
+  [
+   "Le strade principali sono due.",
+   "Italia · 2026. Ecco due vie ordinarie nel caso generale, senza deroghe e prima di verificare le finestre di decorrenza. Istruttoria e regole speciali possono cambiare la data del primo pagamento."
+  ],
+  [
+   "Chi ha iniziato a versare dal 1996 ha altre due uscite: a 64 anni, con almeno 20 anni di contributi e una pensione sopra una soglia minima, oppure a 71 anni con soli 5 anni di contributi.",
+   "Se il primo accredito contributivo risale al 1996 o dopo, a 67 anni serve anche una pensione almeno pari all’assegno sociale. A 71 anni bastano 5 anni di contribuzione effettiva senza soglia di importo. Un’altra possibilità nel 2026 è l’anticipata contributiva a 64 anni con almeno 20 anni effettivi e una prima rata, di regola, pari ad almeno tre volte l’assegno sociale. Per le lavoratrici con figli sono previste soglie ridotte. Verifica le schede INPS per la gestione e l’anno interessati."
+  ],
+  [
+   "Lo Stato spinge verso i fondi pensione con le tasse, in tre momenti.\\n\\n• **Quando versi.** I contributi si deducono dal reddito, fino a 5.300 € l'anno. Se la tua aliquota più alta è il 33%, ogni 1.000 € versati te ne costano 670.\\n• **Mentre crescono.** I rendimenti sono tassati al 20%, contro il 26% di un normale investimento.\\n• **Quando ritiri.** Sulla parte che avevi dedotto paghi il 15%, che scende fino al 9% per chi resta iscritto a lungo: 0,3 punti in meno per ogni anno oltre il quindicesimo.\\n\\nIn cambio c'è un vincolo: i soldi restano nel fondo fino alla pensione, salvo pochi casi.",
+   "Italia · Regole ordinarie per il 2026. Distingui tre momenti.\\n\\n• **All’ingresso.** La deduzione riduce l’imponibile. Il limite annuo ordinario di 5.300 € include il contributo del datore e lascia fuori il TFR. Se tutti i 1.000 € aggiuntivi sono deducibili e ricadono nell’aliquota del 33%, il costo dopo la sola IRPEF è \\\\(1\\\\,000\\\\times(1-0{,}33)=670\\\\) €. Attraversando uno scaglione, il risparmio cambia.\\n• **Durante la gestione.** Sul risultato maturato si applica in via ordinaria il 20%. La parte attribuibile ai titoli di Stato e assimilati beneficia del prelievo effettivo del 12,5%.\\n• **Alla pensione.** Sulla parte imponibile della prestazione pensionistica relativa ai versamenti dal 2007 l’aliquota ordinaria del 15% diminuisce di 0,3 punti per anno di partecipazione oltre il quindicesimo, fino al 9%. Anticipazioni e riscatti possono avere un trattamento diverso. Consulta COVIP e l’articolo 8 del D.Lgs. 252/2005."
+  ],
+  [
+   "Hai 28 anni e andrai in pensione tra circa quarant'anni. Quale linea di investimento ha più senso valutare per prima?",
+   "Mancano circa quarant’anni alla pensione. Hai liquidità per le emergenze e puoi tollerare forti perdite temporanee. Vuoi puntare alla crescita del capitale. Quale linea valuti per prima?"
+  ],
+  [
+   "Con quarant'anni davanti c'è il tempo per assorbire le oscillazioni delle azioni e raccoglierne il rendimento atteso più alto. Avvicinandosi alla pensione il rischio va ridotto.",
+   "Con questo obiettivo e questa capacità di rischio puoi valutare una quota azionaria alta. Il recupero dopo una perdita resta incerto. Se dovrai prelevare presto, considera anche una linea più prudente. Confronta costi, garanzie e composizione."
+  ]
+ ],
+ "en": [
+  [
+   "An **ETF** is a fund that is bought and sold on the stock market like a stock and that usually **tracks an index**, that is a basket of securities chosen by a fixed rule (for example the 500 largest US companies).\\n\\n• An **active** fund has a manager who picks the securities and costs more, often between 1% and 2% a year.\\n• An ETF that tracks an index doesn't pick anything and costs less, often between 0.1% and 0.3% a year.\\n\\nIn both cases you hold many different securities with a single transaction.",
+   "An **exchange-traded fund (ETF)** trades on an exchange. An index ETF seeks to follow a benchmark. An active ETF allows the manager to make decisions within a mandate. Check fees, trading costs and diversification separately."
+  ],
+  [
+   "A fund pools the money of many people and buys many securities. An ETF is a fund listed on the stock market that tracks an index and costs little.",
+   "ETF shares trade on an exchange. Read the mandate and the fee table to identify the strategy and costs."
+  ],
+  [
+   "It buys the index's securities, without picking",
+   "Seeks to follow the index"
+  ],
+  [
+   "It buys the securities that make up the index, in the same proportions, **without picking**. That is why it costs little. It doesn't guarantee the principal: if the index falls, the ETF falls too.",
+   "An ETF can hold the full basket, sample it or use derivatives. Costs and timing can make its return differ from the index. You can lose money."
+  ],
+  [
+   "It is an estimate, not a precise calculation, but for the rates you usually meet it is off by only a few months.",
+   "The error varies. At 2%, the shortcut gives 36 years and the theoretical doubling time is about 35.003 years. With annual credits the first balance above twice the principal is recorded in year 36."
+  ],
+  [
+   "**As long as you don't sell, a drop is a number on a screen. It becomes a real loss the moment you sell.**",
+   "A price decline reduces your wealth immediately. Selling realizes the loss. Holding keeps you exposed to both future gains and further losses."
+  ],
+  [
+   "So far the big markets have always recovered: sometimes in a few months, sometimes after many years. It is not a guarantee for the future. But for someone with a lot of time ahead, a drop is a stretch of road, not the end of the journey.",
+   "Time can help you absorb volatility. A recovery is never assured, and a single company may fail."
+  ],
+  [
+   "A drop becomes a real loss only when you sell. Time, an emergency fund and a written plan help you stay put.",
+   "Losses reduce your wealth even before you sell. Review your time horizon, need for cash and capacity for risk."
+  ],
+  [
+   "The rule is this: if the rate paid on the debt is higher than growth, debt rises on its own, and to stop it you need a primary surplus. If growth exceeds the rate, debt falls on its own.",
+   "With a zero primary balance and no other changes, nominal GDP growth above the interest rate reduces the debt ratio even if debt rises in euros. A large primary deficit could reverse the effect."
+  ],
+  [
+   "The deficit is for one year, the debt piles up. Both are measured against GDP. Debt falls if growth exceeds the rate paid, or with a primary surplus.",
+   "Debt is a stock and the deficit is a flow. The debt ratio depends on interest, nominal growth, the primary balance and other changes in debt."
+  ]
+ ],
+ "fr": [
+  [
+   "1 000 euros gratuits",
+   "1 000 € disponibles"
+  ],
+  [
+   "Comment sont les intérêts hypothécaires comme le loyer?",
+   "En quoi les intérêts d’un prêt immobilier ressemblent-ils à un loyer ?"
+  ],
+  [
+   "AAA à BBB",
+   "AAA à BBB−"
+  ],
+  [
+   "Un **ETF** est un fonds qui est acheté et vendu sur le marché boursier comme une action et qui suit généralement un indice, c’est-à-dire un panier de titres choisis par une règle fixe (par exemple les 500 plus grandes sociétés américaines).\\n\\n• Un fonds actif a un gestionnaire qui choisit les titres et coûte plus cher, souvent entre 1 % et 2 % par an.\\n• Un ETF qui suit un indice ne choisit rien et coûte moins cher, souvent entre 0,1 % et 0,3 % par an.\\n\\nDans les deux cas, vous détenez de nombreux titres différents avec une seule transaction.",
+   "Les parts d’un **ETF** se négocient en bourse. Un ETF indiciel cherche à suivre un indice. Dans un ETF actif, le gérant choisit les titres dans les limites du mandat. Vérifiez séparément les frais, le coût des transactions et la diversification."
+  ],
+  [
+   "Un ETF est un fonds coté en bourse qui suit un indice et coûte peu.",
+   "Les parts d’un ETF se négocient en bourse. Consultez le mandat et les frais pour connaître la stratégie et son coût."
+  ],
+  [
+   "Il achète les titres de l’indice, sans picking",
+   "Il cherche à suivre l’indice"
+  ],
+  [
+   "Il achète les titres qui composent l’indice, dans les mêmes proportions, sans cueillette. C’est pourquoi il coûte peu. Il ne garantit pas le capital: si l’indice tombe, l’ETF tombe aussi.",
+   "Le fonds peut acheter les titres de l’indice, un échantillon ou utiliser des dérivés. Des écarts sont possibles. Le capital reste exposé aux pertes."
+  ],
+  [
+   "C’est une estimation, pas un calcul précis, mais pour les taux que vous rencontrez habituellement, il est désactivé de seulement quelques mois.",
+   "L’écart varie. À 2 %, la règle donne 36 ans contre environ 35,003 ans en théorie. Avec un versement annuel des intérêts, le solde dépasse le double au 36ᵉ versement."
+  ],
+  [
+   "**Tant que vous ne vendez pas, une baisse est un nombre sur un écran. Il devient une vraie perte au moment où vous vendez.**",
+   "La baisse du cours réduit immédiatement la valeur du patrimoine. La vente réalise la perte. Conserver le titre vous expose encore aux hausses comme aux baisses."
+  ],
+  [
+   "Jusqu’à présent, les grands marchés se sont toujours redressés: parfois en quelques mois, parfois après de nombreuses années. Ce n’est pas une garantie pour l’avenir. Mais pour quelqu’un qui a beaucoup de temps devant lui, une goutte est un tronçon de route, pas la fin du voyage.",
+   "Un horizon long peut aider à supporter les fluctuations. Une reprise reste incertaine et une entreprise peut faire faillite."
+  ],
+  [
+   "Une baisse ne devient une perte réelle que lorsque vous vendez. Le temps, un fonds d’urgence et un plan écrit vous aident à rester en place.",
+   "La perte réduit déjà votre patrimoine avant la vente. Réexaminez votre horizon, vos besoins de liquidités et le risque que vous pouvez supporter."
+  ],
+  [
+   "La règle est la suivante: si le taux payé sur la dette est supérieur à la croissance, la dette augmente d’elle-même, et pour l’arrêter, vous avez besoin d’un excédent primaire. Si la croissance dépasse le taux, la dette tombe d’elle-même.",
+   "Avec un solde primaire nul et sans autre variation, si la croissance nominale du PIB dépasse le taux moyen, le ratio dette/PIB baisse même si la dette en euros augmente. Un déficit primaire élevé peut inverser cet effet."
+  ],
+  [
+   "Le déficit est d’un an, la dette s’accumule. Les deux sont mesurés par rapport au PIB. La dette diminue si la croissance dépasse le taux payé, ou avec un excédent primaire.",
+   "La dette est un stock, le déficit un flux. Le ratio dette/PIB dépend du taux, de la croissance nominale, du solde primaire et des autres variations de la dette."
+  ]
+ ]
+}
