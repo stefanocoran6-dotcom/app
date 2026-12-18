@@ -1,0 +1,106 @@
+{
+  "Ba1": {
+    "titolo": "Quanto frutta il 4% in un anno?",
+    "inizio": "Marta mette da parte 350 € per una bici. Nell’esempio la banca le riconosce il 4% per un anno intero. Significa che per ogni 100 € lasciati sul conto riceve 4 € di interessi. Per ora ignoriamo costi e imposte.",
+    "simboli": "C è il capitale, cioè la somma iniziale. Il tasso annuo i indica quanto frutta ogni euro. Per passare da 4 € ogni 100 a 0,04 € per euro, dividi 4 per 100. Moltiplica per il capitale per trovare gli interessi I di un anno.",
+    "formula": "I=C\\cdot i",
+    "esempio": "I=350\\cdot 0{,}04=14",
+    "lettura": "Tre gruppi da 100 € fruttano 12 €, gli altri 50 € fruttano 2 €. Marta ha guadagnato 14 € e ora ha 364 €. Se preleva una parte del capitale durante l’anno, occorre sapere per quanto tempo il denaro è rimasto sul conto.",
+    "prova": "Marta lascia 750 € sul conto per un anno al 2%, senza costi né imposte. Quanti euro di soli interessi riceve?",
+    "opzioni": [
+      [
+        "765 €",
+        "Hai trovato il saldo finale. Di quei soldi, 750 € erano già di Marta."
+      ],
+      [
+        "15 €",
+        "I 750 € sono sette gruppi da 100 € e un altro mezzo gruppo. Ogni gruppo intero frutta 2 €."
+      ],
+      [
+        "1,50 €",
+        "Hai applicato lo 0,2%. Già sui primi 100 € maturano 2 €."
+      ]
+    ],
+    "ok": 1,
+    "soluzione": "I=750\\cdot 0{,}02=15",
+    "perche": "Sui primi 700 € maturano 14 €. Gli ultimi 50 € rendono la metà di 2 €, quindi un euro. I 15 € misurano il guadagno dell’anno."
+  },
+  "Ba2": {
+    "titolo": "Il prezzo scende. Ci hai perso?",
+    "inizio": "Marta compra per 40 € un’azione di Velonda, una piccola parte dell’azienda. Riceve 3 € di dividendo, denaro che la società distribuisce ai soci. Poi vende a 39 €. Per capire come è andata conta anche il denaro già incassato.",
+    "simboli": "Il rendimento R misura il guadagno per euro investito. Dal prezzo di vendita P₁ togli il prezzo pagato P₀ e aggiungi il dividendo D. Dividi per la somma iniziale, così puoi confrontare investimenti di importo diverso sullo stesso periodo.",
+    "formula": "R=\\frac{P_1-P_0+D}{P_0}",
+    "esempio": "R=\\frac{39-40+3}{40}=5\\%",
+    "lettura": "Marta recupera 42 € in tutto. I 2 € guadagnati su 40 equivalgono a 5 ogni 100. È il risultato dell’intero periodo, prima di costi e imposte e senza reinvestire il dividendo. Il prossimo dividendo potrebbe anche essere zero.",
+    "prova": "Un’altra azione costa 50 €. Incassi 3 € di dividendo e la vendi a 46 €. Senza costi, imposte o reinvestimenti, quanto rende nel periodo?",
+    "opzioni": [
+      [
+        "−8%",
+        "Hai misurato il calo del prezzo. Aggiungi anche i 3 € ricevuti mentre possedevi l’azione."
+      ],
+      [
+        "+6%",
+        "Hai contato il dividendo ma manca la perdita di 4 € sulla vendita."
+      ],
+      [
+        "−2%",
+        "Il dividendo copre solo 3 dei 4 € persi sul prezzo."
+      ]
+    ],
+    "ok": 2,
+    "soluzione": "R=\\frac{46-50+3}{50}=-2\\%",
+    "perche": "Tra vendita e dividendo incassi 49 €. Manca un euro per recuperare i 50 € iniziali. Per ogni 100 € investiti, alla stessa proporzione, ne perderesti 2."
+  },
+  "Nu1": {
+    "titolo": "Quanto accantoni oggi per una bici tra due anni?",
+    "inizio": "Marta deve pagare 432,64 € tra due anni. Può lasciare i soldi su un conto che nell’esempio rende il 4% annuo certo, senza costi o imposte. Gli interessi restano sul conto e a loro volta maturano interessi. La somma da depositare oggi è il valore attuale.",
+    "simboli": "M è la cifra da ottenere, C il capitale di oggi e n il numero di anni. Il tasso annuo i in decimali vale 0,04. Ogni anno un euro diventa 1,04 €. Per risalire a oggi dividiamo per il fattore di crescita di tutti gli anni.",
+    "formula": "C=\\frac{M}{(1+i)^n}",
+    "esempio": "C=\\frac{432{,}64}{(1+0{,}04)^2}=400",
+    "lettura": "Verifica andando avanti. Dopo un anno i 400 € diventano 416 €. Il secondo anno gli interessi sono 16,64 € perché maturano su 416 €. Arrivi esattamente al prezzo della bici. Se il tasso del secondo anno cambia, usa un fattore distinto per ciascun anno.",
+    "prova": "Per pagare 551,25 € fra due anni, quanto versi oggi al 5% annuo costante, lasciando maturare gli interessi sul conto e senza altre operazioni, costi o imposte?",
+    "opzioni": [
+      [
+        "500 €",
+        "I 500 € diventano 525 € dopo un anno e 551,25 € dopo due."
+      ],
+      [
+        "525 €",
+        "Hai annullato un solo anno di crescita. Questa è la cifra che serve fra un anno."
+      ],
+      [
+        "551,25 €",
+        "Questa è la somma futura. Depositandola oggi al 5% supereresti l’obiettivo."
+      ]
+    ],
+    "ok": 0,
+    "soluzione": "C=\\frac{551{,}25}{(1+0{,}05)^2}=500",
+    "perche": "Il quadrato indica che torni indietro di due anni. Per controllo, nel primo anno maturano 25 € e nel secondo 26,25 €. Con i 500 € di partenza raggiungi la cifra richiesta."
+  },
+  "Nu2": {
+    "titolo": "Di quanto sbaglia la stima?",
+    "inizio": "Velonda stima quante bici venderà in una settimana. Dai dati passati ricava una regola semplice, un modello. Parte da 40 bici e ne prevede altre 6 per ogni giorno di promozione. In una settimana con 3 giorni di promozione ne vende 62.",
+    "simboli": "Chiamiamo y le vendite osservate e x i giorni di promozione. L’intercetta a è la stima con zero giorni di promozione. La pendenza b indica quante bici in più prevede il modello per ogni giorno aggiuntivo. Chiamiamo e il residuo, cioè il dato osservato meno la stima tra parentesi.",
+    "formula": "e=y-(a+b\\cdot x)",
+    "esempio": "e=62-(40+6\\cdot 3)=4",
+    "lettura": "La stima era di 58 bici. Il residuo positivo dice che Velonda ne ha vendute 4 in più del previsto. Per capire quanto la promozione abbia inciso sulle vendite, serve un confronto che tenga conto anche di altri fattori, come il meteo.",
+    "prova": "In un altro negozio il modello parte da 60 bici e ne prevede 8 in più per giorno di promozione. I giorni sono 4 e le vendite effettive 85. Quanto vale il residuo in bici?",
+    "opzioni": [
+      [
+        "+7",
+        "Hai sottratto le vendite effettive dalla stima. Con la convenzione usata qui parti dalle vendite effettive."
+      ],
+      [
+        "−7",
+        "Il negozio ha venduto 7 bici in meno di quanto stimato."
+      ],
+      [
+        "+25",
+        "Hai tolto solo il valore di partenza. Nella stima rientrano anche i quattro giorni di promozione."
+      ]
+    ],
+    "ok": 1,
+    "soluzione": "e=85-(60+8\\cdot 4)=-7",
+    "perche": "Il modello prevedeva 92 bici. Il segno meno indica che la stima era troppo alta. Per capire se il modello tende a sovrastimare le vendite, controlla il segno degli errori anche in nuove settimane."
+  }
+}

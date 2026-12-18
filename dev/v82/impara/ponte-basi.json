@@ -1,0 +1,36 @@
+{
+  "Nu1-3": {
+    "titolo": "Quanto rende il versamento di metà anno?",
+    "inizio": "Marta versa 1.000 € oggi e altri 500 € fra sei mesi. Nell’esempio il tasso annuo effettivo è il 2,01%, con due semestri uguali e interessi reinvestiti. Il primo versamento cresce per un anno, il secondo per metà. Ignoriamo costi e imposte.",
+    "simboli": "C₀ e C₆ sono i versamenti iniziale e del sesto mese. V è il saldo a fine anno. Se i è il tasso annuo in decimali, il fattore annuo è 1 più i. La radice quadrata trova il fattore semestrale che, moltiplicato per sé, dà quello annuo.",
+    "formula": "V=C_0(1+i)+C_6\\sqrt{1+i}",
+    "esempio": "V=1000(1+0{,}0201)+500\\sqrt{1+0{,}0201}=1525{,}10",
+    "lettura": "Il primo versamento frutta 20,10 €. Il secondo frutta 5 € perché due semestri all’1% composto danno il 2,01% annuo. Dei 1.525,10 € finali, 1.500 € vengono da Marta. Con rendimenti diversi nei due semestri serve conoscere quello del secondo per valutare l’ultimo versamento.",
+    "prova": "Versi 500 € oggi e 200 € dopo sei mesi. Il tasso annuo effettivo è il 4,04% con due semestri uguali e interessi reinvestiti. Senza altri movimenti, costi o imposte, qual è il saldo a fine anno?",
+    "opzioni": [
+      ["728,28 €", "Attribuisci un anno intero di interessi anche ai 200 € arrivati a metà anno."],
+      ["720,20 €", "Hai aggiunto i 200 € al capitale finale senza far maturare gli interessi del secondo semestre."],
+      ["724,20 €", "Il primo versamento produce 20,20 € e il secondo 4 €. Il guadagno si aggiunge ai 700 € versati."]
+    ],
+    "ok": 2,
+    "soluzione": "V=500(1+0{,}0404)+200\\sqrt{1+0{,}0404}=724{,}20",
+    "perche": "Controlla seguendo il conto. Dopo sei mesi al 2% i 500 € sono diventati 510 €. Il versamento porta il saldo a 710 €. Il 2% del secondo semestre aggiunge 14,20 €, per un totale di 724,20 €."
+  },
+  "Nu2-4": {
+    "titolo": "Il modello batte il dato di ieri?",
+    "inizio": "Ogni sera Velonda prevede le vendite di domani usando le bici vendute oggi. Lunedì ne vende 30, martedì 36 e mercoledì 32. Le previsioni per martedì e mercoledì erano quindi 30 e 36. Questa regola semplice offre un termine di confronto per un modello più complesso.",
+    "simboli": "Per ciascun giorno y indica le vendite effettive e ŷ la previsione fatta la sera prima. Le barre verticali misurano la distanza senza segno. Su due giorni, la media di queste distanze è l’errore assoluto medio, detto MAE.",
+    "formula": "\\mathrm{MAE}=\\frac{|y_1-\\hat y_1|+|y_2-\\hat y_2|}{2}",
+    "esempio": "\\mathrm{MAE}=\\frac{|36-30|+|32-36|}{2}=5",
+    "lettura": "Una previsione è troppo bassa di 6 bici e l’altra troppo alta di 4. Il negozio sbaglia in media di 5 bici al giorno. Un nuovo modello che sbaglia in media di 3 bici sugli stessi giorni fa meglio in questa prova. Due giorni sono pochi per decidere se adottarlo.",
+    "prova": "Giovedì, venerdì e sabato Velonda vende 20, 28 e 22 bici. Il nuovo modello ha un MAE di 5 bici su venerdì e sabato. Usando ogni sera l’ultimo dato disponibile, che MAE ottieni sugli stessi due giorni?",
+    "opzioni": [
+      ["7 bici", "Venerdì hai previsto 8 bici in meno rispetto alle vendite effettive, sabato ne hai previste 6 di troppo. Il modello con MAE di 5 fa meglio di 2 bici in media."],
+      ["1 bici", "Hai lasciato che gli scarti di segno opposto si compensassero. Devi prendere la distanza assoluta per ciascun giorno."],
+      ["5 bici", "Prevedendo 20 bici per entrambi i giorni ottieni 5. Venerdì sera però sai già che ne hai vendute 28. Usa quel dato per sabato."]
+    ],
+    "ok": 0,
+    "soluzione": "\\mathrm{MAE}=\\frac{|28-20|+|22-28|}{2}=7",
+    "perche": "Giovedì sera il dato più recente è di 20 bici. Venerdì sera puoi aggiornare la previsione a 28. I due scarti assoluti sommano 14 bici in due giorni. Il confronto è equo se anche il modello produce ogni stima la sera prima."
+  }
+}

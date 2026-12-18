@@ -18,16 +18,19 @@ function statoCap92(x,s,p){
 }
 function Capitoli92({nav,caps,p,offset=0,apri,scelto,raggruppa=false,origine=false}){
  const s=useS2();
+ const prossimo=p?.prossimo?.x;
+ const meta=caps.includes(prossimo)?prossimo:caps.find(x=>statoCap92(x,s,p).prossima);
  return html`<div class="course79 indice92">
+  ${meta&&html`<${Richiamo93} key=${meta.u.id} target=".corso92 .icon79"/>`}
   ${caps.map((x,j)=>{
    const {v,c,prossima,avviato,fatte,ripasso}=statoCap92(x,s,p);
    const riprendi=avviato&&prossima;
    const lez=avviato?c.done+'/'+lezioni79(c.list.length):lezioni79(c.list.length);
    const att=(avviato?(fatte-c.done)+'/':'')+(v.length-c.list.length)+' attività';
    const dettaglio=(origine?x.corso.mat.nome+' · ':'')+lez+' · '+att;
-   return html`<section key=${c.id} class=${(riprendi?'corso92 ':'')+(x.u===scelto?'qui92':'')}>
+   return html`<section key=${c.id} class=${(x===meta?'corso92 ':'')+(x.u===scelto?'qui92':'')}>
     ${raggruppa&&x.parte&&x.parte!==caps[j-1]?.parte&&html`<h3 class="gap79">${x.parte}</h3>`}
-    <${Item79} small=${true} icon=${!prossima?(ripasso?History:Check):riprendi?Coin81:offset+j+1}
+    <${Item79} small=${true} icon=${!prossima?(ripasso?History:Check):x===meta?Coin81:offset+j+1}
      color=${!prossima?(ripasso?'#ffdfa3':MENTA):'#fff'} title=${x.q}
      sub=${html`${dettaglio}${x.u===scelto?' · Qui':''}${riprendi?html`<span class="riprendi92">Riprendi da «${prossima.titolo}»</span>`:!prossima&&ripasso?' · Da rivedere':''}`}
      click=${()=>apri?apri(x):apri78(nav,x)}/>
@@ -78,6 +81,7 @@ function PercorsoScreen({nav,course,unit}){
     </div>`}>
     <${Sheet} style=${{paddingTop:22}}>
      <${Temi92} u=${u}/>
+     <${Partenza93} nav=${nav} key=${uid} codice=${x.n===1?corso.code:corso.code+'-'+x.n}/>
      ${u.pre?.length>0&&html`<details class="pre92" key=${uid}><summary>Prerequisiti</summary><${PreCard} nav=${nav} pre=${u.pre}/></details>`}
      <${Capitolo91} u=${u} nav=${nav} curRef=${curRef} stato=${stato} r=${r} p=${p}/>
     <//>
@@ -95,7 +99,7 @@ function risultati92(words,lezioni){
  // compare solo nell'esempio. Non elencare lo stesso capitolo per ogni lezione.
  const attivita=['Bi1','Bi2'].flatMap(code=>sequenza91(rotta79(code)).filter(a=>a.screen==='magazzino92'))
   .filter(a=>{
-   const note=a.params.id==='base'?'first in first out last in first out media ponderata costo del venduto IAS 2 OIC 13 US GAAP telai':'FIFO variazione della riserva liquidazione strati LIFO costo del venduto';
+   const note=a.params.id==='base'?'first in first out last in first out media ponderata costo del venduto IAS 2 OIC 13 US GAAP telai inventario periodico permanente perpetual costo medio mobile ordini acquisti vendite':'FIFO variazione della riserva liquidazione strati LIFO costo del venduto rettifiche fiscali imposte differite patrimonio netto utile netto ROA ROE current ratio inventory turnover rotazione scorte stato patrimoniale';
    const hay=pulisci78([a.titolo,a.obiettivo,a.x.q,a.x.corso.title,a.x.corso.mat.nome,'rimanenze magazzino',note].join(' '));
    return words.every(w=>hay.includes(w));
   }).map(a=>({l:a.l,x:a.x,programma:false,att:a}));

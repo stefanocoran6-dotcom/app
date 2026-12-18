@@ -18,15 +18,31 @@ export function integra91(s){
   if(rows.length!==n||new Set(rows.map(x=>x.key)).size!==n)throw Error('Impara · mappa incoerente '+file);
   return JSON.stringify(Object.fromEntries(rows.map(x=>[x.key,x])));
  };
- const codice=['const titoliPer91='+elenco('mappa',34)+',moduliPer91='+elenco('laboratori',27)+';',
-    ...['piano','impara','capitoli','attivita','console91','esperimenti91','magazzino','riserva'].map(k=>get(k+'.js'))].join('\n');
+ const aree=['basi','mercati','aziende','portafoglio','economia'];
+ const aperture={};
+ for(const area of aree)for(const nome of [area,'ponte-'+area]){
+  for(const [chiave,a] of Object.entries(JSON.parse(get(nome+'.json')))){
+   if(aperture[chiave]||!a.titolo||a.opzioni.length!==3||!a.opzioni[a.ok])throw Error('Scheda non valida '+chiave);
+   aperture[chiave]=a;
+  }
+ }
+ const codice=['const aperture93='+JSON.stringify(aperture)+';','const titoliPer91='+elenco('mappa',34)+',moduliPer91='+elenco('laboratori',27)+';',
+    ...['piano','impara','capitoli','attivita','console91','esperimenti91','magazzino','riserva','partenza','inventario','bilanci','prove-bilancio'].map(k=>get(k+'.js'))].join('\n');
  tratto('function Learn82({nav})','function related82(',()=>'');
  tratto('function Corso79({nav,code})','function Riserva79(',()=>'');
  tratto('function Stages79({nav,','function Hero81(',()=>'');
- uno('`;\nfunction ordInjectCss()',get('stile.css')+'\n`;\nfunction ordInjectCss()');
+ uno('`;\nfunction ordInjectCss()',get('stile.css')+'\n'+get('inventario.css')+'\n`;\nfunction ordInjectCss()');
  uno('const SCREENS = {',codice+'\nconst SCREENS = {\n  magazzino92:p=>html`<${Magazzino92} ...${p}/>`,attivita91:p=>html`<${Attivita91} ...${p}/>`,esperimento91:p=>html`<${Esperimento91} ...${p}/>`,riprendi91:p=>html`<${Riprendi91} ...${p}/>`,');
  // La visita via URL non modifica la scelta del corso da seguire.
- uno('   const atlante=new Map',String.raw`   const destinazione=/^#impara-([A-Za-z]+\d+)(?:-(\d+))?$/.exec(location.hash);
+ uno('   const atlante=new Map',String.raw`   if(location.hash==='#inventario'||location.hash==='#riserva-lifo'){
+     const base=location.hash==='#inventario',c=mappa().corsi[base?'Bi1':'Bi2'];
+     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+     nav.tab('home');nav.go('corso79',{code:c.code});
+     nav.go('percorso',{course:c.app.id,unit:c.caps[base?4:5].u.id});
+     nav.go('magazzino92',{id:base?'base':'riserva',esteso:true});
+     return;
+   }
+   const destinazione=/^#impara-([A-Za-z]+\d+)(?:-(\d+))?$/.exec(location.hash);
    if(destinazione){
      const c=mappa().corsi[destinazione[1]],n=Number(destinazione[2]);
      if(c&&(!n||c.caps[n-1])){
@@ -46,6 +62,13 @@ export function integra91(s){
   .replace(/const caption=.*?;\n/,"const caption=tappa?(piano.aperto||done?'Continua il percorso':'Inizia il percorso'):'Torna a Impara';\n")
   .replace('<${Meter79} done=${done} total=${total}/>','<${Meter79} done=${done} total=${total}/><div class="sintesi91">${piano.fatte} di ${piano.attivita} attività svolte</div>${!preview&&html`<${Vai91} nav=${nav} r=${r} e=${tappa}/><${Avviso91} p=${piano} nav=${nav}/>`}'));
  uno('  <h2 class="section82">Allenamento libero</h2>','  <${Avviso91} p=${piano91(attiva79(),s)} nav=${nav}/>\n  <h2 class="section82">Allenamento libero</h2>');
+ // La C segue il corso attivo anche dall'area e nel riepilogo per gruppi.
+ tratto('function Gruppi79({','function Gruppo79({',t=>t
+   .replace('const groups=r.id','const meta=piano91(r).prossimo?.x;\n  const groups=r.id')
+   .replace('icon=${ico}', 'icon=${meta&&r.caps.slice(from,from+size).includes(meta)?Coin81:ico}'));
+ tratto('function CourseRow79({','function Area79({',t=>t
+   .replace('const n=c.caps.filter(capFatto).length;', 'const n=c.caps.filter(capFatto).length,meta=piano91(attiva79()).prossimo?.x;')
+   .replace('small=${true}', 'small=${true} icon=${meta?.corso===c?Coin81:undefined} color="#fff"'));
  // Identica presentazione dai percorsi, dal programma e dalla scheda materia.
  tratto('function PercorsoScreen({','// «Prima di cominciare»',()=>'');
  tratto('function Temi78({u})','function ',()=>'');
@@ -55,7 +78,7 @@ export function integra91(s){
  uno("const capFatto = x => { const ls = x.u ? unitLessons(x.u) : []; return ls.length > 0 && ls.every(l => isHad(l.key)); };",
   "const capFatto = x => {const s=s2get();return !!x.u&&sezione91(x).every(a=>statoPasso91(a,s));};");
  tratto('        ${parti.map(([t, caps], pk) =>','        <div style="padding:12px 0 max(30px',
-  ()=>'        <${Capitoli92} nav=${nav} caps=${C.caps} apri=${x=>open(x.u)} raggruppa=${true}/>\n');
+  ()=>'        <${Capitoli92} nav=${nav} caps=${C.caps} p=${piano91(rotta79(C.code))} apri=${x=>open(x.u)} raggruppa=${true}/>\n');
  tratto('function MateriaScreen({','// Le 5 domande',t=>t
    .replace(/  const parti = C \?.*\n/,'')
    .replace('open(daFare ? daFare.u : null)','daFare ? open(daFare.u) : nav.go("corso79",{code:C.code})')

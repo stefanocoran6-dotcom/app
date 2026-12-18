@@ -1,0 +1,36 @@
+{
+  "Bi1-2": {
+    "titolo": "Perché riaggiungere l’ammortamento?",
+    "inizio": "A dicembre Nora ha pagato 1.100 € per un banco da lavoro. Dal 1° gennaio di quest’anno lo usa in officina. Prevede di rivenderlo per 100 € dopo cinque anni. Distribuisce il costo del suo utilizzo in quote annuali uguali. Questa quota si chiama ammortamento. Quest’anno Nora ha incassato 900 € e pagato 550 € di spese correnti. Dopo l’ammortamento, l’utile è di 150 €.",
+    "simboli": "F è la cassa generata dal lavoro in un anno. U è l’utile dopo aver sottratto l’ammortamento. C è il prezzo pagato per il banco, V il valore residuo e n gli anni di utilizzo. Riaggiungi a U la quota annua perché il banco è già stato pagato. Supponi incassi e pagamenti immediati, nessuna imposta e nessun’altra rettifica.",
+    "formula": "F=U+\\frac{C-V}{n}",
+    "esempio": "F=150+\\frac{1100-100}{5}=350",
+    "lettura": "I 350 € coincidono con gli incassi di 900 € meno i 550 € pagati quest’anno. I 200 € di ammortamento misurano il consumo del banco. Riaggiungerli serve solo a ricostruire il movimento di denaro.",
+    "prova": "Un’officina chiude l’anno con una perdita di 80 € dopo l’ammortamento. Il suo unico macchinario, pagato l’anno scorso e usato tutto l’anno, è costato 950 €. Valore residuo 50 €, vita utile sei anni, quote annuali uguali. Nelle stesse ipotesi, quanta cassa ha generato il lavoro di quest’anno?",
+    "opzioni": [
+      ["−230 €", "Hai sottratto di nuovo i 150 € di ammortamento. La perdita tiene già conto di quel costo."],
+      ["−80 €", "È la perdita dell’anno. Comprende anche il consumo del macchinario che quest’anno non richiede un pagamento."],
+      ["70 €", "L’ammortamento di 150 € supera la perdita di 80 €. Gli incassi coprono i pagamenti correnti e lasciano 70 €."]
+    ],
+    "ok": 2,
+    "soluzione": "F=-80+\\frac{950-50}{6}=70",
+    "perche": "L’officina genera cassa anche se il risultato economico è negativo. Per capire se potrà sostituire la macchina occorre confrontare negli anni la cassa accumulata con la spesa prevista per il rinnovo."
+  },
+  "Fi2-6": {
+    "titolo": "Quanta parte della nuova società cedi?",
+    "inizio": "Velonda ha 90 azioni in circolazione. Per comprare Pedalta, che ne ha 60, offre ai suoi soci una nuova azione Velonda ogni due azioni Pedalta. Il rapporto di cambio indica quante nuove azioni riceve il venditore per ciascuna azione ceduta. Qui è 0,5.",
+    "simboli": "A e B indicano le azioni iniziali di Velonda e Pedalta. Moltiplica B per il rapporto di cambio r per trovare quante azioni emette Velonda. La quota q dei soci di Pedalta si calcola sul totale dopo l’emissione. Tutte le azioni hanno gli stessi diritti e non ci sono partecipazioni incrociate.",
+    "formula": "q=\\frac{rB}{A+rB}",
+    "esempio": "q=\\frac{0{,}5\\times60}{90+0{,}5\\times60}=25\\%",
+    "lettura": "I soci di Pedalta ricevono 30 azioni sulle 120 complessive e partecipano a un quarto dei benefici futuri. Quelli di Velonda ne conservano tre quarti. Per capire se hanno guadagnato, confronta il valore di questa quota con quello di tutta Velonda prima dell’accordo.",
+    "prova": "Un’impresa con 60 azioni compra una società che ne ha 20. Offre due nuove azioni per ciascuna di quelle 20. Quale quota del gruppo riceveranno i soci della società acquistata?",
+    "opzioni": [
+      ["40%", "Ai venditori spettano 40 azioni su un totale che, dopo lo scambio, sale a 100."],
+      ["60%", "Questa è la quota rimasta ai vecchi soci della società che compra."],
+      ["Circa 66,7%", "Dividendo le 40 nuove azioni per le 60 iniziali misuri la crescita del numero di azioni. La quota dei venditori ha per base il totale finale."]
+    ],
+    "ok": 0,
+    "soluzione": "q=\\frac{2\\times20}{60+2\\times20}=40\\%",
+    "perche": "Le 20 vecchie azioni della società acquistata vengono scambiate con 40 nuove. Nel totale del gruppo conti solo le 60 azioni originarie dell’acquirente e quelle appena emesse. Se ci fossero categorie con diritti diversi, servirebbe verificare anche gli accordi su voto e dividendi."
+  }
+}

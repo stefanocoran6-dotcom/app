@@ -1,0 +1,155 @@
+{
+  "Ec1": {
+    "titolo": "Si produce di più o si paga di più?",
+    "inizio": "In un’isola si produce solo pane. Il valore della produzione finale dell’anno, cioè il PIL nominale, cresce dell’8,15%. Il prezzo al chilo sale del 5%. Per capire quanti chili in più escono dal forno bisogna togliere l’effetto del prezzo.",
+    "simboli": "n misura la crescita del valore in euro, p quella del prezzo e g quella della quantità. Scrivi il 5% come 0,05. Dividi i due fattori di crescita perché il valore è prezzo per quantità. Sottrai 1 per trovare la variazione.",
+    "formula": "g=\\frac{1+n}{1+p}-1",
+    "esempio": "g=\\frac{1+0{,}0815}{1+0{,}05}-1=3\\%",
+    "lettura": "Per ogni 100 kg dell’anno scorso ora se ne producono 103. In un’economia con tanti beni useresti il deflatore del PIL, l’indice dei prezzi della produzione interna. Il paniere della spesa delle famiglie può avere prezzi diversi.",
+    "prova": "Su un’altra isola il valore del pane prodotto sale del 2,9% e il prezzo al chilo aumenta del 5%. Qual è la variazione esatta dei chili prodotti?",
+    "opzioni": [
+      ["+2,9%", "È la variazione in euro. Con prezzi in crescita ancora più rapida, i chili devono essere diminuiti."],
+      ["−2%", "Esatto. Vendendo 98 kg al prezzo maggiorato del 5% ottieni il 102,9% del valore iniziale di 100 kg."],
+      ["−2,1%", "Hai sottratto i due tassi. È una stima vicina, ma il nuovo prezzo si applica alla nuova quantità."]
+    ],
+    "ok": 1,
+    "soluzione": "g=\\frac{1+0{,}029}{1+0{,}05}-1=-2\\%",
+    "perche": "Un chilo che costava 1 € ora costa 1,05 €. Per produrre un valore di 102,90 € bastano 98 kg. Il valore nominale sale anche se il prodotto reale diminuisce."
+  },
+  "Ec2": {
+    "titolo": "Un rendimento atteso può non verificarsi mai?",
+    "inizio": "Nora stima il rendimento di un fondo nel prossimo anno. Se l’economia cresce, il fondo guadagna l’8%. Se l’economia si contrae, il fondo perde il 4%. Nora attribuisce alla crescita una probabilità del 75%. Nella sua simulazione ci sono solo questi due esiti.",
+    "simboli": "Il rendimento atteso E(R) è la media dei rendimenti possibili, pesati per la loro probabilità. A indica la crescita e B la contrazione. Se A ha probabilità p, a B resta 1 meno p. Un rendimento negativo entra con il suo segno.",
+    "formula": "E(R)=pR_A+(1-p)R_B",
+    "esempio": "E(R)=0{,}75(0{,}08)+(1-0{,}75)(-0{,}04)=5\\%",
+    "lettura": "Su 100 € il guadagno medio stimato è 5 €, ma a fine anno il modello prevede soltanto 108 € oppure 96 €. Per giudicare il rischio bisogna guardare anche la perdita possibile e la credibilità delle probabilità.",
+    "prova": "Un secondo fondo guadagna il 12% se l’economia cresce e perde il 10% se si contrae. Ora attribuisci alla crescita il 40% di probabilità. Quale rendimento annuo ti aspetti?",
+    "opzioni": [
+      ["+1%", "Dando lo stesso peso ai due esiti, stai supponendo che abbiano entrambi probabilità del 50%."],
+      ["+10,8%", "Hai trattato anche il calo del 10% come un guadagno. Il suo contributo deve ridurre la media."],
+      ["−1,2%", "Sì. L’esito sfavorevole ha più peso e assorbe tutto il contributo positivo della crescita."]
+    ],
+    "ok": 2,
+    "soluzione": "E(R)=0{,}40(0{,}12)+(1-0{,}40)(-0{,}10)=-1{,}2\\%",
+    "perche": "Immagina 100 casi, ciascuno con 100 € investiti. In 40 casi guadagni 12 € e nei restanti 60 perdi 10 €. In totale perdi 120 € su 10.000 € investiti."
+  },
+  "Ca1": {
+    "titolo": "Quanti euro arrivano sul conto?",
+    "inizio": "Velonda incassa 660 dollari lunedì e 600 venerdì. Converte subito entrambe le somme. Lunedì la banca chiede 1,10 dollari per un euro, venerdì 1,20. Non ci sono altre spese.",
+    "simboli": "D indica i dollari incassati, S i dollari necessari per acquistare un euro. I numeri 1 e 2 indicano i due giorni. Dividendo i dollari per il costo di un euro ottieni gli euro comprati. E è il totale delle due conversioni.",
+    "formula": "E=\\frac{D_1}{S_1}+\\frac{D_2}{S_2}",
+    "esempio": "E=\\frac{660}{1{,}10}+\\frac{600}{1{,}20}=1\\,100",
+    "lettura": "Lunedì arrivano 600 € e venerdì 500 €. Se la banca quotasse euro per dollaro, avresti già il valore in euro di un dollaro e dovresti moltiplicare. Prima di fare un conto, leggi sempre l’unità del cambio.",
+    "prova": "Converti 500 dollari quando un euro costa 1,25 dollari e altri 300 quando ne costa 1,20. Senza spese, quanti euro incassi in tutto?",
+    "opzioni": [
+      ["650 €", "Corretto. I primi 500 dollari comprano 400 €, gli altri 300 ne comprano 250."],
+      ["985 €", "Hai moltiplicato per i dollari per euro. Qui un euro costa più di un dollaro, quindi ricevi meno di 800 €."],
+      ["640 €", "Hai convertito tutto al primo cambio. La seconda somma arriva quando ogni euro costa meno."]
+    ],
+    "ok": 0,
+    "soluzione": "E=\\frac{500}{1{,}25}+\\frac{300}{1{,}20}=650",
+    "perche": "Per verificare, torna ai dollari. I 400 € del primo giorno costano 500 dollari e i 250 € del secondo ne costano 300. Le due somme tornano solo se rispetti le date."
+  },
+  "Ca2": {
+    "titolo": "A che cambio posso comprare dollari tra un anno?",
+    "inizio": "Velonda deve pagare in dollari tra un anno. Un contratto a termine le permette di fissare oggi quanti euro costerà ogni dollaro. Oggi un dollaro costa 0,90 €. Per un anno gli euro rendono il 4% e i dollari il 2%.",
+    "simboli": "S è il prezzo in euro di un dollaro oggi, F il prezzo concordato per la consegna tra un anno. La lettera i indica il tasso annuo nella valuta indicata in basso, EUR per l’euro e USD per il dollaro. Puoi investire S euro oppure convertirli in un dollaro, investirlo e fissare il cambio di ritorno. Senza costi, rischi o vincoli i due percorsi devono dare gli stessi euro finali.",
+    "formula": "F=S\\frac{1+i_{\\mathrm{EUR}}}{1+i_{\\mathrm{USD}}}",
+    "esempio": "F=0{,}90\\frac{1+0{,}04}{1+0{,}02}\\approx0{,}9176",
+    "lettura": "Il deposito in euro arriva a 0,936 €. Quello in dollari a 1,02 dollari. Il cambio che li rende equivalenti è circa 0,9176 € per dollaro. È il prezzo teorico di un accordo. Il cambio effettivo fra un anno potrà essere diverso.",
+    "prova": "Oggi un dollaro costa 0,95 €. Per un anno gli euro rendono il 2% e i dollari il 5%. Alle stesse condizioni ideali, quanti euro per dollaro prevede il termine a un anno?",
+    "opzioni": [
+      ["0,9779", "Hai messo in alto il tasso in dollari. Qui misuri euro per dollaro, quindi al numeratore serve la crescita degli euro."],
+      ["0,9229", "Sì. Il deposito in dollari cresce più rapidamente e ciascun dollaro deve comprare meno euro a termine."],
+      ["0,9500", "Questo è il prezzo di oggi. Usarlo anche tra un anno lascerebbe un vantaggio al deposito in dollari pur avendo bloccato il cambio."]
+    ],
+    "ok": 1,
+    "soluzione": "F=0{,}95\\frac{1+0{,}02}{1+0{,}05}\\approx0{,}9229",
+    "perche": "Con il deposito in euro, 0,95 € diventano 0,969 €. L’alternativa produce 1,05 dollari che devono valere in tutto 0,969 €. Se quotassi dollari per euro dovresti invertire sia il cambio di partenza sia la frazione dei tassi."
+  },
+  "As1": {
+    "titolo": "Due perdite d’acqua fanno un solo danno?",
+    "inizio": "Nel laboratorio di Nora si rompono due tubi in mesi diversi. La polizza copre entrambi gli eventi e li considera separati. Le riparazioni costano 450 € e 120 €. La franchigia assoluta è la parte di ogni danno che resta a Nora, qui fino a 150 € per evento.",
+    "simboli": "D₁ e D₂ sono i danni riconosciuti, F è la franchigia e I il totale pagato dalla compagnia. Per ciascun danno, max sceglie il maggiore tra zero e la parte oltre la franchigia. Non ci sono altre trattenute o limiti.",
+    "formula": "I=\\max(0,D_1-F)+\\max(0,D_2-F)",
+    "esempio": "I=\\max(0,450-150)+\\max(0,120-150)=300",
+    "lettura": "La compagnia rimborsa 300 € per la prima rottura e nulla per la seconda. Nora sostiene 270 €. Con un’unica franchigia sui danni dell’intero anno il rimborso sarebbe stato 420 €. La parola «evento» cambia il risultato.",
+    "prova": "Una polizza copre due danni separati di 180 € e 750 €. La franchigia assoluta è di 200 € per evento, senza altre clausole. Quanto paga la compagnia in totale?",
+    "opzioni": [
+      ["730 €", "Hai tolto una sola franchigia dalla somma dei danni. Il contratto richiede due valutazioni separate."],
+      ["530 €", "Sottraendo due franchigie intere hai tolto al secondo rimborso anche i 20 € non utilizzati sul primo."],
+      ["550 €", "Esatto. Il primo danno resta a carico del cliente. Del secondo la compagnia rimborsa la parte oltre 200 €."]
+    ],
+    "ok": 2,
+    "soluzione": "I=\\max(0,180-200)+\\max(0,750-200)=550",
+    "perche": "Il cliente paga i 180 € del primo intervento e 200 € del secondo. Sommando i suoi 380 € al rimborso di 550 € ritrovi i 930 € di riparazioni."
+  },
+  "As2": {
+    "titolo": "Quanto costano i danni dell’anno?",
+    "inizio": "Una compagnia danni ha pagato 90.000 € nell’anno. All’inizio stimava di dover ancora pagare 30.000 € per eventi già avvenuti. A fine anno la nuova stima per tutti i danni ancora da liquidare è 50.000 €. Questa stima del debito residuo si chiama riserva sinistri.",
+    "simboli": "P indica i pagamenti, R₀ e R₁ le riserve all’inizio e alla fine. Il costo di competenza C include i pagamenti e la variazione del debito stimato. Usiamo migliaia di euro e ignoriamo interessi, riassicurazione e altre rettifiche.",
+    "formula": "C=P+(R_1-R_0)",
+    "esempio": "C=90+(50-30)=110",
+    "lettura": "I pagamenti hanno assorbito 90.000 € di cassa e l’impegno residuo è salito di 20.000 €. Il costo dell’esercizio è 110.000 €. Può includere revisioni delle stime su vecchi danni, quindi non descrive da solo i nuovi incidenti.",
+    "prova": "In migliaia di euro, i pagamenti sono 85 e la riserva scende da 40 a 25. Nello stesso modello, quanto pesa il costo dei sinistri sul risultato dell’esercizio?",
+    "opzioni": [
+      ["70.000 €", "Sì. Il debito residuo scende di 15.000 € e il costo dell’esercizio è inferiore ai pagamenti."],
+      ["85.000 €", "Hai misurato l’uscita di cassa. Tieni conto anche di quanto restava da pagare all’inizio e alla fine."],
+      ["110.000 €", "Hai sommato la riserva finale ai pagamenti, includendo anche 40.000 € già riconosciuti prima dell’anno."]
+    ],
+    "ok": 0,
+    "soluzione": "C=85+(25-40)=70",
+    "perche": "Parti da 40.000 € di impegni iniziali, aggiungi 70.000 € di costo e togli 85.000 € di pagamenti. Restano 25.000 €, esattamente la riserva finale."
+  },
+  "As3": {
+    "titolo": "Quanto capitale manca dopo la tempesta?",
+    "inizio": "Una compagnia ha 150 milioni di fondi propri ammissibili, il capitale che può usare per coprire il requisito di solvibilità (SCR). Il requisito misura il capitale richiesto per i rischi assunti. Il consiglio vuole mantenere fondi pari al 130% dello SCR, oggi di 100 milioni.",
+    "simboli": "F sono i fondi ammessi e t è l’obiettivo interno espresso in decimali. Il margine M in milioni confronta F con la somma necessaria per rispettare l’obiettivo. Un valore negativo indica quanto manca. Usa fondi e requisito alla stessa data.",
+    "formula": "M=F-t\\cdot\\mathrm{SCR}",
+    "esempio": "M=150-1{,}30\\cdot100=20",
+    "lettura": "La compagnia può perdere 20 milioni prima di toccare la sua soglia, solo se lo SCR resta fermo. Il 130% è una scelta aziendale. Per sapere se può pagare domani occorre anche controllare la cassa disponibile.",
+    "prova": "Dopo la tempesta i fondi scendono a 140 milioni e lo SCR sale a 120. Il consiglio conferma il 130%. Qual è il margine rispetto all’obiettivo?",
+    "opzioni": [
+      ["+20 milioni", "Hai sottratto solo lo SCR. Il consiglio vuole anche un margine aggiuntivo pari al 30% del requisito."],
+      ["+10 milioni", "Hai mantenuto il requisito precedente di 100. Dopo la tempesta il capitale obiettivo va calcolato su 120."],
+      ["−16 milioni", "Sì. L’obiettivo richiede 156 milioni e ne restano 140. I fondi superano lo SCR ma sono sotto la soglia interna."]
+    ],
+    "ok": 2,
+    "soluzione": "M=140-1{,}30\\cdot120=-16",
+    "perche": "La perdita di 10 milioni riduce i fondi. In parallelo, il capitale desiderato sale di 26 milioni. Insieme questi effetti assorbono i 20 milioni di margine iniziale e lasciano una carenza di 16."
+  },
+  "IT1": {
+    "titolo": "Quanto resta dopo imposte e spese?",
+    "inizio": "Nora versa 2.000 € su un deposito di un anno. Riceverà tutto il capitale e 80 € di interessi lordi. Per esercitarti, ipotizza una trattenuta del 25% sui soli interessi e una spesa finale di 6 € che non riduce l’imponibile. L’aliquota è inventata.",
+    "simboli": "C è il capitale iniziale, I sono gli interessi prima delle imposte, t è l’aliquota e S indica la spesa in euro. Moltiplica gli interessi per la quota che rimane e sottrai la spesa. Dividi per C per ottenere il rendimento netto r.",
+    "formula": "r=\\frac{I(1-t)-S}{C}",
+    "esempio": "r=\\frac{80(1-0{,}25)-6}{2\\,000}=2{,}7\\%",
+    "lettura": "A scadenza Nora riceve 2.054 €. I 54 € in più sono il guadagno netto. Per applicare il calcolo a un prodotto italiano reale verifica prima quali somme sono imponibili, l’aliquota applicabile, gli altri oneri e le date di addebito.",
+    "prova": "In un altro esempio di un anno, versi 1.500 € e li recuperi integralmente. Interessi lordi di 60 €, trattenuta ipotetica del 20% sui soli interessi e 9 € di spese finali non deducibili. Qual è il rendimento netto?",
+    "opzioni": [
+      ["3,2%", "Hai incluso l’imposta, ma i 48 € rimasti devono coprire anche i 9 € di spese."],
+      ["2,6%", "Sì. Dopo 12 € di imposta e 9 € di spese restano 39 € sui 1.500 € versati."],
+      ["2,72%", "Hai tolto le spese prima dell’imposta. Nell’esempio la trattenuta si applica a tutti i 60 € di interessi."]
+    ],
+    "ok": 1,
+    "soluzione": "r=\\frac{60(1-0{,}20)-9}{1\\,500}=2{,}6\\%",
+    "perche": "Il rendimento lordo del 4% si riduce di 0,8 punti percentuali per l’imposta e di altri 0,6 punti per le spese. Una spesa fissa incide di più su un capitale piccolo."
+  },
+  "Et1": {
+    "titolo": "Chi guadagna dalla tua scelta?",
+    "inizio": "Nora sceglie il fornitore dei dati per un fondo. Fra i candidati c’è la società di suo fratello. Un conflitto di interessi esiste quando un legame personale o un vantaggio potrebbe influenzare il giudizio di chi deve decidere per altri. Può esserci anche se l’offerta è ottima.",
+    "simboli": "Lo studio di Nora prevede che chi ha un interesse familiare lo dichiari prima della selezione e affidi la valutazione a un collega indipendente. Così chi controlla la scelta potrà ricostruire chi ha deciso e con quali criteri.",
+    "formula": "",
+    "esempio": "",
+    "lettura": "Nora avvisa il responsabile prima che si assegnino i punteggi. Un collega senza legami confronta qualità, costi e affidabilità e conserva le offerte. L’impresa del fratello può vincere se il processo lo consente e il confronto lo giustifica.",
+    "prova": "Nello stesso studio devi scegliere una piattaforma per i clienti. Tua sorella possiede la piattaforma meno costosa. Le offerte scadono stasera. Come procedi secondo la regola dello studio?",
+    "opzioni": [
+      ["Segnalo il legame e passo le offerte a un collega indipendente.", "Sì. Il collega riceve tutte le proposte e può motivare la scelta prima della scadenza."],
+      ["Scelgo la meno costosa e segnalo il legame domani.", "Il prezzo è solo uno dei criteri. Domani il controllo arriverebbe dopo la decisione."],
+      ["Scarto l’offerta di mia sorella senza parlarne.", "Resteresti tu a decidere e potresti privare i clienti dell’offerta migliore. La procedura richiede che il legame sia dichiarato."]
+    ],
+    "ok": 0,
+    "soluzione": "",
+    "perche": "Conta chi esercita il giudizio e quando. Conserva la segnalazione e il confronto eseguito dal collega. Se manca il tempo per una verifica indipendente, informa subito il responsabile e chiedi una proroga."
+  }
+}

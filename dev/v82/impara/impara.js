@@ -77,7 +77,8 @@ function Learn82({nav}){
        aria-label=${(i+1)+'. '+a.tipo+' · '+a.titolo+(p.esiti.get(a)===2?' · Da rivedere':p.esiti.get(a)?' · Svolto':'')}>
       ${a===e?html`<${Coin81} size=${46}/>`:html`<span>${p.esiti.get(a)?Ico(p.esiti.get(a)===2?History:Check,17,3):i+1}</span>`}</button>`)}
     </div>
-    <${Etichetta91} p=${p}/><${Avviso91} p=${p} nav=${nav}/>
+    <${Etichetta91} p=${p}/>
+    ${e&&html`<${Partenza93} nav=${nav} key=${x.u.id} codice=${x.n===1?x.corso.code:x.corso.code+'-'+x.n}/>`}<${Avviso91} p=${p} nav=${nav}/>
    </section>
    <section>
     <div class="between82"><h2>${rimaste.length?'A seguire':'Il capitolo'}</h2><button class="link82" onClick=${unit}>Vedi capitolo ${Ico(ChevronRight,16)}</button></div>
@@ -106,6 +107,7 @@ function Corso79({nav,code}){
    <${Vai91} nav=${nav} r=${r} e=${p.prossimo}/>
    ${attivo?html`<div class="segui91">${Ico(Check,16)} Percorso attivo in Impara<button class="o-link" onClick=${()=>nav.go('obiettivo79')}>Cambia obiettivo</button></div>`:html`<button type="button" class="o-link" onClick=${()=>fissa79(nav,r)}>Segui questo corso in home</button>`}
    <${Avviso91} p=${p} nav=${nav}/>
+   <${Partenza93} nav=${nav} key=${code} codice=${code}/>
    <${Capitoli92} nav=${nav} p=${p} caps=${c.caps} raggruppa=${true}/>
    <details class="extra91"><summary>Strumenti e approfondimenti</summary>
      <${Porta86} nav=${nav} code=${code}/><${Invito84} code=${code} nav=${nav}/>
@@ -120,11 +122,12 @@ function Capitolo91({nav,u,curRef,stato,r,p}){
  return html`<section class="cap91">
    <div class="between79"><h2 class="o-h2">Lezioni e attività</h2><small>${gruppo.filter(e=>p.esiti.get(e)).length} di ${gruppo.length}</small></div>
    <div class="linea92">
+    ${passo&&html`<${Richiamo93} key=${passo.id} target=".scelta91 .num91"/>`}
     ${gruppo.map((e,i)=>{
      const attuale=e===passo,v=p.esiti.get(e),riprendi=attuale&&avviato;
      return html`<button key=${e.id} type="button" ref=${attuale?curRef:undefined} aria-current=${attuale?'step':undefined}
        class=${'riga91'+(attuale?' scelta91':'')+(v===1?' fatta91':v===2?' rivedi91':'')} onClick=${()=>apriPasso91(nav,r,e)}>
-      <span class=${'num91'+(riprendi?' conC92':'')}>${riprendi?html`<${Coin81} size=${50}/>`:v===1?Ico(Check,19,3):v===2?Ico(History,18):i+1}</span>
+      <span class=${'num91'+(attuale?' conC92':'')}>${attuale?html`<${Coin81} size=${50}/>`:v===1?Ico(Check,19,3):v===2?Ico(History,18):i+1}</span>
       <span class="scheda92"><strong>${e.titolo}</strong>
        <small>${e.tipo}${v===2?' · Da rivedere':v===1?' · Fatto':e.screen==='lezione'?' · '+e.l.minutes+' min':''}</small>
        ${attuale&&html`<span class="azione91">${riprendi?'Riprendi':'Inizia'}</span>`}</span>

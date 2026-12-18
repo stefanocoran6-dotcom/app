@@ -1,0 +1,36 @@
+{
+  "Ca2-3": {
+    "titolo": "Quanto perdi sui soldi che hai messo tu?",
+    "inizio": "Per investire in dollari usi 2.000 € tuoi e 8.000 € presi a prestito al 2% annuo. Il deposito in dollari rende il 5% in un anno, ma un dollaro alla fine vale l’8% in meno in euro. Non hai bloccato il cambio. Trascuriamo imposte, commissioni e richieste di garanzie intermedie.",
+    "simboli": "E è il capitale tuo, B il prestito in euro e i il suo tasso. Sul totale investito agiscono sia il rendimento in dollari j sia la variazione v degli euro per dollaro. Dopo il rimborso del debito, dividi ciò che resta per E e togli 1. Ottieni il rendimento R sul tuo capitale.",
+    "formula": "R=\\frac{(E+B)(1+j)(1+v)-B(1+i)}{E}-1",
+    "esempio": "R=\\frac{(2\\,000+8\\,000)(1+0{,}05)(1-0{,}08)-8\\,000(1+0{,}02)}{2\\,000}-1=-25\\%",
+    "lettura": "Il deposito vale 9.660 € al cambio finale. Restituisci 8.160 € e ti rimangono 1.500 €. Hai perso 500 € sui 2.000 € tuoi. Questa è la leva finanziaria. Se il valore del deposito scendesse sotto il debito, potresti perdere più di quanto hai versato.",
+    "prova": "Ora investi 2.500 € tuoi e 7.500 € a prestito al 2% per un anno. Il deposito rende il 4% in dollari e il dollaro perde il 5% in euro. Alle stesse condizioni, quanto rende il tuo capitale?",
+    "opzioni": [
+      ["−1,2%", "È il rendimento in euro del deposito prima di considerare il prestito. Il risultato va riferito ai soli 2.500 € tuoi."],
+      ["−10,8%", "Esatto. Alla perdita di 120 € sull’investimento si sommano 150 € di interessi passivi. L’intera perdita grava sui 2.500 € iniziali."],
+      ["−4,8%", "Hai rapportato la perdita di 120 € al tuo capitale, ma per il finanziamento devi pagare anche gli interessi."]
+    ],
+    "ok": 1,
+    "soluzione": "R=\\frac{(2\\,500+7\\,500)(1+0{,}04)(1-0{,}05)-7\\,500(1+0{,}02)}{2\\,500}-1=-10{,}8\\%",
+    "perche": "Riconverti il deposito e incassi 9.880 €. Il finanziatore riceve 7.650 €. Rimangono 2.230 €, cioè 270 € in meno di quanto avevi messo. Il debito era in euro e il calo del dollaro non ne ha ridotto il rimborso."
+  },
+  "As2-5": {
+    "titolo": "Servono davvero due duration uguali?",
+    "inizio": "Una compagnia ha titoli per 120 milioni e impegni verso gli assicurati per 90 milioni. Gli impegni hanno duration modificata di 8 anni. Significa che, se tutti i tassi salgono di 0,10 punti percentuali, il loro valore scende di circa lo 0,8%. Come proteggere la differenza tra titoli e impegni?",
+    "simboli": "A e L sono i valori di mercato di attivi e passivi. D con pedice L indica la duration degli impegni. Cerchiamo la duration degli attivi D con pedice A e asterisco. Per compensare piccoli movimenti paralleli dei tassi, i due lati devono variare dello stesso importo in euro. Perciò uguagliamo i prodotti tra valore e duration.",
+    "formula": "D_A^*=\\frac{L\\cdot D_L}{A}",
+    "esempio": "D_A^*=\\frac{90\\cdot8}{120}=6",
+    "lettura": "Con duration 6, i titoli perdono circa lo 0,6% di 120 milioni. Gli impegni scendono dello 0,8% di 90 milioni. In entrambi i casi sono 720.000 €. La stima tiene fissi i flussi e può diventare imprecisa se i tassi cambiano in modo diverso alle varie scadenze.",
+    "prova": "Un’altra compagnia ha attivi per 180 milioni e impegni per 100 milioni con duration modificata di 9 anni. Quale duration degli attivi compensa approssimativamente un piccolo movimento parallelo dei tassi?",
+    "opzioni": [
+      ["5 anni", "Sì. Il valore degli attivi è maggiore. Basta una sensibilità percentuale più bassa per ottenere lo stesso movimento in euro."],
+      ["9 anni", "Percentuali uguali su valori diversi danno importi diversi. Gli attivi si muoverebbero di più in euro."],
+      ["16,2 anni", "Hai invertito il rapporto tra impegni e attivi. Aumentando anche la duration sul lato più grande amplifichi lo squilibrio."]
+    ],
+    "ok": 0,
+    "soluzione": "D_A^*=\\frac{100\\cdot9}{180}=5",
+    "perche": "Per un rialzo di 0,10 punti percentuali, lo 0,5% di 180 milioni e lo 0,9% di 100 milioni sono entrambi 900.000 €. Il patrimonio resta quasi fermo. Per sapere se domani puoi pagare un riscatto servono anche le date di incasso e pagamento."
+  }
+}

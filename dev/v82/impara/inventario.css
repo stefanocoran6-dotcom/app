@@ -1,0 +1,7 @@
+.mag92 .registro93{display:grid;grid-template-columns:1.55fr 1fr 1.12fr;gap:6px;align-items:center;font-size:15px}
+.mag92 .voce93{display:contents}
+.mag92 .voce93 b{border-radius:8px;padding:8px 4px;line-height:1.24;text-align:center}
+.mag92 .voce93 input{text-align:center;padding:6px 2px;font-variant-numeric:tabular-nums}
+.mag92 .inventario93 .tabella92{margin:0 0 12px;font-variant-numeric:tabular-nums}
+.mag92 .inventario93 .tabella92 th:first-child{width:37%}
+@media(max-width:365px){.mag92 .registro93,.mag92 .registro93 small{font-size:13px}.mag92 .inventario93 .tabella92 th:first-child{width:32%}}

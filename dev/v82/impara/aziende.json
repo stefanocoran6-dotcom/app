@@ -1,0 +1,70 @@
+{
+  "Bi1": {
+    "titolo": "Come si guadagna se il conto scende?",
+    "inizio": "A marzo Nora completa riparazioni per 600 € e paga 380 € di costi del mese. Guadagna quindi 220 €. A inizio mese nessun cliente le doveva denaro. A fine mese i clienti le devono ancora 300 €. Questi 300 € sono crediti verso i clienti, somme che Nora ha il diritto di riscuotere.",
+    "simboli": "U è l’utile, cioè ricavi meno costi. C₀ e C₁ sono i crediti all’inizio e alla fine del mese. Per trovare la cassa generata dal lavoro, F, togli dall’utile l’aumento dei crediti. Qui tutti i costi sono pagati subito e i crediti cambiano solo per vendite e incassi. Ignora le imposte.",
+    "formula": "F=U-(C_1-C_0)",
+    "esempio": "F=220-(300-0)=-80",
+    "lettura": "Nora incassa 300 € e ne paga 380. Il conto economico mostra un utile di 220 €, il rendiconto finanziario un’uscita netta di 80 €. I 300 € da riscuotere compaiono fra le attività nello stato patrimoniale.",
+    "prova": "Ad aprile Nora guadagna 150 €. I crediti passano da 300 a 90 €. Alle stesse condizioni, quanta cassa genera in aprile?",
+    "opzioni": [
+      ["−60 €", "Hai sottratto il calo dei crediti come se fosse un aumento. I clienti hanno pagato anche lavori dei mesi scorsi."],
+      ["360 €", "I clienti hanno versato 210 € in più dei ricavi di aprile. Questi incassi si aggiungono all’utile."],
+      ["60 €", "Hai sottratto i 90 € ancora da incassare, ma ad aprile c’erano anche crediti iniziali per 300 €."]
+    ],
+    "ok": 1,
+    "soluzione": "F=150-(90-300)=360",
+    "perche": "I crediti diminuiscono di 210 €. Sottraendo una variazione negativa, aggiungi 210 € ai 150 € di utile. Se Nora avesse cancellato un credito inesigibile, servirebbe distinguere la cancellazione dall’incasso."
+  },
+  "Bi2": {
+    "titolo": "A chi spetta l’utile dopo l’acquisto?",
+    "inizio": "Il 1° luglio Velonda compra il 75% di un’officina e da quel giorno ne decide le attività principali. Il bilancio consolidato presenta le due società come un unico gruppo. Velonda guadagna 80 mila euro per conto suo. L’officina ne guadagna 60 nell’anno, di cui 20 prima del 1° luglio.",
+    "simboli": "U è l’utile del gruppo attribuito ai soci di Velonda. A è l’utile di Velonda da sola, B quello annuo dell’officina e B₀ quello precedente al controllo. Il gruppo include tutto il risultato dell’officina successivo all’acquisto. Ai soci di Velonda ne spetta la quota p. Supponi che i diritti sugli utili siano proporzionali alle quote e che non ci siano scambi interni, dividendi o altre rettifiche.",
+    "formula": "U=A+p(B-B_0)",
+    "esempio": "U=80+0{,}75(60-20)=110",
+    "lettura": "Il gruppo guadagna 120 mila euro, di cui 40 dall’officina dopo il passaggio di controllo. Di questi 40, ai vecchi soci che hanno tenuto il 25% ne spettano 10. Gli altri 30 si sommano agli 80 di Velonda.",
+    "prova": "Un’altra capogruppo guadagna 90 mila euro e a metà anno compra il 60% di un negozio, ottenendone il controllo. Il negozio guadagna 70 mila euro nell’anno, di cui 50 prima dell’acquisto. Nelle stesse ipotesi, quanto utile spetta ai soci della capogruppo?",
+    "opzioni": [
+      ["132 mila euro", "Hai incluso il 60% di tutto l’utile annuo. I primi 50 mila euro sono maturati fuori dal gruppo."],
+      ["110 mila euro", "È il risultato dell’intero gruppo. Il 40% dei 20 mila euro successivi all’acquisto spetta agli altri soci del negozio."],
+      ["102 mila euro", "Hai selezionato il periodo corretto e attribuito 12 mila euro dei 20 mila maturati in quel periodo."]
+    ],
+    "ok": 2,
+    "soluzione": "U=90+0{,}60(70-50)=102",
+    "perche": "La data del controllo stabilisce da quando includere gli utili. La quota posseduta stabilisce come dividerli. Per verifica, i 102 mila euro e gli 8 mila degli altri soci ricompongono i 110 mila del gruppo. Dividere per due l’utile annuo ignora la stagionalità."
+  },
+  "Fi1": {
+    "titolo": "Quanto costa aspettare un anno in più?",
+    "inizio": "Un’officina può spendere 500 € oggi per una commessa che porterà un solo incasso netto di 605 € tra due anni. Un’alternativa di pari rischio rende il 10% l’anno. Anche lì, lasciando investiti gli interessi, i 500 € diventerebbero 550 € dopo un anno e 605 € dopo due.",
+    "simboli": "Il valore attuale netto, VAN, misura quanti euro in più crea oggi il progetto rispetto all’alternativa. F è il flusso netto tra n anni, r il rendimento annuo richiesto e I la spesa iniziale. Dividi F per il fattore di crescita di n anni per riportarlo a oggi, poi togli la spesa.",
+    "formula": "\\mathrm{VAN}=\\frac{F}{(1+r)^n}-I",
+    "esempio": "\\mathrm{VAN}=\\frac{605}{(1+0{,}10)^2}-500=0",
+    "lettura": "Il VAN è zero perché i 105 € in più compensano esattamente il tempo e il rischio. Se il cliente pagasse prima, a parità di rischio e importo, l’officina avrebbe più tempo per reinvestire il denaro e il VAN aumenterebbe.",
+    "prova": "Per una seconda commessa spendi 800 € ora e incassi 847 € netti fra due anni. Il rendimento richiesto è sempre il 10% annuo. Il sopralluogo è già costato 20 € e non puoi recuperarli in alcun caso. Quanto vale oggi il VAN della decisione?",
+    "opzioni": [
+      ["−100 €", "Gli 847 € fra due anni valgono oggi 700 €. Sono 100 € in meno della spesa ancora da sostenere."],
+      ["−120 €", "Hai sottratto anche i 20 € del sopralluogo. Li hai già pagati e li perdi anche se rinunci."],
+      ["47 €", "Hai sottratto la spesa dall’incasso futuro. Prima devi confrontare i due importi alla stessa data."]
+    ],
+    "ok": 0,
+    "soluzione": "\\mathrm{VAN}=\\frac{847}{(1+0{,}10)^2}-800=-100",
+    "perche": "Con 700 € nell’alternativa otterresti gli stessi 847 € fra due anni. La commessa ne richiede 800, quindi rinunci a 100 € di valore oggi. Se ci fossero più incassi, ognuno andrebbe riportato a oggi usando la propria scadenza."
+  },
+  "Fi2": {
+    "titolo": "Quanto deve essere probabile il risparmio?",
+    "inizio": "Velonda offre 54 milioni di euro in contanti per tutte le azioni di un’impresa che da sola vale 50 milioni. Unire i due stabilimenti costa 2 milioni in ogni caso. Se l’integrazione riesce, la linea comune fa risparmiare 10 milioni. Altrimenti il risparmio è zero. Tutti gli importi sono già espressi in valore di oggi.",
+    "simboli": "Il premio è la differenza tra prezzo offerto P e valore autonomo V. B è la sinergia lorda, cioè il risparmio che l’unione rende possibile in caso di successo. Per pareggiare, il risparmio atteso deve coprire il premio e il costo certo K. Dividi il totale da coprire per B, positivo, per trovare la probabilità di pareggio p.",
+    "formula": "p=\\frac{(P-V)+K}{B}",
+    "esempio": "p=\\frac{(54-50)+2}{10}=60\\%",
+    "lettura": "Al 60% il risparmio atteso è 6 milioni. Quattro vanno al venditore come premio e due coprono l’integrazione. Solo sopra questa soglia l’operazione crea valore atteso per chi compra. Nel singolo caso sfavorevole l’acquirente perde comunque 6 milioni.",
+    "prova": "Un’impresa vale 36 milioni da sola. L’offerta in contanti è di 43 milioni e integrare le attività costa sempre 2 milioni. Il risparmio vale 8 milioni se tutto va bene, zero altrimenti. Ai valori di oggi, quale probabilità di successo servirebbe per pareggiare?",
+    "opzioni": [
+      ["87,5%", "Sette milioni coprono il premio al venditore. Mancano ancora i due milioni di costi certi."],
+      ["112,5%, impossibile", "La soglia supera il 100%. Anche il massimo risparmio possibile lascia scoperto un milione."],
+      ["100%", "Con il successo certo ottieni 8 milioni di benefici. Il premio e i costi insieme richiedono 9 milioni."]
+    ],
+    "ok": 1,
+    "soluzione": "p=\\frac{(43-36)+2}{8}=112{,}5\\%",
+    "perche": "Nessuna probabilità ammissibile rende conveniente quel prezzo. Anche con successo certo, ai 36 milioni del valore autonomo puoi aggiungere al massimo 6 milioni di risparmio netto. A 42 milioni raggiungeresti soltanto il pareggio."
+  }
+}

@@ -31,9 +31,9 @@ function sezione91(x){
    const m=moduliPer91[key];
    if(m)add('modulo:'+m.id,m.screen==='studio86'?'Laboratorio':m.id==='nodo'?'Trova il valore':m.id==='confronto'?'Confronto':m.id==='flussi'?'Simulatore':'Decisione',m.titolo,m.obiettivo,m.screen,m.params);
    const casi=casiLezione91.get(key)||[];
-   if(key==='aula-Bi1-5')add('magazzino:base','Laboratorio','FIFO, LIFO e costo medio','Assegna i costi ai telai venduti e confronta i margini.','magazzino92',{id:'base'});
+   if(key==='aula-Bi1-5')add('magazzino:base','Laboratorio','FIFO, LIFO e costo medio','Confronta i costi con inventario periodico e permanente.','magazzino92',{id:'base'});
    if(key==='aula-Bi2-6'){
-    add('magazzino:riserva','Laboratorio','La riserva LIFO','Riconcilia le scorte e il margine di due imprese.','magazzino92',{id:'riserva'});
+    add('magazzino:riserva','Laboratorio','La riserva LIFO','Rettifica costi, utile, imposte e patrimonio. Confronta gli indici.','magazzino92',{id:'riserva'});
     const caso=casi.find(v=>v.id==='II-015.3');
     add('caso:'+caso.id,'Caso pratico',caso.focus,'Motiva la rettifica delle scorte e dei costi.','scelta84',{id:caso.id});
    }

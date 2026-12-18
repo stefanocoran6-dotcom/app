@@ -1,0 +1,54 @@
+{
+  "Fo2-2": {
+    "titolo": "Perché a volte dividi per un anno in meno?",
+    "inizio": "In tre anni un fondo rende −2, −1 e 0 punti percentuali rispetto all’indice. Lo scarto medio è −1 punto. Quanto oscillano gli scarti? Il tracking error misura questa dispersione. Qui i tre anni sono un campione usato per stimarla.",
+    "simboli": "Ogni dᵢ è il rendimento del fondo meno quello dell’indice in un anno. La barra indica la media. Con n anni, almeno due, usiamo n − 1 perché abbiamo stimato la media sugli stessi dati. I quadrati impediscono alle distanze di annullarsi. La radice restituisce punti percentuali.",
+    "formula": "\\mathrm{TE}=\\sqrt{\\frac{\\sum_{i=1}^{n}(d_i-\\bar d)^2}{n-1}}",
+    "esempio": "\\mathrm{TE}=\\sqrt{\\frac{(-2+1)^2+(-1+1)^2+(0+1)^2}{3-1}}=1",
+    "lettura": "Lo scarto tipico attorno alla media è di 1 punto. Se vuoi solo descrivere quei tre anni come intero insieme, dividi invece per 3 e ottieni circa 0,82 punti. Prima di confrontare due fondi controlla quale criterio usano.",
+    "prova": "Un altro fondo registra scarti annui di −5, −2 e +1 punti. La media è −2 punti. Qual è il tracking error campionario, in punti percentuali?",
+    "opzioni": [
+      [
+        "2,45",
+        "Hai diviso per 3. Questo risultato descrive i soli anni osservati trattati come intero insieme."
+      ],
+      [
+        "3",
+        "Le distanze dalla media sono −3, 0 e +3. Il divisore campionario è 2."
+      ],
+      [
+        "−2",
+        "È lo scarto medio del fondo rispetto all’indice. La dispersione misura una distanza e può essere zero o positiva."
+      ]
+    ],
+    "ok": 1,
+    "soluzione": "\\mathrm{TE}=\\sqrt{\\frac{(-5+2)^2+(-2+2)^2+(1+2)^2}{3-1}}=3",
+    "perche": "Gli anni esterni distano entrambi tre punti dalla media. I quadrati sommano a 18 e la varianza campionaria vale 9. La radice riporta la misura a 3 punti. Tre dati da soli danno una stima fragile."
+  },
+  "De2-2": {
+    "titolo": "Quanto vale il diritto di rinunciare?",
+    "inizio": "Una call europea permette di comprare un’azione alla scadenza per 100 €, quanto vale oggi. Se allora l’azione varrà meno, potrai rinunciare. Per stimare il valore del diritto usiamo Black e Scholes con tasso zero, nessun dividendo e volatilità annua costante del 20%. Manca un anno.",
+    "simboli": "C è il prezzo della call e S il prezzo odierno dell’azione, qui uguale al prezzo di esercizio. σ misura la variabilità annua dei rendimenti logaritmici e T gli anni residui. La variabilità del periodo scala con la radice di T. Φ è la funzione cumulata della normale standard, che trovi in una tavola statistica. Qui Φ(0,10) vale circa 0,53983.",
+    "formula": "C=S\\left[2\\Phi\\!\\left(\\frac{\\sigma\\sqrt T}{2}\\right)-1\\right]",
+    "esempio": "C=100\\left[2\\Phi\\!\\left(\\frac{0{,}20\\sqrt1}{2}\\right)-1\\right]\\approx7{,}97",
+    "lettura": "In questo caso i due valori da cercare in tavola hanno segno opposto. Per simmetria, dal primo peso, 0,53983, sottrai il secondo peso, pari a 1 meno 0,53983. La call vale quasi 8 € anche se comprare oggi a 100 € non darebbe alcun vantaggio immediato. Se i due prezzi differiscono o il tasso cambia, serve la formula generale.",
+    "prova": "Sia l’azione sia il prezzo di esercizio valgono 80 €. Mancano quattro anni, con volatilità annua costante del 20%, tasso zero e nessun dividendo. Usa Φ(0,20) ≈ 0,57926. Quanto vale la call europea?",
+    "opzioni": [
+      [
+        "12,68 €",
+        "Hai moltiplicato la volatilità annua per la radice di quattro e sottratto il peso del pagamento."
+      ],
+      [
+        "6,37 €",
+        "È il valore a un solo anno. Ricalcola la variabilità sui quattro anni prima di usare la tavola."
+      ],
+      [
+        "46,34 €",
+        "Hai valutato la sola azione negli scenari di esercizio. Per riceverla dovrai anche pagare gli 80 € pattuiti."
+      ]
+    ],
+    "ok": 0,
+    "soluzione": "C=80\\left[2\\Phi\\!\\left(\\frac{0{,}20\\sqrt4}{2}\\right)-1\\right]\\approx12{,}68",
+    "perche": "Su quattro anni la variabilità sale a 0,40. Metà di quel valore è 0,20. I due pesi diventano 0,57926 e 0,42074. La differenza applicata a 80 € dà circa 12,68 €. Nel modello, qui più tempo aumenta il valore della facoltà di scegliere."
+  }
+}

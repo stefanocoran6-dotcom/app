@@ -88,7 +88,9 @@ function casiTelai92(giro){
  ][j];
  return [{q:'Velonda applica il LIFO periodico e parte senza scorte. Compra due telai a '+a+' € ciascuno, poi un telaio a '+b+' €. Vende infine due telai a '+s+' € l’uno, senza altre operazioni. '+cosa,ans,errori,soluzione},secondo];
 }
-function Magazzino92({nav,id}){
+function Magazzino92({nav,id,esteso=false}){
+ const [extra,apriExtra]=useState(()=>esteso||!!s2get().magazzino92?.[id]?.extra93);
+ const cambiaExtra=v=>{apriExtra(v);set({extra93:v});box.current?.closest('.o-scroll')?.scrollTo(0,0)};
  const s=useS2(),base=id==='base',d=s.magazzino92?.[id]||{},fase=d.fase||0,giro=d.giro||0;
  const set=patch=>s2set(v=>({magazzino92:{...v.magazzino92,[id]:{...v.magazzino92?.[id],...patch}}}));
  const box=useRef(null),nota=useRef(null);
@@ -110,11 +112,16 @@ function Magazzino92({nav,id}){
   requestAnimationFrame(()=>nota.current?.scrollIntoView({block:'nearest'}));
  }
  const riprova=()=>vai(1,{giro:giro+1,prova1:null,prova2:null});
- const fonti=[['IAS 2 · IFRS Foundation','https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/'],['Italia · OIC 13, `` 43–45','https://www.fondazioneoic.eu/wp-content/uploads/2026/01/2016-12-OIC-13-Rimanenze.pdf#page=11'],['USA · FASB, Topic 330, `` 6–8 del documento','https://storage.fasb.org/BMHO20241218.pdf#page=4'],['Riconciliazione · MIT OpenCourseWare','https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/33705399b5f95a8ee60976e2e64667c6_formula.pdf#page=1']];
+ const fonti=[['IAS 2 · IFRS Foundation','https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/'],['Italia · OIC 13, paragrafi 43–45','https://www.fondazioneoic.eu/wp-content/uploads/2026/01/2016-12-OIC-13-Rimanenze.pdf#page=11'],['USA · FASB, Topic 330, paragrafi 6–8 del documento','https://storage.fasb.org/BMHO20241218.pdf#page=4'],['Riconciliazione · MIT OpenCourseWare','https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/33705399b5f95a8ee60976e2e64667c6_formula.pdf#page=1']];
  const idea=base?'Velonda compra telai sempre più cari. Se attribuisce alle vendite prima i costi più recenti, cosa succede al margine rispetto a chi usa i costi più vecchi? Considera una vendita dopo gli acquisti, a ricavi identici e con scorte residue.':'Velonda USA indica una differenza tra scorte FIFO e LIFO. Per correggere il costo del venduto di quest’anno useresti tutta la differenza di fine anno o solo il suo cambiamento?';
  const ipotesi=base?['Sale','Scende','Resta uguale']:['Tutto il saldo','La variazione','Nessuno dei due'];
  return html`<${Page79} nav=${nav} title=${base?'FIFO, LIFO e costo medio':'La riserva LIFO'} tag="Bilancio" pill="Laboratorio" color=${mappa().corsi[base?'Bi1':'Bi2'].mat.color} pose="insegna">
   <div class="p84 percorso86 atl90 mag92" ref=${box}>
+   <button type="button" class="btn84 extra93" onClick=${()=>cambiaExtra(!extra)}>
+    <span><small>${extra?'Torna al laboratorio':base?'Simulatore e prove':'Analisi avanzata · 6 prove'}</small>
+     ${extra?'Lezione e prove di base':base?'Inventario periodico e permanente':'Bilanci, imposte e indici'}</span>${Ico(extra?ChevronLeft:ChevronRight,20)}
+   </button>
+   ${extra?(base?html`<${Inventario93}/>`:html`<${Bilanci93} d=${d} set=${set}/>`):html`<div class="p84">
    <div class="fasi90" role="group" aria-label="Fasi del laboratorio">
     ${['Lezione','Prova 1','Prova 2'].map((a,j)=>html`<button type="button" key=${a} aria-pressed=${fase===j} disabled=${j===1&&!d.aperta||j===2&&!d.prova1?.consegnata} onClick=${()=>vai(j)}>${a}</button>`)}
    </div>
@@ -137,6 +144,8 @@ function Magazzino92({nav,id}){
     `}
    `:html`
     <div class="problema84"><small>${fase===1?'Calcola con dati nuovi':'Difendi la scelta'} · ${fase} di 2</small><h2>${prova.q}</h2></div>
+    ${fase===1&&html`<${Formula93} tex=${base?[tex84`M=n s-\sum_{j=1}^n c_j`,tex84`I=\sum_i q_i p_i-\sum_{j=1}^n c_j`,tex84`C=\sum_{j=1}^n c_j`][giro%3]:[tex84`C_F=C_L-(R_1-R_0)`,tex84`m_F=\frac{V-[C_L-(R_1-R_0)]}{V}\cdot100\%`,tex84`I_{F,1}=I_{L,1}+R_1`][giro%3]}
+      nota=${base?'Per n pezzi venduti a s euro ciascuno, somma i costi cⱼ partendo dal lotto più recente. Ogni acquisto di qᵢ pezzi a pᵢ euro entra nel costo disponibile. M indica il margine, I le scorte e C il costo del venduto.':'F e L indicano FIFO e LIFO. R₀ e R₁ sono la riserva all’inizio e alla fine. C è il costo del venduto, I le scorte, V i ricavi e m il margine in percentuale.'}/>`}
     ${num?html`<label class="scrivi84">Risposta in euro
      <input type="text" inputMode="decimal" maxLength="12" autoComplete="off" disabled=${consegnata} value=${risposta.testo||''} onInput=${e=>scrivi({testo:e.target.value})}/>
      ${risposta.testo&&!valida&&html`<small>Inserisci l’importo senza simbolo, con al massimo due decimali.</small>`}
@@ -157,6 +166,8 @@ function Magazzino92({nav,id}){
      ${(fase===2||!corretta||risposta.aiuto)&&html`<button type="button" class="btn84 soft84" onClick=${riprova}>Riprova con dati diversi</button>`}
     `}
    `}
+   ${(fase===2&&consegnata||!fase&&d.aperta)&&html`<button type="button" class="btn84 soft84" onClick=${()=>cambiaExtra(true)}>${base?'Simula più acquisti e vendite':'Riconcilia il bilancio e calcola gli indici'}</button>`}
+   </div>`}
   </div>
  <//>`;
 }

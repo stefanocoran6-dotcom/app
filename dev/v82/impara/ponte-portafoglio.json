@@ -1,0 +1,36 @@
+{
+  "Po2-2": {
+    "titolo": "Black–Litterman. Quanto pesa una previsione?",
+    "inizio": "Il comitato stima quanto il fondo A renderà in più di B in un anno. Dai pesi di mercato e dai rischi, il modello ricava un vantaggio di equilibrio di 2 punti percentuali. Questo passaggio dai pesi ai rendimenti si chiama ottimizzazione inversa. Un’analista prevede invece 7 punti. Black–Litterman combina le due stime in base alla loro precisione.",
+    "simboli": "Considera una sola previsione. Chiama e la stima di equilibrio, q quella dell’analista e m la stima aggiornata. Gli errori delle due stime sono indipendenti e normali, con deviazioni standard s e t di 1 e 2 punti. Questi numeri misurano l’incertezza sulle stime del divario. Più t è grande, meno ci si sposta da e verso q.",
+    "formula": "m=e+\\frac{s^2}{s^2+t^2}(q-e)",
+    "esempio": "m=2+\\frac{1^2}{1^2+2^2}(7-2)=3",
+    "lettura": "L’analista stima 5 punti in più dell’equilibrio. Poiché il suo errore tipico è doppio, la sua varianza è quadrupla. Il modello percorre un quinto della distanza e arriva a 3 punti. Per scegliere quanto investire mancano ancora il rischio dei fondi e i vincoli del comitato.",
+    "prova": "Su due nuovi fondi il divario annuo A meno B è stimato a +4 punti in equilibrio e a −6 dall’analista. Ora s vale 2 punti e t vale 1. Quale divario aggiornato ottieni?",
+    "opzioni": [
+      ["−1 punto", "È la media semplice delle due previsioni. Qui la stima dell’analista ha un errore tipico inferiore."],
+      ["+2 punti", "Hai dato solo un quinto del peso all’analista. Ora è la sua previsione a essere più precisa."],
+      ["−4 punti", "La previsione dell’analista pesa per quattro quinti. Lo spostamento è di 8 punti verso il basso, sufficienti a invertire il segno."]
+    ],
+    "ok": 2,
+    "soluzione": "m=4+\\frac{2^2}{2^2+1^2}(-6-4)=-4",
+    "perche": "Si parte da +4 e si percorre l’80% della distanza verso −6. La stima finale indica che B dovrebbe superare A di 4 punti percentuali. È una previsione sul divario. Entrambi i fondi potrebbero anche perdere valore."
+  },
+  "Mi1-2": {
+    "titolo": "Treynor. Chi ha reso di più per unità di beta?",
+    "inizio": "Il fondo A ha reso in media l’8% annuo contro il 2% di un investimento privo di rischio. Il suo beta è 1,5. Nel modello, a un punto di rialzo del mercato corrispondono in media 1,5 punti di rialzo del fondo, a parità delle altre condizioni. L’indice di Treynor misura il premio ottenuto per ogni unità di questa sensibilità.",
+    "simboli": "T indica l’indice di Treynor. Sottrai dal rendimento medio annuo del fondo R quello privo di rischio r, calcolato sugli stessi anni, poi dividi per il beta β del fondo rispetto al mercato. Confronta fondi ben diversificati, con beta positivi stimati sullo stesso indice e nello stesso intervallo.",
+    "formula": "T=\\frac{R-r}{\\beta}",
+    "esempio": "T_A=\\frac{8\\%-2\\%}{1{,}5}=4\\%",
+    "lettura": "Il premio di 6 punti annui equivale a 4 punti per unità di beta. Treynor trascura i rischi specifici delle singole aziende. Sharpe considera invece la variabilità complessiva dei rendimenti in eccesso. Se il beta è vicino a zero, una piccola imprecisione può cambiare molto Treynor.",
+    "prova": "Negli stessi anni il fondo B ha reso in media il 7% annuo, con beta 0,80 sullo stesso indice. Il rendimento privo di rischio resta al 2%. Quanto vale Treynor per B?",
+    "opzioni": [
+      ["6,25%", "Il premio di 5 punti è stato ottenuto con meno di un’unità di beta. Riportato a un’unità vale più di 5 punti."],
+      ["5%", "Hai calcolato il premio annuo di B. Manca il passaggio che tiene conto della sensibilità al mercato."],
+      ["4%", "Moltiplicando il premio per 0,80 ottieni il 4%. Qui occorre trovare il premio per una singola unità di beta."]
+    ],
+    "ok": 0,
+    "soluzione": "T_B=\\frac{7\\%-2\\%}{0{,}80}=6{,}25\\%",
+    "perche": "B ha reso un punto in meno di A, ma ha ottenuto 6,25 punti annui per unità di beta contro i 4 di A. Per verificare il calcolo, moltiplica 6,25 per 0,80. Ritrovi i 5 punti di premio effettivamente osservati."
+  }
+}

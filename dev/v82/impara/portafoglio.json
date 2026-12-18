@@ -1,0 +1,87 @@
+{
+  "Po1": {
+    "titolo": "Un fondo sale e uno scende. Hai guadagnato?",
+    "inizio": "Nora investe 1.000 € in due fondi. Mette 800 € in A e 200 € in B. In un mese A perde il 3% e B guadagna il 12%. Per capire quanto rende il portafoglio, cioè l’insieme dei due investimenti, guarda prima quanto denaro Nora ha messo in ciascun fondo.",
+    "simboli": "Il peso w è la quota iniziale del capitale in ogni fondo. Per A vale 800 su 1.000, cioè 0,80. Moltiplica ogni peso per il rendimento r del fondo nello stesso mese. La somma dei due contributi dà il rendimento R del portafoglio. I pesi sommano a uno e nel mese non ci sono altri movimenti.",
+    "formula": "R=w_A r_A+w_B r_B",
+    "esempio": "R=0{,}80\\cdot(-3\\%)+0{,}20\\cdot12\\%=0\\%",
+    "lettura": "Nora perde 24 € su A e ne guadagna 24 su B. Questa volta si compensano perfettamente. Per capire se il portafoglio tende a oscillare poco, controlla anche quanto spesso i due fondi scendono insieme e di quanto.",
+    "prova": "Su 1.000 €, Nora mette 300 € in A e 700 € in B. Nello stesso mese A guadagna il 20% e B perde il 10%. Quanto rende il portafoglio?",
+    "opzioni": [
+      ["+5%", "La media semplice assegna 500 € a ciascun fondo. Qui il fondo in perdita ha ricevuto 700 €."],
+      ["−1%", "La perdita sui 700 € supera di 10 € il guadagno sui 300 €."],
+      ["+11%", "Con questi rendimenti otterresti l’11% investendo 700 € in A. Controlla a quale fondo appartiene il peso maggiore."]
+    ],
+    "ok": 1,
+    "soluzione": "R=0{,}30\\cdot20\\%+0{,}70\\cdot(-10\\%)=-1\\%",
+    "perche": "A guadagna 60 €, B perde 70 €. Restano 990 €. Il calo di 10 € su 1.000 € iniziali equivale all’1%."
+  },
+  "Po2": {
+    "titolo": "Quanti soldi servono oggi per una spesa futura?",
+    "inizio": "Una fondazione dispone di 10.400 €. Tra due anni dovrà pagare una borsa di studio da 11.025 €. Nel caso ipotizzato può bloccare oggi denaro al 5% netto annuo certo e reinvestire gli interessi allo stesso tasso. Quanto le resta libero oggi?",
+    "simboli": "C indica il capitale di oggi, P il pagamento futuro, r il tasso annuo in decimali e n gli anni. Ogni euro cresce di un fattore 1 + r ogni anno. Dividendo P per il fattore di crescita complessivo trovi il valore attuale della spesa. Sottrailo da C per ottenere il margine M in euro.",
+    "formula": "M=C-\\frac{P}{(1+r)^n}",
+    "esempio": "M=10\\,400-\\frac{11\\,025}{(1+0{,}05)^2}=400",
+    "lettura": "Oggi bastano 10.000 € per coprire la borsa. Dopo un anno diventano 10.500 €, dopo due 11.025 €. Restano 400 € liberi oggi. Se il 5% fosse una semplice previsione, un rendimento più basso potrebbe lasciare scoperta la scadenza.",
+    "prova": "Un altro ente ha 19.600 € e deve pagare 21.632 € fra due anni. Può ottenere il 4% netto annuo certo con reinvestimento. Qual è il margine di oggi?",
+    "opzioni": [
+      ["−400 €", "Per arrivare a 21.632 € servono oggi 20.000 €. Mancano 400 € alla partenza."],
+      ["−2.032 €", "Hai sottratto l’intera spesa futura dalla cassa di oggi. Anche gli interessi finanzieranno il pagamento."],
+      ["−1.200 €", "Scontando un solo anno ottieni 20.800 €. È la cifra necessaria tra un anno, quando mancherà soltanto un anno alla scadenza."]
+    ],
+    "ok": 0,
+    "soluzione": "M=19\\,600-\\frac{21\\,632}{(1+0{,}04)^2}=-400",
+    "perche": "Aggiungendo oggi 400 €, l’ente parte con 20.000 €. Dopo il primo anno dispone di 20.800 € e dopo il secondo raggiunge esattamente il pagamento richiesto."
+  },
+  "Mi1": {
+    "titolo": "Il saldo cresce. Quanto ha reso il fondo?",
+    "inizio": "Ada investe 500 €. Quando il saldo arriva a 600 €, versa altri 400 €. A fine anno legge 900 € sul conto, esattamente quanto ha versato in tutto. Quanto avrebbe reso un euro investito dall’inizio alla fine?",
+    "simboli": "A è il saldo iniziale, B il saldo prima del versamento, C quello subito dopo e D il saldo finale. Ogni rapporto tra saldo finale e iniziale di un tratto dice quanto diventa un euro. Moltiplicali e sottrai l’euro iniziale. Ottieni il rendimento ponderato per il tempo R, detto TWR. Qui c’è un solo versamento intermedio.",
+    "formula": "R=\\frac{B}{A}\\cdot\\frac{D}{C}-1",
+    "esempio": "R=\\frac{600}{500}\\cdot\\frac{900}{1\\,000}-1=8\\%",
+    "lettura": "Un euro sarebbe salito a 1,20 € e poi sceso a 1,08 €. Ada ha guadagnato 100 € nel primo tratto e perso 100 € nel secondo perché al ribasso era esposto più denaro. Per misurare il suo risultato in euro servono anche i versamenti.",
+    "prova": "Il conto di Luca scende da 400 € a 360 €. Luca versa 440 € e il saldo sale subito a 800 €. Alla fine vale 880 €. Qual è il TWR dell’intero periodo?",
+    "opzioni": [
+      ["0%", "Sommando −10% e +10% perdi di vista che il rialzo agisce su un euro già sceso a 90 centesimi."],
+      ["+10%", "Hai misurato la crescita da 800 € a 880 €. Un euro investito sin dall’inizio risente anche del primo ribasso."],
+      ["−1%", "Un euro investito all’inizio scende a 0,90 € e risale a 0,99 €. Il versamento avviene fra i due tratti."]
+    ],
+    "ok": 2,
+    "soluzione": "R=\\frac{360}{400}\\cdot\\frac{880}{800}-1=-1\\%",
+    "perche": "Luca guadagna 40 € rispetto agli 840 € versati, perché investe di più prima del recupero. Un euro rimasto sempre nel fondo perde invece un centesimo. Le due misure rispondono a domande diverse."
+  },
+  "Mi2": {
+    "titolo": "Quale ribasso esaurisce il limite di perdita?",
+    "inizio": "Una tesoriera tiene 85.000 € in cassa e 15.000 € in un fondo. Il limite di perdita per la giornata è 600 €. In questa simulazione cambia solo il valore del fondo. Partire dal danno che si vuole evitare e cercare la causa è una prova di stress inversa.",
+    "simboli": "L è il limite in euro ed E il valore iniziale della posizione che può perdere. Moltiplicando E per la percentuale di ribasso d ottieni la perdita in euro. Dividi quindi L per E per trovare il ribasso critico, espresso come percentuale positiva. Supponiamo che l’intero limite sia ancora disponibile.",
+    "formula": "d=\\frac{L}{E}",
+    "esempio": "d=\\frac{600}{15\\,000}=4\\%",
+    "lettura": "Un ribasso del 4% porta il fondo a 14.400 € ed esaurisce il limite. Un calo maggiore lo supera. Il calcolo misura la distanza dal limite. Per stimare quanto sia probabile raggiungerlo servono anche dati sulle oscillazioni del fondo.",
+    "prova": "Un conto da 80.000 € ha un quarto del capitale nel fondo e il resto in cassa stabile. Quale ribasso del fondo assorbe tutto il limite giornaliero di 1.200 €?",
+    "opzioni": [
+      ["1,5%", "È la perdita in rapporto all’intero conto. Solo un quarto del conto è esposto al ribasso."],
+      ["6%", "La parte investita vale 20.000 €. Ogni punto percentuale di ribasso costa 200 €."],
+      ["2%", "Hai usato i 60.000 € rimasti in cassa. Nello scenario il loro valore resta fermo."]
+    ],
+    "ok": 1,
+    "soluzione": "d=\\frac{1\\,200}{0{,}25\\cdot80\\,000}=6\\%",
+    "perche": "Dopo il ribasso restano 18.800 € nel fondo e 60.000 € in cassa. Il conto vale 78.800 €, proprio 1.200 € sotto il valore iniziale. Se anche altre posizioni perdessero, andrebbe rifatto il conto sullo scenario complessivo."
+  },
+  "Sa1": {
+    "titolo": "Quanto può vincolare una fondazione?",
+    "inizio": "Il consiglio di una fondazione autorizza a bloccare per un anno fino a metà dei 150.000 € disponibili oggi. Prima dello svincolo deve pagare borse per 50.000 € e conservare 15.000 € per le emergenze. Considera solo queste uscite, senza interessi o nuovi incassi.",
+    "simboli": "C è la cassa iniziale. Moltiplicala per la quota massima q ammessa dal consiglio. Per trovare quanto puoi bloccare senza intaccare le borse B e la riserva R, sottrai entrambe da C. Se la cassa copre già borse e riserva, il massimo vincolabile M è il minore dei due tetti, indicato da min. Tutti gli importi sono in migliaia di euro.",
+    "formula": "M=\\min(qC,\\ C-B-R)",
+    "esempio": "M=\\min(0{,}50\\cdot150,\\ 150-50-15)=75",
+    "lettura": "La cassa permetterebbe di bloccare 85.000 €, ma il consiglio autorizza solo 75.000 €. Se le borse e la riserva superassero tutta la cassa, occorrerebbe prima coprire la mancanza di liquidità.",
+    "prova": "Un’altra fondazione ha 200.000 €. Il consiglio autorizza a vincolarne al massimo il 50%. Prima dello svincolo deve pagare 90.000 € e mantenere una riserva di 30.000 €. Senza altri movimenti, qual è il massimo vincolabile?",
+    "opzioni": [
+      ["80.000 €", "Dopo il vincolo restano 120.000 €, quanto serve per il pagamento e la riserva. Il tetto del consiglio è rispettato."],
+      ["100.000 €", "Rispetti la percentuale del consiglio ma dopo il pagamento rimarrebbero appena 10.000 € per le emergenze."],
+      ["40.000 €", "Hai applicato il 50% alla somma rimasta dopo gli impegni. Il consiglio calcola il tetto sulla cassa iniziale."]
+    ],
+    "ok": 0,
+    "soluzione": "M=\\min(0{,}50\\cdot200,\\ 200-90-30)=80",
+    "perche": "In migliaia di euro, il tetto deliberato è 100 e quello imposto dalle uscite è 80. Questa volta è la cassa necessaria a limitare la scelta. Il massimo ammissibile lascia solo la riserva prevista per gli imprevisti."
+  }
+}

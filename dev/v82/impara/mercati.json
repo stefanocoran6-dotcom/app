@@ -1,0 +1,340 @@
+{
+  "Az1": {
+    "titolo": "Quanta parte della società è tua?",
+    "inizio": "Il panificio di Irene ha diviso la proprietà in 400 azioni identiche. Ne compri 12. Da socio partecipi ai risultati del panificio e puoi anche perdere il capitale investito.",
+    "simboli": "La quota q confronta le tue azioni n con tutte quelle in circolazione N. Dividi perché vuoi sapere quale parte del totale possiedi.",
+    "formula": "q=\\frac{n}{N}",
+    "esempio": "q=\\frac{12}{400}=3\\%",
+    "lettura": "Su 100 € che il panificio decide di distribuire ai soci, ti spettano 3 € lordi. Se trattiene tutto l’utile per rifare il forno, quel giorno incassi zero.",
+    "prova": "Il panificio emette altre 100 azioni identiche e le vende ad altri soci. Ne possiedi ancora 12. Quanto pesa ora la tua quota?",
+    "opzioni": [
+      [
+        "3%",
+        "Il numero delle tue azioni è rimasto fermo. Aggiorna anche il totale dopo l’emissione."
+      ],
+      [
+        "2,4%",
+        "Hai incluso tutte le azioni dopo l’emissione."
+      ],
+      [
+        "12%",
+        "Hai diviso per le sole azioni appena emesse. Anche le 400 iniziali sono ancora in circolazione."
+      ]
+    ],
+    "ok": 1,
+    "soluzione": "q=\\frac{12}{400+100}=2{,}4\\%",
+    "perche": "Le stesse 12 azioni rappresentano una fetta più piccola. Si chiama diluizione. Per capire quanto vale in euro la tua quota serve anche il nuovo valore della società."
+  },
+  "Az2": {
+    "titolo": "Del valore dell’impresa, quanto va ai soci?",
+    "inizio": "Un compratore valuta 900 mila euro l’attività di un forno. Il forno ha anche 70 mila euro di cassa in eccesso e deve 250 mila euro alla banca. I soli finanziatori sono banca e soci.",
+    "simboli": "E è il valore delle azioni nel loro insieme. V è il valore operativo, C la cassa esclusa da V e D il valore del debito finanziario. Usiamo migliaia di euro di oggi.",
+    "formula": "E=V+C-D",
+    "esempio": "E=900+70-250=720",
+    "lettura": "Ai soci attribuisci 720 mila euro. Aggiungi solo la cassa davvero disponibile oltre alle esigenze del forno. Se il compratore l’ha già inclusa nel prezzo, aggiungerla di nuovo gonfia la stima.",
+    "prova": "Un frantoio vale 680 mila euro per la sola attività. Ha cassa extra per 40 mila e debiti finanziari per 160 mila. Quanto vale la parte dei soci?",
+    "opzioni": [
+      [
+        "520 mila €",
+        "Hai tolto il debito. Manca la cassa che il prezzo operativo esclude."
+      ],
+      [
+        "840 mila €",
+        "Hai sommato il debito come se fosse denaro disponibile per i soci."
+      ],
+      [
+        "560 mila €",
+        "La cassa compensa 40 mila dei 160 mila euro di debito."
+      ]
+    ],
+    "ok": 2,
+    "soluzione": "E=680+40-160=560",
+    "perche": "Il valore operativo remunera entrambi i finanziatori. Sommando di nuovo il credito della banca alla parte dei soci ritrovi 720 mila euro, il valore di attività e cassa insieme."
+  },
+  "Az3": {
+    "titolo": "Puoi battere l’indice e perdere soldi?",
+    "inizio": "Nora gestisce un portafoglio di azioni. In un anno perde il 4%. L’indice scelto per valutare la gestione, detto benchmark, perde il 7%. Entrambi i risultati includono i dividendi e sono in euro.",
+    "simboli": "A misura il rendimento attivo, cioè il vantaggio rispetto all’indice. Sottrai al rendimento del portafoglio Rₚ quello dell’indice Rᵢ nello stesso periodo. Leggi la differenza in punti percentuali.",
+    "formula": "A=R_P-R_I",
+    "esempio": "A=-4\\%-(-7\\%)=3\\%",
+    "lettura": "Su 100 € iniziali restano 96 € contro 93 €. Nora supera l’indice di 3 punti, ma dispone di meno soldi rispetto a inizio anno. Un anno da solo dice poco sulla sua abilità.",
+    "prova": "L’anno seguente il portafoglio guadagna il 5% e l’indice l’8%. Quanto vale il rendimento attivo di quel solo anno?",
+    "opzioni": [
+      [
+        "−3 punti",
+        "Hai confrontato il risultato con ciò che avrebbe reso l’indice."
+      ],
+      [
+        "+5 punti",
+        "È il rendimento del portafoglio in percentuale. Per giudicare la gestione manca il confronto con l’indice."
+      ],
+      [
+        "+3 punti",
+        "Hai misurato il vantaggio dell’indice sul portafoglio. Qui il confronto parte dal portafoglio."
+      ]
+    ],
+    "ok": 0,
+    "soluzione": "A=5\\%-8\\%=-3\\%",
+    "perche": "Con una nuova base comune di 100 €, il portafoglio arriva a 105 € e l’indice a 108 €. Per confrontare i due anni insieme dovresti reinvestire il risultato di ciascun primo anno."
+  },
+  "Ob1": {
+    "titolo": "La cedola è tutto il guadagno?",
+    "inizio": "Per 980 € compri un’obbligazione, cioè presti denaro all’emittente. Tra un anno ricevi 30 € di interessi, la cedola, e il rimborso di 1.000 €. Sono gli unici pagamenti. Supponi che arrivino puntuali.",
+    "simboli": "R è il rendimento lordo dell’anno, P il prezzo pagato, C la cedola e N il capitale rimborsato. Confronta il guadagno con il denaro speso. Ignora costi e imposte.",
+    "formula": "R=\\frac{C+N-P}{P}",
+    "esempio": "R=\\frac{30+1000-980}{980}\\approx5{,}10\\%",
+    "lettura": "Ai 30 € di cedola si aggiungono 20 € perché hai pagato meno del rimborso. Se vendi prima, il prezzo che otterrai sul mercato può cambiare.",
+    "prova": "Paghi 1.020 € per un titolo che tra un anno rimborsa 1.000 € e paga una sola cedola di 40 €. Quanto rende in un anno, al lordo e senza spese?",
+    "opzioni": [
+      [
+        "4,00%",
+        "Hai rapportato la cedola al capitale rimborsato. A te il titolo costa di più."
+      ],
+      [
+        "1,96%",
+        "Il maggior prezzo di acquisto assorbe metà della cedola."
+      ],
+      [
+        "3,92%",
+        "Hai diviso la cedola per il prezzo senza considerare la perdita al rimborso."
+      ]
+    ],
+    "ok": 1,
+    "soluzione": "R=\\frac{40+1000-1020}{1020}\\approx1{,}96\\%",
+    "perche": "In tutto incassi 1.040 €. Di questi, 1.020 € recuperano il tuo esborso e i 20 € rimanenti sono il guadagno."
+  },
+  "Ob2": {
+    "titolo": "Come sommi incassi di date diverse?",
+    "inizio": "Un titolo promette 5 € tra un anno e 105 € tra due, rimborso incluso. Un euro certo fra un anno vale oggi 0,97 €, uno fra due vale 0,92 €. Questi prezzi si chiamano fattori di sconto.",
+    "simboli": "F₁ e F₂ sono i due incassi, d₁ e d₂ i fattori per le rispettive date. Moltiplica ogni incasso per il suo fattore e somma i valori di oggi per ottenere il prezzo P. Qui i pagamenti sono certi.",
+    "formula": "P=F_1d_1+F_2d_2",
+    "esempio": "P=5\\cdot0{,}97+105\\cdot0{,}92=101{,}45",
+    "lettura": "Oggi 101,45 € bastano per riprodurre i due pagamenti comprando separatamente i due incassi certi. Se l’emittente può rimborsare prima, anche il calendario potrebbe cambiare.",
+    "prova": "Un altro titolo paga 6 € tra un anno e 106 € tra due. Per le due date i fattori sono 0,96 e 0,90. Quanto valgono oggi i pagamenti certi?",
+    "opzioni": [
+      [
+        "100,80 €",
+        "Hai scontato anche i primi 6 € per due anni. Arrivano prima."
+      ],
+      [
+        "107,52 €",
+        "Hai applicato il fattore di un anno anche al rimborso del secondo."
+      ],
+      [
+        "101,16 €",
+        "Hai distinto le due date e incluso l’ultima cedola una sola volta."
+      ]
+    ],
+    "ok": 2,
+    "soluzione": "P=6\\cdot0{,}96+106\\cdot0{,}90=101{,}16",
+    "perche": "I primi 6 € valgono oggi 5,76 €. Il pagamento finale vale 95,40 €. Il secondo fattore incorpora già entrambi gli anni."
+  },
+  "Ob3": {
+    "titolo": "Quanto puoi perdere se i tassi salgono?",
+    "inizio": "Un portafoglio vale 20.000 €. La sua duration modificata è 4. Questo numero stima di quanto cambia il valore in percentuale quando tutti i rendimenti si spostano di un punto percentuale. Qui i flussi promessi sono fissi.",
+    "simboli": "ΔV è la variazione in euro, V il valore iniziale e D la duration modificata. Scrivi lo spostamento Δy in decimali. Il segno meno indica che prezzi e rendimenti si muovono in senso opposto. Prova con un rialzo di 0,25 punti percentuali, ad esempio dal 3% al 3,25%.",
+    "formula": "\\Delta V\\approx-VD\\,\\Delta y",
+    "esempio": "\\Delta V\\approx-20000\\cdot4\\cdot0{,}0025=-200",
+    "lettura": "Il calo stimato è di 200 €, cioè l’1%. La stima è più utile per piccoli spostamenti uguali su tutte le scadenze. Per variazioni diverse occorre esaminare le singole scadenze.",
+    "prova": "Il portafoglio ora vale 30.000 € e ha duration modificata 3. Tutti i rendimenti scendono di 0,20 punti percentuali. Quale variazione di valore stimi?",
+    "opzioni": [
+      [
+        "+180 €",
+        "Il calo dei rendimenti aumenta il valore attuale degli incassi."
+      ],
+      [
+        "−180 €",
+        "Hai calcolato l’entità corretta. Ricontrolla il segno dello spostamento dei rendimenti."
+      ],
+      [
+        "+60 €",
+        "Hai applicato lo spostamento al capitale come se la duration fosse 1."
+      ]
+    ],
+    "ok": 0,
+    "soluzione": "\\Delta V\\approx-30000\\cdot3\\cdot(-0{,}002)=180",
+    "perche": "Scendendo di 0,20 punti, i rendimenti fanno salire il prezzo stimato dello 0,60%. Il portafoglio varrebbe circa 30.180 € subito dopo lo spostamento."
+  },
+  "Fo1": {
+    "titolo": "Cosa rappresenta una quota di un fondo?",
+    "inizio": "Un fondo riunisce il denaro di molte persone per comprare titoli. Le quote sono le parti uguali in cui è diviso il suo patrimonio. Immagina che il fondo abbia 82.000 € tra titoli e denaro, debba pagare 2.000 € e abbia emesso 4.000 quote.",
+    "simboli": "Il NAV per quota è il valore netto di una parte. Togli dalle attività A i debiti e le altre somme dovute D. Dividi ciò che resta per le quote in circolazione N.",
+    "formula": "\\mathrm{NAV}_{q}=\\frac{A-D}{N}",
+    "esempio": "\\mathrm{NAV}_{q}=\\frac{82000-2000}{4000}=20",
+    "lettura": "A ogni quota corrispondono 20 € di patrimonio netto. Un ETF è un fondo che puoi scambiare in Borsa. Il prezzo a cui riesci a venderne una quota può differire da quel valore.",
+    "prova": "Oggi un fondo possiede 126.000 € di attività e ha 6.000 € di debiti. Sono in circolazione 5.000 quote. Qual è il NAV in euro per quota?",
+    "opzioni": [
+      [
+        "25,20 €",
+        "Hai suddiviso tutte le attività prima di pagare i debiti."
+      ],
+      [
+        "26,40 €",
+        "I debiti riducono la parte di patrimonio che spetta ai partecipanti."
+      ],
+      [
+        "24 €",
+        "Hai diviso il patrimonio netto fra tutte le quote."
+      ]
+    ],
+    "ok": 2,
+    "soluzione": "\\mathrm{NAV}_{q}=\\frac{126000-6000}{5000}=24",
+    "perche": "Puoi controllare il conto al contrario. Le 5.000 quote da 24 € coprono 120.000 €. I restanti 6.000 € servono ai creditori."
+  },
+  "Fo2": {
+    "titolo": "Quanto paghi in più per una quota?",
+    "inizio": "Per comprare una quota di ETF pagheresti 50,50 €. Allo stesso istante il valore netto dei titoli e della cassa che le corrisponde è 50 €. Lo scarto positivo è il premio sul NAV per quota.",
+    "simboli": "P è il prezzo a cui compreresti e N il NAV per quota. Dividi la differenza per N perché vuoi confrontarla con il valore del patrimonio rappresentato dalla quota. Lo scarto s può essere negativo.",
+    "formula": "s=\\frac{P-N}{N}",
+    "esempio": "s=\\frac{50{,}50-50}{50}=1\\%",
+    "lettura": "Pagheresti 1 € in più ogni 100 € di patrimonio. Se una parte dei titoli ha già chiuso le contrattazioni, il NAV potrebbe riflettere prezzi meno recenti di quelli dell’ETF.",
+    "prova": "Il prezzo di acquisto di una quota è 39,20 €. Il suo NAV aggiornato è 40 €. Quanto vale lo scarto percentuale con il suo segno?",
+    "opzioni": [
+      [
+        "−2%",
+        "Il prezzo è inferiore al NAV di 80 centesimi ogni 40 €."
+      ],
+      [
+        "+2%",
+        "Il prezzo si trova sotto il valore di riferimento. Mantieni il segno della differenza."
+      ],
+      [
+        "−2,04%",
+        "Hai diviso lo scarto per il prezzo pagato. La base di questo confronto è il NAV."
+      ]
+    ],
+    "ok": 0,
+    "soluzione": "s=\\frac{39{,}20-40}{40}=-2\\%",
+    "perche": "Compreresti a sconto. Per stabilire se un intermediario può guadagnare rimborsando le quote servono anche il ricavo effettivo dalla vendita dei titoli e i costi dello scambio."
+  },
+  "De1": {
+    "titolo": "Chi ci guadagna se il grano rincara?",
+    "inizio": "Un forno firma oggi un contratto a termine, o forward, per acquistare 500 kg di grano a 0,40 € al kg fra tre mesi. Alla consegna lo stesso grano costa 0,46 € al kg sul mercato. Il prezzo concordato resta vincolante.",
+    "simboli": "G misura il vantaggio in euro per chi compra rispetto all’acquisto sul mercato quel giorno. Q è la quantità, S il prezzo di mercato alla consegna e K quello concordato. Stessa qualità e nessun costo.",
+    "formula": "G=Q(S-K)",
+    "esempio": "G=500(0{,}46-0{,}40)=30",
+    "lettura": "Il forno spende 200 € invece di 230 €. Con la consegna fisica i 30 € sono un risparmio sulla fattura. Se il grano fosse sceso di prezzo l’impegno sarebbe rimasto.",
+    "prova": "Una pasticceria si impegna ad acquistare 200 kg di zucchero a 1,20 € al kg. Alla consegna lo zucchero vale 1,05 € al kg. Quanto vale G per la pasticceria?",
+    "opzioni": [
+      [
+        "+30 €",
+        "È il vantaggio di chi vende al prezzo fissato. La pasticceria paga più del mercato."
+      ],
+      [
+        "−30 €",
+        "La pasticceria paga 15 centesimi in più per ognuno dei 200 kg."
+      ],
+      [
+        "−240 €",
+        "Questo è l’intero pagamento contrattuale con segno negativo. Confrontalo con la spesa a prezzo di mercato."
+      ]
+    ],
+    "ok": 1,
+    "soluzione": "G=200(1{,}05-1{,}20)=-30",
+    "perche": "La pasticceria spende 240 € contro i 210 € che avrebbe speso aspettando. Con il contratto sapeva già quanto mettere a budget, anche se il mercato fosse salito."
+  },
+  "De2": {
+    "titolo": "Come dai un prezzo a due possibili incassi?",
+    "inizio": "Una call europea dà il diritto di comprare un’azione alla scadenza a un prezzo fissato oggi. Fra un anno il diritto varrà 21 € se l’azione sale e zero se scende. Il modello assegna al rialzo un peso del 60%. Il tasso annuo privo di rischio è il 5%.",
+    "simboli": "C con indice 0 è il valore oggi. Gli indici u e d indicano rialzo e ribasso. Il peso q è scelto per riprodurre i prezzi di mercato nel modello, mentre 1 − q pesa il ribasso. Dividi la media per 1 più il tasso r del periodo per riportarla a oggi.",
+    "formula": "C_0=\\frac{q C_u+(1-q)C_d}{1+r}",
+    "esempio": "C_0=\\frac{0{,}60\\cdot21+(1-0{,}60)\\cdot0}{1+0{,}05}=12",
+    "lettura": "Oggi il diritto vale 12 €. Il peso del 60% si chiama probabilità neutrale al rischio. La frequenza con cui ti aspetti che il titolo salga nella realtà può essere diversa.",
+    "prova": "Fra un anno un’altra call varrà 21 € in rialzo e 0 € in ribasso. Il peso di valutazione del rialzo è 40% e il tasso annuo è 5%. Quanto vale oggi?",
+    "opzioni": [
+      [
+        "8,40 €",
+        "Hai calcolato la media dei valori futuri. Riportala a oggi usando il tasso del periodo."
+      ],
+      [
+        "12 €",
+        "Hai assegnato al rialzo il peso del ribasso. Conta quale ramo paga i 21 €."
+      ],
+      [
+        "8 €",
+        "Hai pesato il ramo che paga e scontato di un periodo."
+      ]
+    ],
+    "ok": 2,
+    "soluzione": "C_0=\\frac{0{,}40\\cdot21+(1-0{,}40)\\cdot0}{1+0{,}05}=8",
+    "perche": "Il valore medio ai pesi del modello è 8,40 € fra un anno. Per ottenere quella cifra al 5% basterebbero oggi 8 €. Il risultato effettivo del diritto resta incerto."
+  },
+  "De3": {
+    "titolo": "Quanto puoi perdere con una put protettiva?",
+    "inizio": "Compri un’azione a 50 € e, per 2 €, il diritto di rivenderla a 46 € alla scadenza. Questo diritto si chiama put. Se allora l’azione vale solo 31 €, puoi comunque venderla a 46 €.",
+    "simboli": "G è il risultato in euro a scadenza. S è il prezzo finale e K quello di esercizio. Il massimo sceglie il ricavo più alto. Sottrai il prezzo iniziale A e il premio p pagato per la put. Tassi, spese e dividendi sono nulli.",
+    "formula": "G=\\max(S,K)-A-p",
+    "esempio": "G=\\max(31,46)-50-2=-6",
+    "lettura": "La perdita massima a scadenza è 6 € per azione. Comprende i 4 € fra prezzo iniziale e soglia protetta più i 2 € della put. La protezione finisce con il contratto.",
+    "prova": "Compri un’azione a 60 € e una put a 3 € per poterla vendere a 54 €. Alla scadenza il titolo vale 68 €. Qual è il risultato complessivo per azione?",
+    "opzioni": [
+      [
+        "+5 €",
+        "Vendi a 68 € e recuperi i 63 € spesi per azione e protezione."
+      ],
+      [
+        "+8 €",
+        "Hai calcolato il guadagno del solo titolo. Il premio è stato pagato anche se lasci scadere la put."
+      ],
+      [
+        "−9 €",
+        "È la perdita massima. Puoi vendere a un prezzo più alto dei 54 € garantiti."
+      ]
+    ],
+    "ok": 0,
+    "soluzione": "G=\\max(68,54)-60-3=5",
+    "perche": "Il diritto di vendere a 54 € resta inutilizzato. La soglia protegge dai ribassi, mentre il costo iniziale della protezione riduce il guadagno anche quando il titolo sale."
+  },
+  "Al1": {
+    "titolo": "Quanto costa un appartamento vuoto?",
+    "inizio": "Un bilocale si affitta a 700 € al mese. Rimane vuoto per due mesi e il proprietario sostiene 1.600 € di spese operative annue. Prima di valutare il mutuo, calcola quanto produce l’immobile.",
+    "simboli": "R è il reddito operativo netto annuo. Moltiplica il canone mensile a per i mesi pagati m e sottrai le spese operative S. Qui trascuriamo lavori straordinari, imposte sul reddito e finanziamento.",
+    "formula": "R=a\\cdot m-S",
+    "esempio": "R=700\\cdot10-1600=5400",
+    "lettura": "Restano 5.400 €. I due mesi vuoti costano 1.400 € di mancati affitti a parità di spese. Per sapere quanto puoi spendere devi considerare anche rate, imposte e altri esborsi.",
+    "prova": "Un negozio si affitta a 900 € al mese. Incassi undici mensilità, sostieni 1.500 € di spese operative e paghi 3.600 € di rate del mutuo nell’anno. Quanto produce il negozio prima del finanziamento?",
+    "opzioni": [
+      [
+        "9.300 €",
+        "Hai contato anche il mese senza incasso."
+      ],
+      [
+        "8.400 €",
+        "Hai tolto le spese dell’immobile e tenuto distinte le rate del proprietario."
+      ],
+      [
+        "4.800 €",
+        "Hai sottratto anche le rate. Due proprietari con mutui diversi misurerebbero redditi operativi diversi per lo stesso negozio."
+      ]
+    ],
+    "ok": 1,
+    "soluzione": "R=900\\cdot11-1500=8400",
+    "perche": "Dai canoni incassati per 9.900 € togli solo le spese operative. Il debito riguarda il modo in cui l’acquisto è stato finanziato."
+  },
+  "Al2": {
+    "titolo": "Lo stesso affitto giustifica lo stesso prezzo?",
+    "inizio": "Un negozio produce 9.000 € di reddito operativo netto previsto per il prossimo anno. Nei negozi simili ogni 100 € di prezzo generano 5 € annui di reddito. Il rapporto fra reddito annuo e prezzo si chiama tasso di capitalizzazione.",
+    "simboli": "V è il valore stimato. R è il reddito annuo a regime prima del mutuo e k il tasso ricavato da immobili comparabili, in decimali. Dividi per k per risalire al prezzo che produrrebbe quel rapporto.",
+    "formula": "V=\\frac{R}{k}",
+    "esempio": "V=\\frac{9000}{0{,}05}=180000",
+    "lettura": "Stimi 180.000 €. A reddito invariato, se il mercato richiede più reddito per euro pagato, il prezzo scende. Con lunghi periodi di chiusura servirebbe una stima anno per anno.",
+    "prova": "Un altro negozio genera 12.000 € di reddito netto operativo annuo stabile. Per immobili comparabili il tasso di capitalizzazione passa dal 5% al 6%. Quale valore stimi ora?",
+    "opzioni": [
+      [
+        "240.000 €",
+        "È la stima al vecchio tasso del 5%."
+      ],
+      [
+        "720 €",
+        "Hai moltiplicato il reddito per il tasso. Devi trovare il prezzo di cui 12.000 € rappresentano il 6%."
+      ],
+      [
+        "200.000 €",
+        "Ogni 100 € di valore generano i 6 € di reddito richiesti."
+      ]
+    ],
+    "ok": 2,
+    "soluzione": "V=\\frac{12000}{0{,}06}=200000",
+    "perche": "Il 6% di 200.000 € restituisce 12.000 €. Il reddito resta uguale ma la stima perde 40.000 € rispetto al valore ottenuto con il 5%."
+  }
+}

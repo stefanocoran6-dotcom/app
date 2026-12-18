@@ -103,3 +103,36 @@
 .tabella92 .acceso92{background:#ddf9ee}
 @media(max-width:365px){.mag92 .tabella92{font-size:13px}.mag92 .fasi90 button{font-size:14px}.mag92 .problema84{padding:12px}.mag92 .lotti92 small{font-size:12px}}
 
+
+.o-app .inizio93{border:1.5px solid #a2dac5;border-radius:16px;background:#effbf5;padding:0 14px;margin:14px 0 16px;color:#142038;text-align:left;overflow-wrap:anywhere;min-width:0}
+.inizio93>summary{cursor:pointer;position:relative;display:block;padding:13px 25px 13px 0}
+.inizio93>summary::-webkit-details-marker{display:none}
+.o-app .inizio93>summary small{font-weight:760;color:#16604d;font-size:14px;display:block;margin-bottom:4px}
+.o-app .inizio93>summary strong{font-weight:800;font-size:17px;line-height:1.2}
+.inizio93>summary:after{content:'+';font-size:23px;position:absolute;right:2px;top:calc(50% - 14px)}
+.inizio93[open]>summary:after{content:'−'}
+.inizio93[open]{background:white}
+.inizio93[open]>summary{border-bottom:1px solid #c8eedd;margin-bottom:8px}
+.inizio93 .ripasso93 summary{padding:9px 0;color:#15513f;font-size:16px}
+.inizio93 .equaz84 p:empty{display:none}
+.o-app .torna93{position:sticky;top:0;height:0;z-index:3;pointer-events:none}
+.o-app .torna93 button{pointer-events:auto;display:flex;align-items:center;gap:8px;position:absolute;inset:0 0 auto;background:#fff;border-bottom:1px solid #b5c3d0;width:100%;height:48px;color:#172135;font-weight:780;font-size:15px;box-shadow:0 5px 5px -5px #17213533}
+.torna93 button span{margin-left:auto;font-size:20px;line-height:1;padding-right:6px}
+.o-app .torna93 .coin81{transform:none}
+.o-app .mag92 .extra93{background:#e8f3ff;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mag92 .extra93 small{margin-bottom:4px}
+.mag92 .extra93 svg{flex:none}
+.mag92 .dos93{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mag92 .dos93 label{font-size:15px}
+.mag92 .dos93 select{padding-inline:7px;font-size:16px}
+.mag92 .metriche84 b{font-size:clamp(20px,5.4vw,27px);font-variant-numeric:tabular-nums}
+.mag92 .metriche84>*{padding:10px}
+.mag92 .tabella92{font-variant-numeric:tabular-nums}
+.mag92 .tabella92 td{white-space:nowrap}
+.mag92 .conti93>summary{font-size:17px;font-weight:780;padding:10px 0;cursor:pointer}
+.mag92 .conti93{border-top:1px solid #dae1e8}
+.mag92 .fonte90{font-size:15px;color:#145e72;text-decoration:underline}
+.mag92 .casi93 .fasi90{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.mag92 .casi93 .fasi90 .corretto93:not([aria-pressed=true]){background:#b4f1d7}
+.mag92 .casi93 .fasi90 .ripeti93:not([aria-pressed=true]){background:#ffe5a0}
+
