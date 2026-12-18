@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-15",
+ "aggiornato": "2026-12-18",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-18-carburanti-mimit",
+   "data": "2026-12-18",
+   "cat": "Prezzi",
+   "titolo": "Carburanti, benzina e gasolio scendono ancora di qualche millesimo",
+   "nastro": "Benzina self a 1,873 €, gasolio a 2,138",
+   "numero": "1,873 €",
+   "min": 2
+  },
+  {
+   "id": "2026-12-18-bce-tassi",
+   "data": "2026-12-18",
+   "cat": "Tassi",
+   "titolo": "La Bce alza i tassi al 2,75%: è il terzo rialzo del 2026",
+   "nastro": "Bce, tassi su: depositi al 2,75%",
+   "numero": "2,75%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-18-borsa-milano",
+   "data": "2026-12-18",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano sale del 2,04% con i titoli dei chip",
+   "nastro": "Borsa, Milano +2,04%, la migliore in Europa",
+   "numero": "+2,04%",
+   "min": 2
+  },
   {
    "id": "2026-12-15-gas-sotto-70",
    "data": "2026-12-15",

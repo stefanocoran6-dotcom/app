@@ -1,135 +1,225 @@
 {
  "v": 1,
- "data": "2026-12-15",
+ "data": "2026-12-18",
  "articoli": [
   {
-   "id": "2026-12-15-gas-sotto-70",
-   "cat": "Bollette",
-   "nastro": "Gas all'ingrosso sotto i 70 € al MWh",
-   "titolo": "Gas all'ingrosso sotto i 70 euro, non succedeva da settembre",
-   "evid": "sotto i 70 euro",
-   "sommario": "Lunedì 14 dicembre il prezzo del gas sul mercato di Amsterdam, il riferimento per l'Europa, è sceso sotto i 70 euro per megawattora. Per le bollette conta però la media di tutto il mese.",
-   "numero": "< 70 €",
-   "nota": "al megawattora",
-   "didascalia": "Il prezzo del gas da consegnare a gennaio sul mercato di Amsterdam a fine giornata, lunedì 14 dicembre 2026: sotto questa soglia per la prima volta da settembre",
+   "id": "2026-12-18-carburanti-mimit",
+   "cat": "Prezzi",
+   "nastro": "Benzina self a 1,873 €, gasolio a 2,138",
+   "titolo": "Carburanti, benzina e gasolio scendono ancora di qualche millesimo",
+   "evid": "scendono ancora",
+   "sommario": "Secondo i dati del ministero delle Imprese diffusi giovedì 17 dicembre, un litro di benzina al self service costa in media 1,873 €, uno di gasolio 2,138 €. Il calo continua, ma è lento.",
+   "numero": "1,873 €",
+   "nota": "prima 1,876 €",
+   "didascalia": "Il prezzo medio di un litro di benzina al self service sulla rete stradale italiana, nei dati del Mimit diffusi giovedì 17 dicembre 2026",
    "breve": [
-    "Lunedì 14 dicembre il prezzo del gas per gennaio sul mercato di Amsterdam è sceso sotto i 70 € per megawattora, per la prima volta da settembre.",
-    "È il prezzo all'ingrosso, quello pagato tra grandi aziende: non è il prezzo che le famiglie vedono in bolletta.",
-    "Per i circa 2,3 milioni di clienti nel servizio di tutela della vulnerabilità, l'Arera calcola il prezzo ogni mese con la media del mercato all'ingrosso italiano: per novembre era di 90,12 € per megawattora."
+    "Nei dati del Mimit diffusi giovedì 17 dicembre la benzina self costa in media 1,873 € al litro e il gasolio 2,138 €, pochi millesimi meno della rilevazione precedente.",
+    "Martedì 15 dicembre i prezzi medi erano 1,878 € per la benzina e 2,148 € per il gasolio.",
+    "In autostrada si paga di più: 1,916 € la benzina e 2,176 € il gasolio."
    ],
    "corpo": [
     {
-     "h": "Il fatto",
+     "h": "I prezzi alla pompa",
      "p": [
-      "Lunedì 14 dicembre il prezzo del gas sul mercato di Amsterdam è sceso sotto i 70 € per **megawattora**, l'unità con cui si misura l'energia venduta all'ingrosso. Secondo l'ANSA e FIRSTonline non accadeva da settembre.",
-      "Il prezzo in questione è quello di un contratto che fissa in anticipo il prezzo del gas da consegnare a gennaio. Il mercato di Amsterdam, chiamato TTF, è quello che tutta l'Europa usa come riferimento."
+      "Ogni giorno i distributori comunicano i loro prezzi al ministero delle Imprese e del Made in Italy, il Mimit, che ne calcola la media. Nei dati diffusi giovedì 17 dicembre, sulle strade normali, un litro di benzina al self service costa in media 1,873 € e uno di gasolio 2,138 €.",
+      "Nella rilevazione precedente erano 1,876 € e 2,143 €: tre millesimi in meno per la benzina, cinque per il gasolio. Martedì 15 dicembre la benzina costava 1,878 € e il gasolio 2,148 €."
      ]
     },
     {
-     "h": "Prezzo all'ingrosso e bolletta",
+     "h": "In autostrada",
      "p": [
-      "Questo è il prezzo pagato tra grandi aziende che comprano e vendono gas. In bolletta una famiglia paga anche il trasporto, gli oneri e le tasse, e il prezzo della materia prima dipende dal contratto che ha firmato.",
-      "Chi ha un contratto nel mercato libero paga il prezzo deciso dal venditore: se è un prezzo fisso, non cambia con il mercato; se è variabile, segue un indice dei prezzi all'ingrosso, nei modi scritti nel contratto."
+      "Sulle autostrade i prezzi sono più alti. La benzina self costa in media 1,916 € al litro, come nella rilevazione precedente. Il gasolio scende da 2,179 € a 2,176 €."
      ]
     },
     {
-     "h": "I clienti vulnerabili",
+     "h": "Quanto costa un pieno",
      "p": [
-      "Per i circa 2,3 milioni di clienti rimasti nel servizio di tutela della vulnerabilità, il prezzo lo calcola l'Arera, l'autorità pubblica che controlla i mercati dell'energia. Lo fa ogni mese, con la media del prezzo sul mercato all'ingrosso italiano, che è diverso da quello di Amsterdam.",
-      "Per novembre l'Arera ha fissato la materia prima a 90,12 € per megawattora. Il valore di dicembre lo comunicherà entro i primi due giorni lavorativi di gennaio: conterà l'andamento di tutto il mese, non quello di un solo giorno."
+      "Pochi millesimi al litro sembrano niente, ma si sommano. Con 50 litri, ai prezzi medi del self, un pieno di benzina costa circa 93,65 € e uno di gasolio circa 106,90 €.",
+      "Il gasolio resta più caro della benzina di circa 26,5 centesimi al litro. La differenza pesa soprattutto su chi ha un'auto diesel e su camion e furgoni che trasportano le merci."
+     ]
+    },
+    {
+     "h": "Che cosa guardare",
+     "p": [
+      "Benzina e gasolio si ricavano dal petrolio, e il loro prezzo tende a seguirlo con qualche giorno di ritardo. Giovedì 17 dicembre il petrolio è salito con forza sui mercati internazionali: il Brent, il tipo di petrolio che fa da riferimento in Europa, è arrivato intorno agli 87 dollari al barile.",
+      "Alla pompa, però, i movimenti arrivano più piccoli. Una buona parte del prezzo di un litro sono tasse, come le accise e l'Iva, che non seguono il petrolio allo stesso modo. Le medie del Mimit sono utili per capire se un distributore è caro o economico: il prezzo cambia da un impianto all'altro, anche nella stessa città."
      ]
     }
    ],
-   "perche": "Il prezzo del gas all'ingrosso è uno dei numeri da guardare per capire dove vanno le bollette, ma arriva alle famiglie con un ritardo e solo in parte. Per chi ha un contratto a prezzo variabile, o è cliente vulnerabile, conta la media del mese.",
+   "perche": "Il prezzo dei carburanti pesa sulle spese di ogni mese e, attraverso i trasporti, sui prezzi di molti prodotti. Confrontare il prezzo del proprio distributore con la media del Mimit aiuta a capire quanto si sta pagando.",
    "fonti": [
     {
      "nome": "ANSA",
-     "titolo": "Borse europee piatte, il gas scende sotto i 70 euro ad Amsterdam (14 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/14/borsa-leuropa-piatta-con-wall-street-scivolano-stellantis-e-ferrari_05da142a-555c-4572-b034-4c86dbc6f668.html"
+     "titolo": "I prezzi medi del Mimit, ancora in calo (17 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/17/mimit-prezzi-carburanti-in-calo-benzina-self-a-1873-euro_317a3582-907b-4e3d-a1e4-1527a361520e.html"
     },
     {
-     "nome": "FIRSTonline",
-     "titolo": "Le Borse del 14 dicembre: gas europeo al minimo da fine settembre (14 dicembre)",
-     "url": "https://www.firstonline.info/borse-14-dicembre-quasi-tutte-in-rialzo-sulla-ripresa-del-tech-a-piazza-affari-ancora-ko-stellantis-lazio-boom-dopo-il-derby/"
+     "nome": "Teleborsa",
+     "titolo": "Carburanti, il prezzo medio self cala ancora (17 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/17/carburanti-mimit-prezzo-medio-cala-ancora-51.html"
     },
     {
-     "nome": "Arera",
-     "titolo": "Il prezzo della materia prima gas per i vulnerabili di novembre e come si calcola (2 dicembre)",
-     "url": "https://www.arera.it/comunicati-stampa/dettaglio/gas-arera-comunica-il-valore-della-materia-prima-del-servizio-di-tutela-della-vulnerabilita-per-novembre-2026"
+     "nome": "SoldiOnline",
+     "titolo": "Benzina e gasolio, i prezzi medi a confronto con il giorno prima (17 dicembre)",
+     "url": "https://www.soldionline.it/notizie/forex-commodities/benzina-a-1873-euro-al-litro-perche-i-prezzi-scendono-ancora"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Carburanti, i prezzi medi di martedì (15 dicembre)",
+     "url": "https://www.teleborsa.it/DettaglioNews/41_2026-12-15_TLB/Carburantiprezzo-medio-benzina-cala-a-1878-euro-e-gasolio-a-2148-euro.html"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "La chiusura dei mercati con il prezzo del Brent (17 dicembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-ftse-mib-17-12-2026"
     }
    ]
   },
   {
-   "id": "2026-12-15-borsa-stellantis",
-   "cat": "Borsa",
-   "nastro": "Borsa, Milano ferma e Stellantis −6%",
-   "titolo": "Borsa, Milano chiude ferma e Stellantis perde il 6%",
-   "evid": "Stellantis perde il 6%",
-   "sommario": "Lunedì 14 dicembre Piazza Affari ha chiuso quasi senza variazioni. Ha pesato il forte calo di Stellantis, che ha annunciato meno produzione in alcune fabbriche del Nord America.",
-   "numero": "+0,04%",
-   "nota": "a 49.257 punti",
-   "didascalia": "La variazione del FTSE MIB, l'indice principale della Borsa di Milano, nella seduta di lunedì 14 dicembre 2026",
+   "id": "2026-12-18-bce-tassi",
+   "cat": "Tassi",
+   "nastro": "Bce, tassi su: depositi al 2,75%",
+   "titolo": "La Bce alza i tassi al 2,75%: è il terzo rialzo del 2026",
+   "evid": "terzo rialzo del 2026",
+   "sommario": "Giovedì 17 dicembre la Banca centrale europea ha alzato di 0,25 punti i suoi tassi di interesse: quello sui depositi passa dal 2,50% al 2,75%. Il motivo è il caro energia, che tiene alta l'inflazione.",
+   "numero": "2,75%",
+   "nota": "prima 2,50%",
+   "didascalia": "Il tasso sui depositi della Bce, il principale tasso di riferimento dell'area euro, in vigore da mercoledì 23 dicembre 2026",
    "breve": [
-    "Lunedì 14 dicembre il FTSE MIB di Milano ha chiuso in rialzo dello 0,04%, a 49.257 punti: in pratica è rimasto fermo.",
-    "Stellantis ha perso il 6% ed è scesa a 2,92 €, dopo l'annuncio di un taglio della produzione in diversi stabilimenti del Nord America. Ferrari ha perso il 2,88%.",
-    "Lo spread è rimasto poco sopra i 100 punti base e il BTP a dieci anni rendeva intorno al 4,13%. In settimana si riunisce la BCE."
+    "Giovedì 17 dicembre la Bce ha alzato i suoi tre tassi di riferimento di 0,25 punti: il tasso sui depositi sale al 2,75%. I nuovi valori valgono da mercoledì 23 dicembre.",
+    "È il terzo rialzo del 2026, dopo quelli di giugno e settembre. La Bce lo spiega con i rincari dell'energia, cominciati a marzo, che durano più del previsto.",
+    "Secondo le nuove stime della Bce, l'inflazione nell'area euro sarà del 3,1% nel 2026 e nel 2027, e del 2% nel 2029."
    ],
    "corpo": [
     {
-     "h": "Il fatto",
+     "h": "La decisione",
      "p": [
-      "Lunedì 14 dicembre, prima seduta della settimana, la Borsa di Milano ha chiuso quasi in parità. Il FTSE MIB, l'**indice** che riassume l'andamento delle principali società quotate a Piazza Affari, è salito dello 0,04% e si è fermato a 49.257 punti.",
-      "Nelle prime ore la Borsa era in rialzo, poi ha perso slancio. Anche le altre Borse europee si sono mosse poco: Francoforte ha guadagnato lo 0,17%, Parigi ha perso lo 0,17% e anche Londra ha chiuso in calo."
+      "Giovedì 17 dicembre il Consiglio direttivo della Bce, la **banca centrale** dei Paesi che usano l'euro, ha alzato di 0,25 punti, cioè 25 punti base, i suoi tre tassi di interesse di riferimento.",
+      "Il più seguito è il **tasso** sui depositi, quello che la Bce riconosce alle banche che le lasciano soldi in deposito: passa dal 2,50% al 2,75%. Il tasso sui prestiti principali alle banche sale dal 2,65% al 2,90%, quello sui prestiti per una sola notte dal 2,90% al 3,15%. I nuovi valori valgono da mercoledì 23 dicembre.",
+      "La mossa era attesa dai mercati. È il terzo rialzo dell'anno, dopo quelli di giugno e settembre, mentre a ottobre i tassi erano rimasti fermi."
      ]
     },
     {
-     "h": "Il calo di Stellantis",
+     "h": "Perché li alza",
      "p": [
-      "Il titolo più debole è stato Stellantis, il gruppo dell'auto nato dall'unione di Fiat Chrysler e Peugeot. In mattinata le sue **azioni** salivano, poi hanno chiuso in calo del 6%, a 2,92 €.",
-      "Secondo l'ANSA e FIRSTonline, a pesare è stato l'annuncio di un taglio della produzione in diversi stabilimenti del gruppo in Nord America. È sceso anche il resto del settore dell'auto: Ferrari ha perso il 2,88%, dopo che la banca d'affari Barclays ha abbassato il suo giudizio sul titolo.",
-      "Il titolo migliore è stato Amplifon, la società degli apparecchi acustici, salita di circa il 4%."
+      "Una banca centrale alza i tassi per frenare l'**inflazione**, cioè la crescita dei prezzi. Con tassi più alti i prestiti costano di più e si spende un po' meno.",
+      "Nel comunicato la Bce scrive che i rincari dell'energia cominciati a marzo durano più del previsto. Il rialzo serve a evitare che il caro energia si allarghi a tutti gli altri prezzi."
      ]
     },
     {
-     "h": "Titoli di Stato ed euro",
+     "h": "Le previsioni",
      "p": [
-      "Lo **spread**, cioè la differenza di rendimento tra i **BTP** italiani a dieci anni e i titoli di Stato tedeschi, è rimasto poco sopra i 100 **punti base**, dove si trova da alcune settimane. Il BTP a dieci anni rendeva intorno al 4,13%.",
-      "L'euro è sceso dello 0,3% rispetto al dollaro: per un euro servivano circa 1,075 dollari."
+      "Secondo le nuove stime della Bce, l'inflazione media nell'area euro sarebbe del 3,1% nel 2026 e nel 2027, del 2,3% nel 2028 e del 2% nel 2029. A settembre le previsioni erano più basse. L'obiettivo della Bce è un'inflazione del 2%.",
+      "Il **Pil** dell'area euro crescerebbe dell'1,1% nel 2026. Sulle prossime mosse la Bce non si impegna: deciderà riunione per riunione, guardando i dati. Secondo gli analisti citati dall'agenzia AGI e da Money.it, i mercati si aspettano almeno un altro rialzo nella prima metà del 2027, ma non tutti sono d'accordo."
      ]
     },
     {
-     "h": "Che cosa succede adesso",
+     "h": "Chi riguarda",
      "p": [
-      "Mercoledì 16 e giovedì 17 dicembre si riunisce a Francoforte il consiglio direttivo della BCE, la **banca centrale** dei Paesi dell'euro, che decide sui tassi di interesse. È uno degli appuntamenti più seguiti dai mercati in questa settimana."
+      "L'effetto più veloce è su chi ha un **mutuo** a **tasso variabile**: la rata segue un indice che si muove insieme ai tassi della Bce. Chi ha un mutuo a tasso fisso paga la stessa rata di prima.",
+      "Diventano più cari anche i nuovi prestiti, mentre i conti deposito e gli altri risparmi legati ai tassi a breve possono rendere un po' di più."
      ]
     }
    ],
-   "perche": "La Borsa ferma nasconde movimenti forti su singole società: chi ha risparmi in fondi o azioni dell'auto ha visto un calo netto in un solo giorno. In settimana conta la decisione della BCE, che influenza i tassi di mutui e prestiti.",
+   "perche": "Le decisioni della Bce cambiano il costo dei mutui a tasso variabile e dei nuovi prestiti, e quanto rendono i risparmi.",
    "fonti": [
     {
-     "nome": "ANSA",
-     "titolo": "Borsa, Europa piatta con Wall Street, scivolano Stellantis e Ferrari (14 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/14/borsa-leuropa-piatta-con-wall-street-scivolano-stellantis-e-ferrari_05da142a-555c-4572-b034-4c86dbc6f668.html"
+     "nome": "Banca centrale europea",
+     "titolo": "Il comunicato ufficiale sulle decisioni di politica monetaria (17 dicembre)",
+     "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.it.html"
     },
     {
-     "nome": "FIRSTonline",
-     "titolo": "Le Borse del 14 dicembre: a Piazza Affari ancora giù Stellantis (14 dicembre)",
-     "url": "https://www.firstonline.info/borse-14-dicembre-quasi-tutte-in-rialzo-sulla-ripresa-del-tech-a-piazza-affari-ancora-ko-stellantis-lazio-boom-dopo-il-derby/"
+     "nome": "AGI",
+     "titolo": "La Bce alza i tassi per la terza volta nel 2026 (17 dicembre)",
+     "url": "https://www.agi.it/economia/news/2026-12-17/bce-rialzo-tassi-40474193/"
+    },
+    {
+     "nome": "LaPresse",
+     "titolo": "Il rialzo della Bce, le motivazioni e le previsioni (17 dicembre)",
+     "url": "https://www.lapresse.it/economia/2026/12/17/la-bce-alza-i-tassi-di-interesse-di-25-punti-base-2/"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "I nuovi livelli dei tassi e che cosa cambia per mutui e risparmi (17 dicembre)",
+     "url": "https://www.money.it/bce-alza-i-tassi-di-interesse-a-dicembre-2026-depositi-al-275"
+    },
+    {
+     "nome": "SoldiOnline",
+     "titolo": "La decisione della Bce e le tappe dei tassi nel 2026 (17 dicembre)",
+     "url": "https://www.soldionline.it/notizie/macroeconomia/bce-decisione-tassi-interesse-17-dicembre-2026"
+    },
+    {
+     "nome": "QuiFinanza",
+     "titolo": "Prima della riunione: i rialzi di giugno e settembre e la pausa di ottobre (14 dicembre)",
+     "url": "https://quifinanza.it/mercato-immobiliare/tassi-mutui-17-dicembre-2026-rialzo-di-quanto/1027897/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Borsa, Milano +2,04%, la migliore in Europa",
+   "titolo": "Borsa, Milano sale del 2,04% con i titoli dei chip",
+   "evid": "sale del 2,04%",
+   "sommario": "Giovedì 17 dicembre il Ftse Mib ha chiuso a 49.244 punti, in rialzo del 2,04%, il risultato migliore tra le grandi borse europee. A spingere sono stati i titoli legati alla tecnologia, mentre la Bce alzava i tassi come atteso.",
+   "numero": "+2,04%",
+   "nota": "a 49.244 punti",
+   "didascalia": "Il rialzo del Ftse Mib alla chiusura della Borsa di Milano di giovedì 17 dicembre 2026",
+   "breve": [
+    "Il Ftse Mib, l'indice delle 40 società più grandi di Piazza Affari, ha guadagnato il 2,04% e ha chiuso a 49.244 punti.",
+    "Tra i rialzi più forti quello di STMicroelectronics, che produce chip: +7,89%. Bene anche Prysmian, +4,94%, ed Eni, +3,34%.",
+    "Sono salite anche Francoforte, +1,42%, e Parigi, +0,77%. La decisione della Bce di alzare i tassi era attesa."
+   ],
+   "corpo": [
+    {
+     "h": "La seduta",
+     "p": [
+      "Giovedì 17 dicembre il Ftse Mib, l'**indice** che riunisce le 40 società più grandi quotate alla Borsa di Milano, ha chiuso a 49.244 punti, con un rialzo del 2,04%. Tra le grandi borse europee è stata quella che è salita di più."
+     ]
+    },
+    {
+     "h": "Perché è salita",
+     "p": [
+      "La spinta è arrivata dalle società legate alla tecnologia, in particolare quelle che producono chip, i piccoli componenti elettronici che fanno funzionare computer, telefoni e sistemi di intelligenza artificiale. I titoli tecnologici erano in forte rialzo anche a Wall Street, e le **azioni** europee dello stesso settore li hanno seguiti.",
+      "Nello stesso giorno la Bce ha alzato i tassi di interesse di 0,25 punti. Era una decisione che i mercati davano per certa, e la Borsa ha chiuso comunque in forte rialzo."
+     ]
+    },
+    {
+     "h": "Chi è salito e chi è sceso",
+     "p": [
+      "STMicroelectronics, che produce chip, ha guadagnato il 7,89%. Prysmian, che fa cavi per l'energia e le telecomunicazioni, è salita del 4,94% ed Eni, la compagnia del petrolio e del gas, del 3,34%. A Piazza Affari è salita molto anche Technoprobe, che produce strumenti per controllare i chip: più del 9%.",
+      "Tra le poche in calo, Brunello Cucinelli, che produce abbigliamento di lusso, ha perso il 3% e Leonardo, che lavora nella difesa e nell'aerospazio, lo 0,96%."
+     ]
+    },
+    {
+     "h": "Le altre borse e l'euro",
+     "p": [
+      "Francoforte ha guadagnato l'1,42% e Parigi lo 0,77%. L'Euro Stoxx 50, l'indice delle 50 società più grandi dell'area euro, è salito di circa l'1,7%.",
+      "L'euro si è rafforzato sul dollaro, intorno a 1,07 dollari. Il petrolio è salito con decisione e anche l'oro ha chiuso in rialzo."
+     ]
+    }
+   ],
+   "perche": "L'andamento della Borsa conta per chi ha risparmi investiti in azioni o in fondi, anche attraverso un fondo pensione. Un giorno di forte rialzo, come uno di forte calo, dice poco sull'andamento nel tempo.",
+   "fonti": [
+    {
+     "nome": "Teleborsa",
+     "titolo": "La chiusura delle borse europee, con Milano in testa (17 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/17/europa-chiude-in-denaro-trainata-da-milano-147.html"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "Piazza Affari chiude a +2,04%, con i titoli migliori e peggiori (17 dicembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-ftse-mib-17-12-2026"
     },
     {
      "nome": "Borse.it",
-     "titolo": "Chiusura cauta per le Borse europee, a Milano scivola Stellantis (14 dicembre)",
-     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-cauta-per-le-borse-ue-in-attesa-di-banche-centrali-e-oracle-a-milano-scivola-stellantis"
+     "titolo": "Borse europee in rialzo con i chip mentre la Bce alza i tassi (17 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-positiva-per-le-borse-ue-milano-corre-con-i-chip-mentre-la-bce-alza-i-tassi"
     },
     {
-     "nome": "l'Adige",
-     "titolo": "Borsa, Milano chiude in marginale rialzo: FTSE MIB +0,04% (14 dicembre)",
-     "url": "https://www.ladige.it/attualita/borsa-milano-chiude-in-marginale-rialzo-ftse-mib-0-04-jq4oc4jc"
-    },
-    {
-     "nome": "Banca d'Italia",
-     "titolo": "Calendario: riunione di politica monetaria della BCE del 16 e 17 dicembre",
-     "url": "https://www.bancaditalia.it/media/agenda/2026-12-16_riunione-del-consiglio-direttivo-della-bce-politica-monetaria/"
+     "nome": "ANSA",
+     "titolo": "Milano in rialzo del 2% con i titoli tecnologici (17 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/17/borsa-milano-in-rialzo-del-2_00f4a127-d0af-4dcd-8a1a-0b9f3483e6b7.html"
     }
    ]
   }
