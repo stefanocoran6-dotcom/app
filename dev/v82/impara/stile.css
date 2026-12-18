@@ -1,11 +1,8 @@
-.guida91 .tipo91,.vai91 small,.riga91 small,.meta91,.sintesi91,.segui91,.conta91,.cap91 small{font-size:14px;line-height:1.28;font-weight:650;color:#35435a}
+.guida91 .tipo91,.vai91 small,.riga91 small,.cap91 small{font-size:14px;line-height:1.28;font-weight:650;color:#35435a}
 .guida91 .tipo91{margin:14px 0 0;color:#15513f;font-weight:800}
 .o-app .box82 .guida91 .land82 h1{margin-top:5px;margin-bottom:8px;overflow-wrap:anywhere;line-height:1.09}
-.guida91 .meta91{display:block;color:#193e37}
 .o-app .guida91 .land82>img{max-height:210px;object-fit:contain;right:-4%;bottom:0}
 .guida91 .land82{padding:10px 0 12px}
-.conta91{display:flex;flex-wrap:wrap;gap:4px 14px;padding-bottom:15px}
-.conta91 b{font-weight:800;color:#141d30}
 .o-app .vai91,.o-app .avviso91{width:100%;display:flex;align-items:center;text-align:left;gap:10px;border-radius:16px;padding:13px 15px;margin:12px 0 4px;color:#142038;min-height:44px}
 .o-app .vai91{background:#a1efd2;border:2px solid #142038;box-shadow:0 3px #142038}
 .o-app .avviso91{margin:2px 0 12px;font-size:15px;font-weight:750}
@@ -13,8 +10,6 @@
 .vai91 strong,.riga91 strong,.riga91 small,.vai91 small{display:block;overflow-wrap:anywhere}
 .vai91 strong,.riga91 strong{font-size:17px;font-weight:800;line-height:1.18;margin-top:3px}
 .vai91 small{color:#204538}
-.o-app .segui91{display:flex;align-items:center;gap:6px;color:#16604d;margin:12px 0 8px}
-.sintesi91{margin-top:10px}
 .o-app .extra91{margin:15px 0 6px;padding:2px 12px;border-radius:15px;background:#f2f5f8}
 .extra91 summary{font-weight:730;font-size:16px;padding:14px 3px;cursor:pointer}
 .extra91 .o-link{display:block;text-align:left;width:100%;overflow-wrap:anywhere}
@@ -34,16 +29,8 @@
 .o-app .titolo91{font-size:clamp(22px,6.4vw,27px);line-height:1.1;overflow-wrap:anywhere}
 .schermo91 .intro80>img{right:0!important;max-width:40%;object-fit:contain}
 /* Stessa moneta e stessa segnaletica in home, negli indici e nel capitolo. */
-.o-app .traccia91{position:relative;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-block:4px 10px;justify-content:flex-start;gap:0}
-.o-app .traccia91 button{flex:1 0 44px;min-width:44px}
-.o-app .traccia91 button.oggi91{min-width:50px}
-.traccia91 .oggi91 .coin81{background:#fff;border-radius:50%}
-.o-app .traccia91 button span{width:34px;height:34px;font-size:16px}
-.o-app .traccia91 .fatto91 span,.fatta91 .num91{background:#9befcf;border-color:#5ac89d}
-.o-app .traccia91 .fatto91:before{background:#6fe6b3}
-.o-app .traccia91 .rivedi91 span,.rivedi91 .num91,.avviso91{background:#fff1c1;border-color:#ffc951}
-.o-app .segui91{flex-wrap:wrap}
-.segui91 .o-link{margin-left:auto;font-size:14px}
+.fatta91 .num91{background:#9befcf;border-color:#5ac89d}
+.rivedi91 .num91,.avviso91{background:#fff1c1;border-color:#ffc951}
 .indice92 .item79{min-height:62px;padding:12px 0;text-align:left;gap:10px}
 .o-app .indice92 .icon79{font-size:15px;border:2px solid #141d30;border-radius:50%;width:34px;height:34px;flex-shrink:0}
 .o-app .indice92 .corso92 .icon79{border-color:transparent;overflow:visible}
@@ -72,17 +59,16 @@
 .linea92 .scelta91 .scheda92{border:2.5px solid #191b21;box-shadow:4px 4px #191b21;border-radius:21px;padding:14px 15px 15px;background:#fff}
 .linea92 .scelta91 strong{font-size:19px;line-height:1.2;letter-spacing:-.01em;margin:0}
 .linea92 .azione91{display:block;margin-top:12px;font-size:16px;font-weight:800;text-align:center;padding:12px 6px;border-radius:14px;background:#8fc5ff;color:#142038}
-.o-app .indice92 button:focus-visible,.o-app .linea92 button:focus-visible,.o-app .traccia91 button:focus-visible{outline:3px solid #2066b5;outline-offset:-3px}
+.o-app .indice92 button:focus-visible,.o-app .linea92 button:focus-visible{outline:3px solid #2066b5;outline-offset:-3px}
 @media(max-width:365px){
  .o-app .guida91 .land82 h1.long82{font-size:23px}
- .cap91 small,.conta91{font-size:13px}
+ .cap91 small{font-size:13px}
  .o-app .linea92 .riga91{gap:10px}
  .linea92 .scelta91 .scheda92{padding:12px}
  .linea92 .scelta91 strong{font-size:18px}
 }
 @media(min-width:700px){
  .o-app .guida91 .land82>img{right:2%;max-height:225px}
- .o-app .traccia91 button{flex-basis:47px}
  .indice92 .item79 strong{font-size:16.5px}
  .indice92 .item79 .grow79 small{font-size:14px}
 }
@@ -117,6 +103,7 @@
 .inizio93 .equaz84 p:empty{display:none}
 .o-app .torna93{position:sticky;top:0;height:0;z-index:3;pointer-events:none}
 .o-app .torna93 button{pointer-events:auto;display:flex;align-items:center;gap:8px;position:absolute;inset:0 0 auto;background:#fff;border-bottom:1px solid #b5c3d0;width:100%;height:48px;color:#172135;font-weight:780;font-size:15px;box-shadow:0 5px 5px -5px #17213533}
+.o-app .torna93.sotto94{height:48px}
 .torna93 button span{margin-left:auto;font-size:20px;line-height:1;padding-right:6px}
 .o-app .torna93 .coin81{transform:none}
 .o-app .mag92 .extra93{background:#e8f3ff;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -136,3 +123,42 @@
 .mag92 .casi93 .fasi90 .corretto93:not([aria-pressed=true]){background:#b4f1d7}
 .mag92 .casi93 .fasi90 .ripeti93:not([aria-pressed=true]){background:#ffe5a0}
 
+/* Impara. Un solo segnalibro e due destinazioni sotto la lezione. */
+.o-app .scelte94{display:grid;gap:14px;padding:7px 0 15px}
+.o-app .mio94,.o-app .tutte94{display:grid;align-items:center;text-align:left;width:100%;min-width:0;gap:12px;color:#141d30;border-radius:22px;line-height:1.2}
+.o-app .mio94{grid-template-columns:minmax(0,1fr) 21px;row-gap:5px;border:2px solid #141d30;box-shadow:0 4px #141d30;padding:18px;background:white}
+.o-app .mio94>svg{grid-column:2;grid-row:1/4}
+.etichetta94{font-size:14px;font-weight:800;color:#17614d}
+.scelte94 strong{font-weight:800;letter-spacing:-.035em;font-size:21px}
+.mio94>strong{font-size:24px}
+.punto94{display:flex;align-items:center;gap:12px;border-top:1.5px solid #e3e7ed;margin-top:8px;padding-top:13px;font-size:16px;font-weight:750}
+.punto94 .coin81{flex:none}
+.scelte94 small,.punto94 small{display:block;color:#475569;font-size:14px;font-weight:600}
+.punto94 small{margin-bottom:3px}
+.inizio94{padding:18px;border:2px solid #141d30;border-radius:22px;box-shadow:0 4px #141d30;margin:18px 0}
+.inizio94>strong{font-size:21px;line-height:1.2;font-weight:800}
+.inizio94 p{margin:16px 0 0;line-height:1.4;font-size:16px}
+.o-app .tutte94{grid-template-columns:46px minmax(0,1fr) 21px;padding:16px 18px;background:#eff5fc}
+.icona94{border-radius:16px;background:#badcff;display:grid;place-items:center;aspect-ratio:1}
+.tutte94 small{margin-top:4px}
+.scelte94 button:focus-visible{outline:3px solid #2362be;outline-offset:3px}
+.o-app .mio94:active{transform:translateY(2px);box-shadow:0 2px #141d30}
+.o-app .tutte94:active{background:#e2eeff}
+.o-app .page79 .category79{font-size:17px}
+.o-app .page79 .subject79 .item79{padding-left:0}
+.o-app .page79 :is(.cluster79,.subject79) .grow79{order:-1}
+.o-app .page79 .materie94{min-width:0}
+.o-app .page79 .icon79:has(.coin81){border:none;border-radius:50%;overflow:visible}
+.o-app .page79 .imposta94{display:block;margin:0 auto 15px}
+.programma94{margin:0 0 10px}
+.programma94 summary{cursor:pointer;min-height:44px;font-size:16px;font-weight:750;padding:11px 0}
+.programma94 ul{margin:4px 0 12px;list-style:disc;padding:0 0 0 20px;font-size:15px;line-height:1.55}
+@media(max-width:360px){
+ .o-app .mio94,.o-app .tutte94{padding:14px;column-gap:9px}
+ .scelte94 strong{font-size:19px}
+ .o-app .cap91 .between79{gap:5px;flex-wrap:wrap}
+}
+@media(min-width:700px){
+ .o-app .scelte94{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;padding-top:0}
+ .o-app .tutte94{grid-template-columns:44px minmax(0,1fr) 21px;gap:10px}
+}

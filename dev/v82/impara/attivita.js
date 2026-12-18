@@ -1,14 +1,14 @@
 function Stages79({nav,r,compact=false}){
  const p=piano91(r,useS2()),index=r.caps.indexOf(p.prossimo?.x);
  const start=compact?Math.max(0,Math.min(index-2,r.caps.length-8)):0;
- return html`<${Capitoli92} nav=${nav} caps=${r.caps.slice(start,compact?start+8:undefined)} p=${p} offset=${start} origine=${!r.course}/>`;
+ return html`<${Capitoli92} nav=${nav} caps=${r.caps.slice(start,compact?start+8:undefined)} p=${p} origine=${!r.course}/>`;
 }
 function Fine91({nav,l}){
  const r=percorsoDi91(l),p=piano91(r),a=p.lista.find(e=>e.l===l),e=a&&dopo91(r,a);
  return html`<div class="fine91">
     ${e?html`<button type="button" class="vai91" onClick=${()=>apriPasso91(nav,r,e,true)}>
        <span><small>Continua · ${e.tipo}</small><strong>${e.titolo}</strong></span>${Ico(ChevronRight,20)}
-     </button>`:html`<strong>Hai svolto tutte le tappe del percorso.</strong>`}
+     </button>`:html`<strong>Hai completato il programma.</strong>`}
     <button type="button" class="o-link" onClick=${nav.back}>Torna indietro</button>
     <details class="extra91"><summary>Altri esercizi sulla lezione</summary>
      <${Porta86} nav=${nav} l=${l}/><${DopoLezione84} nav=${nav} l=${l}/>

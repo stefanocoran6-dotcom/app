@@ -9,7 +9,7 @@ function Partenza93({codice,nav}){
  const scelta=s.partenze93?.[codice],fatta=Number.isInteger(scelta)&&!!a.opzioni[scelta];
  const salva=i=>s2set(v=>({partenze93:{...v.partenze93,[codice]:i}}));
  const basi=mappa().corsi[codice]?.pre||[];
- const obiettivo=codice.includes('-')?'Approfondisci':'Parti da zero';
+ const obiettivo=codice.includes('-')?'Approfondisci':'Esempio guidato';
  return html`<details class="inizio93" onToggle=${e=>apri(e.currentTarget.open)}>
   <summary><small>${obiettivo}${fatta?(scelta===a.ok?' · Risolto':' · Riprova'):''}</small><strong>${a.titolo}</strong></summary>
   ${aperto&&html`<div class="p84 atl90">
@@ -45,8 +45,8 @@ function Partenza93({codice,nav}){
  </details>`;
 }
 // La moneta resta raggiungibile mentre si scorre un indice lungo.
-// La barra compare solo dopo l’ingresso nell’elenco e fuori vista del passo.
-function Richiamo93({target}){
+// Se il capitolo è in fondo, permetti di raggiungerlo già all’apertura.
+function Richiamo93({target,label,anticipa=false}){
  const nodo=useRef(null),[fuori,aggiorna]=useState(0);
  useEffect(()=>{
   const indice=nodo.current?.parentElement,sc=indice?.closest('.o-scroll');
@@ -55,7 +55,8 @@ function Richiamo93({target}){
   const leggi=()=>{
    const r=passo.getBoundingClientRect(),v=sc.getBoundingClientRect();
    const dentro=indice.getBoundingClientRect().top<=v.top;
-   aggiorna(dentro&&r.bottom<=v.top?1:dentro&&r.top>v.bottom-70?-1:0);
+   const fondo=v.bottom-(sc.closest('.sceltaCap92')||matchMedia('(min-width: 700px)').matches?0:80);
+   aggiorna(dentro&&r.bottom<=v.top?1:(anticipa||dentro)&&r.top>fondo?-1:0);
   };
   leggi();
   sc.addEventListener('scroll',leggi,{passive:true});
@@ -64,16 +65,16 @@ function Richiamo93({target}){
   const io=typeof IntersectionObserver==='function'?new IntersectionObserver(leggi,{root:sc}):null;
   io?.observe(passo);io?.observe(indice);
   return ()=>{sc.removeEventListener('scroll',leggi);ro?.disconnect();io?.disconnect()};
- },[target]);
+ },[target,anticipa]);
  function torna(){
   const t=nodo.current.parentElement.querySelector(target);
   const b=t?.closest('button')||t?.querySelector('button');
   b?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   b?.focus({preventScroll:true});
  }
- return html`<div ref=${nodo} class="torna93">
-  ${fuori!==0&&html`<button type="button" onClick=${torna} aria-label="Vai al prossimo passo">
-   <${Coin81} size=${35}/>${fuori===1?'Torna al prossimo passo':'Vai al prossimo passo'}<span aria-hidden="true">${fuori===1?'↑':'↓'}</span>
+ return html`<div ref=${nodo} class=${fuori===-1&&anticipa?'torna93 sotto94':'torna93'}>
+  ${fuori!==0&&html`<button type="button" onClick=${torna} aria-label=${label}>
+   <${Coin81} size=${35}/>${label}<span aria-hidden="true">${fuori===1?'↑':'↓'}</span>
   </button>`}
  </div>`;
 }

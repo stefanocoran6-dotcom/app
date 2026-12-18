@@ -16,21 +16,20 @@ function statoCap92(x,s,p){
  const avviato=!!(aperta||c.started||fatte);
  return {c,v,prossima,avviato,aperta,fatte,ripasso:v.some(e=>stato(e)===2)};
 }
-function Capitoli92({nav,caps,p,offset=0,apri,scelto,raggruppa=false,origine=false}){
+function Capitoli92({nav,caps,p,apri,scelto,raggruppa=false,origine=false}){
  const s=useS2();
  const prossimo=p?.prossimo?.x;
  const meta=caps.includes(prossimo)?prossimo:caps.find(x=>statoCap92(x,s,p).prossima);
  return html`<div class="course79 indice92">
-  ${meta&&html`<${Richiamo93} key=${meta.u.id} target=".corso92 .icon79"/>`}
+  ${meta&&html`<${Richiamo93} key=${meta.u.id} target=".corso92 .icon79" label=${'Vai al capitolo '+meta.n} anticipa=${true}/>`}
   ${caps.map((x,j)=>{
-   const {v,c,prossima,avviato,fatte,ripasso}=statoCap92(x,s,p);
+   const {v,c,prossima,avviato,ripasso}=statoCap92(x,s,p);
    const riprendi=avviato&&prossima;
-   const lez=avviato?c.done+'/'+lezioni79(c.list.length):lezioni79(c.list.length);
-   const att=(avviato?(fatte-c.done)+'/':'')+(v.length-c.list.length)+' attività';
-   const dettaglio=(origine?x.corso.mat.nome+' · ':'')+lez+' · '+att;
+   const esercizi=v.length-c.list.length;
+   const dettaglio=(origine?x.corso.title+' · ':'')+'Capitolo '+x.n+' · '+lezioni79(c.list.length)+(esercizi?' · '+plural(esercizi,'esercizio','esercizi'):'');
    return html`<section key=${c.id} class=${(x===meta?'corso92 ':'')+(x.u===scelto?'qui92':'')}>
     ${raggruppa&&x.parte&&x.parte!==caps[j-1]?.parte&&html`<h3 class="gap79">${x.parte}</h3>`}
-    <${Item79} small=${true} icon=${!prossima?(ripasso?History:Check):x===meta?Coin81:offset+j+1}
+    <${Item79} small=${true} icon=${!prossima?(ripasso?History:Check):x===meta?Coin81:x.n}
      color=${!prossima?(ripasso?'#ffdfa3':MENTA):'#fff'} title=${x.q}
      sub=${html`${dettaglio}${x.u===scelto?' · Qui':''}${riprendi?html`<span class="riprendi92">Riprendi da «${prossima.titolo}»</span>`:!prossima&&ripasso?' · Da rivedere':''}`}
      click=${()=>apri?apri(x):apri78(nav,x)}/>
@@ -39,17 +38,12 @@ function Capitoli92({nav,caps,p,offset=0,apri,scelto,raggruppa=false,origine=fal
  </div>`;
 }
 function Temi92({u}){
- const x=capitolo92(u),ls=unitLessons(u),passi=sezione91(x);
+ const x=capitolo92(u),ls=unitLessons(u);
  const temi=TEMI78[x.corso.code]?.[x.n-1];
  const titoli=temi?temi.split(' · '):ls.map(l=>l.title);
- const pratica=passi.filter(a=>a.screen!=='lezione');
- return html`<div class="fl78 scope78">
-  <strong>${lezioni79(ls.length)} · ${pratica.length} attività</strong>
-  <p>${pratica.slice(0,3).map(a=>a.titolo).join(' · ')}</p>
-  <details key=${ls[0].key}><summary>Programma del capitolo</summary>
+ return html`<details class="programma94" key=${ls[0].key}><summary>Programma del capitolo</summary>
    <ul>${titoli.map((t,i)=>html`<li key=${i}>${t}</li>`)}</ul>
-  </details>
- </div>`;
+ </details>`;
 }
 function PercorsoScreen({nav,course,unit}){
  const s=useS2();useTick();
@@ -72,12 +66,12 @@ function PercorsoScreen({nav,course,unit}){
    });
    return ()=>cancelAnimationFrame(frame);
  },[uid]);
- return html`<${Room} color=${corso.mat.color||AZ} tab="home" go=${nav.tab} headH=${156} scrollRef=${scrollRef}
+ return html`<${Room} color=${corso.mat.color||AZ} tab=${nav.tabOrigine||'home'} go=${nav.tab} headH=${156} scrollRef=${scrollRef}
    rally=${html`<${Rally} pose="indica" w=${180} alt="" style="position:absolute;max-width:40%;right:0;bottom:-10px"/>`}
    head=${html`<div class="o-rowf" style="min-height:44px;gap:12px"><${IBtn} d=${D_BACK} onClick=${nav.back} label="Indietro"/><span class="corsoNome92">${corso.title}</span></div>
     <div class="o-col nomeCap92">
       <h1 class="o-h1m titolo91">${x.q}</h1>
-      <button type="button" onClick=${()=>setPick(true)} aria-label="Cambia argomento"><${Pill}>Capitolo ${x.n} di ${n}<//></button>
+      <button type="button" onClick=${()=>setPick(true)} aria-label="Cambia capitolo"><${Pill}>Capitolo ${x.n} di ${n}<//></button>
     </div>`}>
     <${Sheet} style=${{paddingTop:22}}>
      <${Temi92} u=${u}/>
@@ -85,10 +79,10 @@ function PercorsoScreen({nav,course,unit}){
      ${u.pre?.length>0&&html`<details class="pre92" key=${uid}><summary>Prerequisiti</summary><${PreCard} nav=${nav} pre=${u.pre}/></details>`}
      <${Capitolo91} u=${u} nav=${nav} curRef=${curRef} stato=${stato} r=${r} p=${p}/>
     <//>
-    ${pick&&html`<${BSheet} onClose=${()=>setPick(false)} label="Argomenti">
+    ${pick&&html`<${BSheet} onClose=${()=>setPick(false)} label="Capitoli del corso">
      <h2 class="o-big">${corso.title}</h2>
      <div class="o-scroll sceltaCap92">
-      <${Capitoli92} nav=${nav} caps=${corso.caps} p=${p} scelto=${u} apri=${a=>{setUid(a.u.id);setPick(false)}}/>
+      <${Capitoli92} nav=${nav} caps=${corso.caps} p=${corso94(corso,s).p} scelto=${u} apri=${a=>{setUid(a.u.id);setPick(false)}}/>
      </div>
     <//>`}
  <//>`;

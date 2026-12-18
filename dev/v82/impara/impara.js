@@ -1,18 +1,7 @@
-function descrivi91(e,s){
- if(e.screen==='lezione'&&e.tipo==='Lezione')return e.l.minutes+' min';
- if(e.screen==='titolo90'){
-  const a=statoTitoli90(s).casi?.[e.params.id];
-  if(a?.aperta||a?.fase)return [0,1].filter(i=>a?.[i]?.consegnata||a?.[i]?.solo).length+' di 2 prove svolte';
- }
- return e.obiettivo;
-}
-function Etichetta91({p}){
- return html`<div class="conta91" aria-label="Totali del percorso"><span><b>${p.ok}/${p.lezioni}</b> lezioni</span><span><b>${p.fatte}/${p.attivita}</b> attività svolte</span></div>`;
-}
 function Vai91({nav,r,e}){
  if(!e)return null;
  return html`<button type="button" class="vai91" onClick=${()=>apriPasso91(nav,r,e)}>
-   <span><small>Prossimo passo · ${e.tipo}</small><strong>${e.titolo}</strong></span>${Ico(Play,20)}
+   <span><small>Continua a studiare · ${e.tipo}</small><strong>${e.titolo}</strong></span>${Ico(Play,20)}
  </button>`;
 }
 function Avviso91({p,nav}){
@@ -29,66 +18,51 @@ function Riprendi91({nav,rid}){
   ${p.ripasso.map(e=>html`<${Item79} key=${e.id} icon=${History} color="#ffdfa3" title=${e.titolo} sub=${e.tipo+' · '+e.x.corso.title} click=${()=>apriPasso91(nav,r,e)}/>`)}
  <//>`;
 }
+// Il segnalibro di un obiettivo può iniziare a metà di un corso.
+// Spostiamo la C sulla stessa lezione di Impara mantenendo i totali del corso.
+function corso94(c,s=s2get()){
+ const attivo=attiva79(),piano=piano91(attivo,s),locale=rotta79(c.code);
+ const mio=(piano.prossimo?.x||attivo.caps.at(-1)).corso===c;
+ const base=attivo===locale?piano:piano91(locale,s);
+ const r=mio&&piano.prossimo?attivo:locale;
+ const e=r===locale?base.prossimo:piano.prossimo;
+ return {p:e===base.prossimo?base:{...base,prossimo:e},r,e,mio};
+}
+function punto94(x){
+ return html`<span class="punto94"><${Coin81} size=${48}/>
+    <span><small>Capitolo ${x.n} di ${x.corso.caps.length}</small>${x.q}</span>
+ </span>`;
+}
 function Learn82({nav}){
  const s=useS2();useTick();
- const r=attiva79(),p=piano91(r,s),e=p.prossimo,x=e?.x||r.caps.at(-1);
- const path=()=>nav.go('tappe79',{rid:r.id}),unit=()=>apri78(nav,x);
- const last=lessonByKey(s.seen?.[s.cur]),outside=last&&!isHad(last.key)&&!r.caps.some(a=>a.u===last.unit);
- const pratica=e&&e.screen!=='lezione',titolo=e?.titolo||'Percorso completato!';
- const label=!e?'Rivedi le tappe':pratica?(p.aperto===e?'Riprendi l’attività':'Inizia l’attività'):e.tipo==='Prova scritta'?(s.bozze83?.[e.key]?'Riprendi la prova':'Inizia la prova'):s.passi83?.[e.key]||p.aperto===e?'Riprendi la lezione':'Inizia la lezione';
- const traccia=useRef(null);
- useEffect(()=>{
-   const el=traccia.current,adesso=el?.querySelector('[aria-current]');
-   if(!adesso)return;
-   // Ricentra alla rotazione senza ostacolare lo scorrimento manuale.
-   const centra=()=>{if(el.clientWidth)el.scrollLeft=Math.max(0,adesso.offsetLeft-(el.clientWidth-adesso.offsetWidth)/2)};
-   centra();
-   if(typeof ResizeObserver==='undefined'){
-    window.addEventListener('resize',centra);
-    return ()=>window.removeEventListener('resize',centra);
-   }
-   const osserva=new ResizeObserver(centra);
-   osserva.observe(el);
-   return ()=>osserva.disconnect();
- },[e?.id]);
- const gruppo=sezione91(x), svolti=gruppo.filter(a=>p.esiti.get(a)).length;
- const rimaste=p.fila.slice(1,3);
+ const r=attiva79(),e=piano91(r,s).prossimo,x=e?.x||r.caps.at(-1),c=x.corso;
+ const apri=()=>nav.go('corso79',{code:c.code});
+ const titolo=e?.titolo||(r.course?'Corso completato!':'Obiettivo raggiunto!');
  return html`<${Frame82} nav=${nav} tab="home">
   <header class="learn82 guida91">
    <div class="between82"><${Wordmark} size=${27}/><${StatPill} streak=${streakDays()} xp=${K.stats?.xp||0}/></div>
    <div class="land82">
-    <div><button type="button" class="chip82" onClick=${path}>${titolo79(r)} ${Ico(ChevronDown,16)}</button>
-     ${e&&html`<div class="tipo91">${e.tipo}${!pratica&&' · '+e.l.minutes+' min'}</div>`}
+    <div>
+     ${e&&html`<div class="tipo91">${e.tipo}${e.screen==='lezione'&&' · '+e.l.minutes+' min'}</div>`}
      <h1 class=${titolo.length>34?'long82':''}>${titolo}</h1>
-     ${pratica&&html`<small class="meta91">${descrivi91(e,s)}</small>`}
     </div>
     <${Rally} pose=${e?'saluta':'festeggia'} alt="Rally"/>
    </div>
-   <${Cta82} action=${e?()=>apriPasso91(nav,r,e):path}>${label}<//>
+   <${Cta82} action=${e?()=>apriPasso91(nav,r,e):apri}>${e?'Continua a studiare':'Rivedi il corso'}<//>
   </header>
-  <div class="learning82">
-   <section>
-    <div class="between82"><span class="eyebrow82">Capitolo ${r.caps.indexOf(x)+1} di ${r.caps.length}</span>
-     <button class="link82" onClick=${path}>${Ico(List79,17)} Le tappe</button></div>
-    <button class="between82 chapter82" onClick=${unit}><h2>${x.q}</h2><b>${svolti}/${gruppo.length} passi</b></button>
-    <div class="traccia91 track81" ref=${traccia} aria-label="Passi del capitolo">
-     ${gruppo.map((a,i)=>html`<button type="button" key=${a.id} onClick=${()=>apriPasso91(nav,r,a)}
-       class=${p.esiti.get(a)?(p.esiti.get(a)===2?'rivedi91':'fatto91'):a===e?'oggi91':''} aria-current=${a===e?'step':undefined}
-       aria-label=${(i+1)+'. '+a.tipo+' · '+a.titolo+(p.esiti.get(a)===2?' · Da rivedere':p.esiti.get(a)?' · Svolto':'')}>
-      ${a===e?html`<${Coin81} size=${46}/>`:html`<span>${p.esiti.get(a)?Ico(p.esiti.get(a)===2?History:Check,17,3):i+1}</span>`}</button>`)}
-    </div>
-    <${Etichetta91} p=${p}/>
-    ${e&&html`<${Partenza93} nav=${nav} key=${x.u.id} codice=${x.n===1?x.corso.code:x.corso.code+'-'+x.n}/>`}<${Avviso91} p=${p} nav=${nav}/>
-   </section>
-   <section>
-    <div class="between82"><h2>${rimaste.length?'A seguire':'Il capitolo'}</h2><button class="link82" onClick=${unit}>Vedi capitolo ${Ico(ChevronRight,16)}</button></div>
-    ${rimaste.map(a=>html`<${Row82} key=${a.id} icon=${a.screen==='lezione'?Book79:ListChecks} color=${a.screen==='lezione'?'#dfedff':'#fff0ad'}
-      title=${a.titolo} sub=${a.tipo+' · '+(a.x===x?'In questo capitolo':a.x.q)} click=${()=>apriPasso91(nav,r,a)}/>`)}
-    ${!rimaste.length&&html`<${Row82} icon=${Book79} title="Lezioni e attività" sub=${x.corso.title} click=${unit}/>`}
-    <${Oggi83} nav=${nav}/><${Fuori91} s=${s} nav=${nav} r=${r} last=${outside?last:null}/>
-   </section>
+  <div class="scelte94">
+   <button type="button" class="mio94" onClick=${apri}>
+    <span class="etichetta94">Il mio corso</span>
+    <strong>${c.title}</strong>
+    ${punto94(x)}
+    ${Ico(ChevronRight,21,2.7)}
+   </button>
+   <button type="button" class="tutte94" onClick=${()=>nav.go('catalogo')}>
+    <span class="icona94">${Ico(Compass,24)}</span>
+    <span><strong>Tutte le materie</strong><small>${mappa().mat.length} materie · ${Object.keys(mappa().corsi).length} corsi</small></span>
+    ${Ico(ChevronRight,21,2.7)}
+   </button>
   </div>
-  <button class="explore82" onClick=${()=>nav.go('catalogo')}>${Ico(Compass,21)} <span class="flex82">Esplora i percorsi</span>${PathIco(D_ARROW,19,2.4)}</button>
  <//>`;
 }
 function Fuori91({nav,s,r,last}){
@@ -96,33 +70,33 @@ function Fuori91({nav,s,r,last}){
  const altra=o!=null&&o!==r.id&&rotte79().find(a=>a.id===o);
  const a=altra&&piano91(altra,s).prossimo;
  if(a&&!r.caps.includes(a.x))return html`<${Row82} icon=${History} color="#eee8ff" title=${a.titolo} sub=${'Riprendi · '+titolo79(altra)} click=${()=>apriPasso91(nav,altra,a)}/>`;
- return last?html`<${Row82} icon=${History} color="#eee8ff" title=${last.title} sub="Riprendi fuori dal percorso" click=${()=>openLesson79(nav,last)}/>`:null;
+ return last?html`<${Row82} icon=${History} color="#eee8ff" title=${last.title} sub="Ultima lezione" click=${()=>openLesson79(nav,last)}/>`:null;
 }
 function Corso79({nav,code}){
- const s=useS2(),c=mappa().corsi[code],r=rotta79(code),p=piano91(r,s),attivo=attiva79()===r;
- return html`<${Page79} nav=${nav} title=${c.title} tag=${c.mat.nome} color=${c.mat.color} pill=${LIVELLI79[c.g]} tabs=${true}>
-   <div class="between79"><h2>${capitoli79(c.caps.length)}</h2><small>${p.ok} di ${lezioni79(p.lezioni)}</small></div>
-   <${Meter79} done=${p.ok} total=${p.lezioni}/>
-   <div class="sintesi91">${p.fatte} di ${p.attivita} attività svolte</div>
-   <${Vai91} nav=${nav} r=${r} e=${p.prossimo}/>
-   ${attivo?html`<div class="segui91">${Ico(Check,16)} Percorso attivo in Impara<button class="o-link" onClick=${()=>nav.go('obiettivo79')}>Cambia obiettivo</button></div>`:html`<button type="button" class="o-link" onClick=${()=>fissa79(nav,r)}>Segui questo corso in home</button>`}
-   <${Avviso91} p=${p} nav=${nav}/>
+ const s=useS2(),c=mappa().corsi[code],{p,mio}=corso94(c,s),attivo=attiva79();
+ const finiti=c.caps.filter(capFatto).length;
+ return html`<${Page79} nav=${nav} title=${c.title} tag=${c.mat.nome} color=${c.mat.color} pill=${mio?'Il mio corso':LIVELLI79[c.g]} tabs=${true}>
+   ${!mio&&html`<button type="button" class="o-link imposta94" onClick=${()=>fissa79(nav,rotta79(code))}>Imposta come mio corso</button>`}
+   <div class="between79"><h2>Capitoli</h2><small>${finiti} di ${c.caps.length} completati</small></div>
+   <${Meter79} done=${finiti} total=${c.caps.length}/>
    <${Partenza93} nav=${nav} key=${code} codice=${code}/>
    <${Capitoli92} nav=${nav} p=${p} caps=${c.caps} raggruppa=${true}/>
+   <${Avviso91} p=${p} nav=${nav}/>
    <details class="extra91"><summary>Strumenti e approfondimenti</summary>
+     <p class="copy79">${c.fine}</p>
      <${Porta86} nav=${nav} code=${code}/><${Invito84} code=${code} nav=${nav}/>
      <${InvitoScritto83} c=${c} nav=${nav}/>
    </details>
-   <button class="o-link" onClick=${()=>nav.go('schedaMateria',{id:c.mat.sig,corso:code})}>Obiettivi e prerequisiti</button>
+   ${mio&&!attivo.course&&html`<${Item79} icon=${Compass} color=${GIALLO} title=${titolo79(attivo)} sub="Programma del mio obiettivo" click=${()=>nav.go('tappe79',{rid:attivo.id})}/><button type="button" class="o-link" onClick=${()=>fissa79(nav,rotta79(code))}>Segui solo questo corso</button>`}
  <//>`;
 }
 function Capitolo91({nav,u,curRef,stato,r,p}){
  const {v:gruppo,prossima:passo,avviato}=stato,ls=unitLessons(u);
  const varianti=ls.filter(l=>casiLezione91.has(l.key));
  return html`<section class="cap91">
-   <div class="between79"><h2 class="o-h2">Lezioni e attività</h2><small>${gruppo.filter(e=>p.esiti.get(e)).length} di ${gruppo.length}</small></div>
+   <div class="between79"><h2 class="o-h2">Lezioni ed esercizi</h2><small>${gruppo.filter(e=>p.esiti.get(e)).length} di ${gruppo.length}</small></div>
    <div class="linea92">
-    ${passo&&html`<${Richiamo93} key=${passo.id} target=".scelta91 .num91"/>`}
+    ${passo&&html`<${Richiamo93} key=${passo.id} target=".scelta91 .num91" label=${passo.screen==='lezione'?'Vai alla lezione':'Vai all’esercizio'}/>`}
     ${gruppo.map((e,i)=>{
      const attuale=e===passo,v=p.esiti.get(e),riprendi=attuale&&avviato;
      return html`<button key=${e.id} type="button" ref=${attuale?curRef:undefined} aria-current=${attuale?'step':undefined}
