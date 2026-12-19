@@ -3,6 +3,155 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-19-istat-fatturato",
+   "cat": "Imprese",
+   "nastro": "Fatturato dell'industria +0,5% a ottobre",
+   "titolo": "Industria, a ottobre il fatturato sale dello 0,5%. Calano i servizi",
+   "evid": "il fatturato sale",
+   "sommario": "Secondo l'Istat, che ha diffuso i dati venerdì 18 dicembre, a ottobre le vendite delle industrie italiane sono cresciute dello 0,5% rispetto a settembre. Quelle dei servizi sono scese dell'1,3%.",
+   "numero": "+0,5%",
+   "nota": "servizi −1,3%",
+   "didascalia": "La variazione del fatturato dell'industria italiana a ottobre 2026 rispetto a settembre, tolti gli effetti delle stagioni, nei dati Istat diffusi venerdì 18 dicembre 2026",
+   "breve": [
+    "A ottobre 2026 il fatturato dell'industria è salito dello 0,5% rispetto a settembre, quello dei servizi è sceso dell'1,3%.",
+    "Rispetto a ottobre 2025 l'industria incassa il 6,7% in più, ma vende l'1,3% in meno di merce: la crescita viene dai prezzi.",
+    "Sull'anno pesa molto l'energia, con un fatturato salito del 68,9%."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa ha detto l'Istat",
+     "p": [
+      "Il fatturato è la somma dei soldi che un'impresa incassa vendendo i suoi prodotti o servizi. Venerdì 18 dicembre l'Istat, l'istituto nazionale di statistica, ha diffuso i dati di ottobre 2026.",
+      "Rispetto a settembre il fatturato dell'industria è salito dello 0,5%. Quello dei servizi, invece, è sceso dell'1,3%, soprattutto per il commercio all'ingrosso, cioè le aziende che vendono ad altre aziende: qui il calo è del 2,3%. I confronti con il mese prima tolgono gli effetti delle stagioni, per esempio le ferie, così i mesi si possono paragonare."
+     ]
+    },
+    {
+     "h": "Valore e volume non sono la stessa cosa",
+     "p": [
+      "L'Istat misura il fatturato in due modi. In valore conta gli euro incassati. In volume toglie l'effetto dei prezzi e guarda quanta merce è stata venduta davvero.",
+      "Rispetto a ottobre 2025 l'industria ha incassato il 6,7% in più, ma in volume ha venduto l'1,3% in meno. Quando il valore sale e il volume scende, vuol dire che l'aumento viene dai prezzi più alti, non da più merce venduta. Lo stesso succede nei servizi: più 1,4% in valore, meno 2,4% in volume."
+     ]
+    },
+    {
+     "h": "Il peso dell'energia",
+     "p": [
+      "Tra i settori dell'industria, l'energia è quello che si muove di più: rispetto a ottobre 2025 il suo fatturato è salito del 68,9%, e del 6,8% solo rispetto a settembre. I beni di consumo, cioè le cose che compriamo tutti i giorni, sono invece scesi dello 0,5% sull'anno.",
+      "Nel mese la spinta è arrivata dalle vendite in Italia, salite dell'1,6%. Le vendite all'estero sono scese dell'1,5%."
+     ]
+    },
+    {
+     "h": "Che cosa guardare",
+     "p": [
+      "Il fatturato è uno dei dati che aiutano a capire come va l'economia. Un mese solo dice poco: per questo l'Istat guarda anche ai tre mesi da agosto a ottobre. In questo periodo, rispetto ai tre mesi prima, l'industria ha incassato il 2,1% in più ma ha venduto l'1,1% in meno di merce."
+     ]
+    }
+   ],
+   "perche": "Il fatturato delle imprese racconta se l'economia produce e vende di più o di meno, e quindi influisce su lavoro e stipendi. Quando sale solo in valore e non in volume, a crescere sono soprattutto i prezzi.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "I dati Istat sul fatturato di ottobre, con l'energia (18 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/18/istat-fatturato-industria-ottobre-67-in-valore-energia-689-annuo_e9cba5ce-bebc-4329-a4f6-213ef985e525.html"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Fatturato di industria e servizi a ottobre, tutti i numeri (18 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/18/istat-a-ottobre-fatturato-dell-industria-0-5percent-sul-mese-35.html"
+    },
+    {
+     "nome": "Format Research",
+     "titolo": "Il comunicato Istat sul fatturato di ottobre 2026 (18 dicembre)",
+     "url": "https://formatresearch.com/2026/12/18/fatturato-dellindustria-e-dei-servizi-ottobre-2026-istat/"
+    }
+   ],
+   "data": "2026-12-19"
+  },
+  {
+   "id": "2026-12-19-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Milano +1,08%, il Giappone alza i tassi",
+   "titolo": "Borsa, Milano sale dell'1,08%. Il Giappone alza i tassi all'1,5%",
+   "evid": "sale dell'1,08%",
+   "sommario": "Venerdì 18 dicembre la Borsa di Milano ha chiuso in rialzo dell'1,08%, insieme alle altre Borse europee. In mattinata la banca centrale del Giappone aveva alzato i tassi all'1,5%.",
+   "numero": "+1,08%",
+   "nota": "a 49.773 punti",
+   "didascalia": "La variazione del Ftse Mib, l'indice delle principali società quotate a Milano, nella seduta di venerdì 18 dicembre 2026",
+   "breve": [
+    "Venerdì 18 dicembre il Ftse Mib è salito dell'1,08%, a 49.773 punti. Bene anche Francoforte, Parigi e Madrid.",
+    "La Banca del Giappone ha alzato il tasso di riferimento all'1,5%, il livello più alto dal 1995.",
+    "Lo spread tra titoli di Stato italiani e tedeschi è rimasto intorno ai 100 punti base."
+   ],
+   "corpo": [
+    {
+     "h": "Come è andata la seduta",
+     "p": [
+      "Venerdì 18 dicembre, ultima seduta della settimana, il Ftse Mib ha chiuso in rialzo dell'1,08%, a 49.773 punti. Il Ftse Mib è l'**indice** che riassume l'andamento delle **azioni** delle maggiori società quotate alla Borsa di Milano.",
+      "Anche le altre Borse europee sono salite: Francoforte di circa l'1,1%, Parigi di circa l'1%, Madrid di circa lo 0,9%."
+     ]
+    },
+    {
+     "h": "Chi è salito e chi è sceso",
+     "p": [
+      "A Milano il titolo migliore è stato Fincantieri, che costruisce navi: più 4,16%, dopo notizie su nuovi lavori per la marina militare degli Stati Uniti. È salita anche Tim, dopo un finanziamento da 500 milioni di euro della Banca europea per gli investimenti. Stellantis, che durante la giornata era scesa molto, ha chiuso in rialzo di circa il 2,4%.",
+      "Il titolo peggiore è stato A2a, società dell'energia, in calo del 4,71%. Il calo è arrivato dopo una proposta di modifica del governo alla legge di bilancio che riguarda l'elettricità prodotta dalle centrali idroelettriche, quelle che sfruttano l'acqua."
+     ]
+    },
+    {
+     "h": "Il Giappone alza i tassi",
+     "p": [
+      "Venerdì 18 dicembre la Banca del Giappone, la **banca centrale** del Paese, ha alzato il suo **tasso** di riferimento di un quarto di punto, all'1,5%. È il livello più alto dal 1995 ed è il terzo rialzo del 2026. La banca ha fatto capire che nel 2027 potrebbero arrivarne altri.",
+      "Il giorno prima, giovedì 17 dicembre, la Banca centrale europea aveva alzato il suo tasso sui depositi al 2,75%. Quando le banche centrali alzano i tassi, prendere soldi in prestito costa di più."
+     ]
+    },
+    {
+     "h": "Spread ed euro",
+     "p": [
+      "Lo **spread** misura quanto rendono in più i titoli di Stato italiani a dieci anni rispetto a quelli tedeschi: più è alto, più l'Italia paga per farsi prestare soldi. Venerdì 18 dicembre è rimasto intorno ai 100 punti base, cioè circa un punto percentuale.",
+      "L'euro è sceso leggermente rispetto al dollaro, intorno a 1,07 dollari."
+     ]
+    }
+   ],
+   "perche": "Le decisioni delle banche centrali, anche lontane come quella del Giappone, cambiano il costo dei prestiti e muovono i mercati. Lo spread conta perché da lui dipende quanto lo Stato italiano spende in interessi sul suo debito.",
+   "fonti": [
+    {
+     "nome": "Milano Finanza",
+     "titolo": "Il commento di chiusura della Borsa (18 dicembre)",
+     "url": "https://www.milanofinanza.it/news/borsa-commento-di-chiusura-202612181828027353"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Milano sale con l'Europa, i titoli della seduta (18 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/18/borsa-milano-sale-con-leuropa-bene-fincantieri-e-tim_98bb6bcf-1ead-46c1-a796-115408e3efe7.html"
+    },
+    {
+     "nome": "Borse.it",
+     "titolo": "La chiusura delle Borse europee tra Bce e Banca del Giappone (18 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-positiva-per-le-borse-ue-tra-bce-e-boj-a-milano-corre-fincantieri-e-affonda-a2a"
+    },
+    {
+     "nome": "Il Sole 24 Ore (Radiocor)",
+     "titolo": "La Banca del Giappone porta i tassi all'1,5% (18 dicembre)",
+     "url": "https://en.ilsole24ore.com/radiocor/nRC_18.12.2026_08.00_7610076"
+    },
+    {
+     "nome": "Borse.it",
+     "titolo": "La decisione della Banca del Giappone e il voto (18 dicembre)",
+     "url": "https://www.borse.it/news/bank-of-japan-alza-i-tassi-all15-e-apre-a-nuovi-aumenti"
+    },
+    {
+     "nome": "Borsa Italiana",
+     "titolo": "Lo spread tra Btp e Bund in chiusura (18 dicembre)",
+     "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/finanza/spread-btpbund-chiude-a-10152-punti-161_2026-12-18_TLB-1LINER.html?lang=it"
+    },
+    {
+     "nome": "Economia Notizie",
+     "titolo": "Il Ftse Mib in chiusura (18 dicembre)",
+     "url": "https://www.economianotizie.com/2026/12/borsa-milano-chiude-in-rialzo-ftse-mib.html"
+    }
+   ],
+   "data": "2026-12-19"
+  },
+  {
    "id": "2026-12-18-carburanti-mimit",
    "cat": "Prezzi",
    "nastro": "Benzina self a 1,873 €, gasolio a 2,138",

@@ -1,11 +1,29 @@
 {
  "v": 1,
- "aggiornato": "2026-12-18",
+ "aggiornato": "2026-12-19",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-19-istat-fatturato",
+   "data": "2026-12-19",
+   "cat": "Imprese",
+   "titolo": "Industria, a ottobre il fatturato sale dello 0,5%. Calano i servizi",
+   "nastro": "Fatturato dell'industria +0,5% a ottobre",
+   "numero": "+0,5%",
+   "min": 2
+  },
+  {
+   "id": "2026-12-19-borsa-milano",
+   "data": "2026-12-19",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano sale dell'1,08%. Il Giappone alza i tassi all'1,5%",
+   "nastro": "Milano +1,08%, il Giappone alza i tassi",
+   "numero": "+1,08%",
+   "min": 2
+  },
   {
    "id": "2026-12-18-carburanti-mimit",
    "data": "2026-12-18",
