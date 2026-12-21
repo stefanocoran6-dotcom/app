@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-19",
+ "aggiornato": "2026-12-21",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-21-manovra-fiducia",
+   "data": "2026-12-21",
+   "cat": "Tasse",
+   "titolo": "Manovra, il governo chiede la fiducia. Voto finale martedì 22",
+   "nastro": "Manovra, fiducia alla Camera: voto il 22",
+   "numero": "33%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-21-bankitalia-previsioni",
+   "data": "2026-12-21",
+   "cat": "Prezzi",
+   "titolo": "Bankitalia: inflazione al 3,4% nel 2026, l'economia cresce dello 0,9%",
+   "nastro": "Bankitalia: inflazione 3,4%, Pil +0,9%",
+   "numero": "3,4%",
+   "min": 2
+  },
+  {
+   "id": "2026-12-21-wall-street-settimana",
+   "data": "2026-12-21",
+   "cat": "Stati Uniti",
+   "titolo": "Wall Street, il Nasdaq chiude la settimana con un +5,5%",
+   "nastro": "Wall Street, Nasdaq +5,5% in una settimana",
+   "numero": "+5,5%",
+   "min": 2
+  },
   {
    "id": "2026-12-19-istat-fatturato",
    "data": "2026-12-19",

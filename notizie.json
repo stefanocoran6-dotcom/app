@@ -1,151 +1,203 @@
 {
  "v": 1,
- "data": "2026-12-19",
+ "data": "2026-12-21",
  "articoli": [
   {
-   "id": "2026-12-19-istat-fatturato",
-   "cat": "Imprese",
-   "nastro": "Fatturato dell'industria +0,5% a ottobre",
-   "titolo": "Industria, a ottobre il fatturato sale dello 0,5%. Calano i servizi",
-   "evid": "il fatturato sale",
-   "sommario": "Secondo l'Istat, che ha diffuso i dati venerdì 18 dicembre, a ottobre le vendite delle industrie italiane sono cresciute dello 0,5% rispetto a settembre. Quelle dei servizi sono scese dell'1,3%.",
-   "numero": "+0,5%",
-   "nota": "servizi −1,3%",
-   "didascalia": "La variazione del fatturato dell'industria italiana a ottobre 2026 rispetto a settembre, tolti gli effetti delle stagioni, nei dati Istat diffusi venerdì 18 dicembre 2026",
+   "id": "2026-12-21-manovra-fiducia",
+   "cat": "Tasse",
+   "nastro": "Manovra, fiducia alla Camera: voto il 22",
+   "titolo": "Manovra, il governo chiede la fiducia. Voto finale martedì 22",
+   "evid": "chiede la fiducia",
+   "sommario": "Domenica 20 dicembre il governo ha posto la fiducia alla Camera sulla legge di bilancio per il 2027. Il voto finale dei deputati è atteso martedì 22 dicembre, poi tocca al Senato.",
+   "numero": "33%",
+   "nota": "fino a 55.000 €",
+   "didascalia": "L'aliquota Irpef che nel 2027 si applicherà ai redditi fino a 55.000 euro l'anno, secondo il testo della legge di bilancio in esame alla Camera a dicembre 2026",
    "breve": [
-    "A ottobre 2026 il fatturato dell'industria è salito dello 0,5% rispetto a settembre, quello dei servizi è sceso dell'1,3%.",
-    "Rispetto a ottobre 2025 l'industria incassa il 6,7% in più, ma vende l'1,3% in meno di merce: la crescita viene dai prezzi.",
-    "Sull'anno pesa molto l'energia, con un fatturato salito del 68,9%."
+    "Domenica 20 dicembre il governo ha posto la fiducia sulla legge di bilancio: la Camera la vota lunedì 21 e dà il voto finale martedì 22 dicembre.",
+    "Il testo va poi al Senato e deve essere approvato entro il 31 dicembre.",
+    "Tra le misure: Irpef al 33% fino a 55.000 euro per il 2027, la pensione con Quota 64 e niente bollo, in modo stabile, per le auto fino a 80 kW."
    ],
    "corpo": [
     {
-     "h": "Che cosa ha detto l'Istat",
+     "h": "Che cosa è successo",
      "p": [
-      "Il fatturato è la somma dei soldi che un'impresa incassa vendendo i suoi prodotti o servizi. Venerdì 18 dicembre l'Istat, l'istituto nazionale di statistica, ha diffuso i dati di ottobre 2026.",
-      "Rispetto a settembre il fatturato dell'industria è salito dello 0,5%. Quello dei servizi, invece, è sceso dell'1,3%, soprattutto per il commercio all'ingrosso, cioè le aziende che vendono ad altre aziende: qui il calo è del 2,3%. I confronti con il mese prima tolgono gli effetti delle stagioni, per esempio le ferie, così i mesi si possono paragonare."
+      "La legge di bilancio, chiamata anche manovra, è la legge con cui ogni anno lo Stato decide come raccogliere e spendere i soldi dell'anno dopo. Quella per il 2027 è arrivata nell'aula della Camera domenica 20 dicembre.",
+      "Lo stesso giorno il governo ha posto la questione di fiducia: i deputati votano il testo così com'è, senza poterlo cambiare, e se la fiducia non passa il governo cade. Il voto sulla fiducia è previsto lunedì 21 dicembre in serata, quello finale martedì 22. Poi il testo passa al Senato, che deve approvarlo entro il 31 dicembre. Altrimenti scatta l'esercizio provvisorio, in cui lo Stato può spendere solo poco alla volta."
      ]
     },
     {
-     "h": "Valore e volume non sono la stessa cosa",
+     "h": "Tasse sul lavoro e sulla casa",
      "p": [
-      "L'Istat misura il fatturato in due modi. In valore conta gli euro incassati. In volume toglie l'effetto dei prezzi e guarda quanta merce è stata venduta davvero.",
-      "Rispetto a ottobre 2025 l'industria ha incassato il 6,7% in più, ma in volume ha venduto l'1,3% in meno. Quando il valore sale e il volume scende, vuol dire che l'aumento viene dai prezzi più alti, non da più merce venduta. Lo stesso succede nei servizi: più 1,4% in valore, meno 2,4% in volume."
+      "L'**Irpef** è l'imposta sui redditi delle persone. Per il solo 2027 l'aliquota del 33%, cioè la percentuale che si paga su quella parte di reddito, si allarga ai redditi fino a 55.000 euro. Prima valeva fino a 50.000 euro, oltre si pagava il 43%. Il risparmio massimo è di 500 € l'anno.",
+      "Per i dipendenti privati che nel 2026 hanno guadagnato fino a 33.000 euro, gli aumenti di stipendio pagati nel 2027 grazie ai rinnovi dei contratti di lavoro saranno tassati solo al 5%.",
+      "Per chi affitta una casa a canone concordato, cioè a un prezzo fissato da accordi locali, l'imposta sui contratti firmati nel 2027 scende dal 10% al 5%, e all'1% se l'inquilino ha meno di 36 anni."
      ]
     },
     {
-     "h": "Il peso dell'energia",
+     "h": "Pensioni e auto",
      "p": [
-      "Tra i settori dell'industria, l'energia è quello che si muove di più: rispetto a ottobre 2025 il suo fatturato è salito del 68,9%, e del 6,8% solo rispetto a settembre. I beni di consumo, cioè le cose che compriamo tutti i giorni, sono invece scesi dello 0,5% sull'anno.",
-      "Nel mese la spinta è arrivata dalle vendite in Italia, salite dell'1,6%. Le vendite all'estero sono scese dell'1,5%."
+      "Nel 2027 arriva, in via sperimentale, Quota 64: si potrà andare in pensione a 64 anni con 39 anni di **contributi** per gli uomini e 38 per le donne, se i requisiti sono raggiunti entro il 31 dicembre 2026. La domanda va presentata all'Inps entro il 30 aprile 2027 e la pensione parte da maggio. Secondo le stime, riguarda circa 40.000 persone.",
+      "Dal 2027 il bollo auto non si paga più, in modo stabile, per una sola auto per persona con potenza fino a 80 kW. Alle Regioni, che incassano il bollo, lo Stato darà circa 2,3 miliardi di euro nel 2027 per compensare."
+     ]
+    }
+   ],
+   "perche": "La legge di bilancio cambia quante tasse si pagano sullo stipendio, sulla casa e sull'auto, e quando si può andare in pensione. Le nuove regole valgono dal 1° gennaio 2027 per chi rientra nei requisiti.",
+   "fonti": [
+    {
+     "nome": "Sky TG24",
+     "titolo": "La manovra in aula alla Camera, calendario e misure (20 dicembre)",
+     "url": "https://tg24.sky.it/politica/2026/12/20/manovra-2027-camera-deputati-ultime-notizie"
+    },
+    {
+     "nome": "Adnkronos (su Sud e Futuri)",
+     "titolo": "La fiducia sulla manovra e le principali misure (20 dicembre)",
+     "url": "https://www.sudefuturi.it/2026/12/20/manovra-il-governo-pone-la-fiducia-martedi-il-voto-tutte-le-principali-misure-dal-condono-alle-pensioni/"
+    },
+    {
+     "nome": "Tgcom24",
+     "titolo": "La discussione alla Camera e il calendario dei voti (20 dicembre)",
+     "url": "https://www.tgcom24.mediaset.it/politica/manovra-bilancio-2027-discussione-generale-camera-emendamento_120364595-202602k.shtml"
+    },
+    {
+     "nome": "PMI.it",
+     "titolo": "Le misure della manovra 2027 dopo la commissione (19 dicembre)",
+     "url": "https://www.pmi.it/economia/mercati/498637/manovra-2027.html"
+    },
+    {
+     "nome": "ItaliaOggi",
+     "titolo": "Il testo della legge di bilancio punto per punto",
+     "url": "https://www.italiaoggi.it/economia-e-politica/legge-di-bilancio-2027-il-testo-punto-per-punto-irpef-bollo-auto-pensioni-e-forfettari-jsgt9n7s"
+    },
+    {
+     "nome": "Domani",
+     "titolo": "Il taglio dell'Irpef fino a 55.000 euro",
+     "url": "https://www.editorialedomani.it/politica/italia/manovra-taglio-irpef-55mila-flat-tax-novita-fisco-auqs1avs"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-21-bankitalia-previsioni",
+   "cat": "Prezzi",
+   "nastro": "Bankitalia: inflazione 3,4%, Pil +0,9%",
+   "titolo": "Bankitalia: inflazione al 3,4% nel 2026, l'economia cresce dello 0,9%",
+   "evid": "inflazione al 3,4%",
+   "sommario": "Venerdì 18 dicembre la Banca d'Italia ha pubblicato le sue previsioni sull'economia italiana. La crescita resta quella stimata a ottobre, ma i prezzi salgono più del previsto.",
+   "numero": "3,4%",
+   "nota": "2027: 2,8%",
+   "didascalia": "L'inflazione media in Italia prevista per il 2026 dalla Banca d'Italia nelle proiezioni diffuse venerdì 18 dicembre 2026",
+   "breve": [
+    "Secondo la Banca d'Italia il **Pil** italiano crescerà dello 0,9% nel 2026 e dello 0,7% nel 2027, come previsto a ottobre.",
+    "L'inflazione è stimata al 3,4% nel 2026 e al 2,8% nel 2027, più di quanto previsto a ottobre. Poi dovrebbe scendere sotto il 2%.",
+    "I consumi delle famiglie rallentano nel 2027. L'incertezza, secondo la banca, è elevata."
+   ],
+   "corpo": [
+    {
+     "h": "Le previsioni",
+     "p": [
+      "Venerdì 18 dicembre la Banca d'Italia, la **banca centrale** del Paese, ha diffuso le sue proiezioni sull'economia italiana fino al 2029. Le prepara insieme alle altre banche centrali dell'area euro.",
+      "Il **Pil**, il prodotto interno lordo, è il valore di tutto quello che un Paese produce in un anno. Secondo la Banca d'Italia crescerà dello 0,9% nel 2026 e dello 0,7% nel 2027. Sono gli stessi numeri delle previsioni di ottobre."
+     ]
+    },
+    {
+     "h": "I prezzi salgono più del previsto",
+     "p": [
+      "L'**inflazione** è l'aumento dei prezzi: con la stessa cifra si comprano meno cose. La Banca d'Italia la stima al 3,4% in media nel 2026 e al 2,8% nel 2027. A ottobre prevedeva il 3,2% e il 2,4%.",
+      "Secondo la banca, i prezzi dovrebbero poi rallentare: 1,7% nel 2028 e 1,8% nel 2029, vicino all'obiettivo del 2% della Banca centrale europea."
+     ]
+    },
+    {
+     "h": "Famiglie e rischi",
+     "p": [
+      "I consumi delle famiglie, cioè quello che spendono per vivere, secondo le previsioni crescono dell'1,0% nel 2026 ma solo dello 0,3% nel 2027. A frenarli, spiega la Banca d'Italia, sono i prezzi alti dell'energia e il **tasso** di interesse più alto, che rende più cari mutui e prestiti. Giovedì 17 dicembre la Banca centrale europea ha alzato i suoi tassi.",
+      "La banca parla di un'incertezza elevata. Pesano soprattutto due cose: la guerra in Medio Oriente, che potrebbe ridurre le forniture di energia, e un possibile calo dei mercati legato alle società dell'intelligenza artificiale."
      ]
     },
     {
      "h": "Che cosa guardare",
      "p": [
-      "Il fatturato è uno dei dati che aiutano a capire come va l'economia. Un mese solo dice poco: per questo l'Istat guarda anche ai tre mesi da agosto a ottobre. In questo periodo, rispetto ai tre mesi prima, l'industria ha incassato il 2,1% in più ma ha venduto l'1,1% in meno di merce."
+      "Le previsioni non sono certezze: vengono aggiornate più volte l'anno con i nuovi dati. Le prossime indicazioni sui prezzi arriveranno con i dati Istat sull'inflazione di dicembre, all'inizio di gennaio."
      ]
     }
    ],
-   "perche": "Il fatturato delle imprese racconta se l'economia produce e vende di più o di meno, e quindi influisce su lavoro e stipendi. Quando sale solo in valore e non in volume, a crescere sono soprattutto i prezzi.",
+   "perche": "Un'inflazione più alta del previsto vuol dire che gli stipendi comprano meno cose. Le previsioni della Banca d'Italia aiutano a capire se nei prossimi mesi i prezzi continueranno a correre o rallenteranno.",
    "fonti": [
     {
      "nome": "ANSA",
-     "titolo": "I dati Istat sul fatturato di ottobre, con l'energia (18 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/18/istat-fatturato-industria-ottobre-67-in-valore-energia-689-annuo_e9cba5ce-bebc-4329-a4f6-213ef985e525.html"
+     "titolo": "Le previsioni della Banca d'Italia su crescita e inflazione (18 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/18/bankitalia-conferma-la-crescita-ma-cresce-linflazione-incertezza-elevata_24b90e06-6715-4793-8baa-48169785bf18.html"
     },
     {
      "nome": "Teleborsa",
-     "titolo": "Fatturato di industria e servizi a ottobre, tutti i numeri (18 dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/18/istat-a-ottobre-fatturato-dell-industria-0-5percent-sul-mese-35.html"
+     "titolo": "Pil, inflazione e disoccupazione nelle stime di Bankitalia (18 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/18/banca-d-italia-conferma-pil-per-quest-anno-e-il-2027-al-0-9percent-e-0-7percent-161.html"
     },
     {
      "nome": "Format Research",
-     "titolo": "Il comunicato Istat sul fatturato di ottobre 2026 (18 dicembre)",
-     "url": "https://formatresearch.com/2026/12/18/fatturato-dellindustria-e-dei-servizi-ottobre-2026-istat/"
+     "titolo": "Il testo delle proiezioni della Banca d'Italia (18 dicembre)",
+     "url": "https://formatresearch.com/2026/12/18/proiezioni-macroeconomiche-per-litalia-dicembre-2026-banca-ditalia/"
     }
    ]
   },
   {
-   "id": "2026-12-19-borsa-milano",
-   "cat": "Borsa",
-   "nastro": "Milano +1,08%, il Giappone alza i tassi",
-   "titolo": "Borsa, Milano sale dell'1,08%. Il Giappone alza i tassi all'1,5%",
-   "evid": "sale dell'1,08%",
-   "sommario": "Venerdì 18 dicembre la Borsa di Milano ha chiuso in rialzo dell'1,08%, insieme alle altre Borse europee. In mattinata la banca centrale del Giappone aveva alzato i tassi all'1,5%.",
-   "numero": "+1,08%",
-   "nota": "a 49.773 punti",
-   "didascalia": "La variazione del Ftse Mib, l'indice delle principali società quotate a Milano, nella seduta di venerdì 18 dicembre 2026",
+   "id": "2026-12-21-wall-street-settimana",
+   "cat": "Stati Uniti",
+   "nastro": "Wall Street, Nasdaq +5,5% in una settimana",
+   "titolo": "Wall Street, il Nasdaq chiude la settimana con un +5,5%",
+   "evid": "chiude la settimana",
+   "sommario": "Venerdì 18 dicembre la Borsa di New York è salita per il terzo giorno di fila. Nella settimana il Nasdaq, l'indice dei titoli tecnologici, ha guadagnato il 5,5%.",
+   "numero": "+5,5%",
+   "nota": "S&P 500 +3,3%",
+   "didascalia": "La variazione del Nasdaq nella settimana dal 14 al 18 dicembre 2026",
    "breve": [
-    "Venerdì 18 dicembre il Ftse Mib è salito dell'1,08%, a 49.773 punti. Bene anche Francoforte, Parigi e Madrid.",
-    "La Banca del Giappone ha alzato il tasso di riferimento all'1,5%, il livello più alto dal 1995.",
-    "Lo spread tra titoli di Stato italiani e tedeschi è rimasto intorno ai 100 punti base."
+    "Venerdì 18 dicembre l'S&P 500 è salito dell'1,5%, il Nasdaq dell'1,9% e il Dow Jones dell'1,2%.",
+    "Nella settimana il Nasdaq ha guadagnato il 5,5%, l'S&P 500 il 3,3% e il Dow Jones l'1,2%.",
+    "Micron, che produce memorie per computer, ha perso circa il 6% dopo le sue indicazioni sui mesi successivi."
    ],
    "corpo": [
     {
-     "h": "Come è andata la seduta",
+     "h": "Come è andata venerdì",
      "p": [
-      "Venerdì 18 dicembre, ultima seduta della settimana, il Ftse Mib ha chiuso in rialzo dell'1,08%, a 49.773 punti. Il Ftse Mib è l'**indice** che riassume l'andamento delle **azioni** delle maggiori società quotate alla Borsa di Milano.",
-      "Anche le altre Borse europee sono salite: Francoforte di circa l'1,1%, Parigi di circa l'1%, Madrid di circa lo 0,9%."
+      "**Wall Street** è il nome con cui si indica la Borsa di New York. Venerdì 18 dicembre i suoi tre indici principali sono saliti per il terzo giorno di fila. Ogni **indice** riassume l'andamento di un gruppo di **azioni**.",
+      "L'S&P 500, che raccoglie 500 grandi società americane, ha chiuso in rialzo dell'1,5%, a 7.301 punti. Il Nasdaq, dove pesano molto le società tecnologiche, è salito dell'1,9%, a 24.888 punti. Il Dow Jones, che segue 30 grandi aziende, ha guadagnato l'1,2%, a circa 49.575 punti."
+     ]
+    },
+    {
+     "h": "Una settimana in forte rialzo",
+     "p": [
+      "Nella settimana dal 14 al 18 dicembre il Nasdaq è salito del 5,5%, l'S&P 500 del 3,3% e il Dow Jones dell'1,2%. La spinta più forte è arrivata dai titoli tecnologici.",
+      "Venerdì 18 dicembre era anche il giorno della scadenza trimestrale di molti contratti finanziari, come le **opzioni**, che per gli operatori è stata una delle più grandi di sempre. In questi giorni gli scambi di solito aumentano."
      ]
     },
     {
      "h": "Chi è salito e chi è sceso",
      "p": [
-      "A Milano il titolo migliore è stato Fincantieri, che costruisce navi: più 4,16%, dopo notizie su nuovi lavori per la marina militare degli Stati Uniti. È salita anche Tim, dopo un finanziamento da 500 milioni di euro della Banca europea per gli investimenti. Stellantis, che durante la giornata era scesa molto, ha chiuso in rialzo di circa il 2,4%.",
-      "Il titolo peggiore è stato A2a, società dell'energia, in calo del 4,71%. Il calo è arrivato dopo una proposta di modifica del governo alla legge di bilancio che riguarda l'elettricità prodotta dalle centrali idroelettriche, quelle che sfruttano l'acqua."
+      "Micron, che produce memorie per computer, ha perso circa il 6%, dopo le sue indicazioni sui mesi successivi, che non hanno convinto gli investitori. In calo anche Nike, dopo i conti del trimestre.",
+      "Sono salite invece le compagnie di crociera, dopo i conti di Carnival."
      ]
     },
     {
-     "h": "Il Giappone alza i tassi",
+     "h": "Perché conta anche qui",
      "p": [
-      "Venerdì 18 dicembre la Banca del Giappone, la **banca centrale** del Paese, ha alzato il suo **tasso** di riferimento di un quarto di punto, all'1,5%. È il livello più alto dal 1995 ed è il terzo rialzo del 2026. La banca ha fatto capire che nel 2027 potrebbero arrivarne altri.",
-      "Il giorno prima, giovedì 17 dicembre, la Banca centrale europea aveva alzato il suo tasso sui depositi al 2,75%. Quando le banche centrali alzano i tassi, prendere soldi in prestito costa di più."
-     ]
-    },
-    {
-     "h": "Spread ed euro",
-     "p": [
-      "Lo **spread** misura quanto rendono in più i titoli di Stato italiani a dieci anni rispetto a quelli tedeschi: più è alto, più l'Italia paga per farsi prestare soldi. Venerdì 18 dicembre è rimasto intorno ai 100 punti base, cioè circa un punto percentuale.",
-      "L'euro è sceso leggermente rispetto al dollaro, intorno a 1,07 dollari."
+      "Le Borse di tutto il mondo guardano a New York, la più grande. Molti fondi comuni venduti in Italia contengono azioni americane, quindi anche il loro valore si muove con Wall Street. Per chi ragiona in euro conta anche il cambio tra euro e dollaro."
      ]
     }
    ],
-   "perche": "Le decisioni delle banche centrali, anche lontane come quella del Giappone, cambiano il costo dei prestiti e muovono i mercati. Lo spread conta perché da lui dipende quanto lo Stato italiano spende in interessi sul suo debito.",
+   "perche": "Wall Street è il mercato più grande del mondo e spesso trascina le altre Borse. Molti risparmi investiti in fondi contengono azioni americane, il cui valore sale e scende con questi indici.",
    "fonti": [
     {
-     "nome": "Milano Finanza",
-     "titolo": "Il commento di chiusura della Borsa (18 dicembre)",
-     "url": "https://www.milanofinanza.it/news/borsa-commento-di-chiusura-202612181828027353"
+     "nome": "Yahoo Finance (AP)",
+     "titolo": "Come hanno chiuso gli indici americani (18 dicembre)",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212032624.html"
     },
     {
-     "nome": "ANSA",
-     "titolo": "Milano sale con l'Europa, i titoli della seduta (18 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/18/borsa-milano-sale-con-leuropa-bene-fincantieri-e-tim_98bb6bcf-1ead-46c1-a796-115408e3efe7.html"
+     "nome": "TheStreet",
+     "titolo": "La seduta di Wall Street e la settimana (18 dicembre)",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-18"
     },
     {
-     "nome": "Borse.it",
-     "titolo": "La chiusura delle Borse europee tra Bce e Banca del Giappone (18 dicembre)",
-     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-positiva-per-le-borse-ue-tra-bce-e-boj-a-milano-corre-fincantieri-e-affonda-a2a"
-    },
-    {
-     "nome": "Il Sole 24 Ore (Radiocor)",
-     "titolo": "La Banca del Giappone porta i tassi all'1,5% (18 dicembre)",
-     "url": "https://en.ilsole24ore.com/radiocor/nRC_18.12.2026_08.00_7610076"
-    },
-    {
-     "nome": "Borse.it",
-     "titolo": "La decisione della Banca del Giappone e il voto (18 dicembre)",
-     "url": "https://www.borse.it/news/bank-of-japan-alza-i-tassi-all15-e-apre-a-nuovi-aumenti"
-    },
-    {
-     "nome": "Borsa Italiana",
-     "titolo": "Lo spread tra Btp e Bund in chiusura (18 dicembre)",
-     "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/finanza/spread-btpbund-chiude-a-10152-punti-161_2026-12-18_TLB-1LINER.html?lang=it"
-    },
-    {
-     "nome": "Economia Notizie",
-     "titolo": "Il Ftse Mib in chiusura (18 dicembre)",
-     "url": "https://www.economianotizie.com/2026/12/borsa-milano-chiude-in-rialzo-ftse-mib.html"
+     "nome": "El Tiempo Latino",
+     "titolo": "La chiusura di venerdì, Micron e la scadenza dei contratti (18 dicembre)",
+     "url": "https://eltiempolatino.com/2026/12/18/mercados/dow-jones-gana-600-puntos-y-s-p-500-1-5-y-nasdaq-1-9-cierran-una-semana-de-rebote-pese-al-tropiezo-de-micron/"
     }
    ]
   }
