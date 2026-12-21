@@ -6,7 +6,7 @@ function Stages79({nav,r,compact=false}){
 function Fine91({nav,l}){
  const r=percorsoDi91(l),p=piano91(r),a=p.lista.find(e=>e.l===l),e=a&&dopo91(r,a);
  return html`<div class="fine91">
-    ${e?html`<button type="button" class="vai91" onClick=${()=>apriPasso91(nav,r,e,true)}>
+    ${a&&capFatto(a.x)?html`<button type="button" class="vai91" onClick=${()=>apriFesta95(nav,a.x,true)}>Guarda il tuo edificio ${Ico(ChevronRight,20)}</button>`:e?html`<button type="button" class="vai91" onClick=${()=>apriPasso91(nav,r,e,true)}>
        <span><small>Continua · ${e.tipo}</small><strong>${e.titolo}</strong></span>${Ico(ChevronRight,20)}
      </button>`:html`<strong>Hai completato il programma.</strong>`}
     <button type="button" class="o-link" onClick=${nav.back}>Torna indietro</button>
@@ -53,7 +53,8 @@ function Sessione91({s,r,e,nav,prova}){
    s2set(v=>({cammino91:{...v.cammino91,fatte:{...v.cammino91?.fatte,[e.id]:risultato}}}));
  },[risultato,e.id]);
  const dopo=pronto&&dopo91(r,e);
- const continua=()=>apriPasso91(nav,r,dopo,true);
+ const completato=pronto&&capFatto(e.x);
+ const continua=()=>completato?apriFesta95(nav,e.x,true):apriPasso91(nav,r,dopo,true);
  const figlio={...nav,impara91:true,continua91:continua,
    go:(k,a)=>k==='prova86'?mostra([k,a]):nav.go(k,a),
    replace:(k,a)=>['testRun','testFine','prova86'].includes(k)?mostra([k,a]):nav.go(k,a),
@@ -64,7 +65,7 @@ function Sessione91({s,r,e,nav,prova}){
   <div class="schermo91" key=${nome}>${SCREENS[nome]({...params,nav:figlio})}</div>
   ${barra&&html`<div class="uscita91">
     <button type="button" class="vai91" onClick=${continua}>
-      <span><small>${risultato===2?'Da rivedere':'Attività svolta'}${dopo?' · Continua':''}</small><strong>${dopo?dopo.titolo:'Torna a Impara'}</strong></span>${Ico(ChevronRight,20)}
+      <span><small>${risultato===2?'Da rivedere':'Attività svolta'}${dopo?' · Continua':''}</small><strong>${completato?'Guarda il tuo edificio':dopo?dopo.titolo:'Torna a Impara'}</strong></span>${Ico(ChevronRight,20)}
     </button>
   </div>`}
  </div>`;

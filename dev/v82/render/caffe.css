@@ -1,0 +1,94 @@
+/* La stima viene prima del menu. Il cassetto e le tazzine servono anche alla sfida. */
+.cassetto95,.tazza95,.cento95{display:block;width:100%;height:auto}
+.caffe95{--verde95:#85e9bf;--margine95:clamp(15px,5.2vw,24px);color:var(--ink82)}
+.provaCaffe95{background:#96e9cb;min-height:100%;display:flex;flex-direction:column}
+.provaCaffe95 header{padding:var(--otop) var(--margine95) 5px}
+.provaCaffe95 .between82,.fumetto95,.esitoCaffe95 footer>div,.numeriCaffe95,.numeriCaffe95>span,.prezzi95,.disegnoCaffe95,.cursoreCaffe95>div{display:flex;align-items:center;justify-content:space-between}
+.provaCaffe95 .between82{margin-bottom:4px}
+.fumetto95{justify-content:flex-start;gap:4px}
+.fumetto95 img{flex:none;margin-left:-7px}
+.fumetto95 span{display:block;position:relative;font-size:15px;line-height:1.23;font-weight:760;letter-spacing:-.02em;background:white;color:var(--ink82);border:2px solid #191b21;border-radius:16px 16px 16px 3px;padding:9px 13px}
+.provaCaffe95 h1{font-size:clamp(26px,8vw,36px);line-height:1.025;font-weight:800;letter-spacing:-.047em;margin:4px 0 12px}
+.disegnoCaffe95{align-items:flex-end;gap:10px;max-width:380px;margin:0 auto}
+.disegnoCaffe95 .cassetto95{width:50%}
+.prezzi95{flex:1;align-items:flex-end;gap:1px}
+.prezzi95>div{width:41%;display:grid;justify-items:center;gap:7px}
+.prezzi95 small{white-space:nowrap;font-size:clamp(11px,3.35vw,14px);font-weight:780}
+.prezzi95 .tazza95{width:100%;max-width:68px}
+.prezzi95 b{display:grid;place-items:center;min-width:82%;font-size:17px;font-weight:800;height:30px;border-radius:10px;border:2px solid #181b22;background:white}
+.prezzi95>div:last-child b{background:#ffde4f}
+.prezzi95>svg{width:15%;margin-bottom:7px}
+.provaCaffe95 section{background:white;border-radius:30px 30px 0 0;padding:19px var(--margine95) max(10px,env(safe-area-inset-bottom));flex:1}
+.provaCaffe95 section>p,.spiegaCaffe95 p{font-size:16px;line-height:1.37;font-weight:580;letter-spacing:-.01em}
+.provaCaffe95 b{font-weight:800}
+.schedaCaffe95{background:#fff;border:1px solid #e1e6ee;border-radius:22px;box-shadow:0 3px 14px #1f324014;padding:12px 14px;margin:13px 0}
+.provaCaffe95 .schedaCaffe95{text-align:center}
+.schedaCaffe95 label,.cursoreCaffe95>div{display:block;font-size:13px;font-weight:660;color:#454f60}
+.schedaCaffe95 output{display:block;font-size:clamp(31px,9vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:2px 0 7px}
+.cursoreCaffe95{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:5px 8px;align-items:center}
+.cursoreCaffe95>div{display:flex;grid-column:2}
+.o-app .cursoreCaffe95 button{display:grid;place-items:center;height:44px;border-radius:50%;border:2px solid #191b21;font-size:26px;font-weight:650;line-height:1}
+.cursoreCaffe95 button:disabled{opacity:.42}
+.cursoreCaffe95 input{display:block;appearance:none;-webkit-appearance:none;margin:0;padding:0;width:100%;min-width:0;height:44px;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.cursoreCaffe95 input::-webkit-slider-runnable-track{height:13px;border:2px solid #191b21;border-radius:12px;background:linear-gradient(to right,#8ec5ff var(--stima95),white var(--stima95))}
+.cursoreCaffe95 input::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-13px;background:#fff;border:2px solid #191b21;border-radius:50%;width:35px;height:35px;box-shadow:2px 3px #191b21}
+.cursoreCaffe95 input::-moz-range-track{height:9px;border:2px solid #191b21;border-radius:12px;background:linear-gradient(to right,#8ec5ff var(--stima95),white var(--stima95))}
+.cursoreCaffe95 input::-moz-range-thumb{background:#fff;border:2px solid #191b21;border-radius:50%;width:31px;height:31px;box-shadow:2px 3px #191b21}
+.o-app .caffe95 .confermaCaffe95{display:block;width:100%;text-align:center;min-height:54px;padding:9px 16px;font-weight:800;font-size:17px;border-radius:15px;background:var(--verde95)}
+.o-app .caffe95 .confermaCaffe95:active{filter:brightness(.95)}
+.caffe95 .restore81{display:block;cursor:pointer;width:max-content;max-width:100%;margin:4px auto 0;position:relative}
+.caffe95 .restore81:focus-within{outline:2px solid;border-radius:8px}
+.caffe95 [role=alert]{color:#a52118}
+.spiegaCaffe95{padding:var(--otop) var(--margine95) 16px}
+.numeriCaffe95{gap:9px}
+.numeriCaffe95>span{flex:1;gap:4px;line-height:1.1;font-size:clamp(12px,3.7vw,16px);font-weight:750;letter-spacing:-.02em;border:2px solid #191b21;border-radius:17px;padding:10px clamp(8px,2.7vw,14px)}
+.numeriCaffe95>span+span{background:var(--verde95)}
+.numeriCaffe95 b{font-size:clamp(24px,7vw,32px);font-weight:800;letter-spacing:-.04em}
+.cento95{max-width:min(100%,36vh,340px);margin:auto}
+.spiegaCaffe95 h1{font-size:clamp(21px,5.6vw,25px);letter-spacing:-.03em;line-height:1.14;font-weight:800;margin:16px 0 8px}
+.spiegaCaffe95 p+p{margin-top:5px}
+.spiegaCaffe95 mark{background:#dceafe;border-radius:5px;color:inherit;padding:0 3px;font-weight:800}
+.esitoCaffe95 footer{border:2px solid #191b21;border-bottom:0;border-radius:26px 26px 0 0;background:var(--verde95);padding:14px var(--margine95) max(18px,env(safe-area-inset-bottom))}
+.esitoCaffe95 footer>div{gap:8px;margin-bottom:12px}
+.esitoCaffe95 footer h2{font-size:clamp(21px,5.9vw,26px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+.esitoCaffe95 footer b{font-weight:800;padding:7px 12px;white-space:nowrap;font-size:14px;border-radius:20px;background:#ffdc45;transform:rotate(3deg)}
+.o-app .esitoCaffe95 footer .confermaCaffe95{background:white}
+@media (max-height:740px){
+ .fumetto95 img{max-width:66px}
+ .provaCaffe95 h1{margin-top:0;font-size:28px}
+ .disegnoCaffe95{max-width:288px}
+ .prezzi95>div{gap:4px}
+ .prezzi95 small{font-size:11px}
+ .provaCaffe95 section,.esitoCaffe95 footer{padding-top:12px}
+ .schedaCaffe95{padding:9px 11px;margin:9px 0}
+ .provaCaffe95 section>p,.spiegaCaffe95 p{font-size:15px}
+ .schedaCaffe95 output{font-size:30px;margin-bottom:4px}
+ .esitoCaffe95 footer>div{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .pieno95{animation:compareCaffe95 .26s ease-out backwards;transform-box:fill-box;transform-origin:center}
+ .vapore95{animation:salitaCaffe95 2.8s ease-in-out infinite alternate}
+}
+@keyframes compareCaffe95{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes salitaCaffe95{from{transform:translateY(3px);opacity:.5}to{transform:translateY(-2px);opacity:.85}}
+@media(max-height:640px){
+ .provaCaffe95 .between82{margin-bottom:0}
+ .fumetto95 img{max-width:52px}
+ .fumetto95 span{font-size:14px;padding:7px 10px}
+ .provaCaffe95 h1{font-size:25px;margin-bottom:6px}
+ .disegnoCaffe95{max-width:237px}
+ .prezzi95>div{gap:2px}
+ .prezzi95 b{height:25px;font-size:15px}
+ .provaCaffe95 section{padding-block:10px max(5px,env(safe-area-inset-bottom))}
+ .schedaCaffe95{padding-block:6px;margin-block:7px}
+ .schedaCaffe95 output{font-size:27px;margin:0}
+ .cursoreCaffe95{row-gap:0}
+ .o-app .caffe95 .confermaCaffe95{min-height:46px}
+ .caffe95 .restore81{margin-top:0}
+ .numeriCaffe95>span{padding-block:7px}
+ .cento95{max-width:28vh}
+ .spiegaCaffe95{padding-bottom:8px}
+ .spiegaCaffe95 h1{margin-top:8px}
+ .esitoCaffe95 footer{padding-block:9px max(10px,env(safe-area-inset-bottom))}
+ .esitoCaffe95 footer>div{margin-bottom:6px}
+}

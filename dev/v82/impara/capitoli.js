@@ -78,6 +78,7 @@ function PercorsoScreen({nav,course,unit}){
      <${Partenza93} nav=${nav} key=${uid} codice=${x.n===1?corso.code:corso.code+'-'+x.n}/>
      ${u.pre?.length>0&&html`<details class="pre92" key=${uid}><summary>Prerequisiti</summary><${PreCard} nav=${nav} pre=${u.pre}/></details>`}
      <${Capitolo91} u=${u} nav=${nav} curRef=${curRef} stato=${stato} r=${r} p=${p}/>
+     <${Extra95} nav=${nav} x=${x}/>
     <//>
     ${pick&&html`<${BSheet} onClose=${()=>setPick(false)} label="Capitoli del corso">
      <h2 class="o-big">${corso.title}</h2>

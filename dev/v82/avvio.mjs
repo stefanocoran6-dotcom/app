@@ -4,7 +4,7 @@ function preparaAvvio82(boot,localStorage,sessionStorage,lang){
  const params=new URLSearchParams(location.search);
  const replay=params.get('sigla');
  let mode='reading';
- if(params.has('code') || params.has('error') || /^#(?:sfida|gara)=/.test(location.hash))mode='skip';
+ if(params.has('code') || params.has('error') || /^#(?:sfida|gara|stima95)=/.test(location.hash))mode='skip';
  try{
    if(['finlearn_gara_invito','finlearn_sfida_invito','fl_resume'].some(k=>sessionStorage.getItem(k)))mode='skip';
  }catch{}

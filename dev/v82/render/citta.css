@@ -1,0 +1,146 @@
+/* La miniatura della città, lezione ed elenco condividono la moneta e i dati. */
+.o-app .scelte94.cantiere95{display:flex;flex-direction:column;gap:14px;padding-top:1px}
+.o-app .guida91.inizioCitta95{margin-bottom:14px;padding-bottom:15px}
+.o-app .box82 .inizioCitta95 .land82{min-height:clamp(128px,20vh,170px)}
+.o-app .box82 .inizioCitta95 .land82>img{max-height:100%}
+.oggi95{background:#edf3fb;padding:8px 10px 8px 17px;border-radius:20px;display:grid;align-items:center;grid-template-columns:1fr repeat(3,min(15vw,62px));color:#141d30;gap:0;line-height:1.13}
+.oggi95 strong,.cantiere95 .oggi95 strong{display:block;font-size:19px;letter-spacing:-.03em}
+.cantiere95 .oggi95 small{font-size:13px;font-weight:650;margin-top:3px}
+.o-app .oggi95 button{display:flex;align-items:center;position:relative;flex-direction:column;gap:4px;font-size:12px;font-weight:690;padding:0;min-height:47px}
+.oggi95 button span{width:33px;height:33px;border:1.8px solid #90a5bd;display:grid;place-items:center;background:white;border-radius:50%;z-index:1}
+.oggi95 button+button:before{content:'';position:absolute;top:16px;left:-50%;width:100%;border-top:2px dotted #97aabd}
+.oggi95 button.ok95+button:before{border-top:2px solid #46c39e}
+.oggi95 .ok95 span{border-color:#141d30;background:#89ebc3}
+.oggi95 .qui95 span{background:none;border:none}
+.oggi95 .qui95 .coin81{transform:scale(1.13)}
+.o-app .cantiere95 .mio94{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.nome95{display:flex;gap:6px;justify-content:space-between;align-items:center;padding:13px 15px}
+.nome95 strong,.nome95 .etichetta94{display:block}
+.nome95 strong{font-size:21px;line-height:1.1;margin-top:2px}
+.nome95>b{background:#ffefb0;border-radius:22px;font-size:13px;padding:7px 10px;flex-shrink:0;font-weight:800}
+.cantiere95 .punto94{background:#fff;margin:0;padding:7px 13px;border:0;line-height:1.15;font-size:15px;gap:8px}
+.cantiere95 .punto94 .coin81{width:33px!important;height:33px!important}
+.cantiere95 .punto94 small{font-size:12px;margin:0 0 2px}
+.cantiere95 .punto94:after{content:'›';font-size:24px;margin-left:auto}
+.cantiere95 .tutte94{padding:10px 14px}
+.cantiere95 .tutte94 strong{font-size:19px}
+.panorama95,.mondo95{background:linear-gradient(#b8ecff,#d6faf0 65%,#8de6be 65%,#62d1aa);position:relative;isolation:isolate;overflow:hidden}
+.panorama95{display:block;height:clamp(147px,21vh,196px);border-block:1.7px solid #141d30}
+.panorama95.sera95,.mondo95.sera95{background:linear-gradient(#252756,#926dc3 62%,#389281 63%,#158373)}
+.cielo95,.strada95{position:absolute;width:100%;height:auto;inset:0 auto auto 0;pointer-events:none;display:block}
+.panorama95 .cielo95{height:92%;width:100%;max-width:100%;z-index:-1}
+.scorri95{position:absolute;inset:0;display:block;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;scroll-snap-type:x proximity}
+.scorri95::-webkit-scrollbar,.cammino95::-webkit-scrollbar{display:none}
+.insieme95{display:flex;position:relative;min-width:100%;width:max-content;height:100%;padding-inline:7px;background:linear-gradient(transparent 62%,#8ce9c655 62%,#53cfaa 84%,#16826c 84% 85%,#ffedbd 85% 96%,#16826c 96% 97%,#62d5a5 97%);align-items:end}
+.sera95 .insieme95{background:linear-gradient(transparent 62%,#45797966 62%,#258776 84%,#155c56 84% 85%,#f8ddac 85% 96%,#155c56 96% 97%,#379981 97%)}
+.insieme95:after{content:'';position:absolute;width:100%;height:2px;bottom:9%;left:0;background:repeating-linear-gradient(90deg,transparent 0 9px,#e6a543 9px 13px)}
+.slot95{display:block;flex:1 0 auto;width:clamp(98px,29vw,122px);height:100%;position:relative;scroll-snap-align:center}
+.slot95 .sagoma95{display:block;position:absolute;inset:6% 6% 18%}
+.fondo95{position:absolute;bottom:10%;width:100%;height:28%}
+.capo95{position:absolute;width:66%;height:40%;bottom:4%;left:67%;z-index:2;filter:drop-shadow(0 2px 0 #0002)}
+.slot95:last-child .capo95{left:-16%}
+@media(max-height:805px) and (max-width:599px){
+ .o-app .scelte94.cantiere95{gap:11px}
+ .o-app .guida91.inizioCitta95{padding-bottom:12px;margin-bottom:10px}
+ .o-app .box82 .inizioCitta95 .land82{min-height:clamp(124px,17vh,136px)}
+ .panorama95{height:clamp(136px,18.5vh,149px)}
+ .nome95{padding-block:11px}
+ .cantiere95 .tutte94{padding-block:7px}
+}
+@media(max-width:365px){
+ .o-app .cantiere95 .tutte94 strong{font-size:18px}
+ .cantiere95 .oggi95{padding-inline:12px 6px}
+ .cantiere95 .oggi95 small{font-size:12px}
+ .cantiere95 .nome95 strong{font-size:18px}
+ .nome95>b{font-size:12px}
+ .o-app .box82 .inizioCitta95 .land82{min-height:122px}
+}
+@media(min-width:600px){
+ .oggi95{grid-template-columns:1fr repeat(3,78px)}
+ .o-app .guida91.inizioCitta95{padding:20px 24px}
+ .o-app .cantiere95 .tutte94{grid-template-columns:42px minmax(0,1fr) 21px}
+ .slot95{width:93px}
+ .panorama95{height:clamp(170px,25vh,226px)}
+ .panorama95 .cielo95{height:93%;top:0}
+}
+
+/* Il corso. Il pulsante di ritorno e il selettore rimangono fermi. */
+.o-app .corso95{display:flex;flex-direction:column;--sotto95:calc(89px + env(safe-area-inset-bottom))}
+.testata95{display:flex;align-items:center;gap:10px;flex:none;width:100%;max-width:780px;padding:calc(9px + var(--otop)) 14px 12px;margin-inline:auto;line-height:1.13}
+.testata95>div:first-of-type{flex:1;min-width:0}
+.o-app .testata95 small{display:block;font-size:12px;font-weight:750;margin-bottom:3px}
+.o-app .testata95 h1{font-weight:820;font-size:clamp(17px,5.1vw,22px);letter-spacing:-.035em;overflow-wrap:anywhere;line-height:1.09}
+.cambia95{background:#ffffff87;padding:4px;display:flex;border-radius:17px}
+.o-app .cambia95 button{padding:9px 12px;font-size:13px;font-weight:780;min-height:36px;border-radius:13px}
+.o-app .cambia95 [aria-pressed=true]{background:white;box-shadow:0 2px 6px #23315029}
+.elenco95,.mondo95{flex:1;display:flex;min-height:0;overflow:hidden;border-radius:28px 28px 0 0;border-top:1.8px solid #141d30}
+.elenco95{background:white}
+.elenco95 .o-scroll{width:100%}
+.mondo95{background:#76dabb}
+.cammino95{position:absolute;inset:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;background:#7fe1bc}
+.sera95 .cammino95{background:#296477}
+.pianta95{margin:auto;position:relative;width:min(100%,520px);background:linear-gradient(#bdefff,#e5fbef 150px,#7fe1bc 200px)}
+.sera95 .pianta95{background:linear-gradient(#202456,#7358ae 145px,#296477 206px)}
+.spazio95{height:calc(var(--sotto95) + 60px)}
+.o-app .edificio95{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:end;width:46%;aspect-ratio:1/1;outline-offset:3px;border-radius:8px;isolation:isolate}
+.sinistra95{left:1.5%}
+.destra95{right:1.5%}
+.casa95{position:absolute;inset:0 8% 13%;display:flex;filter:drop-shadow(0 2px 0 #132c3030)}
+.lotto .casa95{inset:0 15% 13%;opacity:.94}
+.targa95{display:flex;align-items:center;gap:5px;line-height:1.12;min-height:27px;padding:4px 10px;max-width:100%;font-size:clamp(11px,3.04vw,14px);border-radius:16px;font-weight:805;background:white;border:2px solid #141d30;position:relative}
+.targa95 span{overflow-wrap:anywhere}
+.targa95 b{display:grid;place-items:center;background:#77e3b8;border:1.5px solid #141d30;border-radius:50%;width:17px;height:17px;flex:none}
+.edificio95[aria-current] .targa95{background:#fff4bc;padding:3px 8px}
+.rally95{position:absolute;bottom:18%;height:53%;width:47%;pointer-events:none;animation:posa95 .55s ease-out both}
+.sinistra95 .rally95{left:90%}
+.destra95 .rally95{right:90%}
+@keyframes posa95{from{transform:translateY(-13px)}65%{transform:translateY(3px)}to{transform:none}}
+.targaGrande95{position:absolute;width:calc(100% - 24px);max-width:516px;left:50%;transform:translateX(-50%);bottom:var(--sotto95);border:2px solid #141d30;border-radius:19px;background:white;box-shadow:0 5px #141d30;overflow:hidden;z-index:2}
+.o-app .scegli95{width:100%;padding:10px 14px;font-size:14px;font-weight:800;color:#164e3c;background:#d4fae8;border-bottom:1px solid #141d3033}
+.o-app .costruisci95{display:grid;grid-template-columns:45px minmax(0,1fr) auto;align-items:center;text-align:left;gap:10px;width:100%;padding:12px 12px 14px}
+.costruisci95 small,.costruisci95 strong,.avanza95{display:block}
+.costruisci95 small{font-weight:640;font-size:12px;line-height:1.2;color:#43516b}
+.costruisci95 strong{margin:3px 0 6px;font-size:16px;line-height:1.13;letter-spacing:-.02em;overflow-wrap:anywhere;font-weight:820}
+.avanza95{background:#e2e8ef;border-radius:10px;width:100%;height:6px;overflow:hidden}
+.avanza95 i{display:block;height:100%;background:#32c395;border-radius:inherit}
+.costruisci95 b{font-weight:780;font-size:14px;border-radius:14px;color:#fff;padding:14px;background:#141d30}
+@media(max-width:364px){
+ .testata95{padding-inline:8px;gap:7px}
+ .o-app .cambia95 button{padding-inline:9px;font-size:12px}
+ .o-app .costruisci95{padding:10px 8px;gap:6px;grid-template-columns:35px minmax(0,1fr) auto}
+ .costruisci95 .coin81{width:35px!important;height:35px!important}
+ .costruisci95 b{font-size:13px;padding:13px 10px}
+ .costruisci95 strong{font-size:14px}
+}
+@media(min-width:600px){
+ .o-app .corso95{--sotto95:22px}
+ .mondo95,.elenco95{width:min(100%,780px);margin:auto}
+ .mondo95,.pianta95,.corso95:has(.mondo95) .testata95{max-width:570px;width:100%}
+ .o-app .testata95{padding-inline:22px}
+ .cambia95 button{min-width:82px}
+}
+
+.festa95{background:repeating-conic-gradient(from 6deg at 50% 40%,#ffdb4a 0deg 10deg,#ffe993 10deg 20deg);text-align:center}
+.foglio95{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100%;padding:calc(var(--otop) + 10px) 20px max(16px,env(safe-area-inset-bottom))}
+.premio95{position:relative;width:min(100%,390px);height:clamp(170px,38vh,350px);flex:none}
+.premio95 i{position:absolute;inset:auto 3% 2%;height:21%;border-radius:50%;background:#76e4b7;box-shadow:0 6px #188b71}
+.premio95 span{position:absolute;inset:1% 32% 7% 3%}
+.premio95 b{position:absolute;inset:auto -3% 3% 60%;height:56%}
+.premio95 em{position:absolute;width:9px;height:16px;border:1.75px solid #141d30;border-radius:4px}
+.foglio95 h1{font-size:clamp(28px,7vw,37px);letter-spacing:-.043em;font-weight:840;line-height:1.1;margin:16px 0 7px;text-wrap:balance}
+.foglio95>p{font-size:15px;font-weight:750;margin:0}
+.foglio95 section{background:white;border-radius:24px;border:2px solid #141d30;box-shadow:0 5px #141d30;padding:17px 19px;width:min(100%,440px);text-align:left;margin:18px 0 23px}
+.foglio95 h2{font-size:20px;font-weight:820}
+.foglio95 section div{display:flex;align-items:start;gap:12px;margin:9px 0 2px;font-size:15px;font-weight:710;line-height:1.26;overflow-wrap:anywhere}
+.foglio95 section svg{color:#16876b;flex:none}
+.o-app .torna95,.o-app .link95{font-size:15px;min-height:42px;width:min(100%,440px);font-weight:770;display:flex;justify-content:center;align-items:center}
+.o-app .torna95{font-size:18px;border-radius:14px;background:white;min-height:53px}
+.o-app .link95{gap:4px;padding-block:6px;line-height:1.25}
+@media(prefers-reduced-motion:no-preference){
+ .fuoco95 path{animation:scintilla95 2.8s infinite ease-out both}
+ .fuoco95:nth-child(even) path{animation-delay:-1.6s}
+ @keyframes scintilla95{0%,100%{opacity:.22;stroke-dasharray:1 9}35%,67%{opacity:1;stroke-dasharray:26 4}}
+ .premio95>span{transform-origin:50% 100%;animation:edifica95 .5s ease}
+ @keyframes edifica95{0%{transform:scale(.8);opacity:.2}70%{transform:scale(1.035)}100%{transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){.rally95{animation:none}}

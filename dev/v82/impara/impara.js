@@ -37,9 +37,11 @@ function Learn82({nav}){
  const s=useS2();useTick();
  const r=attiva79(),e=piano91(r,s).prossimo,x=e?.x||r.caps.at(-1),c=x.corso;
  const apri=()=>nav.go('corso79',{code:c.code});
+ const studia=e?()=>apriPasso91(nav,r,e):apri;
+ const q=quartiere95(c,corso94(c,s).p,s);
  const titolo=e?.titolo||(r.course?'Corso completato!':'Obiettivo raggiunto!');
  return html`<${Frame82} nav=${nav} tab="home">
-  <header class="learn82 guida91">
+  <header class="learn82 guida91 inizioCitta95">
    <div class="between82"><${Wordmark} size=${27}/><${StatPill} streak=${streakDays()} xp=${K.stats?.xp||0}/></div>
    <div class="land82">
     <div>
@@ -48,14 +50,17 @@ function Learn82({nav}){
     </div>
     <${Rally} pose=${e?'saluta':'festeggia'} alt="Rally"/>
    </div>
-   <${Cta82} action=${e?()=>apriPasso91(nav,r,e):apri}>${e?'Continua a studiare':'Rivedi il corso'}<//>
+   <${Cta82} action=${studia}>${e?'Continua a studiare':'Rivedi il corso'}<//>
   </header>
-  <div class="scelte94">
+  <div class="scelte94 cantiere95">
+   <${Oggi95} nav=${nav} s=${s} r=${r} studia=${studia}/>
    <button type="button" class="mio94" onClick=${apri}>
-    <span class="etichetta94">Il mio corso</span>
-    <strong>${c.title}</strong>
+    <span class="nome95">
+     <span><span class="etichetta94">Il mio corso</span><strong>${c.title}</strong></span>
+     <b>${plural(q.costruiti,'edificio','edifici')} su ${c.caps.length}</b>
+    </span>
+    <${Panorama95} q=${q}/>
     ${punto94(x)}
-    ${Ico(ChevronRight,21,2.7)}
    </button>
    <button type="button" class="tutte94" onClick=${()=>nav.go('catalogo')}>
     <span class="icona94">${Ico(Compass,24)}</span>
@@ -72,10 +77,10 @@ function Fuori91({nav,s,r,last}){
  if(a&&!r.caps.includes(a.x))return html`<${Row82} icon=${History} color="#eee8ff" title=${a.titolo} sub=${'Riprendi · '+titolo79(altra)} click=${()=>apriPasso91(nav,altra,a)}/>`;
  return last?html`<${Row82} icon=${History} color="#eee8ff" title=${last.title} sub="Ultima lezione" click=${()=>openLesson79(nav,last)}/>`:null;
 }
-function Corso79({nav,code}){
+function Corso79({nav,code,vista}){
  const s=useS2(),c=mappa().corsi[code],{p,mio}=corso94(c,s),attivo=attiva79();
  const finiti=c.caps.filter(capFatto).length;
- return html`<${Page79} nav=${nav} title=${c.title} tag=${c.mat.nome} color=${c.mat.color} pill=${mio?'Il mio corso':LIVELLI79[c.g]} tabs=${true}>
+ return html`<${VistaCorso95} nav=${nav} title=${c.title} c=${c} p=${p} mio=${mio} vista=${vista}>
    ${!mio&&html`<button type="button" class="o-link imposta94" onClick=${()=>fissa79(nav,rotta79(code))}>Imposta come mio corso</button>`}
    <div class="between79"><h2>Capitoli</h2><small>${finiti} di ${c.caps.length} completati</small></div>
    <${Meter79} done=${finiti} total=${c.caps.length}/>

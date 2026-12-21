@@ -234,4 +234,68 @@ function verifica(){
   percorso(r,undefined);
  }
  console.log('OK · Home e corso allineati per 19 obiettivi, 35 corsi e Imparare tutto. Verificati 17 materie, 55 segnalibri, tre cambi di corso e quattro percorsi conclusi.');
+
+ // La mappa deve ricostruire gli edifici anche dai salvataggi precedenti.
+ let capitoli=0;
+ for(const r of rotte.filter(r=>r.course)){
+  azzera(r);
+  const c=r.caps[0].corso,v=sequenza91(r),tot=c.caps.length;
+  assert.ok(tot<=edifici95.length,c.code);
+  capitoli+=tot;
+  for(const x of c.caps)assert.equal(temi95(x).length,3,c.code+'-'+x.n);
+  for(const n of [0,Math.floor(tot/2),tot]){
+   const finiti=v.filter(e=>e.x.n<=n);
+   const attuale=v.filter(e=>e.x.n===n+1);
+   const iniziato=n>0&&attuale.length>1;
+   completa(iniziato?[...finiti,attuale[0]]:finiti);
+   const s=s2get(),q=quartiere95(c,corso94(c,s).p,s);
+   assert.equal(q.righe.length,tot,c.code);
+   assert.equal(q.costruiti,n,c.code);
+   assert.equal(q.notte,n===tot);
+   assert.equal(q.attuale.x,c.caps[Math.min(n,tot-1)]);
+   if(iniziato)assert.equal(q.attuale.fatte,1);
+   assert.ok(q.righe.every(a=>a.progresso>=0&&a.progresso<=1));
+   assert.ok(q.righe.slice(0,n).every(a=>a.stato==='finito'));
+   if(!q.notte)assert.equal(q.attuale.stato,'cantiere');
+  }
+ }
+ assert.equal(capitoli,269);
+ assert.equal(annoComposto95(2).extra,2.5);
+ assert.equal(saldoComposto95(30).toFixed(2),'4321.94');
+ assert.equal(scalataPieno(9),2357);
+ assert.equal(scalataPieno(27),128987);
+ for(let i=1;i<=27;i++)assert.ok(quota95(i)[1]<quota95(i-1)[1]);
+
+ // Apertura e ritorno della sfida senza account, compresi gli estremi.
+ const link=idStima95(0,0),inv=leggiStima95(link);
+ assert.equal(inv.a,0);
+ assert.equal(inv.b,null);
+ assert.equal(leggiStima95(link+'.100').b,100);
+ assert.equal(leggiStima95(link+'.101'),null);
+ assert.equal(leggiStima95(link+'.-1'),null);
+ assert.equal(leggiStima95(link+'.2.3'),null);
+ assert.equal(leggiStima95(link,inv.t+2*DAY-1).scaduta,false);
+ assert.equal(leggiStima95(link,inv.t+2*DAY).scaduta,true);
+ assert.equal(inizioSfida95({},link).invio,false);
+ assert.equal(confrontoStima95(0,100,50),0);
+ assert.equal(confrontoStima95(50,65,50),1);
+ assert.equal(confrontoStima95(51,50,50),-1);
+
+ // Incrociamo gli otto interruttori e riconciliamo anche il saldo
+ // dopo il pagamento dei costi rimandati e l'incasso del rimborso.
+ for(let i=0;i<256;i++){
+  const bit=k=>Boolean(i&1<<k)
+  const p=pianoRiva95({mese:3,attivita:[bit(0),bit(1),bit(2)],pieno:[bit(3),bit(4),bit(5)],auto:bit(6),rata:bit(7)})
+  const r=saldiRiva95(p)
+  const fin=1240+3*(1450-850-400-300)-500+400-p.attivita.filter(Boolean).length*140-p.pieno.filter(Boolean).length*150
+  assert.equal(r.fine,fin);
+  assert.equal(r.mesi[2].saldo,fin-400+(p.auto?0:500))
+  assert.equal(r.mesi[0].saldo,1240+1450-850-(bit(3)?550:400)-300-(bit(0)?140:0))
+  assert.equal(r.mesi[1].saldo,r.mesi[0].saldo+1450-850-(bit(4)?550:400)-(bit(7)?300:0)-(bit(1)?140:0)-(bit(6)?500:0))
+  assert.equal(r.ok,[fin,...r.mesi.map(m=>m.saldo)].every(v=>v>=0))
+ }
+ assert.deepEqual(saldiRiva95(pianoRiva95({mese:2})).mesi.map(m=>m.saldo),[850,100,-150])
+ assert.deepEqual(saldiRiva95(pianoRiva95({mese:2,auto:false})).mesi.map(m=>m.saldo),[850,600,350])
+ assert.deepEqual(saldiRiva95(pianoRiva95({mese:3,pieno:[false,false,false],attivita:[true,true,true]})).mesi.map(m=>m.saldo),[1000,260,20])
+ console.log('OK · Città sui 269 capitoli, 256 bilanci dei Riva, interesse composto, 27 livelli e inviti.');
 }
