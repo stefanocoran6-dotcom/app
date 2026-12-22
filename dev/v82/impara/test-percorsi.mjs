@@ -159,7 +159,7 @@ function verifica(){
  assert.equal(s2get().ans['basi-1-1~0'][0][0],1234);
  // Dopo il completamento la C cede il posto al segno di spunta.
  const fatte=Object.fromEntries(all.filter(e=>e.screen!=='lezione').map(e=>[e.id,1]));
- s2set({basi:all.filter(e=>e.screen==='lezione').map(e=>e.key),cammino91:{fatte},magazzino92:{}});
+ s2set({basi:all.filter(e=>e.screen==='lezione').flatMap(e=>e.nuova?.chiavi||e.key),cammino91:{fatte},magazzino92:{}});
  riapri();
  const fine=piano91(prima);
  assert.equal(fine.prossimo,undefined);
