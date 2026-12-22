@@ -2,7 +2,7 @@
 
 Per i corsi di base la scheda Impara è una casa vista in sezione. Un capitolo è un palazzo, una lezione è una stanza da accendere, sopra c'è il tetto (la prova del capitolo) e sotto la strada ci sono le fondamenta (il livello universitario). Un corso è una via, le vie insieme sono la città. In basso c'è un tasto solo, e cambia da solo: riaccendi, accendi la prossima, metti il tetto, vai al prossimo palazzo.
 
-Solo in italiano. Oggi: Ba1, Ba2 e Nu1, 85 lezioni nuove al posto di 127 vecchie. Gli altri 32 corsi non cambiano.
+Solo in italiano. Oggi: tutta «Basi della finanza» (Ba1, Ba2, Nu1, Nu2), 108 lezioni nuove al posto di 173 vecchie. Gli altri 31 corsi non cambiano.
 
 ## I file
 
@@ -32,3 +32,7 @@ Una luce si abbassa dopo 1, 3, 7, 16, 35, 80 giorni. Una domanda giusta la porta
 2. `python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>`.
 3. Il file dei testi in `guscio100` (`index.mjs`), e il numero di `CACHE` in `build.mjs`.
 4. I test. In `impara/test-percorsi.mjs` la firma si aggiorna solo dopo aver controllato che gli altri corsi siano rimasti uguali.
+
+## Le domande del ripasso e del tetto
+
+Sono le stesse delle lezioni (`domanda`, `tosta`, `piana`), ma si vedono anche da sole, settimane dopo. Ogni domanda deve quindi contenere tutti i suoi dati: niente «lo stesso prestito», «il programma di prima», «la formula».

@@ -37,11 +37,11 @@ function verifica(){
  ])]);
  const casi=tutte84.map(x=>[x.id,x.k]).sort();
  const impronta=sha(JSON.stringify({traccia,casi}));
- assert.equal(impronta,'aeaaebed6e46275037c927796601c748881ff67798601cd10c535c8eccc86715',
+ assert.equal(impronta,'c8b9de563ebe6b665c020923093ab32d362f95af33dadd721fddc272075ece19',
   'Identificativi o sequenza modificati. Verificare la compatibilità dei salvataggi prima di aggiornare la firma.');
  const all=sequenza91(rotta79('all'));
- assert.equal(new Set(all.map(e=>e.id)).size,1837);
- assert.equal(all.length,1837);
+ assert.equal(new Set(all.map(e=>e.id)).size,1814);
+ assert.equal(all.length,1814);
  assert.equal(corsi.length,35);
  assert.equal(typeof Partenza93,'function');
  assert.equal(Object.keys(aperture93).length,45);
@@ -164,5 +164,5 @@ function verifica(){
  const fine=piano91(prima);
  assert.equal(fine.prossimo,undefined);
  moneta(prima,fine);
- console.log('OK · 35 corsi, 10 richiami, 1.837 passi e 1.434 casi. Segnalibri, risultati e ripresa conservati.');
+ console.log('OK · 35 corsi, 10 richiami, 1.814 passi e 1.434 casi. Segnalibri, risultati e ripresa conservati.');
 }

@@ -7,7 +7,7 @@ export function integra100(s){
  const uno=(a,b)=>{if(s.split(a).length!==2)throw Error('Lezioni nuove · riferimento da aggiornare '+a);s=s.replace(a,()=>b)};
  uno(' blocchi91.set(x.u,righe);return righe;',' const nuove=ordina100(x,righe);blocchi91.set(x.u,nuove);return nuove;');
  uno(" case 'lezione':return Number(isHad(e.key));"," case 'lezione':return Number(fatta100(e));");
- uno("lista.find(e=>e.l===vecchia)","lista.find(e=>e.l===vecchia||e.nuova?.ls.includes(vecchia))");
+ uno("lista.find(e=>e.l===vecchia)","(ok||!lista[0]?.nuova?lista.find(e=>e.l===vecchia||e.nuova?.ls.includes(vecchia)):null)");
  uno(" if(e.screen==='lezione')return apri78({...nav,go:apri},e.x,e.l);"," if(e.nuova)return apri('nuova100',{rid:r.id,id:e.id});\n if(e.screen==='lezione')return apri78({...nav,go:apri},e.x,e.l);");
  uno('finito:!prossima,progresso:fatte/v.length}',"finito:!prossima,progresso:fatte/v.length,...(v.some(e=>e.nuova)?{lezioni:v.filter(e=>e.screen==='lezione').length,lette:v.filter(e=>e.screen==='lezione'&&statoPasso91(e,s)).length}:{})}");
  uno('const aperto=lista.find(e=>e.id===cerca);','const aperto=lista.find(e=>segno100(e,cerca));');
@@ -22,4 +22,4 @@ export function integra100(s){
  return s;
 }
 export function copia100(sito){cpSync(fileURLToPath(qui('sito')),join(sito,'lezioni'),{recursive:true})}
-export const guscio100=['apri.js','motore.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','base.css','motore.css','palazzo.js','quadro.js','palazzo.css','palazzi.json','katex/katex.min.css','bricolage.woff2','testi/Ba1.json','testi/Ba2.json','testi/Nu1.json'].map(f=>'./lezioni/'+f);
+export const guscio100=['apri.js','motore.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','base.css','motore.css','palazzo.js','quadro.js','palazzo.css','palazzi.json','katex/katex.min.css','bricolage.woff2','testi/Ba1.json','testi/Ba2.json','testi/Nu1.json','testi/Nu2.json'].map(f=>'./lezioni/'+f);

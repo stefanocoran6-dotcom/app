@@ -200,7 +200,7 @@
 .indizi.chat button{width:auto;justify-self:start;max-width:94%;border:2.200px solid var(--nero);border-radius:17px 17px 17px 5px;background:#fff;padding:9px 13px}
 .indizi.chat button.si{background:#85eabe}
 .conta-i{font-size:15px;font-weight:720;text-align:center}
-.metro{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:17px;padding:7px 15px}
+.lz .metro{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:17px;padding:7px 15px}
 .metro b{font-size:26px;font-weight:800;letter-spacing:-.025em}
 .fc{display:grid;gap:9px}
 .fc p{justify-self:start;max-width:88%;padding:9px 13px;border:2.200px solid var(--nero);border-radius:18px 18px 18px 5px;background:#fff;color:#121b2f;line-height:1.33;font-weight:640;animation:sale .2s}

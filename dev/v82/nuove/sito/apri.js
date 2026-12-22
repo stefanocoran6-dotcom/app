@@ -5,7 +5,7 @@ import {palazzo} from './palazzo.js';
 const h=(tag,attr={},...figli)=>{const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attr)){if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}
   e.append(...figli.flat().filter(x=>x!=null&&x!==false));return e};
-const COLORI=Object.fromEntries(Object.entries({A:'badcff',B:'ffe584',C:'d9caff',D:'bff3dc',E:'ffd2bf'}).map(([k,c])=>['\\'+k,`\\colorbox{##${c}}{$#1$}`]));
+const COLORI=Object.fromEntries(Object.entries({A:'badcff',B:'ffe584',C:'d9caff',D:'bff3dc',E:'ffd2bf'}).map(([k,c])=>['\\'+k,'\\mathchoice'+['\\displaystyle','','\\scriptstyle','\\scriptscriptstyle'].map(m=>`{\\colorbox{##${c}}{$${m} #1$}}`).join('')]));
 const formula=f=>{const s=h('span',{class:'formula'});try{self.katex.render(f,s,{throwOnError:false,macros:{...COLORI}})}catch{s.textContent=f}return s};
 const testo=t=>t.split(/(\\\(.*?\\\)|\*\*.*?\*\*)/).map(x=>x.startsWith('\\(')?formula(x.slice(2,-2)):x.startsWith('**')?h('b',{},x.slice(2,-2)):x);
 const KATEX='https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.';

@@ -1221,5 +1221,351 @@
     ]
    }
   ]
+ },
+ "Nu2": {
+  "area": "basi",
+  "cap": {
+   "1": {
+    "q": "Cosa spiega un rendimento?",
+    "storia": "Ogni rendimento entra in questa sala e sale sulla bilancia, un pezzo alla volta. Prima il mercato, poi il settore. Quello che resta sul piatto è poco, e tutti lo chiamano bravura.",
+    "sai": [
+     "separare la bravura dal rischio preso",
+     "accorgerti quando nel conto manca una causa",
+     "capire se un’informazione in più serve davvero"
+    ]
+   },
+   "2": {
+    "q": "Quando il modello mente",
+    "storia": "Sotto il tendone gli specchi sono tutti un po’ storti. Un numero preciso, qui, può essere sbagliato con eleganza. Il mago sorride: lui lo sa.",
+    "sai": [
+     "riconoscere due informazioni che dicono la stessa cosa",
+     "leggere il disegno degli errori",
+     "provare un gruppo di cause tutto insieme"
+    ]
+   },
+   "3": {
+    "q": "Sì o no?",
+    "storia": "Davanti alla sbarra passano tutti, e a ognuno si risponde sì o no. Ma dietro ogni sì c’è una probabilità, e qualcuno ha deciso dove tagliare.",
+    "sai": [
+     "passare dalle quote alle probabilità",
+     "mettere una soglia che ha un motivo",
+     "trovare il caso che sposta tutto"
+    ]
+   },
+   "4": {
+    "q": "Il passato dice qualcosa del futuro?",
+    "storia": "Dall’osservatorio il mare di ieri si vede benissimo. Quello di domani no. Qualche onda però torna sempre, e qualcuna arriva in gruppo.",
+    "sai": [
+     "capire se una serie torna indietro o va a spasso",
+     "confrontare un mese con quello giusto",
+     "dare un voto a una previsione"
+    ]
+   },
+   "5": {
+    "q": "Le macchine imparano?",
+    "storia": "In questa scuola i robot prendono tutti dieci. Poi esce una domanda che non era sul libro, e in classe cala il silenzio.",
+    "sai": [
+     "riconoscere chi ha imparato a memoria",
+     "provare un modello su dati che non ha visto",
+     "scegliere il metro prima di fare i gruppi"
+    ]
+   },
+   "6": {
+    "q": "Dai dati grezzi a un segnale",
+    "storia": "Nella miniera si scava da anni e i carrelli sono pieni. Nessuno si ricorda più che cosa si stava cercando.",
+    "sai": [
+     "scegliere la misura giusta quando il caso è raro",
+     "trovare la colonna che conosce già la risposta",
+     "trasformare «analizza i dati» in una domanda"
+    ]
+   },
+   "7": {
+    "q": "E se provo la strategia sul passato?",
+    "storia": "Nel simulatore si può cadere quante volte si vuole. Il guaio è chi ti vende il volo perfetto, e non dice quanti ne ha buttati.",
+    "sai": [
+     "chiedere quante prove c’erano prima di questa",
+     "rimettere nel conto chi è sparito",
+     "smontare una strategia troppo bella"
+    ]
+   }
+  },
+  "lez": [
+   {
+    "id": "pratica-multipla",
+    "c": 1,
+    "i": 1,
+    "t": "Ha battuto il mercato o ha rischiato di più?",
+    "p": "Ha fatto meglio dell’indice, quindi è bravo.",
+    "s": "Mercato +2, settore −1: un fondo così esposto doveva fare 2,1%. Ne ha fatto 2,4: la bravura è 0,3.",
+    "da": [
+     "Il fondo ha battuto il mercato?"
+    ]
+   },
+   {
+    "id": "studio-Nu2-1",
+    "c": 1,
+    "i": 2,
+    "t": "Una variabile inutile migliora il modello?",
+    "p": "Più variabili metto, più mi avvicino alla verità.",
+    "s": "R² sale da 0,60 a 0,61 con cinque variabili in più. Corretto per la complessità scende da 0,55 a 0,46.",
+    "da": [
+     "A parità di condizioni",
+     "Il torneo dei modelli"
+    ]
+   },
+   {
+    "id": "studio-Nu2-2",
+    "c": 2,
+    "i": 1,
+    "t": "Due colonne gemelle",
+    "p": "Con più dati simili stimo meglio.",
+    "s": "Se due variabili si somigliano al 99%, la varianza delle stime cresce 50 volte.",
+    "da": [
+     "Le impronte nei residui",
+     "Le due colonne gemelle"
+    ]
+   },
+   {
+    "id": "pratica-ventaglio",
+    "c": 2,
+    "i": 2,
+    "t": "Errori che si allargano e si ripetono",
+    "p": "Se i coefficienti sono giusti, lo sono anche i test.",
+    "s": "Con errori che si trascinano nel tempo un test da 2,5 può valere davvero 1,4: da «sicuro» a «chissà».",
+    "da": [
+     "Le previsioni a ventaglio",
+     "Errori che si ripetono nel tempo"
+    ]
+   },
+   {
+    "id": "studio27-II-002.2",
+    "c": 2,
+    "i": 3,
+    "t": "Da sole non contano, insieme sì",
+    "p": "Se nessuna variabile è significativa, le butto tutte.",
+    "s": "Togliendole insieme l’errore sale da 100 a 120: F = 4,7, troppo per essere un caso.",
+    "da": [
+     "Due coefficienti alla prova insieme"
+    ]
+   },
+   {
+    "id": "studio-Nu2-3",
+    "c": 3,
+    "i": 1,
+    "t": "Il rischio raddoppia: da quanto a quanto?",
+    "p": "Dal 20% al 40%.",
+    "s": "Se raddoppiano le quote, dal 20% si passa al 33%.",
+    "da": [
+     "Dalle probabilità alle quote",
+     "Il rischio raddoppia. Ma quale?"
+    ]
+   },
+   {
+    "id": "pratica-soglia",
+    "c": 3,
+    "i": 2,
+    "t": "Dove metti la soglia?",
+    "p": "La soglia giusta è il 50%.",
+    "s": "Se una frode persa costa 500 € e un controllo 20, conviene controllare già dal 4%.",
+    "da": [
+     "La fila dei controlli"
+    ]
+   },
+   {
+    "id": "studio27-II-004.1",
+    "c": 3,
+    "i": 3,
+    "t": "Un solo punto sposta la retta",
+    "p": "Un caso strano non pesa.",
+    "s": "Tre punti dicono «sale di 1», il quarto trasforma la pendenza in −0,2.",
+    "da": [
+     "Il punto che sposta la retta",
+     "Il settore che vale zero"
+    ]
+   },
+   {
+    "id": "studio-Nu2-4",
+    "c": 4,
+    "i": 1,
+    "t": "La miglior previsione può essere il prezzo di oggi",
+    "p": "Se è salito, continuerà a salire.",
+    "s": "Una serie che passeggia a caso resta a 100. Una che torna indietro da 150 va a 140 e poi verso 100.",
+    "da": [
+     "Il passato e la previsione",
+     "Una coda di ordini che si sgonfia"
+    ]
+   },
+   {
+    "id": "pratica-stagionale",
+    "c": 4,
+    "i": 2,
+    "t": "Dicembre non si confronta con novembre",
+    "p": "Le vendite sono crollate del 40% in un mese.",
+    "s": "Rispetto al dicembre dell’anno prima sono salite dell’8%.",
+    "da": [
+     "La gelateria a dicembre",
+     "Riportare la previsione in euro",
+     "Crescita costante in unità o percentuale"
+    ]
+   },
+   {
+    "id": "studio27-II-005.3",
+    "c": 4,
+    "i": 3,
+    "t": "Due serie a spasso sembrano amiche",
+    "p": "Se due grafici salgono insieme il legame è reale.",
+    "s": "Una spinta a una serie stabile si spegne: dopo 4 periodi ne resta il 6%. In una passeggiata casuale resta per sempre.",
+    "da": [
+     "Una media stabile basta davvero",
+     "Prevedere le variazioni di un indice",
+     "Una scossa lascia effetti permanenti",
+     "Due prezzi seguono un equilibrio comune"
+    ]
+   },
+   {
+    "id": "studio27-II-005.13",
+    "c": 4,
+    "i": 4,
+    "t": "La tempesta arriva a grappoli",
+    "p": "La volatilità è sempre quella media.",
+    "s": "Dopo un −3% il modello si aspetta 2 punti di oscillazione. In una settimana calma 0,8.",
+    "da": [
+     "La volatilità dopo una sorpresa"
+    ]
+   },
+   {
+    "id": "studio27-II-005.5",
+    "c": 4,
+    "i": 5,
+    "t": "Il modello che ieri era perfetto",
+    "p": "Chi spiega meglio il passato prevede meglio.",
+    "s": "Errori 1, 1, 1 e 7: in media 2,5, ma pesando quelli grossi 3,6. Il giudizio cambia con la misura.",
+    "da": [
+     "Leggere il correlogramma dei residui",
+     "Quale previsione sbaglia di meno",
+     "La stessa relazione dopo una riforma",
+     "Un modello per il prossimo rimborso"
+    ]
+   },
+   {
+    "id": "studio-Nu2-5",
+    "c": 5,
+    "i": 1,
+    "t": "Ha imparato a memoria",
+    "p": "Se indovina tutti gli esempi, è il migliore.",
+    "s": "100% sui dati noti e 54% su quelli nuovi. L’altro fa 84% e 80%: vince lui.",
+    "da": [
+     "Imparare senza memorizzare",
+     "Il modello che ha copiato il registro"
+    ]
+   },
+   {
+    "id": "pratica-cluster",
+    "c": 5,
+    "i": 2,
+    "t": "Trova le tribù dei clienti",
+    "p": "I gruppi esistono, basta scoprirli.",
+    "s": "Gli stessi dodici clienti possono fare due gruppi se misuri in euro e tre se misuri in migliaia.",
+    "da": [
+     "Trova le tribù dei clienti"
+    ]
+   },
+   {
+    "id": "studio-Nu2-6",
+    "c": 6,
+    "i": 1,
+    "t": "Giusto al 99% e del tutto inutile",
+    "p": "Un modello con il 99% di risposte giuste è ottimo.",
+    "s": "Su 1.000 pagamenti con 10 frodi, chi dice sempre «tutto bene» fa 99% e non ne trova nessuna.",
+    "da": [
+     "Contare gli errori utili",
+     "Un algoritmo preciso che si perde le frodi"
+    ]
+   },
+   {
+    "id": "pratica-futuro",
+    "c": 6,
+    "i": 2,
+    "t": "La colonna che conosce il futuro",
+    "p": "Più colonne ho, meglio prevedo.",
+    "s": "Per prevedere i ritardi qualcuno ha usato la data dell’incasso: nella prova è perfetto, nella realtà cieco.",
+    "da": [
+     "La colonna che conosce il futuro",
+     "La notizia era già disponibile"
+    ]
+   },
+   {
+    "id": "studio27-II-007.1",
+    "c": 6,
+    "i": 3,
+    "t": "Prima la decisione, poi i dati",
+    "p": "Si raccolgono i dati e si vede che cosa esce.",
+    "s": "«Analizza i reclami» non è una domanda. «Quale reclamo leggo per primo domattina?» sì: dice unità, data, esito e costo dell’errore.",
+    "da": [
+     "Dalla domanda alla verifica del modello",
+     "Che cosa nasconde la media",
+     "Quanto pesa una parola rara"
+    ]
+   },
+   {
+    "id": "studio-Nu2-7",
+    "c": 7,
+    "i": 1,
+    "t": "Cento strategie inutili, cinque sembrano buone",
+    "p": "Se il test è significativo, funziona.",
+    "s": "Con una soglia al 5%, su cento idee senza valore cinque passano. Trovarne almeno una è quasi certo: 99,4%.",
+    "da": [
+     "Una strategia troppo bella",
+     "La strategia vincente fra cento tentativi"
+    ]
+   },
+   {
+    "id": "pratica-sopravvissuti",
+    "c": 7,
+    "i": 2,
+    "t": "Il campionato dei fondi scomparsi",
+    "p": "I fondi in classifica raccontano tutto il mercato.",
+    "s": "Quattro fanno +10%, il quinto −50% e chiude. Chi guarda i rimasti vede +10%, la media vera è −2%.",
+    "da": [
+     "Il campionato dei fondi scomparsi"
+    ]
+   },
+   {
+    "id": "studio27-II-042.2",
+    "c": 7,
+    "i": 3,
+    "t": "La prova che resta segreta",
+    "p": "Se ha retto nel passato, reggerà.",
+    "s": "Un massimo di 200 che scende a 120 è un −40%: la domanda vera è se saresti rimasto.",
+    "da": [
+     "La prova che resta segreta",
+     "Quanto dura il ritorno al massimo"
+    ]
+   },
+   {
+    "id": "studio27-II-042.5",
+    "c": 7,
+    "i": 4,
+    "t": "Rigiochi la crisi con i titoli di oggi",
+    "p": "Il passato non si ripete, quindi non serve.",
+    "s": "60.000 € di azioni a −35% e 40.000 di obbligazioni a +5% fanno −19.000 €.",
+    "da": [
+     "La crisi di ieri sul portafoglio odierno",
+     "Scenari che mancano nell’archivio",
+     "È il modello o il sorteggio"
+    ]
+   },
+   {
+    "id": "finale-Nu2",
+    "c": 7,
+    "i": 5,
+    "t": "La strategia che legge il futuro",
+    "p": "Rende tanto, quindi la compro.",
+    "s": "Compra alla chiusura del giorno dell’annuncio, ma l’annuncio esce dopo la chiusura.",
+    "da": [
+     "Prova finale · La strategia che legge il futuro"
+    ]
+   }
+  ]
  }
 }

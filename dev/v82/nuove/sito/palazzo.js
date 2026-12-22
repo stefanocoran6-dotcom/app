@@ -97,7 +97,7 @@ export function palazzo(ospite,{programma,leggi,azioni,adesso,altri,primo}){
         ${luce?`<i class="cono"></i>${lume(q,['#ff7d62','#46c79b','#8fc5ff','#ffb332','#a88beb'][q%5])}`:finestra(j,t)+lume(q,null)}
         <i class="pav" style='background-image:${PAVIMENTI[q%3](pav)}'></i>
         <span class="cose">${cose}</span>
-        ${si?`<span class="quadro">${esc(l.adesso)}</span>`:ora?`<span class="pensa">«${esc(l.p)}»</span>${rally('pensa',W.costume,150)}`:''}
+        ${si?`<span class="quadro">${esc(l.adesso)}</span>`:ora?`<span class="pensa">«${esc(l.p)}»<em>Sarà vero?</em></span>${rally('pensa',W.costume,150)}`:''}
       </span>
       <span class="solaio"><i class="num">${si?svg('0 0 24 24','<path d="M5 12.500l5 5 9-11" stroke-width="3.800"/>'):l.i}</i><b>${esc(l.t)}</b></span></button>`}
 
@@ -142,7 +142,7 @@ export function palazzo(ospite,{programma,leggi,azioni,adesso,altri,primo}){
 
   function testa(){
     const c=CORSI[k],x=cap(),s=caso(c,x);
-    box.querySelector('.testa').innerHTML=`<div class="riga"><button type="button" class="citta-b" aria-label="Tutta la città">${svg('0 0 30 26',`<path d="M2 25V12h8v13M10 25V4h10v21M20 25V10h8v15M0 25h30" fill="#fff"/><path d="M14 9h2M14 14h2M14 19h2M5 17h2M23 15h2M23 20h2" stroke-width="2.200"/>`,'width="30" height="26"')}</button><div class="tit"><small>${esc(c.t)} · ${s.n===s.tot?'tutte accese':`${s.n} ${s.n===1?'luce':'luci'} su ${s.tot}`}</small><h1>${esc(x.q)}</h1></div>${S.serie!=null?`<span class="serie" aria-label="${S.serie} giorni di fila">${svg('0 0 20 24','<path d="M10 2q1 5 5 8t3 8a8 7 0 0 1-16-1q0-4 3-6 0 3 2 4 0-8 3-13z" fill="#ff8d59" stroke-width="2.200"/>','width="17" height="20"')}<b>${S.serie}</b></span>`:''}</div>
+    box.querySelector('.testa').innerHTML=`<div class="riga"><button type="button" class="citta-b" aria-label="Tutta la città">${svg('0 0 30 26',`<path d="M2 25V12h8v13M10 25V4h10v21M20 25V10h8v15M0 25h30" fill="#fff"/><path d="M14 9h2M14 14h2M14 19h2M5 17h2M23 15h2M23 20h2" stroke-width="2.200"/>`,'width="30" height="26"')}</button><div class="tit"><small>${esc(c.t)} · ${s.n===s.tot?'tutte accese':`${s.n} ${s.n===1?'luce':'luci'} su ${s.tot}`}</small><h1 style="--h:${x.q.length>25?17.5:x.q.length>17?20:24}px">${esc(x.q)}</h1></div>${S.serie?`<span class="serie" aria-label="${S.serie} giorni di fila">${svg('0 0 20 24','<path d="M10 2q1 5 5 8t3 8a8 7 0 0 1-16-1q0-4 3-6 0 3 2 4 0-8 3-13z" fill="#ff8d59" stroke-width="2.200"/>','width="17" height="20"')}<b>${S.serie}</b></span>`:''}</div>
       <nav class="case" aria-label="I palazzi del corso">${c.cap.map((y,i)=>{const z=caso(c,y);return`<button type="button" data-vai="${i}" class="${i===attuale?'qui ':''}${z.tetto?'si':z.n?'parte':''}" style="--q:${z.n/z.tot}" aria-label="${esc(`${y.n}. ${y.q}, ${z.n} su ${z.tot}`)}"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><path d="M3 12L13 3.500L23 12V23H3z" fill="#fff" opacity="${z.n?1:.35}"/><clipPath id="q${i}"><rect x="0" y="${23-19*z.n/z.tot}" width="26" height="26"/></clipPath><path d="M3 12L13 3.500L23 12V23H3z" fill="#ffda48" clip-path="url(#q${i})"/><path d="M3 12L13 3.500L23 12V23H3z" fill="none" stroke="${B}" stroke-width="2.400" stroke-linejoin="round"/></svg></button>`}).join('')}</nav>`}
 
   /* il tasto in basso: uno solo, e cambia da solo */
