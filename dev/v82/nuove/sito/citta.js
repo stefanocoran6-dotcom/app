@@ -151,7 +151,7 @@ export function costruisci(id,riga,n,j){
   const[nome,forma,insegna,costume,fondo,tinta]=riga.split('|'),buio=BUIO[fondo];
   const tk=tinta||(buio?buio[(j+Math.floor(n/2))%buio.length]:LUCE[(n*5+j*3)%LUCE.length]),p=TINTE[tk],scegli=(o,k)=>{const q=Object.keys(o);return o[q[k%q.length]]};
   const a=p.notte?mx(p.t,w,.12):mx(p.t,w,.42),b=p.notte?mx(p.t,w,.2):mx(mx(p.t,p.D,.3),'#3a4a68',.1);
-  return{id,nome,edificio:id,forma:FORME[forma](p,(x,y,r)=>ins(insegna,x,y,r)),costume,passa:PASSA[(n*3+j)%PASSA.length],notte:p.notte,targa:1+(n*3+j)%7,
+  return{id,nome,tipo:forma,insegna,paesaggio:fondo,colori:{t:p.t,A:p.A,D:p.D,R:p.R,c:p.c,o:p.o},edificio:id,forma:FORME[forma](p,(x,y,r)=>ins(insegna,x,y,r)),costume,passa:PASSA[(n*3+j)%PASSA.length],notte:p.notte,targa:1+(n*3+j)%7,
     fondale:()=>`<svg class="fondale" viewBox="0 0 393 380" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${FONDI[fondo](p,a,b)}</svg>`,
     css:{'--tinta':p.t,'--foglio':p.f,'--tavolo':p.v,'--cta':p.c,'--ora':p.o,'--bordo-fig':p.b,...(p.notte?{'--scritta':'#fff','--scritta-tavolo':'#fff','--scritta-piano':mx(p.t,w,.78)}:{}),
       '--trama':scegli(TRAME,n*5+j)(p.p),'--cornice':scegli(CORNICI,n*3+j*2)(p),'--pollice':url(40,40,scegli(POLLICI,n*7+j)(p))}};

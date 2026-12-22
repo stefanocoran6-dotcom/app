@@ -159,7 +159,9 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   let corpo=h('div',{class:'lz-c'});const piede=h('footer',{class:'lz-f'}),velo=h('div',{class:'velo','aria-hidden':'true'},Array.from({length:8},()=>h('i',{})));
   const tutta=h('div',{class:'lz',style:Object.entries(W.css).map(([k,v])=>`${k}:${v}`).join(';'),'data-mondo':W.id,'data-targa':W.targa??''},barra,corpo,piede,velo);if(W.notte)tutta.classList.add('notte');
   const adesso=p=>palle.forEach((b,i)=>{b.classList.toggle('ora',passi[i]===p);b.classList.toggle('si',fatti.has(passi[i])&&passi[i]!==p)});
-  const accendi=p=>{const q=passi.find(x=>x===p||x.k===p.k);if(q)fatti.add(q)};
+  const accendi=p=>{const q=passi.find(x=>x===p)??passi.find(x=>x.k===p.k);if(q)fatti.add(q)};
+  // la lezione vale dal momento in cui arrivi al nome: chi poi scende a fondo ed esce a metà non la perde
+  let registrata;const registra=fondo=>registrata=segna({s:st.s,fondo,detto:st.scommessa})??registrata??{},esiti=[];
   const passa=f=>{if(calma||!corpo.firstChild)return f();velo.className='velo '+W.passa;setTimeout(f,250);setTimeout(()=>velo.className='velo',640)};
   const quieti=a=>{a=(a??[]).filter(Boolean);return a.length?h('div',{class:'quieti'},a.map(([t,f])=>h('button',{type:'button',onclick:f},t))):null};
   const metti=(c,...f)=>{piede.className='lz-f '+c;piede.replaceChildren(...f.filter(Boolean))};
@@ -295,15 +297,15 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
       if(st.tutto)T.forEach((b,z)=>{b.disabled=true;if(z===p.giusto)b.classList.add('si')});
       schermo('inizio',p,[testa,pagina(p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),h('p',{class:'dom'},testo(p.q)),h('div',{class:'scelte'},T),st.tutto&&esito('si',testo(p.dopo)))],attivo)},
     disegno(p){const s=l.passi.find(x=>x.k==='stima'),altro=esito('',testo(p.altro));altro.hidden=!st.tutto;
-      const chips=st.scommessa&&h('div',{class:'numeri'},h('p',{},'Tu hai detto',h('b',{},st.scommessa)),h('p',{class:'si'},s.esito??'La risposta',h('b',{},st.giusta)));
+      const chips=st.scommessa&&h('div',{class:'numeri'},h('p',{},'Tu hai detto',h('b',{},st.scommessa)),info.amico&&!s.opz&&h('p',{},'Il tuo amico',h('b',{},num(+info.amico,0,0)+(s.unita==='%'?'':'\u00a0')+s.unita)),h('p',{class:'si'},s.esito??'La risposta',h('b',{},st.giusta)));
       schermo('guarda',p,[cornice(),pagina(dice(st.vicino?'giusto':'indica',p.rally??(st.scommessa?uno(st.vicino?VICINO:LONTANO):'Guarda qui.')),chips,s&&!st.tutto&&h('h1',{class:'medio'},testo(s.dopo)),figura(p.fig),h('p',{},testo(p.x)),altro)],
         ()=>cta('Ho capito',()=>{accendi(p);oltre()},{altre:[['Spiegamelo in un altro modo',e=>{altro.hidden=false;st.s--;e.currentTarget.remove();altro.scrollIntoView({block:'nearest',behavior:calma?'auto':'smooth'})}],coda.some(x=>x.k==='mani')&&['Lo so già',()=>{accendi(p);st.s++;const i=coda.findIndex(x=>x.k==='mani');coda.splice(i,1);oltre()}]]}))},
     mani(p){let detto=false;const fatto=(err,t)=>{if(detto)return;detto=true;accendi(p);if(err===0&&!p.leva&&!p.lancia)st.s++;if(err>2)st.s--;foglio('si',p.leva?'Trovato.':p.lancia?'Visto?':err?'Fatto.':'Al primo colpo.',[t,testo(p.fatto)],'Continua',oltre)};
       const g=gioca(p,fatto);schermo('prova',p,[cornice(),pagina(h('h1',{},testo(p.meta)),p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),g.nodi)],()=>{if(st.tutto)return corpo.append(esito('si',testo(p.fatto)));if(g.attivo)g.attivo();else if(p.leva||p.simula||p.lancia)metti('leggero',quieti([['Lo so già',oltre]]))})},
-    domanda(p){const q=quesito(p,sbagli=>{accendi(p);if(sbagli>1)st.s--;
+    domanda(p){const q=quesito(p,sbagli=>{accendi(p);if(info.prova){esiti.push([p.id,sbagli]);return['Continua',oltre]}if(sbagli>1)st.s--;
         if(sbagli>1&&l.piana&&!st.piana)return['Rifacciamola più corta',()=>FA.piana(l.piana,'Stessa idea, con meno cose in mezzo.')];
         return['Continua',oltre,[!sbagli&&l.tosta&&!st.tosta&&['Dammene una più difficile',()=>FA.tosta(l.tosta)]]]});
-      schermo('usa',p,[cornice(),pagina(h('small',{class:'cartello'},'Una situazione nuova'),q.nodi)],q.attivo)},
+      schermo('usa',p,[cornice(),pagina(h('small',{class:'cartello'},p.cartello??'Una situazione nuova'),q.nodi)],q.attivo)},
     piana(p,avviso){st.piana=true;const q=quesito(p,()=>['Continua',oltre]);schermo('usa',null,[cornice(),pagina(st.tutto?h('small',{class:'cartello'},'Più corta, per chi si è perso'):dice('insegna',avviso),q.nodi)],q.attivo)},
     // tipo 1: ci arrivi perché va tutto liscio. tipo 2: l'hai chiesta tu, al posto della lezione
     tosta(p,avviso,tipo){st.tosta=true;const q=quesito(p,sbagli=>{if(!sbagli){st.s++;if(tipo===1){const i=coda.findIndex(x=>x.k==='domanda');if(i>=0){accendi(l.passi.find(x=>x.k==='domanda'));coda.splice(i,1)}}
@@ -334,8 +336,9 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
           ()=>cta('Ho risposto, confronta',()=>{clearInterval(timer);lista.disabled=false;cta(z<2?'Avanti':'L’ultimo conto',()=>{z++;giro()},{stile:'viola'});lista.scrollIntoView({block:'nearest'})},{stile:'viola'}));
         if(st.tutto){z++;giro()}};giro()}
   };
-  const attico=()=>{coda=[...l.fondo];if(l.tosta&&!st.tosta)return FA.tosta(l.tosta,null,'attico');oltre()};
-  function fine(fondo){for(const p of l.passi)accendi(p);const{fatte=0,tot=info.tot}=segna({s:st.s,fondo})??{},pieno=fatte>=tot;
+  const attico=()=>{if(!registrata&&info.da!=='fondo')registra(false);coda=[...l.fondo];if(l.tosta&&!st.tosta)return FA.tosta(l.tosta,null,'attico');oltre()};
+  function fine(fondo){if(info.prova)return chiudiProva();for(const p of l.passi)accendi(p);const{fatte=0,tot=info.tot}=registra(fondo),pieno=fatte>=tot;
+    if(info.diretto)return dopo?.vai?dopo.vai():esci();
     const vai=()=>{if(dopo?.vai)dopo.vai();else if(dopo)location.hash=dopo.href;else esci()};
     schermo('fine'+(pieno?' festa':''),null,[h('div',{class:'cantiere'},pieno&&raw(Array.from({length:14},(_,i)=>`<i style="--x:${(i*67)%100}%;--t:${(i*37)%9/4}s;--k:${['#ffda48','#85eabe','#8fc5ff','#ffb4c8','#fff'][i%5]}"></i>`).join(''),'coriandoli'),raw(edificio(W.edificio,fatte/tot,{alto:190,titolo:W.nome}),'casa-e'),raw(rally(pieno?'festeggia':'giusto','capocantiere',104),'chi')),
       pagina(h('h1',{},pieno?(W.in?`${W.art} è ${W.in}!`:`${W.nome}, finito!`):fondo?'Finita, fino in fondo':'Un altro pezzo'),h('p',{class:'conta-l'},pieno?`Capitolo ${info.cap} finito`:`${W.nome}: ${fatte} ${fatte===1?'lezione':'lezioni'} su ${tot}`),
@@ -343,6 +346,11 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
         pieno&&info.sai?.length&&h('div',{class:'sai'},h('b',{},'Adesso sai'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('ok',18,3.6)),h('span',{},x))))),
         l.vero&&h('div',{class:'fuori'},h('b',{},'Portala fuori'),h('p',{},testo(l.vero))))],
       ()=>cta(dopo?dopo.t:'Torna al capitolo',vai,{altre:[!fondo&&['Vai a fondo',attico],dopo&&['Torna al capitolo',esci]]}))}
+  // il tetto e le luci da riaccendere: solo domande. Conta il primo tentativo, ma si va avanti sempre con la risposta giusta
+  function chiudiProva(){const{tipo,soglia}=info.prova,bene=esiti.filter(e=>!e[1]).length,passa=tipo!=='tetto'||bene>=soglia,rivedi=[...new Set(esiti.filter(e=>e[1]).map(e=>l.passi.find(p=>p.id===e[0]).stanza))];
+    segna({tipo,esiti,bene,passa});if(passa)return dopo.vai();
+    schermo('fine',null,[h('div',{class:'cantiere'},raw(rally('triste','capocantiere',150),'chi solo')),pagina(h('h1',{},'Il tetto aspetta ancora un po’'),h('p',{},`${bene} su ${esiti.length} al primo colpo. Ne servono ${soglia}.`),
+      h('div',{class:'sai'},h('b',{},rivedi.length===1?'Torna in questa stanza':'Torna in queste stanze'),h('ul',{},rivedi.map(t=>h('li',{},raw(ico('va',18,3)),h('span',{},t))))))],()=>cta('Torna al palazzo',esci,{altre:[['Riprova adesso',info.prova.ancora]]}))}
   const entra=poi=>schermo('entrata',null,[h('div',{class:'apre fuori-e'},h('p',{class:'cap-n'},`Capitolo ${info.cap} di ${info.capi}`),h('h1',{},info.capitolo),h('div',{class:'cantiere'},raw(edificio(W.edificio,1,{alto:176,titolo:W.nome}),'casa-e'),raw(rally('saluta',W.costume,104),'chi'))),
     pagina(h('p',{class:'dom'},W.nome),h('p',{},info.storia),info.sai?.length&&h('div',{class:'sai'},h('b',{},'Quando esci sai'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('va',18,3)),h('span',{},x))))))],()=>cta('Entra',poi));
   const leggi=()=>{st.tutto=true;box.replaceChildren(h('div',{class:'lz lungo-v',style:tutta.getAttribute('style'),'data-mondo':W.id,'data-targa':W.targa??''},h('header',{class:'lz-b'},chiudi,h('b',{class:'lz-tit'},info.titolo)),h('div',{class:'lungo'})));if(W.notte)box.firstChild.classList.add('notte');
@@ -352,5 +360,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   box.replaceChildren(tutta);
   const comincia=()=>{if(!ritorno)return oltre();const q=quesito(ritorno.p,sbagli=>{ritorno.fatto(!sbagli);return['E adesso la nuova',oltre]});
     schermo('usa',null,[cornice(),pagina(h('small',{class:'cartello'},`Torna da «${ritorno.t}»`),q.nodi)],()=>{q.attivo();piede.append(quieti([['Salta',oltre]]))})};
-  info.i===1&&info.storia?entra(comincia):comincia();
+  // chi arriva dalla prima domanda dell'app ha già scommesso e già visto il disegno: riprende da lì
+  if(info.ripresa){const p=l.passi.find(x=>x.k==='stima');st.scommessa=info.ripresa.detto;st.giusta=num(p.giusto,0,2)+'\u00a0'+p.unita;for(const k of['stima','disegno'])accendi(l.passi.find(x=>x.k===k));coda=l.passi.filter(x=>x.k!=='stima'&&x.k!=='disegno')}
+  info.da==='fondo'?attico():info.i===1&&info.storia&&!info.diretto?entra(comincia):comincia();
 }

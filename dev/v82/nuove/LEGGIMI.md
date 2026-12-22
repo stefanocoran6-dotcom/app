@@ -1,10 +1,34 @@
-# Lezioni nuove (prova su «I miei soldi»)
+# Il palazzo e le lezioni nuove (prova su «Basi della finanza»)
 
-Le 31 lezioni nuove prendono il posto delle 49 di Ba1 dentro il percorso di Impara. Casi, verifiche e gli altri 34 corsi non cambiano. Solo in italiano.
+Per i corsi di base la scheda Impara è una casa vista in sezione. Un capitolo è un palazzo, una lezione è una stanza da accendere, sopra c'è il tetto (la prova del capitolo) e sotto la strada ci sono le fondamenta (il livello universitario). Un corso è una via, le vie insieme sono la città. In basso c'è un tasto solo, e cambia da solo: riaccendi, accendi la prossima, metti il tetto, vai al prossimo palazzo.
 
-- `sito/`: il motore, i mondi dei capitoli e i testi (`testi/<corso>.json`). Finiscono in `/lezioni/` del sito.
-- `programma.json`: titolo, idea di partenza e lezioni di origine (`da`, con i titoli di oggi).
-- `host.js`: il collegamento con Impara. Una lezione nuova conta come finita quando lo sono tutte quelle da cui nasce, e finirla segna quelle.
-- `index.mjs`: gli agganci alla build.
+Solo in italiano. Oggi: Ba1, Ba2 e Nu1, 85 lezioni nuove al posto di 127 vecchie. Gli altri 32 corsi non cambiano.
 
-Per aggiungere un corso: il file dei testi, la sua voce in `programma.json`, il file in `guscio100` se deve funzionare senza rete, e la firma in `impara/test-percorsi.mjs` dopo aver controllato che gli altri corsi siano rimasti uguali.
+## I file
+
+- `sito/`: quello che finisce in `/lezioni/` del sito.
+  - `palazzo.js`, `palazzo.css`: la casa, la città, i fogli. Non sa niente dell'app: riceve lo stato e chiama le azioni.
+  - `palazzi.json`: che cosa c'è in ogni stanza. **Generato** da `prepara.py`, non si modifica a mano.
+  - `quadro.js`: l'immagine da mandare a qualcuno.
+  - `motore.js`, `motore.css`: la lezione. `mondi.js`, `citta.js`, `mappa.js`: gli edifici. `oggetti.js`: gli oggetti di scena. `disegni.js`: grafici e figure.
+  - `testi/<corso>.json`: le lezioni.
+  - `apri.js`: l'unica porta tra l'app e tutto il resto (`apri`, `interroga`, `casa`).
+- `host.js`: le lezioni nuove dentro la sequenza di Impara. `casa.js`: il palazzo come schermata, le prove, i link a una stanza.
+- `programma.json`: titolo, idea di partenza e lezioni di origine. **Generato** da `prepara.py`.
+- `index.mjs`: gli agganci alla build. `test-palazzo.mjs`: i controlli.
+
+## Che cosa viene salvato
+
+Le luci non hanno un registro loro: una stanza è accesa quando sono finite tutte le lezioni da cui nasce (`basi`), quindi chi aveva già studiato trova le luci accese. In più, in `fl2_state`:
+
+- `nuove100[id]`: `s` com'è andata, `t` ultima volta, `g` giro di ripasso, `r` quante volte, `f` fondamenta fatte, `d` la stima detta, `x` l'appunto.
+- `tetti100['Ba1-1']`: quando è stato messo il tetto. `qui100`: il palazzo a cui stai lavorando.
+
+Una luce si abbassa dopo 1, 3, 7, 16, 35, 80 giorni. Una domanda giusta la porta al giro dopo, una sbagliata la riporta al primo. Al massimo un giro di cinque domande al giorno, poi il tasto torna alle lezioni.
+
+## Aggiungere un corso
+
+1. I testi in `sito/testi/<corso>.json`.
+2. `python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>`.
+3. Il file dei testi in `guscio100` (`index.mjs`), e il numero di `CACHE` in `build.mjs`.
+4. I test. In `impara/test-percorsi.mjs` la firma si aggiorna solo dopo aver controllato che gli altri corsi siano rimasti uguali.

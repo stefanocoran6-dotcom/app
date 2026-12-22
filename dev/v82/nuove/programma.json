@@ -427,5 +427,799 @@
     ]
    }
   ]
+ },
+ "Ba2": {
+  "area": "basi",
+  "cap": {
+   "1": {
+    "q": "Gli strumenti",
+    "storia": "Al mercato coperto ci sono quattro banchi: azioni, obbligazioni, fondi, depositi. I Riva hanno 12.000 € in tasca e nessuna idea di che cosa stanno per comprare.",
+    "sai": [
+     "dire quanto costa tutta un’azienda",
+     "sapere chi viene pagato per primo se va male",
+     "scegliere dove tenere soldi che servono presto"
+    ]
+   },
+   "2": {
+    "q": "Rischio, tempo e costi",
+    "storia": "Dalla ruota si vede tutto il porto. Sale, scende, risale. Rally vuole il biglietto per la parte in cui si sale e basta.",
+    "sai": [
+     "calcolare quanto serve per tornare in pari",
+     "mescolare due cose rischiose e rischiare meno",
+     "riconoscere un costo piccolo che diventa grande"
+    ]
+   },
+   "3": {
+    "q": "Investire passo passo",
+    "storia": "Dal rifugio la cima sembra vicina. Rally vorrebbe correre su in un colpo. La guida gli chiede solo una cosa: a che passo riesci ad arrivarci?",
+    "sai": [
+     "scegliere se entrare subito o a tappe",
+     "calcolare a mente quando i soldi raddoppiano",
+     "rimettere in equilibrio un portafoglio senza vendere"
+    ]
+   },
+   "4": {
+    "q": "La testa dell’investitore",
+    "storia": "Nella casa degli specchi sembri più alto, più basso, più bravo. L’unico che non cambia mai sei tu, e tu sei l’ostacolo di questo capitolo.",
+    "sai": [
+     "accorgerti quando decide la paura",
+     "contare le fonti invece delle persone",
+     "distinguere la fortuna dalla bravura"
+    ]
+   },
+   "5": {
+    "q": "La pensione",
+    "storia": "Nella serra crescono piante che daranno frutti tra quarant’anni. Qualcuna la annaffi tu, qualcuna l’azienda, qualcuna chi non è ancora nato.",
+    "sai": [
+     "sapere chi pagherà la tua pensione",
+     "calcolare quanto cambia uscire prima o dopo",
+     "decidere dove mettere il TFR"
+    ]
+   },
+   "6": {
+    "q": "Leggere un’azienda",
+    "storia": "In officina un’azienda si apre come un motore. Dentro ci sono tre pezzi: quello che possiede, quello che incassa e quello che costa comprarla.",
+    "sai": [
+     "dire quanto resta ai soci, tolti i debiti",
+     "distinguere un utile dai soldi in cassa",
+     "capire quando un prezzo è troppo alto"
+    ]
+   },
+   "7": {
+    "q": "L’economia intorno",
+    "storia": "Dietro la diga c’è tutta l’acqua: tassi, cambi, crisi. Qualcuno apre una paratoia a Francoforte, e a valle si muove la tua rata.",
+    "sai": [
+     "capire perché la rata cambia prima dell’annuncio",
+     "girare un cambio senza sbagliare verso",
+     "riconoscere una notizia già vecchia"
+    ]
+   },
+   "8": {
+    "q": "Capire le notizie",
+    "storia": "Piove, e all’edicola i titoli sono tutti in prima pagina. Ognuno dice un numero vero. A ognuno manca un pezzo.",
+    "sai": [
+     "trovare il numero che il titolo non dice",
+     "distinguere deficit e debito",
+     "leggere un calo di Borsa in percentuale"
+    ]
+   }
+  },
+  "lez": [
+   {
+    "id": "basi-2-1",
+    "c": 1,
+    "i": 1,
+    "t": "Un’azione da 10 € può costare più di una da 100",
+    "p": "Quella da 10 € è più economica.",
+    "s": "10 € per 50 milioni di azioni fanno 500 milioni. 100 € per 2 milioni ne fanno 200: la prima azienda costa più del doppio.",
+    "da": [
+     "Azioni",
+     "Chi ha comprato la fetta più grande?"
+    ]
+   },
+   {
+    "id": "basi-2-2",
+    "c": 1,
+    "i": 2,
+    "t": "Prestare a Velonda o diventarne soci?",
+    "p": "Le obbligazioni sono sicure, le azioni no.",
+    "s": "Se l’azienda vale 60 e deve 80, chi ha prestato recupera il 75% e i soci zero. Se vale 200, i soci hanno 120 e chi ha prestato sempre 80.",
+    "da": [
+     "Obbligazioni"
+    ]
+   },
+   {
+    "id": "basi-2-4",
+    "c": 1,
+    "i": 3,
+    "t": "Un fondo ti toglie il rischio sbagliato",
+    "p": "Con 500 titoli dentro non posso perdere.",
+    "s": "Se uno fallisce perdi lo 0,2%. Se scende tutto il mercato del 30%, perdi il 30%.",
+    "da": [
+     "Fondi ed ETF"
+    ]
+   },
+   {
+    "id": "basi-2-5",
+    "c": 1,
+    "i": 4,
+    "t": "Dove metti i soldi che ti servono a giugno?",
+    "p": "I soldi fermi vanno sempre investiti.",
+    "s": "5.000 € al 2% per sei mesi diventano 5.050. Un −10% li porta a 4.500 proprio quando ti servono.",
+    "da": [
+     "Conti, depositi e liquidità"
+    ]
+   },
+   {
+    "id": "basi-2-3",
+    "c": 2,
+    "i": 1,
+    "t": "−50% e poi +50% non fa pari",
+    "p": "Dopo un −50% basta un +50% per tornare in pari.",
+    "s": "100 diventa 50, poi 75. Per tornare a 100 serve +100%.",
+    "da": [
+     "Rischio e rendimento"
+    ]
+   },
+   {
+    "id": "basi-3-2",
+    "c": 2,
+    "i": 2,
+    "t": "Due titoli rischiosi rischiano meno di uno",
+    "p": "Se unisco due cose rischiose, raddoppio il rischio.",
+    "s": "Due titoli che oscillano del 20% e si somigliano poco: insieme oscillano del 15,5%.",
+    "da": [
+     "Diversificare con i numeri"
+    ]
+   },
+   {
+    "id": "basi-3-3",
+    "c": 2,
+    "i": 3,
+    "t": "Aspettare riduce il rischio? Dipende quale",
+    "p": "Se aspetto abbastanza non posso perdere.",
+    "s": "La probabilità di perdere scende dal 37% in un anno al 15% in dieci. Il brutto finale però peggiora: da −21% a −29%.",
+    "da": [
+     "L’orizzonte temporale"
+    ]
+   },
+   {
+    "id": "basi-3-4",
+    "c": 2,
+    "i": 4,
+    "t": "L’1% l’anno si prende un quarto di tutto",
+    "p": "L’1% di costi è poca cosa.",
+    "s": "10.000 € al 6% per 30 anni diventano 57.435 €. Con l’1% di costi 43.219: un quarto in meno.",
+    "da": [
+     "I costi",
+     "Quanto pesa una commissione fissa?"
+    ]
+   },
+   {
+    "id": "basi-9-1",
+    "c": 3,
+    "i": 1,
+    "t": "Tutto subito o un po’ alla volta?",
+    "p": "Entrare a rate rende di più.",
+    "s": "12.000 € al 6%: tutti subito diventano 12.720 €. In dodici versamenti 12.387, perché metà dei soldi aspetta.",
+    "da": [
+     "Tutto subito o un po’ alla volta"
+    ]
+   },
+   {
+    "id": "basi-9-2",
+    "c": 3,
+    "i": 2,
+    "t": "Il tuo prezzo medio batte la media dei prezzi",
+    "p": "Se compro ogni mese pago il prezzo medio.",
+    "s": "Prezzi 10, 5 e 10 €: la media è 8,33, ma con 100 € al mese ogni quota ti costa 7,50.",
+    "da": [
+     "Comprare a prezzi diversi"
+    ]
+   },
+   {
+    "id": "basi-9-3",
+    "c": 3,
+    "i": 3,
+    "t": "Quanto ci mettono i soldi a raddoppiare?",
+    "p": "Al 3% servono 33 anni.",
+    "s": "Ne bastano 23 e mezzo. La stessa regola dice quando i prezzi dimezzano i soldi fermi.",
+    "da": [
+     "La regola del 72"
+    ]
+   },
+   {
+    "id": "basi-9-4",
+    "c": 3,
+    "i": 4,
+    "t": "Vendere quello che sale",
+    "p": "Chi va bene va lasciato correre.",
+    "s": "60 e 40: le azioni salgono del 30% e diventano il 66%. Rischi di più senza averlo deciso.",
+    "da": [
+     "Dividere e riequilibrare",
+     "Rimetti in equilibrio i due salvadanai"
+    ]
+   },
+   {
+    "id": "basi-10-1",
+    "c": 4,
+    "i": 1,
+    "t": "Perdere 100 pesa come vincere 200",
+    "p": "Valuto i miei investimenti a mente fredda.",
+    "s": "Molti rifiutano «vinci 150 o perdi 100», che in media regala 25 €.",
+    "da": [
+     "Le perdite fanno più male",
+     "Il prezzo che ti resta in testa"
+    ]
+   },
+   {
+    "id": "basi-10-2",
+    "c": 4,
+    "i": 2,
+    "t": "La fila sbagliata è lunga",
+    "p": "Se lo comprano tutti, qualcosa sapranno.",
+    "s": "Con indizi giusti al 60%, dopo due scelte uguali conviene ignorare il proprio indizio. Così sbagliano tutti insieme.",
+    "da": [
+     "Tutti comprano, compro anche io"
+    ]
+   },
+   {
+    "id": "basi-10-3",
+    "c": 4,
+    "i": 3,
+    "t": "Il calo lo vedi, il rimbalzo no",
+    "p": "Esco quando scende e rientro quando si calma.",
+    "s": "−20% e poi +30%: chi resta passa da 10.000 a 10.400 €. Chi esce dopo il calo resta a 8.000.",
+    "da": [
+     "Vendere nel momento peggiore"
+    ]
+   },
+   {
+    "id": "basi-10-4",
+    "c": 4,
+    "i": 4,
+    "t": "Tra mille scimmie una sembra un genio",
+    "p": "Chi batte il mercato per dieci anni è bravo.",
+    "s": "Su 1.024 persone che lanciano una moneta, in media una fa dieci teste di fila.",
+    "da": [
+     "Sentirsi più bravi del mercato"
+    ]
+   },
+   {
+    "id": "basi-14-1",
+    "c": 5,
+    "i": 1,
+    "t": "Chi paga la tua pensione?",
+    "p": "L’INPS mette da parte i miei contributi.",
+    "s": "Li usa oggi per chi è in pensione. Con 1,5 lavoratori per pensionato e contributi al 33%, la pensione media è metà del salario medio.",
+    "da": [
+     "La pensione pubblica"
+    ]
+   },
+   {
+    "id": "basi-14-2",
+    "c": 5,
+    "i": 2,
+    "t": "Tre anni in più valgono due volte",
+    "p": "Se esco tre anni dopo prendo solo qualche contributo in più.",
+    "s": "Montante di 300.000 €: a 64 anni 15.027 € l’anno, a 67 anni 16.542, prima ancora di contare i nuovi contributi.",
+    "da": [
+     "Come si calcola la pensione",
+     "Il mese che manca alla pensione"
+    ]
+   },
+   {
+    "id": "basi-14-3",
+    "c": 5,
+    "i": 3,
+    "t": "1.000 € versati che ne costano 670",
+    "p": "Nel fondo i soldi sono bloccati, quindi non conviene.",
+    "s": "Se la tua aliquota è il 33%, 1.000 € versati costano 670 €. Le tasse arrivano dopo, e più basse.",
+    "da": [
+     "I fondi pensione"
+    ]
+   },
+   {
+    "id": "basi-14-4",
+    "c": 5,
+    "i": 4,
+    "t": "TFR: in azienda o nel fondo?",
+    "p": "In azienda è garantito, quindi è meglio.",
+    "s": "Rinunciare a un contributo del datore dell’1,5% su 30.000 € vuol dire lasciare 450 € l’anno.",
+    "da": [
+     "TFR: in azienda o nel fondo?"
+    ]
+   },
+   {
+    "id": "basi-5-1",
+    "c": 6,
+    "i": 1,
+    "t": "Ha una fabbrica da dieci milioni. Quanto vale per i soci?",
+    "p": "Più cose possiede, più è ricca.",
+    "s": "10 milioni di beni e 8 di debiti: ai soci restano 2. Se i beni perdono il 20%, non resta niente.",
+    "da": [
+     "Lo stato patrimoniale"
+    ]
+   },
+   {
+    "id": "basi-5-2",
+    "c": 6,
+    "i": 2,
+    "t": "Il bar pieno con il conto vuoto",
+    "p": "Se guadagna, ha i soldi.",
+    "s": "Vende 10.000 € a chi paga tra due mesi e ne spende 7.000 oggi: utile +3.000, cassa −7.000.",
+    "da": [
+     "Il conto economico",
+     "Utile non è cassa",
+     "Il bar pieno e il conto vuoto"
+    ]
+   },
+   {
+    "id": "basi-5-4",
+    "c": 6,
+    "i": 3,
+    "t": "Un’ottima azienda può essere un pessimo affare",
+    "p": "Se l’azienda è ottima, conviene comprarla.",
+    "s": "Stessi utili, +10% l’anno per dieci anni, e alla fine tutte e due valgono 15 volte gli utili. Pagata 50 volte perde il 22%, pagata 12 guadagna il 224%.",
+    "da": [
+     "Prezzo e valore"
+    ]
+   },
+   {
+    "id": "basi-6-1",
+    "c": 7,
+    "i": 1,
+    "t": "Una riunione a Francoforte cambia la tua rata",
+    "p": "La banca centrale decide tutti i tassi.",
+    "s": "Decide quelli brevissimi. Un punto in più su un variabile da 150.000 € costa circa 80 € al mese, mentre il fisso si è già mosso prima.",
+    "da": [
+     "Banche centrali e tassi"
+    ]
+   },
+   {
+    "id": "basi-6-2",
+    "c": 7,
+    "i": 2,
+    "t": "La vacanza rincara a prezzo fermo",
+    "p": "Se il prezzo in dollari è lo stesso, spendo uguale.",
+    "s": "1.100 dollari costano 1.000 € con il cambio a 1,10 e 1.100 € con il cambio a 1.",
+    "da": [
+     "I cambi",
+     "La vacanza costa di più a prezzo fermo"
+    ]
+   },
+   {
+    "id": "basi-6-3",
+    "c": 7,
+    "i": 3,
+    "t": "La recessione comincia prima dell’annuncio",
+    "p": "La crisi inizia quando la danno al telegiornale.",
+    "s": "I dati escono settimane dopo la fine del trimestre e poi vengono corretti. Le scorte e gli ordini parlano prima.",
+    "da": [
+     "Il ciclo economico"
+    ]
+   },
+   {
+    "id": "basi-15-1",
+    "c": 8,
+    "i": 1,
+    "t": "La disoccupazione scende e nessuno ha trovato lavoro",
+    "p": "Se scende la disoccupazione, più gente lavora.",
+    "s": "100 persone, 10 cercano lavoro: 10%. Tre smettono di cercare e il tasso scende al 7,2%.",
+    "da": [
+     "PIL, inflazione, disoccupazione"
+    ]
+   },
+   {
+    "id": "basi-15-2",
+    "c": 8,
+    "i": 2,
+    "t": "Il deficit scende e il debito sale",
+    "p": "Meno deficit vuol dire meno debito.",
+    "s": "Da 70 a 60 miliardi di deficit: il debito cresce ancora di 60.",
+    "da": [
+     "Deficit e debito pubblico"
+    ]
+   },
+   {
+    "id": "basi-15-3",
+    "c": 8,
+    "i": 3,
+    "t": "Lo spread sale: quando lo paghi?",
+    "p": "Lo spread riguarda solo chi ha titoli di Stato.",
+    "s": "Su 3.000 miliardi di debito un punto in più costa circa 4 miliardi il primo anno e 30 a regime, man mano che i titoli si rinnovano.",
+    "da": [
+     "Spread e rating"
+    ]
+   },
+   {
+    "id": "basi-15-4",
+    "c": 8,
+    "i": 4,
+    "t": "La Borsa ha «bruciato» 200 punti",
+    "p": "200 punti sono un crollo.",
+    "s": "Se l’indice è a 40.000 è lo 0,5%. Se è a 4.000 è il 5%. E nessuno ha bruciato banconote.",
+    "da": [
+     "Gli indici di Borsa",
+     "Il titolo di giornale che inganna"
+    ]
+   },
+   {
+    "id": "finale-Ba2",
+    "c": 8,
+    "i": 5,
+    "t": "Il prezzo dell’attesa",
+    "p": "Rimandare di un anno cambia poco.",
+    "s": "Prova finale: un obiettivo, due strade e un anno di ritardo da mettere in conto.",
+    "da": [
+     "Prova finale · Il prezzo dell’attesa"
+    ]
+   }
+  ]
+ },
+ "Nu1": {
+  "area": "basi",
+  "cap": {
+   "1": {
+    "q": "Quanto vale oggi un euro di domani?",
+    "storia": "Dalla stazione i treni partono solo in due direzioni: ieri e domani. Ogni euro ha un biglietto con la data. Marco vuole pagarti, ma tra un anno.",
+    "sai": [
+     "dire quanto vale oggi una somma che arriva dopo",
+     "trovare il tasso che rende pari due offerte",
+     "confrontare due tassi che si pagano a scadenze diverse"
+    ]
+   },
+   "2": {
+    "q": "Quanto vale una fila di pagamenti?",
+    "storia": "Il treno ha trenta vagoni tutti uguali, uno per anno. Rally guarda il primo e l’ultimo, e giura che pesano lo stesso.",
+    "sai": [
+     "sommare una fila di pagamenti senza farli uno per uno",
+     "trovare quanto versare per arrivare a una cifra",
+     "dare un prezzo a qualcosa che non finisce mai"
+    ]
+   },
+   "3": {
+    "q": "Quanto ho guadagnato davvero?",
+    "storia": "Alla pesa pubblica si pesa quello che è rimasto, non quello che è scritto sul cartello. Nora ha un foglio con scritto +10%, e 10 € in più in tasca.",
+    "sai": [
+     "riconoscere una media che racconta bugie",
+     "separare il lavoro del fondo dalle tue date",
+     "moltiplicare le percentuali invece di sommarle"
+    ]
+   },
+   "4": {
+    "q": "Come racconto mille numeri con tre?",
+    "storia": "Allo stadio corrono in mille, e il tabellone mostra un numero solo. Oggi impari a chiedere gli altri due.",
+    "sai": [
+     "scegliere tra media e mediana",
+     "misurare quanto ci si allontana dal centro",
+     "scoprire un gioco che vince sempre e perde soldi"
+    ]
+   },
+   "5": {
+    "q": "Due cose si muovono insieme?",
+    "storia": "La giostra ha due posti legati da un filo che non si vede. A volte salgono insieme. A volte uno sale e l’altro no.",
+    "sai": [
+     "calcolare quanto rischio sparisce mescolando",
+     "capire se un legame è una causa",
+     "trovare la terza cosa nascosta"
+    ]
+   },
+   "6": {
+    "q": "Quanto è probabile?",
+    "storia": "Sotto il tendone un mago vende scatole chiuse, e una campanella suona ogni volta che fiuta un guaio. Suona spesso.",
+    "sai": [
+     "dire quante volte ha ragione un allarme",
+     "dare un prezzo a una scommessa",
+     "capire quando la media non basta"
+    ]
+   },
+   "7": {
+    "q": "Che forma ha il caso?",
+    "storia": "In fonderia si fanno campane tutte uguali. Poi una mattina ne esce una storta, e il fonditore dice che era impossibile.",
+    "sai": [
+     "riconoscere una serie fortunata",
+     "sapere che cosa la campana non vede",
+     "dire di quanto balla una simulazione"
+    ]
+   },
+   "8": {
+    "q": "Posso fidarmi di un campione?",
+    "storia": "Per sapere se il brodo è salato non serve berlo tutto. Basta un cucchiaio, se prima hai mescolato bene.",
+    "sai": [
+     "scegliere quanti dati servono",
+     "leggere un intervallo al 95%",
+     "accorgerti quando un campione è storto"
+    ]
+   },
+   "9": {
+    "q": "È bravura o fortuna?",
+    "storia": "Al tiro a segno c’è sempre qualcuno che fa centro. Il proprietario del banco non dice mai quanti hanno provato.",
+    "sai": [
+     "capire che cosa vuol dire «significativo»",
+     "dare un costo a ogni tipo di errore",
+     "scegliere una soglia che conviene"
+    ]
+   },
+   "10": {
+    "q": "Una retta tra due variabili",
+    "storia": "La funivia va dritta, la montagna no. Finché resta vicina al fianco si vede tutto. Poi il cavo continua, e sotto non c’è più niente.",
+    "sai": [
+     "disegnare la retta che passa tra i punti",
+     "fermarti dove finiscono i dati",
+     "spiegare a Nora perché il fondo guadagna e lei no"
+    ]
+   }
+  },
+  "lez": [
+   {
+    "id": "studio-Nu1-1",
+    "c": 1,
+    "i": 1,
+    "t": "100 € oggi o 110 tra un anno?",
+    "p": "Si sceglie la cifra più alta.",
+    "s": "Se i tuoi soldi rendono il 10% le due offerte sono uguali. Se rendono il 4%, i 110 € di domani ne valgono 105,77 oggi.",
+    "da": [
+     "Il prezzo dell’attesa",
+     "Il premio del quiz lo vuoi adesso?"
+    ]
+   },
+   {
+    "id": "pratica-effettivo",
+    "c": 1,
+    "i": 2,
+    "t": "12% in due rate fa 12,36%",
+    "p": "12% l’anno è 12% comunque lo paghi.",
+    "s": "12,36% se pagato due volte l’anno, 12,68% ogni mese, 12,75% in ogni istante.",
+    "da": [
+     "Il secondo semestre rende di più?"
+    ]
+   },
+   {
+    "id": "studio-Nu1-2",
+    "c": 2,
+    "i": 1,
+    "t": "Versare a gennaio o a dicembre?",
+    "p": "Conta quanto verso, non quando.",
+    "s": "1.000 € l’anno per 30 anni al 5%: 66.439 € versando a fine anno, 69.761 a inizio anno. Stessi soldi, 3.322 € di differenza.",
+    "da": [
+     "Quando cade la prima rata?",
+     "Il robot che deposita a mezzanotte"
+    ]
+   },
+   {
+    "id": "pratica-perpetua",
+    "c": 2,
+    "i": 2,
+    "t": "300 € per sempre costano 6.000",
+    "p": "Una rendita che non finisce mai vale infinito.",
+    "s": "Al 5% vale 6.000 €. I primi trent’anni ne fanno già 4.612.",
+    "da": [
+     "La borsa di studio che dura per sempre"
+    ]
+   },
+   {
+    "id": "studio-Nu1-3",
+    "c": 3,
+    "i": 1,
+    "t": "Media +5%, soldi persi",
+    "p": "Chi ha la media più alta arriva più lontano.",
+    "s": "+50% e −40%: media +5%, ma 100 € diventano 90. Due anni a −5% ne lasciano 90,25.",
+    "da": [
+     "Il rendimento che resta",
+     "Chi vince la gara dei due anni?"
+    ]
+   },
+   {
+    "id": "pratica-flussi",
+    "c": 3,
+    "i": 2,
+    "t": "Il fondo fa +10%, tu guadagni 10 €",
+    "p": "Se il fondo ha fatto +10%, ho guadagnato il 10%.",
+    "s": "Il fondo fa +10%, tu versi 900 € dopo la salita: hai guadagnato 10 € su mille, circa l’1,8%.",
+    "da": [
+     "Il giorno in cui hai versato di più"
+    ]
+   },
+   {
+    "id": "studio-Nu1-4",
+    "c": 4,
+    "i": 1,
+    "t": "Lo stipendio medio che non prende nessuno",
+    "p": "La media racconta la persona tipica.",
+    "s": "Quattro stipendi da 1.500 € e uno da 9.000: la media è 3.000, la persona al centro ne prende 1.500.",
+    "da": [
+     "Il valore tipico",
+     "Il cantante che fa salire gli stipendi"
+    ]
+   },
+   {
+    "id": "pratica-dispersione",
+    "c": 4,
+    "i": 2,
+    "t": "Due corrieri, la stessa media",
+    "p": "Stessa media, stesso servizio.",
+    "s": "Uno arriva sempre in 20 minuti, l’altro in 10 o in 30. Se prometti 25 minuti, il secondo sbaglia una volta su due.",
+    "da": [
+     "Due corrieri, lo stesso tempo medio",
+     "Dispersione totale e risultati sotto soglia"
+    ]
+   },
+   {
+    "id": "studio27-I-005.2",
+    "c": 4,
+    "i": 3,
+    "t": "Vince 95 volte su 100 e perde soldi",
+    "p": "Se guadagna quasi sempre, è un buon affare.",
+    "s": "95 volte +1 €, 5 volte −25 €: in media perdi 30 centesimi a mano.",
+    "da": [
+     "Quanto contano gli esiti estremi"
+    ]
+   },
+   {
+    "id": "studio-Nu1-5",
+    "c": 5,
+    "i": 1,
+    "t": "Quanto rischio sparisce mescolando?",
+    "p": "Se non sono legati, il rischio si annulla.",
+    "s": "Due titoli al 20%: insieme 20% se identici, 14,1% se slegati, zero solo se opposti.",
+    "da": [
+     "Due titoli insieme",
+     "Il duetto che riduce le oscillazioni"
+    ]
+   },
+   {
+    "id": "pratica-correlazione",
+    "c": 5,
+    "i": 2,
+    "t": "I gelati non fanno vendere occhiali",
+    "p": "Se due cose si muovono insieme, una causa l’altra.",
+    "s": "L’estate spiega entrambe: tolta la temperatura, un legame di 0,81 diventa zero.",
+    "da": [
+     "Gelati, occhiali e una causa nascosta"
+    ]
+   },
+   {
+    "id": "studio-Nu1-6",
+    "c": 6,
+    "i": 1,
+    "t": "Suona l’allarme: quanto devi preoccuparti?",
+    "p": "Se scopre 8 fallimenti su 10, ha ragione all’80%.",
+    "s": "Su 100 imprese segnala 8 vere e 12 false: quando suona, il rischio è il 40%.",
+    "da": [
+     "La notizia cambia le probabilità",
+     "Il rilevatore di banconote false"
+    ]
+   },
+   {
+    "id": "pratica-atteso",
+    "c": 6,
+    "i": 2,
+    "t": "Quanto paghi per aprire la scatola?",
+    "p": "Se in media conviene, si gioca sempre.",
+    "s": "60 € una volta su cinque valgono 12 € in media. Con i soldi dell’affitto in mano, la risposta cambia.",
+    "da": [
+     "Apri la scatola o scegli il premio sicuro?"
+    ]
+   },
+   {
+    "id": "studio-Nu1-7",
+    "c": 7,
+    "i": 1,
+    "t": "Tre gol su tre: talento o caso?",
+    "p": "Una serie perfetta non capita per caso.",
+    "s": "Capita una volta su otto. E su 100 prestiti al 2% di rischio, nessun fallimento succede nel 13% dei casi.",
+    "da": [
+     "Scegliere una distribuzione",
+     "La tripletta di Rally",
+     "Contare insolvenze o misurare perdite"
+    ]
+   },
+   {
+    "id": "pratica-coda",
+    "c": 7,
+    "i": 2,
+    "t": "Il giorno che non doveva esistere",
+    "p": "Oltre tre deviazioni non si va quasi mai.",
+    "s": "Con la campana, un −5 deviazioni capiterebbe ogni 14.000 anni. I mercati ne hanno visti più di uno in una vita.",
+    "da": [
+     "Il giorno fuori dalla campana",
+     "Due rendimenti dopo la notizia"
+    ]
+   },
+   {
+    "id": "studio27-I-009.1",
+    "c": 7,
+    "i": 3,
+    "t": "Quante volte devi rigiocare il caso?",
+    "p": "Mille simulazioni bastano per tutto.",
+    "s": "Per una probabilità del 5% lasciano un errore di ±0,7 punti. Per dividerlo per dieci ne servono centomila.",
+    "da": [
+     "Rigiocare ieri con le posizioni odierne",
+     "Quante simulazioni bastano per una stima"
+    ]
+   },
+   {
+    "id": "studio-Nu1-8",
+    "c": 8,
+    "i": 1,
+    "t": "Quattro volte i dati, metà dell’errore",
+    "p": "Con il doppio dei dati sono preciso il doppio.",
+    "s": "Da 25 a 100 scontrini l’errore scende da 2 a 1 €. Per dimezzarlo ancora ne servono 400.",
+    "da": [
+     "La precisione di un campione",
+     "Quanti scontrini devi leggere?"
+    ]
+   },
+   {
+    "id": "pratica-intervallo",
+    "c": 8,
+    "i": 2,
+    "t": "Che cosa vuol dire davvero 95%",
+    "p": "C’è il 95% di probabilità che il valore vero sia qui.",
+    "s": "Vuol dire che il metodo sbaglia una volta su venti. Il tuo intervallo o ha preso il bersaglio o l’ha mancato.",
+    "da": [
+     "Il bersaglio invisibile"
+    ]
+   },
+   {
+    "id": "studio-Nu1-9",
+    "c": 9,
+    "i": 1,
+    "t": "Un risultato «significativo» può essere falso",
+    "p": "p = 0,03 vuol dire 3% di probabilità che sia un caso.",
+    "s": "Se una sola idea su dieci è buona, il 36% dei risultati «significativi» è falso.",
+    "da": [
+     "Una prova contro il caso",
+     "La moneta di Rally è truccata?"
+    ]
+   },
+   {
+    "id": "pratica-potenza",
+    "c": 9,
+    "i": 2,
+    "t": "L’errore che costa di più",
+    "p": "Il controllo migliore è il più severo.",
+    "s": "Su 10.000 pagamenti blocchi 100 clienti onesti per trovare 16 frodi su 20.",
+    "da": [
+     "Allarme in filiale",
+     "Due test davanti a un valore estremo"
+    ]
+   },
+   {
+    "id": "studio-Nu1-10",
+    "c": 10,
+    "i": 1,
+    "t": "Tre bibite in più per ogni grado",
+    "p": "La retta vale per qualsiasi temperatura.",
+    "s": "10 + 3 × gradi: a 30° prevede 100 bibite, a −5° ne prevede −5.",
+    "da": [
+     "Leggere la retta",
+     "Il chiosco sul lungomare"
+    ]
+   },
+   {
+    "id": "pratica-rquadro",
+    "c": 10,
+    "i": 2,
+    "t": "Spiega il 75% e prevede male",
+    "p": "Se spiega tanto, prevede bene.",
+    "s": "Gli errori scendono da 100 a 25: R² = 75%. Ma due serie che salgono per conto loro arrivano vicino al 100%.",
+    "da": [
+     "Quanto spiega davvero la retta?"
+    ]
+   },
+   {
+    "id": "finale-Nu1",
+    "c": 10,
+    "i": 3,
+    "t": "Il gestore guadagna e il cliente no",
+    "p": "Due numeri diversi sullo stesso fondo: uno è sbagliato.",
+    "s": "Sono veri tutti e due. Tocca a te spiegare a Nora perché.",
+    "da": [
+     "Prova finale · Il gestore guadagna e il cliente no?"
+    ]
+   }
+  ]
  }
 }

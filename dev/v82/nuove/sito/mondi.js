@@ -4,6 +4,7 @@
 import {MAPPA} from './mappa.js';
 import {costruisci,GUARDAROBA} from './citta.js';
 const B='#191b21',S='#121b2f';
+export const QUI=new URL('./',import.meta.url).href;
 const svg=(v,d,o='')=>`<svg viewBox="${v}" fill="none" stroke="${B}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ${o}>${d}</svg>`;
 const url=(w,h,d)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`)}")`;
 const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -25,7 +26,7 @@ const COSTUMI={
   ballerino:CAP(`<path d="M63 38l4.500 10 11 1-8.500 7.500 2.500 11-9.500-5.500L53.500 67.500l2.500-11-8.500-7.500 11-1z" fill="#ff7bc1"/><path d="M98 38l4.500 10 11 1-8.500 7.500 2.500 11-9.500-5.500-9.500 5.500 2.500-11-8.500-7.500 11-1z" fill="#ff7bc1"/><path d="M76 53h9"/><path d="M64 106l16 7 16-7v16l-16-7-16 7z" fill="#5fe3e0"/>`)
 };
 Object.assign(COSTUMI,GUARDAROBA);
-export const rally=(posa='calmo',costume,alto=100)=>`<span class="rally" style="height:${alto}px;width:${Math.round(alto*228/236)}px"><img src="./lezioni/rally/${posa}.svg" alt="">${costume&&COSTUMI[costume]?svg('-34 -44 228 236',COSTUMI[costume]):''}</span>`;
+export const rally=(posa='calmo',costume,alto=100)=>`<span class="rally" style="height:${alto}px;width:${Math.round(alto*228/236)}px"><img src="${QUI}rally/${posa}.svg" alt="">${costume&&COSTUMI[costume]?svg('-34 -44 228 236',COSTUMI[costume]):''}</span>`;
 
 /* ---- gli edifici, visti da fuori. Poggiano tutti su y=196 ---- */
 const porta=`<path d="M58 196V167a14 14 0 0 1 28 0v29Z" fill="#ad5732"/><circle cx="80" cy="181" r="2.3" stroke="none" fill="#ffdc54"/>`,Y='#ffeb8c',V='#bce6ff';
@@ -39,6 +40,8 @@ const EDIFICI={
   faro:[10,12,124,`<path d="M47 176L56 61H88L97 176Z" fill="#fff"/><path d="M54 91L56 67H88L90 91ZM51 114H93L95 140H49Z" fill="#ff6669"/><path d="M58 69V41H86V69Z" fill="${Y}"/><path d="M72 42V67"/><path d="M50 71V62H94V71ZM64 176V157a8 8 0 0 1 16 0V176Z" fill="${S}"/><path d="M53 42L72 22L91 42Z" fill="#ff696b"/><circle cx="72" cy="19" r="4" fill="${Y}"/><path d="M14 196Q18 170 46 173H98Q126 170 130 196Z" fill="#a8bcd5"/>`],
   balera:[0,44,144,`<path d="M72 78V52" /><circle cx="72" cy="60" r="13" fill="#d9f6ff"/><path d="M59 60h26M72 47v26M62 52q10 6 20 0M62 68q10-6 20 0" stroke-width="1.7"/><path d="M14 196V112Q72 58 130 112V196Z" fill="#ff7bc1"/><path d="M106 98Q120 104 128 113V194H106Z" fill="#e2559f" stroke="none"/><path d="M6 118H138V130H6Z" fill="#fff"/>${R(9,i=>`<circle cx="${15+i*14.200}" cy="124" r="2.600" fill="${i%2?Y:'#5fe3e0'}" stroke-width="1.500"/>`)}<path d="M50 196V152a22 16 0 0 1 44 0v44z" fill="${S}"/><path d="M72 140v56" stroke="#5fe3e0" stroke-width="2"/>${[30,114].map(x=>`<rect x="${x-9}" y="146" width="18" height="24" rx="9" fill="${Y}"/>`).join('')}`]
 };
+// il disegno nudo di un edificio: [x, y, larghezza, contenuto]. Il palazzo ne prende il tetto
+export const sagoma=id=>EDIFICI[id];
 // quota: da 0 (lotto vuoto) a 1 (in piedi)
 export function edificio(id,quota=1,{n='',alto=170,titolo=''}={}){
   const E=EDIFICI[id];

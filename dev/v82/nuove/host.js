@@ -19,7 +19,7 @@ function ordina100(x,righe){
 }
 const segno100=(e,id)=>e.id===id||!!e.nuova?.chiavi.some(k=>'lez:'+k===id);
 const fatta100=e=>e.nuova?e.nuova.chiavi.every(isHad):isHad(e.key);
-function Nuova100({nav,rid,id}){
+function Nuova100({nav,rid,id,casa,da,amico}){
  const ref=useRef(null),r=rotta79(rid),e=sequenza91(r).find(a=>a.id===id),[male,riprova]=useState(0);
  useEffect(()=>{
   if(!e)return;
@@ -27,21 +27,23 @@ function Nuova100({nav,rid,id}){
   markSeen(e.l);memorizza79(e.l);segna91(r,e);
   const sorelle=sezione91(e.x).filter(a=>a.nuova);
   const voti=Object.values(s.nuove100||{}).filter(v=>v.t).sort((a,b)=>b.t-a.t).slice(0,4),media=voti.length?voti.reduce((a,v)=>a+(v.s||0),0)/voti.length:0;
-  const registra=v=>s2set(q=>({nuove100:{...q.nuove100,[n.id]:{...q.nuove100?.[n.id],...v}}}));
-  const segna=({s:voto})=>{
+  const registra=v=>annota100(n.id,v);let contata=false;
+  const segna=({s:voto,fondo,detto})=>{
+   if(fondo)registra({f:1});if(detto)registra({d:detto});if(da==='fondo'){addXp(10);return}
+   if(contata){addXp(5);return}contata=true;
    const prima=!fatta100(e);
-   registra({s:voto,t:Date.now()});
+   registra({s:voto,t:Date.now(),g:prima?0:s2get().nuove100?.[n.id]?.g||0});if(s.ripresa100)s2set({ripresa100:null});
    if(prima){s2set(q=>({basi:[...new Set([...q.basi,...n.chiavi])]}));n.chiavi.forEach(k=>K.albumLearn(k))}
    else n.chiavi.forEach(k=>K.albumReview(k,voto>=0));
    addXp(prima?20:5);s2set({lezione95:dayKey()});
    return {fatte:sorelle.filter(fatta100).length,tot:sorelle.length};
   };
   // il passo dopo si sceglie quando serve: può essere una lezione, un caso o la verifica del capitolo
-  const dopo={t:'Continua',vai:()=>{const p=dopo91(r,e);capFatto(e.x)?apriFesta95(nav,e.x,true):p?apriPasso91(nav,r,p,true):nav.back()}};
-  import('./lezioni/apri.js').then(m=>vivo&&ref.current&&m.apri(ref.current,{corso:e.x.corso.code,area:P.area,capitolo:n.c,numero:n.i,
+  const dopo=casa?{vai:()=>nav.back()}:{t:'Continua',vai:()=>{const p=dopo91(r,e);capFatto(e.x)?apriFesta95(nav,e.x,true):p?apriPasso91(nav,r,p,true):nav.back()}};
+  carica100().then(m=>vivo&&ref.current&&m.apri(ref.current,{corso:e.x.corso.code,area:P.area,capitolo:n.c,numero:n.i,
    livello:media>=1.5?1:media<=-1?-1:0,segna,esci:()=>nav.back(),dopo,
    appunto:{testo:s.nuove100?.[n.id]?.x||'',salva:x=>registra({x})},
-   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai}
+   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
   })).catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[id,male>=0?male:0]);

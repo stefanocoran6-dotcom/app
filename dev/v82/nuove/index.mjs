@@ -13,9 +13,13 @@ export function integra100(s){
  uno('const aperto=lista.find(e=>e.id===cerca);','const aperto=lista.find(e=>segno100(e,cerca));');
  uno(' const aperta=v.find(e=>e.id===ultima)||v.find(e=>note.includes(e.id));',' const aperta=v.find(e=>segno100(e,ultima))||v.find(e=>note.some(n=>segno100(e,n)));');
  s=s.replaceAll('e.l.minutes','(e.min||e.l.minutes)');
- const codice=readFileSync(qui('host.js'),'utf8').replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
- uno('const SCREENS = {',codice+'\nconst SCREENS = {\n nuova100:p=>html`<${Nuova100} key=${p.id} ...${p}/>`,');
+ uno(' /* IT78 */if (LANG === "it") return html`<${Learn82} nav=${nav}/>`;/* /IT78 */',' /* IT78 */if (LANG === "it") return html`<${basi100()?Casa100:Learn82} nav=${nav}/>`;/* /IT78 */');
+ uno('completa=${()=>mostra95(false)}','completa=${()=>{subito100();enter(()=>auth.guest())}}');
+ uno("  if(chiedi95&&!inv)body=html`<${Caffe95}","  const inv100=useMemo(()=>!dopo&&!inv&&invito100(),[]);\n  useEffect(()=>{if(inv100){subito100(inv100);enter(()=>auth.guest())}},[]);\n  if(inv100)body=html`<div class=\"o-scr\" style=\"background:#9fd8ff\"></div>`;\n  else if(chiedi95&&!inv)body=html`<${Caffe95}");
+ uno('function Corso79({nav,code,vista}){','function Corso79({nav,code,vista}){\n if(PROGRAMMA100[code]&&LANG===\'it\')return html`<${Verso100} nav=${nav} code=${code}/>`;');
+ const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
+ uno('const SCREENS = {',codice+'\nconst SCREENS = {\n nuova100:p=>html`<${Nuova100} key=${p.id} ...${p}/>`,\n prova100:p=>html`<${Prova100} ...${p}/>`,');
  return s;
 }
 export function copia100(sito){cpSync(fileURLToPath(qui('sito')),join(sito,'lezioni'),{recursive:true})}
-export const guscio100=['apri.js','motore.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','base.css','motore.css','katex/katex.min.css','bricolage.woff2','testi/Ba1.json'].map(f=>'./lezioni/'+f);
+export const guscio100=['apri.js','motore.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','base.css','motore.css','palazzo.js','quadro.js','palazzo.css','palazzi.json','katex/katex.min.css','bricolage.woff2','testi/Ba1.json','testi/Ba2.json','testi/Nu1.json'].map(f=>'./lezioni/'+f);

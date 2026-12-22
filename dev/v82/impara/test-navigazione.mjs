@@ -67,7 +67,10 @@ function verifica(){
   assert.ok(testo(apri).includes(c.title),c.code);
   assert.ok(testo(apri).includes('Capitolo '+x.n+' di '+c.caps.length),c.code);
   assert.equal(visita(apri.props.onClick,'corso79').code,c.code,r.title);
-  const corso=Corso79({nav,code:c.code});
+  // Dal 22 dicembre i corsi di base con le lezioni nuove si aprono nel palazzo (dev/v82/nuove/casa.js)
+  const palazzo=!!PROGRAMMA100[c.code],corso=Corso79({nav,code:c.code});
+  assert.equal(basi100(),palazzo,c.code);
+  if(palazzo){assert.equal(corso.type,Verso100);assert.equal(corso.props.code,c.code)}
   const v=corso94(c,s),locale=piano91(rotta79(c.code),s);
   assert.equal(v.p.lezioni,locale.lezioni);
   assert.equal(v.p.attivita,locale.attivita);
@@ -81,18 +84,20 @@ function verifica(){
    assert.ok(testo(avvio).includes('Capitolo '+x.n+' di '+c.caps.length),c.code);
    assert.ok(testo(avvio).includes(e.titolo),e.id);
    assert.equal(testo(unico(nodi(home,'h1'),r.title)),e.titolo);
-   if(!r.course){
+   if(!r.course&&!palazzo){
     const programma=unico(nodi(corso,Item79).filter(a=>a.props.title===titolo79(r)),r.title);
     assert.equal(visita(programma.props.click,'tappe79').rid,r.id);
    }
    assert.equal(v.mio,true,r.title);
    assert.equal(v.r.id,r.id,r.title);
    assert.equal(v.e.id,e.id,r.title);
+   if(!palazzo){
    const lista=unico(nodi(corso,Capitoli92),'Indice '+c.code);
    assert.equal(lista.props.p.prossimo?.id,e.id,c.code);
    const indice=Capitoli92(lista.props);
    const moneta=unico(nodi(indice,Item79).filter(n=>n.props.icon===Coin81),r.title+' · C nel corso');
    assert.equal(moneta.props.title,x.q,r.title);
+   }
    assert.equal(statoCap92(x,s,v.p).prossima?.id,e.id,r.title);
   }
   visita(pulsante(home,'tutte94','Tutte le materie').props.onClick,'catalogo');
@@ -104,6 +109,7 @@ function verifica(){
    // La visita al capitolo può aggiungere un corso alla raccolta di studio,
    // ma il segnalibro cambia solo quando viene aperto un passo.
    const dati=s=>JSON.stringify([s.rotta78,s.cammino91,s.chapter81,s.seen,s.focus79,s.basi]);
+   if(!palazzo){
    const indice=Capitoli92(unico(nodi(corso,Capitoli92),c.code).props);
    const scelta=nodi(indice,Item79).find(n=>n.props.icon===Coin81);
    const param=visita(scelta.props.click,'percorso');
@@ -113,6 +119,7 @@ function verifica(){
    const elenco=unico(nodi(scheda,Capitolo91),x.q);
    assert.equal(elenco.props.stato.prossima.id,e.id);
    assert.equal(elenco.props.r.id,r.id);
+   }
    assert.equal(dati(riapri()),dati(s));
   }
   if(!e)assert.equal(visita(cta.props.action,'corso79').code,c.code);
@@ -179,7 +186,7 @@ function verifica(){
      corsi.add(c.code);
      const corso=schermo(voce(b,c.title,c===e.x.corso),'corso79');
      assert.equal(corso.param.code,c.code);
-     assert.equal(corso.vista.props.title,c.title);
+     if(PROGRAMMA100[c.code])assert.equal(corso.vista.type,Verso100);else assert.equal(corso.vista.props.title,c.title);
      assert.equal(corso94(c).mio,c===e.x.corso);
      assert.equal(attiva79().id,r.id);
      assert.equal(piano91(r).prossimo.id,e.id);

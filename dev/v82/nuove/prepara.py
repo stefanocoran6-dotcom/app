@@ -1,0 +1,37 @@
+"""Costruisce sito/palazzi.json: che cosa c'è in ogni stanza delle Basi. Legge programma e testi, non inventa niente.
+uso: python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>"""
+import json,sys,os,re
+S=sys.argv[1].rstrip('/')+'/'; QUI=os.path.dirname(os.path.abspath(__file__))+'/'
+BASI=['Ba1','Ba2','Nu1','Nu2']
+L=json.load(open(S+'lezioni.json',encoding='utf-8')); C={c['k']:c for c in json.load(open(S+'corsi.json',encoding='utf-8'))}
+def nome(l):
+    n=next((p for p in l['passi'] if p.get('k')=='formula'),None)
+    if not n: return None
+    r=[x for x in n.get('righe',[]) if x[1]]
+    return {'n':n['nome'],'f':r[-1][1] if r else None}
+out=[]
+for k in BASI:
+    f=S+f'testi/{k}.json'; T={(l['cap'],l['i']):l for l in json.load(open(f,encoding='utf-8'))} if os.path.exists(f) else {}
+    c=C[k]; caps=[]
+    for x in c['cap']:
+        lez=[]
+        for l in [l for l in L if l['k']==k and l['c']==x['n']]:
+            t=T.get((l['c'],l['i'])); v={'i':l['i'],'t':l['t'],'p':l['p'],'da':l['d']}
+            s=next((p for p in t['passi'] if p['k']=='stima'),None) if t else None
+            if s: v['dom']=re.sub(r'\\\(.*?\\\)|\*\*','',((s.get('x') or '')+' '+s['q']).strip())
+            if t: v.update(scena=[s[:2] for s in t['scena'] if s[0]!='freccia'],adesso=t['adesso'],vero=t.get('vero'),sotto=nome(t))
+            lez.append(v)
+        caps.append({'n':x['n'],'q':x['q'],'storia':x.get('storia'),'sai':x.get('sai'),'lez':lez})
+    out.append({'k':k,'t':c['t'],'cap':caps})
+# il programma: titoli, idea di partenza e lezioni di origine, solo per i corsi già scritti
+P={}
+for c in out:
+    if not all('scena' in l for x in c['cap'] for l in x['lez']): continue
+    P[c['k']]={'area':C[c['k']]['area'],'cap':{str(x['n']):{k:x[k] for k in('q','storia','sai')} for x in c['cap']},
+        'lez':[{'id':l['id'],'c':l['c'],'i':l['i'],'t':l['t'],'p':l['p'],'s':l['s'],'da':l['d']} for l in L if l['k']==c['k']]}
+json.dump(P,open(QUI+'programma.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
+for c in out:
+    for x in c['cap']:
+        for l in x['lez']: l.pop('da')
+json.dump(out,open(QUI+'sito/palazzi.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+print(len(json.dumps(out,ensure_ascii=False)),'caratteri',[(c['k'],sum(len(x['lez']) for x in c['cap']),sum('scena' in l for x in c['cap'] for l in x['lez'])) for c in out])
