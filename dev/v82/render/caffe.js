@@ -73,7 +73,7 @@ function EsitoCaffe95({n,avanti,riprova}){
      <div class="numeriCaffe95" role="status"><span>Tu hai detto <b>${n}</b></span><span>Ne compri <b>50</b></span></div>
      <div class="schedaCaffe95"><${CentoCaffe95}/></div>
      <h1>La banconota è la stessa.<br/>I caffè sono la metà.</h1>
-     <p>${scarto?scarto+' caffè in '+(n>50?'meno':'più')+' della tua stima. ':''}Con 100 € paghi 50 caffè da 2 €.</p>
+     <p>${scarto?scarto+' caffè in '+(n>50?'meno':'più')+' di quanto hai detto. ':''}Con 100 € paghi 50 caffè da 2 €.</p>
      <p>Se i prezzi aumentano, con gli stessi soldi compri meno. Quando l’aumento è generale e dura nel tempo si chiama <mark>inflazione</mark>.</p>
     </div>
    </div>
@@ -114,7 +114,7 @@ function Caffe95({rest,setRest,completa,riprova=false}){
     <section>
      <p>Hai <b>100 €</b> in un cassetto. Un caffè costa <b>1 €</b>. Immagina che tra vent’anni costi <b>2 €</b>.</p>
      <div class="schedaCaffe95">
-      <label for="stimaCaffe95">La tua stima</label>
+      <label for="stimaCaffe95">La tua risposta, a occhio</label>
       <output htmlFor="stimaCaffe95">${n} caffè</output>
       <div class="cursoreCaffe95">
        <button type="button" aria-label="Un caffè in meno" disabled=${n===0} onClick=${()=>setN(v=>Math.max(0,v-1))}>−</button>
@@ -124,7 +124,7 @@ function Caffe95({rest,setRest,completa,riprova=false}){
        <div aria-hidden="true"><span>0</span><span>100</span></div>
       </div>
      </div>
-     <button type="button" class="confermaCaffe95" disabled=${!!rest?.busy} onClick=${blocca}>Blocca la stima</button>
+     <button type="button" class="confermaCaffe95" disabled=${!!rest?.busy} onClick=${blocca}>Conferma</button>
      ${!riprova&&html`<label class="o-link restore81">${rest?.busy?'Un attimo…':'Ho già un salvataggio'}
       <${RestoreInput} busy=${rest?.busy} onBusy=${()=>setRest({busy:true})} onErr=${err=>setRest({err})}/>
      </label>`}

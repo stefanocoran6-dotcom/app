@@ -1,4 +1,4 @@
-"""Costruisce sito/palazzi.json: che cosa c'è in ogni stanza delle Basi. Legge programma e testi, non inventa niente.
+"""Costruisce sito/capitoli.json: capitoli e lezioni delle Basi, come li mostra la schermata. Legge programma e testi, non inventa niente.
 uso: python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>"""
 import json,sys,os,re
 S=sys.argv[1].rstrip('/')+'/'; QUI=os.path.dirname(os.path.abspath(__file__))+'/'
@@ -33,5 +33,5 @@ json.dump(P,open(QUI+'programma.json','w',encoding='utf-8'),ensure_ascii=False,i
 for c in out:
     for x in c['cap']:
         for l in x['lez']: l.pop('da')
-json.dump(out,open(QUI+'sito/palazzi.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+json.dump(out,open(QUI+'sito/capitoli.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(json.dumps(out,ensure_ascii=False)),'caratteri',[(c['k'],sum(len(x['lez']) for x in c['cap']),sum('scena' in l for x in c['cap'] for l in x['lez'])) for c in out])
