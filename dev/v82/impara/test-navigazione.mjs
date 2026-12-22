@@ -116,6 +116,7 @@ function verifica(){
    assert.equal(dati(riapri()),dati(s));
   }
   if(!e)assert.equal(visita(cta.props.action,'corso79').code,c.code);
+  else if(e.nuova)assert.equal(visita(cta.props.action,'nuova100').id,e.id);
   else if(e.screen==='lezione')assert.equal(visita(cta.props.action,'lezione').key,e.key);
   else {
    const param=visita(cta.props.action,'attivita91');
@@ -126,7 +127,7 @@ function verifica(){
   assert.equal(attiva79().id,r.id);
  }
  function completa(passi){
-  const basi=passi.filter(e=>e.screen==='lezione').map(e=>e.key);
+  const basi=passi.filter(e=>e.screen==='lezione').flatMap(e=>e.nuova?.chiavi||e.key);
   const fatte=Object.fromEntries(passi.filter(e=>e.screen!=='lezione').map(e=>[e.id,1]));
   s2set({basi,cammino91:{fatte}});
   riapri();

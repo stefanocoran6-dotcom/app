@@ -1,0 +1,50 @@
+// Lezioni nuove (prova): prendono il posto di quelle vecchie dentro il percorso del corso. Le attività che le seguono restano.
+// Ogni lezione nuova tiene l'identificativo della prima da cui nasce, così i segnalibri salvati valgono ancora.
+// I progressi si scrivono sulle chiavi delle lezioni da cui nascono: chi le aveva già finite non perde niente.
+const PROGRAMMA100=__PROGRAMMA__;
+const codaTipi100=/^(grafico|calcoli|test):/;
+const titolo100=t=>t.replace(/\u00a0/g,' ').replace(/[’']/g,"'").trim().toLowerCase();
+function ordina100(x,righe){
+ const P=PROGRAMMA100[x.corso.code];if(!P)return righe;
+ const nuove=P.lez.filter(l=>l.c===x.n),usate=new Set(),fuori=[];
+ for(const n of nuove){
+  const da=n.da.map(titolo100),vecchie=righe.filter(r=>r.screen==='lezione'&&da.includes(titolo100(r.titolo)));
+  if(!vecchie.length){console.error('Lezione nuova senza origine',n.t);return righe}
+  vecchie.forEach(r=>usate.add(r));
+  const chiavi=vecchie.map(r=>r.key),base=vecchie[0];
+  fuori.push({...base,tipo:base.tipo,titolo:n.t,obiettivo:'4 min',min:4,nuova:{...n,chiavi,ls:vecchie.map(r=>r.l)}});
+  for(const r of righe)if(r.screen!=='lezione'&&chiavi.includes(r.key)&&!codaTipi100.test(r.id)&&!usate.has(r)){usate.add(r);fuori.push(r)}
+ }
+ return fuori.concat(righe.filter(r=>!usate.has(r)));
+}
+const segno100=(e,id)=>e.id===id||!!e.nuova?.chiavi.some(k=>'lez:'+k===id);
+const fatta100=e=>e.nuova?e.nuova.chiavi.every(isHad):isHad(e.key);
+function Nuova100({nav,rid,id}){
+ const ref=useRef(null),r=rotta79(rid),e=sequenza91(r).find(a=>a.id===id),[male,riprova]=useState(0);
+ useEffect(()=>{
+  if(!e)return;
+  let vivo=true;const n=e.nuova,P=PROGRAMMA100[e.x.corso.code],cap=P.cap[n.c],s=s2get();
+  markSeen(e.l);memorizza79(e.l);segna91(r,e);
+  const sorelle=sezione91(e.x).filter(a=>a.nuova);
+  const voti=Object.values(s.nuove100||{}).filter(v=>v.t).sort((a,b)=>b.t-a.t).slice(0,4),media=voti.length?voti.reduce((a,v)=>a+(v.s||0),0)/voti.length:0;
+  const registra=v=>s2set(q=>({nuove100:{...q.nuove100,[n.id]:{...q.nuove100?.[n.id],...v}}}));
+  const segna=({s:voto})=>{
+   const prima=!fatta100(e);
+   registra({s:voto,t:Date.now()});
+   if(prima){s2set(q=>({basi:[...new Set([...q.basi,...n.chiavi])]}));n.chiavi.forEach(k=>K.albumLearn(k))}
+   else n.chiavi.forEach(k=>K.albumReview(k,voto>=0));
+   addXp(prima?20:5);s2set({lezione95:dayKey()});
+   return {fatte:sorelle.filter(fatta100).length,tot:sorelle.length};
+  };
+  // il passo dopo si sceglie quando serve: può essere una lezione, un caso o la verifica del capitolo
+  const dopo={t:'Continua',vai:()=>{const p=dopo91(r,e);capFatto(e.x)?apriFesta95(nav,e.x,true):p?apriPasso91(nav,r,p,true):nav.back()}};
+  import('./lezioni/apri.js').then(m=>vivo&&ref.current&&m.apri(ref.current,{corso:e.x.corso.code,area:P.area,capitolo:n.c,numero:n.i,
+   livello:media>=1.5?1:media<=-1?-1:0,segna,esci:()=>nav.back(),dopo,
+   appunto:{testo:s.nuove100?.[n.id]?.x||'',salva:x=>registra({x})},
+   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai}
+  })).catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
+  return ()=>{vivo=false};
+ },[id,male>=0?male:0]);
+ if(!e||male<0)return html`<${Page79} nav=${nav} title="La lezione non si è caricata"><p class="copy79">Controlla la connessione e riprova.</p>${e&&html`<button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button>`}<//>`;
+ return html`<div key=${id} ref=${ref} style="position:fixed;inset:0;z-index:70;background:#fff"></div>`;
+}

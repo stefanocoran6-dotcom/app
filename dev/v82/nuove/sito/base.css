@@ -1,0 +1,11 @@
+/* Le basi che il motore delle lezioni si aspetta. Vive in uno shadow root: non tocca il resto dell'app e l'app non tocca lei. */
+:host{all:initial;position:fixed;inset:0;z-index:70;display:block;--menta:#85eabe;--bordo:#191b21;--piano:#4b5670;color-scheme:light;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;min-width:0}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+.attesa{display:grid;place-content:center;gap:16px;height:100%;padding:24px;background:#fff;color:#121b2f;text-align:center;font:650 18px/1.4 Bricolage,system-ui,sans-serif}
+.attesa button{min-height:52px;border:2.5px solid #191b21;border-radius:16px;background:#85eabe;padding:0 22px;font-weight:800}
+.appunto{width:100%;min-height:92px;border:2px solid #191b21;border-radius:14px;padding:10px 12px;font-size:16px;background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

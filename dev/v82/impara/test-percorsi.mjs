@@ -28,7 +28,7 @@ vm.runInNewContext(codice+'\n('+verifica.toString()+')()',env,{filename:'ordine.
 
 function verifica(){
  K={flShuffle:a=>a,albumLoad:()=>({}),losProgress:[]};
- // Quadro di partenza del 17 dicembre. Include l'ordine dei passi in ciascun
+ // Quadro del 22 dicembre: rispetto al 17 cambia solo Ba1, con le 31 lezioni nuove (dev/v82/nuove). Include l'ordine dei passi in ciascun
  // capitolo, i riferimenti dei segnalibri e tutti gli abbinamenti caso-lezione.
  const corsi=Object.keys(mappa().corsi).sort();
  const traccia=corsi.map(k=>[k,mappa().corsi[k].caps.map(x=>[
@@ -37,11 +37,11 @@ function verifica(){
  ])]);
  const casi=tutte84.map(x=>[x.id,x.k]).sort();
  const impronta=sha(JSON.stringify({traccia,casi}));
- assert.equal(impronta,'b47cd5633d128a553b7be9c1aa82083ae73f891fc055b20eaf65638ee0d18831',
+ assert.equal(impronta,'92d0f58b9bb4b274b942e93a05fef0576c9608021aee32da4b01569a92fd78da',
   'Identificativi o sequenza modificati. Verificare la compatibilità dei salvataggi prima di aggiornare la firma.');
  const all=sequenza91(rotta79('all'));
- assert.equal(new Set(all.map(e=>e.id)).size,1879);
- assert.equal(all.length,1879);
+ assert.equal(new Set(all.map(e=>e.id)).size,1861);
+ assert.equal(all.length,1861);
  assert.equal(corsi.length,35);
  assert.equal(typeof Partenza93,'function');
  assert.equal(Object.keys(aperture93).length,45);
@@ -106,8 +106,8 @@ function verifica(){
 
  // Simula un riavvio a partire dal salvataggio serializzato sul dispositivo.
  const riapri=()=>{s2=null;return s2get()};
- const prima=rotta79('Ba1'),inizio=sequenza91(prima)[0],seconda=unitLessons(prima.caps[0].u)[1];
- s2set({basi:[inizio.key],ans:{'basi-1-1~0':[[1234,1]]}});
+ const prima=rotta79('Ba1'),inizio=sequenza91(prima)[0],seconda=sequenza91(prima).filter(e=>e.nuova)[1].l;
+ s2set({basi:[...inizio.nuova.chiavi],ans:{'basi-1-1~0':[[1234,1]]}});
  markSeen(seconda);
  riapri();
  assert.equal(piano91(prima).prossimo.key,seconda.key);
@@ -164,5 +164,5 @@ function verifica(){
  const fine=piano91(prima);
  assert.equal(fine.prossimo,undefined);
  moneta(prima,fine);
- console.log('OK · 35 corsi, 10 richiami, 1.879 passi e 1.434 casi. Segnalibri, risultati e ripresa conservati.');
+ console.log('OK · 35 corsi, 10 richiami, 1.861 passi e 1.434 casi. Segnalibri, risultati e ripresa conservati.');
 }

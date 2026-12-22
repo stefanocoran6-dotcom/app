@@ -1,0 +1,431 @@
+{
+ "Ba1": {
+  "area": "basi",
+  "cap": {
+   "1": {
+    "q": "I soldi nel tempo",
+    "storia": "Un orologio che non si ferma mai. Qui i soldi cambiano anche quando non li tocca nessuno, e Rally non ci crede.",
+    "sai": [
+     "dire quanto compreranno i tuoi soldi tra dieci anni",
+     "smontare uno sconto in due passaggi",
+     "capire se un conto ti fa guadagnare davvero"
+    ]
+   },
+   "2": {
+    "q": "Entrate e uscite",
+    "storia": "I Riva prendono 1.600 € al mese e segnano tutto su un quaderno. A fine mese i soldi non ci sono, e nessuno sa dire dove sono finiti.",
+    "sai": [
+     "dire quali spese puoi muovere e quali no",
+     "vedere prima il mese in cui il conto va sotto",
+     "sapere per quanti mesi reggi senza entrate"
+    ]
+   },
+   "3": {
+    "q": "Lo stipendio",
+    "storia": "Marco ha firmato per 30.000 € l’anno. Il primo stipendio è di 1.802 €. Sale al terzo piano a chiedere chi si è preso il resto.",
+    "sai": [
+     "passare da quanto spende l’azienda a quanto arriva a te",
+     "calcolare quanto ti resta di un aumento",
+     "confrontare due offerte con mensilità diverse"
+    ]
+   },
+   "4": {
+    "q": "La banca e i pagamenti",
+    "storia": "Lo stipendio di Marco è arrivato sul conto e sembra fermo lì. Dietro lo sportello, invece, succede di tutto.",
+    "sai": [
+     "sommare tutto quello che costa un conto",
+     "capire perché saldo e soldi disponibili sono diversi",
+     "sapere che cosa perdi se la banca fallisce"
+    ]
+   },
+   "5": {
+    "q": "Debiti e prestiti",
+    "storia": "Prendere un prestito è costruire un ponte tra oggi e i soldi di domani. Le assi si pagano una alla volta, e le prime costano di più.",
+    "sai": [
+     "vedere quanta parte di una rata è interesse",
+     "confrontare due prestiti con un numero solo",
+     "riconoscere una rata che non finisce mai"
+    ]
+   },
+   "6": {
+    "q": "La casa",
+    "storia": "I Riva hanno trovato casa. Costa 200.000 €. Gli scatoloni sono pronti, i conti no.",
+    "sai": [
+     "confrontare affitto e acquisto con i numeri veri",
+     "trovare la rata che reggi anche in un mese brutto",
+     "sapere quanti soldi servono prima delle chiavi"
+    ]
+   },
+   "7": {
+    "q": "Proteggersi",
+    "storia": "Adesso c’è qualcosa da perdere. Fuori il mare si alza, e il guardiano deve decidere che cosa mettere al sicuro.",
+    "sai": [
+     "scegliere che cosa assicurare e che cosa no",
+     "riconoscere una truffa dai suoi segnali",
+     "far valere un reclamo senza avvocato"
+    ]
+   }
+  },
+  "lez": [
+   {
+    "id": "basi-1-1",
+    "c": 1,
+    "i": 1,
+    "t": "Quanti caffè compri tra vent’anni?",
+    "p": "Se non li spendo, i miei soldi restano uguali.",
+    "s": "100 € comprano 100 caffè oggi e 50 quando il prezzo raddoppia. La banconota è la stessa.",
+    "da": [
+     "A cosa servono i soldi",
+     "L’inflazione"
+    ]
+   },
+   {
+    "id": "pratica-spesa",
+    "c": 1,
+    "i": 2,
+    "t": "20% più 10% non fa 30%",
+    "p": "Due sconti si sommano.",
+    "s": "20% e poi 10% su 100 € fanno 72 €, cioè il 28%. E un pacco che scende da 500 a 400 g a prezzo fermo rincara del 25%.",
+    "da": [
+     "Il pacco è più piccolo. E il prezzo?",
+     "La trappola del secondo sconto"
+    ]
+   },
+   {
+    "id": "basi-1-3",
+    "c": 1,
+    "i": 3,
+    "t": "Perché il secondo anno guadagni di più?",
+    "p": "Il 5% per 30 anni fa 150%.",
+    "s": "In 30 anni 1.000 € al 5% diventano 4.322 €, non 2.500. Il resto lo guadagnano gli interessi.",
+    "da": [
+     "L’interesse composto",
+     "Interesse semplice"
+    ]
+   },
+   {
+    "id": "basi-1-5",
+    "c": 1,
+    "i": 4,
+    "t": "Il conto al 5% che ti fa perdere",
+    "p": "Il conto che rende di più è sempre il migliore.",
+    "s": "Al 5% con prezzi a +6% compri circa l’1% in meno. Al 2% con prezzi a +1% compri l’1% in più.",
+    "da": [
+     "Tasso reale"
+    ]
+   },
+   {
+    "id": "basi-7-1",
+    "c": 2,
+    "i": 1,
+    "t": "Guadagni il 10% in meno, risparmi zero",
+    "p": "Se le entrate calano del 10%, cala del 10% anche il risparmio.",
+    "s": "Con 1.600 € di entrate e 160 € di risparmio, il 10% in meno porta il risparmio a zero.",
+    "da": [
+     "Dove vanno i tuoi soldi",
+     "Un budget in tre parti"
+    ]
+   },
+   {
+    "id": "pratica-scadenze",
+    "c": 2,
+    "i": 2,
+    "t": "Avanzi soldi ogni mese e il conto va sotto",
+    "p": "Se a fine anno avanzo, non rischio niente.",
+    "s": "Avanzi 200 € al mese, ma a febbraio scade una polizza da 1.100 €: il conto passa da 500 a −400 €.",
+    "da": [
+     "Il mese in cui il conto va sotto"
+    ]
+   },
+   {
+    "id": "basi-7-3",
+    "c": 2,
+    "i": 3,
+    "t": "Quanti mesi reggi senza stipendio?",
+    "p": "Mi servono da parte tre mesi di stipendio.",
+    "s": "Contano le spese, non lo stipendio: 4.200 € durano 3 mesi a 1.400 €, ma 4,7 mesi a 900 €.",
+    "da": [
+     "Il fondo di emergenza",
+     "Per quanto tempo bastano i risparmi?"
+    ]
+   },
+   {
+    "id": "basi-7-4",
+    "c": 2,
+    "i": 4,
+    "t": "Pagare tutto l’anno conviene davvero?",
+    "p": "L’abbonamento annuale costa meno, quindi conviene.",
+    "s": "120 € l’anno contro 12 al mese: vai in pari al decimo mese. Se smetti al sesto hai speso 48 € in più.",
+    "da": [
+     "Un obiettivo, una cifra, una data",
+     "Mensile o annuale?"
+    ]
+   },
+   {
+    "id": "basi-12-1",
+    "c": 3,
+    "i": 1,
+    "t": "Dove finiscono 100 € spesi dall’azienda?",
+    "p": "L’azienda spende per me il lordo scritto nel contratto.",
+    "s": "Con 30.000 € di lordo l’azienda ne spende 39.365. A te arrivano circa 23.426 €: poco meno di 60 ogni 100.",
+    "da": [
+     "Dal lordo al netto",
+     "I contributi: dove vanno"
+    ]
+   },
+   {
+    "id": "basi-12-3",
+    "c": 3,
+    "i": 2,
+    "t": "Un aumento può farti perdere soldi?",
+    "p": "Se supero lo scaglione, pago di più su tutto.",
+    "s": "Da 27.000 a 29.000 € di imponibile paghi 560 € in più: te ne restano 1.440. L’aliquota alta tocca solo la fetta nuova.",
+    "da": [
+     "L’IRPEF e gli scaglioni",
+     "Detrazioni e deduzioni"
+    ]
+   },
+   {
+    "id": "basi-12-5",
+    "c": 3,
+    "i": 3,
+    "t": "I soldi del TFR crescono o si consumano?",
+    "p": "Il TFR è un regalo di fine rapporto.",
+    "s": "Su 30.000 € di stipendio lordo matura 2.072 € l’anno. Cresce più dei prezzi solo finché l’inflazione resta sotto il 6%.",
+    "da": [
+     "Il TFR"
+    ]
+   },
+   {
+    "id": "pratica-stipendio",
+    "c": 3,
+    "i": 4,
+    "t": "Più al mese, meno all’anno",
+    "p": "Meglio l’offerta con lo stipendio mensile più alto.",
+    "s": "1.750 € per 13 mensilità fanno 22.750 €. 1.650 € per 14 ne fanno 23.100.",
+    "da": [
+     "Due offerte, una mensilità in più"
+    ]
+   },
+   {
+    "id": "basi-11-1",
+    "c": 4,
+    "i": 1,
+    "t": "Quanto costa un conto gratis?",
+    "p": "Se il canone è zero, il conto non mi costa niente.",
+    "s": "5.000 € fermi un anno, con i prezzi a +2%, perdono 98 € di potere d’acquisto.",
+    "da": [
+     "Quanto ti costa il conto"
+    ]
+   },
+   {
+    "id": "basi-11-2",
+    "c": 4,
+    "i": 2,
+    "t": "Il mistero dei 150 € spariti",
+    "p": "Se il pagamento non è partito, quei soldi li posso usare.",
+    "s": "Una cauzione blocca 150 €: saldo contabile 600, disponibile 450. Con la carta di credito si riduce invece il plafond.",
+    "da": [
+     "Debito, credito, prepagata",
+     "Il mistero dei 150 € spariti"
+    ]
+   },
+   {
+    "id": "basi-11-3",
+    "c": 4,
+    "i": 3,
+    "t": "Dieci secondi per sbagliare",
+    "p": "Se sbaglio un bonifico la banca me lo restituisce.",
+    "s": "L’istantaneo arriva in 10 secondi e non si ferma. Un addebito autorizzato invece si può contestare per 8 settimane.",
+    "da": [
+     "Bonifici, IBAN e addebiti diretti",
+     "Pagare online e con il telefono"
+    ]
+   },
+   {
+    "id": "basi-11-4",
+    "c": 4,
+    "i": 4,
+    "t": "Se la banca fallisce, che cosa perdi?",
+    "p": "Oltre 100.000 € perdo tutto quello che ho in banca.",
+    "s": "Conto cointestato da 220.000 €: fuori garanzia restano 20.000. I titoli custoditi sono tuoi e non c’entrano.",
+    "da": [
+     "Se la banca fallisce"
+    ]
+   },
+   {
+    "id": "basi-4-1",
+    "c": 5,
+    "i": 1,
+    "t": "A metà mutuo devi ancora il 60%",
+    "p": "A metà delle rate ho restituito metà del prestito.",
+    "s": "100.000 € al 4% per 20 anni: dopo dieci anni ne devi ancora 59.853.",
+    "da": [
+     "Come funziona un prestito"
+    ]
+   },
+   {
+    "id": "basi-4-2",
+    "c": 5,
+    "i": 2,
+    "t": "Tasso zero, costo vero",
+    "p": "TAN zero vuol dire gratis.",
+    "s": "Un telefono da 1.000 € in dieci rate da 100, con 60 € di spese iniziali, ha un TAEG del 14,6%.",
+    "da": [
+     "TAN e TAEG",
+     "Il telefono da 50 € al mese"
+    ]
+   },
+   {
+    "id": "basi-4-4",
+    "c": 5,
+    "i": 3,
+    "t": "La rata che non finisce mai",
+    "p": "Basta pagare il minimo e prima o poi finisce.",
+    "s": "2.000 € al 18%: con 50 € al mese servono oltre cinque anni. Con 30 € il debito non scende mai.",
+    "da": [
+     "Quando il debito lavora contro di te",
+     "Compra ora, paga dopo"
+    ]
+   },
+   {
+    "id": "basi-4-3",
+    "c": 5,
+    "i": 4,
+    "t": "Fisso o variabile: chi si prende il rischio?",
+    "p": "Il variabile conviene, perché parte più basso.",
+    "s": "150.000 € in 25 anni: 711 € al mese al 3%, 877 al 5%. La differenza decide se reggi.",
+    "da": [
+     "Il mutuo: fisso o variabile"
+    ]
+   },
+   {
+    "id": "basi-4-5",
+    "c": 5,
+    "i": 5,
+    "t": "36.000 € per averne 23.200",
+    "p": "Se la trattiene il datore, la rata è più conveniente.",
+    "s": "300 € al mese per dieci anni fanno 36.000 €. Al 9,9% te ne danno 23.200.",
+    "da": [
+     "Comprare a rate",
+     "La cessione del quinto"
+    ]
+   },
+   {
+    "id": "basi-13-1",
+    "c": 6,
+    "i": 1,
+    "t": "L’affitto è davvero buttato?",
+    "p": "Pagare l’affitto vuol dire buttare i soldi.",
+    "s": "Su una casa da 200.000 € anche chi compra «butta» circa 733 € al mese tra interessi, manutenzione e rendimento perso.",
+    "da": [
+     "Affitto o acquisto"
+    ]
+   },
+   {
+    "id": "basi-13-2",
+    "c": 6,
+    "i": 2,
+    "t": "Quanto mutuo reggi, non quanto te ne danno",
+    "p": "Se la banca me lo concede, me lo posso permettere.",
+    "s": "Con 2.000 € netti una rata da 751 € pesa il 38%. Se i tassi salgono di due punti pesa il 46%.",
+    "da": [
+     "Quanto mutuo ti puoi permettere",
+     "L’anticipo e le garanzie"
+    ]
+   },
+   {
+    "id": "basi-13-4",
+    "c": 6,
+    "i": 3,
+    "t": "Quanti soldi servono il giorno del rogito?",
+    "p": "Con il 20% di anticipo sono a posto.",
+    "s": "Casa da 200.000 €: 40.000 di anticipo e circa 13.000 tra imposte, agenzia, notaio e banca.",
+    "da": [
+     "I costi oltre il prezzo",
+     "Le chiavi di casa e i soldi bloccati"
+    ]
+   },
+   {
+    "id": "basi-13-5",
+    "c": 6,
+    "i": 4,
+    "t": "Cambiare mutuo conviene se ne resta tanto",
+    "p": "Se il nuovo tasso è più basso conviene sempre allo stesso modo.",
+    "s": "100.000 € e 15 anni da pagare, dal 4% al 3%: 49 € in meno al mese. Negli ultimi anni il risparmio quasi sparisce.",
+    "da": [
+     "Cambiare mutuo"
+    ]
+   },
+   {
+    "id": "basi-8-1",
+    "c": 7,
+    "i": 1,
+    "t": "Assicura quello che non puoi perdere",
+    "p": "Si assicurano le cose che si rompono spesso.",
+    "s": "Telefono da 800 € che si rompe una volta su dieci: perdi in media 80 €. Casa da 200.000 € una volta su mille: 200 €. Solo la seconda ti rovina.",
+    "da": [
+     "Come funziona un’assicurazione",
+     "Che cosa assicurare davvero"
+    ]
+   },
+   {
+    "id": "basi-8-2",
+    "c": 7,
+    "i": 2,
+    "t": "La franchigia che ti fa risparmiare",
+    "p": "La polizza migliore è quella senza franchigia.",
+    "s": "300 € l’anno senza franchigia, 180 con 500 € a tuo carico: se non succede niente per 4,2 anni l’hai già ripagata.",
+    "da": [
+     "Franchigia e massimale",
+     "La bici, la grandine e la polizza"
+    ]
+   },
+   {
+    "id": "basi-8-4",
+    "c": 7,
+    "i": 3,
+    "t": "Ci cascano anche i più attenti",
+    "p": "Le truffe le riconosco.",
+    "s": "«Il 2% al mese garantito» vuol dire 26,8% l’anno. Nessuno lo può garantire.",
+    "da": [
+     "Riconoscere una truffa",
+     "Phishing e furto d’identità"
+    ]
+   },
+   {
+    "id": "basi-8-6",
+    "c": 7,
+    "i": 4,
+    "t": "Dentro la polizza ci sono due cose",
+    "p": "Se non mi succede niente, almeno mi ridanno i soldi.",
+    "s": "Su 1.000 € l’anno investiti per 20 anni al 4%, costi del 2% invece dello 0,3% tolgono circa 5.150 €.",
+    "da": [
+     "Polizze vita: protezione o investimento?"
+    ]
+   },
+   {
+    "id": "basi-8-7",
+    "c": 7,
+    "i": 5,
+    "t": "Hai ragione. E adesso?",
+    "p": "Per avere ragione serve un avvocato.",
+    "s": "Reclamo scritto, risposta entro 60 giorni, poi un arbitro da 20 € che ti tornano se vinci.",
+    "da": [
+     "Reclami: a chi rivolgersi"
+    ]
+   },
+   {
+    "id": "finale-Ba1",
+    "c": 7,
+    "i": 6,
+    "t": "Tre mesi con un solo stipendio",
+    "p": "Se a fine trimestre sono in positivo, è andata bene.",
+    "s": "I saldi sono 850, 100 e −150 €. Il rimborso di 400 € arriva dopo: 250 €, ma con qualche giorno sotto zero.",
+    "da": [
+     "Prova finale · Tre mesi con un solo stipendio"
+    ]
+   }
+  ]
+ }
+}
