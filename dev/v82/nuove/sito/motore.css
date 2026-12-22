@@ -140,7 +140,7 @@
 .leva.seg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.seg p{line-height:1.2}.seg .segmenti{gap:6px;padding:4px 0;flex-wrap:nowrap}.seg .segmenti button{min-height:46px;padding:4px 10px;font-size:15px}
 .leva+.leva{border-top:2px dashed #cfd6e2;margin-top:7px;padding-top:9px}
 .leva p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
-.leva output{font-size:27px;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
+.leva output{flex:none;font-size:27px;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
 .segmenti{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 9px}
 .segmenti button{flex:1 1 auto;min-height:46px;padding:6px 13px;border-radius:14px;border:2.200px solid var(--nero);background:#fff;font-weight:720;font-size:16px;line-height:1.18}
 .segmenti button[aria-pressed=true]{background:var(--ora);box-shadow:inset 0 -3px 0 #191b2133}
@@ -191,7 +191,7 @@
 .ff{display:grid;color:#121b2f}
 .ff p{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1.600px dashed #b9c3d6;line-height:1.28}
 .ff p:first-child,.ff .ff-t+p{border-top:0}
-.ff p b{white-space:nowrap;font-weight:780}
+.ff p b{flex:none;white-space:nowrap;font-weight:780}
 .ff .ff-t,.indizi .ff-t{font-weight:800;font-size:17.500px;border:0;padding:0 0 6px}
 .ff p.sez{font-weight:800;border-top:2.200px solid var(--nero)}
 .ff p.tot{border-top:2.200px solid var(--nero);font-size:19px;font-weight:800}
@@ -207,7 +207,7 @@
 .indizi>div{border-top:1.600px dashed #b9c3d6}
 .indizi>div:first-of-type{border-top:0}
 .indizi button{display:flex;justify-content:space-between;gap:14px;width:100%;min-height:48px;padding:10px 8px;border:0;background:none;color:inherit;text-align:start;line-height:1.3;font-weight:640;border-radius:10px}
-.indizi button b{white-space:nowrap;font-weight:780}
+.indizi button b{flex:none;white-space:nowrap;font-weight:780}
 .indizi button.si{background:#85eabe}.indizi button.no{color:#5d6880}
 .indizi .perche{padding:4px 8px 12px;font-size:15.500px;font-weight:560;color:#3d4760;line-height:1.38}
 .indizi.chat{display:grid;gap:9px;background:#eef4ff}
@@ -242,7 +242,7 @@
 .tela{touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
 .fb{display:grid;gap:12px}
 .fb p{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.22;margin-bottom:5px;font-weight:680}
-.fb p b{font-weight:800;white-space:nowrap}
+.fb p b{flex:none;font-weight:800;white-space:nowrap}
 .fb-b{display:flex;height:30px}
 .fb-b i{display:block;border:2.200px solid var(--nero);font:780 13px/25px Bricolage,system-ui,sans-serif;text-align:center;white-space:nowrap;overflow:hidden}
 .fb-b i+i{border-left:0}

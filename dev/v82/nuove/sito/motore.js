@@ -165,7 +165,8 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   const accendi=p=>{const q=passi.find(x=>x===p)??passi.find(x=>x.k===p.k);if(q)fatti.add(q)};
   // la lezione vale dal momento in cui arrivi al nome: chi poi scende a fondo ed esce a metà non la perde
   let registrata;const registra=fondo=>registrata=segna({s:st.s,fondo,detto:st.scommessa})??registrata??{},esiti=[];
-  const passa=f=>{if(calma||!corpo.firstChild)return f();velo.className='velo '+W.passa;setTimeout(f,250);setTimeout(()=>velo.className='velo',640)};
+  // mentre la pagina cambia non si tocca niente: un doppio tocco non deve saltare una schermata
+  let cambio=false;const passa=f=>{if(calma||!corpo.firstChild)return f();if(cambio)return;cambio=true;corpo.inert=piede.inert=true;velo.className='velo '+W.passa;setTimeout(()=>{cambio=piede.inert=false;f()},250);setTimeout(()=>velo.className='velo',640)};
   const quieti=a=>{a=(a??[]).filter(Boolean);return a.length?h('div',{class:'quieti'},a.map(([t,f])=>h('button',{type:'button',onclick:f},t))):null};
   const metti=(c,...f)=>{piede.className='lz-f '+c;piede.replaceChildren(...f.filter(Boolean))};
   const cta=(t,f,{stile='',altre,fermo=false}={})=>{if(st.tutto)return{};const b=h('button',{type:'button',class:'cta '+stile,onclick:f},t);b.disabled=fermo;metti('',b,quieti(altre));return b};
@@ -178,7 +179,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
 
   /* l'ordine dei passi. La lezione si regola qui: st.s sale quando va liscia, scende quando serve una mano */
   let coda=[...l.passi];
-  const oltre=()=>{const p=coda.shift();if(!p)return fine(false);
+  const oltre=()=>{if(cambio)return;const p=coda.shift();if(!p)return fine(false);
     if(p.k==='domanda'&&!p.gia){
       if(st.s>=2&&l.tosta&&!st.tosta){coda.unshift({...p,gia:1});return FA.tosta(l.tosta,'Finora tutto giusto. Provo a darti quella difficile: se la fai, salti l’altra.',1)}
       if(st.s<0&&l.piana&&!st.piana){coda.unshift({...p,gia:1});return FA.piana(l.piana,'Prima una più corta. Poi quella vera.')}}
