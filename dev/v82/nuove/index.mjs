@@ -15,11 +15,21 @@ export function integra100(s){
  s=s.replaceAll('e.l.minutes','(e.min||e.l.minutes)');
  uno(' /* IT78 */if (LANG === "it") return html`<${Learn82} nav=${nav}/>`;/* /IT78 */',' /* IT78 */if (LANG === "it") return html`<${basi100()?Casa100:Learn82} nav=${nav}/>`;/* /IT78 */');
  uno('completa=${()=>mostra95(false)}','completa=${()=>{subito100();enter(()=>auth.guest())}}');
- uno("  if(chiedi95&&!inv)body=html`<${Caffe95}","  const inv100=useMemo(()=>!dopo&&!inv&&invito100(),[]);\n  useEffect(()=>{if(inv100){subito100(inv100);enter(()=>auth.guest())}},[]);\n  if(inv100)body=html`<div class=\"o-scr\" style=\"background:#f3f6fc\"></div>`;\n  else if(chiedi95&&!inv)body=html`<${Caffe95}");
+ uno("  if(chiedi95&&!inv)body=html`<${Caffe95}","  const inv100=useMemo(()=>!dopo&&!inv&&invito100(),[]);\n  useEffect(()=>{if(inv100){subito100(inv100);enter(()=>auth.guest())}},[]);\n  if(inv100)body=html`<div class=\"o-scr\" style=\"background:#9fd8ff\"></div>`;\n  else if(chiedi95&&!inv)body=html`<${Caffe95}");
  uno('function Corso79({nav,code,vista}){','function Corso79({nav,code,vista}){\n if(PROGRAMMA100[code]&&LANG===\'it\')return html`<${Verso100} nav=${nav} code=${code}/>`;');
  const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
  uno('const SCREENS = {',codice+'\nconst SCREENS = {\n nuova100:p=>html`<${Nuova100} key=${p.id} ...${p}/>`,\n prova100:p=>html`<${Prova100} ...${p}/>`,');
  return s;
 }
+// Rally riceve anche le istruzioni su come spiegare, quando la pagina le manda
+export function integraApp100(s){
+ const a="Rispondi partendo da questa pagina e usa gli stessi termini della lezione. Se chiede altro, rispondi lo stesso.`;";
+ if(s.split(a).length!==2)throw Error('Chiedi a Rally · riferimento da aggiornare');
+ s=s.replace(a,()=>a.slice(0,-2)+"${cq.come||''}`;");
+ // «Lezione in pausa» sta in una targhetta: sotto si vede la testata della lezione e le scritte si coprivano
+ const pausa=/(fontFamily: 'inherit' \} \}, )(q\.where==='News'\|\|q\.where==='Allenati'\?back:lesson \? [^\n]*?"Quiz paused · tap to return"\)\))\),/;
+ if(!pausa.test(s))throw Error('Lezione in pausa · riferimento da aggiornare');
+ return s.replace(pausa,(_,x,y)=>x+"React.createElement('span',{style:{display:'inline-block',background:'#121b2f',borderRadius:999,padding:'7px 13px'}}, "+y+")),");
+}
 export function copia100(sito){cpSync(fileURLToPath(qui('sito')),join(sito,'lezioni'),{recursive:true})}
-export const guscio100=['apri.js','motore.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','base.css','motore.css','capitolo.js','quadro.js','capitolo.css','capitoli.json','katex/katex.min.css','bricolage.woff2','testi/Ba1.json','testi/Ba2.json','testi/Nu1.json','testi/Nu2.json'].map(f=>'./lezioni/'+f);
+export const guscio100=['apri.js','motore.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','base.css','motore.css','palazzo.js','quadro.js','palazzo.css','palazzi.json','katex/katex.min.css','katex/katex.min.js','katex/KaTeX_Main-Regular.woff2','katex/KaTeX_Math-Italic.woff2','katex/KaTeX_AMS-Regular.woff2','katex/KaTeX_Size1-Regular.woff2','katex/KaTeX_Size2-Regular.woff2','katex/KaTeX_Size3-Regular.woff2','katex/KaTeX_Size4-Regular.woff2','bricolage.woff2','testi/Ba1.json','testi/Ba2.json','testi/Nu1.json','testi/Nu2.json'].map(f=>'./lezioni/'+f);

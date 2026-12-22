@@ -47,23 +47,38 @@ const K={m:'#85eabe',g:'#ffda48',a:'#8fc5ff',l:'#cebcff',c:'#ffab8a',b:'#ffffff'
 const esc=t=>String(t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
 const svg=(w,hh,b,lab)=>`<svg viewBox="0 0 ${w} ${hh}" role="img" aria-label="${esc(lab)}"><g stroke="${NERO}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">${b}</g></svg>`;
 const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" stroke="none" ${o}>${esc(t)}</text>`;
-const MEZZO='text-anchor="middle"',FINE='text-anchor="end"',TENUE='style="font-weight:560;fill:#4b5670"';
+const MEZZO='text-anchor="middle"',FINE='text-anchor="end"',TENUE='style="font-weight:560;fill:#4b5670"',ALONE='stroke:#fff;stroke-width:4.5px;paint-order:stroke;stroke-linejoin:round';
+// dove scrivere il nome di un punto: vicino, senza coprire linee, altri punti e altre scritte
+const posto=(px,py,l,W,H,tracce,punti,occupati)=>{const lun=l.length*7.6,sx=px>W*.45;let meglio;
+  for(const[dx,o]of sx?[[-12,FINE],[12,''],[0,MEZZO],[7,FINE],[-7,'']]:[[12,''],[-12,FINE],[0,MEZZO],[-7,''],[7,FINE]])for(const dy of[-10,20,5,-15,26,-22,33,-30,41]){
+    if(!dx&&dy===5)continue;const x=px+dx,y=py+dy,da=(o===FINE?x-lun:o?x-lun/2:x)-2,r=[da,y-12,da+lun+4,y+4],fuori=Math.max(0,-r[0])+Math.max(0,r[2]-W)+Math.max(0,-r[1])+Math.max(0,r[3]-H);let k=fuori*3+Math.abs(dy)*.06;
+    for(const[x1,y1,x2,y2]of tracce){const n=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/4));for(let i=0;i<=n;i++){const u=x1+(x2-x1)*i/n,v=y1+(y2-y1)*i/n;if(u>r[0]-2&&u<r[2]+2&&v>r[1]-3&&v<r[3]+2)k+=2}}
+    for(const[u,v]of punti)if(u>r[0]-7&&u<r[2]+7&&v>r[1]-6&&v<r[3]+6)k+=9;
+    for(const q of occupati)if(q[0]<r[2]+14&&q[2]>r[0]-14&&q[1]<r[3]&&q[3]>r[1])k+=25;
+    if(!meglio||k<meglio[4]-1e-9)meglio=[x,y,o,r,k]}
+  return meglio};
 const bel=x=>{const e=10**Math.floor(Math.log10(Math.abs(x)||1));return Math.ceil(x/e*2)/2*e};
 
 const DIS={
   // barre orizzontali: r=[etichetta,[[valore,colore,testo?],…],in fondo?]
   barre(f,c,h){const R=f.r.map(([l,p,e])=>[riempi(l,c),p.map(([v,k,t])=>[Math.max(0,calcola(v,c)),k,t==null?'':riempi(t,c)]),e==null?'':riempi(e,c)]),mx=f.max?calcola(f.max,c):Math.max(1e-9,...R.map(r=>r[1].reduce((a,x)=>a+x[0],0)));
-    return h('div',{class:'fb'},R.map(([l,p,e])=>h('div',{},h('p',{},h('span',{},l),h('b',{},e)),h('div',{class:'fb-b'},p.filter(x=>x[0]>0).map(([v,k,t])=>h('i',{style:`width:${(v/mx*100).toFixed(2)}%;background:${K[k]}`},t))))))},
+    return h('div',{class:'fb'},R.map(([l,p,e],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},e)),h('div',{class:'fb-b'},p.filter(x=>x[0]>0).map(([v,k,t])=>h('i',{style:`width:${(v/mx*100).toFixed(2)}%;background:${K[k]}`},t))))))},
   // colonne nel tempo: x=[etichette] oppure n=[da,a]; s=[[nome,colore,valori o conto in t],…]
   colonne(f,c){const X=f.n?Array.from({length:Math.round(calcola(f.n[1],c)-calcola(f.n[0],c))+1},(_,i)=>calcola(f.n[0],c)+i):f.x.map((_,i)=>i);
     const S=f.s.map(([nome,k,e])=>[nome,k,X.map((t,i)=>Array.isArray(e)?calcola(e[i],{...c,t}):calcola(e,{...c,t}))]);
     const alti=X.map((_,i)=>S.reduce((a,s)=>a+Math.max(0,s[2][i]),0)),bassi=X.map((_,i)=>S.reduce((a,s)=>a+Math.min(0,s[2][i]),0));
-    const mx=Math.max(f.max!=null?calcola(f.max,c):0,...alti,1e-9),mn=Math.min(f.min!=null?calcola(f.min,c):0,...bassi),W=320,H=196,su=f.et?20:8,giu=mn<0&&f.et?40:24,Y=v=>su+(mx-v)/(mx-mn)*(H-su-giu),w=(W-8)/X.length,L=Math.min(w*.82,54),fino=f.fino!=null?calcola(f.fino,c):Infinity;let b='';
-    X.forEach((t,i)=>{let a=0,z=0;const x=4+i*w+(w-L)/2;b+=`<g opacity="${t<=fino?1:.16}" stroke-width="${X.length>14?1.1:2}">`;
+    const mx=Math.max(f.max!=null?calcola(f.max,c):0,...alti,1e-9),mn=Math.min(f.min!=null?calcola(f.min,c):0,...bassi),W=320,H=196,su=f.et?20:8,giu=mn<0&&f.et?40:24,Y=v=>su+(mx-v)/(mx-mn)*(H-su-giu),w=(W-8)/X.length,L=Math.min(w*.82,54),fino=f.fino!=null?calcola(f.fino,c):Infinity;let b='',cifre='';
+    X.forEach((t,i)=>{let a=0,z=0;const x=4+i*w+(w-L)/2;b+=`<g data-r="${i+1}" opacity="${t<=fino?1:.16}" stroke-width="${X.length>14?1.1:2}">`;
       for(const[,k,v]of S){const q=v[i];if(!q)continue;const y0=q>0?a:z,y1=y0+q;q>0?a=y1:z=y1;b+=`<rect x="${x}" y="${Math.min(Y(y0),Y(y1))}" width="${L}" height="${Math.max(.8,Math.abs(Y(y1)-Y(y0)))}" fill="${K[q<0?f.neg??'c':k]}"/>`}b+='</g>';
-      if(f.et&&t<=fino){const q=a+z;b+=tx(x+L/2,q>=0?Y(Math.max(a,0))-5:Y(z)+15,fmt(q,f.et),MEZZO+' style="font-size:12px"')}});
+      if(f.et&&t<=fino){const q=a+z;cifre+=tx(x+L/2,q>=0?Y(Math.max(a,0))-5:Y(z)+15,fmt(q,f.et),MEZZO+` style="font-size:12px${f.linea?';'+ALONE:''}"`)}});
     b+=`<path d="M2 ${Y(0)}h${W-4}"/>`;
-    if(f.linea){const y=calcola(f.linea[0],c);b+=`<path d="M2 ${Y(y)}h${W-4}" stroke-dasharray="5 5" stroke-width="1.8"/>`+tx(W-4,Y(y)-6,riempi(f.linea[1],c),FINE+' '+TENUE)}
+    if(f.linea){const y=calcola(f.linea[0],c),nome=riempi(f.linea[1],c),lun=nome.length*6.9,st='font-weight:600;fill:#3b4560',
+        // c'è posto fra da e a, fra le altezze su1 e giu1? contano le colonne e i loro numeri
+        libero=(da,a,su1,giu1)=>!X.some((_,i)=>{const x=4+i*w+(w-L)/2;return alti[i]>0&&x+L>da&&x<a&&Y(alti[i])-(f.et?17:0)<giu1&&su1<Y(0)});
+      b+=`<path d="M2 ${Y(y)}h${W-4}" stroke-dasharray="5 5" stroke-width="1.8"/>`;
+      // il nome sta sulla linea, a destra o a sinistra; se ci passano le colonne va in alto con il suo trattino
+      b+=libero(W-4-lun,W-4,Y(y)-18,Y(y)-5)?tx(W-4,Y(y)-6,nome,FINE+` style="${st}"`):libero(4,4+lun,Y(y)-18,Y(y)-5)?tx(4,Y(y)-6,nome,`style="${st}"`):
+        libero(0,30+lun,2,20)?`<path d="M3 11h21" stroke-dasharray="5 5" stroke-width="1.8"/>`+tx(30,15.500,nome,`style="${st}"`):tx(W-4,Y(y)-6,nome,FINE+` style="${st};${ALONE}"`)}b+=cifre;
     const xl=f.xl?.map(([t,l])=>[t,riempi(l,c)])??(f.x?X.map(t=>[t,f.x[t]]):[[X[0],String(X[0])],[X.at(-1),String(X.at(-1))]]);
     for(const[t,l]of xl){const i=X.indexOf(calcola(t,c));if(i<0)continue;const x=4+i*w+w/2;b+=tx(Math.min(W-3,Math.max(3,x)),H-6,l,(xl.length<=3&&i===0&&X.length>5?'':xl.length<=3&&i===X.length-1&&X.length>5?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Grafico a colonne')},
@@ -72,48 +87,52 @@ const DIS={
     const tutti=S.flatMap(s=>s[2].map(p=>p[1])),mn=f.y?calcola(f.y[0],c):Math.min(0,...tutti),mx=f.y?calcola(f.y[1],c):Math.max(...tutti)*1.06,X=x=>6+(x-a)/(z-a)*(W-12),Y=y=>su+(mx-Math.min(mx,Math.max(mn,y)))/(mx-mn)*(H-su-giu);let b='';
     for(const[y,l,lato]of f.yl??[]){const q=calcola(y,c);b+=`<path d="M4 ${Y(q)}h${W-8}" stroke-width="1.4" stroke-dasharray="3 6" stroke="#8a94a8"/>`;b+=lato?tx(W-6,Y(q)-6,riempi(l,c),TENUE+' '+FINE):tx(6,Y(q)-5,riempi(l,c),TENUE)}
     if(mn<=0)b+=`<path d="M4 ${Y(0)}h${W-8}"/>`;
-    for(const[,k,p]of S){const d=p.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('');b+=`<path d="${d}" stroke-width="7.4"/><path d="${d}" stroke-width="3.6" stroke="${K[k]}"/>`}
-    for(const[x,i,l]of f.punti??[]){const q=calcola(x,c);if(q<a||q>z)continue;const e=f.s[i][2],y=Array.isArray(e)?S[i][2].find(p=>Math.abs(p[0]-q)<1e-9)?.[1]:calcola(e,{...c,x:q});if(y==null)continue;const px=X(q);b+=`<circle cx="${px}" cy="${Y(y)}" r="7" fill="${K[S[i][1]]}"/>`;if(l)b+=tx(px+(px>W*.45?-12:12),Y(y)+(Y(y)<34?20:-10),riempi(l,{...c,x:q,y}),(px>W*.45?FINE:'')+' style="stroke:#fff;stroke-width:4.5px;paint-order:stroke"')}
+    S.forEach(([,k,p],j)=>{const d=p.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('');b+=`<g data-r="${j+1}"><path d="${d}" stroke-width="7.4"/><path d="${d}" stroke-width="3.6" stroke="${K[k]}"/></g>`});
+    const mete=(f.punti??[]).map(([x,i,l])=>{const q=calcola(x,c);if(q<a||q>z)return null;const e=f.s[i][2],y=Array.isArray(e)?S[i][2].find(p=>Math.abs(p[0]-q)<1e-9)?.[1]:calcola(e,{...c,x:q});return y==null?null:[X(q),Y(y),l&&riempi(l,{...c,x:q,y}),K[S[i][1]]]}).filter(Boolean);
+    for(const[px,py,,k]of mete)b+=`<circle cx="${px}" cy="${py}" r="7" fill="${k}"/>`;
+    const occupati=(f.yl??[]).map(([y,l])=>{const q=Y(calcola(y,c));return[4,q-17,6+riempi(l,c).length*7,q]}),tracce=S.flatMap(s=>s[2].slice(1).map((p,i)=>[X(s[2][i][0]),Y(s[2][i][1]),X(p[0]),Y(p[1])]));
+    for(const[px,py,l]of mete)if(l){const[x,y,o,r]=posto(px,py,l,W,H-(f.xl?20:2),tracce,mete,occupati);occupati.push(r);b+=tx(x,y,l,o+' style="stroke:#fff;stroke-width:4.5px;paint-order:stroke"')}
     for(const[x,l]of f.xl??[]){const q=X(calcola(x,c));b+=tx(Math.min(W-3,Math.max(3,q)),H-6,riempi(l,c),(q<24?'':q>W-40?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Grafico a linee')},
   // punti sparsi: p=[[x,y,colore?],…], rette=[[conto in x,colore,da?,a?],…], scarti=1 disegna la distanza di ogni punto dalla prima retta
   nuvola(f,c){const[a,z]=f.x.map(v=>calcola(v,c)),[mn,mx]=f.y.map(v=>calcola(v,c)),W=320,H=208,X=x=>14+(x-a)/(z-a)*(W-28),Y=y=>12+(mx-Math.min(mx,Math.max(mn,y)))/(mx-mn)*(H-42),P=f.p.map(([x,y,k])=>[calcola(x,c),calcola(y,c),k??'a']);let b='';
     for(const[y,l]of f.yl??[]){const q=Y(calcola(y,c));b+=`<path d="M4 ${q}h${W-8}" stroke-width="1.4" stroke-dasharray="3 6" stroke="#8a94a8"/>`+tx(6,q-5,riempi(l,c),TENUE)}
     b+=`<path d="M4 ${Y(Math.max(mn,Math.min(0,mx)))}h${W-8}"/>`;
-    if(f.scarti)for(const[x,y]of P)b+=`<path d="M${X(x)} ${Y(y)}V${Y(calcola(f.rette[0][0],{...c,x}))}" stroke-width="2" stroke="#d2694a"/>`;
-    for(const[e,k,da,al]of f.rette??[]){const u=calcola(da??a,c),v=calcola(al??z,c),d=`M${X(u)} ${Y(calcola(e,{...c,x:u}))}L${X(v)} ${Y(calcola(e,{...c,x:v}))}`;b+=`<path d="${d}" stroke-width="7.4"/><path d="${d}" stroke-width="3.6" stroke="${K[k]}"/>`}
-    for(const[x,y,k]of P)b+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${P.length>30?3.8:5.6}" fill="${K[k]}" stroke-width="${P.length>30?1.2:2}"/>`;
+    const G=[...new Set(P.map(q=>q[2]))]; // le parti da accendere: prima i punti, colore per colore, poi le rette, poi le distanze
+    if(f.scarti)b+=`<g data-r="${G.length+f.rette.length+1}">`+P.map(([x,y])=>`<path d="M${X(x)} ${Y(y)}V${Y(calcola(f.rette[0][0],{...c,x}))}" stroke-width="2" stroke="#d2694a"/>`).join('')+'</g>';
+    (f.rette??[]).forEach(([e,k,da,al],i)=>{const u=calcola(da??a,c),v=calcola(al??z,c),d=`M${X(u)} ${Y(calcola(e,{...c,x:u}))}L${X(v)} ${Y(calcola(e,{...c,x:v}))}`;b+=`<g data-r="${G.length+i+1}"><path d="${d}" stroke-width="7.4"/><path d="${d}" stroke-width="3.6" stroke="${K[k]}"/></g>`});
+    G.forEach((g,i)=>{b+=`<g data-r="${i+1}">`+P.filter(q=>q[2]===g).map(([x,y,k])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${P.length>30?3.8:5.6}" fill="${K[k]}" stroke-width="${P.length>30?1.2:2}"/>`).join('')+'</g>'});
     for(const[x,l]of f.xl??[]){const q=X(calcola(x,c));b+=tx(Math.min(W-3,Math.max(3,q)),H-6,riempi(l,c),(q<34?'':q>W-50?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Punti sparsi')},
   // due o quattro figure piccole, una accanto all'altra: f=[[nome,figura],…]
-  quadro(f,c,h){return h('div',{class:'quadro'},f.f.map(([n,g])=>{const r=DIS[g.t](g,c,h),e=h('figure',{},h('figcaption',{},n));if(typeof r==='string'){const d=h('div',{});d.innerHTML=r;e.append(d)}else e.append(r);return e}))},
+  quadro(f,c,h){return h('div',{class:'quadro'},f.f.map(([n,g],i)=>{const r=DIS[g.t](g,c,h),e=h('figure',{'data-r':i+1},h('figcaption',{},n));if(typeof r==='string'){const d=h('div',{});d.innerHTML=r;e.append(d)}else e.append(r);return e}))},
   // tanti intervalli attorno a un valore vero: verdi se lo prendono, arancioni se lo mancano
   intervalli(f,c){const[a,z]=f.x.map(v=>calcola(v,c)),V=f.v,W=320,r=Math.min(18,190/Math.max(8,V.length)),H=30+r*Math.max(8,V.length),X=x=>10+(Math.min(z,Math.max(a,x))-a)/(z-a)*(W-20),o=calcola(f.vero,c);let b=`<path d="M${X(o)} 4V${H-20}" stroke-width="2" stroke-dasharray="5 5"/>`;
-    V.forEach(([l,u],i)=>{const y=10+r*(i+.5),si=l<=o&&u>=o;b+=`<path d="M${X(l)} ${y}H${X(u)}" stroke-width="${Math.min(9,r*.72)}"/><path d="M${X(l)} ${y}H${X(u)}" stroke-width="${Math.min(5,r*.4)}" stroke="${K[si?'m':'c']}"/>`});
+    V.forEach(([l,u],i)=>{const y=10+r*(i+.5),si=l<=o&&u>=o;b+=`<g data-r="${i+1}"><path d="M${X(l)} ${y}H${X(u)}" stroke-width="${Math.min(9,r*.72)}"/><path d="M${X(l)} ${y}H${X(u)}" stroke-width="${Math.min(5,r*.4)}" stroke="${K[si?'m':'c']}"/></g>`});
     for(const[x,l]of f.xl??[])b+=tx(X(calcola(x,c)),H-4,riempi(l,c),MEZZO+' '+TENUE);return svg(W,H,b,f.lab??`${V.filter(([l,u])=>l<=o&&u>=o).length} intervalli su ${V.length} prendono il valore vero`)},
   // n sagome, le prime «pieni» colorate
   griglia(f,c){const n=calcola(f.n,c),p=Math.round(calcola(f.pieni??0,c)),col=f.col??10,s=316/col,r=Math.ceil(n/col),k=K[f.c??'g'],F={
       punto:`<circle cx="0" cy="0" r="${s*.33}"/>`,moneta:`<circle cx="0" cy="0" r="${s*.38}"/><path d="M${s*.13} ${-s*.12}a${s*.18} ${s*.18} 0 1 0 0 ${s*.24}M0 ${-s*.24}v${s*.48}" fill="none"/>`,
       casa:`<path d="M${-s*.36} ${-s*.02}L0 ${-s*.36}L${s*.36} ${-s*.02}V${s*.34}H${-s*.36}z"/>`,persona:`<circle cx="0" cy="${-s*.2}" r="${s*.14}"/><path d="M${-s*.24} ${s*.34}v${-s*.12}a${s*.24} ${s*.2} 0 0 1 ${s*.48} 0v${s*.12}z"/>`,
       telefono:`<rect x="${-s*.2}" y="${-s*.36}" width="${s*.4}" height="${s*.72}" rx="${s*.07}"/>`}[f.forma??'punto'];let b='';
-    const tinte=(f.gruppi??[]).flatMap(([q,t])=>Array(Math.round(calcola(q,c))).fill(K[t]));
-    for(let i=0;i<n;i++){const t=f.gruppi?tinte[i]:i<p?k:null;b+=`<g transform="translate(${(i%col+.5)*s+2} ${(Math.floor(i/col)+.5)*s+2})" stroke-width="${col>20?.8:1.8}" fill="${t??'#fff'}" opacity="${t?1:.42}">${F}</g>`}
+    const tinte=(f.gruppi??[]).flatMap(([q,t],j)=>Array(Math.round(calcola(q,c))).fill([K[t],j+1]));
+    for(let i=0;i<n;i++){const t=f.gruppi?tinte[i]?.[0]:i<p?k:null;b+=`<g ${tinte[i]?`data-r="${tinte[i][1]}" `:''}transform="translate(${(i%col+.5)*s+2} ${(Math.floor(i/col)+.5)*s+2})" stroke-width="${col>20?.8:1.8}" fill="${t??'#fff'}" opacity="${t?1:.42}">${F}</g>`}
     return svg(320,r*s+4,b,f.lab??`${p} su ${n}`)},
   // un foglio: righe [voce, valore, stile?] con stile «tot», «sez» o «meno»
   foglio(f,c,h){return h('div',{class:'ff'},f.titolo&&h('p',{class:'ff-t'},f.titolo),f.righe.map(([a,b,s])=>h('p',{class:s??''},h('span',{},riempi(a,c)),b==null?null:h('b',{},riempi(b,c)))))},
   // tappe in fila: [quando, che cosa, colore?]
-  tempo(f,c,h){return h('ol',{class:'ft'},f.tappe.map(([q,t,k])=>h('li',{style:'--c:'+K[k??'g']},h('b',{},riempi(q,c)),h('span',{},riempi(t,c)))))},
+  tempo(f,c,h){return h('ol',{class:'ft'},f.tappe.map(([q,t,k],i)=>h('li',{'data-r':i+1,style:'--c:'+K[k??'g']},h('b',{},riempi(q,c)),h('span',{},riempi(t,c)))))},
   chat(f,c,h){return h('div',{class:'fc'},f.m.map(([chi,t,mio])=>h('p',{class:mio?'io':''},chi&&h('small',{},chi),riempi(t,c))))},
-  tabella(f,c,h){const[t,...r]=f.righe;return h('table',{class:'fx'},h('thead',{},h('tr',{},t.map(x=>h('th',{},x)))),h('tbody',{},r.map(z=>h('tr',{},z.map((x,j)=>h(j?'td':'th',{},riempi(x,c)))))))},
+  tabella(f,c,h){const[t,...r]=f.righe;return h('table',{class:'fx'},h('thead',{},h('tr',{},t.map(x=>h('th',{},x)))),h('tbody',{},r.map((z,i)=>h('tr',{'data-r':i+1},z.map((x,j)=>h(j?'td':'th',{},riempi(x,c)))))))},
   // dal totale a quello che resta: [voce, quanto si aggiunge o si toglie] oppure [voce, 'tot']
   cascata(f,c,h){let t=0;const R=f.r.map(([l,v,k])=>{if(v==='tot')return[riempi(l,c),0,t,k??'m',t];const q=calcola(v,c),da=t;t+=q;return[riempi(l,c),Math.min(da,t),Math.abs(q),k??(q<0?'c':'a'),q]}),mx=Math.max(...R.map(r=>r[1]+r[2]));
-    return h('div',{class:'fb'},R.map(([l,da,q,k,v],i)=>h('div',{},h('p',{},h('span',{},l),h('b',{},fmt(v,(i&&f.r[i][1]!=='tot'&&v>0?'+':'')+(f.u??'e')))),h('div',{class:'fb-b'},h('i',{style:`margin-left:${da/mx*100}%;width:${Math.max(.8,q/mx*100)}%;background:${K[k]};border-radius:5px`})))))},
+    return h('div',{class:'fb'},R.map(([l,da,q,k,v],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},fmt(v,(i&&f.r[i][1]!=='tot'&&v>0?'+':'')+(f.u??'e')))),h('div',{class:'fb-b'},h('i',{style:`margin-left:${da/mx*100}%;width:${Math.max(.8,q/mx*100)}%;background:${K[k]};border-radius:5px`})))))},
   // bicchieri che si riempiono in ordine: [capienza, etichetta sopra, etichetta sotto]
-  bicchieri(f,c,h){let r=calcola(f.versi,c);return h('div',{class:'fg'},f.b.map(([cap,su,giu],i)=>{const q=Math.min(r,calcola(cap,c));r-=q;return h('div',{},h('b',{},su),h('div',{class:'fg-v'},h('i',{style:`height:${q/calcola(cap,c)*100}%;background:${K['mgcla'[i%5]]}`})),h('span',{},riempi(giu,{...c,q})))}))},
+  bicchieri(f,c,h){let r=calcola(f.versi,c);return h('div',{class:'fg'},f.b.map(([cap,su,giu],i)=>{const q=Math.min(r,calcola(cap,c));r-=q;return h('div',{'data-r':i+1},h('b',{},su),h('div',{class:'fg-v'},h('i',{style:`height:${q/calcola(cap,c)*100}%;background:${K['mgcla'[i%5]]}`})),h('span',{},riempi(giu,{...c,q})))}))},
   // soldi che entrano (su) ed escono (giù): [etichetta, valore]
   flussi(f,c){const V=f.f.map(([l,v])=>[l,calcola(v,c)]),W=320,H=176,n=V.length,w=(W-16)/n,mx=Math.max(...V.map(v=>Math.abs(v[1]))),m=H/2-4;let b=`<path d="M6 ${m}h${W-12}"/>`;
-    V.forEach(([l,v],i)=>{const x=8+w*i+w/2;if(v){const y=m-v/mx*56,s=Math.sign(v);b+=`<path d="M${x} ${m}V${y}" stroke-width="${n>9?4:7}" stroke="${NERO}"/><path d="M${x} ${m-s*2}V${y+s*2}" stroke-width="${n>9?2:4}" stroke="${v>0?K.m:K.c}"/><path d="M${x-6} ${y+s*7}L${x} ${y}L${x+6} ${y+s*7}" stroke-width="2.4"/>`;if(n<=7||i===0||i===n-1||Math.abs(v)===mx)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?y-7:y+17,fmt(v,f.u??'e0'),(i===0&&n>3?'':i===n-1&&n>3?FINE:MEZZO)+' style="font-size:12px"')}
-      if(l)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?m+17:m-8,l,(i===0&&n>3?'':i===n-1&&n>3?FINE:MEZZO)+' '+TENUE.replace('style="','style="font-size:12px;'))});return svg(W,H,b,f.lab??'Soldi che entrano ed escono')},
+    V.forEach(([l,v],i)=>{const x=8+w*i+w/2;if(v){const s=Math.sign(v),y=m-s*Math.max(19,Math.abs(v)/mx*56);b+=`<path d="M${x} ${m}V${y}" stroke-width="${n>9?4:7}" stroke="${NERO}"/><path d="M${x} ${m-s*2}V${y+s*2}" stroke-width="${n>9?2:4}" stroke="${v>0?K.m:K.c}"/><path d="M${x-6} ${y+s*7}L${x} ${y}L${x+6} ${y+s*7}" stroke-width="2.4"/>`;if(n<=7||i===0||i===n-1||Math.abs(v)===mx)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?y-7:y+17,fmt(v,f.u??'e0'),(i===0&&n>3?'':i===n-1&&n>3?FINE:MEZZO)+' style="font-size:12px"')}
+      if(l)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?m+17:m-8,l,(x<l.length*3.7+3?'':x>W-l.length*3.7-3?FINE:MEZZO)+' '+TENUE.replace('style="','style="font-size:12px;'))});return svg(W,H,b,f.lab??'Soldi che entrano ed escono')},
   // curva a campana con una coda colorata; misure in deviazioni standard
   campana(f,c){const W=320,H=170,X=z=>160+z*44,Y=z=>138-Math.exp(-z*z/2)*118,cur=(a,z)=>{let d='';for(let i=0;i<=40;i++){const t=a+(z-a)*i/40;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1)}return d};let b='';
     for(const[a,z,k]of f.aree??[]){const p=Math.max(-3.4,calcola(a,c)),q=Math.min(3.4,calcola(z,c));if(q>p)b+=`<path d="${cur(p,q)}L${X(q)} 138L${X(p)} 138z" fill="${K[k]}" stroke-width="1.4"/>`}
@@ -134,7 +153,7 @@ const DIS={
 /* ---------- la lezione, una schermata alla volta ---------- */
 const mescola=(n,seme)=>{const a=[...Array(n).keys()];let s=seme%2147483647||7;for(let i=n-1;i>0;i--){s=s*48271%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}if(n>1&&a[0]===0)a.push(a.shift());return a};
 const semeDi=t=>[...String(t)].reduce((a,x)=>(a*31+x.charCodeAt(0))%1000003,17);
-const ICO={chiudi:'M6 6l12 12M18 6L6 18',penna:'M4 20l1-5L16.500 3.500a2 2 0 0 1 2.800 0l1.200 1.200a2 2 0 0 1 0 2.800L9 19l-5 1zM14 6l4 4',ok:'M5 12.5l4.5 4.5L19 7.5',va:'M5 12h14M13 6l6 6-6 6',mira:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 12h.01'};
+const ICO={chiudi:'M6 6l12 12M18 6L6 18',penna:'M4 20l1-5L16.500 3.500a2 2 0 0 1 2.800 0l1.200 1.200a2 2 0 0 1 0 2.800L9 19l-5 1zM14 6l4 4',ok:'M5 12.5l4.5 4.5L19 7.5',va:'M5 12h14M13 6l6 6-6 6',chat:'M4 5h16v11H9l-5 4z',mira:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8M12 12h.01'};
 const ico=(k,q=22,p=2.6)=>`<svg viewBox="0 0 24 24" width="${q}" height="${q}" fill="none" stroke="currentColor" stroke-width="${p}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 const VICINO=['Ci hai preso! E adesso guarda perché.','Preciso. Io non ci sarei arrivato.','Come hai fatto? Fammi vedere.'],LONTANO=['Avrei detto così anch’io.','Ci cascavo anch’io.','Aspetta. Guarda che cosa succede.'];
 
@@ -146,6 +165,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   const adatta=c=>{stringi(c);document.fonts?.ready?.then(()=>c.isConnected&&stringi(c))},stringi=c=>{for(const k of c.querySelectorAll('.forme .katex-html,.fila .katex-html,.tessera .katex-html,.forma .katex-html')){const e=k.closest('.katex').parentElement,v=k.closest('dd,li,.tessera,div');if(!v||!k.offsetParent)continue;let q=1;e.style.fontSize='';
     const B=()=>[...k.children].filter(b=>b.classList.contains('base')).map(b=>b.getBoundingClientRect()),rotta=()=>B().some((r,i,a)=>i&&r.left<a[i-1].right-5),fuori=()=>Math.max(0,...B().map(r=>r.right))>v.getBoundingClientRect().right-4;
     const largo=fuori();while(q>(innerWidth<350?.6:.75)&&(rotta()||fuori())){q-=.04;e.style.fontSize=q.toFixed(2)+'em'}if(rotta()&&!largo)e.style.fontSize=''}};
+  const righe=t=>String(t??'').split('\n').filter(Boolean).map(testo);
   const esito=(c,...f)=>h('div',{class:'esito '+c},f.filter(Boolean).map(x=>h('p',{},x)));
   const pila=(...f)=>h('div',{class:'pila'},f.flat(6).filter(Boolean));
   const dice=(posa,t,alto=74)=>h('div',{class:'dice'},raw(rally(posa,W.costume,alto),'chi'),h('p',{},typeof t==='string'?testo(t):t));
@@ -157,9 +177,23 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   const passi=[...l.passi,...l.fondo],palle=passi.map((p,i)=>h('i',{class:i>=l.passi.length?'f':''})),fatti=new Set();
   const penna=h('button',{type:'button',class:'lz-t','aria-label':'Scrivi un appunto',onclick:()=>foglietto()});penna.innerHTML=ico('penna',20,2.3);if(info.prova)penna.style.visibility='hidden';
   const chiudi=h('button',{type:'button',class:'lz-t','aria-label':'Chiudi la lezione',onclick:esci});chiudi.innerHTML=ico('chiudi');
-  const nomePasso=h('b',{class:'lz-n',role:'status'}),barra=h('header',{class:'lz-b'},chiudi,h('div',{class:'lz-m'},h('div',{class:'lz-p','aria-hidden':'true'},palle),nomePasso),penna);
+  /* Chiedi a Rally: la chat dell'app, che conosce la pagina che hai davanti e la tua risposta */
+  const parole=o=>typeof o==='string'?[o]:typeof o==='number'?[String(o)]:Array.isArray(o)?o.flatMap(parole):o&&typeof o==='object'?Object.entries(o).flatMap(([k,v])=>/^(k|t|m|id|att|calc|ok|fig|ob|obc|stato|mostra|cade|min|max|step|da|u|vicino|scena|cartello|stanza|chi)$/.test(k)?[]:parole(v)):[];
+  let davanti=null,ultima=null; // la pagina aperta, e l'ultima risposta data
+  const NOMI={stima:'Indovina',disegno:'La spiegazione',mani:'L’esercizio',domanda:'La domanda',formula:'La parola e la formula',perche:'Perché è vero',quandono:'Quando non vale',spiega:'Spiegalo tu'};
+  const chiediRally=()=>{const p=davanti;if(!info.chiedi)return;const fatta=ultima&&ultima.p===p?ultima:null,domanda=p?.opz&&p.q,nome=domanda?p.q:p?.titolo||p?.meta||p?.nome||p?.q||info.titolo;
+    const senza=!fatta?.giusta&&!fatti.has(p)&&(domanda||p?.k==='mani'||p?.k==='stima'),S=l.passi.find(x=>x.k==='stima'),D=l.passi.find(x=>x.k==='disegno');
+    info.chiedi({passo:(p?.k??'q')+semeDi(nome),nome:`${NOMI[p?.k]??'Una domanda in più'}: ${nome}`,
+      testo:[domanda?`Domanda: ${p.q}\nRisposte: ${p.opz.map((o,i)=>'ABC'[i]+') '+o[0]).join('; ')}\nQuella giusta: ${p.opz.find(o=>o[1])[0]}. Perché: ${p.giusto}\nPerché le altre no: ${p.opz.filter(o=>!o[1]).map(o=>`${o[0]}: ${o[2]}`).join(' ')}`:p?.passi?[...p.passi.map(([t,x,c],i)=>`${i+1}. ${t}: ${x}${c?` Conto: ${c}`:''}`),'Quindi: '+p.quindi,p.errore&&'L’errore più comune: '+p.errore,p.trucco&&'Per ricordarlo: '+p.trucco,p.facile&&'Un altro esempio: '+p.facile].filter(Boolean).join('\n'):parole(p).join('\n').replace(/\\[A-E]\{/g,'{'),
+        p!==D&&D?.quindi&&'La regola di questa lezione: '+D.quindi,
+        S&&p!==S&&st.scommessa&&`All’inizio la lezione ha chiesto: ${S.x??''} ${S.q} Lo studente ha detto ${st.scommessa}, la risposta è ${st.giusta}.`,
+        fatta&&`Lo studente ha risposto «${fatta.detto}», ${fatta.giusta?'ed è giusto':'ma non è giusto'}.`,senza&&'ATTENZIONE: lo studente non è ancora arrivato alla soluzione. Non dirgliela: aiutalo a ragionare, un indizio alla volta.'].filter(Boolean).join('\n\n'),
+      prima:fatta?fatta.giusta?`Hai risposto «${fatta.detto}», ed è giusto. Che cosa vuoi capire meglio?`:`Hai risposto «${fatta.detto}», ma non è quella. Vuoi che ci ragioniamo insieme? Dimmi come ci sei arrivato.`:senza?`Stai lavorando su «${nome}». Ti aiuto a ragionarci, senza dirti subito la soluzione. Da dove partiamo?`:`Stai guardando «${nome}». Che cosa non ti torna? Posso spiegartelo più piano, rifare il conto con altri numeri o farti una domanda.`})};
+  const rallyRisponde=()=>info.chiedi&&['Chiedi a Rally',chiediRally];
+  const chiedi=info.chiedi&&!info.prova&&h('button',{type:'button',class:'lz-t lz-q','aria-label':'Chiedi a Rally',onclick:chiediRally},raw(ico('chat',20,2.4)),h('span',{},'Chiedi'));
+  const nomePasso=h('b',{class:'lz-n',role:'status'}),barra=h('header',{class:'lz-b'},chiudi,h('div',{class:'lz-m'},h('div',{class:'lz-p','aria-hidden':'true'},palle),nomePasso),penna,chiedi);
   // ogni schermata dice a che punto sei e che cosa ti chiede: cinque verbi, sempre gli stessi
-  const VERBI={stima:'Indovina',disegno:'Guarda',mani:'Prova tu',domanda:'Rispondi',formula:'Ricorda',perche:'Perché è vero',quandono:'Quando non vale',spiega:'Spiegalo tu'};
+  const VERBI={stima:'Indovina',disegno:'Capisci',mani:'Prova tu',domanda:'Rispondi',formula:'Ricorda',perche:'Perché è vero',quandono:'Quando non vale',spiega:'Spiegalo tu'};
   const chiama=(classe,p)=>{const i=l.passi.findIndex(x=>x.k===p?.k);const g=l.fondo.indexOf(p);tutta.classList.toggle('giu',g>=0);nomePasso.textContent=info.prova?`Domanda ${passi.indexOf(p)+1} di ${l.passi.length}`:i>=0?`${i+1} di ${l.passi.length} · ${VERBI[p.k]}`:g>=0?`${g+1} di ${l.fondo.length} · ${VERBI[p.k]}`:({fondo:'Domanda difficile',usa:'Una più corta'})[classe]??''};
   let corpo=h('div',{class:'lz-c'});const piede=h('footer',{class:'lz-f'}),velo=h('div',{class:'velo','aria-hidden':'true'},Array.from({length:8},()=>h('i',{})));
   /* se sotto il bordo c'è altro da leggere si vede: una sfumatura e una freccia, che spariscono in fondo */
@@ -171,6 +205,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   // la lezione vale dal momento in cui arrivi al nome: chi poi scende a fondo ed esce a metà non la perde
   let registrata;const registra=fondo=>registrata=segna({s:st.s,fondo,detto:st.scommessa})??registrata??{},esiti=[];
   // mentre la pagina cambia non si tocca niente: un doppio tocco non deve saltare una schermata
+  let altraDomanda=null; // le domande in più (difficile, corta) non hanno un posto tra i passi
   let cambio=false;const passa=f=>{if(calma||!corpo.firstChild)return f();if(cambio)return;cambio=true;corpo.inert=piede.inert=true;velo.className='velo '+W.passa;setTimeout(()=>{cambio=piede.inert=false;f()},250);setTimeout(()=>velo.className='velo',640)};
   const quieti=a=>{a=(a??[]).filter(Boolean);return a.length?h('div',{class:'quieti'},a.map(([t,f])=>h('button',{type:'button',onclick:f},t))):null};
   const metti=(c,...f)=>{piede.className='lz-f '+c;piede.replaceChildren(...f.filter(Boolean))};
@@ -179,7 +214,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
     metti(tipo,h('div',{role:'status'},h('h2',{},titolo),righe.map(x=>h('p',{},x))),h('button',{type:'button',class:'cta bianca',onclick:f},t),quieti(altre));piede.querySelector('.cta').focus({preventScroll:true})};
   const schermo=(classe,p,nodi,giu)=>{const c=h('div',{class:'lz-c '+classe,tabindex:'-1'},nodi.flat(5).filter(Boolean));
     if(st.tutto){box.querySelector('.lungo').append(c);corpo=c;giu?.();adatta(c);return}
-    passa(()=>{corpo.replaceWith(c);corpo=c;tutta.dataset.passo=classe;chiama(classe,p);occhio.disconnect();for(const x of[c,...c.children])occhio.observe(x);c.addEventListener('scroll',guarda,{passive:true});metti('');if(p)adesso(p);giu?.();adatta(c);c.scrollTop=0;c.focus({preventScroll:true})})};
+    passa(()=>{corpo.replaceWith(c);corpo=c;tutta.dataset.passo=classe.split(' ')[0];tutta.classList.toggle('conscena',/spiega/.test(classe));chiama(classe,p);davanti=p??altraDomanda;altraDomanda=null;occhio.disconnect();for(const x of[c,...c.children])occhio.observe(x);c.addEventListener('scroll',guarda,{passive:true});metti('');if(p)adesso(p);giu?.();adatta(c);c.scrollTop=0;c.focus({preventScroll:true})})};
   const foglietto=()=>{const prima=[...piede.childNodes],cl=piede.className;metti('nota',h('h2',{},'Il tuo appunto'),nota,h('button',{type:'button',class:'cta bianca',onclick:()=>{piede.className=cl;piede.replaceChildren(...prima)}},'Chiudi'))};
 
   /* l'ordine dei passi. La lezione si regola qui: st.s sale quando va liscia, scende quando serve una mano */
@@ -193,8 +228,8 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   const quesito=(p,finita)=>{const giusta=p.opz.findIndex(o=>o[1]);let scelta=-1,sbagli=0;
     const T=p.opz.map((o,j)=>h('button',{type:'button',class:'opz',onclick:()=>{scelta=j;T.forEach((b,z)=>b.setAttribute('aria-pressed',String(z===j)));attivo()}},h('i',{},'ABC'[j]),h('span',{},testo(o[0]))));
     const attivo=()=>cta('Controlla',controlla,{fermo:scelta<0});
-    const controlla=()=>{if(scelta===giusta){T.forEach((b,z)=>{b.disabled=true;b.removeAttribute('aria-pressed');b.classList.toggle('si',z===giusta)});foglio('si',sbagli?'Adesso sì.':'Giusto.',[testo(p.giusto)],...finita(sbagli))}
-      else{const b=T[scelta],perche=p.opz[scelta][2];b.disabled=true;b.classList.add('no');b.setAttribute('aria-pressed','false');sbagli++;foglio('no','Non ancora.',[testo(perche),p.opz.length-sbagli===1?'Ne resta una sola.':p.indizio&&[h('b',{},'Un indizio. '),...testo(p.indizio)]],'Riprova',()=>{scelta=-1;attivo()})}};
+    const controlla=()=>{ultima={p:davanti,detto:p.opz[scelta][0],giusta:scelta===giusta};if(scelta===giusta){T.forEach((b,z)=>{b.disabled=true;b.removeAttribute('aria-pressed');b.classList.toggle('si',z===giusta)});foglio('si',sbagli?'Adesso sì.':'Giusto.',righe(p.giusto),...((a)=>[a[0],a[1],[...(a[2]??[]),rallyRisponde()]])(finita(sbagli)))}
+      else{const b=T[scelta],perche=p.opz[scelta][2];b.disabled=true;b.classList.add('no');b.setAttribute('aria-pressed','false');sbagli++;foglio('no','Non ancora.',[...righe(perche),p.opz.length-sbagli===1?'Ne resta una sola.':p.indizio&&[h('b',{},'Un indizio. '),...testo(p.indizio)]],'Riprova',()=>{scelta=-1;attivo()},[rallyRisponde()])}};
     if(st.tutto)T.forEach((b,z)=>{b.disabled=true;if(z===giusta)b.classList.add('si')});
     const nodi=[p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),h('h1',{class:'dom'},testo(p.q)),h('div',{class:'scelte'},T)];
     if(st.tutto)nodi.push(esito('si',testo(p.giusto)),...p.opz.filter(o=>!o[1]).map(o=>esito('no',[h('b',{},'«',testo(o[0]),'» '),...testo(o[2])])),p.indizio&&esito('',[h('b',{},'L’indizio. '),...testo(p.indizio)]));
@@ -216,7 +251,8 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   const MANO='<svg viewBox="0 0 24 24" width="34" height="34" fill="#fff" stroke="#191b21" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.500V4a2 2 0 0 0-4 0v11.200l-1.300-1.300a2 2 0 0 0-2.800 2.800l3.700 3.700A8.500 8.500 0 0 0 11.500 22.500H14a8 8 0 0 0 8-8V11a2 2 0 0 0-4 0 2 2 0 0 0-4-1 2 2 0 0 0-4-.800z"/></svg>';
   // la mano fa vedere il gesto finché non lo fai tu
   const corsa=r=>{if(st.tutto||calma)return r;const f=(r.value-r.min)/(r.max-r.min),m=h('i',{class:'mano'+(f>.6?' indietro':''),'aria-hidden':'true',style:`left:calc(${(f*100).toFixed(1)}% - ${(f*44-12).toFixed(1)}px)`});m.innerHTML=MANO;const via=()=>m.remove();for(const e of['pointerdown','input','keydown'])r.addEventListener(e,via,{once:true});return h('span',{class:'corsa'},r,m)};
-  const plancia=(banco,pezzi,ob)=>{const meta=ob&&mira(`Obiettivo: ${ob}`),c=h('div',{class:'comandi'},meta,pezzi);let toccata=false;
+  // i numeri che cambiano stanno sopra il comando, vicino al dito: non finiscono mai nascosti
+  const plancia=(banco,pezzi,ob)=>{const meta=ob&&mira(`Obiettivo: ${ob}`),c=h('div',{class:'comandi'},meta,banco.querySelector(':scope>.valori'),pezzi);let toccata=false;
     const inquadra=()=>{if(!c.isConnected)return;const b=banco.getBoundingClientRect(),giu=Math.min(b.bottom+12-c.getBoundingClientRect().top,b.top-barra.getBoundingClientRect().bottom-10);if(giu>2)c.closest('.lz-c').scrollBy({top:giu,behavior:calma?'auto':'smooth'})};
     // il foglio con la risposta toglie spazio: la figura si rimette a posto
     const prima=()=>{if(toccata||st.tutto)return;toccata=true;inquadra();new ResizeObserver(inquadra).observe(c.closest('.lz-c'))};
@@ -324,19 +360,33 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
       let j=-1;const T=p.opz.map((o,z)=>h('button',{type:'button',class:'opz',onclick:()=>{j=z;T.forEach((b,q)=>b.setAttribute('aria-pressed',String(q===z)));attivo()}},h('i',{},'ABC'[z]),h('span',{},testo(o)))),attivo=()=>cta('Conferma',()=>poi(j===p.giusto,p.opz[j]),{fermo:j<0,altre:[sa]});
       if(st.tutto)T.forEach((b,z)=>{b.disabled=true;if(z===p.giusto)b.classList.add('si')});
       schermo('inizio',p,[testa,pagina(p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),h('p',{class:'dom'},testo(p.q)),h('div',{class:'scelte'},T),st.tutto&&esito('si',testo(p.dopo)))],attivo)},
-    disegno(p){const s=l.passi.find(x=>x.k==='stima'),altro=esito('',testo(p.altro));altro.hidden=!st.tutto;
+    disegno(p){if(p.passi)return FA.spiegazione(p);const s=l.passi.find(x=>x.k==='stima'),altro=esito('',testo(p.altro));altro.hidden=!st.tutto;
       const chips=st.scommessa&&h('div',{class:'numeri'},h('p',{},'Tu hai detto',h('b',{},st.scommessa)),info.amico&&!s.opz&&h('p',{},'Il tuo amico',h('b',{},num(+info.amico,0,0)+(s.unita==='%'?'':'\u00a0')+s.unita)),h('p',{class:'si'},s.esito??'La risposta',h('b',{},st.giusta)));
       schermo('guarda',p,[cornice(),pagina(dice(st.vicino?'giusto':'indica',p.rally??(st.scommessa?uno(st.vicino?VICINO:LONTANO):'Guarda qui.')),chips,s&&!st.tutto&&h('h1',{class:'medio'},testo(s.dopo)),figura(p.fig),h('p',{},testo(p.x)),altro)],
         ()=>cta('Ho capito',()=>{accendi(p);oltre()},{altre:[['Spiegamelo in un altro modo',e=>{altro.hidden=false;st.s--;e.currentTarget.remove();altro.scrollIntoView({block:'nearest',behavior:calma?'auto':'smooth'})}]]}))},
-    mani(p){let detto=false;const fatto=(err,t)=>{if(detto)return;detto=true;accendi(p);if(err===0&&!p.leva&&!p.lancia)st.s++;if(err>2)st.s--;foglio('si',p.leva?'Trovato.':p.lancia?'Visto?':err?'Fatto.':'Al primo colpo.',[t,testo(p.fatto)],'Continua',oltre)};
-      const g=gioca(p,fatto);const pg=pagina(h('h1',{},testo(p.meta)),p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),g.nodi);if(p.leva||p.tratta||p.lancia)pg.classList.add('col');schermo('prova',p,[cornice(),pg],()=>{if(st.tutto)return corpo.append(esito('si',testo(p.fatto)));if(g.attivo)g.attivo();else if(p.leva||p.simula||p.lancia)metti('leggero',quieti([['Salta l’esercizio',oltre]]))})},
+    /* La spiegazione, come la farebbe un bravo insegnante: di che cosa parliamo, il conto un passo alla volta, perché succede,
+       la regola, l'errore tipico, come ricordarla. Nel disegno si accende la parte di cui si parla. A ogni passo si può chiedere a Rally */
+    spiegazione(p){const s=l.passi.find(x=>x.k==='stima'),V=p.passi,fig=figura(p.fig),lista=h('ol',{class:'passetti'}),posto=h('div',{class:'posto-fig'},fig),chips=st.scommessa&&h('div',{class:'numeri'},!s.opz&&h('p',{},'Tu hai detto',h('b',{},st.scommessa)),info.amico&&!s.opz&&h('p',{},'Il tuo amico',h('b',{},num(+info.amico,0,0)+(s.unita==='%'?'':'\u00a0')+s.unita)),h('p',{class:'si'},s.opz&&st.vicino?'Giusto':'La risposta',h('b',{},st.giusta)));
+      const scheda=(c,t,x)=>x&&h('div',{class:c},h('b',{},t),righe(x).map(z=>h('p',{},z))),quindi=scheda('quindi','Quindi',p.quindi),errore=scheda('scheda errore','L’errore più comune',p.errore),trucco=scheda('scheda trucco','Per ricordarlo',p.trucco),facile=scheda('scheda facile','Un altro esempio',p.facile);
+      const testa=h('div',{class:'apre spiega-t'},raw(W.fondale()),chips,h('div',{class:'dice'},raw(rally(st.vicino&&st.scommessa?'giusto':'insegna',W.costume,92),'chi'),h('h1',{},p.titolo))),pag=pagina(posto,lista);
+      const luce=r=>{const R=r==null?null:[].concat(r).map(String);fig.classList.toggle('parti',!!R);for(const e of fig.querySelectorAll('[data-r]'))if(!e.parentElement.closest('[data-r]'))e.classList.toggle('acceso',!!R&&R.includes(e.dataset.r))};
+      const passo=([t,x,c])=>{const e=h('li',{},t&&h('b',{},t),righe(x).map(z=>h('p',{},z)),c&&h('p',{class:'calcolo'},testo(c)));lista.append(e);return e};
+      if(st.tutto){V.forEach(passo);pag.append(...[quindi,errore,trucco,facile].filter(Boolean));return schermo('guarda spiega',p,[testa,pag])}
+      // che cosa arriva a ogni tocco: un passo, poi la regola, poi errore e trucco insieme
+      const coda1=[...V.map(v=>()=>{luce(v[3]);return passo(v)}),()=>{luce(null);pag.append(quindi);return quindi}];if(errore||trucco)coda1.push(()=>{pag.append(...[errore,trucco].filter(Boolean));return pag.lastChild});let n=0;
+      const altre=()=>[n<coda1.length-1&&['Mostra tutto',()=>{while(n<coda1.length)coda1[n++]();segui(pag.lastChild);piedi()}],n>=coda1.length&&p.facile&&!facile.isConnected&&['Un altro esempio',()=>{st.s--;pag.append(facile);segui(facile);piedi()}],rallyRisponde()];
+      const piedi=()=>n<coda1.length?cta(n?'Avanti':'Vediamo perché',avanti,{altre:altre()}):cta('Ho capito',()=>{accendi(p);oltre()},{altre:altre()}),avanti=()=>{const e=coda1[n++]();segui(e);piedi()};
+      // prima si vedono la risposta e il disegno. Il primo passo c'è già solo se ci sta tutto: niente titoli tagliati a metà
+      schermo('guarda spiega',p,[testa,pag],()=>{const e=coda1[n++]();piedi();if(corpo.scrollHeight-corpo.clientHeight>6){e.remove();n=0;luce(null);piedi()}requestAnimationFrame(()=>{if(innerHeight-fig.offsetHeight>382)posto.classList.add('tieni')})})},
+    mani(p){let detto=false;const fatto=(err,t)=>{if(detto)return;detto=true;accendi(p);if(err===0&&!p.leva&&!p.lancia)st.s++;if(err>2)st.s--;foglio('si',p.leva?'Trovato.':p.lancia?'Visto?':err?'Fatto.':'Al primo colpo.',[t,...righe(p.fatto)],'Continua',oltre,[rallyRisponde()])};
+      const g=gioca(p,fatto);const pg=pagina(h('h1',{},testo(p.meta)),p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),g.nodi);if(p.leva||p.tratta||p.lancia)pg.classList.add('col');schermo('prova',p,[cornice(),pg],()=>{if(st.tutto)return corpo.append(esito('si',...righe(p.fatto)));if(g.attivo)g.attivo();else if(p.leva||p.simula||p.lancia)metti('leggero',quieti([['Salta l’esercizio',oltre]]))})},
     domanda(p){const q=quesito(p,sbagli=>{accendi(p);if(info.prova){esiti.push([p.id,sbagli]);return['Continua',oltre]}if(sbagli>1)st.s--;
         if(sbagli>1&&l.piana&&!st.piana)return['Rifacciamola più corta',()=>FA.piana(l.piana,'Stessa idea, con meno cose in mezzo.')];
         return['Continua',oltre,[!sbagli&&l.tosta&&!st.tosta&&['Dammene una più difficile',()=>FA.tosta(l.tosta)]]]});
       schermo('usa',p,[cornice(),pagina(p.cartello&&h('small',{class:'cartello'},p.cartello),q.nodi)],q.attivo)},
-    piana(p,avviso){st.piana=true;const q=quesito(p,()=>['Continua',oltre]);schermo('usa',null,[cornice(),pagina(st.tutto?h('small',{class:'cartello'},'Più corta, per chi si è perso'):dice('insegna',avviso),q.nodi)],q.attivo)},
+    piana(p,avviso){st.piana=true;altraDomanda=p;const q=quesito(p,()=>['Continua',oltre]);schermo('usa',null,[cornice(),pagina(st.tutto?h('small',{class:'cartello'},'Più corta, per chi si è perso'):dice('insegna',avviso),q.nodi)],q.attivo)},
     // tipo 1: ci arrivi perché va tutto liscio. tipo 2: l'hai chiesta tu, al posto della lezione
-    tosta(p,avviso,tipo){st.tosta=true;const q=quesito(p,sbagli=>{if(!sbagli){st.s++;if(tipo===1){const i=coda.findIndex(x=>x.k==='domanda');if(i>=0){accendi(l.passi.find(x=>x.k==='domanda'));coda.splice(i,1)}}
+    tosta(p,avviso,tipo){st.tosta=true;altraDomanda=p;const q=quesito(p,sbagli=>{if(!sbagli){st.s++;if(tipo===1){const i=coda.findIndex(x=>x.k==='domanda');if(i>=0){accendi(l.passi.find(x=>x.k==='domanda'));coda.splice(i,1)}}
           if(tipo===2){for(const x of l.passi)accendi(x);coda=l.passi.filter(x=>x.k==='formula');st.s+=2;return['Nome e formula',oltre]}}
         if(tipo===2){coda=l.passi.filter(x=>x.k!=='stima');return['Vediamola insieme',oltre]}return['Continua',tipo==='attico'?()=>attico():oltre]});
       schermo('fondo',null,[cornice(),pagina(avviso&&dice('occhiolino',avviso),q.nodi)],q.attivo)},
@@ -372,23 +422,23 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
       pagina(h('h1',{},pieno?(W.in?`${W.art} è ${W.in}!`:`${W.nome}, finito!`):fondo?'Finita, fino in fondo':'Un altro pezzo'),h('p',{class:'conta-l'},pieno?`Capitolo ${info.cap} finito`:`${W.nome}: ${fatte} ${fatte===1?'lezione':'lezioni'} su ${tot}`),
         h('div',{class:'cambio-idea'},h('small',{},'Rally ha cambiato idea'),h('p',{class:'era'},info.prima),h('p',{class:'ora-si'},testo(l.adesso??info.scopri))),
         pieno&&info.sai?.length&&h('div',{class:'sai'},h('b',{},'Adesso sai'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('ok',18,3.6)),h('span',{},x))))),
-        l.vero&&h('div',{class:'fuori'},h('b',{},'Portala fuori'),h('p',{},testo(l.vero))))],
-      ()=>cta(dopo?dopo.t:'Torna al capitolo',vai,{altre:[!fondo&&['Vai a fondo',attico],dopo&&['Torna al capitolo',esci]]}))}
-  // il test e il ripasso: solo domande. Conta il primo tentativo, ma si va avanti sempre con la risposta giusta
-  function chiudiProva(){const{tipo,soglia}=info.prova,bene=esiti.filter(e=>!e[1]).length,passa=tipo!=='test'||bene>=soglia,rivedi=[...new Set(esiti.filter(e=>e[1]).map(e=>l.passi.find(p=>p.id===e[0]).da))];
+        l.vero&&h('div',{class:'fuori'},h('b',{},'Nella vita vera'),h('p',{},testo(l.vero))))],
+      ()=>cta(dopo?dopo.t:'Torna al capitolo',vai,{altre:[!fondo&&['Scendi alle fondamenta',attico],dopo&&['Torna al capitolo',esci]]}))}
+  // il test (il tetto) e il ripasso (le luci): solo domande. Conta il primo tentativo, ma si va avanti sempre con la risposta giusta
+  function chiudiProva(){const{tipo,soglia}=info.prova,bene=esiti.filter(e=>!e[1]).length,passa=tipo!=='tetto'||bene>=soglia,rivedi=[...new Set(esiti.filter(e=>e[1]).map(e=>l.passi.find(p=>p.id===e[0]).stanza))];
     segna({tipo,esiti,bene,passa});if(passa)return dopo.vai();
-    schermo('fine',null,[h('div',{class:'cantiere'},raw(rally('triste','capocantiere',150),'chi solo')),pagina(h('h1',{},'Quasi! Riprova quando vuoi'),h('p',{},`${bene} giuste su ${esiti.length} al primo colpo. Per finire il capitolo ne servono ${soglia}.`),
-      h('div',{class:'sai'},h('b',{},rivedi.length===1?'Ripassa questa lezione':'Ripassa queste lezioni'),h('ul',{},rivedi.map(t=>h('li',{},raw(ico('va',18,3)),h('span',{},t))))))],()=>cta('Torna al capitolo',esci,{altre:[['Riprova adesso',info.prova.ancora]]}))}
+    schermo('fine',null,[h('div',{class:'cantiere'},raw(rally('triste','capocantiere',150),'chi solo')),pagina(h('h1',{},'Il tetto aspetta ancora un po’'),h('p',{},`${bene} giuste su ${esiti.length} al primo colpo. Per metterlo su ne servono ${soglia}.`),
+      h('div',{class:'sai'},h('b',{},rivedi.length===1?'Torna in questa stanza':'Torna in queste stanze'),h('ul',{},rivedi.map(t=>h('li',{},raw(ico('va',18,3)),h('span',{},t))))))],()=>cta('Torna al palazzo',esci,{altre:[['Riprova adesso',info.prova.ancora]]}))}
   const entra=poi=>schermo('entrata',null,[h('div',{class:'apre fuori-e'},h('p',{class:'cap-n'},`Capitolo ${info.cap} di ${info.capi}`),h('h1',{},info.capitolo),h('div',{class:'cantiere'},raw(edificio(W.edificio,1,{alto:176,titolo:W.nome}),'casa-e'),raw(rally('saluta',W.costume,104),'chi'))),
     pagina(h('p',{class:'dom'},W.nome),h('p',{},info.storia),info.sai?.length&&h('div',{class:'sai'},h('b',{},'Quando esci sai'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('va',18,3)),h('span',{},x))))))],()=>cta('Entra',poi));
   const leggi=()=>{st.tutto=true;box.replaceChildren(h('div',{class:'lz lungo-v',style:tutta.getAttribute('style'),'data-mondo':W.id,'data-targa':W.targa??''},h('header',{class:'lz-b'},chiudi,h('b',{class:'lz-tit'},info.titolo)),h('div',{class:'lungo'})));if(W.notte)box.firstChild.classList.add('notte');
     for(const p of l.passi)FA[p.k](p);if(l.piana)FA.piana(l.piana);if(l.tosta)FA.tosta(l.tosta);for(const p of l.fondo)FA[p.k](p);
-    box.querySelector('.lungo').append(h('div',{class:'lz-c fine lz-tutto'},pagina(h('div',{class:'cambio-idea'},h('small',{},'Rally ha cambiato idea'),h('p',{class:'era'},info.prima),h('p',{class:'ora-si'},testo(l.adesso??info.scopri))),l.vero&&h('div',{class:'fuori'},h('b',{},'Portala fuori'),h('p',{},testo(l.vero))),nota)))};
+    box.querySelector('.lungo').append(h('div',{class:'lz-c fine lz-tutto'},pagina(h('div',{class:'cambio-idea'},h('small',{},'Rally ha cambiato idea'),h('p',{class:'era'},info.prima),h('p',{class:'ora-si'},testo(l.adesso??info.scopri))),l.vero&&h('div',{class:'fuori'},h('b',{},'Nella vita vera'),h('p',{},testo(l.vero))),nota)))};
   if(info.leggi)return leggi();
   box.replaceChildren(tutta);
   const comincia=()=>{if(!ritorno)return oltre();const q=quesito(ritorno.p,sbagli=>{ritorno.fatto(!sbagli);return['E adesso la nuova',oltre]});
     schermo('usa',null,[cornice(),pagina(h('small',{class:'cartello'},`Torna da «${ritorno.t}»`),q.nodi)],()=>{q.attivo();piede.append(quieti([['Salta',oltre]]))})};
-  // chi arriva dalla prima domanda dell'app ha già scommesso e già visto il disegno: riprende da lì
-  if(info.ripresa){const p=l.passi.find(x=>x.k==='stima');st.scommessa=info.ripresa.detto;st.giusta=num(p.giusto,0,2)+'\u00a0'+p.unita;for(const k of['stima','disegno'])accendi(l.passi.find(x=>x.k===k));coda=l.passi.filter(x=>x.k!=='stima'&&x.k!=='disegno')}
+  // chi arriva dalla prima domanda dell'app ha già risposto: riprende dalla spiegazione, passo per passo
+  if(info.ripresa){const p=l.passi.find(x=>x.k==='stima');st.scommessa=info.ripresa.detto;st.giusta=num(p.giusto,0,2)+'\u00a0'+p.unita;st.vicino=Math.abs(parseFloat(String(st.scommessa).replace(/\./g,'').replace(',','.'))-p.giusto)<=p.vicino+1e-9;accendi(p);coda=l.passi.filter(x=>x!==p)}
   info.da==='fondo'?attico():info.i===1&&info.storia&&!info.diretto?entra(comincia):comincia();
 }

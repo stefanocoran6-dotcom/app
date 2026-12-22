@@ -92,3 +92,4 @@
  .esitoCaffe95 footer{padding-block:9px max(10px,env(safe-area-inset-bottom))}
  .esitoCaffe95 footer>div{margin-bottom:6px}
 }
+@media(max-height:570px){.cento95{max-width:22vh}}

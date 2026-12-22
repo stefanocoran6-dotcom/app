@@ -37,6 +37,22 @@ Una luce si abbassa dopo 1, 3, 7, 16, 35, 80 giorni. Una domanda giusta la porta
 
 Sono le stesse delle lezioni (`domanda`, `tosta`, `piana`), ma si vedono anche da sole, settimane dopo. Ogni domanda deve quindi contenere tutti i suoi dati: niente «lo stesso prestito», «il programma di prima», «la formula».
 
+## Come si spiega
+
+Ogni lezione ha cinque passi: Indovina, Capisci, Prova tu, Rispondi, Ricorda. Il nome del passo sta sempre in alto. «Capisci» è la spiegazione, e va scritta come la farebbe un bravo insegnante a chi non sa niente:
+
+- `titolo`: a quale domanda risponde.
+- `passi`: `[titoletto, testo, conto, parte]`. Il primo dice di che cosa si parla e spiega ogni parola nuova. Poi il conto, un passaggio alla volta: ogni numero dice da dove esce. Poi perché succede. `parte` è il pezzo della figura che si accende (i pezzi sono numerati con `data-r`).
+- `quindi`: la regola. `errore`: lo sbaglio più comune. `trucco`: come ricordarla. `facile`: un altro esempio, con numeri tondi.
+
+Frasi corte e intere, parole di tutti i giorni. Niente battute, niente domande retoriche, niente paragoni con cose che non c'entrano con i soldi. Le stesse regole valgono per le risposte alle domande: ognuna dice perché è giusta o perché no, senza dare per scontato niente.
+
+Negli esercizi la frase grande dice che cosa fare con le mani (`meta`), `ob` dice quando hai finito, e i numeri che cambiano stanno sopra il comando.
+
+## Chiedi a Rally
+
+Il tasto c'è in ogni passo: in alto, sotto la spiegazione, dopo una risposta sbagliata e dopo una giusta. Apre la chat dell'app sopra la lezione (`nav.askAbout`, in `host.js`). Rally riceve la pagina che hai davanti, la regola della lezione, la tua prima stima e la tua ultima risposta. Se non hai ancora risolto, riceve anche l'ordine di non dirti la soluzione. `COME100` gli dice come spiegare. Nelle prove del tetto e nei ripassi il tasto compare solo dopo la risposta.
+
 ## Lo spazio sul telefono
 
 Dentro Safari, con le barre in vista, restano circa 390 × 620 punti: è la misura su cui si prova tutto, non quella a schermo intero.
@@ -45,4 +61,5 @@ Dentro Safari, con le barre in vista, restano circa 390 × 620 punti: è la misu
 - `segui(el, da…)` porta in vista il pezzo nuovo dopo ogni mossa: chi gioca non deve scorrere.
 - `.ancora` è la freccia che dice «sotto c'è altro».
 - Sotto i 740 punti di altezza valgono le misure strette in fondo a `motore.css`.
-- Niente `@font-face` in `katex/katex.min.css`: Safari li cerca dentro lo shadow root e non li trova. I caratteri arrivano dal foglio nel documento.
+- Niente `@font-face` in `katex/katex.min.css`: Safari li cerca dentro lo shadow root e non li trova. `apri.js` registra nel documento i sette caratteri che le formule usano davvero (`node` li ha contati su tutte le 582 formule).
+- La libreria delle formule sta in `katex/`, dentro l'app: le lezioni si aprono anche senza rete o dove i siti esterni sono bloccati. Quella in rete è solo la riserva.

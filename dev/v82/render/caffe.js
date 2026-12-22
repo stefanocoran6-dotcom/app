@@ -73,7 +73,7 @@ function EsitoCaffe95({n,avanti,riprova}){
      <div class="numeriCaffe95" role="status"><span>Tu hai detto <b>${n}</b></span><span>Ne compri <b>50</b></span></div>
      <div class="schedaCaffe95"><${CentoCaffe95}/></div>
      <h1>La banconota è la stessa.<br/>I caffè sono la metà.</h1>
-     <p>${scarto?scarto+' caffè in '+(n>50?'meno':'più')+' di quanto hai detto. ':''}Con 100 € paghi 50 caffè da 2 €.</p>
+     <p>${scarto?scarto+' caffè in '+(n>50?'meno':'più')+' di quanto hai detto. ':''}Con 100 € paghi 50 caffè da 2 €: 100 ÷ 2 = 50.</p>
      <p>Se i prezzi aumentano, con gli stessi soldi compri meno. Quando l’aumento è generale e dura nel tempo si chiama <mark>inflazione</mark>.</p>
     </div>
    </div>

@@ -12,13 +12,26 @@ function ordina100(x,righe){
   if(!vecchie.length){console.error('Lezione nuova senza origine',n.t);return righe}
   vecchie.forEach(r=>usate.add(r));
   const chiavi=vecchie.map(r=>r.key),base=vecchie[0];
-  fuori.push({...base,tipo:base.tipo,titolo:n.t,obiettivo:'4 min',min:4,nuova:{...n,chiavi,ls:vecchie.map(r=>r.l)}});
+  fuori.push({...base,tipo:base.tipo,titolo:n.t,obiettivo:'5 min',min:5,nuova:{...n,chiavi,ls:vecchie.map(r=>r.l)}});
   for(const r of righe)if(r.screen!=='lezione'&&chiavi.includes(r.key)&&!codaTipi100.test(r.id)&&!usate.has(r)){usate.add(r);fuori.push(r)}
  }
  return fuori.concat(righe.filter(r=>!usate.has(r)));
 }
 const segno100=(e,id)=>e.id===id||!!e.nuova?.chiavi.some(k=>'lez:'+k===id);
 const fatta100=e=>e.nuova?e.nuova.chiavi.every(isHad):isHad(e.key);
+/* Chiedi a Rally: la chat di sempre, aperta sopra la lezione. Rally riceve la pagina che hai davanti, la tua risposta e come deve spiegare.
+   Una chat per ogni pagina: se c'è già, si riapre dov'era */
+const COME100=`
+
+COME SPIEGARE QUI (vale più della regola delle 150 parole):
+- Parla a chi non sa niente di finanza: frasi corte, parole di tutti i giorni.
+- La prima volta che usi una parola tecnica, spiegala subito.
+- Se c'è un conto scrivi tutti i passaggi, uno per riga, e di' da dove arriva ogni numero.
+- Dopo il conto spiega perché succede, qual è l'errore più comune e un trucco per ricordarlo.
+- Usa solo esempi con i soldi: niente paragoni con cose che non c'entrano.
+- Chiudi chiedendo se è chiaro, oppure proponendo una domanda facile per provare.`;
+const rally100=(nav,id,titolo,dove)=>({passo,nome,testo,prima})=>nav.askAbout({id:`nuova_${id}_${passo}`,title:'Lezione: '+titolo,back:{tab:'home'},first:prima,
+ ctx:{kind:'lesson',title:titolo,where:dove,page:nome.slice(0,200),text:testo.slice(0,6000),others:'',come:COME100}});
 function Nuova100({nav,rid,id,casa,da,amico}){
  const ref=useRef(null),r=rotta79(rid),e=sequenza91(r).find(a=>a.id===id),[male,riprova]=useState(0);
  useEffect(()=>{
@@ -43,7 +56,7 @@ function Nuova100({nav,rid,id,casa,da,amico}){
   carica100().then(m=>vivo&&ref.current&&m.apri(ref.current,{corso:e.x.corso.code,area:P.area,capitolo:n.c,numero:n.i,
    livello:media>=1.5?1:media<=-1?-1:0,segna,esci:()=>nav.back(),dopo,
    appunto:{testo:s.nuove100?.[n.id]?.x||'',salva:x=>registra({x})},
-   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
+   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
   })).catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[id,male>=0?male:0]);
