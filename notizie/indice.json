@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-21",
+ "aggiornato": "2026-12-22",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-22-carburanti-minimi",
+   "data": "2026-12-22",
+   "cat": "Prezzi",
+   "titolo": "Benzina e gasolio ai minimi da mesi, ma il diesel resta più caro",
+   "nastro": "Benzina a 1,867 €, minimi da luglio",
+   "numero": "1,867 €",
+   "min": 3
+  },
+  {
+   "id": "2026-12-22-confindustria-economia",
+   "data": "2026-12-22",
+   "cat": "Economia",
+   "titolo": "Confindustria: economia quasi ferma tra prezzi alti e tassi in salita",
+   "nastro": "Confindustria: economia quasi ferma",
+   "numero": "+0,1%",
+   "min": 2
+  },
+  {
+   "id": "2026-12-22-borsa-milano",
+   "data": "2026-12-22",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano sale dell'1,13% e torna sopra i 50.000 punti",
+   "nastro": "Milano +1,13%, di nuovo sopra 50.000",
+   "numero": "50.336",
+   "min": 2
+  },
   {
    "id": "2026-12-21-manovra-fiducia",
    "data": "2026-12-21",

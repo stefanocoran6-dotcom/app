@@ -3,6 +3,231 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-22-carburanti-minimi",
+   "cat": "Prezzi",
+   "nastro": "Benzina a 1,867 €, minimi da luglio",
+   "titolo": "Benzina e gasolio ai minimi da mesi, ma il diesel resta più caro",
+   "evid": "ai minimi da mesi",
+   "sommario": "Lunedì 21 dicembre la benzina self è scesa in media a 1,867 € al litro e il gasolio a 2,129 €. Sono i valori più bassi da luglio e da agosto, ma tra i due carburanti restano 26 centesimi di differenza.",
+   "numero": "1,867 €",
+   "nota": "gasolio 2,129 €",
+   "didascalia": "Il prezzo medio nazionale di un litro di benzina self service lunedì 21 dicembre 2026, secondo i dati del ministero delle Imprese",
+   "breve": [
+    "Lunedì 21 dicembre la benzina self costava in media 1,867 € al litro e il gasolio self 2,129 €, secondo i dati del ministero delle Imprese.",
+    "Per la benzina è il prezzo più basso dal 9 luglio, per il gasolio dal 22 agosto.",
+    "Il gasolio costa circa 26 centesimi in più al litro: un pieno da 50 litri costa circa 13 € in più che con la benzina."
+   ],
+   "corpo": [
+    {
+     "h": "I prezzi alla pompa",
+     "p": [
+      "Ogni mattina il ministero delle Imprese e del Made in Italy pubblica il prezzo medio dei carburanti in Italia, calcolato su quello che comunicano i distributori. Lunedì 21 dicembre la benzina self service costava in media 1,867 € al litro e il gasolio self 2,129 €.",
+      "In autostrada si paga di più: 1,910 € per la benzina e 2,165 € per il gasolio. Il Gpl costava in media 0,840 € al litro e il metano 2,153 € al chilo."
+     ]
+    },
+    {
+     "h": "Ai livelli più bassi da mesi",
+     "p": [
+      "Secondo le elaborazioni della Staffetta Quotidiana, una rivista specializzata, la benzina è al prezzo più basso dal 9 luglio e il gasolio dal 22 agosto. Il calo arriva prima delle partenze per le feste di Natale.",
+      "Il prezzo alla pompa dipende in buona parte dal petrolio. Lunedì 21 dicembre il Brent, il petrolio di riferimento in Europa, restava sotto i 90 dollari al barile. Un barile contiene circa 159 litri. Il resto del prezzo sono tasse: le accise, una cifra fissa per ogni litro, e l'Iva."
+     ]
+    },
+    {
+     "h": "Perché il gasolio costa di più",
+     "p": [
+      "Tra gasolio e benzina c'è una differenza di circa 26 centesimi al litro. Con i prezzi medi di lunedì 21 dicembre, un pieno da 50 litri costa circa 93,35 € con la benzina e circa 106,45 € con il gasolio: 13,10 € in più.",
+      "Chi guida un'auto diesel, o un furgone per lavoro, spende quindi di più per fare la stessa strada. I prezzi dei carburanti pesano anche sui costi di chi trasporta le merci."
+     ]
+    },
+    {
+     "h": "Energia e prezzi",
+     "p": [
+      "L'energia è da mesi la voce che spinge di più l'**inflazione**, cioè l'aumento dei prezzi. Secondo l'Istat, a novembre i prezzi al consumo erano più alti del 5,4% rispetto a un anno prima. Carburanti meno cari aiutano un po' i bilanci delle famiglie.",
+      "I prezzi cambiano da un distributore all'altro. Il ministero li pubblica ogni giorno sul suo sito, Osservaprezzi carburanti, dove si possono vedere quelli della propria zona."
+     ]
+    }
+   ],
+   "perche": "Il carburante è una spesa di quasi tutte le famiglie e pesa anche sul prezzo delle merci che viaggiano su camion. Seguire i prezzi medi aiuta a capire quanto costano gli spostamenti delle feste e se l'energia sta rallentando.",
+   "fonti": [
+    {
+     "nome": "Quattroruote",
+     "titolo": "Prezzi medi dei carburanti e minimi da luglio e agosto (21 dicembre)",
+     "url": "https://www.quattroruote.it/news/mercato/2026/12/21/carburanti_diesel_benzina_petrolio.html"
+    },
+    {
+     "nome": "SoldiOnline (ANSA)",
+     "titolo": "I prezzi medi del ministero delle Imprese, in strada e in autostrada (21 dicembre)",
+     "url": "https://www.soldionline.it/notizie/forex-commodities/carburanti-prezzo-medio-ancora-in-calo-verde-1867-e-gasolio-2129"
+    },
+    {
+     "nome": "BlogSicilia",
+     "titolo": "La differenza di prezzo tra gasolio e benzina (21 dicembre)",
+     "url": "https://www.blogsicilia.it/oltrelostretto/prezzi-carburanti-21-dicembre-2026-gasolio-piu-caro-benzina/1351032/"
+    },
+    {
+     "nome": "Istat",
+     "titolo": "Prezzi al consumo di novembre 2026, dati definitivi (16 dicembre)",
+     "url": "https://www.istat.it/comunicato-stampa/prezzi-al-consumo-novembre-2026/"
+    }
+   ],
+   "data": "2026-12-22"
+  },
+  {
+   "id": "2026-12-22-confindustria-economia",
+   "cat": "Economia",
+   "nastro": "Confindustria: economia quasi ferma",
+   "titolo": "Confindustria: economia quasi ferma tra prezzi alti e tassi in salita",
+   "evid": "economia quasi ferma",
+   "sommario": "Lunedì 21 dicembre il Centro studi di Confindustria ha pubblicato la sua analisi mensile. Secondo le imprese, l'inflazione alta e i tassi in aumento stanno frenando consumi e investimenti.",
+   "numero": "+0,1%",
+   "nota": "3° trimestre",
+   "didascalia": "La crescita del Pil italiano nel terzo trimestre 2026 rispetto ai tre mesi precedenti, secondo l'Istat",
+   "breve": [
+    "Secondo Confindustria l'economia italiana è quasi ferma: il Pil è cresciuto dello 0,1% nel terzo trimestre e anche gli ultimi tre mesi dell'anno si annunciano deboli.",
+    "A frenare sono l'inflazione, al 5,4% a novembre secondo l'Istat, e i tassi di interesse in aumento, che rendono più cari prestiti e mutui.",
+    "La disoccupazione è salita al 6,5% a ottobre. Secondo Confindustria i consumi delle famiglie rischiano di rallentare."
+   ],
+   "corpo": [
+    {
+     "h": "Il rapporto",
+     "p": [
+      "Lunedì 21 dicembre il Centro studi di Confindustria, l'associazione delle imprese italiane, ha diffuso la Congiuntura flash, la sua analisi mensile sull'economia. Il giudizio è che l'economia italiana sia quasi ferma.",
+      "Il **Pil**, il prodotto interno lordo, è il valore di tutto quello che il Paese produce. Secondo l'Istat nel terzo trimestre del 2026 è cresciuto solo dello 0,1% rispetto ai tre mesi precedenti. Per Confindustria anche il quarto trimestre sarà debole."
+     ]
+    },
+    {
+     "h": "Prezzi alti e tassi in aumento",
+     "p": [
+      "L'**inflazione** è l'aumento dei prezzi. Secondo l'Istat a novembre era al 5,4%, dal 5,5% di ottobre. A inizio anno era intorno all'1%. Secondo Confindustria la spinta viene soprattutto dall'energia, e i rincari si stanno trasferendo anche su altri prodotti.",
+      "Per frenare i prezzi, giovedì 17 dicembre la Banca centrale europea, la **banca centrale** dei Paesi dell'euro, ha alzato i suoi tassi di 0,25 punti. Il tasso sui depositi passa al 2,75% da mercoledì 23 dicembre.",
+      "Quando i tassi salgono, prendere soldi in prestito costa di più. Secondo i dati raccolti da Confindustria, il **tasso** medio sui prestiti alle imprese era al 3,86%, contro il 3,33% di inizio anno. Anche i tassi sui mutui e sul credito al consumo sono aumentati."
+     ]
+    },
+    {
+     "h": "Lavoro e consumi",
+     "p": [
+      "Il numero di occupati, secondo Confindustria, è quasi fermo da aprile. Il **tasso di disoccupazione**, la quota di chi cerca lavoro e non lo trova, a ottobre è salito al 6,5% secondo l'Istat. Ad aprile era al 5,7%.",
+      "A ottobre le vendite nei negozi sono calate dello 0,7%. Per Confindustria, con prezzi alti e rate più care, i consumi delle famiglie rischiano di frenare nei prossimi mesi."
+     ]
+    },
+    {
+     "h": "Che cosa guardare",
+     "p": [
+      "Le valutazioni di Confindustria sono il punto di vista delle imprese, non un dato ufficiale. Le prossime indicazioni arriveranno dai dati Istat sui prezzi di dicembre, all'inizio di gennaio, e dalle prossime decisioni della Banca centrale europea."
+     ]
+    }
+   ],
+   "perche": "Un'economia ferma con prezzi alti vuol dire stipendi che comprano meno e meno occasioni di lavoro. I tassi in salita rendono più care le rate dei mutui a tasso variabile e i nuovi prestiti.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "Il giudizio di Confindustria sull'economia italiana (21 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/21/confindustria-inflazione-alta-e-tassi-in-rialzo-economia-quasi-ferma_ff542311-73c5-4b28-9678-ef72368d4934.html"
+    },
+    {
+     "nome": "Reuters (Investing.com)",
+     "titolo": "La Congiuntura flash di dicembre in sintesi (21 dicembre)",
+     "url": "https://it.investing.com/news/economic-indicators/italia-economia-quasi-ferma-tra-inflazione-e-aumento-tassi-interesse--confindustria-3695585"
+    },
+    {
+     "nome": "Il Fatto Quotidiano",
+     "titolo": "I numeri del rapporto: credito, lavoro e consumi (21 dicembre)",
+     "url": "https://www.ilfattoquotidiano.it/2026/12/21/confindustria-economia-italiana-inflazione-disoccupazione-consumi-notizie/8609162/"
+    },
+    {
+     "nome": "Fortune Italia",
+     "titolo": "Inflazione e tassi frenano l'economia secondo Confindustria (21 dicembre)",
+     "url": "https://www.fortuneita.com/2026/12/21/confindustria-economia-italiana-inflazione-tassi/"
+    },
+    {
+     "nome": "Istat",
+     "titolo": "Pil del terzo trimestre 2026 (1 dicembre)",
+     "url": "https://www.istat.it/comunicato-stampa/conti-economici-trimestrali-iii-trimestre-2026/"
+    },
+    {
+     "nome": "Istat",
+     "titolo": "Occupati e disoccupati a ottobre 2026 (2 dicembre)",
+     "url": "https://www.istat.it/comunicato-stampa/occupati-e-disoccupati-dati-provvisori-ottobre-2026/"
+    },
+    {
+     "nome": "Banca d'Italia",
+     "titolo": "Il comunicato della BCE sui tassi del 17 dicembre",
+     "url": "https://www.bancaditalia.it/media/bce-comunicati/documenti/2026/ecb-mp261217-it.pdf"
+    }
+   ],
+   "data": "2026-12-22"
+  },
+  {
+   "id": "2026-12-22-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Milano +1,13%, di nuovo sopra 50.000",
+   "titolo": "Borsa, Milano sale dell'1,13% e torna sopra i 50.000 punti",
+   "evid": "sopra i 50.000 punti",
+   "sommario": "Lunedì 21 dicembre Piazza Affari ha chiuso in rialzo, spinta da Stellantis e dalle società della difesa. Lo spread è rimasto intorno ai 101 punti.",
+   "numero": "50.336",
+   "nota": "+1,13%",
+   "didascalia": "I punti del Ftse Mib, l'indice delle principali società quotate a Milano, alla chiusura di lunedì 21 dicembre 2026",
+   "breve": [
+    "Lunedì 21 dicembre il Ftse Mib, l'indice principale della Borsa di Milano, è salito dell'1,13% a 50.336 punti.",
+    "Hanno corso Stellantis (+5,25%), dopo i forti cali dei giorni prima, e le società della difesa Leonardo (+4,71%) e Fincantieri (+2,87%).",
+    "Lo spread tra titoli di Stato italiani e tedeschi è rimasto intorno ai 101 punti."
+   ],
+   "corpo": [
+    {
+     "h": "Com'è andata",
+     "p": [
+      "Lunedì 21 dicembre la Borsa di Milano ha chiuso in rialzo. Il Ftse Mib è salito dell'1,13% a 50.336 punti, tornando sopra quota 50.000.",
+      "Il Ftse Mib è un **indice di borsa**: un numero che riassume l'andamento delle 40 società più grandi quotate a Piazza Affari. Se sale, in media le loro **azioni** valgono di più rispetto al giorno prima."
+     ]
+    },
+    {
+     "h": "Chi è salito e chi è sceso",
+     "p": [
+      "Il rialzo più forte tra le grandi società è stato quello di Stellantis, il gruppo dell'auto, salita del 5,25%. Il titolo ha recuperato una parte dei forti cali dei giorni precedenti.",
+      "Bene anche le società della difesa: Leonardo è salita del 4,71% e Fincantieri, che costruisce navi, del 2,87%. In rialzo anche Saipem, che lavora per il settore del petrolio, con un +2,67%.",
+      "Tra le poche in calo ci sono Campari, che ha perso il 2,02%, e Italgas, scesa dello 0,73%."
+     ]
+    },
+    {
+     "h": "Spread e gas",
+     "p": [
+      "Lo **spread** è la differenza tra il rendimento dei **Btp**, i titoli di Stato italiani a dieci anni, e quello dei **Bund** tedeschi. Lunedì 21 dicembre è rimasto intorno ai 101 punti, cioè circa l'1% in più all'anno. Più è basso, meno l'Italia paga per farsi prestare soldi.",
+      "Il prezzo del gas sul mercato di Amsterdam, quello di riferimento in Europa, è sceso sotto i 70 € per megawattora. È il prezzo all'ingrosso, che si riflette sulle bollette solo con il tempo."
+     ]
+    },
+    {
+     "h": "Che cosa vuol dire",
+     "p": [
+      "Un giorno di Borsa dice poco sull'andamento di lungo periodo: gli indici salgono e scendono di continuo."
+     ]
+    }
+   ],
+   "perche": "L'andamento della Borsa riguarda anche chi non compra azioni: fondi pensione e molti prodotti di risparmio investono in queste società. Lo spread invece pesa sul costo del debito pubblico italiano.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "La chiusura di Piazza Affari e i titoli migliori e peggiori (21 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/21/borsa-milano-torna-sopra-50.000-punti-spinta-da-stellantis-e-dalla-difesa_c4003485-8e57-4100-b83f-c2957c5387b2.html"
+    },
+    {
+     "nome": "Capitalist",
+     "titolo": "Indici e titoli del Ftse Mib alla chiusura (21 dicembre)",
+     "url": "https://capitalist.it/piazza-affari-chiusura-21-dicembre-2026/"
+    },
+    {
+     "nome": "Borse.it",
+     "titolo": "Chiusura delle Borse europee, spread e materie prime (21 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-positiva-per-le-borse-ue-con-difesa-e-auto-milano-torna-sopra-50mila-punti"
+    },
+    {
+     "nome": "QuiFinanza",
+     "titolo": "La seduta in diretta: spread e gas in mattinata (21 dicembre)",
+     "url": "https://quifinanza.it/dirette/borsa-ultime-notizie-21-dicembre-2026/1028750/"
+    }
+   ],
+   "data": "2026-12-22"
+  },
+  {
    "id": "2026-12-21-manovra-fiducia",
    "cat": "Tasse",
    "nastro": "Manovra, fiducia alla Camera: voto il 22",
