@@ -157,7 +157,10 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   const chiudi=h('button',{type:'button',class:'lz-t','aria-label':'Chiudi la lezione',onclick:esci});chiudi.innerHTML=ico('chiudi');
   const barra=h('header',{class:'lz-b'},chiudi,h('div',{class:'lz-p',role:'img','aria-label':'I passi della lezione'},palle),segnalibro);
   let corpo=h('div',{class:'lz-c'});const piede=h('footer',{class:'lz-f'}),velo=h('div',{class:'velo','aria-hidden':'true'},Array.from({length:8},()=>h('i',{})));
-  const tutta=h('div',{class:'lz',style:Object.entries(W.css).map(([k,v])=>`${k}:${v}`).join(';'),'data-mondo':W.id,'data-targa':W.targa??''},barra,corpo,piede,velo);if(W.notte)tutta.classList.add('notte');
+  /* se sotto il bordo c'è altro da leggere si vede: una sfumatura e una freccia, che spariscono in fondo */
+  const sotto=h('button',{type:'button',class:'ancora',tabindex:'-1','aria-hidden':'true',hidden:true,onclick:()=>corpo.scrollBy({top:corpo.clientHeight*.7,behavior:calma?'auto':'smooth'})});sotto.innerHTML=ico('va',20,3);
+  const guarda=()=>sotto.hidden=st.tutto||!!corpo.querySelector('.molla,.comandi')||corpo.scrollHeight-corpo.clientHeight-corpo.scrollTop<34,occhio=new ResizeObserver(guarda);
+  const tutta=h('div',{class:'lz',style:Object.entries(W.css).map(([k,v])=>`${k}:${v}`).join(';'),'data-mondo':W.id,'data-targa':W.targa??''},barra,corpo,sotto,piede,velo);if(W.notte)tutta.classList.add('notte');
   const adesso=p=>palle.forEach((b,i)=>{b.classList.toggle('ora',passi[i]===p);b.classList.toggle('si',fatti.has(passi[i])&&passi[i]!==p)});
   const accendi=p=>{const q=passi.find(x=>x===p)??passi.find(x=>x.k===p.k);if(q)fatti.add(q)};
   // la lezione vale dal momento in cui arrivi al nome: chi poi scende a fondo ed esce a metà non la perde
@@ -170,7 +173,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
     metti(tipo,h('div',{role:'status'},h('h2',{},titolo),righe.map(x=>h('p',{},x))),h('button',{type:'button',class:'cta bianca',onclick:f},t),quieti(altre));piede.querySelector('.cta').focus({preventScroll:true})};
   const schermo=(classe,p,nodi,giu)=>{const c=h('div',{class:'lz-c '+classe,tabindex:'-1'},nodi.flat(5).filter(Boolean));
     if(st.tutto){box.querySelector('.lungo').append(c);corpo=c;giu?.();adatta(c);return}
-    passa(()=>{corpo.replaceWith(c);corpo=c;metti('');if(p)adesso(p);giu?.();adatta(c);c.scrollTop=0;c.focus({preventScroll:true})})};
+    passa(()=>{corpo.replaceWith(c);corpo=c;tutta.dataset.passo=classe;occhio.disconnect();for(const x of[c,...c.children])occhio.observe(x);c.addEventListener('scroll',guarda,{passive:true});metti('');if(p)adesso(p);giu?.();adatta(c);c.scrollTop=0;c.focus({preventScroll:true})})};
   const foglietto=()=>{const prima=[...piede.childNodes],cl=piede.className;metti('nota',h('h2',{},'Qualcosa non ti convince?'),nota,h('button',{type:'button',class:'cta bianca',onclick:()=>{piede.className=cl;piede.replaceChildren(...prima)}},'Chiudi'))};
 
   /* l'ordine dei passi. La lezione si regola qui: st.s sale quando va liscia, scende quando serve una mano */
@@ -198,29 +201,39 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
     const nodi=h('div',{class:'stima'},h('small',{},'La tua stima'),out,h('div',{},h('button',{type:'button','aria-label':'Meno',onclick:()=>va(-1)},'−'),r,h('button',{type:'button','aria-label':'Più',onclick:()=>va(1)},'+')),h('p',{},h('span',{},num(p.min)),h('span',{},num(p.max))));
     return{nodi,attivo:altre=>{b=cta('Blocca la stima',()=>{const v=+r.value,ok=Math.abs(v-p.giusto)<=p.vicino+1e-9;r.disabled=true;nodi.querySelectorAll('button').forEach(x=>x.disabled=true);poi(ok,dico(v),num(v,0,d))},{fermo:true,altre})}}};
 
+  /* chi gioca non deve cercare: quando arriva un pezzo nuovo la vista lo porta dentro, senza nascondere quello da cui si parte.
+     da: dal più grande al più piccolo, vince il primo che ci sta */
+  const segui=(el,...da)=>{if(st.tutto||!el)return;requestAnimationFrame(()=>{const c=el.closest('.lz-c');if(!c)return;const serve=el.getBoundingClientRect().bottom+14-c.getBoundingClientRect().bottom,cima=barra.getBoundingClientRect().bottom+10;
+    const giu=Math.min(serve,[...da,el].map(x=>x.getBoundingClientRect().top-cima).find((y,i,a)=>y>=serve||i===a.length-1));if(giu>2)c.scrollBy({top:giu,behavior:calma?'auto':'smooth'})})};
+  /* i comandi restano attaccati in basso, dove arriva il pollice. Al primo tocco la figura si porta tutta sopra di loro */
+  const plancia=(banco,pezzi)=>{const c=h('div',{class:'comandi'},pezzi);let toccata=false;
+    const inquadra=()=>{if(!c.isConnected)return;const b=banco.getBoundingClientRect(),giu=Math.min(b.bottom+12-c.getBoundingClientRect().top,b.top-barra.getBoundingClientRect().bottom-10);if(giu>2)c.closest('.lz-c').scrollBy({top:giu,behavior:calma?'auto':'smooth'})};
+    // il foglio con la risposta toglie spazio: la figura si rimette a posto
+    const prima=()=>{if(toccata||st.tutto)return;toccata=true;inquadra();new ResizeObserver(inquadra).observe(c.closest('.lz-c'))};
+    for(const e of['pointerdown','focusin','input'])c.addEventListener(e,prima);return[banco,c]};
   /* le cose da fare con le mani: ognuna chiama fatto(errori) quando l'obiettivo è raggiunto */
   const MANI={
     leva(p,fatto){const L=p.leva;if(L.m)return vecchiaLeva(p,fatto);
       const CO=L.comandi??[L],id=k=>k.id??'x',S={},fig=h('div',{}),val=h('dl',{class:'valori'}),scrivi=[],imposta=(k,v)=>{S[id(k)]=v;scrivi.forEach(f=>f())};
       const pezzi=CO.map(k=>{S[id(k)]=k.da;
-        if(k.opz){const g=h('div',{class:'segmenti',role:'group','aria-label':k.nome},k.opz.map(([t,v])=>h('button',{type:'button',onclick:()=>{imposta(k,v);muovi(true)}},t)));scrivi.push(()=>k.opz.forEach((o,j)=>g.children[j].setAttribute('aria-pressed',String(o[1]===S[id(k)]))));return h('div',{class:'leva'},h('p',{},h('span',{},k.nome)),g)}
+        if(k.opz){const g=h('div',{class:'segmenti',role:'group','aria-label':k.nome},k.opz.map(([t,v])=>h('button',{type:'button',onclick:()=>{imposta(k,v);muovi(true)}},t)));scrivi.push(()=>k.opz.forEach((o,j)=>g.children[j].setAttribute('aria-pressed',String(o[1]===S[id(k)]))));return h('div',{class:'leva seg'},h('p',{},h('span',{},k.nome)),g)}
         const out=h('output',{}),r=h('input',{type:'range',min:k.min,max:k.max,step:k.step??1,'aria-label':k.nome,oninput:()=>{imposta(k,+r.value);muovi(true)}});r.value=k.da;
         scrivi.push(()=>{r.value=S[id(k)];r.style.setProperty('--q',(S[id(k)]-k.min)/(k.max-k.min)*100+'%');out.textContent=fmt(S[id(k)],k.u);r.setAttribute('aria-valuetext',out.textContent)});return h('div',{class:'leva'},h('p',{},h('span',{},k.nome),out),r)});
       const muovi=vero=>{const c=contesto(L.calc,S);fig.replaceChildren(figura(L.fig,c));val.replaceChildren(...(L.val??[]).map(([a,e,f])=>h('div',{},h('dt',{},a),h('dd',{},fmt(calcola(e,c),f)))));if(vero&&calcola(L.ok,c))fatto(0)};
       if(st.tutto&&L.a!=null)for(const k of CO)S[id(k)]=typeof L.a==='object'?L.a[id(k)]:L.a;
-      scrivi.forEach(f=>f());muovi(false);return[h('div',{class:'banco'},fig,val),pezzi]},
-    secchi(p,fatto){let fatte=0,err=0;return[h('ul',{class:'scene'},p.scene.map(([t,g,perche])=>{const frase=h('p',{hidden:!st.tutto},testo(perche));
-        const due=p.secchi.map((n,j)=>h('button',{type:'button',onclick:e=>{if(j===g){due.forEach(b=>b.disabled=true);e.currentTarget.classList.add('si');frase.hidden=false;if(++fatte===p.scene.length)fatto(err)}else{err++;e.currentTarget.classList.add('no');e.currentTarget.disabled=true}}},n));
-        if(st.tutto)due.forEach((b,j)=>{b.disabled=true;b.classList.add(j===g?'si':'no')});return h('li',{},h('b',{},testo(t)),h('div',{class:'due'},due),frase)}))]},
+      scrivi.forEach(f=>f());muovi(false);return plancia(h('div',{class:'banco'},fig,val),pezzi)},
+    secchi(p,fatto){let fatte=0,err=0;const lista=h('ul',{class:'scene'},p.scene.map(([t,g,perche])=>{const frase=h('p',{hidden:!st.tutto},testo(perche)),riga=h('li',{});
+        const due=p.secchi.map((n,j)=>h('button',{type:'button',onclick:e=>{if(j===g){due.forEach(b=>b.disabled=true);e.currentTarget.classList.add('si');frase.hidden=false;riga.dataset.ok='1';if(++fatte===p.scene.length){fatto(err);segui(riga)}else segui([...lista.children].find(x=>!x.dataset.ok),riga)}else{err++;e.currentTarget.classList.add('no');e.currentTarget.disabled=true}}},n));
+        if(st.tutto)due.forEach((b,j)=>{b.disabled=true;b.classList.add(j===g?'si':'no')});riga.append(h('b',{},testo(t)),h('div',{class:'due'},due),frase);return riga}));return[lista]},
     fila(p,fatto){const V=p.fila,ok=h('ol',{class:'fila'}),resto=h('div',{class:'pila'}),msg=h('p',{class:'sotto',role:'status'});let k=0,err=0;const voce=v=>p.tex?mat(v[0],''):testo(v[0]);
       const poni=()=>{const v=V[k++];ok.append(h('li',{},h('div',{},voce(v)),v[1]&&h('p',{},testo(v[1]))));if(p.tex)adatta(ok)};
       const T=V.map((v,i)=>h('button',{type:'button',class:'tessera',onclick:()=>{if(i!==k){err++;msg.textContent=p.no??'Prima serve un altro passo.';T[i].classList.remove('trema');void T[i].offsetWidth;T[i].classList.add('trema');return}
-        msg.textContent='';T[i].remove();poni();if(k===V.length-1){T[k].remove();poni()}if(k===V.length)fatto(err)}},voce(v)));
+        msg.textContent='';T[i].remove();poni();if(k===V.length-1){T[k].remove();poni()}if(k===V.length){fatto(err);segui(ok.lastChild)}else segui(resto)}},voce(v)));
       if(st.tutto)while(k<V.length)poni();else resto.append(...mescola(V.length,semeDi(V.map(v=>v[0]).join())).map(i=>T[i]));return[ok,resto,msg]},
     conto(p,fatto){const carta=h('div',{class:'ff carta'},p.titolo&&h('p',{class:'ff-t'},p.titolo)),qui=h('div',{class:'pila'});let i=0,err=0;carta.hidden=true;
       const riga=c=>{if(c.r){carta.hidden=false;carta.append(h('p',{class:c.r[2]??''},h('span',{},c.r[0]),h('b',{},c.r[1])))}};
       const passo=prima=>{const c=p.conto[i];if(!c){qui.replaceChildren(...(prima?[prima]:[]));return fatto(err)}
-        const giusto=()=>{riga(c);i++;passo(c.ok?esito('si',testo(c.ok)):null)},sotto=h('div',{class:'pila'});let n=0;const no=(...f)=>{err++;n++;sotto.replaceChildren(esito('no',...f))};
+        const giusto=()=>{riga(c);i++;passo(c.ok?esito('si',testo(c.ok)):null);segui(qui,carta)},sotto=h('div',{class:'pila'});let n=0;const no=(...f)=>{err++;n++;sotto.replaceChildren(esito('no',...f));segui(sotto,qui)};
         if(c.num!=null){const inp=h('input',{type:'text',inputmode:'decimal',class:'scrivi','aria-label':c.q,autocomplete:'off',placeholder:'0'}),va=()=>{const v=+inp.value.replace(/\./g,'').replace(',','.').replace(/[^\d.-]/g,'');if(!inp.value.trim()||isNaN(v))return;
             if(Math.abs(v-c.num)<=(c.tol??.011))return giusto();no(testo(c.no??'Non torna. Rifai il conto un passo alla volta.'));if(n>1)sotto.append(h('button',{type:'button',class:'piccolo',onclick:giusto},'Fammi vedere'))};
           qui.replaceChildren(...(prima?[prima]:[]),h('p',{class:'dom'},testo(c.q)),h('form',{class:'riga-num',onsubmit:e=>{e.preventDefault();va()}},inp,h('span',{},c.u??''),h('button',{type:'submit',class:'piccolo'},'Controlla')),calcolatrice(),sotto)}
@@ -228,29 +241,29 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
       if(st.tutto)for(const c of p.conto){riga(c);qui.append(h('div',{class:'chiedi'},h('p',{},h('b',{},testo(c.q))),c.ok&&h('p',{},testo(c.ok)),...(c.opz??[]).filter(o=>!o[1]).map(o=>esito('no',[h('b',{},'«',testo(o[0]),'» '),...testo(o[2])]))))}else passo();
       return[p.sopra&&figura(p.sopra),carta,qui]},
     indizi(p,fatto){const F=p.indizi,tot=F.righe.filter(r=>r[2]).length;let trovati=0,err=0;const conta=h('p',{class:'conta-i',role:'status'}),dico=()=>{conta.textContent=trovati?`Trovati ${trovati} su ${tot}`:tot===1?'Tocca la riga giusta':`Ce ne sono ${tot}: toccali`};
-      const G=F.righe.map(([a,b,ok,perche])=>{const n=h('p',{class:'perche',hidden:!st.tutto},testo(perche)),t=h('button',{type:'button',onclick:()=>{t.disabled=true;n.hidden=false;t.classList.add(ok?'si':'no');if(ok){trovati++;dico();if(trovati===tot){G.forEach(x=>x.firstChild.disabled=true);fatto(err)}}else err++}},h('span',{},testo(a)),b==null?null:h('b',{},b));
+      const G=F.righe.map(([a,b,ok,perche])=>{const n=h('p',{class:'perche',hidden:!st.tutto},testo(perche)),t=h('button',{type:'button',onclick:()=>{t.disabled=true;n.hidden=false;segui(n,t);t.classList.add(ok?'si':'no');if(ok){trovati++;dico();if(trovati===tot){G.forEach(x=>x.firstChild.disabled=true);fatto(err)}}else err++}},h('span',{},testo(a)),b==null?null:h('b',{},b));
         if(st.tutto){t.disabled=true;t.classList.add(ok?'si':'no')}return h('div',{},t,n)});dico();if(st.tutto)conta.hidden=true;return[h('div',{class:'indizi carta '+(F.tipo??'')},F.titolo&&h('p',{class:'ff-t'},F.titolo),G),conta]},
     tratta(p,fatto){const X=p.tratta,chat=h('div',{class:'fc'}),qui=h('div',{class:'pila'}),metro=h('p',{class:'metro'});let m,i,err=0;const bolla=(chi,t,io)=>chat.append(h('p',{class:io?'io':''},chi&&h('small',{},chi),riempi(t,{m}))),dico=()=>metro.replaceChildren(h('span',{},X.metro.nome),h('b',{},fmt(m,X.metro.u)));
       const giro=()=>{const g=X.giri[i];if(!g){if(calcola(X.ok,{m})){qui.replaceChildren();return fatto(err)}err++;return qui.replaceChildren(esito('no',testo(X.no)),h('button',{type:'button',class:'piccolo',onclick:inizio},'Ricomincia'))}
-        bolla(X.chi,g.dice);qui.replaceChildren(...g.opz.map(([t,d,r])=>h('button',{type:'button',class:'tessera sx',onclick:()=>{bolla('',t,1);m=typeof d==='string'?calcola(d,{m}):m+d;dico();if(r)bolla(X.chi,r);i++;giro();qui.scrollIntoView({block:'nearest',behavior:calma?'auto':'smooth'})}},t)))};
+        bolla(X.chi,g.dice);qui.replaceChildren(...g.opz.map(([t,d,r])=>h('button',{type:'button',class:'tessera sx',onclick:()=>{bolla('',t,1);m=typeof d==='string'?calcola(d,{m}):m+d;dico();if(r)bolla(X.chi,r);i++;giro();segui(qui)}},t)))};
       const inizio=()=>{chat.replaceChildren();m=X.metro.da;i=0;dico();giro()};
       if(st.tutto){m=X.metro.da;for(const g of X.giri){bolla(X.chi,g.dice);for(const[t,d,r]of g.opz)chat.append(h('p',{class:'io'},t,h('small',{},(typeof d==='number'?`${X.metro.nome}: ${fmt(d,'+'+X.metro.u)}. `:'')+(r?riempi(r,{m}):''))))}return[chat]}inizio();return[metro,chat,qui]},
-    simula(p,fatto){const S=p.simula;let c,i,storia,ultimo,err=0;const val=h('dl',{class:'valori'}),fig=h('div',{}),qui=h('div',{class:'pila'}),diario=h('ol',{class:'diario'});
+    simula(p,fatto){const S=p.simula;let c,i,storia,ultimo,err=0;const val=h('dl',{class:'valori'}),fig=h('div',{}),qui=h('div',{class:'pila'}),diario=h('ol',{class:'diario'}),banco=h('div',{class:'banco bassa'},val,fig);
       const applica=e=>{const prima={...c};for(const[k,x]of Object.entries(e??{}))c[k]=calcola(x,prima)};
-      const dico=()=>{val.replaceChildren(...S.mostra.map(([a,e,f])=>h('div',{},h('dt',{},a),h('dd',{},fmt(calcola(e,c),f)))));if(S.fig&&storia.length)fig.replaceChildren(figura({t:'colonne',x:S.turni.map(t=>t.b??t.t),s:[['','a',S.turni.map((_,j)=>storia[j]??0)]],et:S.fig.u??'e0',fino:storia.length-1,min:S.fig.min,max:S.fig.max,lab:'Come è andata finora'}));else fig.replaceChildren()};
+      const dico=()=>{val.replaceChildren(...S.mostra.map(([a,e,f])=>h('div',{},h('dt',{},a),h('dd',{},fmt(calcola(e,c),f)))));if(S.fig&&storia.length)fig.replaceChildren(figura({t:'colonne',x:S.turni.map(t=>t.b??t.t),s:[['','a',S.turni.map((_,j)=>storia[j]??0)]],et:S.fig.u??'e0',fino:storia.length-1,min:S.fig.min,max:S.fig.max,lab:'Come è andata finora'}));else fig.replaceChildren();banco.classList.toggle('solo',storia.length<2)};
       const eco=()=>ultimo?[h('p',{class:'eco'},ultimo)]:[];
-      const male=t=>{err++;diario.hidden=false;qui.replaceChildren(esito('no',testo(t)),h('button',{type:'button',class:'piccolo',onclick:inizio},'Ricomincia'))};
+      const male=t=>{err++;diario.hidden=false;qui.replaceChildren(esito('no',testo(t)),h('button',{type:'button',class:'piccolo',onclick:()=>{inizio();segui(qui,banco)}},'Ricomincia'));segui(qui,banco)};
       const segno=()=>{storia[i]=calcola(S.fig?.v??Object.keys(S.stato)[0],c);dico();return S.cade&&calcola(S.cade[0],c)};
       const turno=()=>{const t=S.turni[i];if(!t)return calcola(S.ok,c)?(qui.replaceChildren(),diario.hidden=false,fatto(err)):male(S.no);applica(t.prima);if(segno()&&t.prima)return male(S.cade[1]);
-        qui.replaceChildren(...eco(),h('p',{class:'dom'},t.t),h('p',{},testo(riempi(t.x,c))),...t.opz.map(([n,e,com])=>h('button',{type:'button',class:'tessera sx',onclick:()=>{applica(e);const giu=segno();const r=riempi(com,c);ultimo=[h('b',{},t.t+'. '),...testo(r)];diario.append(h('li',{},h('b',{},t.t+'. '),testo(r)));if(giu)return male(S.cade[1]);i++;turno()}},testo(n))))};
+        qui.replaceChildren(...eco(),h('p',{class:'dom'},t.t),h('p',{},testo(riempi(t.x,c))),...t.opz.map(([n,e,com])=>h('button',{type:'button',class:'tessera sx',onclick:()=>{applica(e);const giu=segno();const r=riempi(com,c);ultimo=[h('b',{},t.t+'. '),...testo(r)];diario.append(h('li',{},h('b',{},t.t+'. '),testo(r)));if(giu)return male(S.cade[1]);i++;turno();segui(qui,banco)}},testo(n))))};
       const inizio=()=>{c={...S.stato};i=0;storia=[];ultimo=null;diario.replaceChildren();diario.hidden=true;turno()};
-      if(st.tutto){for(const t of S.turni)diario.append(h('li',{},h('b',{},t.t+'. '),testo(t.x),h('ul',{},t.opz.map(([n,,com])=>h('li',{},h('b',{},n+': '),testo(com))))));return[diario]}inizio();return[h('div',{class:'banco bassa'},val,fig),qui,diario]},
+      if(st.tutto){for(const t of S.turni)diario.append(h('li',{},h('b',{},t.t+'. '),testo(t.x),h('ul',{},t.opz.map(([n,,com])=>h('li',{},h('b',{},n+': '),testo(com))))));return[diario]}inizio();return[banco,qui,diario]},
     scelte(p,fatto){const S=p.scelte,qui=h('div',{class:'pila'});let err=0;const difendi=()=>{const q=quesito(S.difendi,s=>{fatto(err+s);return['Continua',oltre]});qui.append(h('div',{class:'chiedi'},q.nodi));q.attivo()};
-      const T=S.opz.map(([n,d,e,ok])=>{const b=h('button',{type:'button',class:'tessera sx',onclick:()=>{if(ok){T.forEach(x=>x.disabled=true);b.classList.add('si');qui.replaceChildren(esito('si',testo(e)));if(S.difendi)difendi();else fatto(err)}else{err++;b.disabled=true;b.classList.add('no');qui.replaceChildren(esito('no',testo(e),'Puoi ancora cambiare idea.'))}}},h('b',{},n),h('span',{},testo(d)));return b});
+      const T=S.opz.map(([n,d,e,ok])=>{const b=h('button',{type:'button',class:'tessera sx',onclick:()=>{if(ok){T.forEach(x=>x.disabled=true);b.classList.add('si');qui.replaceChildren(esito('si',testo(e)));if(S.difendi)difendi();else fatto(err);segui(qui)}else{err++;b.disabled=true;b.classList.add('no');qui.replaceChildren(esito('no',testo(e),'Puoi ancora cambiare idea.'));segui(qui,b)}}},h('b',{},n),h('span',{},testo(d)));return b});
       if(st.tutto){T.forEach((b,j)=>{b.disabled=true;if(S.opz[j][3])b.classList.add('si')});qui.append(...S.opz.map(o=>esito(o[3]?'si':'no',[h('b',{},o[0]+'. '),...testo(o[2])])));if(S.difendi)qui.append(h('div',{class:'chiedi'},quesito(S.difendi).nodi.filter(Boolean)))}return[h('div',{class:'pila'},T),qui]},
     coppie(p,fatto){const C=p.coppie,fatte=h('dl',{class:'casi sopra'}),qui=h('div',{class:'pila'});let i=0,err=0;fatte.hidden=true;const poni=c=>{fatte.hidden=false;fatte.append(h('div',{},h('dt',{},testo(c[0]),c[2]&&h('small',{},testo(c[2]))),h('dd',{},testo(c[1]))))};
       const ord=mescola(C.length,semeDi(C.map(c=>c[1]).join())),turno=()=>{const c=C[i];if(!c){qui.replaceChildren();return fatto(err)}const sotto=h('div',{});
-        qui.replaceChildren(h('p',{class:'dom'},testo(c[0])),h('div',{class:'chips'},ord.filter(j=>j>=i).map(j=>h('button',{type:'button',onclick:e=>{if(j===i){poni(c);i++;if(i===C.length-1){poni(C[i]);i++}turno()}else{err++;e.currentTarget.disabled=true;e.currentTarget.classList.add('no');sotto.replaceChildren(esito('no','Questo va con un altro.'))}}},testo(C[j][1])))),sotto)};
+        qui.replaceChildren(h('p',{class:'dom'},testo(c[0])),h('div',{class:'chips'},ord.filter(j=>j>=i).map(j=>h('button',{type:'button',onclick:e=>{if(j===i){poni(c);i++;if(i===C.length-1){poni(C[i]);i++}turno();segui(qui)}else{err++;e.currentTarget.disabled=true;e.currentTarget.classList.add('no');sotto.replaceChildren(esito('no','Questo va con un altro.'))}}},testo(C[j][1])))),sotto)};
       if(st.tutto)C.forEach(poni);else turno();return[fatte,qui]},
     disegna(p,fatto){const D=p.disegna,n=D.x.length,noti=D.noti??1,w=320,H=210,X=i=>30+i*(w-60)/(n-1),Y=v=>14+(D.max-v)/(D.max-D.min)*(H-46),mie=D.veri.map((v,i)=>i<noti?v:D.veri[noti-1]??Math.round((D.min+(D.max-D.min)/3)/D.step)*D.step);let chiuso=st.tutto;const e=h('div',{class:'fig tela'});
       const linea=(v,k)=>{const d=v.map((y,i)=>(i?'L':'M')+X(i)+' '+Y(y)).join('');return`<path d="${d}" stroke-width="7.4"/><path d="${d}" stroke-width="3.6" stroke="${K[k]}"/>`};
@@ -270,7 +283,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
       if(st.tutto){if(G.vero!=null)for(const e of G.attesi){c.n++;uno(e)}else G.attesi.forEach((q,i)=>{F[i]=q;c.n+=q;c.u=i;c.s+=q*calcola(G.vale??'u',c)});dico();return[h('div',{class:'banco'},fig,val)]}dico();
       return[h('div',{class:'banco'},ora,fig,val),h('div',{class:'lanci'},G.quanti.map(q=>h('button',{type:'button',onclick:()=>tira(q)},`${G.verbo??'Lancia'} ${q===1?'una volta':num(q)}`)))]},
     parti(p,fatto){const qui=h('div',{class:'pila larga'}),tot=p.parti.length;let i=0,err=0;
-      const una=()=>{const q=p.parti[i];if(!q)return fatto(err);const s=h('div',{class:'chiedi'},h('small',{},`Prova ${i+1} di ${tot}`)),poi=e=>{err+=e;i++;una();if(i<tot)qui.lastChild.scrollIntoView({block:'start',behavior:calma?'auto':'smooth'})};
+      const una=()=>{const q=p.parti[i];if(!q)return fatto(err);const s=h('div',{class:'chiedi'+(q.leva?' col':'')},h('small',{},`Prova ${i+1} di ${tot}`)),poi=e=>{err+=e;i++;una();if(i<tot)qui.lastChild.scrollIntoView({block:'start',behavior:calma?'auto':'smooth'})};
         if(q.opz){const z=quesito(q,e=>{if(i===tot-1){err+=e;i++;setTimeout(()=>fatto(err));return['Continua',oltre]}return['Avanti',()=>poi(e)]});s.append(...z.nodi.filter(Boolean));qui.append(s);z.attivo()}
         else{const r=gioca(q,e=>{if(q.fatto)s.append(esito('si',testo(q.fatto)));poi(e)});s.append(...[q.x&&h('p',{},testo(q.x)),q.meta&&h('p',{class:'dom'},testo(q.meta)),r.nodi].flat(4).filter(Boolean));qui.append(s);r.attivo?.()}};
       if(st.tutto){p.parti.forEach((q,n)=>qui.append(h('div',{class:'chiedi'},[h('small',{},`Prova ${n+1} di ${tot}`),q.opz?quesito(q).nodi:[q.x&&h('p',{},testo(q.x)),q.meta&&h('p',{class:'dom'},testo(q.meta)),gioca(q,()=>{}).nodi,q.fatto&&esito('si',testo(q.fatto))]].flat(4).filter(Boolean))));return[qui]}return{nodi:[qui],attivo:una}}
@@ -281,7 +294,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
     const muovi=vero=>{const ix=+r.value,x=V?V[ix]:ix,Z=LEVE[p.leva.m](x,ix,V);dis.innerHTML=Z.f;out.textContent=Z.o;r.style.setProperty('--q',(r.value-r.min)/(r.max-r.min)*100+'%');r.setAttribute('aria-valuetext',Z.o);val.replaceChildren(...Z.v.map(([a,b])=>h('div',{},h('dt',{},a),h('dd',{},b))));
       if(Z.leg)piedi.replaceChildren(...Z.leg.map(([c,t])=>h('span',{},h('b',{style:'background:'+c}),t)));else if(Z.nota)piedi.textContent=Z.nota;piedi.hidden=!Z.leg&&!Z.nota;if(vero&&Z.ok)fatto(0);return Z.ok};
     if(st.tutto){const[a,z]=[+r.min,+r.max],s=+r.step,giu=/^(bici|pacco)$/.test(p.leva.m);for(let v=giu?z:a;giu?v>=a:v<=z;v+=giu?-s:s){r.value=v;if(muovi(false))break}}else muovi(false);
-    return[h('div',{class:'banco'},fig,val),h('div',{class:'leva'},h('p',{},h('span',{},p.leva.nome),out),r)]};
+    return plancia(h('div',{class:'banco'},fig,val),h('div',{class:'leva'},h('p',{},h('span',{},p.leva.nome),out),r))};
   const calcolatrice=()=>{let s='';const v=h('output',{},'0'),scrivi=()=>{v.textContent=s.replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−').replace(/\./g,',')||'0'};
     const tasti=[...'789÷456×123−0,^+()C='],dt={'÷':'/','×':'*','−':'-',',':'.'};
     return h('details',{class:'calc'},h('summary',{},'Calcolatrice'),v,h('div',{},tasti.map(t=>h('button',{type:'button','aria-label':t==='C'?'Cancella':t,onclick:()=>{if(t==='C')s='';else if(t==='='){try{const r=calcola(s);s=isFinite(r)?String(+r.toFixed(6)):''}catch{s=''}}else s+=dt[t]??t;scrivi()}},t))))};
@@ -292,7 +305,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
       const poi=(ok,v)=>{st.scommessa=v;st.vicino=ok;st.giusta=p.opz?p.opz[p.giusto]:num(p.giusto,0,2)+(p.unita==='%'?'':'\u00a0')+p.unita;if(ok)st.s++;accendi(p);oltre()};
       const testa=h('div',{class:'apre'},raw(W.fondale()),dice('pensa','«'+info.prima+'»',70),h('h1',{},info.titolo),h('div',{class:'palco'},palco));
       const sa=!st.tutto&&l.tosta&&['Lo so già, mettimi alla prova',()=>FA.tosta(l.tosta,'Se la fai giusta, la lezione è tua.',2)];
-      if(!p.opz){const c=cursore(p,poi);return schermo('inizio',p,[testa,pagina(p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),h('p',{class:'dom'},testo(p.q)),c.nodi,st.tutto&&esito('si',testo(p.dopo)))],()=>c.attivo([sa]))}
+      if(!p.opz){const c=cursore(p,poi);return schermo('inizio',p,[testa,pagina(p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),h('div',{class:'molla'},h('p',{class:'dom'},testo(p.q)),c.nodi),st.tutto&&esito('si',testo(p.dopo)))],()=>c.attivo([sa]))}
       let j=-1;const T=p.opz.map((o,z)=>h('button',{type:'button',class:'opz',onclick:()=>{j=z;T.forEach((b,q)=>b.setAttribute('aria-pressed',String(q===z)));attivo()}},h('i',{},'ABC'[z]),h('span',{},testo(o)))),attivo=()=>cta('Ci scommetto',()=>poi(j===p.giusto,p.opz[j]),{fermo:j<0,altre:[sa]});
       if(st.tutto)T.forEach((b,z)=>{b.disabled=true;if(z===p.giusto)b.classList.add('si')});
       schermo('inizio',p,[testa,pagina(p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),h('p',{class:'dom'},testo(p.q)),h('div',{class:'scelte'},T),st.tutto&&esito('si',testo(p.dopo)))],attivo)},
@@ -301,7 +314,7 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
       schermo('guarda',p,[cornice(),pagina(dice(st.vicino?'giusto':'indica',p.rally??(st.scommessa?uno(st.vicino?VICINO:LONTANO):'Guarda qui.')),chips,s&&!st.tutto&&h('h1',{class:'medio'},testo(s.dopo)),figura(p.fig),h('p',{},testo(p.x)),altro)],
         ()=>cta('Ho capito',()=>{accendi(p);oltre()},{altre:[['Spiegamelo in un altro modo',e=>{altro.hidden=false;st.s--;e.currentTarget.remove();altro.scrollIntoView({block:'nearest',behavior:calma?'auto':'smooth'})}],coda.some(x=>x.k==='mani')&&['Lo so già',()=>{accendi(p);st.s++;const i=coda.findIndex(x=>x.k==='mani');coda.splice(i,1);oltre()}]]}))},
     mani(p){let detto=false;const fatto=(err,t)=>{if(detto)return;detto=true;accendi(p);if(err===0&&!p.leva&&!p.lancia)st.s++;if(err>2)st.s--;foglio('si',p.leva?'Trovato.':p.lancia?'Visto?':err?'Fatto.':'Al primo colpo.',[t,testo(p.fatto)],'Continua',oltre)};
-      const g=gioca(p,fatto);schermo('prova',p,[cornice(),pagina(h('h1',{},testo(p.meta)),p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),g.nodi)],()=>{if(st.tutto)return corpo.append(esito('si',testo(p.fatto)));if(g.attivo)g.attivo();else if(p.leva||p.simula||p.lancia)metti('leggero',quieti([['Lo so già',oltre]]))})},
+      const g=gioca(p,fatto);const pg=pagina(h('h1',{},testo(p.meta)),p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),g.nodi);if(p.leva||p.tratta)pg.classList.add('col');schermo('prova',p,[cornice(),pg],()=>{if(st.tutto)return corpo.append(esito('si',testo(p.fatto)));if(g.attivo)g.attivo();else if(p.leva||p.simula||p.lancia)metti('leggero',quieti([['Lo so già',oltre]]))})},
     domanda(p){const q=quesito(p,sbagli=>{accendi(p);if(info.prova){esiti.push([p.id,sbagli]);return['Continua',oltre]}if(sbagli>1)st.s--;
         if(sbagli>1&&l.piana&&!st.piana)return['Rifacciamola più corta',()=>FA.piana(l.piana,'Stessa idea, con meno cose in mezzo.')];
         return['Continua',oltre,[!sbagli&&l.tosta&&!st.tosta&&['Dammene una più difficile',()=>FA.tosta(l.tosta)]]]});

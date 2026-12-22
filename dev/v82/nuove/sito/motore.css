@@ -13,6 +13,14 @@
 .lz-b{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;gap:12px;padding:12px max(16px,calc(50vw - 300px));padding-top:var(--su)}
 .lz-t{flex:none;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:14px;background:#fffffff0;color:#191b21!important;padding:0}
 .lz-p{flex:1;display:flex;gap:5px;align-items:center}
+/* la barra copre quello che le scorre sotto, tranne dove c'è il fondale */
+.lz{--dietro:var(--foglio)}.lz[data-passo=prova]{--dietro:var(--tavolo)}.lz[data-passo=fondo],.lz[data-passo=orale]{--dietro:#f7f3ff}.lz[data-passo=fine]{--dietro:#ffd43b}
+.lz:is([data-passo=guarda],[data-passo=usa],[data-passo=nome],[data-passo=prova],[data-passo=fondo]) .lz-b{background:var(--dietro)}
+.ancora{flex:none;position:relative;z-index:2;display:block;height:0;width:100%;padding:0;border:0;background:none;color:#121b2f}
+.ancora[hidden]{display:none}
+.ancora::before{content:"";position:absolute;inset:auto 0 0;height:44px;background:linear-gradient(to top,var(--dietro),transparent);pointer-events:none}
+.ancora svg{position:absolute;right:max(18px,calc(50vw - 282px));bottom:5px;width:32px;height:32px;padding:5px;border-radius:50%;background:#fff;border:2.200px solid var(--nero);transform:rotate(90deg);animation:ancora 1.1s ease-in-out .5s 3}
+@keyframes ancora{50%{transform:translateY(5px) rotate(90deg)}}
 .lz-p i{flex:1;height:11px;border:2px solid var(--nero);border-radius:99px;background:#fff}
 .lz-p i.si{background:var(--nero)}
 .lz-p i.ora{background:var(--ora)}
@@ -24,6 +32,7 @@
 .lz-c{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;color:var(--scritta);scrollbar-width:thin}
 .pagina{display:grid;gap:15px;align-content:start;max-width:600px;margin-inline:auto;padding:20px 20px 26px;min-width:0}
 .pagina>*{min-width:0}
+.chiedi,.lz-c .pila>*{scroll-margin-top:calc(var(--su) + 70px)}
 .cornice{height:26px;margin-top:calc(var(--su) + 56px);background:var(--cornice) repeat-x center top}
 .lz[data-mondo=faro] .cornice{margin-top:calc(var(--su) + 58px)}
 .lz-f{flex:none;padding:12px 20px max(16px,env(safe-area-inset-bottom,0px));display:grid;gap:10px;background:var(--foglio);max-height:58vh;overflow-y:auto}
@@ -55,7 +64,10 @@
 .apre>div:first-child{position:absolute;inset:0;max-width:none;z-index:-1}
 .apre h1{margin-top:6px;margin-bottom:10px;text-shadow:0 0 14px var(--tinta),0 0 14px var(--tinta)}
 .lz.notte .apre h1{text-shadow:0 2px 12px #120a30}
-.inizio .pagina{gap:11px;padding-top:17px;padding-bottom:14px}
+.inizio .pagina{display:flex;flex-direction:column;gap:11px;padding-top:17px;padding-bottom:14px}
+/* domanda e cursore: sempre in vista, anche quando la storia sopra non ci sta tutta */
+.molla{position:sticky;bottom:0;z-index:2;display:grid;gap:11px;margin-inline:-20px;padding:0 20px 8px;background:var(--foglio)}
+.molla::before{content:"";position:absolute;inset:auto 0 100%;height:11px;background:linear-gradient(to top,var(--foglio),transparent)}
 .inizio .pagina,.orale .pagina,.entrata .pagina{background:var(--foglio);border-radius:28px 28px 0 0;margin-top:-26px;position:relative;max-width:none;padding-inline:max(20px,calc(50vw - 280px))}
 .dice{display:flex;align-items:center;gap:4px;margin-left:-8px}
 .dice .chi{flex:none}
@@ -123,7 +135,10 @@
 .sotto:empty{display:none}
 .prova .pagina>.sotto{color:var(--scritta-tavolo)}
 .pila{display:grid;gap:12px;min-width:0}.pila.larga{gap:24px}.pila:empty{display:none}
-.leva{background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:20px;padding:10px 15px 6px}
+.pagina.col,.chiedi.col{display:flex;flex-direction:column}
+.comandi{position:sticky;bottom:10px;z-index:3;background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:20px;padding:10px 15px 6px;box-shadow:0 20px 0 3px var(--tavolo)}
+.leva.seg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.seg p{line-height:1.2}.seg .segmenti{gap:6px;padding:4px 0;flex-wrap:nowrap}.seg .segmenti button{min-height:46px;padding:4px 10px;font-size:15px}
+.leva+.leva{border-top:2px dashed #cfd6e2;margin-top:7px;padding-top:9px}
 .leva p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700}
 .leva output{font-size:27px;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
 .segmenti{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 9px}
@@ -200,7 +215,8 @@
 .indizi.chat button{width:auto;justify-self:start;max-width:94%;border:2.200px solid var(--nero);border-radius:17px 17px 17px 5px;background:#fff;padding:9px 13px}
 .indizi.chat button.si{background:#85eabe}
 .conta-i{font-size:15px;font-weight:720;text-align:center}
-.lz .metro{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:17px;padding:7px 15px}
+.col>.metro{position:sticky;top:calc(var(--su) + 62px);z-index:2}
+.lz .metro{text-shadow:none!important;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:17px;padding:7px 15px}
 .metro b{font-size:26px;font-weight:800;letter-spacing:-.025em}
 .fc{display:grid;gap:9px}
 .fc p{justify-self:start;max-width:88%;padding:9px 13px;border:2.200px solid var(--nero);border-radius:18px 18px 18px 5px;background:#fff;color:#121b2f;line-height:1.33;font-weight:640;animation:sale .2s}
@@ -408,3 +424,38 @@
 @media (min-width:700px){.palco{gap:20px 30px}.lz-c{font-size:18px}}
 
 .lz .cantiere .chi.solo{position:static;margin:auto}
+
+/* chi legge tutto di fila non ha niente attaccato in basso */
+.lungo .molla,.lungo .comandi,.lungo .metro{position:static}
+
+/* Schermi bassi: Safari con le barre in vista, telefoni piccoli. Tutto un po' più stretto, così quello che si tocca si vede subito */
+@media (max-height:740px){
+.lz{font-size:16px}
+.apre{padding-top:calc(var(--su) + 46px);padding-bottom:33px}
+.apre h1{font-size:clamp(23px,6.4vw,27px);margin-block:3px 7px}
+.apre .dice>p{font-size:14px;padding:5px 11px;line-height:1.22}
+.apre .chi{zoom:.72}
+.palco{min-height:74px}.palco figure svg{zoom:.78}.palco figcaption{font-size:13px;padding:1px 8px}
+.pagina{gap:11px;padding-block:14px 16px}
+.inizio .pagina{gap:8px;padding-block:13px 6px}
+.lz h1{font-size:clamp(23px,6.4vw,27px)}
+.lz .dom{font-size:clamp(18px,4.8vw,20px)}
+.molla{gap:7px;padding-bottom:4px}.molla::before{height:8px}
+.stima{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:5px 14px 3px;text-align:left;border-radius:20px}
+.stima output{font-size:26px;margin:0}.stima>div,.stima>p{grid-column:1/-1}.stima>p{margin-top:-7px!important;font-size:12.500px}
+.leva output{font-size:23px}.leva input[type=range]{height:42px}.comandi{padding:7px 14px 3px;bottom:8px}
+.leva+.leva{margin-top:3px;padding-top:5px}.seg .segmenti{padding:3px 0}.seg .segmenti button{min-height:42px}
+.prova .banco{padding:12px;gap:9px}.prova .banco .fig svg{max-height:168px}.prova .bassa .fig svg{max-height:112px}.banco.solo>div{display:none}
+.guarda .pagina,.nome .pagina{gap:9px;padding-top:9px}
+.pagina>.dice .chi{zoom:.7}.pagina>.dice>p{font-size:14px;padding:5px 11px;line-height:1.22}
+.numeri{gap:8px}.numeri p{padding:5px 11px;font-size:14px}.numeri b{font-size:18.500px}
+.lz h1.medio{font-size:clamp(17.500px,4.75vw,19px)}
+.guarda .fig{padding:11px 13px;border-radius:20px}.guarda .fig svg{max-height:165px}.leg{margin-top:7px;font-size:13.500px}
+.fb{gap:8px}.fb p{font-size:14px;margin-bottom:3px}.fb-b{height:23px}.fb-b i{font-size:12px;line-height:18.500px}
+.fx td{padding:6px 5px;font-size:16px}.fx th{padding:5px;font-size:14px}.ft li{padding-bottom:10px}.fg-v{height:92px}
+.opz{min-height:52px;padding:7px 12px;gap:11px}.scelte{gap:8px}
+.targa{padding:7px 15px 8px}.forme>div{padding:6px 13px 7px}.lettere{gap:6px 11px}
+.lz-f{padding:8px 20px max(10px,env(safe-area-inset-bottom,0px));gap:3px}
+.cta{min-height:50px}.quieti button{min-height:38px;font-size:15px}
+.lz-f.si,.lz-f.no,.lz-f.viola,.lz-f.nota{padding-top:13px;gap:9px}.lz-f h2{font-size:21px}.lz-f p{font-size:15.500px;margin-top:4px}
+}

@@ -36,3 +36,13 @@ Una luce si abbassa dopo 1, 3, 7, 16, 35, 80 giorni. Una domanda giusta la porta
 ## Le domande del ripasso e del tetto
 
 Sono le stesse delle lezioni (`domanda`, `tosta`, `piana`), ma si vedono anche da sole, settimane dopo. Ogni domanda deve quindi contenere tutti i suoi dati: niente «lo stesso prestito», «il programma di prima», «la formula».
+
+## Lo spazio sul telefono
+
+Dentro Safari, con le barre in vista, restano circa 390 × 620 punti: è la misura su cui si prova tutto, non quella a schermo intero.
+
+- `.molla` (domanda e cursore della stima) e `.comandi` (le leve) stanno attaccati in basso. Al primo tocco `plancia` porta la figura tutta sopra i comandi.
+- `segui(el, da…)` porta in vista il pezzo nuovo dopo ogni mossa: chi gioca non deve scorrere.
+- `.ancora` è la freccia che dice «sotto c'è altro».
+- Sotto i 740 punti di altezza valgono le misure strette in fondo a `motore.css`.
+- Niente `@font-face` in `katex/katex.min.css`: Safari li cerca dentro lo shadow root e non li trova. I caratteri arrivano dal foglio nel documento.
