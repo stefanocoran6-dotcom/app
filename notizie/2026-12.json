@@ -3,6 +3,208 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-23-manovra-camera",
+   "cat": "Tasse",
+   "nastro": "Manovra, sì della Camera: ora il Senato",
+   "titolo": "Manovra, sì della Camera: tasse, affitti, bollo e pensioni",
+   "evid": "sì della Camera",
+   "sommario": "Martedì 22 dicembre la Camera ha approvato la legge di bilancio per il 2027 con 210 sì e 139 no. Ora il testo passa al Senato, che deve approvarlo entro fine anno.",
+   "numero": "210",
+   "nota": "contro 139 no",
+   "didascalia": "I voti favorevoli alla legge di bilancio nel voto finale della Camera, martedì 22 dicembre 2026",
+   "breve": [
+    "Martedì 22 dicembre la Camera ha approvato la manovra per il 2027 con 210 sì e 139 no; ora tocca al Senato.",
+    "Nel 2027 l'aliquota Irpef del 33% si applicherà ai redditi fino a 55.000 € invece che fino a 50.000 €.",
+    "Tra le altre misure: niente bollo per le auto a benzina o diesel fino a 80 kW e una nuova uscita anticipata, Quota 64."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa è successo",
+     "p": [
+      "Martedì 22 dicembre la Camera dei deputati ha approvato la legge di bilancio, chiamata anche manovra: la legge che ogni anno decide come lo Stato raccoglie e spende i soldi nell'anno successivo. I sì sono stati 210, i no 139.",
+      "La legge deve essere approvata anche dal Senato, e deve esserlo entro il 31 dicembre. Altrimenti scatta l'esercizio provvisorio: lo Stato può spendere solo poco alla volta, senza le misure nuove."
+     ]
+    },
+    {
+     "h": "Tasse e stipendi",
+     "p": [
+      "L'**Irpef** è l'imposta sul reddito delle persone. Funziona a scaglioni: più si guadagna, più alta è la percentuale che si paga sulla parte di reddito che supera ogni soglia. Per il 2027 la fascia tra 50.000 e 55.000 € sarà tassata al 33% invece che al 43%. Chi guadagna almeno 55.000 € all'anno può risparmiare fino a 500 €.",
+      "Per i dipendenti privati con un reddito fino a 33.000 € nel 2026, gli aumenti dovuti ai rinnovi dei contratti firmati tra il 2024 e il 2027 saranno tassati al 5%. Il bonus per le madri che lavorano sarà di 100 € al mese."
+     ]
+    },
+    {
+     "h": "Casa e auto",
+     "p": [
+      "Per i nuovi affitti a canone concordato firmati nel 2027, cioè con un canone più basso fissato secondo accordi locali, la cedolare secca scende dal 10% al 5%, e all'1% se l'inquilino ha meno di 36 anni. La cedolare secca è una tassa fissa sugli affitti che il proprietario può scegliere al posto dell'Irpef.",
+      "Dal 2027 non si pagherà più il bollo per un'auto a benzina o diesel fino a 80 kW di potenza, circa 109 cavalli. Vale per un solo veicolo a persona."
+     ]
+    },
+    {
+     "h": "Pensioni",
+     "p": [
+      "Arriva Quota 64: si potrà andare in pensione con 64 anni di età e 39 anni di **contributi** per gli uomini, 38 per le donne, se i requisiti sono raggiunti entro il 31 dicembre 2026. La domanda va fatta all'Inps entro il 30 aprile 2027 e l'assegno parte da maggio. L'assegno è calcolato tutto con il sistema contributivo, cioè solo sulla base dei contributi versati."
+     ]
+    },
+    {
+     "h": "Che cosa succede adesso",
+     "p": [
+      "Il testo passa al Senato. Le misure entrano in vigore solo dopo l'approvazione definitiva e la pubblicazione in Gazzetta Ufficiale."
+     ]
+    }
+   ],
+   "perche": "La manovra cambia quanto si paga di tasse, di bollo e di affitto e quando si può andare in pensione. Per usare una misura contano i requisiti precisi e le date delle domande.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "La Camera approva la manovra, il testo passa al Senato (22 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/22/la-camera-approva-la-manovra-con-210-si-il-testo-passa-al-senato_ead39e19-ac11-431c-94bf-13899e5fce50.html"
+    },
+    {
+     "nome": "Euronews",
+     "titolo": "Tutte le misure della legge di bilancio 2027 dopo il voto della Camera (22 dicembre)",
+     "url": "https://it.euronews.com/2026/12/22/legge-di-bilancio-2027-passa-alla-camera-dal-taglio-delle-tasse-alla-pensione-a-64-anni-tu"
+    },
+    {
+     "nome": "Tgcom24",
+     "titolo": "Via libera della Camera: Irpef, affitti, bollo e Quota 64 (22 dicembre)",
+     "url": "https://www.tgcom24.mediaset.it/politica/manovra-2027-via-libera-camera-misure_120415868-202602k.shtml"
+    },
+    {
+     "nome": "Firenze Post",
+     "titolo": "Voti, scadenze e misure della manovra approvata dalla Camera (22 dicembre)",
+     "url": "https://www.firenzepost.it/2026/12/22/manovra-la-camera-approva-con-210-si-dagli-affitti-al-condono-dalle-rottamazioni-a-quota-64-tutte-le-misure/"
+    }
+   ],
+   "data": "2026-12-23"
+  },
+  {
+   "id": "2026-12-23-prezzi-produzione",
+   "cat": "Prezzi",
+   "nastro": "Prezzi delle fabbriche +15,2% in un anno",
+   "titolo": "Istat, i prezzi delle fabbriche salgono del 15,2% in un anno",
+   "evid": "del 15,2% in un anno",
+   "sommario": "A novembre i prezzi a cui le industrie italiane vendono i loro prodotti sono saliti dello 0,3% in un mese. In un anno l'aumento è del 15,2%, spinto soprattutto da elettricità e gas.",
+   "numero": "+15,2%",
+   "nota": "ottobre +16,0%",
+   "didascalia": "La variazione in un anno dei prezzi alla produzione dell'industria in Italia a novembre 2026, secondo le stime Istat",
+   "breve": [
+    "Secondo l'Istat, a novembre i prezzi alla produzione dell'industria sono saliti dello 0,3% rispetto a ottobre e del 15,2% rispetto a novembre 2025.",
+    "La crescita in un anno rallenta un po': a ottobre era del 16,0%.",
+    "A pesare è l'energia: i prezzi della fornitura di elettricità e gas sono saliti del 50,3% in un anno; senza energia l'aumento sul mercato italiano è del 3,6%."
+   ],
+   "corpo": [
+    {
+     "h": "Il dato",
+     "p": [
+      "Martedì 22 dicembre l'Istat, l'istituto nazionale di statistica, ha pubblicato le stime sui prezzi alla produzione dell'industria di novembre. Sono i prezzi a cui fabbriche e imprese vendono quello che producono, prima che arrivi nei negozi.",
+      "A novembre sono saliti dello 0,3% rispetto a ottobre. Rispetto a novembre 2025 l'aumento è del 15,2%, un po' meno del 16,0% registrato a ottobre."
+     ]
+    },
+    {
+     "h": "Il peso dell'energia",
+     "p": [
+      "Quasi tutto l'aumento viene dall'energia. Sul mercato italiano i prezzi della fornitura di elettricità e gas sono saliti del 50,3% in un anno, più del 47,9% di ottobre. In un solo mese sono cresciuti del 4,2%.",
+      "Senza l'energia il quadro è molto più calmo: sul mercato italiano i prezzi sono saliti dello 0,1% in un mese e del 3,6% in un anno. Tra i settori delle fabbriche l'aumento più forte è quello dei prodotti petroliferi raffinati, come i carburanti, con oltre il 50% in più in un anno."
+     ]
+    },
+    {
+     "h": "Mercato interno ed estero",
+     "p": [
+      "L'Istat divide i prezzi tra quello che le imprese vendono in Italia e quello che vendono all'estero. Sul mercato interno l'aumento in un anno è del 19,4%. Sui prodotti venduti all'estero è del 3,6%.",
+      "Anche nelle costruzioni i prezzi crescono, ma meno: più 3,5% in un anno per gli edifici e più 5,9% per strade e ferrovie."
+     ]
+    },
+    {
+     "h": "Perché conta",
+     "p": [
+      "I prezzi alla produzione anticipano spesso quelli che pagano le famiglie. Se un'impresa spende di più per produrre, può alzare i prezzi di vendita. Per questo il dato si guarda per capire dove può andare l'**inflazione**, cioè l'aumento generale dei prezzi, nei mesi successivi."
+     ]
+    }
+   ],
+   "perche": "Quando le imprese pagano di più l'energia, una parte dei costi può arrivare sui prezzi dei negozi e sulle bollette. Il dato dei prossimi mesi dirà se la frenata vista a novembre continua.",
+   "fonti": [
+    {
+     "nome": "Teleborsa",
+     "titolo": "I prezzi alla produzione dell'industria di novembre, dati Istat (22 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/22/istat-a-novembre-si-attenua-la-crescita-congiunturale-dei-prezzi-alla-produzione-dell-industria-sul-mercato-interno-41.html"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Prezzi di elettricità e gas e costruzioni a novembre (22 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/pmi/2026/12/22/istat-prezzi-della-fornitura-di-energia-e-gas-ancora-su-a-novembre-503_d1b793fc-1c3a-493f-995f-32bca157c301.html"
+    },
+    {
+     "nome": "Fortune Italia",
+     "titolo": "Prezzi industriali di novembre: energia, settori e mercato estero (22 dicembre)",
+     "url": "https://www.fortuneita.com/2026/12/22/istat-prezzi-produzione-industriale-energia-gas/"
+    }
+   ],
+   "data": "2026-12-23"
+  },
+  {
+   "id": "2026-12-23-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Milano +0,59%, giù i titoli dei chip",
+   "titolo": "Borsa, Milano sale dello 0,59% con le banche, giù i chip",
+   "evid": "sale dello 0,59%",
+   "sommario": "Martedì 22 dicembre Piazza Affari ha chiuso in rialzo, sostenuta dalle banche. Sono scese le società dei chip, dopo una nuova stretta degli Stati Uniti sulle esportazioni verso la Cina.",
+   "numero": "50.635",
+   "nota": "+0,59%",
+   "didascalia": "I punti del Ftse Mib, l'indice delle principali società quotate a Milano, alla chiusura di martedì 22 dicembre 2026",
+   "breve": [
+    "Martedì 22 dicembre il Ftse Mib, l'indice principale della Borsa di Milano, è salito dello 0,59% a 50.635 punti.",
+    "In testa Banco Bpm (+3,13%) e Azimut (+2,25%); in coda STMicroelectronics (−3,79%) e Technoprobe (−3,39%), che lavorano nei chip.",
+    "Lo spread tra titoli di Stato italiani e tedeschi è salito a circa 105 punti."
+   ],
+   "corpo": [
+    {
+     "h": "Com'è andata",
+     "p": [
+      "Martedì 22 dicembre la Borsa di Milano ha chiuso in rialzo. Il Ftse Mib è salito dello 0,59% a 50.635 punti.",
+      "Il Ftse Mib è un **indice di borsa**: un numero che riassume l'andamento delle 40 società più grandi quotate a Piazza Affari. Se sale, in media le loro **azioni** valgono di più rispetto al giorno prima. In rialzo anche le altre principali Borse europee, con Francoforte a +0,59%."
+     ]
+    },
+    {
+     "h": "Banche su, chip giù",
+     "p": [
+      "A sostenere Milano sono state soprattutto le banche. Il rialzo più forte è stato quello di Banco Bpm, salita del 3,13%. Bene anche Azimut, società del risparmio gestito, con un +2,25%.",
+      "In calo invece le società che producono chip o strumenti per i chip: STMicroelectronics ha perso il 3,79% e Technoprobe il 3,39%. Sul settore ha pesato una nuova stretta degli Stati Uniti sulle esportazioni di chip verso la Cina."
+     ]
+    },
+    {
+     "h": "Lo spread",
+     "p": [
+      "Lo **spread** è la differenza tra il rendimento dei **Btp**, i titoli di Stato italiani a dieci anni, e quello dei **Bund** tedeschi. Martedì 22 dicembre è salito a circa 105 punti, cioè circa l'1,05% in più all'anno, dai circa 101 del giorno prima. Più è alto, più l'Italia paga per farsi prestare soldi."
+     ]
+    },
+    {
+     "h": "Che cosa vuol dire",
+     "p": [
+      "Un giorno di Borsa dice poco sull'andamento di lungo periodo: gli indici salgono e scendono di continuo. Il calo dei chip mostra però come una decisione presa negli Stati Uniti possa pesare in poche ore anche sulle società quotate in Italia."
+     ]
+    }
+   ],
+   "perche": "L'andamento della Borsa riguarda anche chi non compra azioni: fondi pensione e molti prodotti di risparmio investono in queste società. Lo spread invece pesa sul costo del debito pubblico italiano.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "La chiusura di Piazza Affari e lo spread (22 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/22/borsa-milano-chiude-in-rialzo-059_224e08ff-08b3-4e85-9959-567606a774ef.html"
+    },
+    {
+     "nome": "Capitalist",
+     "titolo": "Indici e titoli del Ftse Mib alla chiusura (22 dicembre)",
+     "url": "https://capitalist.it/piazza-affari-chiusura-22-dicembre-2026/"
+    },
+    {
+     "nome": "Borse.it",
+     "titolo": "Chiusura delle Borse europee, spread e materie prime (22 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-positiva-per-le-borse-ue-nonostante-la-stretta-usa-sui-chip-a-milano-bene-le-banche"
+    }
+   ],
+   "data": "2026-12-23"
+  },
+  {
    "id": "2026-12-22-carburanti-minimi",
    "cat": "Prezzi",
    "nastro": "Benzina a 1,867 €, minimi da luglio",
