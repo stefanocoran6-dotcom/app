@@ -1,7 +1,7 @@
-import {T,rr,el,arco,tondo,ell,p,tr,g,dentro,vol,su,terra,moneta,taglio,occhio,svg} from './mano.mjs';
+import {T,rr,el,arco,tondo,ell,p,tr,g,dentro,vol,su,terra,moneta,taglio,occhio,svg} from '../../sito/mano.js';
 const A={};
 A.carta=()=>{const D=rr(72,20,164,104,18),F=rr(22,58,184,116,20);
- return svg('0 0 260 214',terra(130,196,98,9)+g('rotate(-7 130 100)',
+ return svg('18 8 222 200',terra(130,196,98,9)+g('rotate(-7 130 100)',
   p(rr(72,27,164,104,18),T.corallo[3]),vol(D,'corallo',{luce:[140,52,112,74],lampo:[108,31,20,4,0],poi:`<rect x="60" y="42" width="190" height="20" fill="${T.notte[1]}"/><rect x="60" y="42" width="150" height="20" fill="${T.notte[0]}"/>`}),
   su(F,D,T.corallo[3],5,-6,.55),
   p(rr(22,67,184,116,20),T.menta[3]),vol(F,'menta',{luce:[94,96,132,80,-4],poi:p('M10 146C58 104 104 168 214 88V190H10Z','#8FEFCB',.55)+ell([70,69,30,5.4,-3],T.menta[2])}),
@@ -19,7 +19,7 @@ A.clessidra=()=>{const G='M48 40H132C138 76 122 94 101 108Q94 113 101 118C122 13
 A.salvadanaio=()=>{const B=el(106,120,84,65),H='M80 16C111 16 129 34 129 58C129 80 111 95 80 95C49 95 31 80 31 58C31 34 49 16 80 16Z',th='translate(98 50) scale(.94)';
  const zampa=(x,y,t)=>g(`translate(${x} ${y})`,vol('M-16 -22H16V14H-16Z',t,{luce:[-4,-6,17,22]}),vol(rr(-19,8,38,20,7),'vino',{luce:[-3,14,18,8.5],lampo:[-8,12.4,6.4,1.9]}),tr('M0 17V27',T.vino[1],2.6));
  const buia=[T.rosa[1],'#CF5B6C',T.rosa[1]];
- return svg('0 -8 252 232',terra(124,208,92,9)+tr('M30 118C8 114 4 90 20 86C34 84 36 104 20 105',T.rosa[1],8.5)+tr('M29 116.500C8 112.500 5 91 20 87C32 85.500 34 101.500 21 103.500',T.rosa[0],4)+
+ return svg('4 6 218 214',terra(124,208,92,9)+tr('M30 118C8 114 4 90 20 86C34 84 36 104 20 105',T.rosa[1],8.5)+tr('M29 116.500C8 112.500 5 91 20 87C32 85.500 34 101.500 21 103.500',T.rosa[0],4)+
   zampa(84,174,buia)+zampa(158,174,buia)+zampa(58,180,'rosa')+zampa(130,182,'rosa')+
   vol(B,'rosa',{luce:[96,109,84,59,-3],lampo:[58,86,27,11,-32]})+
   `<g transform="rotate(-3 104 64)">${p(rr(74,59,62,12,6),T.vino[1])}${dentro('M0 -60H260V66H0Z',moneta(105,38,30))}${p(rr(78,65.5,54,5,2.5),T.vino[3],.55)}</g>`+
@@ -50,7 +50,7 @@ A.casetta=()=>{const M=rr(38,102,186,98,9),R=tondo([[131,8],[254,106],[240,128],
 A.sveglia=()=>{const C=el(112,134,84),cu='M-38 13C-38 -15 -19 -32 0 -32C19 -32 38 -15 38 13Q38 20 31 20H-31Q-38 20 -38 13Z',S='#322E63';
  const camp=(x,a,l,q)=>g(`translate(${x} 54) rotate(${a})`,vol(rr(-6,14,12,24,5),'bruno',{luce:[4,0]}),vol(el(0,-35,7.5),'corallo',{luce:[2.4,2.4]}),vol(cu,'oro',{luce:l,lampo:q}));
  const tac=[...Array(12)].map((_,i)=>g(`rotate(${i*30} 112 134)`,i%3?ell([112,86,2.9],S):p(rr(108.6,81,6.8,14,3.4),S))).join('');
- return svg('-6 -6 236 244',terra(112,228,76,8)+
+ return svg('20 -4 184 242',terra(112,228,76,8)+
   g('translate(56 196) rotate(30)',vol(rr(-12,-8,24,44,10),'bruno',{luce:[-4,12,11,26],lampo:[-6,14,2.4,7]}))+g('translate(168 196) rotate(-30)',vol(rr(-12,-8,24,44,10),'bruno',{luce:[-5,10,11,26],lampo:[-6,12,2.4,7]}))+
   vol(rr(106.5,16,11,40,5),'bruno',{luce:[4,0]})+vol(rr(91,2,42,21,10),'bruno',{luce:[109,9,22,10],lampo:[101,8,7,2.2]})+
   camp(56,-34,[-6,-9,35,24,0],[-14,-15,11,4.6,-34])+camp(168,34,[-10,-2,31,27,-34],[-19,-8,9,4.2,-52])+

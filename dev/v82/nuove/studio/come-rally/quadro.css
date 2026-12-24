@@ -1,0 +1,2 @@
+/* gli strati di uno sfondo disegnato: stesso posto e stessi movimenti delle foto di prima */
+.diorama svg{position:absolute;inset:0;width:100%;height:auto;display:block;overflow:visible;pointer-events:none}
