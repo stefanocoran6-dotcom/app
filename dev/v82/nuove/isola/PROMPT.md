@@ -37,7 +37,7 @@ Ogni posto è **vero** e c'entra con quello che si studia lì. Il fatto si legge
 | Ba1·2 Entrate e uscite | La raffineria | Entrava una lega d'oro e argento, uscivano due metalli puri: i forni sono stati ritrovati | Scavi di Sardi, prima metà del VI secolo a.C. |
 | Ba1·3 Lo stipendio | La paga dei soldati | Forse le prime monete servivano a pagare i soldati (ipotesi) | R. M. Cook, 1958 |
 | Ba1·4 La banca e i pagamenti | Il tempio | Senofonte lasciò una somma in custodia al tempio di Artemide a Efeso prima di una guerra | Anabasi V, 3 |
-| Ba1·5 Debiti e prestiti | Il muro del debito | Mnesimaco ebbe in prestito 1.325 stateri d'oro dal tempio: il contratto è inciso sul muro | Tempio di Artemide a Sardi, fine del IV secolo a.C. |
+| Ba1·5 Debiti e prestiti | Il muro del debito | Mnesimaco ebbe in prestito 1.325 stateri d'oro dal tempio: il contratto è inciso sul muro | Tempio di Artemide a Sardi, circa 300 a.C. |
 | Ba1·6 La casa | Le case di canne | Quasi tutte le case erano di canne: un soldato diede fuoco a una e bruciò la città | Erodoto V, 101 |
 | Ba1·7 Proteggersi | Le mura e il leone | Un re portò un leone intorno alle mura per proteggerle e saltò un punto troppo ripido: i Persiani salirono da lì | Erodoto I, 84 |
 | Ba2·1 Gli strumenti | Il mercato | I Lidi furono i primi a coniare oro e argento e i primi a vendere al dettaglio | Erodoto I, 94 |
@@ -45,7 +45,7 @@ Ogni posto è **vero** e c'entra con quello che si studia lì. Il fatto si legge
 | Ba2·3 Investire passo passo | La collina di Aliatte | La tomba del padre di Creso è una collina costruita a mano, alta più di 60 metri | Erodoto I, 93; scavi di Bin Tepe |
 | Ba2·4 La testa dell'investitore | L'oracolo | «Distruggerai un grande impero»: Creso attaccò, e l'impero era il suo | Erodoto I, 53 e 91 |
 | Ba2·5 La pensione | Il platano di Serse | Un platano così bello che il re lo ornò d'oro e gli lasciò un custode | Erodoto VII, 31 |
-| Ba2·6 Leggere un'azienda | La bottega del profumo | Il profumo di Sardi viaggiava per il Mediterraneo in un vasetto tutto suo, e altrove lo imitavano | Metropolitan Museum; scavi di Sardi |
+| Ba2·6 Leggere un'azienda | La bottega dei vasetti | I vasetti di Sardi, forse da profumo, avevano una forma tutta loro e si trovano in tutto il Mediterraneo, anche imitati | Metropolitan Museum |
 | Ba2·7 L'economia intorno | La Strada Reale | Da Sardi a Susa: 111 stazioni, tre mesi di cammino | Erodoto V, 52-53 |
 | Ba2·8 Capire le notizie | La posta a cavallo | Messaggeri che si davano il cambio, fermati né dalla neve né dalla notte | Erodoto VIII, 98 |
 
