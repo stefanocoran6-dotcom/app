@@ -67,10 +67,18 @@ function verifica(){
   assert.ok(testo(apri).includes(c.title),c.code);
   assert.ok(testo(apri).includes('Capitolo '+x.n+' di '+c.caps.length),c.code);
   assert.equal(visita(apri.props.onClick,'corso79').code,c.code,r.title);
-  // Dal 22 dicembre i corsi di base con le lezioni nuove si aprono nel palazzo (dev/v82/nuove/casa.js)
-  const palazzo=!!PROGRAMMA100[c.code],corso=Corso79({nav,code:c.code});
-  assert.equal(basi100(),palazzo,c.code);
-  if(palazzo){assert.equal(corso.type,Verso100);assert.equal(corso.props.code,c.code)}
+  // Ogni corso è una strada: chi lo apre ci arriva davanti (dev/v82/nuove/casa.js)
+  const corso=Corso79({nav,code:c.code});
+  assert.equal(corso.type,Verso100);assert.equal(corso.props.code,c.code);
+  const via=strada100();
+  assert.equal(via.k,c.code,r.title);
+  assert.equal(via.cap.length,c.caps.length,c.code);
+  if(e){
+   const posto=via.cap[x.n-1];
+   assert.equal(via.prossima,e.id,r.title);
+   assert.equal(via.qui,x.n,r.title);
+   assert.ok([...posto.righe,...(posto.altre||[])].some(a=>a.id===e.id&&!a.fatta),e.id);
+  }
   const v=corso94(c,s),locale=piano91(rotta79(c.code),s);
   assert.equal(v.p.lezioni,locale.lezioni);
   assert.equal(v.p.attivita,locale.attivita);
@@ -84,20 +92,9 @@ function verifica(){
    assert.ok(testo(avvio).includes('Capitolo '+x.n+' di '+c.caps.length),c.code);
    assert.ok(testo(avvio).includes(e.titolo),e.id);
    assert.equal(testo(unico(nodi(home,'h1'),r.title)),e.titolo);
-   if(!r.course&&!palazzo){
-    const programma=unico(nodi(corso,Item79).filter(a=>a.props.title===titolo79(r)),r.title);
-    assert.equal(visita(programma.props.click,'tappe79').rid,r.id);
-   }
    assert.equal(v.mio,true,r.title);
    assert.equal(v.r.id,r.id,r.title);
    assert.equal(v.e.id,e.id,r.title);
-   if(!palazzo){
-   const lista=unico(nodi(corso,Capitoli92),'Indice '+c.code);
-   assert.equal(lista.props.p.prossimo?.id,e.id,c.code);
-   const indice=Capitoli92(lista.props);
-   const moneta=unico(nodi(indice,Item79).filter(n=>n.props.icon===Coin81),r.title+' · C nel corso');
-   assert.equal(moneta.props.title,x.q,r.title);
-   }
    assert.equal(statoCap92(x,s,v.p).prossima?.id,e.id,r.title);
   }
   visita(pulsante(home,'tutte94','Tutte le materie').props.onClick,'catalogo');
@@ -109,13 +106,9 @@ function verifica(){
    // La visita al capitolo può aggiungere un corso alla raccolta di studio,
    // ma il segnalibro cambia solo quando viene aperto un passo.
    const dati=s=>JSON.stringify([s.rotta78,s.cammino91,s.chapter81,s.seen,s.focus79,s.basi]);
-   if(!palazzo){
-   const indice=Capitoli92(unico(nodi(corso,Capitoli92),c.code).props);
-   const scelta=nodi(indice,Item79).find(n=>n.props.icon===Coin81);
-   const param=visita(scelta.props.click,'percorso');
-   assert.equal(param.course,c.app.id);
-   assert.equal(param.unit,x.u.id);
-   const scheda=PercorsoScreen({nav,...param});
+   {
+   // la scheda di un capitolo si apre dalla strada, e segna lo stesso passo
+   const scheda=PercorsoScreen({nav,course:c.app.id,unit:x.u.id});
    const elenco=unico(nodi(scheda,Capitolo91),x.q);
    assert.equal(elenco.props.stato.prossima.id,e.id);
    assert.equal(elenco.props.r.id,r.id);
@@ -164,7 +157,15 @@ function verifica(){
    return b.props.onClick;
   }
   const link=pulsante(Learn82({nav}),'tutte94','Tutte le materie');
-  const indice=schermo(link.props.onClick,'catalogo').vista;
+  // In italiano il catalogo è la mappa della città. L'elenco di prima resta come riserva, se la mappa non si carica: i suoi collegamenti devono funzionare
+  assert.equal(SCREENS[(visita(link.props.onClick,'catalogo'),'catalogo')]({nav}).type,Citta100);
+  const mappaCitta=citta100();
+  assert.equal(mappaCitta.aree.length,5);
+  assert.equal(new Set(mappaCitta.aree.flatMap(a=>a.corsi.map(c=>c.m))).size,17);
+  assert.equal(mappaCitta.aree.flatMap(a=>a.corsi).length,35);
+  assert.equal(mappaCitta.aree.flatMap(a=>a.corsi.flatMap(c=>c.q)).length,269);
+  assert.equal(mappaCitta.qui,e.x.corso.code);
+  const indice=Esplora79({nav});
   const gruppi=nodi(indice,Materie79);
   assert.equal(gruppi.length,5);
   for(const g of gruppi){
@@ -188,7 +189,8 @@ function verifica(){
      corsi.add(c.code);
      const corso=schermo(voce(b,c.title,c===e.x.corso),'corso79');
      assert.equal(corso.param.code,c.code);
-     if(PROGRAMMA100[c.code])assert.equal(corso.vista.type,Verso100);else assert.equal(corso.vista.props.title,c.title);
+     assert.equal(corso.vista.type,Verso100);
+     assert.equal(corso.vista.props.code,c.code);
      assert.equal(corso94(c).mio,c===e.x.corso);
      assert.equal(attiva79().id,r.id);
      assert.equal(piano91(r).prossimo.id,e.id);
