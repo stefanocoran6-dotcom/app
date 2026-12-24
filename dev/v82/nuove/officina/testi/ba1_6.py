@@ -1,158 +1,177 @@
-"""Ba1, capitolo 6, «La casa». Il cantiere dei Riva: casa da 200.000 €. DA RIGUARDARE ogni gennaio: imposte sull'acquisto, agevolazione prima casa."""
+"""Ba1, capitolo 6, «La casa». Il cantiere dei Riva: casa da 200.000 €. Fonti controllate il 24 dicembre 2026.
+DA RIGUARDARE ogni gennaio: imposte sull'acquisto, agevolazione prima casa, detrazione degli interessi.
+La legge di bilancio 2027 (il 24 dicembre 2026 manca ancora il voto del Senato) porta a due anni i 18 mesi per la residenza e l'anno per il riacquisto: quando è in vigore, aggiornare regole e «Quando non vale» della 3. Varrà anche per chi al 1° gennaio 2027 ha i vecchi termini ancora aperti."""
 from scrivi import *
+GUIDA=("Banca d'Italia, «Il mutuo ipotecario in parole semplici», 2026","https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-mutuo/Le-guide-della-Banca-d-Italia_Comprare-una-casa_Il-mutuo-ipotecario-in-parole-semplici.pdf")
+MANUT=("Immobiliare.it, stima della manutenzione: circa l'1% del valore l'anno","https://www.immobiliare.it/news/progettare-casa/manutenzione-e-pulizia/")
+DETRAE=("Altroconsumo, la detrazione degli interessi del mutuo","https://www.altroconsumo.it/soldi/730/consigli/detrazione-mutuo")
+LIMITE=("ECNews, mutuo fondiario: l'80% del valore e le garanzie in più","https://www.ecnews.it/legale/diritto-civile/diritto-bancario/credito-fondiario-percentuale-concessione-garanzie-integrative/")
+ENTRATE=("Agenzia delle Entrate, guida «Acquisto casa: imposte e agevolazioni»","https://www.agenziaentrate.gov.it/portale/documents/20143/3949367/Guida_acquisto__Casa_imposte_e_agevolazioni.pdf/2acccb92-af1e-e9ed-1cb8-754a3b8c5a1e")
+SPESE=("Dokicasa, spese per comprare casa nel 2026: esempio completo","https://dokicasa.it/servizi/spese-acquisto-immobile")
+CAPARRA=("Codice civile, articolo 1385, su Brocardi","https://www.brocardi.it/codice-civile/libro-quarto/titolo-ii/capo-v/sezione-ii/art1385.html")
+CLAUSOLA=("QuiFinanza, che cosa succede se il mutuo viene negato","https://quifinanza.it/mercato-immobiliare/mutuo-negato-effetti-compravendita/1019497/")
+DECADE=("ECNews, quando si perde l'agevolazione prima casa","https://www.ecnews.it/fiscale/fisco-e-patrimonio/imposte-indirette/cause-di-decadenza-dallagevolazione-prima-casa/")
+DUEANNI=("Edotto, due anni per vendere la prima casa precedente","https://edotto.com/articolo/prima-casa-piu-tempo-per-vendere-limmobile-precedente")
+MANOVRA=("Edotto, prima casa e disegno di legge di bilancio 2027","https://edotto.com/articolo/prima-casa-e-ddl-bilancio-2027-termini-estesi-a-due-anni")
+SENATO=("Orizzonte Scuola, la manovra 2027 passa al Senato, 22 dicembre 2026","https://www.orizzontescuola.it/manovra-2027-si-della-camera-con-210-voti-favorevoli-e-139-contrari-ora-tocca-al-senato/")
+FISCO=("FISCOeTASSE, prima casa: dal 2027 più tempo per la residenza","https://www.fiscoetasse.com/approfondimenti/17535-prima-casa-dal-2027-piu-tempo-per-trasferire-la-residenza-le-novita-in-arrivol")
+NOMUTUO=("NotaiOnline, mutuo non concesso dopo il compromesso: che fine fa la caparra","https://notaionline.it/guida/mutuo-non-concesso-preliminare-cosa-succede/")
+PRELIM=("Agenzia delle Entrate, il contratto preliminare di compravendita","https://www.agenziaentrate.gov.it/portale/contratto-preliminare-di-compravendita/infogen-contratto-preliminare-di-compravendita-imprese")
+PORTA=("Banca d'Italia, L'economia per tutti: il mutuo ipotecario e la portabilità","https://economiapertutti.bancaditalia.it/aree-tematiche/prestiti/mutuo-ipotecario/index.html")
+SURROGA=("Testo unico bancario, articolo 120-quater, su Brocardi","https://www.brocardi.it/testo-unico-bancario/titolo-vi/capo-i/art120quater.html")
+BNL=("BNL, guida alla surroga: la nuova banca può dire di no","https://bnl.it/it/Individui-e-Famiglie/Guide/Mutui/tipologie-mutuo/surroga-mutuo")
+RINEG=("Facile.it, rinegoziazione e surroga: le differenze","https://www.facile.it/mutui/guida/rinegoziazione-e-surroga-attenzione-alle-differenze.html")
 r_=lambda C,t,a:rata(C,t/12,a*12)
-ck(r_(160000,.035,25),801,.01); ck(160000*.035/12+200000*.01/12+40000*.03/12,733.33); ck(160000*.035/12,466.67); ck((120000*.01+120000*.03)/12,400); ck(200000*.02/12,333.33); ck(13000/24,541.67); ck(.065/(.045-(.034+.01-.015)),4.06,.01)
-L('Ba1',6,1,
- stima("I Riva comprano casa per 200.000 €: 40.000 di tasca loro, 160.000 di mutuo al 3,5%. In affitto ne pagherebbero 750 al mese.","Da proprietari, quanti euro al mese non torneranno mai a loro?",0,1200,25,725,100,"€",
-  "Precisamente 733, il primo anno: quasi quanto l'affitto. Interessi, manutenzione e quello che i 40.000 € avrebbero reso altrove.",esito="Circa"),
- guarda(barre([["In affitto",[[750,'c','affitto']],"750 €"],["Da proprietari",[[467,'c','interessi'],[167,'l','casa'],[100,'b'],[334,'m','tornano']],"1.068 €"]],leg=[['c','affitto, della casa o dei soldi'],['l','manutenzione'],['b','rendimento perso'],['m','casa che diventa tua']]),
-  "Anche chi compra paga un affitto: quello dei soldi, che si chiama interesse. La differenza vera è il pezzo verde, 334 € al mese che diventano mattoni tuoi.",
-  "Fai due mucchi. In uno metti quello che ti ritrovi se un giorno vendi. Nell'altro quello che non rivedrai. L'affitto sta tutto nel secondo. La rata si divide, e all'inizio quasi metà finisce lì anche lei.",
-  "Trent'anni che lo dicevo a tutti. Buttati, dicevo."),
- fai('secchi',"Prendi ogni spesa di una casa, comprata o affittata.","Torna a te o non torna?",
-  "Quasi tutto finisce nel secondo secchio, per chi compra e per chi affitta. Comprare vince quando il primo secchio si riempie abbastanza a lungo.",
-  secchi=["Torna a me","Non torna"],scene=[
-   ["Il pezzo di rata che fa scendere il debito",0,"Ogni euro è un euro di casa in più che è tua."],
-   ["Gli interessi del mutuo",1,"Sono l'affitto dei soldi: li paghi alla banca."],
-   ["La cauzione dell'affitto",0,"Te la ridanno quando vai via, se la casa è a posto."],
-   ["Agenzia, notaio e imposte",1,"Li paghi una volta. Se rivendi non te li ridà nessuno."],
-   ["La caldaia nuova",1,"Tiene la casa com'era. Non la fa valere di più."],
-   ["Quello che i 40.000 € avrebbero reso altrove",1,"Non li vedi uscire, ma ogni anno mancano."]]),
- domanda("Ti trasferisci in una città per due anni. Una casa costa 200.000 €, più 13.000 tra agenzia, notaio e imposte. In affitto ne pagheresti 750 al mese. Che cosa conviene, di solito?",
-  [("L'affitto",1),("Comprare, così non butto 18.000 € di affitto","In due anni butti 13.000 € di spese d'acquisto, più quasi 18.000 tra interessi e il resto."),("È uguale, tanto poi rivendo","Rivendi la casa, non le spese per comprarla.")],
-  "Dividi i 13.000 € per i mesi in cui ci abiti.","13.000 diviso 24 fa 542 € al mese, che si sommano a quello che non torna comunque. Le spese d'acquisto chiedono tempo per diluirsi."),
- nome("Costo d'uso","Quanto costa vivere in una casa tua, senza contare quello che ti resta, si chiama **costo d'uso**.",
-  [("i Riva, il primo anno",r"\A{733}=\B{467}+\C{167}+\D{100}"),("con le lettere",r"\A{u}=\dfrac{\B{D\,i}+\C{P\,m}+\D{A\,r}}{12}")],
-  [("u","il costo d'uso di un mese"),(r"D\,i","gli interessi: debito per tasso del mutuo"),(r"P\,m","la manutenzione: circa l'1% del prezzo, ogni anno"),(r"A\,r","i soldi tuoi, per quanto renderebbero altrove. Qui il 3%")],conto="Circa"),
- piana=d3("Una casa da 120.000 €, pagata tutta con soldi tuoi. La manutenzione è l'1% l'anno. Altrove quei soldi renderebbero il 3%. Quanto ti costa viverci, ogni mese?",[("400 €",1),("Niente, è già pagata","1.200 € di manutenzione li spendi. E 3.600 € di rendimento non li prendi."),("100 €","Questa è solo la manutenzione. Manca quello che i soldi avrebbero reso.")],"1.200 più 3.600, diviso dodici."),
- tosta=d3("I Riva hanno pagato la casa 200.000 €. Abitarci costa 733 € al mese che non torneranno mai. Se la casa sale di prezzo del 2% l'anno, quanto scende quel costo?",[("Da 733 a 400 € al mese",1),("Non cambia: il guadagno c'è solo se vendono","Sulla carta, sì. Ma se quel guadagno esiste, il costo di abitarci è più basso."),("Diventa zero","Il 2% di 200.000 sono 333 € al mese. Non bastano a coprire 733.")],
-  "200.000 × 2% ÷ 12 fa 333 €. È l'ipotesi che sposta di più il conto, e nessuno la conosce prima.","Quanto vale il 2% della casa, al mese?"),
- fondo=[perche("Dopo quanti anni comprare batte affittare?",["prezzo P, affitto annuo pari a una quota a del prezzo","spese d'acquisto K, che pagano una volta sola"],
-   [(r"u=P\,(r+m-g)","ogni anno la casa costa il rendimento r, si consuma di m e sale di g"),(r"P\,(r+m-g)+\dfrac{K}{T}=a\,P","in pari: costo d'uso, più le spese divise per gli anni, uguale all'affitto"),(r"\dfrac{K}{T}=P\,\big(a-(r+m-g)\big)","porti il costo d'uso dall'altra parte"),(r"T=\dfrac{K/P}{a-(r+m-g)}","isoli gli anni")],
-   "K = 6,5% di P, a = 4,5%, r = 3,4%, m = 1%, g = 1,5%: 6,5 ÷ 1,6 = 4 anni.","Se l'affitto costa meno del costo d'uso, sotto la frazione c'è un numero negativo: comprare non recupera mai."),
-  quandono("Un'ipotesi sola decide tutto","Stessa casa, stesso mutuo, stesso affitto. Cambia solo di quanto salgono i prezzi delle case.",
-   [("Prezzi fermi","in pari dopo 65 anni"),("+1% l'anno","dopo 6"),("+1,5% l'anno","dopo 4"),("+2% l'anno","dopo 3")],
-   "Chi ti dice «conviene di sicuro» ha già scelto lui quel numero. Chiedigli quale."),
-  spiega(("Che cos'è il costo d'uso di una casa?",["interessi, manutenzione e rendimento perso","è quello che non torna, anche se la casa è tua"]),
-   ("Perché l'affitto non è buttato?",["paga un posto dove vivere","chi compra paga l'affitto dei soldi"]),
-   ("Quando comprare di solito non conviene?",["quando resti pochi anni","le spese d'acquisto non hanno il tempo di diluirsi"]),
-   ("Casa da 150.000 €, tutta con soldi tuoi. Manutenzione 1%, altrove renderebbero il 2%. Quanto costa al mese?",r"\dfrac{150.000\times(0{,}01+0{,}02)}{12}","375 €","E non c'è nessun mutuo."))],
- adesso="Anche chi compra paga qualcosa che non torna.",scena=[['chiavi','comprare'],['calendario','750 € al mese',1]],serve="Ba1.4.1",
- fonti=[("Banca d'Italia, «Il mutuo per la casa in parole semplici», febbraio 2026","https://bancafucino.it/sites/default/files/2026-09/Guida-Il-Mutuo-per-la-casa_Mod_Feb_2026.pdf")],
- vero="Prendi l'affitto di una casa che conosci, per dodici, diviso il suo prezzo. Sotto il 4% l'affitto costa poco, sopra il 6 costa tanto.")
 
-ck(r_(160000,.055,25),982.54); ck(r_(140000,.055,25),859.72); ck(r_(150000,.055,25),921.13); ck(2400-1500-860,40); ck(800/2400,.3333,.0001); ck(va(.055/12,300),162.84); ck(900*va(.055/12,300),146559,.6); ck(900*va(.035/12,300),179776,.5); ck(801/r_(160000,.035,30)*160000,178379,.6); ck(r_(160000,.035,25)*300-160000,80299,.5)
+racconto('Ba1',6,"I Riva hanno trovato casa: costa 200.000 €. Rally imbianca le pareti, in mezzo agli scatoloni. Intanto sul tavolo ci sono tre fogli: il mutuo, il notaio, l'affitto di adesso.",
+ ["confrontare affitto e acquisto con i numeri veri","trovare la rata che reggi anche in un mese brutto","sapere quanti soldi servono prima delle chiavi"])
+
+# ------------------------------------------------------------------ 1. affitto o acquisto
+ck(r_(160000,.035,25),801,.01); ck((160000*.035+200000*.01+40000*.03)/12,733.33); ck(160000*.035/12,466.67); ck(801-466.67,334.33); ck(.065/(.045-.044),65,.01); ck(.065/(.045-.034),5.91); ck(.065/(.045-.029),4.06); ck(.065/(.045-.024),3.1)
+ck((801-466.67)-((801+166.67-750)+100),750-733.33,.02)   # la seconda strada: chi compra mette da parte 334 €, chi affitta e risparmia la differenza 318. Lo scarto è 750 − 733
+ck(600*24,14400); ck(560*24+10000,23440); ck(10000/(600-560),250); ck((120000*.01+120000*.03)/12,400); ck(180000*.01/12,150); ck(150000*.03/12,375)
+L('Ba1',6,1,
+ stima("I Riva comprano una casa da 200.000 €. Mettono 40.000 € loro, che altrove renderebbero il 3% l'anno. Gli altri 160.000 li presta la banca al 3,5%, con una rata di 801 € al mese. La manutenzione costa 2.000 € l'anno. In affitto la casa costa 750 € al mese.","Il primo mese da proprietari, quanti euro non torneranno mai a loro?",0,1200,25,733,100,"€",
+  "733 € il primo mese, quasi quanto l'affitto. Sono gli interessi della banca, la manutenzione e quello che i 40.000 € avrebbero reso altrove.",esito="Sono"),
+ guarda(barre([["Chi affitta",[[750,'c']],"750 €"],["Chi compra: gli interessi",[[466.67,'a']],"467 €"],["+ la manutenzione",[[466.67,'n'],[166.67,'l']],"633 €"],["+ i 40.000 € fermi",[[633.33,'n'],[100,'g']],"733 €"],["+ il debito che scende",[[733.33,'n'],[334.33,'m']],"1.068 €"]],leg=[['n','già contati'],['m','diventa casa loro']]),None,None),
+ fai('secchi',"","","",
+  secchi=["Torna a me","Non torna"],scene=[
+   ["Il pezzo di rata che fa scendere il debito",0,""],["Gli interessi del mutuo",1,""],["La cauzione dell'affitto",0,""],
+   ["Agenzia, notaio e imposte",1,""],["La caldaia nuova al posto di quella rotta",1,""],["Quello che i tuoi risparmi avrebbero reso altrove",1,""]]),
+ domanda("Ti trasferisci in una città per due anni. Puoi affittare a 600 € al mese. Oppure comprare: 10.000 € tra agenzia, notaio e imposte, più 560 € al mese che non tornano. I prezzi delle case restano fermi. Che cosa costa meno?",
+  [("L'affitto",1),("Comprare, così non butto 14.400 € di affitto",""),("È uguale, tanto poi rivendo la casa","")],"",""),
+ nome("Costo d'uso","",
+  [("i Riva, in un anno",r"\A{8.800}=\B{5.600}+\C{2.000}+\D{1.200}"),("al mese",r"8.800\div12=733"),("con le lettere, in un anno",r"\A{U}=\B{D\,i}+\C{P\,m}+\D{A\,r}")],
+  [("U","il costo d'uso di un anno"),(r"D\,i","gli interessi: debito D per tasso del mutuo i"),(r"P\,m","la manutenzione: prezzo P per la parte m che spendi, qui l'1%"),(r"A\,r","il rendimento perso: i soldi tuoi A, per quanto renderebbero altrove, r. Qui è il 3%")],conto="Sono",
+  esame=[("costo d'uso dell'abitazione","user cost of housing"),("costo opportunità: quello a cui rinunci","opportunity cost"),("rapporto tra prezzo e affitto","price-to-rent ratio")],
+  regole=dict(anno=2026,x=["Se il mutuo serve a comprare la casa in cui abiti, di solito togli dalle imposte il 19% degli interessi. Si contano al massimo 4.000 € di interessi l'anno, in tutto, anche se il mutuo è di due persone.","Lo sconto più alto è quindi 4.000 × 19% = 760 € l'anno. Nei conti della lezione non c'è."],fonti=[DETRAE])),
+ piana=d3("Una casa da 120.000 €, pagata tutta con soldi tuoi. La manutenzione costa l'1% del prezzo l'anno. Altrove quei soldi renderebbero il 3% l'anno. Quanto ti costa viverci, ogni mese?",[("400 €",1),("Niente, è già pagata",""),("100 €","")],"","Trova i due costi di un anno, poi dividi per 12."),
+ tosta=d3("Abitare in una casa da 180.000 € costa al proprietario 650 € al mese che non tornano. Se quella casa sale di prezzo dell'1% l'anno, quanto diventa il costo?",[("500 € al mese",1),("Resta 650 €: il guadagno c'è solo se vende",""),("Zero: guadagna 1.800 € l'anno","")],"",""),
+ fondo=[perche("Dopo quanti anni comprare batte affittare?",["prezzo della casa P, affitto di un anno pari a una parte a del prezzo","c è il costo dei soldi, cioè interessi più rendimento perso; m la manutenzione, g la crescita del prezzo: tutti in percentuale di P, all'anno","spese d'acquisto K, pagate una volta sola","senza imposte sul guadagno e senza spese per rivendere"],
+   [(r"U=P\,(c+m-g)","il costo d'uso di un anno: il costo dei soldi, più la manutenzione, meno quanto sale il prezzo"),(r"P\,(c+m-g)+\dfrac{K}{T}=a\,P","sei in pari quando in un anno comprare costa come affittare. A sinistra il costo d'uso, più le spese d'acquisto divise per i T anni. A destra l'affitto"),(r"\dfrac{K}{T}=P\,\big(a-(c+m-g)\big)","togli il costo d'uso da tutte e due le parti: a destra resta quanto risparmia ogni anno chi compra"),(r"T=\dfrac{K/P}{a-(c+m-g)}","dividi le spese per il risparmio di un anno: ti dà quanti anni servono")],
+   "Prendi la casa dei Riva. Mettiamo 13.000 € di spese d'acquisto, e prezzi che salgono dell'1,5% l'anno.\n#il costo dei soldi, in un anno|5.600 + 1.200|6.800 €\n#c, in percentuale del prezzo|6.800 ÷ 200.000|3,4%\n#c più m meno g|3,4% + 1% − 1,5%|2,9%\n#a, l'affitto di un anno|750 × 12 ÷ 200.000|4,5%\n#ogni anno chi compra risparmia|4,5% − 2,9%|1,6%\n#K diviso P|13.000 ÷ 200.000|6,5%\n#T, gli anni|6,5% ÷ 1,6%|4,1\nNel modello, dopo quattro anni e qualche settimana le due scelte sono costate uguale.",
+   "Se l'affitto costa meno del costo d'uso, sotto la frazione c'è un numero negativo: comprare non recupera mai. E se rivendere costa, gli anni aumentano."),
+  quandono("Un'ipotesi sola decide tutto","È sempre la casa dei Riva, con lo stesso mutuo e lo stesso affitto. Cambia solo di quanto si muovono i prezzi delle case ogni anno.",
+   [("Prezzi fermi, 13.000 € di spese d'acquisto","Ogni anno chi compra perde 8.800 €, chi affitta perde 12 affitti. La differenza copre un po' alla volta le spese d'acquisto.\n#il vantaggio di chi compra|750 × 12 − 8.800|200 €\n#gli anni per andare in pari|13.000 ÷ 200|65"),("Prezzi su dell'1% l'anno, stesse spese da 13.000 €","#la casa guadagna|200.000 × 1%|2.000 €\n#il vantaggio di chi compra|750 × 12 − 8.800 + 2.000|2.200 €\n#gli anni per andare in pari|13.000 ÷ 2.200|5,9"),("Prezzi su del 2%, stesse spese da 13.000 €","#la casa guadagna|200.000 × 2%|4.000 €\n#il vantaggio di chi compra|750 × 12 − 8.800 + 4.000|4.200 €\n#gli anni per andare in pari|13.000 ÷ 4.200|3,1"),("Prezzi giù dell'1% l'anno","#la casa perde|200.000 × 1%|2.000 €\n#il vantaggio di chi compra|750 × 12 − 8.800 − 2.000|−1.800 €\nChi compra perde ogni anno: non si va mai in pari.")],
+   "Chi dice «conviene di sicuro» ha già scelto quel numero, e nessuno lo conosce prima. Chiedi quale crescita ha usato."),
+  spiega(("Che cos'è il costo d'uso di una casa?",["interessi, manutenzione e rendimento perso","è quello che non torna, anche se la casa è tua"]),
+   ("Perché l'affitto non è buttato?",["paga un posto dove vivere","anche chi compra ha costi che non tornano"]),
+   ("Quando comprare di solito non conviene?",["quando resti pochi anni","le spese d'acquisto si dividono su pochi mesi"]),
+   ("Casa da 150.000 €, tutta con soldi tuoi. Manutenzione 1%, altrove renderebbero il 2%. Quanto costa al mese?",r"\dfrac{150.000\times(0{,}01+0{,}02)}{12}","375 €","Non c'è nessun mutuo, eppure un costo c'è.\n#la manutenzione|150.000 × 1%|1.500 €\n#il rendimento perso|150.000 × 2%|3.000 €\n#+in un anno|somma|4.500 €\n#in un mese|4.500 ÷ 12|375 €"))],
+ adesso="Anche chi compra paga qualcosa che non torna.",scena=[['chiavi','comprare'],['calendario','750 € al mese',1]],serve="Ba1.4.1",
+ fonti=[GUIDA,MANUT,DETRAE],
+ vero="Prendi una casa che conosci: moltiplica l'affitto per 12 e dividi per il prezzo. Per i Riva fa 9.000 diviso 200.000, cioè il 4,5%. La tua quanto fa? Più è bassa, più l'affitto costa poco rispetto al prezzo.")
+
+# ------------------------------------------------------------------ 2. quanto mutuo reggi
+q55=1-(1+.055/12)**-300; ck(q55*100,74.6365,.0001); ck(r_(160000,.055,25),982.54); ck(160000*.055/12/q55,982.54); ck(r_(140000,.055,25),859.72); ck(r_(150000,.055,25),921.13); ck(982.54/160,6.14); ck(2400-1500-860,40)
+ck(750/2000,.375,.0001); ck(135000/150000,.9,.0001); ck(r_(120000,.03,20),665.52); ck(665.52*va(.0025,300),140343,1.5); ck(140342-120000,20342); ck(665.52*60,39931.2); ck(100*.1/(1-1/1.21),57.62); ck(100*1.1-57.62,52.38); ck(52.38*1.1,57.62)
 L('Ba1',6,2,
- scommetti("Due famiglie pagano la stessa rata, 750 € al mese. I Neri guadagnano 2.000 € e ne spendono 900. I Bianchi ne guadagnano 3.000 e ne spendono 2.300.","Chi non arriva a fine mese?",
-  ["I Neri: la rata è più di un terzo","I Bianchi, che guadagnano di più","Nessuno dei due"],1,"Ai Neri restano 350 €. Ai Bianchi ne mancano 50. Il reddito da solo non dice se una rata si regge.",esito="In realtà"),
- guarda(barre([["Neri, 2.000 € al mese",[[900,'a','spese'],[750,'c','rata'],[350,'m','avanza']],"+350 €"],["Bianchi, 3.000 € al mese",[[2300,'a','spese'],[750,'c','rata']],"−50 €"]],leg=[['a','spese di tutti i giorni'],['c','rata'],['m','quello che avanza']]),
-  "Per la banca i Bianchi sono clienti migliori: la rata pesa il 25% delle entrate, contro il 38 dei Neri. Ma la banca non vede quanto spendono, e nemmeno la loro caldaia.",
-  "La banca si chiede: «Mi pagheranno?» Tu devi chiederti un'altra cosa: «Come vivo gli altri giorni?» Per questo si parte da quello che resta dopo le spese, non da quello che entra.",
-  "Me l'hanno concesso subito. Doveva essere un complimento."),
- fai('leva',"I Riva guadagnano 2.400 € e ne spendono 1.500. La banca concede 160.000 € in 25 anni, a tasso variabile: oggi è al 3,5%.","Trova il mutuo più grande che reggono anche se il tasso sale al 5,5%",
-  "140.000 €: ventimila meno di quelli concessi. Con 160.000, se i tassi salgono, ogni mese mancano 83 €.",
+ scommetti("Due famiglie pagano la stessa rata, 750 € al mese. I Neri guadagnano 2.000 € e ne spendono 900. I Bianchi ne guadagnano 3.000 e ne spendono 2.300, rata esclusa.","Chi non arriva a fine mese?",
+  ["I Neri: la rata è più di un terzo","I Bianchi, che guadagnano di più","Nessuno dei due"],1,"Ai Neri restano 350 €. Ai Bianchi ne mancano 50. Lo stipendio da solo non dice se una rata si regge.",esito="In realtà"),
+ guarda(barre([["Neri: entrano",[[2000,'m']],"2.000 €"],["Neri: escono",[[900,'a','spese'],[750,'c','rata']],"1.650 €"],["Bianchi: entrano",[[3000,'m']],"3.000 €"],["Bianchi: escono",[[2300,'a','spese'],[750,'c','rata']],"3.050 €"]],max=3050,leg=[['m','stipendi'],['a','spese'],['c','rata']]),None,None),
+ fai('leva',"","","",
   leva=dict(nome="Quanto chiedono",min=60000,max=200000,step=10000,da=160000,u='e0',calc=dict(o="rata(x,0.035/12,300)",b="rata(x,0.055/12,300)",m="900-b"),
    val=[["Rata di oggi","o","e0"],["Rata al 5,5%","b","e0"],["Resta nel mese brutto","m","e0"]],ok="b<=900 & rata(x+10000,0.055/12,300)>900",a=140000,
    fig=barre([["Oggi, al 3,5%",[["1500",'a','spese'],["o",'c','rata'],["max(0,900-o)",'m']],"{900-o|e0}"],["Se sale al 5,5%",[["1500",'a','spese'],["b",'c','rata'],["max(0,900-b)",'m']],"{900-b|e0}"]],max="2700",leg=[['a','spese'],['c','rata'],['m','quello che avanza']]))),
- domanda("Una casa da 200.000 €. Hai solo 20.000 € di anticipo e chiedi un mutuo di 180.000. La rata la reggi benissimo, eppure la banca vuole una garanzia in più. Perché?",
-  [("Se la casa scende di prezzo, non la copre",1),("Perché non crede al mio stipendio","Lo stipendio dice se paghi. Qui la banca guarda che cosa le resta se smetti."),("Per farmi pagare di più","Una garanzia in più di solito abbassa il tasso.")],
-  "Se la banca dovesse vendere la casa per 170.000 €, che cosa succede?","Con 180.000 € di debito e una casa venduta a 170.000 ne mancano 10.000. Per questo di norma prestano fino all'80% del valore."),
- nome("Rata sostenibile","Una rata è **sostenibile** se avanza qualcosa anche nel mese brutto. Quello che avanza si chiama **margine**.",
-  [("i Riva con 140.000 €, tasso al 5,5%",r"\A{40}=\B{2.400}-\C{1.500}-\D{860}"),("con le lettere",r"\A{M}=\B{E}-\C{U}-\D{R}")],
-  [("M","il margine del mese brutto"),("E","le entrate"),("U","le spese, senza la rata"),("R","la rata, con il tasso più alto che vuoi reggere")],"I Neri con 2.000 € reggono, i Bianchi con 3.000 no. Conta quello che resta."),
- piana=d3("Entrate 1.800 €, spese 1.000. La rata oggi è 600 €, ma può salire a 750. Quanto resta nel mese brutto?",[("50 €",1),("200 €","Questo è il mese di oggi. Fai il conto con la rata più alta."),("800 €","Manca la rata.")],"1.800 − 1.000 − 750."),
- tosta=d3("In 25 anni la rata per 160.000 € al 3,5% è 801 €. Se passi a 30 anni e tieni la stessa rata, quanto puoi chiedere in più?",[("Circa 18.000 €",1),("Circa 48.000 €, cinque anni di rate","60 rate da 801 € fanno 48.000. Ma più di metà se ne va in interessi."),("Niente, la rata è uguale","Più rate uguali ripagano un debito più grande.")],
-  "Arrivi a 178.400 €. In cambio paghi 48.000 € di rate in più: 30.000 sono interessi.","Con 801 € al mese per 30 anni quanto debito ripaghi?"),
- fondo=[perche("Dalla rata al mutuo",["sai quanto ti resta ogni mese dopo le spese","usi il tasso del mese brutto, non quello di oggi"],
-   [(r"R\le E-U","la rata non può superare quello che resta"),(r"R=\dfrac{C\,i}{1-(1+i)^{-n}}","è la rata di un prestito C"),(r"C=R\cdot\dfrac{1-(1+i)^{-n}}{i}","giri la formula: quanto debito ripaga una rata"),(r"C=900\times162{,}84=146.559","900 € al 5,5%, per 300 mesi")],
-   "Con 146.559 € al 5,5% la rata è proprio 900 €.","Con un tasso fisso il mese brutto è uguale a oggi: al 3,5% la stessa rata ripaga 179.776 €."),
-  quandono("Due rapporti, due domande diverse","La banca ne guarda due. Rispondono a cose diverse, e si può passare uno e bocciare l'altro.",
-   [("Rata ÷ entrate, di norma entro un terzo","riesci a pagare?"),("Prestito ÷ valore della casa, di norma entro l'80%","se non paghi, quanto recupera?"),("Rata 20% e prestito al 95%","paghi, ma la banca è scoperta"),("Rata 45% e prestito al 40%","la banca è coperta, tu no")],
-   "L'ultima riga è la più pericolosa per te: la banca può dire di sì proprio perché tanto recupera dalla casa."),
+ domanda("Una casa costa e vale 150.000 €. Hai 15.000 € e chiedi un mutuo di 135.000. La rata la reggi bene, eppure la banca vuole una garanzia in più. Perché?",
+  [("Se la casa scende di prezzo, non copre il debito",1),("Perché non crede che il mio stipendio basti",""),("Per farmi pagare un tasso più alto","")],"",""),
+ nome("Rata sostenibile","",
+  [("i Neri",r"\A{350}=\B{2.000}-\C{900}-\D{750}"),("con le lettere",r"\A{M}=\B{E}-\C{U}-\D{R}")],
+  [("M","il margine: quello che avanza"),("E","quello che entra in un mese"),("U","le spese, senza la rata. Per il mese brutto aggiungi una spesa improvvisa"),("R","la rata. Per il mese brutto usa la più alta che può arrivare")],None,
+  esame=[("rapporto tra rata e reddito","debt service-to-income ratio (DSTI)"),("rapporto tra prestito e valore della casa","loan-to-value ratio (LTV)"),("prova di stress: il conto nel mese brutto","stress test")],
+  regole=dict(anno=2026,x=["La Banca d'Italia consiglia di guardare quanto resta dopo le spese di ogni mese, e di non superare con la rata un terzo del reddito disponibile. È un consiglio, non una legge.","Di norma il mutuo per la casa arriva all'80% del valore. Per andare oltre la banca chiede altre garanzie."],fonti=[GUIDA,LIMITE])),
+ piana=d3("Ogni mese entrano 1.800 € e ne spendi 1.000. La rata oggi è 610 €, ma può salire a 730. Quanto resta nel mese brutto?",[("70 €",1),("190 €",""),("800 €","")],"","Usa la rata più alta, non quella di oggi."),
+ tosta=d3("Per un mutuo di 120.000 € al 3% in 20 anni la rata è 665,52 €. Se paghi la stessa rata per 25 anni, quanto puoi chiedere in più?",[("Circa 20.000 €",1),("Circa 40.000 €, cinque anni di rate",""),("Niente, la rata è uguale","")],"",""),
+ fondo=[perche("Come nasce una rata sempre uguale?",["debito C, tasso di un mese i, n rate uguali da R","ogni rata paga prima gli interessi del mese, poi il debito","il tasso non cambia"],
+   [(r"q_n\,(1+i)=R","q è il pezzo di debito dentro una rata. L'ultima rata paga l'ultimo pezzo e i suoi interessi di un mese"),(r"q_{t+1}=q_t\,(1+i)","ogni mese devi q in meno, quindi risparmi i per q di interessi. Quel risparmio va al debito"),(r"q_1=\dfrac{R}{(1+i)^{n}}","torni dall'ultima rata alla prima. Dividi una volta per il passo 1, e n − 1 volte per il passo 2: in tutto n volte"),(r"R=\dfrac{C\,i}{1-(1+i)^{-n}}","nella prima rata gli interessi sono C per i. Sono anche R meno q₁, cioè R per la parte che sta sotto la frazione. Dividi, e hai R. Con −n si scrive 1 diviso la potenza")],
+   "In piccolo: per esempio 100 € al 10% per ogni periodo, in due rate.\n#la parte di interessi nella prima rata|1 − 1 ÷ 1,10^2|17,355%\n#la rata|100 × 10% ÷ 17,355%|57,62 €\n#devi ancora, dopo la prima|100 + 100 × 10% − 57,62|52,38 €\n#con gli interessi del secondo periodo|52,38 × 1,10|57,62 €\nÈ proprio la seconda rata: il debito finisce.",
+   "Con il tasso a zero la frazione diventa 0 diviso 0 e non si può usare. La rata è il debito diviso i mesi. E se il tasso cambia, la rata si ricalcola sul debito che resta."),
+  quandono("Due rapporti, due domande diverse","La banca ne guarda due. Rispondono a domande diverse, e puoi essere a posto con uno e non con l'altro.",
+   [("Entrano 3.200 €, la rata è 960 €","Dice se riesci a pagare. Di solito la banca vuole circa un terzo al massimo.\n#rata diviso reddito|960 ÷ 3.200|30%"),("Casa da 250.000 €, mutuo di 200.000 €","Dice quanto recupera la banca se non paghi. Di norma arriva all'80%.\n#prestito diviso valore|200.000 ÷ 250.000|80%"),("Rata al 20% del reddito, mutuo al 95% del valore","Tu paghi bene, ma se la casa scende la banca è scoperta."),("Rata al 45% del reddito, mutuo al 40% del valore","La banca è coperta dalla casa. Tu invece rischi di non farcela.")],
+   "Attento all'ultimo caso: la casa protegge la banca, non te. E nessuno dei due rapporti conta le tue spese."),
   spiega(("Che cos'è il margine?",["quello che resta dopo spese e rata","si calcola nel mese brutto"]),
-   ("Perché la cifra concessa non basta per decidere?",["la banca guarda se lei recupera i soldi","non vede quanto spendi davvero"]),
-   ("Quando un terzo delle entrate è troppo?",["quando le altre spese sono alte","quando il tasso può salire"]),
-   ("Entrate 2.800 €, spese 1.900. Rata 700 €, che può salire a 830. Qual è il margine nel mese brutto?",r"2.800-1.900-830","70 €","Regge, ma con una caldaia rotta no."))],
+   ("Perché la cifra concessa non basta per decidere?",["la banca guarda se recupera i suoi soldi","non sa quanto spendi davvero"]),
+   ("Quando un terzo del reddito è troppo?",["quando le altre spese sono alte","quando il tasso può salire"]),
+   ("Entrano 2.800 €, ne spendi 1.900. La rata è 700 €, ma può salire a 830. Se in quel mese si rompe un vetro da 120 €, che cosa resta?",r"2.800-1.900-830-120","−50 €","La rata più alta da sola si regge. Insieme al vetro, no.\n#con la rata più alta|2.800 − 1.900 − 830|70 €\n#dopo il vetro|70 − 120|−50 €\nServe una riserva, oppure un mutuo più piccolo."))],
  adesso="Conta quello che mi resta nel mese brutto.",scena=[['chiavi','160.000 € concessi'],['bilancia','li reggi?',1]],serve="Ba1.5.4",
- fonti=[("Banca d'Italia, «Il mutuo per la casa in parole semplici», febbraio 2026","https://bancafucino.it/sites/default/files/2026-09/Guida-Il-Mutuo-per-la-casa_Mod_Feb_2026.pdf")],
- vero="Scrivi quanto entra e quanto esce in un mese normale. Poi togli 200 €, come se si rompesse qualcosa. Quello che resta è la tua rata.")
+ fonti=[GUIDA,LIMITE],
+ vero="Scrivi quanto entra e quanto esce in un mese normale. Poi togli 200 €, come se si rompesse qualcosa. Quello che resta è la rata più alta che reggi. Se oggi paghi un affitto, non contarlo tra le uscite: la rata prende il suo posto.")
 
-ck(1848+100+7320+2500+1200,12968); ck(800*115.5*.02,1848); ck(200000*.03*1.22,7320); ck(40000+12968,52968); ck(200000*.04+600,8600); ck(1848/200000,.00924,.00001); ck(1000*115.5*.02,2310)
+# ------------------------------------------------------------------ 3. i soldi del rogito
+ck(800*115.5,92400); ck(92400*.02,1848); ck(1848+100+7320+2500+1200,12968); ck(200000*.03*1.22,7320); ck(160000*.0025+800,1200); ck(40000+12968,52968); ck(12968/200000,.0648,.0001); ck(52968-20000-7320,25648); ck(1.05*110,115.5)
+ck(1000*115.5*.02,2310); ck(400*115.5*.02,924); ck(900*115.5*.02+100,2179); ck(250000*.04+600,10600); ck(10600-2179,8421); ck(130000*.8,104000); ck(110000*.02,2200); ck(600*126*.09-600*115.5*.02,5418); ck(5418*1.3,7043.4)
 L('Ba1',6,3,
- stima("Una casa da 200.000 €, comprata da un privato tramite agenzia. La banca ne presta 160.000.","Quanti euro devi avere tu, in tutto?",20000,100000,1000,53000,3000,"€",
-  "40.000 di anticipo e quasi 13.000 di spese. Quelle spese non le presta nessuno, e vanno pagate in pochi giorni.",esito="Circa"),
- guarda(fig('cascata',r=[["Anticipo",40000],["Agenzia, 3% più IVA",7320],["Notaio",2500],["Imposte",1948],["Spese del mutuo",1200],["Ti servono","tot"]],u='e0'),
-  "Agenzia e notaio cambiano da caso a caso: queste cifre sono un esempio. L'ordine di grandezza resta: tra il 5 e il 10% del prezzo, oltre all'anticipo.",
-  "Tieni separate due domande. Quanto costa la casa? 200.000 €. Quanto costa comprarla? Altri 13.000. La banca ragiona solo sulla prima, tu devi avere i soldi per tutte e due.",
-  "Avevo il 20% preciso preciso. Mi mancava il resto del mondo."),
- fai('fila',"Dalla prima visita alle chiavi passano mesi. L'ordine dei passi decide quanto rischi.","Metti i passi in fila",
-  "Il punto più basso del conto è il giorno del rogito: escono anticipo, notaio, agenzia e imposte, tutti insieme.",
-  fila=[["Chiedo alla banca quanto mi presta","Prima di guardare le case: la cifra cambia quelle da guardare."],["Firmo la proposta, valida solo se arriva il mutuo","Quella riga in più ti fa riavere i soldi se la banca dice di no."],["Firmo il compromesso e verso la caparra","Da qui chi si tira indietro perde la caparra, o ne ridà il doppio."],["La banca manda il perito e dà il sì definitivo","Il perito guarda proprio la casa che hai bloccato."],["Dal notaio: rogito, mutuo e chiavi","La banca paga il venditore, tu paghi tutto il resto."]]),
- domanda("Hai firmato il compromesso e versato 20.000 € di caparra. Nel contratto il mutuo non è nominato. Un mese dopo la banca dice di no. Che cosa rischi?",
-  [("Di perdere i 20.000 €",1),("Niente, non è colpa mia","Per il venditore ti sei tirato indietro tu. Di solito la caparra resta a lui."),("Di dover comprare lo stesso, senza mutuo","Di solito il venditore tiene la caparra e la storia finisce lì.")],
-  "Dal punto di vista del venditore, chi non ha rispettato il patto?","Basta una riga: «valido solo se la banca concede il mutuo». Va scritta prima di firmare, non dopo."),
- nome("Liquidità al rogito","I soldi che devi avere pronti il giorno della firma: l'anticipo più i **costi di acquisto**.",
-  [("casa da 200.000 €",r"\A{52.968}=\B{40.000}+\C{12.968}"),("con le lettere",r"\A{S}=\B{(P-M)}+\C{K}")],
-  [("S","i soldi tuoi che servono"),("P-M","l'anticipo: prezzo meno mutuo"),("K","agenzia, notaio, imposte e spese del mutuo")],conto="Circa"),
- piana=d3("Casa da 150.000 €, mutuo di 120.000, spese di acquisto 10.000. Quanto devi avere tu?",[("40.000 €",1),("30.000 €","Questo è l'anticipo. Mancano le spese."),("10.000 €","Queste sono le spese. Manca l'anticipo.")],"30.000 di anticipo più 10.000 di spese."),
- tosta=d3("Per la prima casa comprata da un privato l'imposta di registro è il 2% di un valore del catasto: la rendita per 115,5. La rendita è 800 € e il prezzo 200.000. Quanto paghi?",[("1.848 €",1),("4.000 €, il 2% del prezzo","Il 2% si calcola sul valore del catasto, che qui è 92.400 €."),("16 €, il 2% della rendita","Prima si moltiplica la rendita per 115,5.")],
-  "800 × 115,5 fa 92.400. Il 2% è 1.848 €, meno dell'uno per cento di quello che paghi davvero.","Prima trova il valore del catasto, poi il 2%."),
- fondo=[perche("Da un privato o dal costruttore?",["prima casa, prezzo 200.000 €","rendita del catasto 800 €"],
-   [(r"V=800\times115{,}5=92.400","il valore del catasto: è una regola, non un prezzo"),(r"T_{\text{privato}}=2\%\times V+100=1.948","da un privato: registro sul catasto, più 100 € fissi"),(r"T_{\text{impresa}}=4\%\times P+600=8.600","dal costruttore: IVA sul prezzo vero, più 600 € fissi"),(r"T_{\text{impresa}}-T_{\text{privato}}=6.652","a parità di prezzo comprare dal costruttore costa di più")],
-   "1.948 su 200.000 è l'1%, 8.600 il 4,3%.","Con una rendita bassa l'imposta non scende sotto i 1.000 €."),
-  quandono("Quando lo sconto prima casa si perde","L'imposta piena è il 9%, non il 2. Lo sconto ha delle condizioni, e perderlo costa la differenza più una sanzione del 30%.",
-   [("Non prendi la residenza nel Comune entro 18 mesi","perso"),("Rivendi entro 5 anni e non ricompri entro uno","perso"),("Hai già una casa comprata con lo sconto","hai due anni per venderla"),("Rivendi dopo 5 anni","salvo")],
-   "Le regole cambiano spesso con la legge di bilancio. Queste sono del 2026: il giorno in cui compri falle ricontrollare al notaio."),
-  spiega(("Quali soldi servono oltre all'anticipo?",["agenzia, notaio, imposte, spese del mutuo","tra il 5 e il 10% del prezzo"]),
-   ("Perché la banca non li presta?",["presta fino all'80% del valore della casa","le spese non sono casa: se la rivende non le recupera"]),
-   ("Quando puoi perdere la caparra?",["quando ti tiri indietro dopo il compromesso","anche se il mutuo non arriva, se non l'hai scritto"]),
-   ("Rendita del catasto 1.000 €, prima casa da un privato. Quanto fa l'imposta di registro?",r"1.000\times115{,}5\times0{,}02","2.310 €","Il prezzo della casa non entra nel conto."))],
+ stima("I Riva comprano la loro prima casa: costa 200.000 €, la vende un privato e se ne occupa un'agenzia. La banca ne presta 160.000, cioè l'80%. La casa diventa loro il giorno del rogito, cioè della firma dal notaio.","Quanti euro devono avere loro, in tutto?",20000,100000,1000,53000,3000,"€",
+  "40.000 € di anticipo e quasi 13.000 di spese. Nel nostro esempio quelle spese la banca non le presta.",esito="Circa"),
+ guarda(fig('cascata',r=[["Anticipo",40000,'a'],["Agenzia",7320,'c'],["Notaio",2500,'g'],["Imposte",1948,'l'],["Spese del mutuo",1200,'n'],["Servono ai Riva","tot"]],u='e0'),None,None),
+ fai('fila',"","","",
+  fila=[["Chiedo alla banca quanto mi presta","Prima di guardare le case: così sai quali puoi pagare."],["Firmo la proposta, valida solo se arriva il mutuo","È la tua offerta scritta a chi vende. Se la banca dice di no, con quella frase riprendi i soldi."],["Firmo il compromesso e verso la caparra","È il contratto che promette la vendita: ci riscrivi la stessa frase sul mutuo. Da qui chi si tira indietro ci rimette."],["La banca manda il perito e dà il sì definitivo","Il perito stima proprio la casa che hai bloccato."],["Dal notaio: rogito, mutuo e chiavi","La casa passa a te, e paghi quello che manca."]]),
+ domanda("Hai firmato il compromesso, cioè il contratto che promette la vendita. E hai versato 15.000 € di caparra, cioè di garanzia. Nel contratto il mutuo non è nominato. Un mese dopo la banca dice di no, e non puoi più comprare. Che cosa rischi?",
+  [("Di perdere i 15.000 €",1),("Niente: il no è della banca, non mio",""),("Di perdere 30.000 €, il doppio","")],"",""),
+ nome("Liquidità al rogito","",
+  [("la casa dei Riva",r"\A{52.968}=\B{40.000}+\C{12.968}"),("con le lettere",r"\A{S}=\B{(P-M)}+\C{K}")],
+  [("S","i soldi tuoi che servono"),("P-M","l'anticipo: prezzo meno mutuo"),("K","le spese: agenzia, notaio, imposte, mutuo")],conto="Circa",
+  esame=[("anticipo: la parte di prezzo che metti tu","down payment"),("costi di transazione: le spese per comprare","transaction costs"),("caparra confirmatoria","earnest money"),("valore catastale","cadastral value")],
+  regole=dict(anno=2026,x=["Prima casa da un privato: imposta di registro del 2% sul valore del catasto, con un minimo di 1.000 €. In più 50 € di imposta ipotecaria e 50 di catastale. Per usare il valore del catasto va chiesto al notaio.","Prima casa dal costruttore, quando la vendita ha l'IVA: 4% sul prezzo, più tre imposte da 200 €.","Lo sconto vale se hai la residenza in quel Comune, o la prendi entro 18 mesi. Il disegno di legge di bilancio 2027 propone due anni: il 24 dicembre 2026 il Senato deve ancora votarlo.","Lo sconto non vale per le case di lusso, cioè categorie catastali A/1, A/8 e A/9. E di norma non vale se hai già un'altra casa nello stesso Comune.","Registrare il compromesso costa 200 € fissi, più lo 0,5% della caparra. Lo 0,5% si toglie poi dall'imposta del rogito. Nel conto della lezione i 200 € non ci sono."],fonti=[ENTRATE,PRELIM,MANOVRA,SENATO])),
+ piana=d3("Una casa da 130.000 €. La banca presta 104.000 €. Le spese per comprare sono 9.000 €. Quanto devi avere tu?",[("35.000 €",1),("26.000 €",""),("9.000 €","")],"","Trova prima l'anticipo, poi aggiungi le spese."),
+ tosta=d3("Compri la prima casa da un privato a 110.000 €. Il catasto le dà una rendita di 400 €. L'imposta di registro è il 2% della rendita per 115,5, ma non può scendere sotto i 1.000 €. Quanto paghi?",[("1.000 €",1),("924 €",""),("2.200 €, il 2% del prezzo","")],"",""),
+ fondo=[perche("Da un privato o dal costruttore?",["prima casa, prezzo 250.000 € in tutti e due i casi","rendita del catasto 900 €","il costruttore vende con l'IVA"],
+   [(r"V=900\times115{,}5=103.950","V è il valore del catasto: rendita per 115,5. Lo decide una regola, non il mercato"),(r"T_{\text{privato}}=2\%\times V+100=2.179","T sono le imposte. Da un privato: il 2% di V, più due imposte fisse da 50 €"),(r"T_{\text{impresa}}=4\%\times P+600=10.600","dal costruttore: l'IVA del 4% sul prezzo vero P, più tre imposte fisse da 200 €"),(r"T_{\text{impresa}}-T_{\text{privato}}=8.421","a parità di prezzo, dal costruttore paghi più imposte")],
+   "Mettiamo una casa da 250.000 €, con una rendita di 900 €. Se paghi al costruttore, l'IVA è il 4% e ci sono tre imposte da 200 €.\n#il valore del catasto|900 × 115,5|103.950 €\n#il registro|103.950 × 2%|2.079 €\n#con le due imposte da 50 €|2.079 + 50 + 50|2.179 €\n#l'IVA del costruttore|250.000 × 4%|10.000 €\n#con le tre imposte da 200 €|10.000 + 200 × 3|10.600 €\n#la differenza|10.600 − 2.179|8.421 €",
+   "Se hai lo sconto prima casa, la legge aumenta la rendita del 5% e la moltiplica per 110.\n#per ogni euro di rendita|1,05 × 110|115,5\nSe paghi l'imposta piena, il 5% resta ma si moltiplica per 120, e il registro è il 9%.\n#per ogni euro di rendita|1,05 × 120|126"),
+  quandono("Quando lo sconto prima casa si perde","Senza sconto l'imposta di registro è il 9%, non il 2%. Se perdi lo sconto paghi la differenza, più il 30% di quella differenza, più gli interessi.",
+   [("Non prendi la residenza nel Comune entro 18 mesi","Di norma lo perdi. C'è qualche eccezione, per esempio se in quel Comune ci lavori."),("Rivendi entro 5 anni e non ricompri un'altra prima casa entro un anno","Lo perdi."),("Hai già una casa comprata con lo sconto","Hai due anni di tempo per venderla."),("Quanto costa, con una rendita di 600 €","Se paghi l'imposta piena la rendita si moltiplica per 126, il registro è il 9%, e la multa è il 30% della differenza.\n#pagato con lo sconto|600 × 115,5 × 2%|1.386 €\n#dovuto senza sconto|600 × 126 × 9%|6.804 €\n#la differenza|6.804 − 1.386|5.418 €\n#il 30% in più|5.418 × 30%|1.625 €\n#in tutto, senza interessi|5.418 + 1.625|7.043 €")],
+   "Sono le regole del 2026. Il disegno di legge di bilancio 2027 porta a due anni sia i 18 mesi sia l'anno per ricomprare, anche per chi il 1° gennaio è ancora in tempo. Prima di firmare chiedi al notaio quali valgono quel giorno."),
+  spiega(("Quali soldi servono oltre all'anticipo?",["agenzia, notaio, imposte, spese del mutuo","nel nostro esempio, il 6,5% del prezzo"]),
+   ("Perché di solito la banca non li presta?",["presta una parte del valore della casa","le spese non aumentano quel valore"]),
+   ("Quando puoi perdere la caparra?",["quando ti tiri indietro dopo il compromesso","anche se il mutuo non arriva, quando non l'hai scritto"]),
+   ("Rendita del catasto 1.000 €, prima casa da un privato. Quanto fa l'imposta di registro?",r"1.000\times115{,}5\times0{,}02","2.310 €","Il prezzo della casa non entra nel conto.\n#il valore del catasto|1.000 × 115,5|115.500 €\n#l'imposta|115.500 × 2%|2.310 €"))],
  adesso="Oltre all'anticipo mi servono altri 13.000 €.",scena=[['rogito','200.000 €'],['salvadanaio','ne bastano 40.000?',1]],
- fonti=[("Studio Madera, imposte sull'acquisto della prima casa, settembre 2026","https://studiomadera.it/news/293-prima-casa"),("Edotto, due anni per vendere la prima casa precedente","https://edotto.com/articolo/prima-casa-piu-tempo-per-vendere-limmobile-precedente")],
- vero="Prendi un annuncio di una casa. Calcola il 20% e l'8% del prezzo e sommali: è quanto dovresti avere sul conto quel giorno.")
+ fonti=[GUIDA,SPESE,ENTRATE,PRELIM,CAPARRA,CLAUSOLA,NOMUTUO,DECADE,DUEANNI,MANOVRA,FISCO],
+ vero="Prendi un annuncio di una casa. Calcola il 20% del prezzo per l'anticipo e, come per i Riva, il 6,5% per le spese. Poi somma. È una prima idea di quanto dovresti avere da parte.")
 
-o_=r_(100000,.04,15); ck(o_,739.69); ck(r_(100000,.03,15),690.58); ck(o_-r_(100000,.03,15),49.11); ck((600-560)*60,2400)
-def risp(a):
-    D=o_*va(.04/12,12*a); return (o_-r_(D,.03,a))*12*a
-for a,b in((15,8839),(10,4107),(5,1079),(3,399),(1,48)): ck(risp(a),b,.6)
-D3=o_*va(.04/12,36); ck(D3,25054,.5); ck(o_*36-D3,1575,.5); ck(r_(D3,.03,10),241.92); ck(r_(D3,.03,10)*120-D3,3977,.5)
-D14=residuo(100000,.04/12,180,12); s2=(o_-rata(D14,.02/12,168))*168; ck(s2,15231,.5); ck(s2/2,7615,.5); r3=r_(100000,.03,15); D14b=residuo(100000,.03/12,180,12); ck(risp(15)+(r3-rata(D14b,.02/12,168))*168/2,12555,.5)
+# ------------------------------------------------------------------ 4. la surroga
+R4=round(r_(100000,.04,15),2); R3=round(r_(100000,.03,15),2); ck(R4,739.69); ck(R3,690.58); ck((R4-R3)*180,8839.8); ck(R4*180-100000,33144.2); ck(R3*180-100000,24304.4)
+o_=r_(100000,.04,15); D=lambda a:o_*va(.04/12,12*a)          # quanto devi ancora quando mancano a anni
+def risp(a): return (R4-round(r_(D(a),.03,a),2))*12*a
+for a,b in((15,8840),(10,4108),(5,1079),(3,399),(1,48)): ck(risp(a),b,.7)
+for a in(10,5,3): ck(D(a),residuo(100000,.04/12,180,180-12*a),.01)
+ck(D(10),73059,.2); ck(D(5),40164,.4); ck(D(3),25053.80); ck(sum((r_(100000,.04,15)-r_(100000,.03,15))*12 for _ in range(15)),8839.1,.1)
+ck(r_(30000,.04,4),677.37); ck(r_(30000,.03,10),289.68); ck(677*48-30000,2496); ck(290*120-30000,4800)
+d1=residuo(100000,.04/12,180,12); ck(d1,95033,.5); ck(rata(d1,.02/12,168),649.03); ck((739.69-649.03)*168,15230.88); d2=residuo(100000,.03/12,180,12); ck(d2,94640,.5); ck(rata(d2,.02/12,168),646.34); ck((690.58-646.34)*168,7432.32); ck(8840+7432/2,12556); ck((15231-5000)/2,5115.5); ck(3840+(7432-5000)/2,5056)
+_i=lambda t:f"(12*rata(100000,{t}/12,180)-residuo(100000,{t}/12,180,12*(t-1))+residuo(100000,{t}/12,180,12*t))"
 L('Ba1',6,4,
- stima("Devi ancora 100.000 €, da ridare in 15 anni al 4%. Un'altra banca li offre al 3%, e spostare il mutuo non costa niente.","Di quanto scende la rata di ogni mese?",0,250,1,49,10,"€",
-  "Da 740 a 691 €. Sembra poco, ma per 180 mesi fanno 8.839 €.",esito="Scende di"),
- guarda(barre([["Con il 4%",[[33144,'c','interessi'],[100000,'m','debito']],"133.144 €"],["Con il 3%",[[24305,'c'],[100000,'m','debito']],"124.305 €"]],leg=[['c','interessi da qui alla fine'],['m','quello che devi comunque']]),
-  "Il debito è lo stesso. Cambiando banca accorci solo il pezzo arancione, gli interessi che devi ancora pagare. Se ne restano tanti risparmi tanto, se sono quasi finiti risparmi poco.",
-  "Ricordi il ponte? All'inizio le rate sono piene di interessi, alla fine quasi vuote. Un tasso più basso taglia gli interessi: conviene farlo quando ce ne sono ancora.",
-  "Mancava un anno alla fine. Ho festeggiato 48 €."),
- fai('stima',"Lo stesso mutuo, spostato dal 4 al 3% in momenti diversi. Il primo punto è quello che hai appena visto: con 15 anni davanti risparmi 8.839 €.","Trascina i punti: quanto risparmi in tutto, se ne restano meno?",
-  "La curva crolla. Con dieci anni il risparmio è già meno della metà, e negli ultimi tre quasi non c'è.",
-  disegna=dict(x=["15 anni","10","5","3","1"],veri=[8839,4107,1079,399,48],noti=1,min=0,max=10000,step=100,u="e0",vicino=900)),
- domanda("Del tuo mutuo al 4% mancano 3 anni: devi 25.054 €, rata 740 €. Una banca ti dice: «Passi da noi al 3% e ripartiamo da 10 anni: rata 242 €». Che cosa succede?",
-  [("Pago meno al mese e di più in tutto",1),("Risparmio 498 € al mese per sempre","Li risparmi per tre anni. Poi ne paghi 242 al mese per altri sette, quando avresti finito."),("Risparmio, perché il tasso è più basso","Il tasso scende di un punto, ma lo paghi per dieci anni invece che per tre.")],
-  "Confronta gli interessi totali, non le rate.","Con il vecchio mutuo mancano 1.575 € di interessi. Con il nuovo diventano 3.977."),
- nome("Surroga","Spostare il mutuo in un'altra banca, con lo stesso debito e un tasso nuovo, si chiama **surroga**. Per legge non ti costa niente.",
-  [("la rata",r"\A{49}=\B{740}-\C{691}"),("in 15 anni",r"\A{49{,}11}\times180=8.839"),("con le lettere",r"\A{g}=(\B{R_v}-\C{R_n})\cdot n")],
-  [("g","quanto risparmi in tutto"),("R_v","la rata vecchia"),("R_n","la rata nuova, con gli stessi mesi"),("n","i mesi che mancano")],conto="Scende di"),
- piana=d3("Sposti il mutuo in un'altra banca: la rata scende da 600 a 560 €, e mancano 5 anni. Quanto risparmi in tutto?",[("2.400 €",1),("40 €","Questo è un mese solo. Ne mancano 60."),("480 €","Questo è un anno. Ne mancano cinque.")],"40 € per 60 mesi."),
- tosta=d3("Hai un mutuo a tasso fisso al 2%. Oggi quelli nuovi costano il 4%. La legge ti lascia spostarlo gratis in un'altra banca, con la surroga. Che cosa conviene fare?",[("Niente: tengo il 2%",1),("Spostarlo, così è aggiornato","Pagheresti il doppio di interessi."),("Aspettare che la banca lo alzi","È fisso: la banca non può alzarlo.")],
-  "Se i tassi scendono sposti, se salgono resti. Puoi scegliere solo tu: un diritto così si chiama opzione, e qui te l'ha regalata la legge.","Chi decide se spostare: tu o la banca?"),
- fondo=[perche("Conviene aspettare un tasso ancora migliore?",["oggi il 3%, tra un anno il 2 o il 4%, metà e metà","spostare è gratis, e si può rifare"],
-   [(r"\text{sposto adesso: }8.839","è il risparmio dal 4 al 3%"),(r"\text{aspetto: }\tfrac12\times15.231+\tfrac12\times0=7.615","se va bene risparmi di più, se va male niente"),(r"8.839>7.615","già così conviene adesso"),(r"\text{adesso, e di nuovo se va bene: }12.555","spostare oggi non ti toglie la possibilità di rifarlo")],
-   "12.555 è quello che risparmi in media, contro 7.615.","Se spostare costasse 5.000 €, aspettare vincerebbe: 5.115 contro 3.839. È il costo che rende preziosa l'attesa."),
-  quandono("Prima di spostare chiedi alla tua banca","La tua banca può abbassarti il tasso da sola: si chiama rinegoziazione, e basta una firma.",
-   [("Mancano 15 anni, un punto in meno","quasi 9.000 €"),("Mancano 3 anni, un punto in meno","400 €"),("Vuoi anche altri 20.000 € per i lavori","la surroga non basta, serve un mutuo nuovo"),("Allunghi la durata","rata più bassa, più interessi")],
-   "Un'offerta scritta di un'altra banca è il modo più semplice per far scendere il tasso della tua."),
-  spiega(("Che cos'è la surroga?",["spostare il mutuo in un'altra banca","stesso debito, tasso nuovo, nessun costo"]),
-   ("Perché rende poco verso la fine?",["gli interessi che mancano sono pochi","il tasso più basso taglia solo quelli"]),
-   ("Quando una rata più bassa costa di più?",["quando la durata si allunga","più anni di interessi, anche se il tasso è minore"]),
-   ("La rata passa da 520 a 495 € e mancano 8 anni. Quanto risparmi in tutto?",r"(520-495)\times96","2.400 €","96 mesi, 25 € alla volta."))],
+ stima("Devi ancora 100.000 € di mutuo, da ridare in 15 anni al 4% l'anno. Un'altra banca ti offre il 3%, per gli stessi 15 anni. Spostare il mutuo non costa niente.","Di quanto scende la rata di ogni mese?",0,250,1,49,10,"€",
+  "Da circa 740 a circa 691 € al mese. Sembra poco, ma sono 180 rate: in tutto risparmi 8.840 €.",esito="Scende di"),
+ guarda(fig('colonne',n=["1","15"],s=[["","c",_i('0.03')],["","m",_i('0.04')+"-"+_i('0.03')]],xl=[["1","1° anno"],["8","8°"],["15","15°"]],leg=[['m','interessi che risparmi: 8.840 €'],['c','interessi che paghi lo stesso: 24.304 €']]),None,None),
+ fai('stima',"","","",
+  disegna=dict(x=["15 anni","10","5","3","1"],veri=[8840,4108,1079,399,48],noti=1,min=0,max=10000,step=100,u="e0",vicino=900)),
+ domanda("Del tuo mutuo al 4% mancano 4 anni: devi 30.000 € e la rata è 677 €. Una banca ti dice: «Passi da noi al 3% e ripartiamo da 10 anni: la rata scende a 290 €». Che cosa succede?",
+  [("Pago meno al mese e di più in tutto",1),("Risparmio 387 € al mese, per dieci anni",""),("Risparmio, perché il tasso è più basso","")],"",""),
+ nome("Surroga","",
+  [("ogni mese",r"49{,}11=\B{739{,}69}-\C{690{,}58}"),("in 15 anni",r"\A{8.840}=49{,}11\times180"),("con le lettere",r"\A{G}=(\B{R_v}-\C{R_n})\cdot n")],
+  [("G","quanto risparmi in tutto"),("R_v","la rata vecchia"),("R_n","la rata nuova, con gli stessi mesi"),("n","i mesi che mancano")],conto="Scende di",
+  esame=[("surroga, o portabilità del mutuo: cambi banca","mortgage refinancing with a new lender"),("rinegoziazione: stessa banca, condizioni nuove","loan modification"),("diritto di chiudere prima il mutuo","prepayment option")],
+  regole=dict(anno=2026,x=["Spostare il mutuo con la surroga non ti costa niente: notaio, perizia e pratica li paga la banca nuova.","La tua banca non può impedirlo. La banca nuova invece può dire di no: decide lei se prenderti come cliente."],fonti=[PORTA,SURROGA,BNL])),
+ piana=d3("Sposti il mutuo in un'altra banca: la rata scende da 600 a 560 €, e mancano 5 anni. Quanto risparmi in tutto?",[("2.400 €",1),("40 €",""),("480 €","")],"","Quanti mesi ci sono in 5 anni?"),
+ tosta=d3("Hai un mutuo a tasso fisso al 2%: per tutta la durata il tasso non cambia. Oggi i mutui nuovi costano il 4%. La legge ti lascia spostarlo gratis. Che cosa conviene fare?",[("Niente: tengo il 2%",1),("Spostarlo, così è aggiornato",""),("Muovermi prima che la banca lo alzi","")],"",""),
+ fondo=[perche("Conviene aspettare un tasso ancora migliore?",["oggi il 3%, tra un anno il 2% o il 4%, metà e metà","spostare il mutuo è gratis e si può rifare","contiamo gli euro risparmiati, anche quelli lontani, senza riportarli a oggi"],
+   [(r"\text{sposto adesso: }8.840","il risparmio dal 4 al 3%, sicuro"),(r"\text{aspetto: }\tfrac12\times15.231+\tfrac12\times0=7.616","se tra un anno trovi il 2% risparmi di più. Se trovi il 4%, cioè il tasso che paghi già, non risparmi niente. Metà e metà"),(r"8.840>7.616","già così conviene adesso"),(r"8.840+\tfrac12\times7.432=12.556","sposto oggi, e di nuovo se il tasso scende: la prima mossa non toglie la seconda")],
+   "Mettiamo che tu aspetti un anno, e che il tasso scenda al 2%. Restano 14 anni. Il debito cresce con gli interessi di 12 mesi. Poi togli le 12 rate pagate, ognuna con gli interessi che ha fatto risparmiare.\n#devi ancora|100.000 × 1,00333333^12 − 739,69 × (1,00333333^12 − 1) ÷ 0,00333333|95.033,32 €\n#i mesi|14 × 12|168\n#il tasso di un mese|2% ÷ 12|0,166667%\n#la rata al 2%|95.033,32 × 2% ÷ 12 ÷ (1 − 1 ÷ 1,00166667^168)|649,03 €\n#risparmi|(739,69 − 649,03) × 168|15.231 €\nAdesso l'altro caso: sposti oggi al 3%, e di nuovo tra un anno al 2%.\n#devi ancora|100.000 × 1,0025^12 − 690,58 × (1,0025^12 − 1) ÷ 0,0025|94.640 €\n#la rata al 2%|94.640 × 2% ÷ 12 ÷ (1 − 1 ÷ 1,00166667^168)|646,34 €\n#risparmi ancora|(690,58 − 646,34) × 168|7.432 €",
+   "Mettiamo che spostare costi 5.000 € ogni volta. Allora aspettare vince.\n#sposto solo adesso|8.840 − 5.000|3.840 €\n#adesso, e di nuovo se scende|3.840 + (7.432 − 5.000) ÷ 2|5.056 €\n#aspetto|(15.231 − 5.000) ÷ 2|5.116 €\nÈ il costo che rende preziosa l'attesa. Con la surroga gratuita quel motivo sparisce."),
+  quandono("Quando la surroga serve a poco","Un punto in meno vale circa l'1% del debito che resta, ogni anno. Se il debito è piccolo, anche il risparmio è piccolo.",
+   [("Devi ancora 90.000 €","#un punto in meno, in un anno|90.000 × 1%|900 €\nUn po' meno, perché durante l'anno il debito scende."),("Devi ancora 5.000 €","#un punto in meno, in un anno|5.000 × 1%|50 €"),("Vuoi anche altri 20.000 € per i lavori","La surroga sposta solo il debito che hai. Per averne di più serve un mutuo nuovo, con le sue spese."),("La tua banca ti abbassa il tasso","Si chiama rinegoziazione: resti dove sei e cambi le condizioni. Non serve un'altra banca.")],
+   "Prima di spostare puoi mostrare alla tua banca l'offerta scritta dell'altra. Non è obbligata ad abbassarti il tasso, ma può farlo."),
+  spiega(("Che cos'è la surroga?",["spostare il mutuo in un'altra banca","stesso debito, tasso nuovo, nessun costo per te"]),
+   ("Perché rende poco verso la fine?",["gli interessi che mancano sono pochi","il tasso più basso riduce solo quelli"]),
+   ("Quando una rata più bassa costa di più?",["quando la durata si allunga","paghi interessi per più anni, anche se il tasso è minore"]),
+   ("La rata passa da 520 a 495 € e mancano 7 anni. Quanto risparmi in tutto?",r"(520-495)\times84","2.100 €","Prima il risparmio di un mese, poi tutti i mesi.\n#in un mese|520 − 495|25 €\n#i mesi che mancano|7 × 12|84\n#in tutto|25 × 84|2.100 €"))],
  adesso="Un tasso più basso conviene se mancano tanti interessi.",scena=[['casaScambio','dal 4 al 3%'],['mesi','15 anni ancora',1]],serve="Ba1.5.1",
- fonti=[("Banca d'Italia, «Il mutuo per la casa in parole semplici», febbraio 2026","https://bancafucino.it/sites/default/files/2026-09/Guida-Il-Mutuo-per-la-casa_Mod_Feb_2026.pdf")],
- vero="Se in casa c'è un mutuo, confronta il suo tasso con quelli di oggi. Se la differenza è un punto e mancano dieci anni, vale una telefonata.")
-ck(s2/2-2500,5115,.6); ck(risp(15)-5000,3839,.6); ck((520-495)*96,2400); ck(o_*180-100000,33144,.5); ck(r3*180-100000,24305,.5)
+ fonti=[PORTA,SURROGA,BNL,RINEG],
+ vero="Se in casa c'è un mutuo, cerca sul contratto tre numeri: il tasso, quanto resta da pagare, quanti anni mancano. Con quei tre puoi chiedere un confronto a un'altra banca.")
 
-# ---- l'ingresso del capitolo e le consegne degli esercizi
-consegna('Ba1-6-1',"Per ogni spesa tocca: quei soldi tornano a te o no?","Sono spese di chi compra casa, o di chi sta in affitto.")
-consegna('Ba1-6-2',"Abbassa il mutuo finché i Riva ce la fanno anche con il tasso al 5,5%","I Riva guadagnano 2.400 € e ne spendono 1.500. La banca concede 160.000 € in 25 anni a tasso variabile. Oggi è al 3,5%.","nel mese brutto non manca niente")
-consegna('Ba1-6-3',"Tocca i passi nell'ordine giusto, dalla banca alle chiavi","Se li fai nell'ordine sbagliato rischi di perdere migliaia di euro.")
-consegna('Ba1-6-4',"Trascina i pallini: quanto risparmi, se al mutuo mancano meno anni?","Sposti il mutuo dal 4 al 3%. Con 15 anni davanti risparmi 8.839 €, ed è il primo pallino. Gli altri mettili dove pensi tu.")
+# ---- le consegne degli esercizi
+consegna('Ba1-6-1',"Per ogni spesa tocca: quei soldi tornano a te o no?","Sono spese di chi compra casa, o di chi sta in affitto. «Torna» vuol dire che un giorno li ritrovi: quando vendi, o quando lasci la casa.")
+consegna('Ba1-6-2',"Trova il mutuo più grande che reggono anche al 5,5%","I Riva guadagnano 2.400 € e ne spendono 1.500. La banca concede 160.000 € in 25 anni. Oggi il tasso è 3,5%, ma è variabile: può salire.","il più grande, senza andare sotto zero")
+consegna('Ba1-6-3',"Tocca i passi nell'ordine giusto, dalla banca alle chiavi","Tocca prima quello che si fa per primo, poi gli altri. Hai finito quando tutti e cinque sono in fila. Nell'ordine sbagliato rischi di perdere migliaia di euro.")
+consegna('Ba1-6-4',"Trascina i pallini: quanto risparmi, se al mutuo mancano meno anni?","Sposti lo stesso mutuo dal 4 al 3%, ma più tardi. Con 15 anni davanti risparmi 8.840 €: è il primo pallino. Gli altri quattro mettili dove pensi tu, poi guarda quelli veri.")

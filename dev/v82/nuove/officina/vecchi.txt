@@ -1,19 +1,9 @@
 # capitoli scritti prima della regola «spiega fino all'ultimo passaggio». Quando uno è rifatto, si toglie la sua riga
-Ba1 2
-Ba1 3
-Ba1 4
-Ba1 5
-Ba1 6
-Ba1 7
-Ba2 1
-Ba2 2
-Ba2 3
 Ba2 4
 Ba2 5
 Ba2 6
 Ba2 7
 Nu1 3
-Nu1 4
 Nu1 5
 Nu1 6
 Nu1 7

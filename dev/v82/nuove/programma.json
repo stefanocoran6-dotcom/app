@@ -4,25 +4,25 @@
   "cap": {
    "1": {
     "q": "I soldi nel tempo",
-    "storia": "Un orologio che non si ferma mai. Qui i soldi cambiano anche quando non li tocca nessuno, e Rally non ci crede.",
+    "storia": "Siamo alla torre dell’orologio. Le lancette girano, e intanto i prezzi cambiano. Rally tiene 100 € in un cassetto, ed è sicuro che varranno sempre uguale.",
     "sai": [
-     "dire quanto compreranno i tuoi soldi tra dieci anni",
-     "smontare uno sconto in due passaggi",
-     "capire se un conto ti fa guadagnare davvero"
+     "dire quante cose comprano i tuoi soldi, oggi e tra vent’anni",
+     "calcolare due sconti, uno dopo l’altro",
+     "vedere quanto crescono i soldi su un conto, e se crescono più dei prezzi"
     ]
    },
    "2": {
     "q": "Entrate e uscite",
-    "storia": "I Riva prendono 1.600 € al mese e segnano tutto su un quaderno. A fine mese i soldi non ci sono, e nessuno sa dire dove sono finiti.",
+    "storia": "Siamo nella bottega. Sul banco c’è il quaderno dei conti dei Riva: 1.600 € al mese, segnati riga per riga. Rally è sicuro: chi guadagna un po’ meno, risparmia un po’ meno.",
     "sai": [
-     "dire quali spese puoi muovere e quali no",
-     "vedere prima il mese in cui il conto va sotto",
-     "sapere per quanti mesi reggi senza entrate"
+     "dire quanto ti resta se un mese entra di più, o di meno",
+     "vedere in anticipo il mese in cui il conto va sotto zero",
+     "calcolare per quanti mesi bastano i soldi, e quando conviene pagare tutto subito"
     ]
    },
    "3": {
     "q": "Lo stipendio",
-    "storia": "Marco ha firmato per 30.000 € l’anno. Il primo stipendio è di 1.802 €. Sale al terzo piano a chiedere chi si è preso il resto.",
+    "storia": "Marco ha un contratto da 30.000 € l’anno. Sul conto gli arrivano in media 1.802 €, per 13 stipendi. Sale all’ufficio paghe, dove lavora Rally, a chiedere dov’è finito il resto.",
     "sai": [
      "passare da quanto spende l’azienda a quanto arriva a te",
      "calcolare quanto ti resta di un aumento",
@@ -31,25 +31,25 @@
    },
    "4": {
     "q": "La banca e i pagamenti",
-    "storia": "Lo stipendio di Marco è arrivato sul conto e sembra fermo lì. Dietro lo sportello, invece, succede di tutto.",
+    "storia": "Lo stipendio di Marco è arrivato in banca e sembra fermo lì. Rally guarda il caveau, la stanza blindata dei soldi. È sicuro che un conto gratis non costi niente, e che lì dentro sia tutto protetto.",
     "sai": [
      "sommare tutto quello che costa un conto",
-     "capire perché saldo e soldi disponibili sono diversi",
-     "sapere che cosa perdi se la banca fallisce"
+     "capire perché il saldo e i soldi che puoi usare sono diversi",
+     "sapere che cosa rischi se sbagli un bonifico, o se la banca fallisce"
     ]
    },
    "5": {
     "q": "Debiti e prestiti",
-    "storia": "Prendere un prestito è costruire un ponte tra oggi e i soldi di domani. Le assi si pagano una alla volta, e le prime costano di più.",
+    "storia": "Sul ponte si passa subito, e si paga un pezzo ogni mese. Rally ha in mano tre offerte di prestito. Di ognuna guarda solo la rata.",
     "sai": [
-     "vedere quanta parte di una rata è interesse",
+     "dire quanta parte di una rata sono interessi",
      "confrontare due prestiti con un numero solo",
      "riconoscere una rata che non finisce mai"
     ]
    },
    "6": {
     "q": "La casa",
-    "storia": "I Riva hanno trovato casa. Costa 200.000 €. Gli scatoloni sono pronti, i conti no.",
+    "storia": "I Riva hanno trovato casa: costa 200.000 €. Rally imbianca le pareti, in mezzo agli scatoloni. Intanto sul tavolo ci sono tre fogli: il mutuo, il notaio, l’affitto di adesso.",
     "sai": [
      "confrontare affitto e acquisto con i numeri veri",
      "trovare la rata che reggi anche in un mese brutto",
@@ -58,7 +58,7 @@
    },
    "7": {
     "q": "Proteggersi",
-    "storia": "Adesso c’è qualcosa da perdere. Fuori il mare si alza, e il guardiano deve decidere che cosa mettere al sicuro.",
+    "storia": "Siamo al faro. Fuori il mare si alza, e adesso c’è qualcosa da perdere. Rally fa il guardiano: deve decidere che cosa mettere al sicuro per primo.",
     "sai": [
      "scegliere che cosa assicurare e che cosa no",
      "riconoscere una truffa dai suoi segnali",
@@ -83,7 +83,7 @@
     "id": "pratica-spesa",
     "c": 1,
     "i": 2,
-    "t": "20% più 10% non fa 30%",
+    "t": "Due sconti di fila: quanto paghi?",
     "p": "Due sconti si sommano.",
     "s": "20% e poi 10% su 100 € fanno 72 €, cioè il 28%. E un pacco che scende da 500 a 400 g a prezzo fermo rincara del 25%.",
     "da": [
@@ -107,7 +107,7 @@
     "id": "basi-1-5",
     "c": 1,
     "i": 4,
-    "t": "Il conto al 5% che ti fa perdere",
+    "t": "Quale conto ti fa comprare di più?",
     "p": "Il conto che rende di più è sempre il migliore.",
     "s": "Al 5% con prezzi a +6% compri circa l’1% in meno. Al 2% con prezzi a +1% compri l’1% in più.",
     "da": [
@@ -167,7 +167,7 @@
     "i": 1,
     "t": "Dove finiscono 100 € spesi dall’azienda?",
     "p": "L’azienda spende per me il lordo scritto nel contratto.",
-    "s": "Con 30.000 € di lordo l’azienda ne spende 39.365. A te arrivano circa 23.426 €: poco meno di 60 ogni 100.",
+    "s": "Con 30.000 € di lordo l’azienda ne spende 39.215. A te arrivano circa 23.426 €: poco meno di 60 ogni 100.",
     "da": [
      "Dal lordo al netto",
      "I contributi: dove vanno"
@@ -257,7 +257,7 @@
     "id": "basi-4-1",
     "c": 5,
     "i": 1,
-    "t": "A metà mutuo devi ancora il 60%",
+    "t": "A metà mutuo, quanto devi ancora?",
     "p": "A metà delle rate ho restituito metà del prestito.",
     "s": "100.000 € al 4% per 20 anni: dopo dieci anni ne devi ancora 59.853.",
     "da": [
@@ -433,16 +433,16 @@
   "cap": {
    "1": {
     "q": "Gli strumenti",
-    "storia": "Al mercato coperto ci sono quattro banchi: azioni, obbligazioni, fondi, depositi. I Riva hanno 12.000 € in tasca e nessuna idea di che cosa stanno per comprare.",
+    "storia": "Al mercato coperto ci sono quattro banchi: azioni, obbligazioni, fondi, depositi. Sono quattro modi di usare i risparmi. La famiglia Riva ha messo da parte 12.000 €. Rally va con loro, e prima di comprare vuole sapere che cosa c’è dentro.",
     "sai": [
      "dire quanto costa tutta un’azienda",
      "sapere chi viene pagato per primo se va male",
-     "scegliere dove tenere soldi che servono presto"
+     "scegliere dove tenere i soldi che servono presto"
     ]
    },
    "2": {
     "q": "Rischio, tempo e costi",
-    "storia": "Dalla ruota si vede tutto il porto. Sale, scende, risale. Rally vuole il biglietto per la parte in cui si sale e basta.",
+    "storia": "Dalla ruota si vede tutto il porto. Sale, scende, risale. Rally guarda le cabine e si fa tre domande: quanto si può scendere, per quanto tempo, e quanto costa il giro.",
     "sai": [
      "calcolare quanto serve per tornare in pari",
      "mescolare due cose rischiose e rischiare meno",
@@ -451,11 +451,11 @@
    },
    "3": {
     "q": "Investire passo passo",
-    "storia": "Dal rifugio la cima sembra vicina. Rally vorrebbe correre su in un colpo. La guida gli chiede solo una cosa: a che passo riesci ad arrivarci?",
+    "storia": "Dal rifugio la cima sembra vicina. Rally vorrebbe salire tutto in una volta. La guida gli chiede solo una cosa: a che passo riesci ad arrivarci?",
     "sai": [
-     "scegliere se entrare subito o a tappe",
+     "scegliere se investire subito o un po’ alla volta",
      "calcolare a mente quando i soldi raddoppiano",
-     "rimettere in equilibrio un portafoglio senza vendere"
+     "rimettere in equilibrio i tuoi investimenti senza vendere"
     ]
    },
    "4": {
@@ -496,7 +496,7 @@
    },
    "8": {
     "q": "Capire le notizie",
-    "storia": "Piove, e all’edicola i titoli sono tutti in prima pagina. Ognuno dice un numero vero. A ognuno manca un pezzo.",
+    "storia": "Piove, e davanti all’edicola Rally legge le prime pagine. Ogni titolo ha un numero vero. A ognuno manca un pezzo.",
     "sai": [
      "trovare il numero che il titolo non dice",
      "distinguere deficit e debito",
@@ -509,7 +509,7 @@
     "id": "basi-2-1",
     "c": 1,
     "i": 1,
-    "t": "Un’azione da 10 € può costare più di una da 100",
+    "t": "10 € o 100 €: quale azienda costa di più?",
     "p": "Quella da 10 € è più economica.",
     "s": "10 € per 50 milioni di azioni fanno 500 milioni. 100 € per 2 milioni ne fanno 200: la prima azienda costa più del doppio.",
     "da": [
@@ -532,7 +532,7 @@
     "id": "basi-2-4",
     "c": 1,
     "i": 3,
-    "t": "Un fondo ti toglie il rischio sbagliato",
+    "t": "Un’azienda fallisce: quanto perde il tuo fondo?",
     "p": "Con 500 titoli dentro non posso perdere.",
     "s": "Se uno fallisce perdi lo 0,2%. Se scende tutto il mercato del 30%, perdi il 30%.",
     "da": [
@@ -554,7 +554,7 @@
     "id": "basi-2-3",
     "c": 2,
     "i": 1,
-    "t": "−50% e poi +50% non fa pari",
+    "t": "Quanto costa tornare in pari?",
     "p": "Dopo un −50% basta un +50% per tornare in pari.",
     "s": "100 diventa 50, poi 75. Per tornare a 100 serve +100%.",
     "da": [
@@ -565,7 +565,7 @@
     "id": "basi-3-2",
     "c": 2,
     "i": 2,
-    "t": "Due titoli rischiosi rischiano meno di uno",
+    "t": "Due titoli rischiosi, messi insieme",
     "p": "Se unisco due cose rischiose, raddoppio il rischio.",
     "s": "Due titoli che oscillano del 20% e si somigliano poco: insieme oscillano del 15,5%.",
     "da": [
@@ -576,7 +576,7 @@
     "id": "basi-3-3",
     "c": 2,
     "i": 3,
-    "t": "Aspettare riduce il rischio? Dipende quale",
+    "t": "Aspettare riduce il rischio?",
     "p": "Se aspetto abbastanza non posso perdere.",
     "s": "La probabilità di perdere scende dal 37% in un anno al 15% in dieci. Il brutto finale però peggiora: da −21% a −29%.",
     "da": [
@@ -587,7 +587,7 @@
     "id": "basi-3-4",
     "c": 2,
     "i": 4,
-    "t": "L’1% l’anno si prende un quarto di tutto",
+    "t": "L’1% l’anno sembra poco",
     "p": "L’1% di costi è poca cosa.",
     "s": "10.000 € al 6% per 30 anni diventano 57.435 €. Con l’1% di costi 43.219: un quarto in meno.",
     "da": [
@@ -610,7 +610,7 @@
     "id": "basi-9-2",
     "c": 3,
     "i": 2,
-    "t": "Il tuo prezzo medio batte la media dei prezzi",
+    "t": "Comprare un po’ al mese: a che prezzo?",
     "p": "Se compro ogni mese pago il prezzo medio.",
     "s": "Prezzi 10, 5 e 10 €: la media è 8,33, ma con 100 € al mese ogni quota ti costa 7,50.",
     "da": [
@@ -644,7 +644,7 @@
     "id": "basi-10-1",
     "c": 4,
     "i": 1,
-    "t": "Perdere 100 pesa come vincere 200",
+    "t": "Croce perdi 100 €. Giochi?",
     "p": "Valuto i miei investimenti a mente fredda.",
     "s": "Molti rifiutano «vinci 150 o perdi 100», che in media regala 25 €.",
     "da": [
@@ -712,7 +712,7 @@
     "id": "basi-14-3",
     "c": 5,
     "i": 3,
-    "t": "1.000 € versati che ne costano 670",
+    "t": "Versi 1.000 €: quanto ti costano davvero?",
     "p": "Nel fondo i soldi sono bloccati, quindi non conviene.",
     "s": "Se la tua aliquota è il 33%, 1.000 € versati costano 670 €. Le tasse arrivano dopo, e più basse.",
     "da": [
@@ -745,7 +745,7 @@
     "id": "basi-5-2",
     "c": 6,
     "i": 2,
-    "t": "Il bar pieno con il conto vuoto",
+    "t": "Hai guadagnato 3.000 €. Dove sono?",
     "p": "Se guadagna, ha i soldi.",
     "s": "Vende 10.000 € a chi paga tra due mesi e ne spende 7.000 oggi: utile +3.000, cassa −7.000.",
     "da": [
@@ -758,7 +758,7 @@
     "id": "basi-5-4",
     "c": 6,
     "i": 3,
-    "t": "Un’ottima azienda può essere un pessimo affare",
+    "t": "L’azienda va benissimo: e chi l’ha comprata?",
     "p": "Se l’azienda è ottima, conviene comprarla.",
     "s": "Stessi utili, +10% l’anno per dieci anni, e alla fine tutte e due valgono 15 volte gli utili. Pagata 50 volte perde il 22%, pagata 12 guadagna il 224%.",
     "da": [
@@ -780,7 +780,7 @@
     "id": "basi-6-2",
     "c": 7,
     "i": 2,
-    "t": "La vacanza rincara a prezzo fermo",
+    "t": "L’albergo costa uguale, in dollari",
     "p": "Se il prezzo in dollari è lo stesso, spendo uguale.",
     "s": "1.100 dollari costano 1.000 € con il cambio a 1,10 e 1.100 € con il cambio a 1.",
     "da": [
@@ -803,7 +803,7 @@
     "id": "basi-15-1",
     "c": 8,
     "i": 1,
-    "t": "La disoccupazione scende e nessuno ha trovato lavoro",
+    "t": "Smettono di cercare: che fa la disoccupazione?",
     "p": "Se scende la disoccupazione, più gente lavora.",
     "s": "100 persone, 10 cercano lavoro: 10%. Tre smettono di cercare e il tasso scende al 7,2%.",
     "da": [
@@ -814,7 +814,7 @@
     "id": "basi-15-2",
     "c": 8,
     "i": 2,
-    "t": "Il deficit scende e il debito sale",
+    "t": "Il deficit scende: e il debito?",
     "p": "Meno deficit vuol dire meno debito.",
     "s": "Da 70 a 60 miliardi di deficit: il debito cresce ancora di 60.",
     "da": [
@@ -889,11 +889,11 @@
    },
    "4": {
     "q": "Come racconto mille numeri con tre?",
-    "storia": "Allo stadio corrono in mille, e il tabellone mostra un numero solo. Oggi impari a chiedere gli altri due.",
+    "storia": "Allo stadio corrono in mille, e Rally fa l’arbitro. Sul tabellone scrive un numero solo: la media. Oggi scopre che cosa nasconde quel numero, e quali altri metterci accanto.",
     "sai": [
      "scegliere tra media e mediana",
-     "misurare quanto ci si allontana dal centro",
-     "scoprire un gioco che vince sempre e perde soldi"
+     "misurare di quanto ci si allontana dalla media",
+     "riconoscere un gioco in cui vinci quasi sempre, e perdi soldi"
     ]
    },
    "5": {
@@ -1065,7 +1065,7 @@
     "id": "studio-Nu1-3",
     "c": 3,
     "i": 1,
-    "t": "Media +5%, soldi persi",
+    "t": "La media più alta vince sempre?",
     "p": "Chi ha la media più alta arriva più lontano.",
     "s": "+50% e −40%: media +5%, ma 100 € diventano 90. Due anni a −5% ne lasciano 90,25.",
     "da": [
@@ -1206,7 +1206,7 @@
     "id": "studio-Nu1-8",
     "c": 8,
     "i": 1,
-    "t": "Quattro volte i dati, metà dell’errore",
+    "t": "Quanti scontrini per sbagliare di meno?",
     "p": "Con il doppio dei dati sono preciso il doppio.",
     "s": "Da 25 a 100 scontrini l’errore scende da 2 a 1 €. Per dimezzarlo ancora ne servono 400.",
     "da": [
@@ -1404,7 +1404,7 @@
     "id": "studio27-II-002.2",
     "c": 2,
     "i": 3,
-    "t": "Da sole non contano, insieme sì",
+    "t": "Due variabili che sembrano inutili",
     "p": "Se nessuna variabile è significativa, le butto tutte.",
     "s": "Togliendole insieme l’errore sale da 100 a 120: F = 4,7, troppo per essere un caso.",
     "da": [
@@ -1450,7 +1450,7 @@
     "id": "studio-Nu2-4",
     "c": 4,
     "i": 1,
-    "t": "La miglior previsione può essere il prezzo di oggi",
+    "t": "Sale da cinque giorni: e domani?",
     "p": "Se è salito, continuerà a salire.",
     "s": "Una serie che passeggia a caso resta a 100. Una che torna indietro da 150 va a 140 e poi verso 100.",
     "da": [
@@ -1514,7 +1514,7 @@
     "id": "studio-Nu2-5",
     "c": 5,
     "i": 1,
-    "t": "Ha imparato a memoria",
+    "t": "Indovina sempre, sui clienti che conosce",
     "p": "Se indovina tutti gli esempi, è il migliore.",
     "s": "100% sui dati noti e 54% su quelli nuovi. L’altro fa 84% e 80%: vince lui.",
     "da": [
@@ -1537,7 +1537,7 @@
     "id": "studio-Nu2-6",
     "c": 6,
     "i": 1,
-    "t": "Giusto al 99% e del tutto inutile",
+    "t": "Quanto ci prende chi dice sempre «tutto bene»?",
     "p": "Un modello con il 99% di risposte giuste è ottimo.",
     "s": "Su 1.000 pagamenti con 10 frodi, chi dice sempre «tutto bene» fa 99% e non ne trova nessuna.",
     "da": [
@@ -1574,7 +1574,7 @@
     "id": "studio-Nu2-7",
     "c": 7,
     "i": 1,
-    "t": "Cento strategie inutili, cinque sembrano buone",
+    "t": "Cento strategie a caso: ne passa qualcuna?",
     "p": "Se il test è significativo, funziona.",
     "s": "Con una soglia al 5%, su cento idee senza valore cinque passano. Trovarne almeno una è quasi certo: 99,4%.",
     "da": [

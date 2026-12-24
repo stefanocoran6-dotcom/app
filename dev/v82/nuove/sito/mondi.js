@@ -105,7 +105,7 @@ const M={
       '--cornice':url(48,24,`<path d="M0 4h48M0 13h48" stroke="#e2784a" stroke-width="5"/><path d="M12 0v22M36 0v22" stroke="#191b21" stroke-width="8"/><path d="M12 1v20M36 1v20" stroke="#ffd98a" stroke-width="4"/>`),
       '--pollice':url(40,40,`<g stroke="#191b21" stroke-width="2.600"><path d="M4 24h32l-6 11H10z" fill="#ff8357"/><path d="M20 24V4l12 15H20" fill="#fff"/></g>`)}},
   casa:{edificio:'casa',nome:'La casa',dentro:'In mezzo agli scatoloni',costume:'imbianchino',passa:'porta',in:'tua',art:'La casa',
-    css:{'--tinta':'#ffc8cf','--foglio':'#fff8f7','--tavolo':'#3f7fdc','--scritta-tavolo':'#fff','--cta':'#ffb4c0','--ora':'#ffab8a','--bordo-fig':'#f5e0e0',
+    css:{'--tinta':'#ffc8cf','--foglio':'#fff8f7','--tavolo':'#3672cf','--scritta-tavolo':'#fff','--cta':'#ffb4c0','--ora':'#ffab8a','--bordo-fig':'#f5e0e0',
       '--trama':url(100,100,`<g stroke="#6b9fe9"><path d="M0 .7H100M.7 0V100" stroke-width="1.8"/><path d="M0 20H100M0 40H100M0 60H100M0 80H100M20 0V100M40 0V100M60 0V100M80 0V100" stroke-width=".7"/></g>`),
       '--cornice':url(40,24,`<g stroke="#191b21" stroke-width="2.200" fill="#ff8357"><path d="M-20 10h40v4a20 9 0 0 1-40 0zM20 10h40v4a20 9 0 0 1-40 0z" /><path d="M0 0h40v5a20 9 0 0 1-40 0z" fill="#ff9d74"/></g>`),
       '--pollice':url(40,40,`<g stroke="#191b21"><path d="M22 20h15v8M31 20v6" stroke-width="7"/><path d="M22 20h15v8M31 20v6" stroke="#ffda48" stroke-width="2.800"/><circle cx="13" cy="20" r="10" fill="#ffda48" stroke-width="2.600"/><circle cx="13" cy="20" r="3.500" fill="#fff" stroke-width="2.200"/></g>`)}},

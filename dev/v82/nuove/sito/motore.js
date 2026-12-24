@@ -283,11 +283,12 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
     const segna=t=>meta&&meta.lastChild.replaceChildren(t);return{nodi:[banco,c],preso,segna}};
   /* le cose da fare con le mani: ognuna chiama fatto(errori) quando l'obiettivo è raggiunto */
   const MANI={
+    // un dito veloce salta dei valori: qui si passa comunque da tutti, e se lungo la strada c'è quello giusto ci si ferma lì
     leva(p,fatto){const L=p.leva;if(L.m)return vecchiaLeva(p,fatto);
       const CO=L.comandi??[L],id=k=>k.id??'x',S={},fig=h('div',{}),val=h('dl',{class:'valori'}),scrivi=[],imposta=(k,v)=>{S[id(k)]=v;scrivi.forEach(f=>f())};
       const pezzi=CO.map(k=>{S[id(k)]=k.da;
         if(k.opz){const g=h('div',{class:'segmenti',role:'group','aria-label':k.nome},k.opz.map(([t,v])=>h('button',{type:'button',onclick:()=>{imposta(k,v);muovi(true)}},t)));scrivi.push(()=>k.opz.forEach((o,j)=>g.children[j].setAttribute('aria-pressed',String(o[1]===S[id(k)]))));return h('div',{class:'leva seg'},h('p',{},h('span',{},k.nome)),g)}
-        const out=h('output',{}),r=h('input',{type:'range',min:k.min,max:k.max,step:k.step??1,'aria-label':k.nome,oninput:()=>{imposta(k,+r.value);muovi(true)}});r.value=k.da;
+        const out=h('output',{}),r=h('input',{type:'range',min:k.min,max:k.max,step:k.step??1,'aria-label':k.nome,oninput:()=>{const v=+r.value,p0=k.step??1,da=S[id(k)],verso=Math.sign(v-da);if(!preso&&verso)for(let n=1,q;(q=+(da+verso*p0*n).toFixed(6),(v-q)*verso>1e-9);n++){S[id(k)]=q;if(calcola(L.ok,contesto(L.calc,S))){r.value=q;imposta(k,q);return muovi(true)}}imposta(k,v);muovi(true)}});r.value=k.da;
         scrivi.push(()=>{r.value=S[id(k)];r.style.setProperty('--q',(S[id(k)]-k.min)/(k.max-k.min)*100+'%');out.textContent=fmt(S[id(k)],k.u);r.setAttribute('aria-valuetext',out.textContent)});return h('div',{class:'leva'},h('p',{},h('span',{},k.nome),out),corsa(r))}),pl=plancia(h('div',{class:'banco'},fig,val),pezzi,p.ob);let preso=false;
       const muovi=vero=>{const c=contesto(L.calc,S);fig.replaceChildren(figura(L.fig,c));val.replaceChildren(...(L.val??[]).map(([a,e,f])=>h('div',{},h('dt',{},a),h('dd',{},fmt(calcola(e,c),f)))));if(vero&&!preso&&calcola(L.ok,c)){preso=true;pl.preso(fatto)}};
       if(st.tutto&&L.a!=null)for(const k of CO)S[id(k)]=typeof L.a==='object'?L.a[id(k)]:L.a;
@@ -372,7 +373,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const gioca=(p,fatto)=>{const r=MANI[p.scene?'secchi':Object.keys(MANI).find(k=>p[k])](p,fatto);return Array.isArray(r)?{nodi:r}:r};
   const vecchiaLeva=(p,fatto)=>{const V=p.leva.valori,fig=h('div',{class:'fig'}),dis=h('div',{}),out=h('output',{}),val=h('dl',{class:'valori'}),piedi=h('div',{class:'leg'});fig.append(dis,piedi);
     const r=h('input',{type:'range',min:V?0:p.leva.min,max:V?V.length-1:p.leva.max,step:V?1:p.leva.step,'aria-label':p.leva.nome,oninput:()=>muovi(true)});r.value=V?V.indexOf(p.leva.da):p.leva.da;let preso=false;const pl=plancia(h('div',{class:'banco'},fig,val),h('div',{class:'leva'},h('p',{},h('span',{},p.leva.nome),out),corsa(r)),p.ob);
-    const muovi=vero=>{const ix=+r.value,x=V?V[ix]:ix,Z=LEVE[p.leva.m](x,ix,V);dis.innerHTML=Z.f;out.textContent=Z.o;r.style.setProperty('--q',(r.value-r.min)/(r.max-r.min)*100+'%');r.setAttribute('aria-valuetext',Z.o);val.replaceChildren(...Z.v.map(([a,b])=>h('div',{},h('dt',{},a),h('dd',{},b))));
+    let prima=+r.value;const muovi=vero=>{let ix=+r.value;if(vero&&!preso){const p0=+r.step||1,verso=Math.sign(ix-prima);for(let n=1,q;verso&&(q=+(prima+verso*p0*n).toFixed(6),(ix-q)*verso>1e-9);n++)if(LEVE[p.leva.m](V?V[q]:q,q,V).ok){ix=q;r.value=q;break}}prima=ix;const x=V?V[ix]:ix,Z=LEVE[p.leva.m](x,ix,V);dis.innerHTML=Z.f;out.textContent=Z.o;r.style.setProperty('--q',(r.value-r.min)/(r.max-r.min)*100+'%');r.setAttribute('aria-valuetext',Z.o);val.replaceChildren(...Z.v.map(([a,b])=>h('div',{},h('dt',{},a),h('dd',{},b))));
       if(Z.leg)piedi.replaceChildren(...Z.leg.map(([c,t])=>h('span',{},h('b',{style:'background:'+c}),t)));else if(Z.nota)piedi.textContent=Z.nota;piedi.hidden=!Z.leg&&!Z.nota;if(vero&&Z.ok&&!preso){preso=true;pl.preso(fatto)}return Z.ok};
     if(st.tutto){const[a,z]=[+r.min,+r.max],s=+r.step,giu=/^(bici|pacco)$/.test(p.leva.m);for(let v=giu?z:a;giu?v>=a:v<=z;v+=giu?-s:s){r.value=v;if(muovi(false))break}}else muovi(false);
     return pl.nodi};
