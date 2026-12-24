@@ -34,3 +34,8 @@
 @keyframes l-galleggia{from{translate:0 calc(var(--quanto,3)*-1%)}to{translate:0 calc(var(--quanto,3)*1%)}}
 @keyframes l-pulsa{from{opacity:.55}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.aria{display:none}.diorama img,.diorama i{animation:none!important}}
+
+/* il colore che sale su un palazzo: gocce di vernice lucide saltano dal bordo mentre passa */
+.gocce{position:absolute;inset:0;pointer-events:none;z-index:2}
+.gocce i{position:absolute;left:var(--x);top:var(--y);width:var(--g);height:var(--g);margin:calc(var(--g)/-2);border-radius:50%;border:1.800px solid #191b21;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#fff0 42%) var(--k);opacity:0;animation:goccia .8s var(--t) cubic-bezier(.3,0,.7,1) forwards}
+@keyframes goccia{0%{opacity:1;transform:scale(.3)}45%{opacity:1;transform:translate(calc(var(--v)*.6),var(--s)) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(var(--v),16px) scale(.6)}}

@@ -12,13 +12,13 @@ def mulino():
     with gruppo(rot=(0,0,GIRO)):
         prato(2.40,1.90); z=.11
         # la torre bianca che si stringe, il ballatoio, la calotta
-        cilindro(.70,.18,(0,.10,z),('#ff9468','opaco'),smusso=.03); cilindro(.64,1.62,(0,.10,z+.14),('#fffaf0','opaco'),r2=.44,smusso=.02); cilindro(.52,.10,(0,.10,z+1.74),('#d98a3a','legno'),smusso=.02); spicchi([(.50,0),(.48,.14),(.34,.38),(.14,.52),(0,.54)],10,('#ff7440','#ff9468'),(0,.10,z+1.83),gonfia=.02,dolce=4,da=-108)
+        cilindro(.70,.18,(0,.10,z),('#ff9468','opaco'),smusso=.03); cilindro(.64,1.92,(0,.10,z+.14),('#fffaf0','opaco'),r2=.44,smusso=.02); cilindro(.52,.10,(0,.10,z+2.04),('#d98a3a','legno'),smusso=.02); spicchi([(.50,0),(.48,.14),(.34,.38),(.14,.52),(0,.54)],10,('#ff7440','#ff9468'),(0,.10,z+2.13),gonfia=.02,dolce=4,da=-108)
         cilindro(.80,.07,(0,.10,z+.66),('#d98a3a','legno'),smusso=.02); [cilindro(.020,.20,(.76*math.cos(a),.10+.76*math.sin(a),z+.72),('#8a4a24','legno'),smusso=0,linea=.6) for a in[i/16*math.tau for i in range(16)]]; tubo([(.76*math.cos(i/32*math.tau),.10+.76*math.sin(i/32*math.tau),z+.93) for i in range(32)],.022,('#8a4a24','legno'),chiuso=True,linea=.6)
-        porta(0,z+.02,.32,.50,-.60,'#33b98a',gradino=True); insegna(0,z+1.30,.30,-.42)
-        # le pale: il perno sporge, quattro telai con la tela
-        with gruppo((0,-.40,z+1.98)):
+        porta(0,z+.02,.32,.50,-.60,'#33b98a',gradino=True); insegna(0,z+1.31,.30,-.42)
+        # le pale: il perno sporge, quattro telai con la tela. A croce di sant'Andrea, così l'insegna resta scoperta
+        with gruppo((0,-.40,z+2.28)):
             cilindro(.07,.34,(0,.14,0),('#8a4a24','legno'),rot=(90,0,0),smusso=.01,linea=.8); sfera(.12,(0,-.24,0),ORO)
-            for a in(22,112,202,292):
+            for a in(46,136,226,316):
                 with gruppo((0,-.20,0),(0,a,0)):
                     tubo([(0,0,.06),(0,0,1.16)],.036,('#8a4a24','legno'),dolce=0); scatola((.30,.035,.78),(.16,.01,.34),('#fff3dc','stoffa'),.015,linea=.9); [scatola((.31,.045,.035),(.16,.0,.34+j*.18),('#ff7440','lucido'),.005,linea=0) for j in range(5)]
         for x,y,k in((-.94,-.58,'rosso'),(-.78,-.74,'giallo'),(.86,-.66,'rosa'),(1.02,-.48,'rosso'),(.68,-.80,'giallo')): tubo([(x,y,.10),(x+.01,y,.30)],.020,('foglia','opaco'),linea=.5); tornio([(0,0),(.05,.02),(.065,.08),(.05,.15),(0,.12)],(x+.01,y,.27),(k,'lucido'),dolce=2,linea=.8)
@@ -47,7 +47,7 @@ def casaalbero():
     with gruppo(rot=(0,0,GIRO)):
         prato(2.10,1.70)
         # il tronco che si allarga in basso, i rami, la chioma dietro
-        tubo([(-.04,.16,.02),(.02,.14,.50),(-.02,.16,1.0),(.02,.20,1.70)],.27,('#a8622a','legno'),raggi=[1.35,1.0,.92,.70]); [tubo([(0,.16,.30),(q*.32,.04,.12),(q*.56,-.02,.09)],.12,('#a8622a','legno'),raggi=[1,.75,.3]) for q in(-1,1)]; tubo([(.0,.16,1.05),(.44,.12,1.30),(.66,.14,1.56)],.13,('#a8622a','legno'),raggi=[1,.8,.6])
+        tubo([(-.02,.15,.07),(.02,.14,.50),(-.02,.16,1.0),(.02,.20,1.70)],.27,('#a8622a','legno'),raggi=[1.35,1.0,.92,.70]); [tubo([(0,.16,.30),(q*.32,.04,.12),(q*.56,-.02,.09)],.12,('#a8622a','legno'),raggi=[1,.75,.3]) for q in(-1,1)]; tubo([(.0,.16,1.05),(.44,.12,1.30),(.66,.14,1.56)],.13,('#a8622a','legno'),raggi=[1,.8,.6])
         for x,y,h,r,k in((-.62,.36,1.92,.58,'#3fa653'),(.66,.38,1.86,.60,'#3fa653'),(0,.48,2.36,.76,'#4fb85c'),(-.40,.20,2.52,.40,'#74d46c'),(.46,.16,2.46,.40,'#74d46c'),(.02,.10,2.92,.34,'#74d46c')): sfera(r,(x,y,h),(k,'opaco'))
         [sfera(.085,(x,y,h),('#f9504f','lucido'),linea=.8) for x,y,h in((-.94,-.10,1.86),(.98,-.08,1.82),(.62,-.20,2.62),(-.66,-.16,2.56))]
         # la casetta
@@ -83,7 +83,7 @@ def miniera():
 
 def rifugio():
     with gruppo(rot=(0,0,GIRO)):
-        scatola((2.70,1.96,.15),(0,0,0),('#f4faff','opaco'),.30); [sfera(1,(x,y,.10),('#ffffff','opaco'),scala=(a,b,c),linea=.6) for x,y,a,b,c in((-1.0,.3,.46,.4,.2),(1.02,-.10,.36,.34,.14))]; z=.13
+        scatola((2.70,1.96,.15),(0,0,0),('#f4faff','opaco'),.30); [sfera(1,(x,y,c+.02),('#ffffff','opaco'),scala=(a,b,c),linea=.6) for x,y,a,b,c in((-1.0,.3,.46,.4,.2),(1.02,-.10,.36,.34,.14))]; z=.13
         # tronchi sovrapposti con le teste che sporgono
         for j in range(6):
             tubo([(-.90,-.46,z+.10+j*.165),(.90,-.46,z+.10+j*.165)],.092,('#c9803a' if j%2 else '#d9924a','legno'),dolce=0,linea=.7); tubo([(.78,-.58,z+.10+j*.165),(.78,.62,z+.10+j*.165)],.092,('#d9924a' if j%2 else '#c9803a','legno'),dolce=0,linea=.7); cilindro(.062,.02,(.90,-.46,z+.10+j*.165),('#ffdf9f','opaco'),rot=(0,90,0),smusso=0,linea=0)
@@ -137,7 +137,7 @@ def pagoda():
 
 def piramide():
     with gruppo(rot=(0,0,GIRO)):
-        scatola((2.96,2.30,.12),(0,0,0),('#ffd98a','opaco'),.30); [sfera(1,(x,y,.09),('#ffe2a0','opaco'),scala=(a,b,.12),linea=.5) for x,y,a,b in((-1.1,-.62,.36,.3),(1.12,.5,.34,.3))]
+        scatola((2.96,2.30,.12),(0,0,0),('#ffd98a','opaco'),.30); [sfera(1,(x,y,.13),('#ffe2a0','opaco'),scala=(a,b,.12),linea=.5) for x,y,a,b in((-1.1,-.62,.36,.3),(1.12,.5,.34,.3))]
         # gradoni di blocchi, uno sull'altro
         n=8; W=2.30; H=.262
         for j in range(n):

@@ -1,7 +1,7 @@
 // La strada: la schermata iniziale. Ogni capitolo è un posto, con lo stesso fondale, lo stesso edificio e lo stesso Rally che si ritrovano nella lezione.
 // Si scorre col dito da un posto all'altro: il paesaggio sfuma, gli edifici scorrono, Rally cammina e si cambia il costume.
 // La città è un disegno da colorare: ogni lezione finita dà colore al suo edificio. Quando le lezioni sono tutte fatte, la prova del capitolo lo inaugura.
-import {mondo,edificio,dipinto,livello,rally,aria} from './mondi.js';
+import {mondo,edificio,dipinto,colora,rally,aria} from './mondi.js';
 import {oggetto} from './oggetti.js';
 import {QUARTIERI} from './mappa.js';
 export const h=(tag,attr={},...figli)=>{const e=document.createElement(tag);
@@ -136,11 +136,11 @@ export function strada(ospite,{leggi,azioni}){
 
   /* ---- si torna da una lezione: il colore sale davanti a te ---- */
   function cresci(n,da){
-    const e=posti[n],a=colore(cap[n]),fine=a>=1,id=W(n).edificio;if(calma()){e.innerHTML=casa(n);return}
-    omino.innerHTML=rally('festeggia',null,120);e.innerHTML=casa(n,Math.min(da,.999));e.classList.add('cresce');const T=1100,L0=livello(id,da),L1=livello(id,a),pen=e.querySelector('.pennello');
+    const e=posti[n],a=colore(cap[n]),fine=a>=1,w=W(n);if(calma()){e.innerHTML=casa(n);return}
+    omino.innerHTML=rally('festeggia',null,120);e.innerHTML=casa(n,Math.min(da,.999));e.classList.add('cresce');
     const festa=raw([...Array(16)].map((_,i)=>`<i style="--x:${(i*53)%100}%;--t:${(i*37)%9/12+.5}s;--k:${['#ffda48','#85eabe','#8fc5ff','#ffb4c8','#fff'][i%5]}"></i>`).join(''),'festa');
-    timer.push(setTimeout(()=>{if(!vivo)return;via.append(festa);const t0=performance.now(),su=t=>{if(!vivo)return;const x=Math.min(1,(t-t0)/T),m=1-(1-x)**3;pen.setAttribute('transform',`translate(${(-32*m).toFixed(1)} ${(L0+(L1-L0)*m).toFixed(1)})`);if(x<1)return requestAnimationFrame(su);
-        e.classList.remove('cresce');e.innerHTML=casa(n);if(fine)e.querySelector('svg').classList.add('salta')};requestAnimationFrame(su)},420),
+    timer.push(setTimeout(()=>{if(!vivo)return;via.append(festa);
+        colora(e,w.edificio,da,a,{attesa:0,tinte:[w.css['--cta']],fine:()=>{if(!vivo)return;const nuova=raw(casa(n)).firstElementChild;e.classList.remove('cresce');e.querySelector('svg').replaceWith(nuova);nuova.classList.add(fine?'salta':'gonfia')}})},420),
       setTimeout(()=>{festa.remove();if(vivo&&omino.dataset.n==n)omino.innerHTML=rally(fine?'giusto':'calmo',W(n).costume,120)},3200))}
   const senza=({qui,...x})=>JSON.stringify(x);
   function aggiorna(){

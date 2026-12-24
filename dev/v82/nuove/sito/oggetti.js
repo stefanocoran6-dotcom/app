@@ -224,7 +224,8 @@ export const OGG={
 };
 // l'oggetto modellato in 3D, se c'è: una foto con il fondo trasparente. --r è altezza/larghezza, --b dove tocca terra (il resto è ombra)
 export const reso=id=>RESI[id]&&{src:`${QUI}resi/${id}.webp`,w:RESI[id][0],h:RESI[id][1],b:RESI[id][2]};
-export const oggetto=(id,alto=92)=>{const f=reso(id);if(f)return`<img class="reso" src="${f.src}" width="${Math.round(alto*f.w/f.h)}" height="${alto}" style="--r:${(f.h/f.w).toFixed(4)};--b:${f.b}" alt="" decoding="async" draggable="false">`;
+// in piccolo basta la foto piccola
+export const oggetto=(id,alto=92)=>{const f=reso(id);if(f)return`<img class="reso" src="${alto<=56?f.src.replace('/resi/','/resi/p/'):f.src}" width="${Math.round(alto*f.w/f.h)}" height="${alto}" style="--r:${(f.h/f.w).toFixed(4)};--b:${f.b}" alt="" decoding="async" draggable="false">`;
   const[v,d]=OGG[id]??OGG.zero,[x,y]=v.split(' ').map(Number);return`<svg viewBox="-2 -2 ${x+4} ${y+4}" width="${Math.round(alto*(x+4)/(y+4))}" height="${alto}" fill="none" stroke="${B}" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`};
 // sul palco della lezione l'oggetto arriva con un salto e poi gli passa sopra un lampo di luce
 export const brillante=(id,alto,q=0)=>{const f=reso(id);return f?`<span class="reso vivo" style="--r:${(f.h/f.w).toFixed(4)};--b:${f.b};--q:${q};aspect-ratio:${f.w}/${f.h}">${oggetto(id,alto)}<i style="-webkit-mask-image:url(${f.src});mask-image:url(${f.src})"></i></span>`:oggetto(id,alto)};

@@ -2,7 +2,7 @@
 // Una lezione sono passi in fila, più una domanda più corta (piana), una più difficile (tosta) e la parte a fondo.
 import {FIG as VECCHIE,LEVE,LEG,num} from './disegni.js';
 import {calcola,contesto,fmt,riempi} from './conti.js';
-import {rally,dipinto,livello as tinta,aria} from './mondi.js';
+import {rally,dipinto,colora,aria} from './mondi.js';
 import {oggetto,brillante} from './oggetti.js';
 import {K,NERO,sfuma,url,fondo,blocco,palla,tubo,piano,nodo,freccia,SAGOME} from './materia.js';
 import {patto} from './patto.js';
@@ -485,8 +485,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const attico=()=>{if(!registrata&&info.da!=='fondo')registra(false);coda=[...l.fondo];if(l.tosta&&!st.tosta)return FA.tosta(l.tosta,null,'attico');oltre()};
   // la scena di fuori: il posto del capitolo com'è nella strada, con l'edificio colorato fin dove sei arrivato
   const fuori=(classe,quota,posa,costume,sopra,raggi)=>h('div',{class:'apre fuori-e '+classe},cielo(),raggi&&raw('<i></i>','raggi'),sopra,h('div',{class:'posto-e'},raw(dipinto(W.edificio,quota,{alto:200,titolo:W.nome}),'casa-e'),raw(rally(posa,costume,120),'chi')));
-  const pennella=(e,da,a)=>{const pen=e.querySelector('.pennello');if(!pen||calma)return;const A=tinta(W.edificio,da),Z=tinta(W.edificio,a);let t0;
-    const su=t=>{if(!pen.isConnected)return;t0??=t;const x=Math.max(0,Math.min(1,(t-t0-450)/1200)),m=1-(1-x)**3;pen.setAttribute('transform',`translate(${(-32*m).toFixed(1)} ${(A+(Z-A)*m).toFixed(1)})`);if(x<1)requestAnimationFrame(su)};requestAnimationFrame(su)};
+  const pennella=(e,da,a)=>{const c=e.querySelector('.casa-e');if(c&&!calma)colora(c,W.edificio,da,a,{fine:()=>c.classList.add('piena')})};
   const festa=()=>raw(Array.from({length:16},(_,i)=>`<i style="--x:${(i*53)%100}%;--t:${((i*37)%9/4).toFixed(2)}s;--k:${['#ffda48','#85eabe','#8fc5ff','#ffb4c8','#fff'][i%5]}"></i>`).join(''),'coriandoli');
   function fine(fondo){if(info.apertura)return info.apertura.avanti(st.scommessa);if(info.prova)return chiudiProva();for(const p of l.passi)accendi(p);const{fatte=0,tot=info.tot||1,nuova}=registra(fondo),pieno=fatte>=tot,q=n=>Math.max(.001,n/tot*.92),vai=()=>dopo?.vai?dopo.vai():dopo?location.hash=dopo.href:esci();
     const scena=fuori('traguardo',q(nuova?fatte-1:fatte),pieno?'festeggia':'giusto',pieno?null:W.costume,nuova&&festa(),nuova);

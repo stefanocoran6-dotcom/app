@@ -33,6 +33,18 @@ export function integra100(s){
  uno('  const top = stack.length - 1;\n  const tabScreen',"  const top = stack.length - 1;\n  useEffect(()=>{if(LANG==='it')tingi100()});\n  const tabScreen");
  uno('    <${TermHost}/>\n    ${dopo && html`','    ${LANG===\'it\'&&html`<i class="orlo100" aria-hidden="true"></i>`}\n    <${TermHost}/>\n    ${dopo && html`');
  uno('    <${GameTop82} nav=${nav} g=${g} gOk=${gOk} gFatta=${gFatta} gioca=${gioca} a=${a} fila=${fila}/>','    ${GameTop82({nav,g,gOk,gFatta,gioca,a,fila})}');
+ // gli oggetti in 3D delle lezioni anche nelle altre schermate: righe, schede, notizie, figurine
+ uno('function Row82({icon,color=',"function Row82(p){return LANG==='it'?html`<${Riga100} ...${p}/>`:html`<${Riga82} ...${p}/>`}\nfunction Riga82({icon,color=");
+ const tegola=n=>"  ${LANG==='it'&&html`<${Tegola100} n=${"+n+"}/>`}";
+ uno("  <span><small>${m?'Lezione e simulatore':",tegola("rami?'bivio':nuovo?'casetta':banca?'montagneRusse':'bilancia'")+"<span><small>${m?'Lezione e simulatore':");
+ uno("   <span><small>${m?'Approfondisci · due prove':",tegola("'cedole'")+"<span><small>${m?'Approfondisci · due prove':");
+ uno("  <span><small>${due?due+' da ripassare':all.length",tegola("'lente'")+"<span><small>${due?due+' da ripassare':all.length");
+ uno('<img class="cup82" alt="" src="./coppa.svg"/>','${LANG===\'it\'?html`<${Ogg100} n="coppa" alto=${164} cls="premio100"/>`:html`<img class="cup82" alt="" src="./coppa.svg"/>`}');
+ uno('  <section class="banner82 daily82">\n','  <section class="banner82 daily82"><${Ogg100} n=${done?\'gara\':n?\'sveglia\':\'bersaglio\'} alto=${164} cls="premio100"/>\n');
+ uno("<strong>${lead.numero||lead.cat}</strong></div>","<strong>${lead.numero||lead.cat}</strong></div>${it82&&html`<${Ogg100} n=${oggNews100(lead)} alto=${112} cls=\"notizia100\"/>`}");
+ uno("${rows.map((a,i)=>html`<${Row82} key=${a.id} title=${a.titolo} icon=","${rows.map((a,i)=>html`<${Row82} key=${a.id} title=${a.titolo} ogg=${it82?oggNews100(a):null} icon=");
+ uno('height: big ? 64 : 52,',"height: LANG==='it'?(big?80:58):big ? 64 : 52,");
+ uno('}}>${miss ? \'?\' : (emoji || stickerSym(l))}${gold','}}>${LANG===\'it\'?html`<${Ogg100} di=${diLezione100(l)} alto=${big?64:44} cls=${miss?\'sagoma100\':\'\'}/>`:miss ? \'?\' : (emoji || stickerSym(l))}${gold');
  const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')+readFileSync(qui('cornici.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
  // lo stile delle schermate che non sono disegnate dal motore
  uno('`;\nfunction ordInjectCss()',readFileSync(qui('casa.css'),'utf8')+'\n`;\nfunction ordInjectCss()');

@@ -32,7 +32,7 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .cielo .fondale{position:absolute;inset:0;width:100%;height:100%}
 .fila{position:absolute;inset:0;will-change:transform}
 .posto{position:absolute;bottom:calc(var(--pav) - 9px);transform:translate3d(-50%,0,0);transform-origin:50% 100%}
-.posto svg:first-child{display:block;height:var(--alto,130px);width:auto;transform-origin:50% 100%}
+.posto>svg{display:block;height:var(--alto,130px);width:auto;transform-origin:50% 100%}
 .omino{position:absolute;bottom:calc(var(--pav) - 15px);left:calc(var(--centro) + min(21vw,150px));transform-origin:50% 100%}
 .omino .rally{height:var(--alto,96px)!important;width:auto!important;aspect-ratio:228/236}
 .rally{position:relative;display:block}
@@ -58,8 +58,9 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .festa{position:absolute;inset:0;overflow:hidden}
 .festa i{position:absolute;left:var(--x);top:-14px;width:10px;height:14px;border-radius:3px;border:1.800px solid var(--nero);background:var(--k);animation:cade 1.700s var(--t) cubic-bezier(.3,.2,.7,1) both}
 @keyframes cade{to{transform:translateY(calc(var(--h) + 20px)) rotate(420deg)}}
-.posto.cresce svg:first-child{animation:gonfia .9s .42s ease-in-out}
+.posto.cresce>svg{animation:gonfia .9s .42s ease-in-out}
 @keyframes gonfia{40%{transform:scale(1.050,1.030)}}
+.posto>svg.gonfia{animation:gonfia .5s ease-in-out}
 
 /* i capitoli, uno accanto all'altro */
 .giro{position:absolute;inset:0;z-index:2;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -125,7 +126,7 @@ button.riga:active{background:#ffffff70!important}
 .mazzo{display:flex;padding-left:4px}
 .mazzo i{position:relative;width:50px;height:64px;margin-left:-13px;border:2.200px solid var(--nero);outline:2.200px solid #fff;border-radius:10px;overflow:hidden;display:grid;place-items:end center}
 .mazzo i:first-child{margin-left:0;rotate:-6deg}.mazzo i:last-child{rotate:6deg}.mazzo i:nth-child(2){z-index:1}
-.mazzo i svg{display:block;height:46px;width:auto;margin-bottom:3px}
+.mazzo i>svg{display:block;height:46px;width:auto;margin-bottom:3px}
 
 /* i manifesti: tutti i capitoli della strada, e i corsi nella mappa */
 .manifesti{position:absolute;inset:0;z-index:8;overflow-y:auto;background:#fff;color:#121b2f;padding:var(--su) max(16px,calc(var(--mezzo,50vw) - 330px)) var(--sotto);animation:sale-m .3s cubic-bezier(.2,.9,.3,1)}
@@ -141,7 +142,7 @@ button.riga:active{background:#ffffff70!important}
 .poster{position:relative;display:block;aspect-ratio:1/1.080;border:2.500px solid var(--nero);border-radius:20px;overflow:hidden;isolation:isolate}
 .poster .fondale{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .poster .p-casa{position:absolute;left:41%;bottom:9.500%;transform:translateX(-50%)}
-.poster .p-casa svg{display:block;height:min(108px,29vw);width:auto}
+.poster .p-casa>svg{display:block;height:min(108px,29vw);width:auto}
 .poster .rally{position:absolute!important;right:7%;bottom:8%}
 .manifesto.qui .poster{box-shadow:0 0 0 4px #ffda48}
 .manifesto:active .poster{transform:scale(.97)}
@@ -185,7 +186,7 @@ button.riga:active{background:#ffffff70!important}
 .scena .fondale{position:absolute;inset:auto 0 0;width:100%;height:auto;aspect-ratio:393/380;z-index:-1}
 .case{position:absolute;inset:auto 0 9px;display:flex;align-items:flex-end;justify-content:space-evenly;padding:0 8px}
 .case i{display:block;flex:0 1 auto;margin-inline:-5px}
-.case i svg{display:block;max-width:100%;overflow:visible}
+.case i>svg{display:block;max-width:100%;overflow:visible}
 .case .rally{flex:none;margin:0 -9px -2px -14px;z-index:1}
 .nome{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:2.500px solid var(--nero)}
 .nome small{display:block;font-size:14.500px;line-height:1.2;font-weight:640;color:#4b5670}

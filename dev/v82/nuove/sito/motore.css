@@ -538,12 +538,15 @@
 /* finita: il posto del capitolo, con un altro po' di colore, e che cosa sai adesso */
 .lz .apre.fuori-e{padding-bottom:0;height:min(300px,42vh);display:flex;flex-direction:column}
 .fuori-e .posto-e{position:absolute;left:0;right:0;bottom:calc(max(var(--mezzo,50vw)*2,min(300px,42vh)*393/380)*.107 - 6px);display:flex;justify-content:center;align-items:flex-end;gap:4px;max-width:none}
-.casa-e svg{display:block;height:calc(min(300px,42vh) - var(--su) - 96px);width:auto;overflow:visible}
+.casa-e{position:relative}
+.casa-e.piena>svg{animation:gonfia-e .5s ease-in-out;transform-origin:50% 100%}
+@keyframes gonfia-e{40%{transform:scale(1.050,1.030)}}
+.casa-e>svg{display:block;height:calc(min(300px,42vh) - var(--su) - 96px);width:auto;overflow:visible}
 .fuori-e .chi .rally{height:calc((min(300px,42vh) - var(--su) - 96px)*.66)!important;width:auto!important;aspect-ratio:228/236}
 .lz .apre.soglia{height:min(370px,50vh)}
 .soglia>div:nth-child(2){position:relative;inset:auto;z-index:0;max-width:560px;width:100%;margin-inline:auto}
 .soglia h1{margin-bottom:0}
-.soglia .casa-e svg{height:calc(min(370px,50vh) - var(--su) - 190px);min-height:110px}
+.soglia .casa-e>svg{height:calc(min(370px,50vh) - var(--su) - 190px);min-height:110px}
 .fine .pagina,.entrata .pagina{background:var(--foglio);border-radius:28px 28px 0 0;margin-top:-26px;position:relative;max-width:none;padding-inline:max(20px,calc(var(--mezzo,50vw) - 280px))}
 .fine .pagina{padding-top:20px;text-align:center;justify-items:stretch}
 .conta-l{font-weight:700;color:var(--scritta-piano);margin-top:-8px!important}

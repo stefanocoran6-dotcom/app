@@ -39,7 +39,7 @@ def giostra():
         z=1.52; cilindro(1.20,.20,(0,0,z),('#ffffff','lucido'),smusso=.03)
         for i in range(24): a=i/24*math.tau; sfera(1,(1.19*math.cos(a),1.19*math.sin(a),z+.01),('#ff7bb0' if i%2 else '#ffcf3a','stoffa'),scala=(.13,.13,.12),linea=.7)
         spicchi([(1.22,0),(1.18,.05),(.70,.38),(.28,.66),(.09,.82),(0,.83)],16,('#ff7bb0','#fff3dc'),(0,0,z+.18),gonfia=.02,dolce=2,da=-101)
-        insegna(0,z+.36,.33,-1.02); sfera(.12,(0,0,z+1.06),ORO); cilindro(.026,.34,(0,0,z+1.14),('#ffffff','lucido'),smusso=.01,linea=.7); foglio(.36,.21,(.20,0,z+1.27),('#33c48f','stoffa'),spessore=.03,r=.02,curva=.05,linea=.8)
+        insegna(0,z+.47,.33,-1.25); sfera(.12,(0,0,z+1.06),ORO); cilindro(.026,.34,(0,0,z+1.14),('#ffffff','lucido'),smusso=.01,linea=.7); foglio(.36,.21,(.20,0,z+1.27),('#33c48f','stoffa'),spessore=.03,r=.02,curva=.05,linea=.8)
     return dict(alza=11)
 
 def ruota():
@@ -114,7 +114,7 @@ def planetario():
         # l'anello inclinato, d'oro
         with gruppo((0,.06,z),(14,-17,0)):
             for r,k,t in((1.30,'#ffcf3a',.060),(1.43,'#ff9a5e',.050)): tubo([(r*math.cos(i/56*math.tau),r*math.sin(i/56*math.tau),0) for i in range(56)],t,(k,'lucido'),chiuso=True,dolce=2)
-        insegna(0,z+.02,.38,-.93)
+        insegna(0,z+.26,.36,-.90)
         for x,h,q in((-1.02,2.36,.15),(.98,2.52,.12),(1.18,.92,.10),(-1.20,.86,.09)): stella(x,-.10,h,q)
         for q in(-1,1): lampioncino(q*.98,-.62,h=.44)
     return dict(alza=10)
@@ -148,7 +148,7 @@ def osservatorio():
             for q in(-1,1): tubo([(q*.20,-.965*math.cos(math.radians(a)),.955*math.sin(math.radians(a))) for a in range(2,96,10)],.040,('#ffffff','lucido'),linea=.8)
             with gruppo((0,-.42,.44),(48,0,0)): cilindro(.17,.86,(0,0,0),('#ffffff','lucido'),smusso=.03); cilindro(.21,.14,(0,0,.78),('#ff7440','lucido'),smusso=.03); cilindro(.185,.10,(0,0,.20),ORO,smusso=.02,linea=.8); cilindro(.16,.03,(0,0,.91),VETRO,smusso=.01,linea=.4)
         porta(.36,.13,.36,.60,-.86,'#22345c',arco=True); 
-        with gruppo((0,.04,0),(0,0,-26)): insegna(0,.68,.32,-.90)
+        insegna(-.56,.70,.31,-.88)
         for a in(18,50): 
             with gruppo((0,.04,0),(0,0,a+22)): finestra(0,.52,.20,.32,-.90,arco=True,croce=False,davanzale=False)
         for x,h,q in((-1.02,2.20,.14),(-.72,2.56,.09),(1.12,2.44,.12)): stella(x,-.1,h,q,'#ffe27a')

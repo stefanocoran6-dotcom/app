@@ -47,6 +47,9 @@ export const posto=(k,c)=>{const id=k+(c||'');if(!posti.has(id)){const W=c?mondo
   posti.set(id,{id,nome:W.nome,notte:!!W.notte,fondale:W.fondale(),colori:{'--tinta100':q['--tinta'],'--foglio100':W.notte?'#f6f5ff':q['--foglio'],'--cta100':q['--cta'],'--ora100':q['--ora'],'--bordo100':q['--bordo-fig'],'--scritta100':q['--scritta']??'#121b2f','--piano100':q['--scritta-piano']??'#33405a'},
     edificio:alto=>dipinto(W.edificio,1,{alto}),rally:(posa,alto)=>rally(posa,W.costume,alto)})}
   return posti.get(id)};
+/* Gli oggetti delle lezioni per le altre schermate. oggettoDi: il primo della scena di quella lezione, o l'insegna del capitolo */
+export {oggetto} from './oggetti.js';
+export const oggettoDi=async(k,c,i,j=0)=>{const s=i&&(await datiDi('palazzi.json')).find(x=>x.k===k)?.cap.find(y=>y.n===c)?.lez.find(y=>y.i===i)?.scena;return s?(s[j]??s[0])[0]:mondo(k,c).insegna??'libro'};
 /* La palestra e il caso lungo di un capitolo. che: 'palestra' o 'caso'. segna(id, stato) salva: id è l'esercizio, vuoto per il caso */
 const palestre={},palestraDi=k=>palestre[k]??=fetch(u(`palestra/${k}.json`)).then(r=>r.ok?r.json():Promise.reject(Error(k))).catch(e=>{delete palestre[k];throw e});
 export async function allena(ospite,{corso,area,capitolo,che,stato,segna,seme,apri,chiedi,esci}){

@@ -1,6 +1,8 @@
 // Le cornici di tutte le altre schermate. Sono quattro, e in italiano hanno tutte la forma della lezione: in alto la scena di un posto, sotto un foglio con gli angoli tondi.
 // Chi arriva dalla strada resta nel posto del capitolo; Allenati, News, AI Coach e Profilo hanno ognuno il loro posto.
 let tabOra100='home',pronto100=null;
+// mentre una lezione arriva si vede già il colore del suo posto, non un lampo bianco
+const attesa100=(k,c)=>({position:'fixed',inset:0,zIndex:70,background:k&&c&&pronto100?.posto(k,c).colori['--tinta100']||'#fff'});
 const quiOra100=()=>{const k=dove100(),q=s2get().qui100;return [k,q?.k===k&&mappa().corsi[k].caps[q.c-1]?q.c:1]};
 function usaPosto100(tab=tabOra100){
  const [m,metti]=useState(()=>pronto100);
@@ -72,3 +74,25 @@ function Barra100({onClose,onBack,n,i,title,right,mid}){
   ${onBack?html`<${IBtn} d=${D_BACK} onClick=${onBack} label="Indietro"/>`:onClose?html`<${IBtn} d=${D_X} onClick=${onClose} label="Chiudi"/>`:null}
   ${mid||(n?html`<${Seg} n=${n} i=${i}/>`:html`<span class="o-grow titolo100">${title}</span>`)}${right||null}</div></div>`;
 }
+/* ---- gli oggetti delle lezioni nelle altre schermate: lo stesso disegno, grande quanto serve. n: il nome; di: la lezione [corso, capitolo, numero] ---- */
+function Ogg100({n,di,alto=40,cls=''}){
+ const [d,metti]=useState(()=>n&&pronto100?pronto100.oggetto(n,alto):'');
+ useEffect(()=>{let vivo=true;carica100().then(async m=>{const id=n||await m.oggettoDi(...di);if(vivo)metti(m.oggetto(id,alto))}).catch(()=>{});return ()=>{vivo=false}},[n,String(di),alto]);
+ return html`<span class=${'ogg100 '+cls} style=${{'--alto':alto+'px'}} aria-hidden="true" dangerouslySetInnerHTML=${{__html:d}}></span>`;
+}
+const Tegola100=({n,colore='#fff'})=>html`<span class="tegola100" style=${{background:colore}}><${Ogg100} n=${n}/></span>`;
+let icone100;
+const RIGHE100={'Ripasso a distanza':'calendario','Tris di casi':'scudo','Impostazioni':'ingranaggi','Lezioni salvate':'libro'};
+const oggRiga100=(icona,t)=>RIGHE100[t]||(icone100??=new Map([[Timer,'cronometro'],[ListChecks,'pagella'],[GraduationCap,'cappelloLaurea'],[FileText,'giornale'],[TrendingUp,'grafico'],[Coins,'pila'],[Medal,'coppa'],[Crown,'corona'],[Download,'raccoglitori'],[Compass,'mappaCarta'],[Calculator,'calcolatrice'],[SlidersHorizontal,'mixer'],[History,'clessidra'],[Target,'bersaglio'],[Book79,'libro'],[Wallet,'barattoli']])).get(icona);
+function Riga100({icon,color='#e0edff',title,sub,click,extra,ogg}){
+ const n=ogg||oggRiga100(icon,title);
+ return html`<button class="row82" type="button" onClick=${click}>${n?html`<${Tegola100} n=${n} colore=${color}/>`:html`<span class="ic82" style=${{background:color}}>${icon&&Ico(icon,21,2.1)}</span>`}
+   <span class="flex82"><b>${title}</b>${sub&&html`<small>${sub}</small>`}</span>${extra}${Ico(ChevronRight,18,2.3)}</button>`;
+}
+// l'oggetto di una notizia: prima quello di cui parla, poi quello del suo argomento
+const TEMI100=[[/benzin|gasolio|carburant|diesel|\bpieno\b/i,'pompaBenzina'],[/petrolio|brent|greggio/i,'barile'],[/bollett|\bluce\b|elettric/i,'lampadina'],[/\bpane\b|farina|grano/i,'pane'],[/caff/i,'tazza'],[/affitt|\bcas[ae]\b|immobil/i,'casetta'],[/\boro\b/i,'lingotto'],[/vol[oi]\b|aere/i,'aereo'],[/tren[oi]\b/i,'trenino'],[/\bauto\b|macchin/i,'auto'],[/regal|natal/i,'regalo']];
+const ARGOMENTI100={Borsa:'grafico',Prezzi:'carrello','Stati Uniti':'mondo',Europa:'mappaCarta',Bollette:'lampadina',Economia:'ingranaggi',Tasse:'timbro',Tassi:'termometro',Pensioni:'sediaDondolo',Lavoro:'valigia',Risparmio:'salvadanaio',Consumi:'sacco',Petrolio:'barile',Energia:'barile',Export:'naveCargo',Commercio:'naveCargo',Imprese:'fabbrichetta',Industria:'fabbrichetta',Mutui:'casetta',Casa:'casetta',Stipendi:'cedolino',Pagamenti:'carta',Banche:'banca',Costruzioni:'gru',Manovra:'pergamena',Sud:'mappaCarta',Trasporti:'trenino',Turismo:'valigia'};
+const oggNews100=a=>(/^(Prezzi|Consumi|Economia)$/.test(a.cat)||!ARGOMENTI100[a.cat])&&TEMI100.find(([r])=>r.test(a.titolo))?.[1]||ARGOMENTI100[a.cat]||'giornale';
+// l'oggetto di una figurina: la lezione nuova in cui è finita, altrimenti il suo capitolo
+let nuovaDi100;
+const diLezione100=l=>{nuovaDi100??=new Map(Object.keys(PROGRAMMA100).flatMap(elenco100).flatMap(e=>e.nuova.chiavi.map((k,j)=>[k,[e.x.corso.code,e.nuova.c,e.nuova.i,j]])));const a=aula83.byKey[l.key];return nuovaDi100.get(l.key)||(a?[a.code,a.ch]:['Ba1',1])};

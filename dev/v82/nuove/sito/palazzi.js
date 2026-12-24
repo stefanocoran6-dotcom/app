@@ -1,3 +1,3 @@
 // I palazzi modellati in 3D: larghezza, altezza, dove sta la terra, dove sta il centro, il tondo dell'insegna [x,y,raggio]; poi il posto nel foglio dei piccoli (a colori, di gesso) e la scala. Lo scrive dev/v82/nuove/studio/elenco.py
-export const FOGLIO=[1920,236];
-export const PALAZZI={"bottega":[750,621,0.7953,0.4897,0,[664,0],[904,0],0.31467],"torre":[411,666,0.8659,0.4689,0,[0,0],[150,0],0.35435],"ufficio":[505,669,0.8505,0.4782,0,[300,0],[482,0],0.35277]};
+export const FOGLIO=[1920,470];
+export const PALAZZI={"balera":[688,702,0.8296,0.4871,0,[0,0],[235,0],0.33618],"banca":[724,665,0.8077,0.4896,0,[240,240],[480,240],0.32597],"bottega":[750,621,0.7953,0.4897,0,[720,240],[960,240],0.31467],"casa":[685,667,0.8052,0.4893,0,[1506,0],[0,240],0.34453],"faro":[517,670,0.854,0.4818,0,[470,0],[656,0],0.35224],"ponte":[750,387,0.7165,0.488,0,[1200,240],[1440,240],0.31467],"torre":[411,666,0.8659,0.4689,0,[842,0],[992,0],0.35435],"ufficio":[505,669,0.8505,0.4782,0,[1142,0],[1324,0],0.35277]};

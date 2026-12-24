@@ -67,5 +67,5 @@ function Nuova100({nav,rid,id,casa,da,amico}){
   return ()=>{vivo=false};
  },[id,male>=0?male:0]);
  if(!e||male<0)return html`<${Page79} nav=${nav} title="La lezione non si è caricata"><p class="copy79">Controlla la connessione e riprova.</p>${e&&html`<button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button>`}<//>`;
- return html`<div key=${id} ref=${ref} style="position:fixed;inset:0;z-index:70;background:#fff"></div>`;
+ return html`<div key=${id} ref=${ref} style=${attesa100(e.x.corso.code,e.nuova.c)}></div>`;
 }

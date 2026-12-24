@@ -79,7 +79,16 @@ const luce=k=>{const n=parseInt(k.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+
 // lo stesso disegno senza colore: i contorni restano neri, i pieni diventano carta
 const carta=s=>s.replace(/(fill|stroke)="(#[0-9a-f]{6})"/gi,(z,a,k)=>k===B?z:`${a}="${mx(k,'#ffffff',a==='fill'?(luce(k)<.3?.74:.88):luce(k)<.3?.35:.62)}"`);
 let pennelli=0;
-export const livello=(id,quota)=>{const t=quadro3(id);if(t){const g=t.Y+t.H;return quota<=0?g+8:g+2-(t.H+2)*Math.min(1,quota)}const[,y]=EDIFICI[id];return quota<=0?208:206-(206-y)*Math.min(1,quota)};
+// la prima lezione deve vedersi: all'inizio il colore sale un po' di più, e la punta resta bianca fino alla prova del capitolo
+const salita=q=>q<=.92?.9*(q/.92)**.82:.9+(Math.min(1,q)-.92)*1.25;
+export const livello=(id,quota)=>{const t=quadro3(id);if(t){const g=t.Y+t.H;return quota<=0?g+8:g+2-(t.H+2)*salita(quota)}const[,y]=EDIFICI[id];return quota<=0?208:206-(206-y)*Math.min(1,quota)};
+/* il colore che sale, nella strada e alla fine della lezione: gocce di vernice saltano dal bordo mentre passa. fine() quando è arrivato in cima */
+export function colora(e,id,da,a,{T=1250,attesa=450,tinte=[],fine}={}){
+  const pen=e.querySelector('.pennello'),svg=e.querySelector('svg');if(!pen||!svg)return fine?.();
+  const A=livello(id,da),Z=livello(id,a),b=svg.viewBox.baseVal,sale=x=>1-(1-x)**3,g=document.createElement('span'),n=11,K=[...tinte,'#ffda48','#85eabe','#ff8f6b','#8fc5ff','#ffb4c8'];
+  g.className='gocce';g.ariaHidden='true';g.innerHTML=Array.from({length:n},(_,i)=>{const x=(i+.5)/n*.86,y=(A+(Z-A)*sale(x)-b.y)/b.height*100,p=14+(i*47)%73;return`<i style="--x:${p}%;--y:${Math.max(0,Math.min(98,y)).toFixed(1)}%;--t:${Math.round(attesa+x*T)}ms;--v:${(p-50)*.7|0}px;--s:${-(34+(i*31)%38)}px;--g:${8+(i*5)%8}px;--k:${K[i%K.length]}"></i>`}).join('');
+  svg.after(g);let t0;setTimeout(()=>g.remove(),attesa+T+900);
+  const su=t=>{if(!pen.isConnected)return;t0??=t;const x=Math.max(0,Math.min(1,(t-t0-attesa)/T)),m=sale(x);pen.setAttribute('transform',`translate(${(-32*m).toFixed(1)} ${(A+(Z-A)*m).toFixed(1)})`);if(x<1)requestAnimationFrame(su);else fine?.()};requestAnimationFrame(su)}
 export function dipinto(id,quota=1,{alto=170,titolo=''}={}){
   if(quota>=1)return edificio(id,1,{alto,titolo});const tre=palazzo3(id,quota,{alto,titolo});if(tre)return tre;
   const[x,y,w,c]=EDIFICI[id],h=204-y,n='pn'+(++pennelli),o=x-60;

@@ -136,7 +136,7 @@ function Prova100({nav,tipo,k,c,ids}){
   return ()=>{vivo=false};
  },[male>=0?male:0]);
  if(male<0)return html`<${Page79} nav=${nav} title="Le domande non si sono caricate"><p class="copy79">Controlla la connessione e riprova.</p><button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button><//>`;
- return html`<div ref=${ref} style="position:fixed;inset:0;z-index:70;background:#fff"></div>`;
+ const prima=ids?.length&&trova100(ids[0]);return html`<div ref=${ref} style=${attesa100(k||prima?.x?.corso.code,c||prima?.nuova?.c)}></div>`;
 }
 /* la palestra e il caso lungo di un capitolo. Qui si salvano solo gli esiti: gli esercizi li fa il motore, con numeri sempre nuovi */
 function Palestra100({nav,k,c,che}){
@@ -152,7 +152,7 @@ function Palestra100({nav,k,c,che}){
   return ()=>{vivo=false};
  },[male>=0?male:0]);
  if(male<0)return html`<${Page79} nav=${nav} title="Gli esercizi non si sono caricati"><p class="copy79">Controlla la connessione e riprova.</p><button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button><//>`;
- return html`<div ref=${ref} style="position:fixed;inset:0;z-index:70;background:#fff"></div>`;
+ return html`<div ref=${ref} style=${attesa100(k,c)}></div>`;
 }
 /* Il primo avvio è già la prima lezione. Si risponde, l'app entra dietro la stessa scena, e la lezione continua dalla spiegazione */
 let subitoDentro100=false;

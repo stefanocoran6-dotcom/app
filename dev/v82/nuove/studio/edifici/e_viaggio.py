@@ -53,7 +53,7 @@ def nave():
 def sottomarino():
     with gruppo(rot=(0,0,GIRO)):
         # il fondo del mare: sabbia, alghe, una stella
-        scatola((2.80,1.50,.14),(0,0,0),('#ffd98a','opaco'),.26); sfera(1,(-.9,.2,.10),('#ffe2a6','opaco'),scala=(.5,.4,.14),linea=.6)
+        scatola((2.80,1.50,.14),(0,0,0),('#ffd98a','opaco'),.26); sfera(1,(-.9,.2,.15),('#ffe2a6','opaco'),scala=(.5,.4,.14),linea=.6)
         for x,y,h,k in((-1.14,-.34,.60,'#33b98a'),(-.98,-.40,.42,'#5fc25a'),(1.10,.30,.72,'#33b98a'),(1.22,.18,.46,'#5fc25a')): tubo([(x,y,.10),(x+.07,y,.10+h*.35),(x-.05,y,.10+h*.7),(x+.05,y,.10+h)],.050,(k,'lucido'),raggi=[1.1,1,.8,.3],linea=.8)
         lastra([(16*math.sin(i/10*math.tau)*(1 if i%2==0 else .5),-16*math.cos(i/10*math.tau)*(1 if i%2==0 else .5)) for i in range(10)],.08,.0105,(.62,-.50,.16),('#ff7a4d','opaco'),.03,centro=(0,0),rot=(-78,0,20),linea=.8)
         z=1.02
@@ -92,7 +92,7 @@ def mongolfiera():
 
 def funivia():
     with gruppo(rot=(0,0,-16)):
-        scatola((2.80,1.60,.16),(0,0,0),('#f4faff','opaco'),.30); sfera(1,(.92,.30,.10),('#ffffff','opaco'),scala=(.62,.5,.30),linea=.7); sfera(1,(-.9,.4,.10),('#ffffff','opaco'),scala=(.6,.4,.2),linea=.7)
+        scatola((2.80,1.60,.16),(0,0,0),('#f4faff','opaco'),.30); sfera(1,(.92,.26,.17),('#ffffff','opaco'),scala=(.56,.44,.15),linea=.7); sfera(1,(-.9,.34,.16),('#ffffff','opaco'),scala=(.5,.38,.14),linea=.7)
         # il pilone
         for q in(-1,1): tubo([(.98+q*.24,.10,.16),(.98+q*.10,.10,2.62)],.060,('#6f8fd6','lucido'),dolce=0)
         for i in range(4): z=.62+i*.52; w=.20-.035*i; tubo([(.98-w,.10,z),(.98+w-.03,.10,z+.40)],.034,('#6f8fd6','lucido'),dolce=0,linea=.7)

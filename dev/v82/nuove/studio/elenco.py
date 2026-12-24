@@ -1,12 +1,15 @@
 # dalle foto definitive al sito: copia i webp e scrive resi.js e luoghi.js.  python3 elenco.py
 import json,shutil,sys
+from PIL import Image,ImageFilter,ImageChops
 from pathlib import Path
 from dove import *
-Q=Path(LAVORO); S=Path(SITO); D=S/'resi'; D.mkdir(exist_ok=True); R={}
+Q=Path(LAVORO); S=Path(SITO); D=S/'resi'; D.mkdir(exist_ok=True); (D/'p').mkdir(exist_ok=True); R={}
 for f in sorted((Q/'resi').glob('*.json')):
     n=f.stem; w=(Q/'resi'/(n+'.webp'))
     if not w.exists(): continue
-    if not (D/w.name).exists() or (D/w.name).read_bytes()!=w.read_bytes(): shutil.copy(w,D/w.name)
+    if not (D/w.name).exists() or (D/w.name).read_bytes()!=w.read_bytes(): shutil.copy(w,D/w.name); (D/'p'/w.name).unlink(missing_ok=True)
+    if not (D/'p'/w.name).exists():     # la stessa foto in piccolo, per le righe e le tegole
+        i=Image.open(w).convert('RGBA'); k=156/max(i.size); i.resize((max(1,round(i.width*k)),max(1,round(i.height*k))),Image.LANCZOS).save(D/'p'/w.name,quality=84,method=6,alpha_quality=88)
     R[n]=json.loads(f.read_text())
 (S/'resi.js').write_text('// Gli oggetti modellati in 3D: larghezza, altezza, dove toccano terra. Lo scrive dev/v82/nuove/studio/elenco.py\nexport const RESI='+json.dumps(R,separators=(',',':'))+';\n',encoding='utf-8')
 print(len(R),'oggetti,',round(sum((D/(n+'.webp')).stat().st_size for n in R)/1024),'KB')
@@ -22,7 +25,6 @@ print(len(L),'luoghi,',round(sum(p.stat().st_size for p in DL.glob('*.webp'))/10
 
 # ---- i palazzi: due foto l'uno, a colori (senza ombra) e di gesso (con l'ombra). L'app mette il gesso sotto e scopre il colore dal basso, una lezione alla volta.
 # In più un foglio solo con tutti i palazzi in piccolo, per la mappa della città: un file invece di cento
-from PIL import Image,ImageFilter,ImageChops
 Q3=Q/'edifici-foto'; DE=S/'edifici'; DE.mkdir(exist_ok=True); P={}; piccoli=[]
 def pieno(im):
     """toglie l'ombra a terra: resta solo quello che è pieno, con il suo bordo morbido"""
