@@ -2,7 +2,7 @@
 // Una lezione sono passi in fila, più una domanda più corta (piana), una più difficile (tosta) e la parte a fondo.
 import {FIG as VECCHIE,LEVE,LEG,num} from './disegni.js';
 import {calcola,contesto,fmt,riempi} from './conti.js';
-import {rally,edificio} from './mondi.js';
+import {rally,dipinto,livello as tinta} from './mondi.js';
 import {oggetto} from './oggetti.js';
 import {patto} from './patto.js';
 import {palestra} from './palestra.js';
@@ -173,7 +173,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   /* se sotto il bordo c'è altro da leggere si vede: una sfumatura e una freccia, che spariscono in fondo */
   const sotto=h('button',{type:'button',class:'ancora',tabindex:'-1','aria-hidden':'true',hidden:true,onclick:()=>corpo.scrollBy({top:corpo.clientHeight*.7,behavior:calma?'auto':'smooth'})});sotto.innerHTML=ico('va',20,3);
   const guarda=()=>sotto.hidden=st.tutto||!!corpo.querySelector('.molla,.comandi')||corpo.scrollHeight-corpo.clientHeight-corpo.scrollTop<34,occhio=new ResizeObserver(guarda);
-  const tutta=h('div',{class:'lz',style:Object.entries(W.css).map(([k,v])=>`${k}:${v}`).join(';'),'data-mondo':W.id,'data-targa':W.targa??''},barra,corpo,sotto,piede,velo);if(W.notte)tutta.classList.add('notte');
+  const tutta=h('div',{class:'lz',style:Object.entries(W.css).map(([k,v])=>`${k}:${v}`).join(';'),'data-mondo':W.id,'data-targa':W.targa??''},barra,corpo,sotto,piede,velo);if(W.notte)tutta.classList.add('notte');if(info.apertura){tutta.classList.add('apertura');barra.inert=true}
   const adesso=p=>palle.forEach((b,i)=>{b.classList.toggle('ora',passi[i]===p);b.classList.toggle('si',fatti.has(passi[i])&&passi[i]!==p)});
   const accendi=p=>{const q=passi.find(x=>x===p)??passi.find(x=>x.k===p.k);if(q)fatti.add(q)};
   // la lezione vale dal momento in cui arrivi al nome: chi poi scende a fondo ed esce a metà non la perde
@@ -331,14 +331,14 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const cornice=()=>h('div',{class:'cornice','aria-hidden':'true'}),pagina=(...f)=>h('div',{class:'pagina'},f.flat(6).filter(Boolean));
 
   const scena=()=>{const palco=(l.scena??[]).map(o=>{const[id,et,oro]=Array.isArray(o)?o:[o];return h('figure',{class:id==='freccia'?'va':''},raw(oggetto(id,id==='freccia'?24:l.scena.length>3?62:76)),et&&h('figcaption',{class:oro?'oro':''},et))});
-    return h('div',{class:'apre'},raw(W.fondale()),h('h1',{},info.titolo),h('div',{class:'palco'},palco,palco.length<3&&raw(rally('pensa',W.costume,84),'chi')))};
+    return h('div',{class:'apre'},raw(W.fondale()),info.apertura&&dice('occhiolino','Ciao, sono Rally! A occhio…',64),h('h1',{},info.titolo),h('div',{class:'palco'},palco,palco.length<3&&raw(rally('pensa',W.costume,84),'chi')))};
   const storia=()=>l.storia&&h('small',{class:'cartello storia'},l.storia);
   const fonti=F=>F?.length?h('p',{class:'fonti'},F.length>1?'Fonti: ':'Fonte: ',F.map(([t,u],j)=>[j?'; ':'',h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},t)]).flat()):null;
   const FA={
     stima(p){
       const poi=(ok,v)=>{st.scommessa=v;st.vicino=ok;st.giusta=p.opz?p.opz[p.giusto]:num(p.giusto,0,2)+(p.unita==='%'?'':'\u00a0')+p.unita;if(ok)st.s++;accendi(p);oltre()};
       const testa=scena();
-      const sa=!st.tutto&&l.tosta&&['Lo so già, mettimi alla prova',()=>FA.tosta(l.tosta,'Se la fai giusta, la lezione è tua.',2)];
+      const sa=info.apertura?['Ho già un salvataggio',info.apertura.salvataggio]:!st.tutto&&l.tosta&&['Lo so già, mettimi alla prova',()=>FA.tosta(l.tosta,'Se la fai giusta, la lezione è tua.',2)];
       if(!p.opz){const c=cursore(p,poi);return schermo('inizio',p,[testa,pagina(storia(),p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),h('div',{class:'molla'},h('p',{class:'dom'},testo(p.q)),c.nodi),st.tutto&&esito('si',testo(p.dopo)))],()=>c.attivo([sa]))}
       let j=-1;const T=p.opz.map((o,z)=>h('button',{type:'button',class:'opz',onclick:()=>{j=z;T.forEach((b,q)=>b.setAttribute('aria-pressed',String(q===z)));attivo()}},h('i',{},'ABC'[z]),h('span',{},testo(o)))),attivo=()=>cta('Conferma',()=>poi(j===p.giusto,p.opz[j]),{fermo:j<0,altre:[sa]});
       if(st.tutto)T.forEach((b,z)=>{b.disabled=true;if(z===p.giusto)b.classList.add('si')});
@@ -413,26 +413,28 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const segnaScelta=(t,ok=true)=>{ultima={p:davanti,detto:t,giusta:ok}};
   Object.assign(FA,{patto:patto({h,raw,testo,schermo,cta,foglio,esito,pagina,cornice,scena,corsa,segui,st,info,testata,accendi,calma,finisci:()=>fine(false),rigioca:q=>FA.patto(q),segnaScelta}),...palestra({h,raw,testo,mat,schermo,cta,metti,quieti,foglio,pagina,cornice,segui,st,info,testata,quesito,rallyRisponde,ico,fonti,segnaScelta,adatta,esci})});
   const attico=()=>{if(!registrata&&info.da!=='fondo')registra(false);coda=[...l.fondo];if(l.tosta&&!st.tosta)return FA.tosta(l.tosta,null,'attico');oltre()};
-  const PO=info.posto; // il posto dell'isola, se il capitolo ne ha uno
-  function fine(fondo){if(info.prova)return chiudiProva();for(const p of l.passi)accendi(p);const{fatte=0,tot=info.tot}=registra(fondo),pieno=fatte>=tot;
-    if(info.diretto)return dopo?.vai?dopo.vai():esci();
-    const vai=()=>{if(dopo?.vai)dopo.vai();else if(dopo)location.hash=dopo.href;else esci()};
-    schermo('fine'+(pieno?' festa':''),null,[h('div',{class:'cantiere'},pieno&&raw(Array.from({length:14},(_,i)=>`<i style="--x:${(i*67)%100}%;--t:${(i*37)%9/4}s;--k:${['#ffda48','#85eabe','#8fc5ff','#ffb4c8','#fff'][i%5]}"></i>`).join(''),'coriandoli'),raw(PO?PO.figura(fatte,tot):edificio(W.edificio,fatte/tot,{alto:190,titolo:W.nome}),'casa-e'),raw(rally(pieno?'festeggia':'giusto',PO?null:'capocantiere',104),'chi')),
-      pagina(h('h1',{},pieno?(PO?'Tutto acceso!':W.in?`${W.art} è ${W.in}!`:`${W.nome}, finito!`):fondo?'Finita, fino in fondo':PO?'Un’altra luce':'Un altro pezzo'),h('p',{class:'conta-l'},pieno?(PO?`${PO.nome}. Manca il test, poi batti la moneta`:`Capitolo ${info.cap} finito`):PO?`${PO.nome}: ${fatte} ${fatte===1?'luce':'luci'} su ${tot}`:`${W.nome}: ${fatte} ${fatte===1?'lezione':'lezioni'} su ${tot}`),
-        h('div',{class:'cambio-idea'},h('small',{},'Rally ha cambiato idea'),h('p',{class:'era'},info.prima),h('p',{class:'ora-si'},testo(l.adesso??info.scopri))),
-        pieno&&info.sai?.length&&h('div',{class:'sai'},h('b',{},'Adesso sai'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('ok',18,3.6)),h('span',{},x))))),
-        l.vero&&h('div',{class:'fuori'},h('b',{},'Nella vita vera'),h('p',{},testo(l.vero))))],
-      ()=>cta(dopo?dopo.t:'Torna al capitolo',vai,{altre:[!fondo&&l.fondo.length>0&&[PO?'Vai al livello universitario':'Scendi alle fondamenta',attico],dopo&&['Torna al capitolo',esci]]}))}
-  // il test (il tetto) e il ripasso (le luci): solo domande. Conta il primo tentativo, ma si va avanti sempre con la risposta giusta
+  // la scena di fuori: il posto del capitolo com'è nella strada, con l'edificio colorato fin dove sei arrivato
+  const fuori=(classe,quota,posa,costume,sopra)=>h('div',{class:'apre fuori-e '+classe},raw(W.fondale()),sopra,h('div',{class:'posto-e'},raw(dipinto(W.edificio,quota,{alto:200,titolo:W.nome}),'casa-e'),raw(rally(posa,costume,120),'chi')));
+  const pennella=(e,da,a)=>{const pen=e.querySelector('.pennello');if(!pen||calma)return;const A=tinta(W.edificio,da),Z=tinta(W.edificio,a);let t0;
+    const su=t=>{if(!pen.isConnected)return;t0??=t;const x=Math.max(0,Math.min(1,(t-t0-450)/1200)),m=1-(1-x)**3;pen.setAttribute('transform',`translate(${(-32*m).toFixed(1)} ${(A+(Z-A)*m).toFixed(1)})`);if(x<1)requestAnimationFrame(su)};requestAnimationFrame(su)};
+  const festa=()=>raw(Array.from({length:16},(_,i)=>`<i style="--x:${(i*53)%100}%;--t:${((i*37)%9/4).toFixed(2)}s;--k:${['#ffda48','#85eabe','#8fc5ff','#ffb4c8','#fff'][i%5]}"></i>`).join(''),'coriandoli');
+  function fine(fondo){if(info.apertura)return info.apertura.avanti(st.scommessa);if(info.prova)return chiudiProva();for(const p of l.passi)accendi(p);const{fatte=0,tot=info.tot||1,nuova}=registra(fondo),pieno=fatte>=tot,q=n=>Math.max(.001,n/tot*.92),vai=()=>dopo?.vai?dopo.vai():dopo?location.hash=dopo.href:esci();
+    const scena=fuori('traguardo',q(nuova?fatte-1:fatte),pieno?'festeggia':'giusto',pieno?null:W.costume,nuova&&festa());
+    schermo('fine',null,[scena,pagina(h('h1',{},fondo?'Finita, fino in fondo':nuova?pieno?'Hai finito tutte le lezioni':'Un altro po’ di colore':'Ripassata'),h('p',{class:'conta-l'},pieno?`${W.nome}: manca solo la prova del capitolo`:`${W.nome}: ${fatte} ${fatte===1?'lezione':'lezioni'} su ${tot}`),
+        h('div',{class:'cambio-idea'},h('small',{},'Prima pensavi'),h('p',{class:'era'},info.prima),h('small',{},'Adesso sai'),h('p',{class:'ora-si'},testo(l.adesso??info.scopri))),
+        l.vero&&h('div',{class:'fuori'},h('b',{},'Nella vita vera'),h('p',{},testo(l.vero))),
+        pieno&&info.sai?.length&&h('div',{class:'sai'},h('b',{},'Che cosa sai fare adesso'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('ok',18,3.6)),h('span',{},x))))))],
+      ()=>{cta(dopo?dopo.t:'Torna in strada',vai,{altre:[!fondo&&l.fondo.length>0&&['Vai più a fondo',attico],dopo&&['Torna in strada',esci]]});if(nuova)pennella(scena,q(fatte-1),q(fatte))})}
+  // la prova del capitolo e il ripasso: solo domande. Conta il primo tentativo, ma si va avanti sempre con la risposta giusta
   function chiudiProva(){const{tipo,soglia}=info.prova,bene=esiti.filter(e=>!e[1]).length,passa=tipo!=='tetto'||bene>=soglia,rivedi=[...new Set(esiti.filter(e=>e[1]).map(e=>l.passi.find(p=>p.id===e[0]).stanza))];
     segna({tipo,esiti,bene,passa});if(passa)return dopo.vai();
-    schermo('fine',null,[h('div',{class:'cantiere'},raw(rally('triste',PO?null:'capocantiere',150),'chi solo')),pagina(h('h1',{},PO?'La moneta aspetta ancora un po’':'Il tetto aspetta ancora un po’'),h('p',{},`${bene} giuste su ${esiti.length} al primo colpo. Per ${PO?'batterla':'metterlo su'} ne servono ${soglia}.`),
-      h('div',{class:'sai'},h('b',{},PO?(rivedi.length===1?'Riguarda questa lezione':'Riguarda queste lezioni'):rivedi.length===1?'Torna in questa stanza':'Torna in queste stanze'),h('ul',{},rivedi.map(t=>h('li',{},raw(ico('va',18,3)),h('span',{},t))))))],()=>cta(PO?'Torna all’isola':'Torna al palazzo',esci,{altre:[['Riprova adesso',info.prova.ancora]]}))}
-  const entra=poi=>schermo('entrata',null,[h('div',{class:'apre fuori-e'},h('p',{class:'cap-n'},`Capitolo ${info.cap} di ${info.capi}`),h('h1',{},info.capitolo),h('div',{class:'cantiere'},raw(PO?PO.figura(0,info.tot):edificio(W.edificio,1,{alto:176,titolo:W.nome}),'casa-e'),raw(rally('saluta',PO?null:W.costume,104),'chi'))),
-    pagina(h('p',{class:'dom'},PO?PO.nome:W.nome),h('p',{},PO?PO.fatto:info.storia),info.sai?.length&&h('div',{class:'sai'},h('b',{},'Quando esci sai'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('va',18,3)),h('span',{},x))))))],()=>cta('Entra',poi));
+    schermo('fine',null,[fuori('traguardo',.92,'pensa',W.costume),pagina(h('h1',{},'Ci sei quasi'),h('p',{},`${bene===1?'Una giusta':bene+' giuste'} su ${esiti.length} al primo colpo. Per finire di colorare questo posto ne servono ${soglia}.`),
+      h('div',{class:'sai'},h('b',{},rivedi.length===1?'Riguarda questa lezione':'Riguarda queste lezioni'),h('ul',{},rivedi.map(t=>h('li',{},raw(ico('va',18,3)),h('span',{},t))))))],()=>cta('Riprova adesso',info.prova.ancora,{altre:[['Torna in strada',esci]]}))}
+  const entra=poi=>schermo('entrata',null,[fuori('soglia',1,'saluta',W.costume,h('div',{},h('p',{class:'cap-n'},`Capitolo ${info.cap} di ${info.capi}`),h('h1',{},info.capitolo))),
+    pagina(h('p',{class:'dom'},W.nome),h('p',{},info.storia),info.sai?.length&&h('div',{class:'sai'},h('b',{},'Alla fine sai'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('va',18,3)),h('span',{},x))))))],()=>cta('Entra',poi));
   const leggi=()=>{st.tutto=true;box.replaceChildren(h('div',{class:'lz lungo-v',style:tutta.getAttribute('style'),'data-mondo':W.id,'data-targa':W.targa??''},h('header',{class:'lz-b'},chiudi,h('b',{class:'lz-tit'},info.titolo)),h('div',{class:'lungo'})));if(W.notte)box.firstChild.classList.add('notte');
     for(const p of l.passi)FA[p.k](p);if(l.piana)FA.piana(l.piana);if(l.tosta)FA.tosta(l.tosta);for(const p of l.fondo)FA[p.k](p);
-    box.querySelector('.lungo').append(h('div',{class:'lz-c fine lz-tutto'},pagina(h('div',{class:'cambio-idea'},h('small',{},'Rally ha cambiato idea'),h('p',{class:'era'},info.prima),h('p',{class:'ora-si'},testo(l.adesso??info.scopri))),l.vero&&h('div',{class:'fuori'},h('b',{},'Nella vita vera'),h('p',{},testo(l.vero))),nota)))};
+    box.querySelector('.lungo').append(h('div',{class:'lz-c fine lz-tutto'},pagina(h('div',{class:'cambio-idea'},h('small',{},'Prima pensavi'),h('p',{class:'era'},info.prima),h('small',{},'Adesso sai'),h('p',{class:'ora-si'},testo(l.adesso??info.scopri))),l.vero&&h('div',{class:'fuori'},h('b',{},'Nella vita vera'),h('p',{},testo(l.vero))),nota)))};
   if(info.leggi)return leggi();
   box.replaceChildren(tutta);
   const comincia=()=>{if(!ritorno)return oltre();const q=quesito(ritorno.p,sbagli=>{ritorno.fatto(!sbagli);return['E adesso la nuova',oltre]});

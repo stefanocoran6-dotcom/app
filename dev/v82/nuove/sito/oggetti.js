@@ -109,4 +109,4 @@ export const OGG={
   salvagente:['88 88',`<circle cx="44" cy="44" r="38" fill="${w}"/><path d="M44 6a38 38 0 0 1 27 11L56 32a17 17 0 0 0-24 0L17 17A38 38 0 0 1 44 6zM44 82a38 38 0 0 1-27-11l15-15a17 17 0 0 0 24 0l15 15a38 38 0 0 1-27 11z" fill="${r}"/><circle cx="44" cy="44" r="17" fill="${a}"/>`],
   barca:['112 96',`<path d="M8 68h96l-18 24H26z" fill="${r}"/><path d="M54 62V6L94 58z" fill="${w}"/><path d="M46 62V20L18 58z" fill="${m}"/><path d="M50 68V4"/>`]
 };
-export const oggetto=(id,alto=92)=>{const[v,d]=OGG[id],[x,y]=v.split(' ').map(Number);return`<svg viewBox="-2 -2 ${x+4} ${y+4}" width="${Math.round(alto*(x+4)/(y+4))}" height="${alto}" fill="none" stroke="${B}" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`};
+export const oggetto=(id,alto=92)=>{const[v,d]=OGG[id]??OGG.zero,[x,y]=v.split(' ').map(Number);return`<svg viewBox="-2 -2 ${x+4} ${y+4}" width="${Math.round(alto*(x+4)/(y+4))}" height="${alto}" fill="none" stroke="${B}" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`};

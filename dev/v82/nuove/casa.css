@@ -1,0 +1,62 @@
+/* ---- un mondo solo: in alto la scena di un posto, sotto un foglio con gli angoli tondi, contorni neri come nelle lezioni ---- */
+.o-app :is(.casa100,.posto100,.passi100) .o-tabs::after{display:none}
+.posto100,.passi100{--nero100:#191b21}
+.o-app .posto100,.o-app .passi100{background:var(--foglio100,#fff)!important}
+.cielo100{position:absolute;inset:0;overflow:hidden;background:var(--tinta100)}
+.cielo100 svg{position:absolute;inset:0;width:100%;height:100%}
+.rally100 .rally{position:relative;display:block}
+.rally100 .rally img,.rally100 .rally svg{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
+
+/* le quattro schede */
+.o-app .scheda100 .box82{padding:0}
+.scena100{position:relative;height:calc(var(--otop) + 214px);overflow:hidden}
+.scena100 .casa82{position:absolute;right:max(14px,calc(50% - 330px));bottom:38px;transform-origin:100% 100%}
+.scena100 .casa82 svg{display:block}
+.scena100 .rally100{position:absolute;right:calc(max(14px,50% - 330px) + 104px);bottom:32px}
+.testa100{position:relative;padding:calc(var(--otop) + 8px) max(20px,calc(50% - 330px)) 0;color:var(--scritta100)}
+.testa100>small{display:block;font-size:14.5px;line-height:1.3;font-weight:650;margin-bottom:1px}
+.testa100 .between82{align-items:flex-start}
+.o-app .box82 .testa100 h1{font-size:34px;letter-spacing:-.035em;color:inherit}
+.testa100 .chip82{min-height:44px;margin-top:-18px;padding:8px 14px;border-radius:14px;background:#fffffff0!important;color:#121b2f;font-size:15px}
+.foglio100{position:relative;z-index:1;margin-top:-28px;min-height:calc(100% - var(--otop) - 186px);padding:20px max(20px,calc(50% - 330px)) 10px;border-radius:32px 32px 0 0;background:var(--foglio100)}
+.scheda100 .switch82{margin-top:0;background:#fff;border:2.4px solid var(--nero100)}
+.scheda100 .switch82 button[aria-pressed=true]{background:var(--nero100);color:#fff;box-shadow:none}
+.scheda100 :is(.banner82,.lead82,.user82){border:2.4px solid var(--nero100);border-radius:24px;box-shadow:0 5px 0 var(--nero100);margin-bottom:5px}
+.scheda100 .feature82{min-height:0;padding-bottom:20px;background:linear-gradient(172deg,transparent 62%,#ffce6b 62.4%)}
+.scheda100 .feature82 strong{max-width:none}
+.scheda100 .ic82{border:2.2px solid var(--nero100);border-radius:14px}
+/* Rally sta già nella scena: qui sotto non si ripete */
+.scheda100 :is(.buddy82,.user82,.feature82,.daily82)>img[src^="rally/"]{display:none}
+
+.o-app .scheda100 .box82 .buddy82{min-height:0;padding:15px 18px;background:#fff;border:2.4px solid var(--nero100);border-radius:22px 4px 22px 22px}
+.scheda100 .buddy82>div{width:auto}.scheda100 .buddy82 .eyebrow82{display:none}
+.o-app .scheda100 .box82 .buddy82 h2{font-size:23px;margin:0 0 5px}
+.scheda100 .start82,.scheda100 .user82{margin-top:0}
+.scheda100 .compose82{background:#fff;border:2.4px solid var(--nero100)}
+
+/* pagine con il titolo in grande */
+.o-app .posto100 .head79{color:var(--scritta100);padding-bottom:47px;min-height:calc(var(--otop) + 178px)}
+.o-app .posto100.stanza100 .o-top>.o-pad{padding-bottom:46px!important}
+.posto100 .head79>:not(.cielo100){position:relative}
+.posto100 .head79 .rally100{position:absolute;right:max(10px,calc(50% - 330px));bottom:26px}
+.o-app .posto100 .o-ib,.o-app .passi100 .barra100 .o-ib{background:#fffffff0;border-radius:14px;color:#121b2f}
+.o-app .posto100 .o-sheet{border:0;margin:-28px 0 0;border-radius:32px 32px 0 0;background:var(--foglio100)}
+.posto100 .o-foot{background:var(--foglio100)!important}
+.posto100 .o-top>.rally100{position:absolute;right:max(10px,calc(50% - 330px));bottom:26px}
+.posto100.stanza100 .o-top{color:var(--scritta100)}
+
+/* schermate a passi */
+.o-app .passi100>.barra100{flex:none;position:relative;padding-bottom:42px;margin-bottom:-30px;background:var(--tinta100);color:var(--scritta100)}
+.passi100>.barra100+.o-scroll{position:relative;z-index:1;border-radius:30px 30px 0 0;background:var(--foglio100)}
+.o-app .passi100>.o-foot{background:var(--foglio100)!important}
+.passi100 .bookmark82{background:#fffffff0;border-radius:14px;color:#121b2f}
+.titolo100{font-size:16px;line-height:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra100 .o-seg i{border:2.2px solid var(--nero100);background:#fff}
+.barra100 .o-seg i.d{background:var(--nero100)}.barra100 .o-seg i.c{background:#ffda48}
+
+/* il tasto grande ha il colore del posto */
+.o-app :is(.passi100,.posto100)>.o-foot .o-btn.lg:not(:disabled):not(.muto){background:var(--cta100)!important}
+
+/* il primo avvio: il nome dell'app e la lingua stanno dove poi sta la barra della lezione */
+.capo100{position:absolute;z-index:71;inset:calc(env(safe-area-inset-top) + 10px) max(20px,calc(50% - 280px)) auto;height:44px;display:flex;align-items:center;justify-content:space-between}
+.avviso100{position:absolute;z-index:71;left:20px;right:20px;bottom:74px;padding:11px 14px;border-radius:14px;background:#fff0ee;color:#a52118;font-weight:700}

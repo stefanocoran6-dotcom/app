@@ -141,6 +141,8 @@ export const GUARDAROBA={
   giornalista:cap(P('M44 32q4-26 36-26t36 26Q80 22 44 32z','#9aa6ba')+P('M22 40Q80 16 138 40q-4 8-14 5Q80 30 36 45q-10 3-14-5z','#7b88a0')+P('M44 26Q80 15 116 26','none',`stroke="${S}" stroke-width="7"`)+P('M98 4l22-6 4 18-22 6z',w)),
   velista:cap(P('M34 40Q80 18 126 40l-4 10Q80 32 38 50z','#ff6b6b')+P('M126 40l22-6-4 12 8 8-24-4z','#ff6b6b')+P('M46 36Q80 24 114 36','none','stroke="#fff" stroke-width="3" stroke-dasharray="1 9"')+P('M50 104q30 12 60 0l6 16q-36 14-72 0z','#ffda48')),
   sciatore:cap(P('M36 36Q34 0 80-2q46 2 44 38Q80 24 36 36z','#4d8fe0')+P('M32 32Q80 16 128 32v12Q80 28 32 44z',w)+C(80,-6,9,w)+P('M44 44h72v20q-18 8-36 0-18 8-36 0z','#ff9d74','fill-opacity=".55"')),
+  cuffie:cap(P('M30 60Q26 2 80 2t50 58','none','stroke-width="8"')+P('M30 60Q26 2 80 2t50 58','none',`stroke="#a5d8ff" stroke-width="3"`)+Q(20,46,18,30,'#4d8fe0',8)+Q(122,46,18,30,'#4d8fe0',8)+P('M29 77q3 27 29 24','none')+C(62,100,5.5,'#ff6b6b')),
+  atleta:cap(P('M127 45l19-7-4 10 9 6-22 4z','#ff6b6b')+P('M32 43Q80 20 128 43l-2 13Q80 34 34 56z','#ff6b6b')+P('M38 48Q80 28 122 48','none','stroke="#fff" stroke-width="3.4"')+P('M54 104q26 14 52 0l5 30-12 2-3-20q-16 6-32 0l-3 20-12-2z',w)+P('M57 126l10 2M103 126l-10 2','none','stroke="#4d8fe0" stroke-width="4"')),
   apicoltore:cap(P('M46 28q4-22 34-22t34 22Q80 18 46 28z','#fff3cd')+P('M12 38Q80 6 148 38q-2 8-14 5Q80 26 26 43q-12 3-14-5z','#ffe08a')+P('M28 44q-8 60 14 66M132 44q8 60-14 66M52 40q-6 40 0 60M108 40q6 40 0 60','none','stroke-width="1.8" opacity=".55"'))
 };
 

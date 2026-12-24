@@ -45,9 +45,10 @@ Due file per capitolo. `testi/<corso>_<capitolo>.py` ha la lezione, `chiare/<cor
 
 | Passo | Che cosa c'è | Regole |
 |---|---|---|
+| Ingresso | `racconto(corso, cap, testo, [tre cose])`: due o tre frasi con il luogo e Rally, e le tre cose che si sanno fare all'uscita | corto e chiaro |
 | 1. Indovina | `stima` o `scommetti`: due frasi di situazione, tutti i dati, una domanda | si capisce senza sapere niente; il titolo non svela la risposta |
-| 2. Capisci | `guarda(figura, None, None)` + in `chiare` i passi `p`, `q`, `err`, `tr`, `e` | da 5 a 9 passi; vedi sotto |
-| 3. Prova tu | `fai(...)`: un gioco con le mani | dati **diversi** da quelli della spiegazione; si vede quando hai finito; `fp` spiega da dove escono i numeri |
+| 2. Capisci | `guarda(figura, None, None)` + in `chiare` i passi `p`, `q`, `err`, `tr`, `e` | da 5 a 9 passi, mai più di 12; vedi sotto |
+| 3. Prova tu | `fai(att, x, meta, fatto, <gioco>)`: un gioco con le mani. `meta` dice che cosa fare e quando hai finito | dati **diversi** da quelli della spiegazione; si vede quando hai finito; `fp` spiega da dove escono i numeri |
 | 4. Rispondi | `domanda(...)`: una situazione nuova con tutti i dati dentro | `dp`: la soluzione completa, passo per passo |
 | 5. Ricorda | `nome(...)`: definizione, formula con i numeri, formula con le lettere, legenda | `esame=[(italiano, inglese)]` obbligatorio, da 1 a 4 coppie |
 | di riserva | `piana` (più corta, `pp`) e `tosta` (aggiunge un'idea, `tp`) | soluzione completa anche qui |
@@ -71,6 +72,17 @@ Poi: `q` la regola in una frase; `err` l'errore più comune **con il suo conto**
 - `ok`: perché è giusta, in una frase. `dp`/`tp`/`pp`: i passaggi, sempre, anche quando sembra facile.
 - `no`: per ogni risposta sbagliata, **da dove esce quel numero** (con il conto) e che cosa sfugge a chi la sceglie. Le sbagliate sono errori che si fanno davvero.
 - `ind`: un indizio che fa fare il primo passo, senza dire il risultato.
+
+### Gli errori trovati finora dai controllori (non rifarli)
+
+- **Gli stessi numeri due volte.** L'esercizio, la domanda, quella difficile e «A fondo» usano numeri nuovi, diversi tra loro e diversi dalla spiegazione. Se no si risponde a memoria.
+- **Una scrittura mai vista.** La formula di «Ricorda» usa solo numeri e scritture già comparsi nei passi: se scrivi 0,80 devi aver detto che è l'80%, se scrivi 1,05 devi aver mostrato 1 + 5%.
+- **Il «− 1» e il «÷ 100» senza motivo.** Di' che «− 1» toglie quello che avevi in partenza e lascia solo l'aumento, e che dividere per il totale dice quanta parte è.
+- **Il risultato e poi basta.** Dopo l'ultimo numero di un esercizio di' che cosa significa, e perché quello prima non bastava ancora.
+- **Le frasi troppo larghe.** «Salgono tutti i prezzi», «ci guadagni tu», «è l'indice delle 40 più grandi»: di' quando è vero e quando no. Se è un modello, scrivi «nel modello». Se è senza tasse e senza costi, scrivilo.
+- **Due cose vicine scambiate.** Un indice e la sua variazione, il MIB30 di ieri e il FTSE MIB di oggi, l'Euribor e lo spread, il prezzo e il valore, la probabilità del modello e quella vera.
+- **I tempi non detti.** Inizio o fine anno, da quando si paga, quando scade: se il conto dipende da quello, sta scritto.
+- **Una legge detta a metà**, senza l'eccezione che cambia il risultato.
 
 ### La figura
 
@@ -96,6 +108,7 @@ I personaggi che tornano: **Rally** (la mascotte, impara con chi legge), **Marco
 ```
 cd /home/user/app/dev/v82/nuove/officina
 PY=/tmp/claude-0/s/197548540600/scratchpad/venv/bin/python
+$PY capitolo.py Ob1 2 scheda      # che cosa c'è da insegnare: lezioni, idea sbagliata, numero, gioco, luogo, parole già spiegate
 $PY capitolo.py Ob1 2             # conti, regole, numeri senza il conto, leggibilità: un secondo
 $PY capitolo.py Ob1 2 gioca       # lo gioca su due telefoni, bene e male; cerca scritte sovrapposte e passi troppo alti
 $PY capitolo.py Ob1 2 foto 3      # le foto della lezione 3: guardale con Read

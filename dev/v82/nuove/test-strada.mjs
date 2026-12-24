@@ -1,0 +1,114 @@
+// Dalla radice del progetto, dopo node sfide/prepara-sito.mjs.
+// node dev/v82/nuove/test-strada.mjs
+// La città: un posto per ogni capitolo, una strada per ogni corso, il colore che segue i progressi di sempre, e le lezioni scritte come si deve.
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const via=f=>new URL('../../../sfide/sito/'+f,import.meta.url),sito=f=>readFileSync(via(f),'utf8');
+const [{OGG},{mondo,sagoma,luogo,dipinto,rally,livello},{TIPO}]=await Promise.all(['oggetti.js','mondi.js','strada.js'].map(f=>import(via('lezioni/'+f))));
+const palazzi=JSON.parse(sito('lezioni/palazzi.json')),strade=JSON.parse(sito('lezioni/strade.json'));
+
+/* 1. ogni capitolo di ogni corso è un posto: un nome, un edificio che si colora, un paesaggio, un costume, e che cosa si impara */
+const nomi=new Set();let posti=0;
+for(const [k,C] of Object.entries(strade)){
+ const cap=Object.values(C.cap);assert.ok(cap.length,k);assert.ok(C.fine?.trim(),k+' senza traguardo');
+ cap.forEach((x,i)=>{
+  const id=k+'-'+(i+1),W=mondo(k,i+1);posti++;
+  assert.ok(sagoma(W.edificio),id+' senza edificio');assert.match(W.fondale(),/^<svg .*<\/svg>$/s,id);assert.ok(W.css['--tinta']&&W.css['--foglio']&&W.css['--cta'],id+' senza colori');
+  assert.ok(W.nome&&!nomi.has(W.nome),id+' stesso nome di un altro posto: '+W.nome);nomi.add(W.nome);
+  assert.ok(x.f?.trim(),id+' senza la domanda da cui parte');assert.ok(!x.sai||x.sai.length===3,id+' «Alla fine sai» ha tre righe');
+  // il colore sale con la quota, e il disegno di carta e quello a colori hanno la stessa sagoma
+  const alti=[0,.25,.5,1].map(q=>livello(W.edificio,q));assert.ok(alti.every((y,j)=>!j||y<alti[j-1]),id+' il colore non sale');
+  for(const q of[0,.4,1])assert.match(dipinto(W.edificio,q),/^<svg .*<\/svg>$/s,id);
+ });
+}
+assert.equal(Object.keys(strade).length,35);assert.equal(posti,269);
+for(const t of['allenati','news','coach','profilo']){const W=luogo(t);assert.ok(sagoma(W.edificio)&&W.nome,t);assert.match(rally('saluta',W.costume),/<img /)}
+for(const [t,o] of Object.entries(TIPO))assert.ok(OGG[o],`${t}: manca il disegno «${o}»`);
+
+/* 2. le lezioni nuove: scena, frase, domanda, esercizio con un obiettivo, spiegazione a passi, abbastanza domande per la prova del capitolo */
+const pronti=palazzi.filter(c=>existsSync(via(`lezioni/testi/${c.k}.json`))),stanze=[],finiti=[];
+for(const c of pronti){
+ const T=JSON.parse(sito(`lezioni/testi/${c.k}.json`));
+ for(const x of c.cap){
+  const W=mondo(c.k,x.n);assert.ok(sagoma(W.edificio),c.k+x.n);assert.equal(x.sai.length,3,c.k+x.n);assert.ok(x.storia);
+  let prove=0;
+  for(const l of x.lez){
+   const id=`${c.k}-${x.n}-${l.i}`,t=T.find(a=>a.cap===x.n&&a.i===l.i);stanze.push(id);
+   assert.ok(t,id);assert.ok(l.scena.length>1&&l.scena.every(([o])=>OGG[o]),id);
+   assert.ok(l.adesso&&l.adesso.length<=95,id+' '+l.adesso?.length);assert.ok(l.dom?.trim().endsWith('?'),id+' '+l.dom);assert.ok(l.p,id);
+   if(t.diversa){assert.ok(t.passi.length===1&&t.domanda&&t.invito.endsWith('?')&&!l.sotto,id);for(const q of[t.tosta,t.piana,t.domanda]){prove++;assert.equal(q.opz.filter(o=>o[1]).length,1,id)}continue}
+   assert.ok(t.fondo.some(p=>p.k==='perche'),id);
+   const m=t.passi.find(p=>p.k==='mani');assert.ok(m.meta,id);assert.doesNotMatch(m.meta,/^(Quant|Qual|Come |Dove )/,id+' '+m.meta);
+   if(m.leva||m.lancia)assert.ok(m.ob,id+' senza obiettivo');
+   const d=t.passi.find(p=>p.k==='disegno');assert.ok(d.passi?.length>1&&d.quindi&&d.titolo&&d.facile,id+' senza spiegazione a passi');
+   for(const q of [t.tosta,t.piana,t.passi.find(p=>p.k==='domanda')])if(q){prove++;assert.equal(q.opz.filter(o=>o[1]).length,1,id)}
+  }
+  assert.ok(prove>=5,`La prova di ${c.k}-${x.n} ha solo ${prove} domande`);
+  if(x.extra){const P=JSON.parse(sito(`lezioni/palestra/${c.k}-${x.n}.json`));assert.equal([1,2,3].map(n=>P.stampi.filter(s=>s.liv===n).length).join(),'4,4,4');assert.equal(P.caso.domande.length,5);
+   assert.equal(x.extra.leggi.length,2);assert.ok(x.extra.leggi.every(l=>/^https:/.test(l[3])));assert.equal(T.filter(t=>t.cap===x.n&&t.diversa).length,1);assert.ok(P.stampi.every(s=>x.lez.some(l=>l.i===s.da)));finiti.push(c.k+'-'+x.n)}
+ }
+}
+
+/* 3. tutto quello che serve per aprire una strada senza rete sta nel guscio; l'isola e il palazzo non ci sono più */
+const sw=sito('sw.js'),visti=new Set(),segui=f=>{if(visti.has(f))return;visti.add(f);assert.ok(existsSync(via('lezioni/'+f)),f);assert.ok(sw.includes(`./lezioni/${f}`),f+' non è nel guscio');if(f.endsWith('.js')&&!f.includes('/'))for(const [,g] of sito('lezioni/'+f).matchAll(/from '\.\/([^']+)'/g))segui(g)};
+for(const f of['apri.js','base.css','motore.css','strada.css','palazzi.json','strade.json'])segui(f);
+for(const f of['isola.js','palazzo.js','quadro.js','isola/scena.js'])assert.ok(!existsSync(via('lezioni/'+f)),f+' è ancora nel sito');
+
+/* 4. lo stato, con le funzioni vere dell'app */
+const archivio=new Map(),raw={getItem:k=>archivio.get(k)??null,setItem:(k,v)=>archivio.set(k,String(v)),removeItem:k=>archivio.delete(k),key:i=>[...archivio.keys()][i]??null,get length(){return archivio.size}};
+const localStorage=vm.runInNewContext(sito('storage82.js').replaceAll('export const','const')+'\nlocalStorage',{window:{localStorage:raw}});
+const env={assert,console,localStorage,URL,setTimeout,clearTimeout,navigator:{language:'it-IT'},location:{hostname:'localhost',origin:'http://localhost',pathname:'/',hash:''},React:{useSyncExternalStore:(_,g)=>g(),createElement:(type,props,...kids)=>({type,props,kids})}};
+const codice=sito('ordine.js').replace(/^import .*? from '\.\/.*?';$/gm,'').replace(/^import\s+([^;]*?)\s+from '(react|lucide-react)';/gm,(_,d)=>{for(const i of d.match(/{([\s\S]+)}/)[1].split(','))env[i.trim().split(/\s+as\s+/).pop()]=()=>{};return ''}).replace(/^export function /gm,'function ');
+Object.assign(env,{useState:()=>[true,()=>{}],pronti:pronti.map(c=>c.k),stanze,finiti,posti,quanti:Object.fromEntries(Object.entries(strade).map(([k,C])=>[k,Object.keys(C.cap).length])),tipi:Object.keys(TIPO),pose:p=>existsSync(via(`lezioni/rally/${p}.svg`))});
+vm.runInNewContext(codice+'\n('+verifica.toString()+')()',env,{filename:'ordine.js'});
+function verifica(){
+ K={flShuffle:a=>a,albumLoad:()=>({}),losProgress:[],flActLoad:()=>({}),flStudied:()=>false,albumLearn:()=>{},albumReview:()=>{},setStats:()=>{}};
+ const riapri=()=>{s2=null;return s2get()},vuoto=()=>{localStorage.removeItem(S2_KEY);return riapri()},clic=[],nav={go:(n,a)=>clic.push([n,a]),tab:t=>clic.push([t]),back(){},replace(){}};
+ for(const p of Object.values(POSE100))assert.ok(pose(p),'Rally non ha la posa '+p);
+ // ogni corso ha la sua strada: un posto per capitolo, e ogni attività ha un disegno
+ for(const k of Object.keys(mappa().corsi)){
+  vuoto();qui100(k,1);riapri();const S=strada100();
+  assert.equal(S.k,k);assert.equal(S.cap.length,quanti[k],k);assert.equal(S.nuovo,pronti.includes(k),k);
+  for(const x of S.cap){assert.ok(x.righe.length,k+x.n);for(const r of [...x.righe,...(x.altre||[])]){assert.ok(r.t&&r.id,k+x.n);assert.ok(tipi.includes(r.tipo),`${k}-${x.n}: «${r.tipo}» non ha un disegno`);assert.ok(!r.fatta,r.id)}}
+  assert.ok(S.prossima&&S.cap.some(x=>x.righe.some(r=>r.id===S.prossima)),k+' non dice da dove si comincia');
+ }
+ // le lezioni nuove corrispondono a un passo del corso, e nessuna si accende due volte
+ const tutte=Object.keys(PROGRAMMA100).flatMap(elenco100);
+ assert.equal(tutte.map(sigla100).sort().join(),[...stanze].sort().join());
+ for(const e of tutte){assert.equal(trova100(sigla100(e)),e);assert.ok(e.nuova.chiavi.length||!e.nuova.da.length)}
+ const chiavi=tutte.flatMap(e=>e.nuova.chiavi);assert.equal(new Set(chiavi).size,chiavi.length,'Due lezioni si accendono con la stessa di prima');
+ // il colore: niente all'inizio, un po' con ogni lezione, tutto solo con la prova superata
+ const quota=(k,c)=>citta100().aree.flatMap(a=>a.corsi).find(x=>x.k===k).q[c-1],fai=es=>{for(const e of es){if(e.nuova.chiavi.length)s2set(q=>({basi:[...new Set([...(q.basi||[]),...e.nuova.chiavi])]}));annota100(e.nuova.id,{s:1,t:Date.now(),g:0});riapri()}};
+ vuoto();assert.equal(citta100().aree.flatMap(a=>a.corsi).length,35);assert.ok(citta100().aree.flatMap(a=>a.corsi).every(c=>c.q.every(q=>q===0)));
+ const cap1=elenco100('Ba1').filter(e=>e.nuova.c===1);let prima=0;
+ for(const e of cap1){fai([e]);const q=quota('Ba1',1);assert.ok(q>prima&&q<1,'Il colore non sale: '+q);prima=q}
+ qui100('Ba1',1);riapri();assert.equal(strada100().cap[0].tetto,'pronto');s2set({tetti100:{'Ba1-1':Date.now()}});riapri();assert.equal(strada100().cap[0].tetto,'fatto');assert.equal(quota('Ba1',1),1);assert.equal(quota('Ba1',2),0);
+ // chi aveva già studiato con le lezioni di prima trova il colore al suo posto
+ vuoto();s2set({basi:cap1.flatMap(e=>e.nuova.chiavi)});riapri();assert.ok(quota('Ba1',1)>.9);
+ // una lezione che ne unisce due vale solo quando sono finite entrambe
+ const doppia=tutte.find(e=>e.nuova.chiavi.length>1),riga=()=>{qui100(doppia.x.corso.code,doppia.nuova.c);riapri();return strada100().cap[doppia.nuova.c-1].righe.find(r=>r.id===doppia.id)};
+ vuoto();s2set({basi:[doppia.nuova.chiavi[0]]});riapri();assert.equal(riga().fatta,false);s2set({basi:[...doppia.nuova.chiavi]});riapri();assert.equal(riga().fatta,true);assert.equal(riga().fioca,false);
+ // una lezione che non nasce da una di prima si accende da sola, e non lascia chiavi in giro
+ const sola=tutte.find(e=>!e.nuova.chiavi.length);if(sola){vuoto();annota100(sola.nuova.id,{s:1,t:Date.now(),g:0});riapri();assert.equal(statoPasso91(sola,s2get()),1);assert.ok(!(s2get().basi||[]).some(k=>/^nuova:/.test(k)))}
+ // il ripasso arriva nei giorni giusti
+ const G=864e5,n=doppia.nuova.id;vuoto();s2set({basi:[...doppia.nuova.chiavi]});
+ GIRI100.forEach((d,g)=>{for(const [giorni,atteso] of [[d-1,false],[d,true]]){s2set({nuove100:{[n]:{s:1,t:Date.now()-giorni*G,g}}});riapri();assert.equal(riga().fioca,atteso,`${giorni} giorni, giro ${g}`);assert.equal(strada100().oggi.fioche.includes(sigla100(doppia)),atteso)}});
+ // cambiare strada: si va al primo capitolo da fare; se fa già parte dell'obiettivo l'obiettivo resta
+ vuoto();vaiStrada100(nav,'Nu1');riapri();assert.equal(JSON.stringify(s2get().qui100),'{"k":"Nu1","c":1}');assert.equal(dove100(),'Nu1');
+ const primo=elenco100('Nu1').filter(e=>e.nuova.c===1);fai(primo);vaiStrada100(nav,'Nu1');riapri();assert.equal(s2get().qui100.c,2);vaiStrada100(nav,'Nu1',5);riapri();assert.equal(strada100().qui,5);
+ vuoto();fissa79(nav,mappa().rotte?.find?.(r=>r.caps.some(x=>x.corso.code==='Ba2'))||attiva79());const mio=attiva79().id;vaiStrada100(nav,attiva79().caps.at(-1).corso.code);riapri();assert.equal(attiva79().id,mio,'Cambiare strada nel proprio obiettivo non deve cambiare l’obiettivo');
+ // finita una strada si vede la prossima
+ vuoto();vaiStrada100(nav,'Ba1');fai(elenco100('Ba1'));qui100('Ba1',7);riapri();const S=strada100();assert.ok(S.cap.every(x=>x.righe.every(r=>r.fatta)));assert.ok(S.dopo?.k&&S.dopo.k!=='Ba1'||S.prossima,'Dopo una strada finita non c’è niente');
+ // la ricerca trova lezioni e corsi, senza doppioni
+ vuoto();for(const q of['mutuo','btp','inflazione','opzioni']){const R=cerca100(nav,q);assert.ok(R.lezioni.length,q);assert.equal(new Set(R.lezioni.map(l=>l.t+l.s)).size,R.lezioni.length,'Doppioni cercando '+q);assert.ok(R.lezioni.every(l=>mappa().corsi[l.k]?.caps[l.c-1]),q)}
+ assert.equal(cerca100(nav,'  '),null);assert.ok(cerca100(nav,'zzzz').lezioni.length===0);
+ // il link a un amico: solo lezioni vere, e il numero se è intero
+ const apri=h=>{location.hash=h;return invito100()};
+ assert.equal(apri('#stanza-ba1-1-1-80').id,'Ba1-1-1');assert.equal(invito100().amico,'80');assert.equal(apri('#stanza-BA2-3-2').id,'Ba2-3-2');
+ for(const h of ['','#stanza-ba1-9-9','#stanza-xx-1-1','#stanza-ba1-1-1-x','#gara=1'])assert.equal(apri(h),null,h);location.hash='';
+ // chi risponde alla prima domanda entra senza moduli, e trova la lezione da cui è partito
+ vuoto();s2set({caffe95:{stima:80,bloccata:true}});subito100();riapri();
+ assert.equal(attiva79().id,'Ba1');assert.equal(JSON.stringify(s2get().qui100),'{"k":"Ba1","c":1}');assert.ok(s2get().ripresa100.startsWith('80'));assert.equal(strada100().meta,trova100('Ba1-1-1').id);
+ console.log(`OK · Città: ${posti} posti in 35 strade, ${stanze.length} lezioni nuove (${pronti.join(', ')}). Capitoli con palestra: ${finiti.join(', ')||'nessuno'}. Colore, ripasso, ricerca, link e primo ingresso.`);
+}

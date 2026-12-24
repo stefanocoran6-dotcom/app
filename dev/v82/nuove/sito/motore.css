@@ -63,7 +63,7 @@
 .lz-n{font-size:13.500px;line-height:1.1;font-weight:760;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--scritta)}
 .lz[data-passo=prova] .lz-n{color:var(--scritta-tavolo)}
 /* la barra copre quello che le scorre sotto, tranne dove c'è il fondale */
-.lz{--dietro:var(--foglio)}.lz[data-passo=prova]{--dietro:var(--tavolo)}.lz[data-passo=fondo],.lz[data-passo=orale]{--dietro:#f7f3ff}.lz[data-passo=fine]{--dietro:#ffd43b}
+.lz{--dietro:var(--foglio)}.lz[data-passo=prova]{--dietro:var(--tavolo)}.lz[data-passo=fondo],.lz[data-passo=orale]{--dietro:#f7f3ff}
 .lz:is([data-passo=guarda],[data-passo=usa],[data-passo=nome],[data-passo=prova],[data-passo=fondo]) .lz-b{background:var(--dietro)}
 .ancora{flex:none;position:relative;z-index:2;display:block;height:0;width:100%;padding:0;border:0;background:none;color:#121b2f}
 .ancora[hidden]{display:none}
@@ -115,6 +115,9 @@
 .apre h1{margin-top:6px;margin-bottom:10px;text-shadow:0 0 14px var(--tinta),0 0 14px var(--tinta)}
 .lz.notte .apre h1{text-shadow:0 2px 12px #120a30}
 .inizio .pagina{display:flex;flex-direction:column;gap:11px;padding-top:17px;padding-bottom:14px}
+/* il primo avvio: la stessa schermata, con il nome dell'app al posto della barra e Rally che si presenta */
+.apertura .lz-b{visibility:hidden}
+.apertura .apre .dice{margin:0 auto 5px -6px}
 /* domanda e cursore: sempre in vista, anche quando la storia sopra non ci sta tutta */
 .molla{position:sticky;bottom:0;z-index:2;display:grid;gap:11px;margin-inline:-20px;padding:0 20px 8px;background:var(--foglio)}
 .molla::before{content:"";position:absolute;inset:auto 0 100%;height:11px;background:linear-gradient(to top,var(--foglio),transparent)}
@@ -142,7 +145,8 @@
 .lz input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:46px;margin:0;background:none;cursor:grab;--q:0%;touch-action:pan-y}
 .lz input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:99px;border:2.2px solid #191b21;background:linear-gradient(90deg,var(--cta) var(--q),#fff var(--q))}
 .lz input[type=range]::-moz-range-track{height:10px;border-radius:99px;border:2.2px solid #191b21;background:linear-gradient(90deg,var(--cta) var(--q),#fff var(--q))}
-.lz input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-17.500px;border:0;background:var(--pollice) center/44px no-repeat;filter:drop-shadow(1px 2px 0 #191b2155)}
+.lz input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-17.500px;border:0;border-radius:0;outline:0;box-shadow:none;background:transparent var(--pollice) center/44px no-repeat;-webkit-tap-highlight-color:transparent}
+/* niente filter qui: su iPhone metteva un quadratino bianco dietro la manopola */
 .lz input[type=range]::-moz-range-thumb{width:44px;height:44px;border:0;border-radius:0;background:var(--pollice) center/44px no-repeat}
 .lz input[type=range]:disabled{opacity:.6;cursor:default}
 .scelte{display:grid;gap:10px}
@@ -496,20 +500,24 @@
 .lz input[type=checkbox]{flex:none;width:22px;height:22px;accent-color:#7042c4;margin:0}
 .lz fieldset:disabled{opacity:.62}
 
-/* finita: l'edificio cresce e Rally ha cambiato idea */
-.fine{background:repeating-conic-gradient(from 5deg at 50% 210px,#ffe58a 0 10deg,#ffd43b 10deg 20deg);--scritta:#121b2f;--scritta-piano:#4b3c0c}
-.fine~.lz-f{background:#ffd43b;--scritta:#121b2f}
-.fine~.lz-f .cta{background:#fff}
-.fine .pagina{padding-top:4px;text-align:center;justify-items:stretch}
-.cantiere{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:2px;padding-top:calc(var(--su) + 54px);overflow:hidden}
-.casa-e svg{display:block}
-.cantiere .chi{margin-left:-8px;margin-bottom:-4px}
+/* finita: il posto del capitolo, con un altro po' di colore, e che cosa sai adesso */
+.lz .apre.fuori-e{padding-bottom:0;height:min(300px,42vh);display:flex;flex-direction:column}
+.fuori-e .posto-e{position:absolute;left:0;right:0;bottom:calc(max(100vw,min(300px,42vh)*393/380)*.107 - 6px);display:flex;justify-content:center;align-items:flex-end;gap:4px;max-width:none}
+.casa-e svg{display:block;height:calc(min(300px,42vh) - var(--su) - 96px);width:auto;overflow:visible}
+.fuori-e .chi .rally{height:calc((min(300px,42vh) - var(--su) - 96px)*.66)!important;width:auto!important;aspect-ratio:228/236}
+.lz .apre.soglia{height:min(370px,50vh)}
+.soglia>div:nth-child(2){position:relative;inset:auto;z-index:0;max-width:560px;width:100%;margin-inline:auto}
+.soglia h1{margin-bottom:0}
+.soglia .casa-e svg{height:calc(min(370px,50vh) - var(--su) - 190px);min-height:110px}
+.fine .pagina,.entrata .pagina{background:var(--foglio);border-radius:28px 28px 0 0;margin-top:-26px;position:relative;max-width:none;padding-inline:max(20px,calc(50vw - 280px))}
+.fine .pagina{padding-top:20px;text-align:center;justify-items:stretch}
 .conta-l{font-weight:700;color:var(--scritta-piano);margin-top:-8px!important}
 .cambio-idea,.sai,.fuori{background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:22px;padding:13px 17px 15px;text-align:start}
 .cambio-idea{box-shadow:0 5px 0 var(--nero)}
-.cambio-idea small{font-size:14.500px;font-weight:760;color:#4b5670}
-.cambio-idea .era{text-decoration:line-through;text-decoration-thickness:2px;color:#5d6880;margin-top:5px}
-.cambio-idea .ora-si{font-size:20px;line-height:1.24;font-weight:800;letter-spacing:-.014em;margin-top:5px}
+.cambio-idea small{display:block;font-size:14.500px;font-weight:760;color:#4b5670}
+.cambio-idea .era+small{margin-top:9px}
+.cambio-idea .era{text-decoration:line-through;text-decoration-thickness:2px;color:#5d6880;margin-top:2px}
+.cambio-idea .ora-si{font-size:20px;line-height:1.24;font-weight:800;letter-spacing:-.014em;margin-top:2px}
 .sai ul{list-style:none;display:grid;gap:7px;margin-top:7px}
 .sai li{display:flex;gap:9px;line-height:1.32}
 .sai li div{flex:none;color:#0f8a63;padding-top:2px}
@@ -518,14 +526,7 @@
 .coriandoli{position:absolute;inset:0;pointer-events:none}
 .coriandoli i{position:absolute;top:-20px;left:var(--x);width:11px;height:17px;border:2px solid #191b21;border-radius:3px;background:var(--k);animation:cade 3.200s var(--t) linear infinite}
 @keyframes cade{to{transform:translateY(340px) rotate(420deg)}}
-.apre.fuori-e{padding-bottom:22px;text-align:center}
-.apre.fuori-e>*{margin-inline:auto}
-.apre.fuori-e>:first-child{position:relative;inset:auto;z-index:0;max-width:560px}
-.apre.fuori-e::after{content:"";position:absolute;inset:auto -30% -70px;height:150px;border-radius:50% 50% 0 0;background:#6ad8ae;z-index:-1}
-.lz.notte .apre.fuori-e::after{background:#3d3a88}
 .cap-n{font-weight:740}
-.fuori-e .cantiere{padding-top:8px}
-.entrata .apre h1{margin-bottom:0}
 
 /* i passaggi: ogni posto ha il suo modo di girare pagina */
 .velo{position:absolute;inset:0;z-index:5;pointer-events:none;display:none;overflow:hidden}

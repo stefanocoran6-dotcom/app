@@ -6,7 +6,7 @@ Qui nascono le lezioni di Centcraft. Il sito sta nella cartella sopra questa, le
 
 1. Scarica tutti i file dell'artifact «Programma Centcraft» in una cartella, con la stessa struttura. `lezioni.json` ha una riga per lezione: `k` corso, `c` capitolo, `i` numero, `t` titolo, `p` idea sbagliata, `s` numero che sorprende, `b` gioco, `u` parte a fondo, `w` se è già scritta.
 2. Leggi `PROMPT.md`, poi un capitolo già fatto: `testi/ba2_4.py` è un buon modello.
-3. Scrivi `testi/<corso>_<capitolo>.py` e il racconto d'ingresso in `capitoli.py`.
+3. Scrivi `testi/<corso>_<capitolo>.py` (con `racconto(…)`, l'ingresso del capitolo) e `chiare/<corso>_<capitolo>.py`.
 4. `python3 costruisci.py Ba2` controlla e scrive `../testi/<corso>.json`. Finché ci sono «GUAIO» non va avanti. Gli «avviso» si guardano uno per uno.
 5. `python3 leve.py` controlla che ogni leva parta falsa e abbia un punto d'arrivo vero.
 6. `python3 collauda.py ba2-3 390` gioca le lezioni come uno studente. Aggiungi `sbaglia` per rispondere male. Prova anche 320 di larghezza.
@@ -48,6 +48,8 @@ Le spiegazioni stanno in `chiare/`. Oltre ai campi descritti in cima a `spiega.p
 `python3 controlli/orfani.py Nu1 2 -v` elenca i numeri orfani: quelli che compaiono senza il conto che li fa nascere. Per i capitoli in `SPIEGATI` (in `costruisci.py`) devono essere zero, se no la costruzione si ferma. Senza argomenti conta tutto il corso: al 24 dicembre 2026 ne restano circa mille negli altri capitoli.
 
 Negli stampi della palestra un passo può avere più righe: `(titolo, testo, [(che cos'è, formula, unità), …])`. `uno(tasso, volte)` e `fattore(tasso, volte)` scrivono da soli le tre operazioni di «1 € al mese per n mesi».
+
+Le consegne degli esercizi si scrivono in `fai(att, x, meta, …)`: `meta` è la frase grande, `x` quello che serve sapere, `ob='più di 4 mesi'` l'obiettivo da tenere d'occhio. I capitoli di prima le hanno in fondo al file, con `consegna(…)`, che vale più di `fai`.
 
 Nei testi: `**parola nuova**`, formule tra `\( \)`, `\A{} \B{} \C{} \D{}` colorano un numero come la lettera che gli corrisponde. Niente € dentro le formule.
 
@@ -102,7 +104,10 @@ Qui l'officina sta dentro l'app. `python3 monta.py` prepara il banco di lavoro i
 
 - `testi/`: le lezioni, un file per capitolo.
 - `chiare/`: le spiegazioni passo per passo, un file per capitolo. Le applica `spiega.py`.
-- `consegne.py`: le consegne degli esercizi.
+- `AUTORI.md`: il prompt per chi scrive o riscrive un capitolo. Vale più di `PROMPT.md` dove i due non vanno d'accordo.
+- `capitolo.py`: il banco di un capitolo solo. Più autori lavorano insieme, ognuno sui due file del suo capitolo.
+- `scheda.py`: che cosa c'è da insegnare in un capitolo.
+- `vecchi.txt`: i capitoli scritti prima della regola «spiegato fino all'ultimo passaggio». Quando uno è rifatto si toglie la sua riga.
 - `banco/`: il programma e la pagina su cui girano i controlli.
 - `controlli/`: i controlli. `orfani.py` cerca i numeri senza conto, `alti.py` i passi più alti dello schermo, `vedi_spiega.py` fa le foto delle spiegazioni, `conti.py` rifà i conti scritti nei testi, `testo.py` scrive un capitolo intero come testo, `leggi2.py` legge una lezione, `spv.py`, `dock.py`, `copre.py` e `figtutte.py` fanno le foto, `wk.py`, `wk_lez.py` e `form_wk.py` usano il motore di Safari, `b3.py` prova la pagina del link (prende le regole da `b1.py`), `tuttitest.sh` lancia i test dell'app. Aspettano il repo in `/home/claude/app`, il banco in `/home/claude/cc` e le librerie in `/tmp/libs`.
 

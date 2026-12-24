@@ -2,7 +2,7 @@
 // Un mondo ha un fondale, una cornice sotto la barra, un tavolo di lavoro, una targa per il nome nuovo,
 // un cursore suo, un passaggio suo tra una schermata e l'altra e un costume per Rally.
 import {MAPPA} from './mappa.js';
-import {costruisci,GUARDAROBA} from './citta.js';
+import {costruisci,GUARDAROBA,mx} from './citta.js';
 const B='#191b21',S='#121b2f';
 export const QUI=new URL('./',import.meta.url).href;
 const svg=(v,d,o='')=>`<svg viewBox="${v}" fill="none" stroke="${B}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ${o}>${d}</svg>`;
@@ -51,6 +51,17 @@ export function edificio(id,quota=1,{n='',alto=170,titolo=''}={}){
   const H=Math.min(145,h*108/w),q=Math.round(200-H*(.18+.82*quota)),gan=44+17*(1-quota),tav=`<svg x="3" y="55" width="108" height="145" viewBox="${v}" preserveAspectRatio="xMidYMax meet">${c}</svg>`;
   return`<svg viewBox="0 0 158 204" height="${alto}" ${capo}><ellipse cx="57" cy="198" rx="54" ry="5" fill="#145846" stroke="none" opacity=".29"/><g opacity=".2">${tav}</g><svg x="0" y="${q}" width="115" height="${202-q}" viewBox="0 ${q} 115 ${202-q}" overflow="hidden">${tav}</svg><g stroke-width="2.2"><path d="M123 193V16H136V193Z" fill="#ffda40"/><path d="${R(9,i=>`M123 ${32+18*i}L136 ${19+18*i}`)}"/><path d="M119 196V188H141V196Z" fill="${B}"/><path d="M49 10H151V18H49Z" fill="#ffda40"/><path d="M121 4H138V20H121Z" fill="#bce6ff"/><path d="M142 22H155V33H142Z" fill="#939baa"/><path d="M60 18V${gan}" stroke-width="2.4"/>${[9,41,73,105].map(z=>`<rect x="${z-2}" y="55" width="4" height="142" rx="2" fill="#ffb84f" stroke-width="1.8"/>`).join('')}${[75,110,145,180].map(z=>`<rect x="4" y="${z}" width="106" height="6" fill="#eea247"/>`).join('')}</g>${moneta(60,gan,12)}</svg>`;
 }
+
+/* ---- la città è un disegno da colorare: ogni lezione finita dà un altro po' di colore al suo edificio, dal basso in su ---- */
+const luce=k=>{const n=parseInt(k.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)/255};
+// lo stesso disegno senza colore: i contorni restano neri, i pieni diventano carta
+const carta=s=>s.replace(/(fill|stroke)="(#[0-9a-f]{6})"/gi,(z,a,k)=>k===B?z:`${a}="${mx(k,'#ffffff',a==='fill'?(luce(k)<.3?.74:.88):luce(k)<.3?.35:.62)}"`);
+let pennelli=0;
+export const livello=(id,quota)=>{const[,y]=EDIFICI[id];return quota<=0?208:206-(206-y)*Math.min(1,quota)};
+export function dipinto(id,quota=1,{alto=170,titolo=''}={}){
+  if(quota>=1)return edificio(id,1,{alto,titolo});
+  const[x,y,w,c]=EDIFICI[id],h=204-y,n='pn'+(++pennelli),o=x-60;
+  return`<svg viewBox="${x} ${y} ${w} ${h}" height="${Math.round(alto*h/200)}" fill="none" stroke="${B}" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="${titolo}"><ellipse cx="72" cy="198" rx="${(w-7)/2}" ry="5" fill="#145846" stroke="none" opacity=".29"/>${carta(c)}<clipPath id="${n}"><path class="pennello" transform="translate(0 ${livello(id,quota).toFixed(1)})" d="M${o} 0${R(9,()=>'q8-9 16 0t16 0')}V240H${o}z"/></clipPath><g clip-path="url(#${n})">${c}</g></svg>`}
 
 /* ---- i fondali: 393 x 380, il pavimento è a 338. In alto a sinistra resta calmo: lì sta il titolo ---- */
 const fon=d=>`<svg class="fondale" viewBox="0 0 393 380" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
@@ -120,3 +131,6 @@ export const mondo=(corso,cap)=>{
   if(!M[id]){M[id]=costruisci(id,riga,POSTO[id],ORDINE.indexOf(corso));EDIFICI[id]=M[id].forma}
   return M[id]};
 export const MONDI=M;
+/* I posti fissi: le altre schede dell'app stanno nella stessa città della strada */
+const FISSI={allenati:'La palestra|stadio|gara|atleta|citta|lavanda',news:'L’edicola|edicola|giornale|giornalista|citta|sole',coach:'Lo studio di Rally|biblioteca|lampadina|cuffie|colline|cielo',profilo:'Casa mia|casaalbero|casetta|-|colline|menta'};
+export const luogo=id=>{if(!M[id]){M[id]=costruisci(id,FISSI[id],3,7);EDIFICI[id]=M[id].forma}return M[id]};

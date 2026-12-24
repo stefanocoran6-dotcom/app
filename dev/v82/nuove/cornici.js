@@ -1,0 +1,63 @@
+// Le cornici di tutte le altre schermate. Sono quattro, e in italiano hanno tutte la forma della lezione: in alto la scena di un posto, sotto un foglio con gli angoli tondi.
+// Chi arriva dalla strada resta nel posto del capitolo; Allenati, News, AI Coach e Profilo hanno ognuno il loro posto.
+let tabOra100='home',pronto100=null;
+const quiOra100=()=>{const k=dove100(),q=s2get().qui100;return [k,q?.k===k&&mappa().corsi[k].caps[q.c-1]?q.c:1]};
+function usaPosto100(tab=tabOra100){
+ const [m,metti]=useState(()=>pronto100);
+ useEffect(()=>{let vivo=true;if(!m)carica100().then(x=>vivo&&metti(()=>x)).catch(()=>{});return ()=>{vivo=false}},[]);
+ const W=useMemo(()=>!m?null:tab==='home'?m.posto(...quiOra100()):m.posto(tab==='sfide'?'allenati':tab),[m,tab]);
+ useEffect(()=>{if(W)barraTelefono100(W.colori['--tinta100'])},[W]);
+ return W;
+}
+// il colore della barra del telefono segue la scena
+const barraTelefono100=k=>document.querySelector('meta[name=theme-color]')?.setAttribute('content',k);
+const Cielo100=({W})=>W&&html`<div class="cielo100" aria-hidden="true" dangerouslySetInnerHTML=${{__html:W.fondale}}></div>`;
+const Rally100=({W,posa,alto=104})=>W&&html`<span class="rally100" aria-hidden="true" dangerouslySetInnerHTML=${{__html:W.rally(POSE100[posa]||'indica',alto)}}></span>`;
+// le pose che esistono anche in costume. Le altre si avvicinano
+const POSE100={...Object.fromEntries('calmo festeggia giusto indica insegna moneta occhiolino pensa saluta scrive telefono triste'.split(' ').map(p=>[p,p])),allena:'giusto',allena2:'giusto',sfida:'pensa',coach:'saluta',coach2:'insegna',re:'festeggia',re2:'festeggia','festa-grad':'festeggia',sbircia:'occhiolino'};
+const vesti100=(W,altro)=>({...(W?.colori||{'--tinta100':'#f3f6fa','--foglio100':'#fff'}),...altro});
+const classe100=(c,W)=>c+' posto100'+(W?.notte?' notte100':'');
+// le schede in basso: Allenati, News, AI Coach, Profilo
+function Frame100({nav,tab,children,overlay}){
+ const W=usaPosto100(tab),[testa,...resto]=React.Children.toArray(children);
+ return html`<div class=${classe100('o-scr c82 scheda100',W)} style=${vesti100(W)}><div class="o-scroll"><div class="box82">
+   <header class="scena100"><${Cielo100} W=${W}/>${W&&html`<span class="casa82" aria-hidden="true" dangerouslySetInnerHTML=${{__html:W.edificio(124)}}></span>`}<${Rally100} W=${W} posa=${{news:'scrive',coach:'saluta',profilo:'occhiolino'}[tab]||'giusto'} alto=${92}/>
+    <div class="testa100"><small>${W?.nome||'\u00a0'}</small>${testa}</div></header>
+   <section class="foglio100">${resto}<div class="o-tabpad"></div></section>
+ </div></div><${TabBar} tab=${tab} go=${nav.tab}/>${overlay}</div>`;
+}
+// una pagina con il titolo in grande: attività, obiettivo, ripasso
+function Page100({nav,title,back,children,pose='indica',pill,foot,tabs=false,wide=false,tag}){
+ const W=usaPosto100();
+ return html`<div class=${classe100('o-scr page79'+(wide?' wide79':''),W)} style=${vesti100(W)}>
+  <div class="o-scroll"><div class="o-col wrap79">
+   <header class="o-top head79"><${Cielo100} W=${W}/>
+    <div class="pair79"><${IBtn} d=${D_BACK} label="Indietro" onClick=${back||nav.back}/>${tag&&html`<b>${tag}</b>`}</div>
+    <h1 class=${title.length>23?'long79':''}>${title}</h1>
+    ${pill&&html`<${Pill} rot=${0}>${pill}<//>`}
+    <${Rally100} W=${W} posa=${pose} alto=${112}/>
+   </header>
+   <section class="o-sheet body79">${children}${tabs&&html`<div class="o-tabpad"></div>`}</section>
+  </div></div>
+  ${foot&&html`<div class="o-foot foot79">${foot}</div>`}
+  ${tabs&&html`<div class="nav79"><${TabBar} tab=${nav.tabOrigine||'home'} go=${nav.tab}/></div>`}
+ </div>`;
+}
+// una stanza dell'app con la testata alta: capitolo, corso, profilo
+function Room100({tab,go,head,rally,children,tabs=true,headH=160,scrollRef,wide}){
+ const W=usaPosto100();
+ return html`<div class=${classe100('o-scr stanza100'+(wide?' o-wide':''),W)} style=${vesti100(W)}>
+  <div class="o-scroll" ref=${scrollRef}><div class="o-col" style="min-height:100%">
+   <div class="o-top" style=${{position:'relative',flex:'none',minHeight:`calc(var(--otop) + ${headH}px)`}}><${Cielo100} W=${W}/>
+    ${rally&&html`<${Rally100} W=${W} posa="indica" alto=${112}/>`}<div class="o-pad" style="position:relative;padding-bottom:18px">${head}</div></div>
+   ${children}</div></div>
+  ${tabs&&html`<${TabBar} tab=${tab} go=${go}/>`}</div>`;
+}
+// la barra delle schermate a passi: prove, calcoli, lezioni di prima
+function Barra100({onClose,onBack,n,i,title,right,mid}){
+ const W=usaPosto100(),ref=useRef(null);
+ React.useLayoutEffect(()=>{const s=ref.current?.parentElement;if(!s||!W)return;s.classList.add('passi100');s.classList.toggle('notte100',W.notte);for(const [k,v] of Object.entries(W.colori))s.style.setProperty(k,v)},[W]);
+ return html`<div class="o-top o-pad barra100" ref=${ref}><${Cielo100} W=${W}/><div class="o-rowf" style="height:44px;gap:12px;position:relative">
+  ${onBack?html`<${IBtn} d=${D_BACK} onClick=${onBack} label="Indietro"/>`:onClose?html`<${IBtn} d=${D_X} onClick=${onClose} label="Chiudi"/>`:null}
+  ${mid||(n?html`<${Seg} n=${n} i=${i}/>`:html`<span class="o-grow titolo100">${title}</span>`)}${right||null}</div></div>`;
+}

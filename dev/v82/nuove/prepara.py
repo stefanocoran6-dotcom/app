@@ -1,4 +1,4 @@
-"""Costruisce sito/palazzi.json: che cosa c'è in ogni stanza delle Basi. Legge programma e testi, non inventa niente.
+"""Costruisce sito/palazzi.json (che cosa c'è in ogni lezione già scritta), sito/strade.json (una frase per ogni capitolo) e programma.json. Legge programma e testi, non inventa niente.
 uso: python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>"""
 import json,sys,os,re
 S=sys.argv[1].rstrip('/')+'/'; QUI=os.path.dirname(os.path.abspath(__file__))+'/'
@@ -39,4 +39,7 @@ for c in out:
     for x in c['cap']:
         for l in x['lez']: l.pop('da')
 json.dump(out,open(QUI+'sito/palazzi.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+# le strade: la frase con cui Rally racconta un posto e che cosa sai alla fine, per tutti i corsi
+strade={k:{'area':c['area'],'fine':c.get('fine'),'cap':{str(x['n']):{y:x[y] for y in('f','storia','sai') if x.get(y)} for x in c['cap']}} for k,c in C.items()}
+json.dump(strade,open(QUI+'sito/strade.json','w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print(len(json.dumps(out,ensure_ascii=False)),'caratteri',[(c['k'],sum(len(x['lez']) for x in c['cap']),sum('scena' in l for x in c['cap'] for l in x['lez'])) for c in out])

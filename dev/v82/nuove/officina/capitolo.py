@@ -4,12 +4,14 @@
   python3 capitolo.py Ob1 2 gioca [3]  e poi lo gioca sul telefono (bene e male, grande e piccolo): errori, scritte sovrapposte o tagliate, passi troppo alti
   python3 capitolo.py Ob1 2 foto 3     le foto della lezione 3: tutta la pagina in colonne, e le schermate come le vede chi studia
   python3 capitolo.py Ob1 2 testo      il capitolo come testo, nell'ordine in cui si legge (per le riletture)
+  python3 capitolo.py Ob1 2 scheda     che cosa c'è da insegnare: da leggere prima di scrivere
 
 Il banco sta in /home/claude/banchi/<capitolo> (o in $CENTCRAFT_BANCHI) e si rifà ogni volta. Esce con 1 se c'è un guaio."""
 import glob,io,json,os,re,shutil,socket,subprocess,sys
 Q=os.path.dirname(os.path.realpath(__file__)); A=os.path.join(Q,'..','sito'); B=os.path.join(Q,'banco')
 K,C=sys.argv[1],int(sys.argv[2]); CHE=sys.argv[3] if len(sys.argv)>3 else 'controlla'; NOME=f'{K.lower()}_{C}'
 D=os.path.join(os.environ.get('CENTCRAFT_BANCHI','/home/claude/banchi'),f'{K}-{C}'); SITO=D+'/sito'; FOTO=D+'/foto'
+if CHE=='scheda': sys.exit(subprocess.run([sys.executable,Q+'/scheda.py',K,str(C)]).returncode)
 def lega(da,a):
     a=os.path.join(D,a)
     if os.path.lexists(a): os.remove(a)
@@ -43,7 +45,16 @@ if CHE=='controlla': sys.exit(bool(male))
 if male and CHE!='foto': print('Prima si sistemano i guai qui sopra.'); sys.exit(1)
 if not LEZ: sys.exit(1)
 
-# ---- da qui serve il browser
+# ---- da qui serve il browser. Al massimo quattro banchi alla volta: gli altri aspettano il turno, così la macchina regge
+def turno(n=4):
+    import fcntl,time
+    while True:
+        for i in range(n):
+            f=open(os.path.join(os.path.dirname(D),f'.turno{i}'),'w')
+            try: fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB); return f
+            except BlockingIOError: f.close()
+        time.sleep(1)
+TURNO=turno()
 sys.path.insert(0,Q); from foto import server; from playwright.sync_api import sync_playwright
 with socket.socket() as s: s.bind(('127.0.0.1',0)); PORTA=s.getsockname()[1]
 server(PORTA,SITO); BASE=f'http://127.0.0.1:{PORTA}/index.html'; sigla=lambda l:f"{K.lower()}-{C}-{l['i']}"; guai=[]
@@ -102,7 +113,10 @@ def foto(b,i):
     from PIL import Image
     l=next(x for x in LEZ if x['i']==i); apri=lambda g:Image.open(io.BytesIO(g.screenshot())).convert('RGB')
     # tutta la lezione in una pagina, tagliata in colonne
-    c,g=pagina(b,390,844,1.5); leggi(g,l); alto=g.evaluate("()=>Math.max(...[...document.querySelectorAll('.lungo')].map(e=>Math.ceil(e.getBoundingClientRect().top+e.scrollHeight)))"); g.set_viewport_size({'width':390,'height':min(alto+10,15000)}); g.wait_for_timeout(300); f=apri(g); c.close()
+    c,g=pagina(b,390,844,1.4); leggi(g,l); g.add_style_tag(content='.lungo,.lz,.lungo-v{height:auto!important;max-height:none!important;overflow:visible!important;position:static!important}'); alto=g.evaluate("()=>Math.max(...[...document.querySelectorAll('.lungo')].map(e=>Math.ceil(e.getBoundingClientRect().top+e.scrollHeight)))"); g.set_viewport_size({'width':390,'height':min(alto+10,9000)}); g.wait_for_timeout(300)
+    pezzi=[Image.open(io.BytesIO(g.screenshot(full_page=True,clip={'x':0,'y':y,'width':390,'height':min(6000,alto-y)}))).convert('RGB') for y in range(0,alto,6000)]; f=Image.new('RGB',(pezzi[0].width,sum(x.height for x in pezzi))); y=0
+    for x in pezzi: f.paste(x,(0,y)); y+=x.height
+    c.close()
     H=1900; n=(f.height+H-1)//H; fogli=[]
     for s in range(0,n,4):
         k=min(4,n-s); o=Image.new('RGB',(k*(f.width+14),H),'#8a93a5')

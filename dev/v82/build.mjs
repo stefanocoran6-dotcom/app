@@ -125,7 +125,7 @@ export function build82(site){
  put('ordine_en.js',rettifica(en,'en'));
  put('ordine_fr.js',rettifica(french(en),'fr'));
  let sw=read('v81/sw.js').replaceAll('centcraft-81-','centcraft-82-').replaceAll('./storage81.js','./storage82.js').replaceAll('caches.match(','localMatch(');
- sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-isola100a';");
+ sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-citta101a';");
  sw=swap(sw,'const SHELL = [','const localMatch=q=>caches.open(CACHE).then(c=>c.match(q));\nconst SHELL = ["./ordine_fr.js","./rally/calmo.svg",'+extra.map(f=>JSON.stringify('./'+f)).concat(guscio100.map(f=>JSON.stringify(f))).join(',')+',');
  sw=swap(sw,'const u = new URL(e.request.url);',"const u = new URL(e.request.url);\n  if(u.origin===self.location.origin && /^\\/v(?:80|81)\\//.test(u.pathname))return;");
  put('sw.js',sw);

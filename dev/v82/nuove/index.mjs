@@ -13,11 +13,26 @@ export function integra100(s){
  uno('const aperto=lista.find(e=>e.id===cerca);','const aperto=lista.find(e=>segno100(e,cerca));');
  uno(' const aperta=v.find(e=>e.id===ultima)||v.find(e=>note.includes(e.id));',' const aperta=v.find(e=>segno100(e,ultima))||v.find(e=>note.some(n=>segno100(e,n)));');
  s=s.replaceAll('e.l.minutes','(e.min||e.l.minutes)');
- uno(' /* IT78 */if (LANG === "it") return html`<${Learn82} nav=${nav}/>`;/* /IT78 */',' /* IT78 */if (LANG === "it") return html`<${basi100()?Casa100:Learn82} nav=${nav}/>`;/* /IT78 */');
+ uno(' /* IT78 */if (LANG === "it") return html`<${Learn82} nav=${nav}/>`;/* /IT78 */',' /* IT78 */if (LANG === "it") return html`<${Casa100} nav=${nav}/>`;/* /IT78 */');
  uno('completa=${()=>mostra95(false)}','completa=${()=>{subito100();enter(()=>auth.guest())}}');
- uno("  if(chiedi95&&!inv)body=html`<${Caffe95}","  const inv100=useMemo(()=>!dopo&&!inv&&invito100(),[]);\n  useEffect(()=>{if(inv100){subito100(inv100);enter(()=>auth.guest())}},[]);\n  if(inv100)body=html`<div class=\"o-scr\" style=\"background:#9fd8ff\"></div>`;\n  else if(chiedi95&&!inv)body=html`<${Caffe95}");
- uno('function Corso79({nav,code,vista}){','function Corso79({nav,code,vista}){\n if(PROGRAMMA100[code]&&LANG===\'it\')return html`<${Verso100} nav=${nav} code=${code}/>`;');
- const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
+ uno("  if(chiedi95&&!inv)body=html`<${Caffe95}","  const inv100=useMemo(()=>!dopo&&!inv&&invito100(),[]);\n  useEffect(()=>{if(inv100){subito100(inv100);enter(()=>auth.guest())}},[]);\n  if(inv100)body=html`<div class=\"o-scr\" style=\"background:#fff\"></div>`;\n  else if(chiedi95&&!inv)body=html`<${Apertura100}");
+ // ogni corso è una strada: chi apre un corso, o torna in città da un'attività, ci arriva davanti
+ uno('function Corso79({nav,code,vista}){','function Corso79({nav,code,vista}){\n if(LANG===\'it\')return html`<${Verso100} nav=${nav} code=${code}/>`;');
+ uno(' const vai=replace?nav.replace:nav.go;\n',' if(LANG===\'it\')return vaiStrada100(nav,x.corso.code,x.n);\n const vai=replace?nav.replace:nav.go;\n');
+ uno(' catalogo:p=>html`<${Esplora79} ...${p}/>`,'," catalogo:p=>LANG==='it'?html`<${Citta100} ...${p}/>`:html`<${Esplora79} ...${p}/>`,");
+ // i link diretti: …#impara-Bi1-5 porta davanti al capitolo 5 di quella strada
+ uno("nav.tab('home');nav.go('corso79',{code:c.code});\n     nav.go('percorso',{course:c.app.id,unit:c.caps[base?4:5].u.id});","vaiStrada100(nav,c.code,base?5:6);");
+ uno("nav.tab('home');nav.go('corso79',{code:c.code});\n       if(n)nav.go('percorso',{course:c.app.id,unit:c.caps[n-1].u.id});","vaiStrada100(nav,c.code,n);");
+ // le cornici di tutte le altre schermate prendono la forma della lezione
+ uno('function Frame82({nav,tab,children,overlay}){\n',"function Frame82({nav,tab,children,overlay}){\n if(LANG==='it'&&tab!=='home')return html`<${Frame100} nav=${nav} tab=${tab} overlay=${overlay}>${children}<//>`;\n");
+ uno('function Page79({nav,title,back,children,',"function Page79(p){return LANG==='it'?html`<${Page100} ...${p}/>`:html`<${Pagina79} ...${p}/>`}\nfunction Pagina79({nav,title,back,children,");
+ uno('function TopBar({ onClose,',"function TopBar(p){return LANG==='it'?html`<${Barra100} ...${p}/>`:html`<${BarraAlta} ...${p}/>`}\nfunction BarraAlta({ onClose,");
+ uno('function Room({ color, tab,',"function Room(p){return LANG==='it'?html`<${Room100} ...${p}/>`:html`<${Stanza} ...${p}/>`}\nfunction Stanza({ color, tab,");
+ uno('const tabRef = useRef(tab); tabRef.current = tab;','const tabRef = useRef(tab); tabRef.current = tab;tabOra100=tab;');
+ uno('    <${GameTop82} nav=${nav} g=${g} gOk=${gOk} gFatta=${gFatta} gioca=${gioca} a=${a} fila=${fila}/>','    ${GameTop82({nav,g,gOk,gFatta,gioca,a,fila})}');
+ const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')+readFileSync(qui('cornici.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
+ // lo stile delle schermate che non sono disegnate dal motore
+ uno('`;\nfunction ordInjectCss()',readFileSync(qui('casa.css'),'utf8')+'\n`;\nfunction ordInjectCss()');
  uno('const SCREENS = {',codice+'\nconst SCREENS = {\n nuova100:p=>html`<${Nuova100} key=${p.id} ...${p}/>`,\n prova100:p=>html`<${Prova100} ...${p}/>`,\n palestra100:p=>html`<${Palestra100} ...${p}/>`,');
  return s;
 }
@@ -31,5 +46,8 @@ export function integraApp100(s){
  if(!pausa.test(s))throw Error('Lezione in pausa · riferimento da aggiornare');
  return s.replace(pausa,(_,x,y)=>x+"React.createElement('span',{style:{display:'inline-block',background:'#121b2f',borderRadius:999,padding:'7px 13px'}}, "+y+")),");
 }
-export function copia100(sito){cpSync(fileURLToPath(qui('sito')),join(sito,'lezioni'),{recursive:true})}
-export const guscio100=['apri.js','motore.js','conti.js','patto.js','stampi.js','palestra.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','base.css','motore.css','palazzo.js','quadro.js','palazzo.css','palazzi.json','isola.js','isola.css','isola/scena.js','isola/posti.js','isola/monete.js','isola/rally.json','isola/rally.webp',...readdirSync(qui('sito/isola')).filter(f=>/^sardi/.test(f)).map(f=>'isola/'+f),'katex/katex.min.css','katex/katex.min.js','katex/KaTeX_Main-Regular.woff2','katex/KaTeX_Math-Italic.woff2','katex/KaTeX_AMS-Regular.woff2','katex/KaTeX_Size1-Regular.woff2','katex/KaTeX_Size2-Regular.woff2','katex/KaTeX_Size3-Regular.woff2','katex/KaTeX_Size4-Regular.woff2','bricolage.woff2','testi/Ba1.json','testi/Ba2.json','testi/Nu1.json','testi/Nu2.json',...readdirSync(qui('sito/palestra')).map(f=>'palestra/'+f)].map(f=>'./lezioni/'+f);
+// l'isola e il palazzo restano in archivio (dev/BACKUP.md): nel sito non ci vanno
+const FUORI100=/\/(isola(\/|\.|$)|palazzo\.|quadro\.js$)/;
+export function copia100(sito){cpSync(fileURLToPath(qui('sito')),join(sito,'lezioni'),{recursive:true,filter:f=>!FUORI100.test(f.split('/nuove/sito')[1]??'')})}
+const cartella=(d,re)=>readdirSync(qui('sito/'+d)).filter(f=>re.test(f)).sort().map(f=>d+'/'+f);
+export const guscio100=['apri.js','motore.js','conti.js','patto.js','stampi.js','palestra.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','strada.js','vie.js','base.css','motore.css','strada.css','palazzi.json','strade.json','katex/katex.min.css','katex/katex.min.js',...cartella('katex',/^KaTeX_(Main-Regular|Math-Italic|AMS-Regular|Size\d-Regular)\.woff2$/),'bricolage.woff2',...cartella('testi',/\.json$/),...cartella('palestra',/\.json$/)].map(f=>'./lezioni/'+f);

@@ -93,7 +93,7 @@ for l in LEZ:
             tutto+=parole(t)
             for fr in re.split(r'(?<=[.?!:])\s',frasi(t)):
                 if parole(fr)>27: avviso(l,f"frase di {parole(fr)} parole in {dove}: «{fr[:60]}…»")
-    if tutto>560: avviso(l,f'{tutto} parole prima dell’attico')
+    if tutto>1300: avviso(l,f'{tutto} parole prima dell’attico: sopra le 1.300 chi legge si stanca. Dividi i passi che ripetono, non togliere conti')
     if (l['corso'],l['cap']) in FINITI:
         f=next((p for p in l['passi'] if p['k']=='formula'),None)
         if f and not f.get('esame'): guaio(l,"mancano i nomi d'esame")

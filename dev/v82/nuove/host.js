@@ -46,21 +46,24 @@ function Nuova100({nav,rid,id,casa,da,amico}){
   const registra=v=>annota100(n.id,v);let contata=false;
   const segna=({s:voto,fondo,detto})=>{
    if(fondo)registra({f:1});if(detto)registra({d:detto});if(da==='fondo'){addXp(10);return}
-   if(contata){addXp(5);return}contata=true;
+   if(contata){addXp(5);return {fatte:sorelle.filter(fatta100).length,tot:sorelle.length}}contata=true;
    const prima=!fatta100(e);
    registra({s:voto,t:Date.now(),g:prima?0:s2get().nuove100?.[n.id]?.g||0});if(s.ripresa100)s2set({ripresa100:null});
    if(prima){s2set(q=>({basi:[...new Set([...q.basi,...n.chiavi])]}));n.chiavi.forEach(k=>K.albumLearn(k))}
    else n.chiavi.forEach(k=>K.albumReview(k,voto>=0));
    addXp(prima?20:5);s2set({lezione95:dayKey()});
-   return {fatte:sorelle.filter(fatta100).length,tot:sorelle.length};
+   return {fatte:sorelle.filter(fatta100).length,tot:sorelle.length,nuova:prima};
   };
-  // il passo dopo si sceglie quando serve: può essere una lezione, un caso o la verifica del capitolo
-  const dopo=casa?{vai:()=>nav.back()}:{t:'Continua',vai:()=>{const p=dopo91(r,e);capFatto(e.x)?apriFesta95(nav,e.x,true):p?apriPasso91(nav,r,p,true):nav.back()}};
+  // dalla strada: la lezione dopo dello stesso capitolo, poi la sua prova. Da altrove: il passo dopo del percorso, che può essere un caso o una verifica
+  const poi=()=>{const j=sorelle.indexOf(e);return sorelle.slice(j+1).concat(sorelle.slice(0,j)).find(a=>!fatta100(a))};
+  const prova=()=>!s2get().tetti100?.[e.x.corso.code+'-'+n.c];
+  const dopo=casa?{get t(){return poi()?'Prossima lezione':prova()?'Fai la prova del capitolo':'Torna in strada'},vai:()=>{const a=poi();a?nav.replace('nuova100',{rid,id:a.id,casa:true}):prova()?nav.replace('prova100',{tipo:'tetto',k:e.x.corso.code,c:n.c}):nav.back()}}
+   :{t:'Continua',vai:()=>{const p=dopo91(r,e);capFatto(e.x)?apriFesta95(nav,e.x,true):p?apriPasso91(nav,r,p,true):nav.back()}};
   carica100().then(m=>vivo&&ref.current&&m.apri(ref.current,{corso:e.x.corso.code,area:P.area,capitolo:n.c,numero:n.i,
    livello:media>=1.5?1:media<=-1?-1:0,segna,esci:()=>nav.back(),dopo,
    appunto:{testo:s.nuove100?.[n.id]?.x||'',salva:x=>registra({x})},
-   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,isola:isola100(e.x.corso.code),diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
-  })).catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
+   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
+  })).then(()=>sipario100(true)).catch(er=>{console.error(er);sipario100(true);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[id,male>=0?male:0]);
  if(!e||male<0)return html`<${Page79} nav=${nav} title="La lezione non si è caricata"><p class="copy79">Controlla la connessione e riprova.</p>${e&&html`<button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button>`}<//>`;

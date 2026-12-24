@@ -38,8 +38,12 @@ def gioco(m):
             P('Se non riesce:',b['no'])
         elif a=='disegna': P('Disegno:',dict(zip(b['x'],b['veri'])))
         elif a not in('secchi','titolo'): P(a+':',json.dumps(b,ensure_ascii=False)[:900])
-L=[l for l in json.load(open(f'{SITO}/testi/{K}.json',encoding='utf-8')) if l['cap']==C]; PR={(l['c'],l['i']):l for l in json.load(open(os.path.join(QUI,'..','..','programma.json'),encoding='utf-8'))[K]['lez']}; CAP=json.load(open(os.path.join(QUI,'..','..','programma.json'),encoding='utf-8'))[K]['cap'][str(C)]
-P(f"# {CAP['q']}\n\nIngresso: {CAP['storia']}\nQuando esci sai: {'; '.join(CAP['sai'])}")
+L=[l for l in json.load(open(f'{SITO}/testi/{K}.json',encoding='utf-8')) if l['cap']==C]; 
+if os.path.exists(f'{SITO}/corsi.json'):
+    PR={(l['c'],l['i']):l for l in json.load(open(f'{SITO}/lezioni.json',encoding='utf-8')) if l['k']==K}; CAP=next(x for c in json.load(open(f'{SITO}/corsi.json',encoding='utf-8')) if c['k']==K for x in c['cap'] if x['n']==C)
+else:
+    G=json.load(open(os.path.join(QUI,'..','..','programma.json'),encoding='utf-8'))[K]; PR={(l['c'],l['i']):l for l in G['lez']}; CAP=G['cap'][str(C)]
+P(f"# {CAP['q']}\n\nIngresso: {CAP.get('storia','(manca)')}\nAlla fine sai: {'; '.join(CAP.get('sai',['(manca)']))}")
 for l in L:
     pr=PR[C,l['i']]; P(f"\n\n## Lezione {l['i']}. {pr['t']}\n\nRally all'inizio: «{pr['p']}»  ·  cartellini: {', '.join(o[1] for o in l['scena'] if len(o)>1)}",'· '+l['storia'] if l.get('storia') else '')
     for p in l['passi']:
