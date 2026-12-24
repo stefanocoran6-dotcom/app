@@ -134,3 +134,6 @@ export const MONDI=M;
 /* I posti fissi: le altre schede dell'app stanno nella stessa città della strada */
 const FISSI={allenati:'La palestra|stadio|gara|atleta|citta|lavanda',news:'L’edicola|edicola|giornale|giornalista|citta|sole',coach:'Lo studio di Rally|biblioteca|lampadina|cuffie|colline|cielo',profilo:'Casa mia|casaalbero|casetta|-|colline|menta'};
 export const luogo=id=>{if(!M[id]){M[id]=costruisci(id,FISSI[id],3,7);EDIFICI[id]=M[id].forma}return M[id]};
+/* ---- l'aria di ogni posto: neve, pioggia, foglie, lucciole. Pochi elementi, solo transform e opacità ---- */
+const ARIA={monti:'neve',neve:'neve',pioggia:'pioggia',colline:'foglie',foresta:'foglie',campi:'foglie',stelle:'lucciole',spazio:'lucciole',faro:'lucciole',sipario:'stelline',balera:'stelline',fondale:'bolle',mare:'bolle',macchine:'vapore',torre:'vapore',citta:'foglie',nuvole:'bolle'};
+export const aria=W=>{const t=ARIA[W.paesaggio??W.id];return t?`<div class="aria ${t}" aria-hidden="true">${Array.from({length:t==='pioggia'?18:11},(_,i)=>`<i style="--x:${(i*37+(i*i*7)%23)%100}%;--t:${-((i*1.7)%7).toFixed(1)}s;--d:${(5+(i*13%40)/10).toFixed(1)}s;--q:${(.6+(i*29%50)/70).toFixed(2)}"></i>`).join('')}</div>`:''};

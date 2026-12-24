@@ -1,7 +1,7 @@
 // La strada: la schermata iniziale. Ogni capitolo è un posto, con lo stesso fondale, lo stesso edificio e lo stesso Rally che si ritrovano nella lezione.
 // Si scorre col dito da un posto all'altro: il paesaggio sfuma, gli edifici scorrono, Rally cammina e si cambia il costume.
 // La città è un disegno da colorare: ogni lezione finita dà colore al suo edificio. Quando le lezioni sono tutte fatte, la prova del capitolo lo inaugura.
-import {mondo,edificio,dipinto,livello,rally} from './mondi.js';
+import {mondo,edificio,dipinto,livello,rally,aria} from './mondi.js';
 import {oggetto} from './oggetti.js';
 import {QUARTIERI} from './mappa.js';
 export const h=(tag,attr={},...figli)=>{const e=document.createElement(tag);
@@ -12,10 +12,6 @@ const D={mappa:'M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M1
 export const ico=(k,q=22,p=2.6)=>`<svg viewBox="0 0 24 24" width="${q}" height="${q}" fill="none" stroke="currentColor" stroke-width="${p}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${D[k]}"/></svg>`;
 const calma=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const veste=(e,W)=>{for(const[k,v]of Object.entries({'--scritta':'#121b2f','--scritta-piano':'#4b5670',...W.css}))if(!/trama|cornice|pollice/.test(k))e.style.setProperty(k,v);e.classList.toggle('notte',!!W.notte)};
-
-/* ---- l'aria di ogni posto: neve, pioggia, foglie, lucciole. Pochi elementi, solo transform e opacità ---- */
-const ARIA={monti:'neve',neve:'neve',pioggia:'pioggia',colline:'foglie',foresta:'foglie',campi:'foglie',stelle:'lucciole',spazio:'lucciole',faro:'lucciole',sipario:'coriandoli',balera:'coriandoli',fondale:'bolle',mare:'bolle',macchine:'vapore',torre:'vapore',citta:'foglie',nuvole:'bolle'};
-const aria=W=>{const t=ARIA[W.paesaggio??W.id];return t?`<div class="aria ${t}" aria-hidden="true">${Array.from({length:t==='pioggia'?18:11},(_,i)=>`<i style="--x:${(i*37+(i*i*7)%23)%100}%;--t:${-((i*1.7)%7).toFixed(1)}s;--d:${(5+(i*13%40)/10).toFixed(1)}s;--q:${(.6+(i*29%50)/70).toFixed(2)}"></i>`).join('')}</div>`:''};
 
 /* ---- le cose che si toccano ---- */
 export const TIPO={Lezione:'libro',Laboratorio:'microscopio',Simulatore:'pc',Esperimento:'dadi','Caso pratico':'lente','Trova l’errore':'lente',Verifica:'cronometro','Prova scritta':'contratto',Calcolo:'grafico','Sfida sul grafico':'grafico','Scheda e due prove':'polizza',Decisione:'bivio',Confronto:'bilancia','Trova il valore':'bersaglio'};
@@ -63,7 +59,7 @@ export function strada(ospite,{leggi,azioni}){
     omino.classList.add('cammina');omino.classList.toggle('indietro',!avanti);clearTimeout(fermo);fermo=setTimeout(()=>{omino.classList.remove('cammina','indietro');azioni.qui?.(S.k,cap[qui].n)},140);
     const n=Math.max(0,Math.min(cap.length-1,Math.round(x)));if(n!==qui)arriva(n)}
   function arriva(n,subito){
-    qui=n;const w=W(n),c=cap[n];veste(tutta,w);fumetto.hidden=true;
+    qui=n;const w=W(n),c=cap[n];veste(tutta,w);azioni.tinta?.(w.css['--tinta'],w.css['--foglio']);fumetto.hidden=true;
     for(const j of[n-1,n,n+1])if(cap[j])riempi(j);
     omino.innerHTML=(subito?'':'<span class="sbuffo" aria-hidden="true"></span>')+rally(c.righe.length&&fatte(c)===c.righe.length?'giusto':subito?'saluta':'calmo',w.costume,120);
     omino.dataset.n=n;proporziona(n);segna();prima.hidden=n===0;dopo.hidden=n===cap.length-1;

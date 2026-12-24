@@ -29,6 +29,9 @@ export function integra100(s){
  uno('function TopBar({ onClose,',"function TopBar(p){return LANG==='it'?html`<${Barra100} ...${p}/>`:html`<${BarraAlta} ...${p}/>`}\nfunction BarraAlta({ onClose,");
  uno('function Room({ color, tab,',"function Room(p){return LANG==='it'?html`<${Room100} ...${p}/>`:html`<${Stanza} ...${p}/>`}\nfunction Stanza({ color, tab,");
  uno('const tabRef = useRef(tab); tabRef.current = tab;','const tabRef = useRef(tab); tabRef.current = tab;tabOra100=tab;');
+ // a ogni cambio di schermata le barre del telefono prendono il colore di quella davanti
+ uno('  const top = stack.length - 1;\n  const tabScreen',"  const top = stack.length - 1;\n  useEffect(()=>{if(LANG==='it')tingi100()});\n  const tabScreen");
+ uno('    <${TermHost}/>\n    ${dopo && html`','    ${LANG===\'it\'&&html`<i class="orlo100" aria-hidden="true"></i>`}\n    <${TermHost}/>\n    ${dopo && html`');
  uno('    <${GameTop82} nav=${nav} g=${g} gOk=${gOk} gFatta=${gFatta} gioca=${gioca} a=${a} fila=${fila}/>','    ${GameTop82({nav,g,gOk,gFatta,gioca,a,fila})}');
  const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')+readFileSync(qui('cornici.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
  // lo stile delle schermate che non sono disegnate dal motore
@@ -50,4 +53,4 @@ export function integraApp100(s){
 const FUORI100=/\/(isola(\/|\.|$)|palazzo\.|quadro\.js$)/;
 export function copia100(sito){cpSync(fileURLToPath(qui('sito')),join(sito,'lezioni'),{recursive:true,filter:f=>!FUORI100.test(f.split('/nuove/sito')[1]??'')})}
 const cartella=(d,re)=>readdirSync(qui('sito/'+d)).filter(f=>re.test(f)).sort().map(f=>d+'/'+f);
-export const guscio100=['apri.js','motore.js','conti.js','patto.js','stampi.js','palestra.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','strada.js','vie.js','base.css','motore.css','strada.css','palazzi.json','strade.json','katex/katex.min.css','katex/katex.min.js',...cartella('katex',/^KaTeX_(Main-Regular|Math-Italic|AMS-Regular|Size\d-Regular)\.woff2$/),'bricolage.woff2',...cartella('testi',/\.json$/),...cartella('palestra',/\.json$/)].map(f=>'./lezioni/'+f);
+export const guscio100=['apri.js','motore.js','conti.js','patto.js','stampi.js','palestra.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','strada.js','vie.js','base.css','motore.css','strada.css','aria.css','palazzi.json','strade.json','katex/katex.min.css','katex/katex.min.js',...cartella('katex',/^KaTeX_(Main-Regular|Math-Italic|AMS-Regular|Size\d-Regular)\.woff2$/),'bricolage.woff2',...cartella('testi',/\.json$/),...cartella('palestra',/\.json$/)].map(f=>'./lezioni/'+f);

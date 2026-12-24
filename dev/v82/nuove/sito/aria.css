@@ -1,0 +1,14 @@
+/* L'aria di ogni posto: neve, pioggia, foglie, lucciole. Vale per la strada e per le scene delle lezioni. Solo transform e opacità; --h è quanto cade */
+.aria{position:absolute;inset:0;pointer-events:none}
+.aria i{position:absolute;left:var(--x);top:-6%;width:9px;height:9px;scale:var(--q);animation:scende var(--d) var(--t) linear infinite}
+.aria.neve i{border-radius:50%;background:#fff}
+.aria.foglie i{width:13px;height:9px;border-radius:90% 0 90% 0;background:#ffffffb8}
+.aria.stelline i{width:8px;height:12px;border-radius:2px;background:#ffda48}.aria.stelline i:nth-child(3n){background:#ff9fd2}.aria.stelline i:nth-child(3n+1){background:#5fe3e0}
+.aria.pioggia i{width:3px;height:22px;border-radius:3px;background:#ffffffa0;rotate:12deg;animation-duration:calc(var(--d)*.2)}
+.aria.lucciole i{top:calc(12% + var(--q)*52%);width:5px;height:5px;border-radius:50%;background:#fff6c8;box-shadow:0 0 8px 2px #fff6c888;animation:lucciola var(--d) var(--t) ease-in-out infinite}
+.aria.bolle i{top:auto;bottom:4%;border-radius:50%;border:2px solid #ffffffb0;width:12px;height:12px;animation:esala var(--d) var(--t) linear infinite}
+.aria.vapore i{top:auto;bottom:6%;border-radius:50%;width:18px;height:18px;background:#ffffff66;animation:esala calc(var(--d)*1.400) var(--t) linear infinite}
+@keyframes scende{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-46px,calc(var(--h,330px)*1.120),0) rotate(320deg)}}
+@keyframes esala{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:1}100%{transform:translate3d(22px,calc(var(--h,330px)*-.8),0);opacity:0}}
+@keyframes lucciola{0%,100%{opacity:.1;transform:translate3d(0,0,0)}50%{opacity:1;transform:translate3d(14px,-18px,0)}}
+@media (prefers-reduced-motion:reduce){.aria{display:none}}

@@ -55,19 +55,6 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .fumetto{position:absolute;z-index:4;left:max(16px,calc(50% - 280px));right:max(16px,calc(50% - 280px));bottom:calc(100% - var(--h) + var(--pav) + 74px);background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:18px 18px 4px 18px;padding:11px 15px;font-size:16px;line-height:1.35;font-weight:660;text-wrap:pretty;animation:arriva .25s cubic-bezier(.2,.9,.3,1.200)}
 @keyframes arriva{from{opacity:0;transform:translateY(14px) scale(.97)}}
 
-/* l'aria */
-.aria{position:absolute;inset:0;pointer-events:none}
-.aria i{position:absolute;left:var(--x);top:-6%;width:9px;height:9px;scale:var(--q);animation:scende var(--d) var(--t) linear infinite}
-.neve i{border-radius:50%;background:#fff}
-.foglie i{width:13px;height:9px;border-radius:90% 0 90% 0;background:#ffffffb8}
-.coriandoli i{width:8px;height:12px;border-radius:2px;background:#ffda48}.coriandoli i:nth-child(3n){background:#ff9fd2}.coriandoli i:nth-child(3n+1){background:#5fe3e0}
-.pioggia i{width:3px;height:22px;border-radius:3px;background:#ffffffa0;rotate:12deg;animation-duration:calc(var(--d)*.2)}
-.lucciole i{top:calc(12% + var(--q)*52%);width:5px;height:5px;border-radius:50%;background:#fff6c8;box-shadow:0 0 8px 2px #fff6c888;animation:lucciola var(--d) var(--t) ease-in-out infinite}
-.bolle i{top:auto;bottom:4%;border-radius:50%;border:2px solid #ffffffb0;width:12px;height:12px;animation:sale var(--d) var(--t) linear infinite}
-.vapore i{top:auto;bottom:6%;border-radius:50%;width:18px;height:18px;background:#ffffff66;animation:sale calc(var(--d)*1.400) var(--t) linear infinite}
-@keyframes scende{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-46px,calc(var(--h)*1.120),0) rotate(320deg)}}
-@keyframes sale{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:1}100%{transform:translate3d(22px,calc(var(--h)*-.8),0);opacity:0}}
-@keyframes lucciola{0%,100%{opacity:.1;transform:translate3d(0,0,0)}50%{opacity:1;transform:translate3d(14px,-18px,0)}}
 .festa{position:absolute;inset:0;overflow:hidden}
 .festa i{position:absolute;left:var(--x);top:-14px;width:10px;height:14px;border-radius:3px;border:1.800px solid var(--nero);background:var(--k);animation:cade 1.700s var(--t) cubic-bezier(.3,.2,.7,1) both}
 @keyframes cade{to{transform:translateY(calc(var(--h) + 20px)) rotate(420deg)}}
@@ -211,4 +198,4 @@ button.riga:active{background:#ffffff70!important}
 @media (max-width:360px){.st{font-size:16px}.st h1{font-size:26px}.quadro{width:78px;height:78px}.adesso .testo b{font-size:18.500px}.testa{padding-inline:16px}.griglia{grid-template-columns:1fr 1fr}}
 @media (max-height:600px){.testa{padding-top:calc(var(--su) + 50px)}.st h1{font-size:26px}}
 @media (min-width:700px){.st h1{font-size:40px}}
-@media (prefers-reduced-motion:reduce){.aria{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

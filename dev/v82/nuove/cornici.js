@@ -6,11 +6,22 @@ function usaPosto100(tab=tabOra100){
  const [m,metti]=useState(()=>pronto100);
  useEffect(()=>{let vivo=true;if(!m)carica100().then(x=>vivo&&metti(()=>x)).catch(()=>{});return ()=>{vivo=false}},[]);
  const W=useMemo(()=>!m?null:tab==='home'?m.posto(...quiOra100()):m.posto(tab==='sfide'?'allenati':tab),[m,tab]);
- useEffect(()=>{if(W)barraTelefono100(W.colori['--tinta100'])},[W]);
+ useEffect(()=>{if(W)barraTelefono100(W.colori['--tinta100'],W.colori['--foglio100'])},[W]);
  return W;
 }
-// il colore della barra del telefono segue la scena
-const barraTelefono100=k=>document.querySelector('meta[name=theme-color]')?.setAttribute('content',k);
+/* Le barre del telefono prendono il colore della schermata davanti. Ogni schermata lo scrive sul suo strato, in cima e in fondo: chi torna davanti ritrova il suo.
+   Safari colora la barra in alto con il tema della pagina, e quella in basso con l'elemento fisso che trova sul bordo: qui è l'orlo, nelle lezioni è il loro piede. */
+const davanti100=()=>[...document.querySelectorAll('.o-layer')].filter(e=>e.style.visibility!=='hidden').at(-1);
+const tema100=su=>{document.querySelector('meta[name=theme-color]')?.setAttribute('content',su);if(matchMedia('(max-width:520px)').matches)for(const e of [document.documentElement,document.body])e.style.backgroundColor=su};
+function tingi100(){
+ const e=davanti100();if(!e)return;const k=getComputedStyle(e.firstElementChild||e).backgroundColor,base=/^rgb\(/.test(k)?k:'#f4f6fa',orlo=document.querySelector('.orlo100');
+ tema100(e.dataset.su||base);if(orlo){orlo.style.setProperty('--orlo',e.dataset.giu||base);orlo.classList.toggle('sfuma',!!e.querySelector('.o-tabs'))}
+}
+function barraTelefono100(su,giu,ospite){
+ const e=ospite?ospite.closest('.o-layer'):davanti100();
+ if(e){if(su)e.dataset.su=su;if(giu)e.dataset.giu=giu;tingi100()}else if(su)tema100(su);
+ if(giu&&ospite)ospite.style.background=giu;
+}
 const Cielo100=({W})=>W&&html`<div class="cielo100" aria-hidden="true" dangerouslySetInnerHTML=${{__html:W.fondale}}></div>`;
 const Rally100=({W,posa,alto=104})=>W&&html`<span class="rally100" aria-hidden="true" dangerouslySetInnerHTML=${{__html:W.rally(POSE100[posa]||'indica',alto)}}></span>`;
 // le pose che esistono anche in costume. Le altre si avvicinano

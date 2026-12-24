@@ -2,7 +2,7 @@
 // La città è un disegno da colorare: ogni lezione finita dà colore al suo edificio. Vale per tutti i corsi, con le lezioni nuove e con quelle di prima.
 // Non c'è un registro a parte: conta quello che hai già finito. Qui si aggiungono solo le prove superate, i giri di ripasso e il posto dove sei.
 const GIRI100=[1,3,7,16,35,80];
-let motore100;const carica100=()=>motore100??=import('./lezioni/apri.js').then(m=>pronto100=m).catch(e=>{motore100=null;throw e});
+let motore100;const carica100=()=>motore100??=import('./lezioni/apri.js').then(m=>{m.colori?.(barraTelefono100);return pronto100=m}).catch(e=>{motore100=null;throw e});
 const elenco100=k=>sequenza91(rotta79(k)).filter(e=>e.nuova);
 const sigla100=e=>`${e.x.corso.code}-${e.nuova.c}-${e.nuova.i}`;
 const trova100=id=>elenco100(id.split('-')[0]).find(e=>sigla100(e)===id);

@@ -24,17 +24,21 @@ const lettere=()=>{if(!carattere){carattere=new FontFace('Bricolage',`url(${new 
 async function prepara(ospite,corsi,conti=true){
   const radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'});radice.replaceChildren();lettere();
   const box=h('div',{});
-  const [T]=await Promise.all([Promise.all(corsi.map(testiDi)),conti&&pronte(),foglio(radice,u('base.css')),foglio(radice,u('motore.css')),foglio(radice,u('katex/katex.min.css'))]);
+  const [T]=await Promise.all([Promise.all(corsi.map(testiDi)),conti&&pronte(),foglio(radice,u('base.css')),foglio(radice,u('aria.css')),foglio(radice,u('motore.css')),foglio(radice,u('katex/katex.min.css'))]);
   radice.append(box);return{radice,box,T:Object.fromEntries(corsi.map((k,i)=>[k,T[i]]))}}
+/* L'app può ascoltare i colori della scena, per dare la stessa tinta alle barre del telefono: colori(f) con f(sopra, sotto, ospite) */
+let ascolta;export const colori=f=>{ascolta=f};
+const conTinta=(ospite,azioni)=>({tinta:(su,giu)=>ascolta?.(su,giu,ospite),...azioni});
+const suona=(ospite,o)=>lezione({...o,info:{...o.info,tinta:ascolta&&((su,giu)=>ascolta(su,giu,ospite))}});
 export async function apri(ospite,{corso,area,capitolo,numero,info,livello,appunto,segna,esci,dopo}){
   const{box,T}=await prepara(ospite,[corso]),l=T[corso].find(x=>x.cap===capitolo&&x.i===numero);if(!l)throw Error('Lezione mancante');
   const nota=h('textarea',{class:'appunto','aria-label':'Il tuo appunto',placeholder:'Scrivi qui il dubbio: resta salvato con la lezione.'});nota.value=appunto.testo;nota.addEventListener('input',()=>appunto.salva(nota.value));
-  lezione({box,l,mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello,nota,info,segna,esci,dopo});
+  suona(ospite,{box,l,mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello,nota,info,segna,esci,dopo});
 }
 /* Il primo avvio è già la prima lezione: stessa scena, stessa domanda, stesso cursore. Poi l'app riprende la lezione dalla spiegazione */
 export async function apertura(ospite,{avanti,salvataggio}){
   const{box,T}=await prepara(ospite,['Ba1'],false),l=T.Ba1.find(x=>x.cap===1&&x.i===1);
-  lezione({box,l:{...l,passi:l.passi.filter(p=>p.k==='stima'),fondo:[],tosta:null,piana:null},mondo:mondo('Ba1',1),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),segna:()=>({}),esci(){},dopo:null,
+  suona(ospite,{box,l:{...l,passi:l.passi.filter(p=>p.k==='stima'),fondo:[],tosta:null,piana:null},mondo:mondo('Ba1',1),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),segna:()=>({}),esci(){},dopo:null,
     info:{id:'apertura',titolo:l.t??'Quanti caffè compri tra vent’anni?',i:1,tot:1,cap:1,capi:1,diretto:true,apertura:{avanti,salvataggio}}});
   pronte()}
 /* Un posto della città per le schermate che non sono disegnate dal motore: il capitolo k-c, oppure un posto fisso ('news', 'coach'…) */
@@ -47,20 +51,20 @@ export const posto=(k,c)=>{const id=k+(c||'');if(!posti.has(id)){const W=c?mondo
 const palestre={},palestraDi=k=>palestre[k]??=fetch(u(`palestra/${k}.json`)).then(r=>r.ok?r.json():Promise.reject(Error(k))).catch(e=>{delete palestre[k];throw e});
 export async function allena(ospite,{corso,area,capitolo,che,stato,segna,seme,apri,chiedi,esci}){
   const[P,{box}]=await Promise.all([palestraDi(`${corso}-${capitolo}`),prepara(ospite,[])]),caso=che==='caso';
-  lezione({box,l:{passi:[caso?{k:'caso',...P.caso}:{k:'palestra',stampi:P.stampi}],fondo:[],scena:[],diversa:caso?'Il caso':'Palestra'},mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),dopo:null,esci,segna:()=>({}),
+  suona(ospite,{box,l:{passi:[caso?{k:'caso',...P.caso}:{k:'palestra',stampi:P.stampi}],fondo:[],scena:[],diversa:caso?'Il caso':'Palestra'},mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),dopo:null,esci,segna:()=>({}),
     info:{id:`${che}-${corso}${capitolo}`,titolo:caso?P.caso.t:'La palestra',cap:capitolo,chiedi,palestra:{stato,segna,seme,apri}}})}
 /* La strada e la città. L'app manda i progressi, qui si aggiungono i disegni e le frasi di ogni lezione già scritta */
 const dati={},datiDi=f=>dati[f]??=fetch(u(f)).then(r=>r.ok?r.json():Promise.reject(Error(f))).catch(e=>{delete dati[f];throw e});
-async function schermata(ospite){const radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'});lettere();await Promise.all([foglio(radice,u('strada.css')),carattere.load().catch(()=>{})])}
+async function schermata(ospite){const radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'});lettere();await Promise.all([foglio(radice,u('aria.css')),foglio(radice,u('strada.css')),carattere.load().catch(()=>{})])}
 export async function strada(ospite,{leggi,azioni}){
   const[P,V]=await Promise.all([datiDi('palazzi.json'),datiDi('strade.json'),schermata(ospite)]);
   const ricche=()=>{const D=leggi(),p=P.find(c=>c.k===D.k),v=V[D.k];
     return{...D,cap:D.cap.map(c=>{const x=p?.cap.find(y=>y.n===c.n);return{...v?.cap[c.n],...c,extra:D.nuovo?x?.extra:null,righe:c.righe.map(r=>{const l=r.i&&x?.lez.find(y=>y.i===r.i);return l?.scena?{...r,o:l.scena.map(s=>s[0]),adesso:l.adesso}:r})}})}};
-  const p=inStrada(ospite,{leggi:ricche,azioni});
+  const p=inStrada(ospite,{leggi:ricche,azioni:conTinta(ospite,azioni)});
   // la lezione che stai per aprire si scarica mentre guardi la strada
   (self.requestIdleCallback??setTimeout)(()=>{pronte();if(P.some(c=>c.k===p.corso()))testiDi(p.corso()).catch(()=>{});for(const f of['motore.css','katex/katex.min.css'])fetch(u(f)).catch(()=>{})});
   return p}
-export async function citta(ospite,cose){await schermata(ospite);return inCitta(ospite,cose)}
+export async function citta(ospite,cose){await schermata(ospite);return inCitta(ospite,{...cose,azioni:conTinta(ospite,cose.azioni)})}
 /* Solo domande, prese dalle lezioni già scritte. tipo «tetto»: tutto il capitolo; tipo «riaccendi»: una per stanza.
    stanze: [{k,c,i,t,giro}], giro cambia la domanda a ogni ritorno */
 const TIPI=['domanda','tosta','piana'],presa=(l,t)=>t==='domanda'?l.passi.find(p=>p.k==='domanda')??l.domanda:l[t];
@@ -70,7 +74,7 @@ export async function interroga(ospite,{tipo,corso,capitolo,stanze,soglia,seme=0
     for(const t of['tosta','domanda','piana'])for(const s of S)if(D.length<5){const q=presa(trova(s),t);if(q)D.push({...q,s})}}
   else D=stanze.map(s=>{const l=trova(s);for(let j=0;j<3;j++){const q=presa(l,TIPI[((s.giro??0)+1+j)%3]);if(q)return{...q,s}}}).filter(Boolean);
   const passi=D.map(({s,...q},j)=>({...q,k:'domanda',id:j,stanza:s.t,chi:`${s.k}-${s.c}-${s.i}`,cartello:tipo==='tetto'?'La prova del capitolo':`Dalla lezione «${s.t}»`}));
-  const da=()=>lezione({box,l:{passi,fondo:[],scena:[]},mondo:mondo(corso,capitolo),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),dopo,esci,
+  const da=()=>suona(ospite,{box,l:{passi,fondo:[],scena:[]},mondo:mondo(corso,capitolo),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),dopo,esci,
     info:{id:'prova-'+corso+capitolo,titolo:tipo==='tetto'?'Test del capitolo':'Ripasso',cap:capitolo,tot:passi.length,chiedi,prova:{tipo,soglia:Math.min(soglia??0,passi.length),ancora:()=>da()}},
     segna:v=>segna({...v,esiti:v.esiti.map(([id,sbagli])=>[passi[id].chi,sbagli])})});
   da()}

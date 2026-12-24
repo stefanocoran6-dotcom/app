@@ -8,7 +8,7 @@ export function citta(ospite,{leggi,azioni}){
   const campo=h('input',{type:'search',placeholder:'Cerca: mutuo, ETF, opzioni…','aria-label':'Cerca in tutta la città',enterkeyhint:'search',autocomplete:'off',oninput:()=>{clearTimeout(attesa);attesa=setTimeout(trova,140)}}),via=h('button',{type:'button',class:'via-x',hidden:true,'aria-label':'Cancella la ricerca',onclick:()=>{campo.value='';trova();campo.focus()}},'×');
   const zone=h('nav',{class:'zone','aria-label':'Le zone della città'}),corpo=h('div',{class:'corpo'}),esito=h('div',{class:'corpo esito',hidden:true});
   const pagina=h('div',{class:'vie'},h('header',{},h('div',{class:'riga-t'},h('button',{type:'button',class:'tasto','aria-label':'Indietro',onclick:()=>azioni.indietro()},raw(ico('sx',24,3))),h('h1',{},'La città')),h('label',{class:'campo'},raw(ico('lente',21,2.6)),campo,via),zone),corpo,esito);
-  let attesa;radice.querySelector('.vie')?.remove();radice.append(pagina);
+  let attesa;radice.querySelector('.vie')?.remove();radice.append(pagina);azioni.tinta?.(getComputedStyle(pagina.querySelector('header')).backgroundColor,getComputedStyle(pagina).backgroundColor);
 
   // una strada vista di fianco. Si disegna solo quando sta per entrare nello schermo
   const occhio=new IntersectionObserver(v=>{for(const x of v)if(x.isIntersecting){occhio.unobserve(x.target);disegna(x.target)}},{root:pagina,rootMargin:'500px 0px'});
