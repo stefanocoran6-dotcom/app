@@ -4,6 +4,8 @@ La versione di Centcraft che era online il 24 dicembre 2026 è il commit **`d712
 
 La nuova versione si sviluppa nel ramo `claude/trusting-franklin-dfnqr1` e parte da lì. È online dal 24 dicembre 2026, ore 22:05: il commit `babe2ae` di `main`, con le Basi della finanza («I miei soldi» e «Prima di investire») rifatte nei testi e nei disegni.
 
+I disegni in 3D di quella versione sono stati scartati e rifatti nello stile di Rally. Chi li rivolesse li trova, sorgenti compresi, nel commit `babe2ae`.
+
 ## Per tornare indietro
 
 Basta chiedere a Claude «torna alla versione del backup d712589». A mano: un commit nuovo su `main` con i file di quella versione, senza cancellare la storia.

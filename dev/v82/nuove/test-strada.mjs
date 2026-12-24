@@ -5,30 +5,32 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const via=f=>new URL('../../../sfide/sito/'+f,import.meta.url),sito=f=>readFileSync(via(f),'utf8');
-const [{OGG},{mondo,sagoma,luogo,dipinto,rally,livello},{TIPO}]=await Promise.all(['oggetti.js','mondi.js','strada.js'].map(f=>import(via('lezioni/'+f))));
+const [{RESI,reso},{mondo,sagoma,luogo,dipinto,rally,livello},{TIPO}]=await Promise.all(['oggetti.js','mondi.js','strada.js'].map(f=>import(via('lezioni/'+f))));
 const palazzi=JSON.parse(sito('lezioni/palazzi.json')),strade=JSON.parse(sito('lezioni/strade.json'));
 
 /* 1. ogni capitolo di ogni corso è un posto: un nome, un edificio che si colora, un paesaggio, un costume, e che cosa si impara */
-const nomi=new Set();let posti=0,tre=0;
-// i disegni modellati in 3D sono foto: ognuna di quelle nominate deve esserci davvero
-const foto=(x,id)=>{for(const [,f] of x.matchAll(/(?:src|href)="(file:[^"]+)"/g))assert.ok(existsSync(new URL(f)),id+' manca la foto '+f);return x};
+const nomi=new Set();let posti=0;
+// lo stile è uno solo: tinte piatte, niente contorno nero, niente sfumature, niente filtri. E ogni file nominato in un disegno deve esserci davvero
+const ALTRO_STILE=/Gradient|<filter|(?:fill|stroke)="(?:#000|#000000|#191b21|#121b2f|#1a1a1a|black)"(?! opacity)/i;
+const disegno=(x,id)=>{assert.match(x,/^(<svg .*<\/svg>|<div class="diorama".*<\/div>)$/s,id);assert.doesNotMatch(x,ALTRO_STILE,id+' ha un pezzo di un altro stile');assert.doesNotMatch(x,/NaN|undefined/,id);for(const [,f] of x.matchAll(/(?:src|href)="(file:[^"]+)"/g))assert.ok(existsSync(new URL(f)),id+' manca il file '+f);return x};
+const vestito=(c,id)=>{const x=rally('saluta',c);assert.match(x,/<img [^>]*><svg /,id+' senza il costume '+c);disegno(x.match(/<svg .*<\/svg>/s)[0],id)};
+for(const n of Object.keys(RESI)){const o=reso(n);assert.ok(o.w>0&&o.h>0&&o.b>.5&&o.b<=1,n);disegno(sito(`lezioni/resi/${n}.svg`),n);assert.ok(existsSync(via(`lezioni/resi/p/${n}.webp`)),n+' manca in piccolo')}
 for(const [k,C] of Object.entries(strade)){
  const cap=Object.values(C.cap);assert.ok(cap.length,k);assert.ok(C.fine?.trim(),k+' senza traguardo');
  cap.forEach((x,i)=>{
   const id=k+'-'+(i+1),W=mondo(k,i+1);posti++;
-  assert.ok(sagoma(W.edificio),id+' senza edificio');assert.match(foto(W.fondale(),id),/^(<svg .*<\/svg>|<div class="diorama".*<\/div>)$/s,id);assert.ok(W.css['--tinta']&&W.css['--foglio']&&W.css['--cta'],id+' senza colori');
+  assert.ok(sagoma(W.edificio),id+' senza edificio');assert.ok(W.css['--tinta']&&W.css['--foglio']&&W.css['--cta'],id+' senza colori');disegno(W.fondale(true),id);disegno(W.fondale(),id);vestito(W.costume,id);
   assert.ok(W.nome&&!nomi.has(W.nome),id+' stesso nome di un altro posto: '+W.nome);nomi.add(W.nome);
   assert.ok(x.f?.trim(),id+' senza la domanda da cui parte');assert.ok(!x.sai||x.sai.length===3,id+' «Alla fine sai» ha tre righe');
-  // il colore sale con la quota, e il disegno di carta e quello a colori hanno la stessa sagoma
+  // il colore sale con la quota: sotto c'è il palazzo di gesso, sopra lo stesso a colori con il pennello che lo scopre. Sulla facciata, l'oggetto del capitolo
   const alti=[0,.25,.5,1].map(q=>livello(W.edificio,q));assert.ok(alti.every((y,j)=>!j||y<alti[j-1]),id+' il colore non sale');
-  for(const alto of[200,60])for(const q of[0,.4,1]){const d=foto(dipinto(W.edificio,q,{alto}),id);assert.match(d,/^<svg .*<\/svg>$/s,id);if(d.startsWith('<svg class="p3"')){tre++;
-   // un palazzo in 3D: prima il gesso, poi il colore, e sulla facciata l'oggetto del capitolo
-   assert.equal(d.includes('class="pennello"'),q<1,id);assert.ok(alto<110?d.includes('tutti.webp'):d.includes('-gesso.webp'),id);if(W.insegna)assert.ok(d.includes('skewY'),id+' senza insegna')}}
+  if(W.insegna)assert.ok(reso(W.insegna),id+' manca l’insegna '+W.insegna);
+  for(const alto of[200,60])for(const q of[0,.4,1]){const d=disegno(dipinto(W.edificio,q,{alto}),id);assert.equal(d.includes('class="pennello"'),q<1&&(q>0||alto>110),id);if(W.insegna)assert.ok(d.includes(`resi/p/${W.insegna}.webp`),id+' senza insegna')}
  });
 }
 assert.equal(Object.keys(strade).length,35);assert.equal(posti,269);
-for(const t of['allenati','news','coach','profilo']){const W=luogo(t);assert.ok(sagoma(W.edificio)&&W.nome,t);assert.match(rally('saluta',W.costume),/<img /)}
-for(const [t,o] of Object.entries(TIPO))assert.ok(OGG[o],`${t}: manca il disegno «${o}»`);
+for(const t of['allenati','news','coach','profilo']){const W=luogo(t);assert.ok(sagoma(W.edificio)&&W.nome,t);if(W.costume!=='-')vestito(W.costume,t);disegno(W.fondale(true),t)}
+for(const [t,o] of Object.entries(TIPO))assert.ok(RESI[o],`${t}: manca il disegno «${o}»`);
 
 /* 2. le lezioni nuove: scena, frase, domanda, esercizio con un obiettivo, spiegazione a passi, abbastanza domande per la prova del capitolo */
 const pronti=palazzi.filter(c=>existsSync(via(`lezioni/testi/${c.k}.json`))),stanze=[],finiti=[];
@@ -39,7 +41,7 @@ for(const c of pronti){
   let prove=0;
   for(const l of x.lez){
    const id=`${c.k}-${x.n}-${l.i}`,t=T.find(a=>a.cap===x.n&&a.i===l.i);stanze.push(id);
-   assert.ok(t,id);assert.ok(l.scena.length>1&&l.scena.every(([o])=>OGG[o]),id);
+   assert.ok(t,id);assert.ok(l.scena.length>1&&l.scena.every(([o])=>RESI[o]),id);
    assert.ok(l.adesso&&l.adesso.length<=95,id+' '+l.adesso?.length);assert.ok(l.dom?.trim().endsWith('?'),id+' '+l.dom);assert.ok(l.p,id);
    if(t.diversa){assert.ok(t.passi.length===1&&t.domanda&&t.invito.endsWith('?')&&!l.sotto,id);for(const q of[t.tosta,t.piana,t.domanda]){prove++;assert.equal(q.opz.filter(o=>o[1]).length,1,id)}continue}
    assert.ok(t.fondo.some(p=>p.k==='perche'),id);

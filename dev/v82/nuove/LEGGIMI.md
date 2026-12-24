@@ -1,8 +1,8 @@
 # La città di Rally e le lezioni nuove
 
-Tutta l'app italiana ha un aspetto solo, quello delle lezioni: in alto la scena di un posto con un colore, sotto un foglio con gli angoli tondi, contorni scuri, oggetti in 3D, Rally in costume.
+Tutta l'app italiana ha un aspetto solo, quello delle lezioni: in alto la scena di un posto con un colore, sotto un foglio con gli angoli tondi, bottoni e cartelli con il contorno scuro, disegni nello stile di Rally, Rally in costume.
 
-- **La strada** è la scheda Impara. Un corso è una strada, un capitolo è un edificio con il suo posto intorno, una lezione è una riga del foglio. L'edificio comincia come modellino di gesso bianco: ogni lezione finita lo colora dal basso, la prova del capitolo colora la punta.
+- **La strada** è la scheda Impara. Un corso è una strada, un capitolo è un edificio con il suo posto intorno, una lezione è una riga del foglio. L'edificio comincia bianco, di gesso: ogni lezione finita lo colora dal basso, la prova del capitolo colora la punta.
 - **La città** è la mappa: tutte le strade di tutti i corsi, più la ricerca.
 - **Allenati, News, AI Coach e Profilo** hanno ognuno il loro posto (la palestra, l'edicola, lo studio di Rally, casa mia) e usano gli stessi oggetti delle lezioni.
 
@@ -14,22 +14,22 @@ Vale per tutti i 35 corsi. Quelli già riscritti stanno in `BASI` dentro `prepar
   - `apri.js`: l'unica porta tra l'app e tutto il resto (`apri`, `apertura`, `interroga`, `allena`, `strada`, `citta`, `posto`, `oggettoDi`).
   - `strada.js`, `strada.css`: la strada e il foglio del capitolo. `vie.js`: la città.
   - `motore.js`, `motore.css`: la lezione. `aria.css`: i posti che si muovono, le gocce di colore, le luci. `base.css`: i colori e i caratteri comuni.
-  - `mondi.js`: per ogni capitolo il posto, i colori, l'edificio e il costume di Rally. `citta.js` e `mappa.js`: i disegni di riserva, per quello che non è ancora modellato.
-  - `oggetti.js`: gli oggetti di scena. `disegni.js`: grafici e figure. `materia.js`: volume e luce dei grafici.
-  - `resi.js`, `luoghi.js`, `palazzi.js` e le cartelle `resi/`, `luoghi/`, `edifici/`: i disegni in 3D. **Generati** da `studio/elenco.py`. `resi/p/` sono gli stessi oggetti in piccolo.
+  - `mondi.js`: per ogni capitolo il posto, i colori, l'edificio e il costume di Rally. `mappa.js` è l'elenco dei 269 capitoli, `citta.js` le tinte e i pezzi piccoli.
+  - `mano.js`: la mano di Rally, cioè le tinte e i ferri con cui è disegnato tutto. `palazzi1–3.js`, `luoghi1–3.js`, `costumi1.js`: le ricette di edifici, sfondi e costumi, che prendono i colori del capitolo e si disegnano al momento. `oggetti.js`: gli oggetti di scena. `disegni.js`: grafici e figure. `materia.js`: volume e luce dei grafici.
+  - `resi.js` e `resi/`: gli oggetti già disegnati, uno per file. **Generati** da `studio/come-rally/esporta.mjs`. `resi/p/` sono gli stessi in piccolo.
   - `conti.js`: il piccolo linguaggio dei conti, uguale nelle lezioni, nella palestra e nei controlli. `patto.js`: la lezione diversa con la bilancia. `stampi.js` e `palestra.js`: gli esercizi con numeri sempre nuovi e il caso lungo.
   - `testi/<corso>.json`: le lezioni. `palestra/<corso>-<capitolo>.json`: gli stampi, il caso e le letture. **Generati** da `officina/costruisci.py`.
   - `palazzi.json`, `strade.json`: che cosa c'è in ogni riga del foglio. **Generati** da `prepara.py`.
 - `casa.js`: la strada, la città, le prove e il primo avvio come schermate dell'app. `host.js`: le lezioni nuove dentro la sequenza di Impara. `cornici.js`: la cornice di tutte le altre schermate e gli oggetti nelle righe, nelle notizie e nelle figurine. `casa.css`: il loro aspetto.
-- `studio/`: dove nascono i disegni in 3D. Si comincia da `studio/GUIDA.md`.
+- `studio/come-rally/`: dove nascono i disegni. Si comincia da `studio/come-rally/LEGGIMI.md`.
 - `officina/`: dove si scrivono le lezioni. Si comincia da `officina/AUTORI.md`.
 - `prova/`: la pagina con l'app intera da provare sul telefono prima di pubblicare.
 - `programma.json`: titolo, idea di partenza e lezioni di origine. **Generato** da `prepara.py`.
-- `index.mjs`: gli agganci alla build. `test-strada.mjs`: i controlli.
+- `index.mjs`: gli agganci alla build. `sigla.mjs` e `sigla-disegni.json`: le figure della sigla di apertura. `test-strada.mjs`: i controlli.
 
-## I disegni in 3D
+## I disegni
 
-Ogni oggetto, luogo ed edificio è un modello scritto in Python e fotografato con Blender: niente immagini prese da fuori. Se un modello manca, l'app mostra da sola il disegno di prima. Per aggiungerne uno: si scrive la funzione in `studio/`, si guarda la bozza, si fa la foto definitiva, poi `python elenco.py` la porta in `sito/`. L'insegna bianca di un edificio resta vuota: ci va l'oggetto del capitolo, messo dal codice.
+Tutto quello che si vede è disegnato con le regole di Rally: tre tinte piatte per ogni forma (ombra, luce, un lampo piccolo), forme tonde, niente contorno nero, niente sfumature. Le regole complete stanno in `studio/come-rally/GUIDA.md`. `test-strada.mjs` controlla che ogni capitolo abbia edificio, sfondo, insegna e costume, e che nessun disegno torni a un altro stile. I disegni in 3D di prima (scartati) sono nel commit `babe2ae`.
 
 ## Che cosa viene salvato
 

@@ -1,8 +1,7 @@
-// Prova di conversione automatica: i disegni piatti di prima (tratto nero, un colore per forma) riscritti con la regola di Rally.
+// Conversione automatica dei disegni rimasti in da-ridisegnare.mjs: quelli piatti di prima (tratto nero, un colore per forma) riscritti con la regola di Rally.
 // via il tratto nero; ogni forma piena diventa ombra + luce spostata verso il sole + lampo; i tratti interni prendono il tono scuro di quello che hanno sotto.
 import {createRequire} from 'node:module'; import {writeFileSync,readFileSync} from 'node:fs'; const {chromium}=createRequire('/')('playwright');
-const src=readFileSync('/home/user/app/dev/v82/nuove/sito/oggetti.js','utf8').replace(/import \{RESI\}[^\n]*\n/,'const RESI={};\n').replace(/import\.meta\.url/g,'"file:///x/"'); writeFileSync('prove/ogg-vecchi.mjs',src);
-const {OGG}=await import('./prove/ogg-vecchi.mjs'); const nomi=(process.argv[2]||'').split(',').filter(Boolean); const K=nomi.length?nomi:Object.keys(OGG);
+const {OGG}=await import('./da-ridisegnare.mjs'); const nomi=(process.argv[2]||'').split(',').filter(Boolean); const K=nomi.length?nomi:Object.keys(OGG);
 const b=await chromium.launch(),q=await b.newPage({viewport:{width:1200,height:900}});
 await q.setContent('<body></body>');
 const out=await q.evaluate(([OGG,K])=>{

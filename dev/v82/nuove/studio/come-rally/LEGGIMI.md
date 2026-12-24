@@ -1,17 +1,14 @@
-# Come Rally: prova di stile (24 dicembre 2026)
+# Come Rally: dove nascono i disegni
 
-Disegni fatti con le regole del disegno di Rally. È una prova: **niente di questa cartella entra nell'app** finché lo stile non viene scelto.
+Lo stile dell'app, scelto il 24 dicembre 2026. Ogni disegno segue le regole di quello di Rally (`sito/rally/calmo.svg`): tre tinte piatte per forma, luce in alto a sinistra, forme tonde, niente contorno nero, niente sfumature. Chi disegna comincia da `GUIDA.md`.
 
-La regola, letta da `sito/rally/calmo.svg`:
-- ogni forma ha tre tinte piatte: ombra sotto, luce spostata in alto a sinistra, un lampo piccolo;
-- niente contorno nero, niente sfumature;
-- forme tonde e larghe; l'ombra di un pezzo su un altro è la stessa forma spostata, al 50%;
-- a terra un ovale nero al 18%, come il suo.
+- `../../sito/mano.js`: le tinte e i ferri (`vol`, `su`, `terra`, `moneta`, `occhio`…). Li usa anche l'app mentre gira.
+- `oggetti*.mjs`: i 125 oggetti. `esporta.mjs` li porta in `sito/resi/` (SVG), in `sito/resi/p/` (156 px) e scrive le misure in `sito/resi.js`.
+- Palazzi, sfondi e costumi stanno in `sito/palazzi1–3.js`, `sito/luoghi1–3.js`, `sito/costumi1.js`: prendono i colori del capitolo e si disegnano al momento.
+- `accessori.mjs`: le otto pose di Rally che portano qualcosa (bandana, cuffie, corona, maschera…) → `dev/v82/rally/`.
+- `apertura.mjs`: il disegno del primo avvio (`dev/v82/lettura.svg`) e le figure della sigla (`nuove/sigla-disegni.json`).
+- `segni.mjs`: la moneta del percorso, la coppa e la casa del mutuo.
+- `banco.mjs`: fotografa oggetti, palazzi, sfondi e costumi come si vedranno nell'app e dice che cosa non va.
+- `da-ridisegnare.mjs`: 88 oggetti di prima che nessuna lezione usa, ancora con il contorno nero: idee per i prossimi argomenti. `converti.mjs` ne dà una prima versione nello stile nuovo, da rifinire a mano.
 
-I file:
-- `mano.mjs`: le tinte e i ferri (`vol`, `su`, `moneta`, `occhio`).
-- `oggetti.mjs`: sei oggetti disegnati a mano. `luoghi.mjs`: il palazzo e l'interno della banca. `costume.mjs`: visiera e papillon senza contorno.
-- `converti.mjs`: applica la regola da solo ai 213 disegni di `sito/oggetti.js`. Provato su tutti: si riconoscono tutti, più semplici di quelli a mano.
-- `esporta.mjs`: scrive le immagini nella cartella `pronti/`, alla misura dell'app.
-
-Prima di lanciarli: `mkdir -p prove pronti`. Serve Playwright, già installato nell'ambiente.
+Dopo ogni modifica: `node sfide/prepara-sito.mjs` dalla radice e `node dev/v82/nuove/test-strada.mjs`. Le foto di prova finiscono in `prove/`, che git ignora. Serve Playwright, già installato nell'ambiente.

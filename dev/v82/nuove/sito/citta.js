@@ -1,12 +1,12 @@
 // La città: da una riga di mappa.js nasce un mondo intero. Forma dell'edificio, insegna, sfondo, colori,
 // tavolo di lavoro, cornice, cursore, costume e passaggio si combinano, e due capitoli non sono mai uguali.
 // Qui ci sono i colori e i pezzi piccoli; palazzi, sfondi e costumi stanno nelle loro ricette (palazzi*.js, luoghi*.js, costumi1.js).
-const B='#191b21',S='#121b2f',w='#fff',Y='#ffeb8c',G='#ffda48',V='#bce6ff',L='#eca24b',Lo='#c47a2c',M='#85eabe',Mv='#46c79b',Ac='#68baff',cr='#fff3cd';
+const B='#191b21',S='#121b2f',w='#fff',G='#ffda48',L='#eca24b',Lo='#c47a2c',M='#85eabe',Mv='#46c79b',cr='#fff3cd';
 const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const url=(a,b,d)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${a}" height="${b}" viewBox="0 0 ${a} ${b}" fill="none" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`)}")`;
 const hx=h=>[1,3,5].map(i=>parseInt((h.length===4?'#'+[...h.slice(1)].map(c=>c+c).join(''):h).slice(i,i+2),16));
 export const mx=(a,b,t)=>{const p=hx(a),q=hx(b);return'#'+p.map((v,i)=>Math.round(v+(q[i]-v)*t).toString(16).padStart(2,'0')).join('')};
-const P=(d,f='none',o='')=>`<path d="${d}" fill="${f}" ${o}/>`,Q=(x,y,a,b,f,r=0,o='')=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="${r}" fill="${f}" ${o}/>`,C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`,ns='stroke="none"';
+const P=(d,f='none',o='')=>`<path d="${d}" fill="${f}" ${o}/>`,Q=(x,y,a,b,f,r=0,o='')=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="${r}" fill="${f}" ${o}/>`,C=(x,y,r,f,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
 /* ---- le tinte: t fondo, A D R edificio, c bottone, o accento ---- */
 const chiaro=(t,A,D,Rr,c,o=G)=>({t,A,D,R:Rr,c,o,f:mx(t,w,.88),v:mx(t,w,.34),b:mx(t,w,.62),p:mx(t,'#3a4a68',.1)});
 const scuro=(t,A,D,Rr,c,o=G)=>({t,A,D,R:Rr,c,o,f:mx(t,'#000000',.14),v:mx(t,'#000000',.32),b:mx(t,'#000000',.14),p:mx(t,w,.1),notte:1});
