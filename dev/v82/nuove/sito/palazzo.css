@@ -96,6 +96,9 @@ h1{font-size:var(--h,24px);line-height:1.08;font-weight:800;letter-spacing:-.02e
 .pietra{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin-top:9px;padding:11px 12px 9px;background:#8d80bd;border:2.8px solid var(--nero);border-radius:20px 13px 23px 12px/15px 21px 13px 20px;color:#121b2f;text-align:center;box-shadow:inset 0 -6px 0 #0000001f}
 .pietra:nth-of-type(even){border-radius:12px 22px 14px 21px/20px 14px 22px 13px;width:calc(100% - 18px);margin-left:18px}
 .pietra.si{background:#cebcff}
+.scavo+.scavo{margin-top:16px;border-top:3px solid var(--nero);border-radius:26px}
+.pietra .su{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.1}.pietra .giu{font-size:13px;font-weight:600;line-height:1.25;color:#2a2346;text-wrap:balance}
+.lettura{display:grid;gap:3px;text-align:start;padding:12px 15px 13px;margin-top:10px;border:2.200px solid var(--nero);border-radius:17px;background:#fff;color:#121b2f;text-decoration:none;line-height:1.3}.lettura b{font-size:17px;font-weight:800;text-decoration:underline;text-underline-offset:3px}.lettura span{font-size:15.500px;font-weight:560}.lettura small{font-size:14px;font-weight:600;color:#4b5670}
 .pietra .f{display:block;width:100%;font-size:17px;overflow:hidden}.tex{display:inline-block;white-space:nowrap}.pietra .n{font-size:14px;font-weight:750}
 
 /* la città vista da lontano */

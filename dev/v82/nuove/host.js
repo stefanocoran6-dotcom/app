@@ -1,6 +1,8 @@
 // Lezioni nuove (prova): prendono il posto di quelle vecchie dentro il percorso del corso. Le attività che le seguono restano.
 // Ogni lezione nuova tiene l'identificativo della prima da cui nasce, così i segnalibri salvati valgono ancora.
 // I progressi si scrivono sulle chiavi delle lezioni da cui nascono: chi le aveva già finite non perde niente.
+// Una lezione che non nasce da nessuna di quelle vecchie (da: []) sta dopo quella prima di lei, e il suo progresso vive solo in nuove100:
+// niente chiavi inventate nelle figurine o in «basi».
 const PROGRAMMA100=__PROGRAMMA__;
 const codaTipi100=/^(grafico|calcoli|test):/;
 const titolo100=t=>t.replace(/\u00a0/g,' ').replace(/[’']/g,"'").trim().toLowerCase();
@@ -8,6 +10,7 @@ function ordina100(x,righe){
  const P=PROGRAMMA100[x.corso.code];if(!P)return righe;
  const nuove=P.lez.filter(l=>l.c===x.n),usate=new Set(),fuori=[];
  for(const n of nuove){
+  if(!n.da.length&&fuori.length){const base=fuori.findLast(r=>r.screen==='lezione');fuori.push({...base,id:'nuova:'+n.id,key:'nuova:'+n.id,titolo:n.t,obiettivo:'5 min',min:5,nuova:{...n,chiavi:[],ls:[]}});continue}
   const da=n.da.map(titolo100),vecchie=righe.filter(r=>r.screen==='lezione'&&da.includes(titolo100(r.titolo)));
   if(!vecchie.length){console.error('Lezione nuova senza origine',n.t);return righe}
   vecchie.forEach(r=>usate.add(r));
@@ -18,7 +21,7 @@ function ordina100(x,righe){
  return fuori.concat(righe.filter(r=>!usate.has(r)));
 }
 const segno100=(e,id)=>e.id===id||!!e.nuova?.chiavi.some(k=>'lez:'+k===id);
-const fatta100=e=>e.nuova?e.nuova.chiavi.every(isHad):isHad(e.key);
+const fatta100=e=>e.nuova?e.nuova.chiavi.length?e.nuova.chiavi.every(isHad):!!s2get().nuove100?.[e.nuova.id]?.t:isHad(e.key);
 /* Chiedi a Rally: la chat di sempre, aperta sopra la lezione. Rally riceve la pagina che hai davanti, la tua risposta e come deve spiegare.
    Una chat per ogni pagina: se c'è già, si riapre dov'era */
 const COME100=`
@@ -37,7 +40,7 @@ function Nuova100({nav,rid,id,casa,da,amico}){
  useEffect(()=>{
   if(!e)return;
   let vivo=true;const n=e.nuova,P=PROGRAMMA100[e.x.corso.code],cap=P.cap[n.c],s=s2get();
-  markSeen(e.l);memorizza79(e.l);segna91(r,e);
+  if(n.chiavi.length){markSeen(e.l);memorizza79(e.l)}segna91(r,e);
   const sorelle=sezione91(e.x).filter(a=>a.nuova);
   const voti=Object.values(s.nuove100||{}).filter(v=>v.t).sort((a,b)=>b.t-a.t).slice(0,4),media=voti.length?voti.reduce((a,v)=>a+(v.s||0),0)/voti.length:0;
   const registra=v=>annota100(n.id,v);let contata=false;

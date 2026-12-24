@@ -14,7 +14,7 @@ function stato100(){
   if(fatta100(e))luci[id]={fioca:!!q.t&&oggi-giorno100(q.t)>=GIRI100[Math.min(q.g||0,5)]};
   if(q.f)fondo[id]=1;
  }
- return {luci,fondo,tetti:{...s.tetti100},qui:s.qui100,serie:streakDays(),posta:s.stime95?.giorno!==dayKey(),ripassato:s.riaccese100===dayKey(),aMeta:s.ripresa100?'Ba1-1-1':null};
+ return {luci,fondo,palestra:{...s.palestra100},caso:{...s.caso100},tetti:{...s.tetti100},qui:s.qui100,serie:streakDays(),posta:s.stime95?.giorno!==dayKey(),ripassato:s.riaccese100===dayKey(),aMeta:s.ripresa100?'Ba1-1-1':null};
 }
 // il corso che stai seguendo ha il palazzo?
 function basi100(){if(invito100())return true;const r=attiva79(),x=piano91(r).prossimo?.x||r.caps.at(-1);return !!PROGRAMMA100[x.corso.code]}
@@ -38,7 +38,7 @@ function Casa100({nav}){
   invitato();window.addEventListener('hashchange',invitato);
   const altri=Object.keys(mappa().corsi).filter(k=>!PROGRAMMA100[k]).length;
   carica100().then(m=>vivo&&ref.current&&m.casa(ref.current,{corsi:BASI100,primo:!Object.keys(s2get().nuove100||{}).length,leggi:stato100,altri:{t:'Altre materie',p:`Azioni, obbligazioni, derivati: ${altri} corsi`},
-   azioni:{entra:id=>vai(id),fondo:id=>vai(id,'fondo'),tetto:(k,c)=>{qui100(k,c);nav.go('prova100',{tipo:'tetto',k,c})},riaccendi:ids=>nav.go('prova100',{tipo:'riaccendi',ids}),
+   azioni:{entra:id=>vai(id),fondo:id=>vai(id,'fondo'),tetto:(k,c)=>{qui100(k,c);nav.go('prova100',{tipo:'tetto',k,c})},riaccendi:ids=>nav.go('prova100',{tipo:'riaccendi',ids}),allena:(k,c,che)=>{qui100(k,c);nav.go('palestra100',{k,c,che})},
     posta:()=>nav.go('sfida95'),altri:()=>nav.go('catalogo'),qui:qui100,chiedi:chiedi100,indirizzo:casa0100}})).then(p=>{
    if(!p||!vivo)return;casa.current=p;
    // le schermate aperte sopra lasciano la casa dov'è: quando torna visibile si guarda che cosa è cambiato
@@ -72,6 +72,22 @@ function Prova100({nav,tipo,k,c,ids}){
   return ()=>{vivo=false};
  },[male>=0?male:0]);
  if(male<0)return html`<${Page79} nav=${nav} title="Le domande non si sono caricate"><p class="copy79">Controlla la connessione e riprova.</p><button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button><//>`;
+ return html`<div ref=${ref} style="position:fixed;inset:0;z-index:70;background:#fff"></div>`;
+}
+/* la palestra e il caso lungo di un capitolo. Qui si salvano solo gli esiti: gli esercizi li fa il motore, con numeri sempre nuovi */
+function Palestra100({nav,k,c,che}){
+ const ref=useRef(null),[male,riprova]=useState(0);
+ useEffect(()=>{
+  let vivo=true;const id=k+'-'+c,posto=che==='caso'?'caso100':'palestra100',stato=s2get()[posto]?.[id]||{};
+  const segna=(es,x)=>{const prima=s2get()[posto]?.[id]||{};
+   if(es){if((x.n||0)>(prima[es]?.n||0))addXp(prima[es]?.n?3:10)}else if((x.n||0)>(prima.n||0))addXp(10);
+   s2set(q=>({[posto]:{...q[posto],[id]:es?{...q[posto]?.[id],[es]:x}:x}}))};
+  const cap=PROGRAMMA100[k].cap[c].q;
+  carica100().then(m=>vivo&&ref.current&&m.allena(ref.current,{corso:k,area:PROGRAMMA100[k].area,capitolo:c,che,stato,segna,chiedi:rally100(nav,`${che}_${k}${c}`,che==='caso'?'Il caso':'Palestra',cap),esci:nav.back}))
+   .catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
+  return ()=>{vivo=false};
+ },[male>=0?male:0]);
+ if(male<0)return html`<${Page79} nav=${nav} title="Gli esercizi non si sono caricati"><p class="copy79">Controlla la connessione e riprova.</p><button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button><//>`;
  return html`<div ref=${ref} style="position:fixed;inset:0;z-index:70;background:#fff"></div>`;
 }
 // Dal catalogo, un corso di base porta alla sua via

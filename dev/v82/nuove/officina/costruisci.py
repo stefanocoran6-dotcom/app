@@ -15,7 +15,8 @@ import spiega; spiega.carica(); SPIEGATE={f"{l['corso']}-{l['cap']}-{l['i']}" fo
 # le consegne degli esercizi stanno tutte in un posto solo (consegne.py)
 from consegne import C,RIGHE
 for l in LEZ:
-    s=f"{l['corso']}-{l['cap']}-{l['i']}"; m=next(p for p in l['passi'] if p['k']=='mani')
+    s=f"{l['corso']}-{l['cap']}-{l['i']}"; m=next((p for p in l['passi'] if p['k']=='mani'),None)
+    if not m: continue  # la stanza diversa non ha un esercizio come le altre
     for z,v in [(m,C.get(s))]+[(z,C.get((s,n))) for n,z in enumerate(m.get('parti',[]))]:
         if v:
             z['meta']=scrivi.T(v[0])
@@ -38,23 +39,28 @@ def testi(x,p=''):
         for k,y in x.items():
             if k not in('calc','ok','k','att','t','corso','serve','fonti','url','scena'): yield from testi(y,f'{p}.{k}')
 def parole(t): return len(re.sub(r'\\\(.*?\\\)','x',t).split())
+# i capitoli portati a livello d'esame: qui valgono le regole nuove (nomi d'esame, titoletti che dicono il contenuto, Gulpease)
+FINITI={('Nu1',2)}; GULP=[]; import gulpease
 visti=set(); conta=collections.Counter()
 for l in LEZ:
     k=(l['corso'],l['cap'],l['i'])
     if k not in PR: guaio(l,'non è nel programma'); continue
     if k in visti: guaio(l,'scritta due volte')
     visti.add(k); pr=PR[k]
-    kk=[p['k'] for p in l['passi']]
-    if kk[-1]!='formula' or 'mani' not in kk or 'domanda' not in kk or 'disegno' not in kk: guaio(l,f'passi: {kk}')
-    if [p['k'] for p in l['fondo']]!=['perche','quandono','spiega']: guaio(l,'attico incompleto')
-    m=next(p for p in l['passi'] if p['k']=='mani')
-    if m['att']!=pr['a']: avviso(l,f"attività cambiata: {pr['a']} → {m['att']}"); pr['a']=m['att']
+    kk=[p['k'] for p in l['passi']]; diversa=l.get('diversa')
+    if diversa:
+        if not (l.get('domanda') and l.get('invito','').endswith('?')): guaio(l,'la stanza diversa deve avere una domanda per i ripassi e un invito che finisce con ?')
+    else:
+        if kk[-1]!='formula' or 'mani' not in kk or 'domanda' not in kk or 'disegno' not in kk: guaio(l,f'passi: {kk}')
+        if [p['k'] for p in l['fondo']]!=['perche','quandono','spiega']: guaio(l,'attico incompleto')
+    m=next((p for p in l['passi'] if p['k']=='mani'),{})
+    if m and m['att']!=pr['a']: avviso(l,f"attività cambiata: {pr['a']} → {m['att']}"); pr['a']=m['att']
     # un numero già in punti (20) con il formato % diventerebbe 2.000%
-    for z in [m]+m.get('parti',[]):
+    for z in ([m] if m else [])+m.get('parti',[]):
         for k in (z.get('leva') or {}).get('comandi',[z.get('leva') or {}]):
             if str(k.get('u','')).startswith('%') and k.get('max',0)>1.5: guaio(l,f"cursore «{k['nome']}»: {k['u']} con numeri fino a {k['max']}")
     n=0
-    for q in [p for p in l['passi'] if p['k']=='domanda']+[l['piana'],l['tosta']]+([m['scelte']['difendi']] if m.get('scelte',{}).get('difendi') else [])+[z for z in m.get('parti',[]) if z.get('opz')]:
+    for q in [p for p in l['passi'] if p['k']=='domanda']+([l['domanda']] if l.get('domanda') else [])+[l['piana'],l['tosta']]+([m['scelte']['difendi']] if m.get('scelte',{}).get('difendi') else [])+[z for z in m.get('parti',[]) if z.get('opz')]:
         sparge(l,q,n); n+=1
         g=max(len(o[0]) for o in q['opz'] if o[1]); s=max(len(o[0]) for o in q['opz'] if not o[1])
         if g>s*1.45 and g>28: avviso(l,f"la risposta giusta è la più lunga ({g} contro {s}): «{q['q'][:45]}»")
@@ -72,6 +78,15 @@ for l in LEZ:
             for fr in re.split(r'(?<=[.?!:])\s',t):
                 if parole(fr)>27: avviso(l,f"frase di {parole(fr)} parole in {dove}: «{fr[:60]}…»")
     if tutto>560: avviso(l,f'{tutto} parole prima dell’attico')
+    if (l['corso'],l['cap']) in FINITI:
+        l['minuti']=6 if diversa else 2+round(tutto/180)  # 180 parole al minuto, più due minuti per giocare: è quello che promette il palazzo
+        f=next((p for p in l['passi'] if p['k']=='formula'),None)
+        if f and not f.get('esame'): guaio(l,"mancano i nomi d'esame")
+        for d in (p for p in l['passi'] if p['k']=='disegno'):
+            for t in d['passi']:
+                if t[0] in('Di che cosa parliamo','Il conto','La differenza','Perché succede'): guaio(l,f'titoletto che non dice il contenuto: «{t[0]}»')
+        g=gulpease.lezione(l); GULP.append((g,l))
+        if g<70: avviso(l,f'indice Gulpease {g:.0f}: sotto 70')
     if len(l.get('vero') or '')<20: avviso(l,'manca «portala fuori»')
     if len(l.get('adesso',''))>95: avviso(l,'«adesso» troppo lungo')
     for o in l.get('scena',[]):
@@ -84,7 +99,7 @@ for l in LEZ: per[l['corso'],l['cap']].append(l)
 for c,x in per.items():
     x.sort(key=lambda l:l['i']); ap=[(l['passi'][0]['k'],'opz' in l['passi'][0]) for l in x]
     for a,b in zip(x,x[1:]):
-        g=lambda l:next(next((k for k in('leva','scene','fila','conto','indizi','tratta','simula','scelte','coppie','disegna','stime','lancia','parti') if k in p),'') for p in l['passi'] if p['k']=='mani')
+        g=lambda l:next((next((k for k in('leva','scene','fila','conto','indizi','tratta','simula','scelte','coppie','disegna','stime','lancia','parti') if k in p),'') for p in l['passi'] if p['k']=='mani'),l.get('diversa',''))
         if g(a)==g(b): avviso(b,f'stesso gioco della lezione prima ({g(b)})')
     for a,b,d in zip(ap,ap[1:],ap[2:]):
         if a==b==d: avvisi.append(f'{c}: tre aperture uguali di fila')
@@ -105,4 +120,14 @@ for c in CO:
         if any(k[0]==c['k'] and k[1]==x['n'] for k in visti) and not x.get('storia'): print('manca il racconto di',c['k'],x['n'])
 open(f'{SITO}/corsi.json','w',encoding='utf-8').write('[\n'+',\n'.join(json.dumps(c,ensure_ascii=False,separators=(',',':')) for c in CO)+'\n]\n')
 if not guai: open(f'{SITO}/lezioni.json','w',encoding='utf-8').write('[\n'+',\n'.join(json.dumps(l,ensure_ascii=False,separators=(',',':')) for l in prog)+'\n]\n')
+# la palestra e il caso lungo dei capitoli finiti
+import stampi; os.makedirs(f'{SITO}/palestra',exist_ok=True)
+for f in sorted(glob.glob(f'{Q}/palestra/*_*.py')):
+    if os.path.basename(f)[0]=='_': continue
+    k,n=os.path.basename(f)[:-3].split('_'); d=stampi.costruisci(f); open(f"{SITO}/palestra/{k.capitalize()}-{n}.json",'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
+    for dove,t in testi({a:b for a,b in d.items()}):
+        if dove.endswith(('.conto','.fm','.id','.tol','.u')): continue
+        z=re.search(VIETATE,t,re.I)
+        if z: guai.append(f"palestra {k}.{n}: parola vietata in {dove}: «{z[0]}»")
+if GULP: print('Gulpease dei capitoli finiti:',' '.join(f"{l['cap']}.{l['i']}={g:.0f}" for g,l in GULP))
 print(f"{len(visti)} lezioni scritte, risposte giuste per posto {dict(sorted(conta.items()))}, guai {len(guai)}, avvisi {len(avvisi)}"); sys.exit(bool(guai))

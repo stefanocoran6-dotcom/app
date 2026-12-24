@@ -1,0 +1,83 @@
+// La stanza diversa: una trattativa con la bilancia. Chi compra ha dei limiti, e li dice solo quando li superi.
+// Nessun numero sta qui: prezzo, tasso, prima offerta, leve, limiti e battute arrivano dai dati della lezione.
+import {fmt,riempi} from './conti.js';
+import {OGG} from './oggetti.js';
+const va=(i,n)=>(1-(1+i)**-n)/i;
+/* quanto vale oggi un'offerta: a subito, n rate da r, la prima tra q mesi */
+export const oggi=(o,i)=>o.a+o.r*va(i,o.n)/(1+i)**(o.q-1);
+export const somma=o=>o.a+o.r*o.n;
+/* che cosa non va a chi compra, nell'ordine in cui lo dice. Se manca poco lo fa capire */
+export const rifiuta=(o,L)=>o.q<L.q?'q':o.n>L.n?'n':o.r>L.r?(o.r<=L.r*1.15?'rq':'r'):o.a>L.a?(o.a<=L.a*1.2?'aq':'a'):null;
+const MESI=q=>q===1?'un mese':q===12?'un anno':q+' mesi',NERO='#191b21';
+
+export const patto=T=>{const{h,raw,testo,schermo,cta,foglio,esito,pagina,cornice,scena,corsa,segui,st,info,testata,accendi,finisci,calma,segnaScelta}=T;
+  /* la bilancia: a sinistra quello che vendi, a destra quello che ti danno, visto da oggi */
+  const bilancia=(cosa,prezzo)=>{const[v,d]=OGG[cosa],[w,a]=v.split(' ').map(Number),q=88/w;
+    const piatto=`<path d="M0 0L-46 64M0 0L46 64" stroke-width="2"/>`,sotto=`<path d="M-54 64H54Q46 83 0 83T-54 64z" fill="#fff"/>`;
+    const e=raw(`<svg viewBox="0 4 340 146" role="img" aria-label="La bilancia"><g stroke="${NERO}" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M170 30V134" stroke-width="7"/><path d="M130 144h80l-9-12h-62z" fill="#eaa84f"/>
+      <g class="sx">${piatto}<svg x="-44" y="${64-a*q}" width="88" height="${a*q}" viewBox="${`0 0 ${w} ${a}`}" overflow="visible" stroke-width="${2.6/q}">${d}</svg>${sotto}</g>
+      <g class="dx">${piatto}<g class="soldi"></g>${sotto}</g>
+      <g class="asta"><path d="M-96 0H96" stroke-width="7"/><circle r="7.500" fill="#ffda48"/></g></g></svg>`,'bilancia-p'),q1=s=>e.querySelector(s);
+    let ang=0,meta=0,giro;const posa=()=>{const r=ang*Math.PI/180,x=96*Math.cos(r),y=96*Math.sin(r);q1('.asta').setAttribute('transform',`translate(170 32) rotate(${ang.toFixed(2)})`);q1('.sx').setAttribute('transform',`translate(${(170-x).toFixed(1)} ${(32-y).toFixed(1)})`);q1('.dx').setAttribute('transform',`translate(${(170+x).toFixed(1)} ${(32+y).toFixed(1)})`)};
+    const pesa=val=>{const n=Math.max(1,Math.min(12,Math.round(val/1000)));q1('.soldi').innerHTML=Array.from({length:n},(_,k)=>{const col=k%2?14:-14,al=Math.floor(k/2)*7;return`<path d="M${col-15} ${62-al}v-5a15 4.500 0 0 1 30 0v5a15 4.500 0 0 1-30 0z" fill="${k>=n-2?'#ffda48':'#ffb332'}" stroke-width="1.800"/>`}).join('');
+      meta=Math.max(-13,Math.min(13,(val-prezzo)/prezzo*95));cancelAnimationFrame(giro);if(calma){ang=meta;return posa()}const passo=()=>{ang+=(meta-ang)*.2;if(Math.abs(meta-ang)<.06)ang=meta;posa();if(ang!==meta&&e.isConnected)giro=requestAnimationFrame(passo)};posa();giro=requestAnimationFrame(passo)};
+    return{e,pesa}};
+
+  return p=>{const i=p.i,P=p.prezzo,V=o=>oggi(o,i),righeOfferta=o=>`${o.a?fmt(o.a,'e0')+' subito, poi ':''}${o.n} rate da ${fmt(o.r,'e0')}, la prima tra ${MESI(o.q)}`;
+    let gara=st.partite=(st.partite??-1)+1,L=p.limiti[gara%p.limiti.length],O={...p.offerta},forza=p.pazienza,sai={};
+    p.titolo=info.titolo;
+    // che cosa sa Rally quando gli chiedi aiuto: la proposta sul tavolo, non i limiti nascosti
+    p.perRally=()=>`Trattativa. ${p.x}\nProposta sul tavolo: ${righeOfferta(O)}. In tutto ${fmt(somma(O),'e0')}. Oggi vale ${fmt(V(O),'e0')}.\nLo studente deve arrivare a una proposta che oggi vale almeno ${fmt(P,'e0')} e che ${p.chi} accetta.\n${saputo()}\nRegola: ${p.quindi}`;
+    const saputo=()=>{const x=[sai.q!=null&&`prima rata non prima di ${MESI(sai.q)}`,sai.n!=null&&`al massimo ${sai.n} rate`,...['r','a'].flatMap(k=>{const n=k==='r'?'al mese':'subito',{si,no}=sai[k]??{};return[si!=null&&`${fmt(si,'e0')} ${n} va bene`,no!=null&&`${fmt(no,'e0')} ${n} è troppo`]})].filter(Boolean);return x.length?`Che cosa sa già di ${p.chi}: ${x.join('; ')}.`:''};
+    const bolla=(chi,t)=>h('p',{class:chi?'':'io'},chi&&h('small',{},chi),testo(t));
+
+    /* 1. il messaggio: l'offerta sembra buona */
+    const messaggio=()=>{testata();const chat=h('div',{class:'fc'},bolla(p.chi,p.apre)),qui=h('div',{class:'pila'});
+      const scelto=(b,firma)=>{for(const x of T2)x.disabled=true;b.classList.add(firma?'no':'si');qui.replaceChildren(esito(firma?'no':'si',testo(firma?p.dopofirma:p.dopoconta)));if(!firma)st.s++;segui(qui);cta('Trattiamo',tavolo)};
+      const T2=[[p.firma,true],[p.conta,false]].map(([t,firma])=>h('button',{type:'button',class:'tessera sx',onclick:e=>scelto(e.currentTarget,firma)},t));
+      if(st.tutto)return schermo('inizio',p,[scena(),pagina(h('p',{},testo(p.x)),chat,...T2,esito('no',testo(p.dopofirma)),esito('si',testo(p.dopoconta)))],()=>{accordo({a:p.limiti[0].a,r:p.limiti[0].r-20,n:p.limiti[0].n,q:p.limiti[0].q})});
+      schermo('inizio',p,[scena(),pagina(h('p',{},testo(p.x)),chat,h('div',{class:'pila'},T2),qui)])};
+
+    /* 2. il tavolo: quattro leve, la bilancia, e uno che dice di no. Sta tutto in una schermata: chi tratta deve vedere insieme le tre cose */
+    const tavolo=()=>{const B=bilancia(p.cosa,P),peso=h('b',{}),tutto=h('b',{}),diff=h('b',{}),chat=h('div',{class:'fc detto-p',role:'status'},h('p',{},testo(gara?p.ancora:p.consegna)));
+      const aggiorna=()=>{const v=V(O);B.pesa(v);peso.textContent=fmt(v,'e0');tutto.textContent=fmt(somma(O),'e0');const d=Math.round(v)-P;diff.textContent=d<0?`mancano ${fmt(-d,'e0')}`:d?`${fmt(d,'e0')} in più`:'pari';diff.className=d<0?'meno':'piu'};
+      // per riproporre bisogna cambiare qualcosa
+      let pronta,detta={...O};const uguale=()=>['a','r','n','q'].every(k=>O[k]===detta[k]),pulsante=()=>{leve.hidden=false;pronta=cta(`Proponi a ${p.chi}`,proponi,{fermo:uguale()})},mossa=()=>{aggiorna();if(pronta)pronta.disabled=uguale()};
+      const sotto={},leva=k=>{const c=p.leve[k],out=h('output',{}),r=h('input',{type:'range',min:c.min,max:c.max,step:c.step,'aria-label':c.nome,oninput:()=>{O={...O,[k]:+r.value};mostra();mossa()}});sotto[k]=h('small',{});
+        const mostra=()=>{r.style.setProperty('--q',(r.value-c.min)/(c.max-c.min)*100+'%');out.textContent=fmt(+r.value,'e0');r.setAttribute('aria-valuetext',out.textContent)};r.value=O[k];mostra();return h('div',{class:'leva riga-l'},h('span',{},c.nome),h('div',{},k==='r'?corsa(r):r),out,sotto[k])};
+      const opz={},tasti=(k,nome)=>{const c=p.leve[k],B2=opz[k]=c.opz.map(v=>h('button',{type:'button','aria-pressed':String(v===O[k]),onclick:()=>{O={...O,[k]:v};B2.forEach((b,j)=>b.setAttribute('aria-pressed',String(c.opz[j]===v)));mossa()}},nome(v)));return h('div',{class:'leva riga-l'},h('span',{},c.nome),h('div',{class:'segmenti',role:'group','aria-label':c.nome},B2))};
+      const fiato=()=>testata(Array.from({length:p.pazienza},(_,k)=>k<forza),`Pazienza di ${p.chi}: ${forza}`);
+      /* quello che scopri resta scritto sotto la sua leva. Le scelte già rifiutate si spengono */
+      const nota=()=>{for(const k of['r','a']){const{si,no,quasi}=sai[k]??{};sotto[k].textContent=[si!=null&&`${fmt(si,'e0')} va bene`,no!=null&&`${fmt(no,'e0')} è ${quasi?'un po’ troppo':'troppo'}`].filter(Boolean).join(', ')}
+        for(const k of['n','q'])if(sai[k]!=null)opz[k].forEach((b,j)=>{const v=p.leve[k].opz[j],via=k==='n'?v>sai.n:v<sai.q;b.disabled=via&&v!==O[k];b.classList.toggle('mai',via)})};
+      const impara=no=>{const fin=no?['q','n','r','a'].indexOf(no[0]):4;for(const k of['r','a'])if(['q','n','r','a'].indexOf(k)<fin&&!(sai[k]?.si>=O[k]))sai[k]={...sai[k],si:O[k]};
+        if(no==='q')sai.q=L.q;if(no==='n')sai.n=L.n;const k=no?.[0];if((k==='r'||k==='a')&&!(sai[k]?.no<=O[k]))sai[k]={...sai[k],no:O[k],quasi:no.length>1};nota()};
+      const proponi=()=>{const no=rifiuta(O,L),v=V(O),dice=t=>chat.replaceChildren(bolla(p.chi,t)),chiude=(...f)=>{leve.hidden=true;pronta=null;foglio(...f);corpoSu()};detta={...O};impara(no);
+        if(!no&&v>=P-.5){dice(p.dice.si);accendi(p);segnaScelta(fmt(v,'e0'));const d=Math.round(v)-P;return chiude('si','Affare fatto!',[testo(`Oggi vale ${fmt(v,'e0')}: ${d?fmt(d,'e0')+' più dell’auto.':'quanto l’auto.'}`)],'Guarda che cosa hai firmato',()=>accordo(detta))}
+        forza--;fiato();dice(no?riempi(p.dice[no],{r:O.r,a:O.a,n:O.n,q:L.q,m:L.n}):p.dice.svelto);
+        if(forza<=0){st.s--;return chiude('no',p.dice.via,[testo(p.andato)],'Riprova',()=>{forza=p.pazienza;tavolo()})}
+        if(no)pulsante();else chiude('no','Aspetta a firmare.',[testo(riempi(p.occhio,{v}))],'Cambia proposta',pulsante)};
+      const leve=h('div',{class:'comandi tratta-c'},leva('a'),leva('r'),tasti('n',String),tasti('q',v=>v===12?'1 anno':v===1?'1 mese':v+' mesi')),corpoSu=()=>chat.closest('.lz-c')?.scrollTo({top:0});
+      schermo('prova patto-t',p,[h('div',{class:'pagina col','data-patto':String(gara%p.limiti.length)},chat,
+        h('div',{class:'banco stretto'},B.e,h('div',{class:'pesa'},h('p',{},h('span',{},'La tua auto'),h('b',{},fmt(P,'e0'))),h('p',{},h('span',{},'Oggi vale'),peso)),h('p',{class:'riga-p'},h('span',{},'In tutto fanno ',tutto),diff)),leve)],()=>{fiato();nota();aggiorna();pulsante()})};
+
+    /* 3. l'accordo: il conto con i numeri tuoi, e quanto vale ogni leva */
+    const accordo=o=>{const v=V(o),a0=o.r*va(i,o.n),meglio=V({a:L.a,r:L.r,n:L.n,q:L.q}),e=(x,d=0)=>fmt(x,'e'+d),lista=h('ol',{class:'passetti'}),k=o.q-1;
+      const passi=[o.a>0&&['Quello che arriva subito vale quanto c’è scritto',null,e(o.a)],
+        [`Le ${o.n} rate, se partissero tra un mese`,`Un euro al mese per ${o.n} mesi, al tuo tasso, oggi vale ${fmt(va(i,o.n),'e2')}.`,`${e(o.r)} × ${fmt(va(i,o.n),'n2')} = ${e(a0)}`],
+        k>0&&[`Però partono ${k===1?'un mese':k+' mesi'} più tardi`,`Ogni mese di attesa costa lo ${fmt(i*100,'p1')}. Dividi per ${fmt(1+i,'n3')} tante volte quanti sono i mesi.`,`\\(${fmt(a0,'n0')}\\div${fmt(1+i,'n3').replace(',','{,}')}^{${k}}=${fmt(a0/(1+i)**k,'n0')}\\) €`],
+        o.a>0&&['Tutto insieme, oggi',null,`${e(o.a)} + ${e(a0/(1+i)**k)} = ${e(v)}`]].filter(Boolean);
+      for(const[t,x,c]of passi)lista.append(h('li',{},h('b',{},t),x&&h('p',{},testo(x)),h('p',{class:'calcolo'},testo(c))));
+      // una leva alla volta, partendo dal tuo accordo
+      const cambi=[['10 € in più al mese',V({...o,r:o.r+10})-v],['12 rate in più',V({...o,n:o.n+12})-v],o.q>1&&[`La prima rata ${o.q===12?'11':'5'} mesi prima`,V({...o,q:1})-v],['100 € subito, alla firma',100]].filter(Boolean).sort((x,y)=>y[1]-x[1]);
+      const scheda=(c,t,x)=>h('div',{class:c},h('b',{},t),h('p',{},testo(x))),d=Math.round(v)-P;
+      testata();schermo('nome',p,[cornice(),pagina(h('h1',{},d>0?`Venduta: ${e(d)} più del prezzo`:'Venduta, al prezzo giusto'),
+        h('div',{class:'ff carta'},h('p',{class:'ff-t'},'Il tuo accordo'),o.a>0&&h('p',{},h('span',{},'Subito'),h('b',{},e(o.a))),h('p',{},h('span',{},`${o.n} rate da ${e(o.r)}, la prima tra ${MESI(o.q)}`),h('b',{},e(o.r*o.n))),h('p',{},h('span',{},'In tutto'),h('b',{},e(somma(o)))),h('p',{class:'tot'},h('span',{},'Oggi vale'),h('b',{},e(v)))),
+        meglio-v>60&&h('p',{},testo(`Con questo ${p.chi} si poteva arrivare fino a **${e(meglio)}**: ${L.a?e(L.a)+' subito, poi ':''}${L.n} rate da ${e(L.r)}.`)),
+        h('h1',{class:'medio'},`Da dove esce ${e(v)}`),lista,
+        h('h1',{class:'medio'},'Quanto vale ogni leva, partendo dal tuo accordo'),h('dl',{class:'casi'},cambi.map(([t,x])=>h('div',{},h('dt',{},t),h('dd',{},'+'+e(x))))),
+        scheda('quindi','Quindi',p.quindi),scheda('scheda errore','L’errore più comune',p.errore),scheda('scheda trucco','Per ricordarlo',p.trucco))],
+        ()=>{accendi(p);if(!st.tutto)cta('Fine',finisci,{altre:[[`Rigioca: ${p.chi} avrà altri limiti`,()=>T.rigioca(p)]]})})};
+    // chi rigioca va dritto al tavolo
+    if(gara&&!st.tutto)tavolo();else messaggio()}};

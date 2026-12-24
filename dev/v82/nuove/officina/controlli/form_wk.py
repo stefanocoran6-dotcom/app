@@ -3,7 +3,7 @@ import sys,os,json; os.environ['CARTELLA']='/home/claude/anteprima'; os.environ[
 s=open('/home/claude/cc/officina/controlli/wk.py').read(); s=s[:s.index('\nif __name__')] if '\nif __name__' in s else s
 s=s.replace("""b.replace(b'https://cdn.jsdelivr.net/npm/katex@0.16.9/',b'/_katex/')""","b"); exec(s)
 VEDI="(()=>{const o=[...document.querySelectorAll('.o-app *')].filter(e=>e.shadowRoot);const e=o.at(-1);return e?e.shadowRoot:null})()"
-t=open('/home/claude/cc/officina/schermi.py',encoding='utf-8').read(); i=t.index('s=g.evaluate("""')+len('s=g.evaluate("""'); PASSO=t[i:t.index('""",sbaglia)',i)]
+t=open('/home/claude/cc/officina/schermi.py',encoding='utf-8').read(); i=t.index('s=g.evaluate(r"""')+len('s=g.evaluate(r"""'); PASSO=t[i:t.index('""",sbaglia)',i)]
 T=Telefono(393,634); U='http://127.0.0.1:8868/'; T.vai(U); T.aspetta(3500)
 T.js("(window.__err=[],window.onerror=m=>{window.__err.push(String(m).slice(0,160))},1)")
 def premi(x): return T.js("(()=>{const b=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==="+json.dumps(x)+");b&&b.click();return !!b})()")

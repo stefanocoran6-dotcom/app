@@ -8,7 +8,7 @@ for x in('officina','sito/testi','sito/katex'): os.makedirs(os.path.join(D,x))
 def lega(da,a): os.symlink(os.path.realpath(da),os.path.join(D,a))
 for f in sorted(os.listdir(Q)):
     if f not in('banco','__pycache__'): lega(os.path.join(Q,f),'officina/'+f)
-for f in('citta.js','disegni.js','mappa.js','mondi.js','motore.js','motore.css','oggetti.js','bricolage.woff2','rally'): lega(os.path.join(A,f),'sito/'+f)
+for f in('citta.js','conti.js','disegni.js','mappa.js','mondi.js','motore.js','motore.css','oggetti.js','palestra.js','patto.js','stampi.js','bricolage.woff2','rally','palestra'): lega(os.path.join(A,f),'sito/'+f)
 for f in('index.html','lezioni.json','corsi.json','fili.json','prova.js','scritte.json'): lega(os.path.join(B,f),'sito/'+f)
 for k in('Ba1','Ba2','Nu1','Nu2'): lega(os.path.join(A,'testi',k+'.json'),f'sito/testi/{k}.json')
 lega(os.path.join(B,'testi','De2.json'),'sito/testi/De2.json')

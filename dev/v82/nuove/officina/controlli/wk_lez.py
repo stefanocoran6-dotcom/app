@@ -2,7 +2,7 @@
 import sys,os,json; os.environ['CARTELLA']='/home/claude/cc/sito'; os.environ['PORTA']=os.environ.get('PORTA','8861'); sys.path.insert(0,"/home/claude/cc/officina/controlli"); from wk import *
 F=sys.argv[1]; W=int(sys.argv[2]); SB=len(sys.argv)>3
 s=open('/home/claude/cc/officina/schermi.py',encoding='utf-8').read()
-i=s.index('s=g.evaluate("""')+len('s=g.evaluate("""'); PASSO=s[i:s.index('""",sbaglia)',i)]
+i=s.index('s=g.evaluate(r"""')+len('s=g.evaluate(r"""'); PASSO=s[i:s.index('""",sbaglia)',i)]
 i=s.index('g.evaluate("async l=>')+len('g.evaluate("'); PREP=s[i:s.index('",les)',i)]
 L=[f"{l['corso'].lower()}-{l['cap']}-{l['i']}" for k in('Ba1','Ba2','Nu1','Nu2') for l in json.load(open(f'/home/claude/cc/sito/testi/{k}.json'))]; L=[l for l in L if F in l]
 t=Telefono(W,int(os.environ.get('ALTO','790'))); t.vai(U+'index.html'); t.aspetta(1500); bene=0; foto=os.environ.get('FOTO','').split(',')

@@ -22,7 +22,7 @@ uno('https://esm.sh/react@18.3.1",','./libs/react.js",'); uno('https://esm.sh/re
 uno('  <link rel="manifest" href="manifest.webmanifest" />\n','')
 i=h.index("  <script>\n    if ('serviceWorker' in navigator)"); j=h.index('</script>',i)+9; h=h[:i]+h[j:]
 uno('<title>Centcraft</title>','''<title>Centcraft, prova</title>
-  <meta name="claude:search" content="Prova giocabile dell'app Centcraft per imparare le basi della finanza. Si apre con una domanda sul prezzo del caffè. Ogni capitolo è un palazzo: ogni lezione accende una stanza, il test mette il tetto, e 32 palazzi fanno una città. 108 lezioni in cinque passi con la spiegazione un passo alla volta, esercizi, ripasso, livello universitario e il tasto Chiedi a Rally, a cui risponde Claude. Una striscia in alto porta avanti nel tempo: test, ripasso, un mese dopo, di notte, alla fine." />''')
+  <meta name="claude:search" content="Prova giocabile dell'app Centcraft per imparare le basi della finanza. Si apre con una domanda sul prezzo del caffè. Ogni capitolo è un palazzo: ogni lezione accende una stanza, il test mette il tetto, e 32 palazzi fanno una città. 115 lezioni in cinque passi con la spiegazione un passo alla volta, esercizi, ripasso, livello universitario e il tasto Chiedi a Rally, a cui risponde Claude. Una striscia in alto porta avanti nel tempo: test, ripasso, un mese dopo, di notte, alla fine." />''')
 E_=json.load(open(QUI+'chiavi.json')); base=json.loads(json.load(open(QUI+'stato0.json'))['fl2_state'][:0] or '{}')
 uno('<body>','''<body>
   <!-- Striscia di prova: solo qui, non fa parte dell'app -->
@@ -67,21 +67,21 @@ uno('<body>','''<body>
     function prepara(q){const m=q==='notte'?'mese':q;
       for(const k of Object.keys(L))if(!/^prova-|^fl_lang/.test(k))L.removeItem(k);T.clear();T.setItem('prova-momento',q);
       if(m==='inizio')return;
-      const ora=Date.now(),fatte=CHIAVI.filter(([s])=>{const[k,c,i]=s.split('-').map((x,j)=>j?+x:x);return m==='fine'||(k==='Ba1'&&(m==='test'||m==='ripasso'?c===1:c<5||(c===5&&i<4)))}),test={},nuove={},inizio=m==='fine'?210:m==='mese'?30:4;
+      const ora=Date.now(),fatte=CHIAVI.filter(([s])=>{const[k,c,i]=s.split('-').map((x,j)=>j?+x:x);return m==='fine'||(m==='capitolo'&&(k[0]==='B'||(k==='Nu1'&&c===1)))||(m!=='capitolo'&&k==='Ba1'&&(m==='test'||m==='ripasso'?c===1:c<5||(c===5&&i<4)))}),test={},nuove={},inizio=m==='fine'?210:m==='capitolo'?60:m==='mese'?30:4;
       fatte.forEach(([s,id],j)=>{const quando=m==='test'?ora:ora-(m==='fine'?(j%70)+1:m==='ripasso'?3:Math.round(inizio-(inizio-1)*j/fatte.length))*G;nuove[id]={s:1,t:quando,g:m==='ripasso'?0:5,r:3}});
       for(const s of m==='mese'?['Ba1-5-1','Ba1-5-2']:m==='fine'?['Ba1-3-2']:[]){const x=CHIAVI.find(a=>a[0]===s);nuove[x[1]]={s:0,t:ora-3*G,g:0}}
       if(m!=='test')for(const s of new Set(fatte.map(([s])=>s.replace(/-[0-9]+$/,''))))if(CHIAVI.filter(([x])=>x.startsWith(s+'-')).every(a=>fatte.includes(a)))test[s]=ora-3*G;
-      const att={};for(let n=0;n<(m==='fine'?120:m==='mese'?23:2);n++)att[giorno(n)]={min:9,los:1};
+      const att={};for(let n=0;n<(m==='fine'?120:m==='capitolo'?41:m==='mese'?23:2);n++)att[giorno(n)]={min:9,los:1};
       const u='guest_'+ora;L.setItem('finlearn_user',JSON.stringify({uid:u,email:null,displayName:'',photoURL:null,guest:true}));L.setItem('finlearn_activity',JSON.stringify(att));L.setItem('fl_avvio81','1');
-      L.setItem('finlearn_data_'+u,JSON.stringify({stats:{xp:m==='fine'?4180:m==='mese'?620:90,coins:0,level:1,streak:0,quizzes:0,correct:0,cards:0},completedLessons:[],activeLesson:1,settings:{timerEnabled:false}}));
-      L.setItem('fl2_state',JSON.stringify({v:1,name:'',onboard:{goal:'zero',start:'zero',level:true,t:ora-inizio*G},mis:{goal:'zero',level:'zero',known:[],more:[],add:[],t:ora,go:null},started:['basi'],cur:'basi',rotta78:'I miei soldi',basi:[...new Set(fatte.flatMap(a=>a[2]))],expl:{d:'',n:0},tests:{},ans:{},settings:{goalMin:10},caffe95:{stima:80,bloccata:true,conclusa:true,premiata:true,giorno:giorno(30)},nuove100:nuove,tetti100:test,qui100:{k:'Ba1',c:m==='fine'?3:m==='mese'?5:1}}));
+      L.setItem('finlearn_data_'+u,JSON.stringify({stats:{xp:m==='fine'?4180:m==='capitolo'?1900:m==='mese'?620:90,coins:0,level:1,streak:0,quizzes:0,correct:0,cards:0},completedLessons:[],activeLesson:1,settings:{timerEnabled:false}}));
+      L.setItem('fl2_state',JSON.stringify({v:1,name:'',onboard:{goal:'zero',start:'zero',level:true,t:ora-inizio*G},mis:{goal:'zero',level:'zero',known:[],more:[],add:[],t:ora,go:null},started:['basi'],cur:'basi',rotta78:m==='capitolo'?'I conti che servono':'I miei soldi',basi:[...new Set(fatte.flatMap(a=>a[2]))],expl:{d:'',n:0},tests:{},ans:{},settings:{goalMin:10},caffe95:{stima:80,bloccata:true,conclusa:true,premiata:true,giorno:giorno(30)},nuove100:nuove,tetti100:test,qui100:m==='capitolo'?{k:'Nu1',c:2}:{k:'Ba1',c:m==='fine'?3:m==='mese'?5:1}}));
     }
-    // una prova nuova riparte da capo anche per chi aveva già aperto quella vecchia
-    if(L.getItem('prova-versione')!=='3'){prepara('inizio');L.setItem('prova-versione','3')}
+    // una prova nuova riparte dal capitolo da provare, anche per chi aveva già aperto quella vecchia
+    if(L.getItem('prova-versione')!=='4'){prepara('capitolo');L.setItem('prova-versione','4')}
     if(T.getItem('prova-momento')==='notte')Date.prototype.getHours=()=>22;
-    const ora=T.getItem('prova-momento')||(L.getItem('fl2_state')?'':'inizio'),striscia=document.getElementById('striscia'),momenti=document.getElementById('momenti'),apri=v=>{momenti.hidden=!v;striscia.setAttribute('aria-expanded',String(v));striscia.lastElementChild.textContent=v?'Chiudi':'Salta avanti'};
+    const ora=T.getItem('prova-momento')||(L.getItem('fl2_state')?'':'capitolo'),striscia=document.getElementById('striscia'),momenti=document.getElementById('momenti'),apri=v=>{momenti.hidden=!v;striscia.setAttribute('aria-expanded',String(v));striscia.lastElementChild.textContent=v?'Chiudi':'Salta avanti'};
     striscia.onclick=()=>apri(momenti.hidden);document.addEventListener('pointerdown',e=>{if(!momenti.hidden&&!barra.contains(e.target))apri(false)},true);
-    for(const[id,t,p]of[['inizio','Da capo','Come la vede chi apre l’app per la prima volta'],['test','Al primo tetto','Quattro stanze accese, manca il test'],['ripasso','Al primo ripasso','Tre giorni dopo il primo palazzo'],['mese','Dopo un mese','Quattro palazzi e mezzo'],['notte','Di notte','Gli stessi palazzi, con le luci accese'],['fine','Alla fine','Tutta la città illuminata']]){const b=document.createElement('button');b.type='button';b.innerHTML='<span></span><small></small>';b.firstChild.textContent=t;b.lastChild.textContent=p;b.setAttribute('aria-pressed',String(id===ora));b.onclick=()=>{prepara(id);location.reload()};momenti.append(b)}
+    for(const[id,t,p]of[['capitolo','Il capitolo nuovo','Quanto vale una fila di pagamenti? Nove stanze, e sotto la palestra'],['inizio','Da capo','Come la vede chi apre l’app per la prima volta'],['test','Al primo tetto','Quattro stanze accese, manca il test'],['ripasso','Al primo ripasso','Tre giorni dopo il primo palazzo'],['mese','Dopo un mese','Quattro palazzi e mezzo'],['notte','Di notte','Gli stessi palazzi, con le luci accese'],['fine','Alla fine','Tutta la città illuminata']]){const b=document.createElement('button');b.type='button';b.innerHTML='<span></span><small></small>';b.firstChild.textContent=t;b.lastChild.textContent=p;b.setAttribute('aria-pressed',String(id===ora));b.onclick=()=>{prepara(id);location.reload()};momenti.append(b)}
   })();
   </script>''')
 open(D+'index.html','w',encoding='utf-8').write(h)

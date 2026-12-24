@@ -1,0 +1,39 @@
+// La palestra: da uno stampo e da un numero di partenza nasce sempre lo stesso esercizio. Solo conti e testi, nessuna schermata:
+// lo usano la palestra, il caso lungo e i controlli, che lo provano su migliaia di varianti.
+import {calcola,contesto,fmt,riempi,riempiTex} from './conti.js';
+
+/* numeri a caso, ma ripetibili: con lo stesso seme esce lo stesso esercizio */
+export const dado=seme=>{let a=(seme*2654435761)>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+const pesca=(n,caso)=>Array.isArray(n)?n[Math.floor(caso()*n.length)]:+(n.da+n.ogni*Math.floor(caso()*(Math.floor((n.a-n.da)/n.ogni+1e-9)+1))).toFixed(6);
+
+/* seme 0: i numeri scelti a mano, quelli della prima volta */
+export function esercizio(s,seme=0){
+  const caso=dado(seme),q=seme?Math.floor(caso()*s.vesti.length):s.primo?._v??0,V=s.vesti[q],num=seme?{...s.num,...V.num}:s.num,se=[...(V.se??s.se??[])],calc={...s.calc,...V.calc};let c;
+  if(!seme){const{_v,...n}=V.primo??s.primo;c=contesto(calc,n)}
+  else for(let k=0;;k++){const n={};for(const[a,b]of Object.entries(num))n[a]=pesca(b,caso);try{c=contesto(calc,n)}catch{c=null}if(c&&isFinite(c.ris)&&se.every(e=>calcola(e,c)))break;if(k>4000)throw Error(`${s.id}: nessun numero va bene`)}
+  const t=x=>x==null?x:riempi(x,c),tex=(f,u)=>`\\(${riempiTex(f,c)}\\)${u?(/^[%,]/.test(u)?'':' ')+t(u):''}`,dico=v=>fmt(v,s.fm),ris=c.ris,tol=calcola(s.tol,c),visti=[];
+  // un errore che dà lo stesso numero della risposta giusta, o di un altro errore, non insegna niente: si salta
+  for(const[e,x]of s.errori??[]){const v=calcola(e,c);if(!isFinite(v)||v<=0||Math.abs(v-ris)<=tol*1.5||visti.some(o=>Math.abs(o.v-v)<=tol*.5))continue;visti.push({v,x:t(x)})}
+  const E={id:s.id,seme,veste:q,liv:s.liv,t:s.t,da:s.da,esame:s.esame,x:t(V.x),q:t(V.q),ris,tol,u:s.u,fm:s.fm,detto:dico(ris),
+    passi:s.passi.map(([a,b,f,u])=>[t(a),t(b),f?[].concat(f).map(g=>tex(g,u)):[]]),
+    forma:s.forma,legenda:s.legenda,errori:visti,prova:t(s.prova),trucco:t(s.trucco),ind:t(s.ind),poi:t(s.poi),aiuto:s.aiuto&&{conto:s.aiuto.conto,dice:t(s.aiuto.dice)},nota:s.nota,num:c};
+  if(s.liv===1){ // tre risposte: quella giusta e due errori veri. La giusta a volte è la più bassa, a volte sta in mezzo, a volte è la più alta
+    const lontana=o=>o.v>ris*2||o.v<ris*.5,buoni=[];for(const o of visti.map(o=>[lontana(o)+caso(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]))if(dico(o.v)!==E.detto&&!buoni.some(z=>dico(z.v)===dico(o.v)))buoni.push(o);
+    const vicine=buoni.filter(o=>!lontana(o)),B=vicine.length>1?vicine:buoni,giu=B.filter(o=>o.v<ris),su=B.filter(o=>o.v>ris),posti=[0,1,2].filter(k=>k<=giu.length&&2-k<=su.length),k=posti[Math.floor(caso()*posti.length)];
+    E.opz=[[E.detto,1,''],...[...giu.slice(0,k),...su.slice(0,2-k)].map(o=>[dico(o.v),0,o.x])].map(o=>[caso(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+  return E}
+
+/* un numero scritto da una persona: 6.706 · 6706 · 6.705,94 · 6705.94 · 8,4% · € 6.706. Se è ambiguo dà tutte e due le letture */
+export function leggi(testo){
+  const t=String(testo).replace(/[^\d.,\-−]/g,'').replace(/−/g,'-');if(!/\d/.test(t))return[];
+  const n=x=>+x,v=t.includes(',')&&t.includes('.')?t.lastIndexOf(',')>t.lastIndexOf('.')?[n(t.replace(/\./g,'').replace(',','.'))]:[n(t.replace(/,/g,''))]
+    :t.includes(',')?[n(t.replace(',','.'))]:/^-?\d{1,3}(\.\d{3})+$/.test(t)?[n(t.replace(/\./g,'')),...(t.split('.').length===2?[n(t)]:[])]:[n(t)];
+  return v.filter(isFinite)}
+
+/* che cosa dire di una risposta: giusta, un errore che si riconosce, quasi, oppure no */
+export function giudica(E,valori){
+  const V=[].concat(valori);if(V.some(v=>Math.abs(v-E.ris)<=E.tol+1e-9))return{ok:true};
+  let meglio=null;for(const v of V)for(const o of E.errori){const d=Math.abs(v-o.v),s=Math.max(E.tol,Math.abs(o.v)*4e-4);if(d<=s&&(!meglio||d<meglio.d))meglio={d,x:o.x}}
+  if(meglio)return{ok:false,x:meglio.x};
+  const vicino=V.some(v=>Math.abs(v-E.ris)<=Math.max(E.tol*4,Math.abs(E.ris)*.006));
+  return{ok:false,vicino,x:vicino?'Ci sei quasi. La strada è giusta: di solito mancano cifre dopo la virgola. Nei passaggi tienine almeno sei.':null}}

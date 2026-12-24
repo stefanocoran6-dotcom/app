@@ -7,7 +7,7 @@ for f in sorted(glob.glob(SITO+'/testi/*.json')): T.append(f.split('/')[-1])
 with sync_playwright() as p:
     b=p.chromium.launch(); g=b.new_page(); g.goto('http://127.0.0.1:8799/index.html'); 
     for t in T:
-        r=g.evaluate("""async t=>{const{calcola}=await import('./motore.js');const D=await(await fetch('testi/'+t)).json(),out=[];
+        r=g.evaluate("""async t=>{const{calcola}=await import('./conti.js');const D=await(await fetch('testi/'+t)).json(),out=[];
           const giro=(l,L)=>{const C=L.comandi??[{id:'x',min:L.min,max:L.max,step:L.step,da:L.da}];const calc=L.calc??{};const val=v=>{const c={...v};for(const[k,e]of Object.entries(calc))c[k]=calcola(e,c);return calcola(L.ok,c)};
             const da=Object.fromEntries(C.map(c=>[c.id??'x',c.da??c.opz?.[0]?.[1]??c.min]));const nome=l.corso+'.'+l.cap+'.'+l.i;
             if(val(da))out.push(nome+': vera già alla partenza');

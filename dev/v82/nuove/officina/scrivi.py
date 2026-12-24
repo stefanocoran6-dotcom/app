@@ -47,7 +47,7 @@ def giu(x):
     "applica T a tutto quello che si legge, lascia stare i conti del motore"
     if isinstance(x,str): return T(x)
     if isinstance(x,(list,tuple)): return [giu(y) for y in x]
-    if isinstance(x,dict): return {k:(v if k in('calc','ok','k','t_','tex_','url') else giu(v)) for k,v in x.items()}
+    if isinstance(x,dict): return {k:(v if k in('calc','ok','k','t_','tex_','url','ris','tol','se','num','prova') else giu(v)) for k,v in x.items()}
     return x
 def opz(o): return [[t,1,''] if r==1 else [t,0,r] for t,r in o]
 def _p(**k): return {a:b for a,b in k.items() if b is not None}
@@ -60,7 +60,10 @@ def fai(att,x,meta,fatto,**gioco):
     return _p(k='mani',att=att,x=x,meta=meta,fatto=fatto,**gioco)
 def domanda(q,o,indizio,giusto,x=None,fig=None): return _p(k='domanda',x=x,q=q,opz=opz(o),indizio=indizio,giusto=giusto,fig=fig)
 def d3(q,o,giusto,indizio=None,x=None,fig=None): return _p(x=x,q=q,opz=opz(o),indizio=indizio,giusto=giusto,fig=fig)
-def nome(n,x,righe=None,simboli=None,ritorno=None,fig=None,conto=None): return _p(k='formula',nome=n,x=x,righe=righe,simboli=simboli,ritorno=ritorno,fig=fig,conto=conto)
+def nome(n,x,righe=None,simboli=None,ritorno=None,fig=None,conto=None,esame=None,libri=None,regole=None):
+    """esame=[(nome italiano, nome inglese), …]: come si chiama all'università.  libri=(formula, come si legge): la notazione dei libri.
+    regole=dict(anno=2026, x=[frasi], fonte=(testo, link)): le regole italiane stanno solo qui, con l'anno in cui valgono"""
+    return _p(k='formula',nome=n,x=x,righe=righe,simboli=simboli,ritorno=ritorno,fig=fig,conto=conto,esame=[list(e) for e in esame] if esame else None,libri=list(libri) if libri else None,regole=regole)
 # ---- a fondo
 def perche(titolo,vale,passaggi,prova,limite,anche=None): return _p(k='perche',titolo=titolo,vale=vale,passaggi=passaggi,prova=prova,limite=limite,anche=anche)
 def quandono(titolo,x,righe,nota): return dict(k='quandono',titolo=titolo,x=x,righe=righe,nota=nota)
@@ -71,7 +74,7 @@ def scrivi(q,n,u,r=None,ok=None,no=None,tol=None): return _p(q=q,num=n,u=u,r=r,o
 # ---- figure
 def barre(r,**k): return dict(t='barre',r=r,**k)
 def fig(t,**k): return dict(t=t,**k)
-def L(corso,cap,i,*passi,piana,tosta,fondo,adesso,scena,vero=None,serve=None,fonti=()):
+def L(corso,cap,i,*passi,piana,tosta,fondo,adesso,scena,vero=None,serve=None,fonti=(),storia=None,diversa=None,domanda=None,invito=None):
     TEX=('righe','simboli','passaggi')
     def leggi(p):
         q={}
@@ -79,8 +82,9 @@ def L(corso,cap,i,*passi,piana,tosta,fondo,adesso,scena,vero=None,serve=None,fon
             if p.get('k')=='formula' and k=='righe': q[k]=[[T(a),t] for a,t in v]
             elif p.get('k')=='formula' and k=='simboli': q[k]=[[s,T(a)] for s,a in v]
             elif p.get('k')=='perche' and k=='passaggi': q[k]=[[t,T(a)] for t,a in v]
+            elif p.get('k')=='formula' and k=='libri': q[k]=[v[0],T(v[1])]
             elif k=='fila' and p.get('tex'): q[k]=[[v_[0],T(v_[1])] for v_ in v]
             elif k=='es': q[k]={a:(b if a=='tex' else T(b)) for a,b in v.items()}
             else: q[k]=giu(v) if k not in('k','att') else v
         return q
-    LEZ.append(dict(corso=corso,cap=cap,i=i,adesso=T(adesso),scena=giu(scena),passi=[leggi(p) for p in passi],piana=leggi(piana),tosta=leggi(tosta),fondo=[leggi(p) for p in fondo],**_p(vero=T(vero) if vero else None,serve=serve),fonti=[[T(a),b] for a,b in fonti]))
+    LEZ.append(dict(corso=corso,cap=cap,i=i,adesso=T(adesso),scena=giu(scena),passi=[leggi(p) for p in passi],piana=leggi(piana),tosta=leggi(tosta),fondo=[leggi(p) for p in fondo],**_p(vero=T(vero) if vero else None,serve=serve,storia=T(storia) if storia else None,diversa=T(diversa) if diversa else None,domanda=leggi(domanda) if domanda else None,invito=T(invito) if invito else None),fonti=[[T(a),b] for a,b in fonti]))

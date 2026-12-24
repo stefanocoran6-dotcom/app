@@ -136,7 +136,9 @@ function verifica(){
  function completa(passi){
   const basi=passi.filter(e=>e.screen==='lezione').flatMap(e=>e.nuova?.chiavi||e.key);
   const fatte=Object.fromEntries(passi.filter(e=>e.screen!=='lezione').map(e=>[e.id,1]));
-  s2set({basi,cammino91:{fatte}});
+  // le stanze che non nascono da una lezione vecchia tengono il loro esito in nuove100
+  const nuove100=Object.fromEntries(passi.filter(e=>e.nuova&&!e.nuova.chiavi.length).map(e=>[e.nuova.id,{t:1}]));
+  s2set({basi,cammino91:{fatte},nuove100});
   riapri();
  }
 

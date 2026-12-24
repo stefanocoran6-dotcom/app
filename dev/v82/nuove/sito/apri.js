@@ -30,6 +30,12 @@ export async function apri(ospite,{corso,area,capitolo,numero,info,livello,appun
   const nota=h('textarea',{class:'appunto','aria-label':'Il tuo appunto',placeholder:'Scrivi qui il dubbio: resta salvato con la lezione.'});nota.value=appunto.testo;nota.addEventListener('input',()=>appunto.salva(nota.value));
   lezione({box,l,mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello,nota,info,segna,esci,dopo});
 }
+/* La palestra e il caso lungo di un capitolo. che: 'palestra' o 'caso'. segna(id, stato) salva: id è l'esercizio, vuoto per il caso */
+const palestre={},palestraDi=k=>palestre[k]??=fetch(u(`palestra/${k}.json`)).then(r=>r.ok?r.json():Promise.reject(Error(k))).catch(e=>{delete palestre[k];throw e});
+export async function allena(ospite,{corso,area,capitolo,che,stato,segna,seme,apri,chiedi,esci}){
+  const[P,{box}]=await Promise.all([palestraDi(`${corso}-${capitolo}`),prepara(ospite,[])]),caso=che==='caso';
+  lezione({box,l:{passi:[caso?{k:'caso',...P.caso}:{k:'palestra',stampi:P.stampi}],fondo:[],scena:[],diversa:caso?'Il caso':'Palestra'},mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),dopo:null,esci,segna:()=>({}),
+    info:{id:`${che}-${corso}${capitolo}`,titolo:caso?P.caso.t:'La palestra',cap:capitolo,chiedi,palestra:{stato,segna,seme,apri}}})}
 /* Il palazzo. Le formule delle fondamenta arrivano dopo: la casa si vede subito */
 let stanze;
 export async function casa(ospite,cose){
@@ -41,7 +47,7 @@ export async function casa(ospite,cose){
   return p}
 /* Solo domande, prese dalle lezioni già scritte. tipo «tetto»: tutto il capitolo; tipo «riaccendi»: una per stanza.
    stanze: [{k,c,i,t,giro}], giro cambia la domanda a ogni ritorno */
-const TIPI=['domanda','tosta','piana'],presa=(l,t)=>t==='domanda'?l.passi.find(p=>p.k==='domanda'):l[t];
+const TIPI=['domanda','tosta','piana'],presa=(l,t)=>t==='domanda'?l.passi.find(p=>p.k==='domanda')??l.domanda:l[t];
 export async function interroga(ospite,{tipo,corso,capitolo,stanze,soglia,seme=0,segna,chiedi,esci,dopo}){
   const{box,T}=await prepara(ospite,[...new Set(stanze.map(s=>s.k))]),trova=s=>T[s.k].find(x=>x.cap===s.c&&x.i===s.i);let D=[];
   if(tipo==='tetto'){const S=stanze.map((s,j)=>[(j*7+seme*3)%stanze.length+j/99,s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);

@@ -7,13 +7,13 @@ import io,json
 def gioca(g,les,foto=None,sbaglia=False,pulito=True,limite=60):
     base='http://127.0.0.1:%d/index.html'%PORTA
     if pulito: g.goto(base); g.evaluate("localStorage.clear()")
-    g.goto(base+'#corsi'); g.wait_for_timeout(120); g.goto(base+'#prova-'+les); g.wait_for_selector('.lz .lz-f .cta',timeout=8000)
-    g.evaluate("async l=>{const[k,c,i]=l.split('-');const K=k[0].toUpperCase()+k.slice(1);const D=await(await fetch('testi/'+K+'.json')).json();const N=[];const v=o=>{if(o&&typeof o==='object'){if(typeof o.num==='number')N.push(o.num);Object.values(o).forEach(v)}};v(D.find(x=>x.cap==c&&x.i==i));window.__num=N}",les)
+    g.goto(base+'#corsi'); g.wait_for_timeout(120); g.goto(base+'#prova-'+les); g.wait_for_selector('.lz .lz-f .cta,.lz .tessera',timeout=8000)
+    g.evaluate("async l=>{const[k,c,i]=l.split('-');const K=k[0].toUpperCase()+k.slice(1);const D=await(await fetch('testi/'+K+'.json')).json();const N=[];const v=o=>{if(o&&typeof o==='object'){if(typeof o.num==='number')N.push(o.num);Object.values(o).forEach(v)}};const les=D.find(x=>x.cap==c&&x.i==i);v(les);window.__num=N;window.__patto=les.passi.find(p=>p.k==='patto')}",les)
     visti=[]; k=0
     while k<limite:
         k+=1; g.wait_for_timeout(60)
         if foto is not None: foto.append(g.screenshot(type='jpeg',quality=80))
-        s=g.evaluate("""(sb)=>{const q=s=>document.querySelector(s),A=s=>[...document.querySelectorAll(s)];const c=q('.lz-c'),f=q('.lz-f');if(!c)return'uscito';
+        s=g.evaluate(r"""(sb)=>{const q=s=>document.querySelector(s),A=s=>[...document.querySelectorAll(s)];const c=q('.lz-c'),f=q('.lz-f');if(!c)return'uscito';
           const larga=c.scrollWidth-c.clientWidth;if(larga>1)console.error('LARGA '+larga+' '+c.className);
           const strane=c.innerText.match(/(?<![\d,.])(?:\d{1,3}(?:\.\d{3})+|\d{4,})(?:,\d+)?\s?%/);if(strane)console.error('PERCENTO '+strane[0]);
           for(const e of A('.lz .katex-error'))console.error('KATEX '+e.textContent);
@@ -26,6 +26,9 @@ def gioca(g,les,foto=None,sbaglia=False,pulito=True,limite=60):
           if(cta&&/Controlla|Conferma/.test(cta.textContent)){if(!cta.disabled){cta.click();return stato}const O=A('.lz-c .opz:not(:disabled)');const n=window.__n=(window.__n||0)+1;O[sb?n%O.length:0].click();return'scelgo'}
           // giochi
           const te=c.querySelector('.tela');if(te&&cta&&cta.disabled){Element.prototype.setPointerCapture=()=>{};const z=te.getBoundingClientRect(),o={clientX:z.left+z.width*.9,clientY:z.top+z.height*.45,pointerId:1,bubbles:true};te.dispatchEvent(new PointerEvent('pointerdown',o));te.dispatchEvent(new PointerEvent('pointerup',o));return'sposto'}
+          // la trattativa: chi sbaglia prima fa perdere la pazienza a Marco, poi arriva al suo limite
+          const pt=c.querySelector('[data-patto]');if(pt){const P=window.__patto,L=P.limiti[+pt.dataset.patto],n=window.__m=(window.__m||0)+1,ok=!sb||n>P.pazienza+2,leva=(k,v)=>{const x=c.querySelector(`input[aria-label="${P.leve[k].nome}"]`);x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))},tasto=(k,v)=>{const B=[...c.querySelectorAll(`[aria-label="${P.leve[k].nome}"] button`)][P.leve[k].opz.indexOf(v)];B.disabled||B.click()};
+            if(ok){leva('a',L.a);leva('r',L.r);tasto('n',L.n);tasto('q',L.q)}else{leva('r',P.leve.r.min+P.leve.r.step*n*3);tasto('n',P.leve.n.opz[n%4]);tasto('q',P.leve.q.opz[n%3])}return'tratto'}
           const lev=c.querySelector('.leva input[type=range]');const sg=A('.lz-c .segmenti button');
           if(lev||sg.length){const R=A('.lz-c .leva input[type=range]');const n=window.__k=(window.__k||0)+1;for(const x of R){const p=(n%41)/40;x.value=+x.min+Math.round(p*(x.max-x.min)/x.step)*x.step;x.dispatchEvent(new Event('input',{bubbles:true}))}if(sg.length)sg[Math.floor(n/ (R.length?41:1))%sg.length].click();return'leva'}
           const la=A('.lz-c .lanci button');if(la.length){la.at(-1).click();return'lancio'}

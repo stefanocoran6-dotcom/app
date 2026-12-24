@@ -18,10 +18,15 @@ for k in BASI:
         for l in [l for l in L if l['k']==k and l['c']==x['n']]:
             t=T.get((l['c'],l['i'])); v={'i':l['i'],'t':l['t'],'p':l['p'],'da':l['d']}
             s=next((p for p in t['passi'] if p['k']=='stima'),None) if t else None
-            if s: v['dom']=re.sub(r'\\\(.*?\\\)|\*\*','',((s.get('x') or '')+' '+s['q']).strip())
+            if t: v['dom']=re.sub(r'\\\(.*?\\\)|\*\*','',((s.get('x') or '')+' '+s['q']).strip()) if s else t['invito']
             if t: v.update(scena=[s[:2] for s in t['scena'] if s[0]!='freccia'],adesso=t['adesso'],vero=t.get('vero'),sotto=nome(t))
+            if t and t.get('minuti'): v['m']=t['minuti']
             lez.append(v)
         caps.append({'n':x['n'],'q':x['q'],'storia':x.get('storia'),'sai':x.get('sai'),'lez':lez})
+        # la palestra, il caso lungo e le letture: ci sono solo nei capitoli finiti
+        g=QUI+f"sito/palestra/{k}-{x['n']}.json"
+        if os.path.exists(g):
+            d=json.load(open(g,encoding='utf-8')); caps[-1]['extra']={'stampi':len(d['stampi']),'caso':d['caso']['t'],'domande':len(d['caso']['domande']),'leggi':d['leggi']}
     out.append({'k':k,'t':c['t'],'cap':caps})
 # il programma: titoli, idea di partenza e lezioni di origine, solo per i corsi già scritti
 P={}

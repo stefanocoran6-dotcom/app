@@ -31,6 +31,24 @@ Servono Python 3 con `playwright` e `pillow`.
 
 Nei testi: `**parola nuova**`, formule tra `\( \)`, `\A{} \B{} \C{} \D{}` colorano un numero come la lettera che gli corrisponde. Niente € dentro le formule.
 
+## Un capitolo a livello d'esame
+
+Modello: Nu1, 2. Quando è finito si aggiunge a `FINITI` in `costruisci.py`: da lì in poi i nomi d'esame sono obbligatori, i titoletti generici sono un errore e l'indice Gulpease deve stare sopra 70 (`gulpease.py`).
+
+- `mappe/<corso>-<capitolo>.md`: tre programmi universitari, che cosa chiedono, che cosa mancava, dove l'abbiamo messo.
+- `nome(…, esame=[(italiano, inglese)], libri=(formula, come si legge), regole=dict(anno, x=[frasi], fonti))`: i nomi d'esame, la notazione dei libri, le regole italiane con l'anno in cui valgono.
+- `L(…, storia="Storia vera, dal 2000 al 2035")` mette la targhetta sulla prima schermata.
+- `L(…, diversa="La trattativa", domanda=…, invito="…?")`: la stanza che esce dai cinque passi. Ha un passo solo, una domanda per i ripassi e un invito da mandare a un amico. Se serve un gioco nuovo ha un file suo in `../sito/`, come `patto.js`.
+- `palestra/<corso>_<capitolo>.py`: dodici `stampo(…)`, un `caso(…)` con cinque domande e due `leggi(…)`. Come si scrivono è spiegato in cima a `stampi.py`. `costruisci.py` li trasforma in `../sito/palestra/`.
+
+Prima di darlo a qualcuno:
+
+1. `python3 provastampi.py` crea 5.000 varianti di ogni stampo con il motore vero, rifà ogni risposta vivendo il problema mese per mese, ricalcola ogni riga scritta, prova chi arrotonda a mano. Il numero scritto deve essere lo stesso, cifra per cifra, per le due strade: per questo negli stampi c'è `vero`, il conto senza arrotondamenti in mezzo, e una condizione in `se` che scarta i numeri dove non torna. Un capitolo nuovo aggiunge le sue strade a `strada()`, `mano()` e `CASI`.
+2. `python3 collauda.py nu1-2 390` e `320`, anche con `sbaglia`; `python3 collauda_palestra.py 390 664` e `320 568` giocano tutto, compresi gli errori.
+3. `python3 controlli/conti.py` rifà i conti scritti nelle lezioni, anche quelli in LaTeX.
+4. `python3 formule.py nu1-2 390` (e 360, 320) trova le formule tagliate. `xvfb-run /usr/bin/python3 controlli/wk_lez.py nu1-2- 390` e `controlli/wk_pal.py 390 664` rifanno tutto con il motore di Safari.
+5. `python3 controlli/testo.py Nu1 2 file.md` scrive il capitolo intero come testo. Su quello si fanno le tre riletture: chi parte da zero, il professore (un agente separato), chi si annoia.
+
 ## I giochi
 
 - leva: `leva=dict(nome,min,max,step,da,u,calc=dict(…),val=[[etichetta,conto,formato]],ok="condizione",a=punto d'arrivo,fig=…)`, oppure `comandi=[dict(id,nome,min,max,step,da)|dict(id,nome,opz=[[testo,valore]],da)]`
@@ -65,6 +83,6 @@ Qui l'officina sta dentro l'app. `python3 monta.py` prepara il banco di lavoro i
 - `chiare/`: le spiegazioni passo per passo, un file per capitolo. Le applica `spiega.py`.
 - `consegne.py`: le consegne degli esercizi.
 - `banco/`: il programma e la pagina su cui girano i controlli.
-- `controlli/`: i controlli fatti a mano. `conti.py` rifà i conti scritti nei testi, `leggi2.py` legge una lezione come testo, `spv.py`, `dock.py`, `copre.py` e `figtutte.py` fanno le foto, `wk.py`, `wk_lez.py` e `form_wk.py` usano il motore di Safari, `b3.py` prova la pagina del link (prende le regole da `b1.py`), `tuttitest.sh` lancia i test dell'app. Aspettano il repo in `/home/claude/app`, il banco in `/home/claude/cc` e le librerie in `/tmp/libs`.
+- `controlli/`: i controlli fatti a mano. `conti.py` rifà i conti scritti nei testi, `testo.py` scrive un capitolo intero come testo, `leggi2.py` legge una lezione, `spv.py`, `dock.py`, `copre.py` e `figtutte.py` fanno le foto, `wk.py`, `wk_lez.py` e `form_wk.py` usano il motore di Safari, `b3.py` prova la pagina del link (prende le regole da `b1.py`), `tuttitest.sh` lancia i test dell'app. Aspettano il repo in `/home/claude/app`, il banco in `/home/claude/cc` e le librerie in `/tmp/libs`.
 
 Lo script del link di prova è in `../prova/`.

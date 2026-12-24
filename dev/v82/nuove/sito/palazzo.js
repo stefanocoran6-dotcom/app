@@ -103,7 +103,14 @@ export function palazzo(ospite,{programma,leggi,azioni,adesso,altri,primo}){
 
   function fondamenta(c,x){
     return`<section class="sotto"><div class="scavo"><h2>Le fondamenta</h2><p>Livello universitario: perché ogni regola è vera, e quando non vale. Si scende solo se ti va.</p>
-      ${x.lez.filter(l=>l.sotto).map(l=>{const id=chiave(c.k,x.n,l.i),f=!!S.fondo[id];return`<button type="button" class="pietra${f?' si':''}" data-fondo="${id}" aria-label="${esc(`A fondo: ${l.sotto.n}${f?', fatta':''}`)}"><span class="f" data-tex="${esc(l.sotto.f??'')}"></span><span class="n">${esc(l.sotto.n)}</span></button>`}).join('')}</div></section>`}
+      ${x.lez.filter(l=>l.sotto).map(l=>{const id=chiave(c.k,x.n,l.i),f=!!S.fondo[id];return`<button type="button" class="pietra${f?' si':''}" data-fondo="${id}" aria-label="${esc(`A fondo: ${l.sotto.n}${f?', fatta':''}`)}"><span class="f" data-tex="${esc(l.sotto.f??'')}"></span><span class="n">${esc(l.sotto.n)}</span></button>`}).join('')}</div>${allenarsi(c,x)}</section>`}
+  /* sotto le fondamenta, nei capitoli finiti: la palestra, il caso lungo e due letture */
+  function allenarsi(c,x){const a=x.extra;if(!a)return'';const id=chiave(c.k,x.n),p=Object.values(S.palestra?.[id]??{}),soli=p.filter(v=>v.s).length,q=Math.min(a.domande,S.caso?.[id]?.n??0);
+    const pietra=(che,su,n,sotto,si)=>`<button type="button" class="pietra${si?' si':''}" data-allena="${che}"><span class="su">${esc(su)}</span><span class="n">${esc(n)}</span><span class="giu">${esc(sotto)}</span></button>`;
+    return`<div class="scavo"><h2>Per allenarti</h2><p>Il numero lo scrivi tu, e i numeri cambiano ogni volta.</p>
+      ${pietra('palestra',`${soli} su ${a.stampi}`,'Palestra','Quattro esercizi facili, quattro medi, quattro da esame',soli===a.stampi)}
+      ${pietra('caso',q?q===a.domande?'Fatto':`${q} su ${a.domande}`:'15-20 minuti',`Il caso: ${a.caso}`,'Un foglio da smontare, cinque domande legate',q===a.domande)}
+      ${pietra('leggi',`${a.leggi.length} letture`,'Per continuare','Gratis, con il capitolo e le pagine giuste')}</div>`}
 
   function casa(c,x,vicina){
     const W=mondo(c.k,x.n),s=caso(c,x),K=colori(W),h=altezzaTetto(W);
@@ -118,7 +125,7 @@ export function palazzo(ospite,{programma,leggi,azioni,adesso,altri,primo}){
     return e}
   const posta=()=>S.posta==null?'':`<button type="button" class="posta${S.posta?' arrivata':''}" data-posta="1" aria-label="La stima del giorno${S.posta?'':', fatta'}">${svg('0 0 48 70',`<path d="M24 38V70" stroke-width="6"/><path d="M5 40V22a11 11 0 0 1 11-11h17a11 11 0 0 1 11 11v18z" fill="#ff6b6b"/><path d="M5 40V22a11 11 0 0 1 22 0v18z" fill="#ff9d8f"/><path d="M11 25h10"/><g class="bandiera"><path d="M36 26V3h9v8h-9" fill="#ffda48"/></g>`,'width="42" height="62"')}${S.posta?'<b>1</b>':''}</button>`;
 
-  const foto=()=>JSON.stringify([S.luci,S.tetti,S.fondo,S.serie,S.posta,S.ripassato]);let vista0;
+  const foto=()=>JSON.stringify([S.luci,S.tetti,S.fondo,S.palestra,S.caso,S.serie,S.posta,S.ripassato]);let vista0;
   function disegna(qui){
     S=leggi();qui??=S.qui;vista0=foto();const c=CORSI[k],ap=c.cap.findIndex(x=>x.n===qui?.c);attuale=ap>=0&&qui?.k===k?ap:Math.max(0,c.cap.findIndex(x=>!caso(c,x).tetto));
     box=$h(`<div class="pz ${t.momento} ${t.stagione}" style='${Object.entries(cielo(t)).map(([a,b])=>`${a}:${b}`).join(';')}'>
@@ -150,7 +157,7 @@ export function palazzo(ospite,{programma,leggi,azioni,adesso,altri,primo}){
     const c=CORSI[k],x=cap(),s=caso(c,x),tutte=programma.flatMap(a=>a.cap.flatMap(y=>caso(a,y).fioche));
     // un giro di ripasso al giorno, e mai più di cinque domande: poi si va avanti
     const n=Math.min(5,tutte.length);if(n&&!S.ripassato)return{p:n===1?'Un ripasso: una domanda, mezzo minuto':`Un ripasso: ${n} domande, ${n>2?'due minuti':'un minuto'}`,t:n===1?'Riaccendi una stanza':`Riaccendi ${n} stanze`,tipo:'riaccendi',ids:tutte.slice(0,5)};
-    if(s.poi){const id=chiave(k,x.n,s.poi.i);return{p:`Lezione ${s.poi.i} di ${s.tot} · ${S.aMeta===id?'l’hai già iniziata':'5 minuti'}`,t:s.n?'Accendi la prossima stanza':'Accendi la prima stanza',tipo:'entra',id}}
+    if(s.poi){const id=chiave(k,x.n,s.poi.i);return{p:`Lezione ${s.poi.i} di ${s.tot} · ${S.aMeta===id?'l’hai già iniziata':(s.poi.m??5)+' minuti'}`,t:s.n?'Accendi la prossima stanza':'Accendi la prima stanza',tipo:'entra',id}}
     if(s.piene&&!s.tetto)return{p:'Il test: 5 domande, ne bastano 4',t:'Metti il tetto',tipo:'tetto'};
     const y=c.cap[attuale+1];if(y)return{p:`Capitolo ${y.n}: ${y.q}`,t:'Al prossimo palazzo',tipo:'vai',i:attuale+1};
     const d=programma[programma.indexOf(c)+1];return d?{p:`Prossima via: ${d.t}`,t:'Al prossimo palazzo',tipo:'via',k:d.k,c:d.cap[0].n}:{p:'Hai finito tutte le vie',t:'Guarda la città',tipo:'citta'}}
@@ -163,8 +170,8 @@ export function palazzo(ospite,{programma,leggi,azioni,adesso,altri,primo}){
     scorri.scrollTo({top:scorri.scrollTop+r.top-b.top-q-(b.height-q-z-r.height)*.5,behavior:dolce&&!calma?'smooth':'instant'})}
   const porta=i=>{attuale=i;testa();piede();terra();centra(true)};
   function lega(){
-    box.addEventListener('click',e=>{const p=e.composedPath().find(n=>n.dataset&&(n.dataset.id||n.dataset.vai||n.dataset.fondo||n.dataset.tetto||n.dataset.posta||n.dataset.porta))||(e.target.closest?.('.citta-b'));if(!p)return;const d=p.dataset,l=p.closest('.lotto'),i=l?[...fila.children].indexOf(l):-1;if(i>=0&&i!==attuale&&!d.id)porta(i);
-      if(d.id)acceso(d.id)?foglio(d.id):azioni.entra(d.id);else if(d.vai!=null)porta(+d.vai);else if(d.fondo)azioni.fondo(d.fondo);else if(d.tetto){const x=cap();caso(CORSI[k],x).tetto?finito(x):azioni.tetto(k,x.n)}else if(d.posta)azioni.posta();else if(d.porta)porta0();else citta()});
+    box.addEventListener('click',e=>{const p=e.composedPath().find(n=>n.dataset&&(n.dataset.id||n.dataset.vai||n.dataset.fondo||n.dataset.allena||n.dataset.tetto||n.dataset.posta||n.dataset.porta))||(e.target.closest?.('.citta-b'));if(!p)return;const d=p.dataset,l=p.closest('.lotto'),i=l?[...fila.children].indexOf(l):-1;if(i>=0&&i!==attuale&&!d.id)porta(i);
+      if(d.id)acceso(d.id)?foglio(d.id):azioni.entra(d.id);else if(d.vai!=null)porta(+d.vai);else if(d.fondo)azioni.fondo(d.fondo);else if(d.allena)d.allena==='leggi'?letture():azioni.allena(k,cap().n,d.allena);else if(d.tetto){const x=cap();caso(CORSI[k],x).tetto?finito(x):azioni.tetto(k,x.n)}else if(d.posta)azioni.posta();else if(d.porta)porta0();else citta()});
     let att;fila.addEventListener('scroll',()=>{cancelAnimationFrame(att);att=requestAnimationFrame(()=>{const m=fila.scrollLeft+fila.clientWidth/2;let i=0,q=1e9;[...fila.children].forEach((e,j)=>{const z=Math.abs(e.offsetLeft+e.offsetWidth/2-m);if(z<q){q=z;i=j}});if(i!==attuale){attuale=i;testa();piede();terra()}})},{passive:true})}
 
   /* la città vista da lontano: ogni corso una via, ogni capitolo una casa */
@@ -192,9 +199,11 @@ export function palazzo(ospite,{programma,leggi,azioni,adesso,altri,primo}){
   /* la porta: la storia del capitolo, per chi vuole sapere dove entra */
   function porta0(){const x=cap(),W=mondo(k,x.n),a=mossa();
     foglio0(`${cartolina(x,'saluta')}<div class="f-testo"><small>Capitolo ${x.n}</small><h2>${esc(W.nome)}</h2><p class="f-vero">${esc(x.storia)}</p><h3>Quando esci sai</h3>${elenco(x.sai??[])}<button type="button" class="cta" data-va="1">${esc(a.t)}</button></div>`,W.nome).su((d,e)=>{if(d.va){e.remove();fai(a)}})}
+  /* due letture per continuare: titolo, dove, che cosa ci trovi */
+  function letture(){const x=cap();foglio0(`<div class="f-testo"><small>${esc(x.q)}</small><h2>Per continuare</h2>${x.extra.leggi.map(([t,dove,che,u])=>`<a class="lettura" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><b>${esc(t)}</b><span>${esc(che)}</span><small>${esc(dove)}</small></a>`).join('')}<button type="button" class="cta" data-chiudi="1">Chiudi</button></div>`,'Per continuare').su(()=>{})}
   /* il palazzo finito */
   function finito(x){const W=mondo(k,x.n),c=CORSI[k],n=c.cap.filter(y=>caso(c,y).tetto).length,a=mossa();
-    foglio0(`${cartolina(x,'festeggia')}<div class="f-testo"><h2>${esc(W.art?`${W.art} è ${W.in}!`:`${W.nome}: finito!`)}</h2><p class="f-conta">${esc(x.q)}. ${n===1?'Un palazzo':n+' palazzi'} su ${c.cap.length}</p><h3>Adesso sai</h3>${elenco(x.sai??[])}<button type="button" class="cta" data-va="1">${esc(a.t)}</button><button type="button" class="cta chiara" data-mostra="1">Mostra il palazzo a qualcuno</button></div>`,W.nome).su((d,e)=>{e.remove();if(d.mostra)mostra(x);else fai(a)})}
+    foglio0(`${cartolina(x,'festeggia')}<div class="f-testo"><h2>${esc(W.art?`${W.art} è ${W.in}!`:`${W.nome}: finito!`)}</h2><p class="f-conta">${esc(x.q.replace(/([^?!.])$/,'$1.'))} ${n===1?'Un palazzo':n+' palazzi'} su ${c.cap.length}</p><h3>Adesso sai</h3>${elenco(x.sai??[])}<button type="button" class="cta" data-va="1">${esc(a.t)}</button>${x.extra?`<button type="button" class="cta chiara" data-palestra="1">Allenati: ${x.extra.stampi} esercizi</button>`:''}<button type="button" class="cta chiara" data-mostra="1">Mostra il palazzo a qualcuno</button></div>`,W.nome).su((d,e)=>{e.remove();if(d.mostra)mostra(x);else if(d.palestra)azioni.allena(k,x.n,'palestra');else fai(a)})}
   /* il quadro da mostrare: la casa e le frasi che adesso sai */
   async function mostra(x){const f=foglio0(`<div class="f-testo quadro-m"><h2>Il tuo palazzo</h2><p class="f-conta">Chi lo guarda impara già qualcosa.</p><div class="posto">Lo sto dipingendo…</div><button type="button" class="cta" data-manda="1" disabled>Manda l’immagine</button></div>`,'Il tuo palazzo').su(()=>{});
     const{dipingi}=await import('./quadro.js'),c=CORSI[k],b=await dipingi({c,x,W:mondo(k,x.n),K:colori(mondo(k,x.n)),accese:x.lez.filter(l=>acceso(chiave(k,x.n,l.i))),muri:MURI,carte:CARTE,tetti:TETTI});

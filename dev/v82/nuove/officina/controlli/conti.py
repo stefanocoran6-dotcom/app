@@ -1,12 +1,13 @@
 # controlla che ogni conto scritto nelle spiegazioni torni davvero
-import json,re,math
+import json,re,math,os,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.realpath(__file__)),'..')); from provastampi import riga  # i conti scritti in LaTeX
 def pul(t): return t.replace('\xa0',' ').replace('\u202f',' ').replace('−','-').replace('–','-')
 def num(x): return float(x.replace('.','').replace(',','.'))
 n=0; bad=0; salt=[]
 for k in ('Ba1','Ba2','Nu1','Nu2'):
     for l in json.load(open(f'/home/claude/cc/sito/testi/{k}.json')):
         if 'cap' not in l: continue
-        d=[p for p in l['passi'] if p['k']=='disegno'][0]; T=[(x[0],x[2]) for x in d['passi'] if len(x)>2 and x[2]]
+        d=next((p for p in l['passi'] if p['k']=='disegno'),{'passi':[]}); T=[(x[0],x[2]) for x in d['passi'] if len(x)>2 and x[2]]
         # anche i conti dentro i testi
         def dentro(o):
             if isinstance(o,str): return [('testo',m) for m in re.findall(r'(?:[\d√(−-][\d.,]*%?(?: ?€)?[ )]*(?: ?[×÷+−] ?\(?√?[\d.,]+%?(?: ?€)?\)?)+ ?= ?(?:circa )?−?[\d.,]+%?)',o.replace('\xa0',' '))]
@@ -15,6 +16,9 @@ for k in ('Ba1','Ba2','Nu1','Nu2'):
             return []
         T+=dentro([d,[p for p in l['passi'] if p['k']=='domanda'],l.get('tosta'),l.get('piana')])
         for t,c in T:
+            if '\\(' in c:
+                try: n+=sum(riga(c)); continue
+                except AssertionError as x: bad+=1; print('NO',l['corso'],l['cap'],l['i'],t,'|',c,x.args[0][1:]); continue
             s=pul(c); 
             if s.count('=')!=1: salt.append((l['corso'],l['cap'],l['i'],c)); continue
             a,b=s.split('='); a=re.sub(r'\b(mesi|anni|quote|persone|caffè|volte|€|milioni|milione|miliardi|punti|l’anno|al mese|persi|in più|punto)\b|€|l.anno|al mese','',a); 
