@@ -163,7 +163,7 @@ button.riga:active{background:#ffffff70!important}
 .vie h1{font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
 .campo{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 14px;border-radius:15px;background:#fff;border:2.500px solid var(--nero)}
 .campo span{display:grid;flex:none}
-.campo input{flex:1;border:0;outline:0;background:none;font-size:17px;font-weight:620;-webkit-appearance:none;appearance:none;height:44px}
+.campo input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font-family:inherit;font-size:17px;font-weight:620;-webkit-appearance:none;appearance:none;height:44px}
 .campo input::-webkit-search-cancel-button{display:none}
 .vie .campo input:focus-visible{outline:0}
 .campo:focus-within{box-shadow:0 0 0 3px #2f7cf6}

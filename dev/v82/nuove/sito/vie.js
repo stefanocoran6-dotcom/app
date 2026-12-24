@@ -30,5 +30,7 @@ export function citta(ospite,{leggi,azioni}){
   const metro=new ResizeObserver(()=>pagina.style.setProperty('--mezzo',pagina.clientWidth/2+'px'));metro.observe(pagina);
   mostra();
   // si arriva davanti alla propria strada
-  requestAnimationFrame(()=>{const e=corpo.querySelector('.strada.qui');if(e&&vivo)pagina.scrollTop=Math.max(0,e.getBoundingClientRect().top-pagina.getBoundingClientRect().top-pagina.clientHeight*.36)});
+  requestAnimationFrame(()=>{const e=corpo.querySelector('.strada.qui');if(!e||!vivo)return;const y=x=>x.getBoundingClientRect().top-pagina.getBoundingClientRect().top,su=y(e)-pagina.clientHeight*.36,titolo=y(e.closest('section').firstChild)-pagina.querySelector('header').offsetHeight-18;
+    // se il titolo della zona sta per finire sotto la testata, si parte da lui
+    pagina.scrollTop=Math.max(0,su>titolo&&su-titolo<90?titolo:su)});
   return{aggiorna(){const N=leggi();if(JSON.stringify(N)===JSON.stringify(S))return;S=N;const y=pagina.scrollTop;mostra();pagina.scrollTop=y},ferma(){},chiudi(){vivo=false;occhio.disconnect();metro.disconnect();clearTimeout(attesa);pagina.remove()}}}

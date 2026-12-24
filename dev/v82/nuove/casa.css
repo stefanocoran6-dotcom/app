@@ -10,6 +10,11 @@
 .rally100 .rally{position:relative;display:block}
 .rally100 .rally img,.rally100 .rally svg{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
 
+/* una schermata che si apre sta davanti a tutto mentre entra; poi la sfumatura in fondo torna sotto la barra delle schede */
+@media(prefers-reduced-motion:no-preference){.o-app .o-layer.o-in{animation:strato100 .22s ease-out backwards}}
+@keyframes strato100{from{opacity:0;transform:translateY(10px);z-index:6}to{z-index:6}}
+.o-main .o-chip.on{background:#191b21;color:#fff}
+
 /* le quattro schede */
 .o-app .scheda100 .box82{padding:0}
 .scena100{position:relative;height:calc(var(--otop) + 214px);overflow:hidden}

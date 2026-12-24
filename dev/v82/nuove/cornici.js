@@ -32,7 +32,7 @@ const classe100=(c,W)=>c+' posto100'+(W?.notte?' notte100':'');
 function Frame100({nav,tab,children,overlay}){
  const W=usaPosto100(tab),[testa,...resto]=React.Children.toArray(children);
  return html`<div class=${classe100('o-scr c82 scheda100',W)} style=${vesti100(W)}><div class="o-scroll"><div class="box82">
-   <header class="scena100"><${Cielo100} W=${W}/>${W&&html`<span class="casa82" aria-hidden="true" dangerouslySetInnerHTML=${{__html:W.edificio(124)}}></span>`}<${Rally100} W=${W} posa=${{news:'scrive',coach:'saluta',profilo:'occhiolino'}[tab]||'giusto'} alto=${92}/>
+   <header class="scena100"><${Cielo100} W=${W}/>${W&&html`<span class="casa82" aria-hidden="true" dangerouslySetInnerHTML=${{__html:W.edificio(tab==='profilo'?104:124)}}></span>`}<${Rally100} W=${W} posa=${{news:'scrive',coach:'saluta',profilo:'occhiolino'}[tab]||'giusto'} alto=${92}/>
     <div class="testa100"><small>${W?.nome||'\u00a0'}</small>${testa}</div></header>
    <section class="foglio100">${resto}<div class="o-tabpad"></div></section>
  </div></div><${TabBar} tab=${tab} go=${nav.tab}/>${overlay}</div>`;
