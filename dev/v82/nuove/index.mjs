@@ -45,10 +45,22 @@ export function integra100(s){
  uno("${rows.map((a,i)=>html`<${Row82} key=${a.id} title=${a.titolo} icon=","${rows.map((a,i)=>html`<${Row82} key=${a.id} title=${a.titolo} ogg=${it82?oggNews100(a):null} icon=");
  uno('height: big ? 64 : 52,',"height: LANG==='it'?(big?80:58):big ? 64 : 52,");
  uno('}}>${miss ? \'?\' : (emoji || stickerSym(l))}${gold','}}>${LANG===\'it\'?html`<${Ogg100} di=${diLezione100(l)} alto=${big?64:44} cls=${miss?\'sagoma100\':\'\'}/>`:miss ? \'?\' : (emoji || stickerSym(l))}${gold');
+ uno("icon=${[Coins,Dumbbell,ListChecks][i%3]}/>`)}","icon=${[Coins,Dumbbell,ListChecks][i%3]} ogg=${it82?['lampadina','lente','pagella'][i%3]:null}/>`)}");
+ // la sigla: lo stile c'è già al primo fotogramma, e alla fine aspetta che la strada sotto sia pronta
+ uno(' const ref=useRef(null);\n useEffect(()=>{\n   ordInjectCss();\n   const quick=',' const ref=useRef(null);useMemo(()=>ordInjectCss(),[]);\n useEffect(()=>{\n   const quick=');
+ uno("localStorage.setItem('fl_avvio81','1');}catch{}\n     onComplete();\n   });","localStorage.setItem('fl_avvio81','1');}catch{}\n     onComplete();\n   },LANG==='it'&&!full?window.scena100:null);");
  const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')+readFileSync(qui('cornici.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
  // lo stile delle schermate che non sono disegnate dal motore
  uno('`;\nfunction ordInjectCss()',readFileSync(qui('casa.css'),'utf8')+'\n`;\nfunction ordInjectCss()');
  uno('const SCREENS = {',codice+'\nconst SCREENS = {\n nuova100:p=>html`<${Nuova100} key=${p.id} ...${p}/>`,\n prova100:p=>html`<${Prova100} ...${p}/>`,\n palestra100:p=>html`<${Palestra100} ...${p}/>`,');
+ return s;
+}
+// L'apertura e la casa sono una scena sola: la sigla finisce sul marchio, aspetta che sotto la strada sia pronta (al massimo un secondo e mezzo) e sfuma su di lei
+export function sigla100(s){
+ const uno=(a,b)=>{if(s.split(a).length!==2)throw Error('Sigla · riferimento da aggiornare '+a);s=s.replace(a,()=>b)};
+ uno('export function play81(root, quick, onDone) {','export function play81(root, quick, onDone, attendi) {\n let fino,sfuma=false;attendi?.then(()=>{attendi=null});\n const sfumata=()=>{if(!sfuma){sfuma=true;window.dispatchEvent(new Event(\'sfuma100\'))}};');
+ uno('   now=time-start;\n','   now=time-start;\n   if(attendi&&now>5440){if(time<(fino??=time+1500)){start=time-5440;now=5440}else attendi=null}\n   if(now>=5470)sfumata();\n');
+ uno('const finish=()=>{if(!closed){dispose();onDone();}};','const finish=()=>{if(!closed){sfumata();dispose();onDone();}};');
  return s;
 }
 // Rally riceve anche le istruzioni su come spiegare, quando la pagina le manda
@@ -59,10 +71,16 @@ export function integraApp100(s){
  // «Lezione in pausa» sta in una targhetta: sotto si vede la testata della lezione e le scritte si coprivano
  const pausa=/(fontFamily: 'inherit' \} \}, )(q\.where==='News'\|\|q\.where==='Allenati'\?back:lesson \? [^\n]*?"Quiz paused · tap to return"\)\))\),/;
  if(!pausa.test(s))throw Error('Lezione in pausa · riferimento da aggiornare');
+ const uno=(a,b)=>{if(s.split(a).length!==2)throw Error('Avvio · riferimento da aggiornare '+a);s=s.replace(a,()=>b)};
+ // in italiano la casa si prepara sotto la sigla, e il disegno del primo avvio resta finché la prima domanda non è pronta
+ uno('   boot.remove();\n },[loading]);',"   if(boot.dataset.mode==='reading'&&window.scena100){\n     boot.classList.add('attende');\n     Promise.race([window.scena100,new Promise(ok=>setTimeout(ok,3500))]).then(()=>{boot.style.transition='opacity .35s';boot.style.opacity=0;setTimeout(()=>{boot.remove();window.dispatchEvent(new Event('sfuma100'))},360)});\n     return;\n   }\n   boot.remove();\n },[loading]);");
+ uno('  if (showSplash) return ordine ?',"  const sotto100=!!(ordine&&window.scena100),sigla100=showSplash&&sotto100&&React.createElement(OrdineSplash,{key:'sigla',onComplete:()=>setShowSplash(false)});\n  if(sigla100&&(loading||!user))return React.createElement(React.Fragment,null,null,sigla100);\n  if (showSplash&&!sotto100) return ordine ?");
+ uno('  return /*#__PURE__*/React.createElement(MainApp, {\n    user: user,',"  const app100=React.createElement(MainApp, {\n    key:'app',\n    user: user,");
+ uno('    onUser: setUser\n  });\n}','    onUser: setUser\n  });\n  return sotto100?React.createElement(React.Fragment,null,app100,sigla100):app100;\n}');
  return s.replace(pausa,(_,x,y)=>x+"React.createElement('span',{style:{display:'inline-block',background:'#121b2f',borderRadius:999,padding:'7px 13px'}}, "+y+")),");
 }
 // l'isola e il palazzo restano in archivio (dev/BACKUP.md): nel sito non ci vanno
-const FUORI100=/\/(isola(\/|\.|$)|palazzo\.|quadro\.js$)/;
+const FUORI100=/\/(isola(\/|\.|$)|palazzo\.(js|css)$|quadro\.js$)/;
 export function copia100(sito){cpSync(fileURLToPath(qui('sito')),join(sito,'lezioni'),{recursive:true,filter:f=>!FUORI100.test(f.split('/nuove/sito')[1]??'')})}
 const cartella=(d,re)=>readdirSync(qui('sito/'+d)).filter(f=>re.test(f)).sort().map(f=>d+'/'+f);
 export const guscio100=['apri.js','motore.js','conti.js','patto.js','stampi.js','palestra.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','materia.js','resi.js','luoghi.js','palazzi.js','strada.js','vie.js','base.css','motore.css','strada.css','aria.css','palazzi.json','strade.json','katex/katex.min.css','katex/katex.min.js',...cartella('katex',/^KaTeX_(Main-Regular|Math-Italic|AMS-Regular|Size\d-Regular)\.woff2$/),'bricolage.woff2',...cartella('testi',/\.json$/),...cartella('palestra',/\.json$/)].map(f=>'./lezioni/'+f);

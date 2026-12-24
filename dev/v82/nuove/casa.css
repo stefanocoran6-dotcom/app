@@ -16,8 +16,9 @@
 .o-main .o-chip.on{background:#191b21;color:#fff}
 
 /* le quattro schede */
-.o-app .scheda100 .box82{padding:0}
-.scena100{position:relative;height:calc(var(--otop) + 214px);overflow:hidden}
+.o-app .o-layer .scheda100 .box82{padding:0;max-width:none;width:100%}
+.scheda100{--scena:214px}
+.scena100{position:relative;height:calc(var(--otop) + var(--scena));overflow:hidden}
 .scena100 .casa82{position:absolute;right:max(14px,calc(50% - 330px));bottom:38px;transform-origin:100% 100%}
 .scena100 .casa82>svg{display:block}
 .scena100 .rally100{position:absolute;right:calc(max(14px,50% - 330px) + 104px);bottom:32px}
@@ -26,7 +27,7 @@
 .testa100 .between82{align-items:flex-start}
 .o-app .box82 .testa100 h1{font-size:34px;letter-spacing:-.035em;color:inherit}
 .testa100 .chip82{min-height:44px;margin-top:-18px;padding:8px 14px;border-radius:14px;background:#fffffff0!important;color:#121b2f;font-size:15px}
-.foglio100{position:relative;z-index:1;margin-top:-28px;min-height:calc(100% - var(--otop) - 186px);padding:20px max(20px,calc(50% - 330px)) 10px;border-radius:32px 32px 0 0;background:var(--foglio100)}
+.foglio100{position:relative;z-index:1;margin-top:-28px;min-height:calc(100% - var(--otop) - var(--scena) + 28px);padding:20px max(20px,calc(50% - 330px)) 10px;border-radius:32px 32px 0 0;background:var(--foglio100)}
 .scheda100 .switch82{margin-top:0;background:#fff;border:2.4px solid var(--nero100)}
 .scheda100 .switch82 button[aria-pressed=true]{background:var(--nero100);color:#fff;box-shadow:none}
 .scheda100 :is(.banner82,.lead82,.user82){border:2.4px solid var(--nero100);border-radius:24px;box-shadow:0 5px 0 var(--nero100);margin-bottom:5px}
@@ -41,6 +42,7 @@
 .o-app .scheda100 .box82 .buddy82 h2{font-size:23px;margin:0 0 5px}
 .scheda100 .start82,.scheda100 .user82{margin-top:0}
 .scheda100 .compose82{background:#fff;border:2.4px solid var(--nero100)}
+@media(min-width:900px){.scheda100{--scena:264px}.scena100 .casa82{transform:scale(1.3)}.scena100 .rally100{transform:scale(1.2);transform-origin:100% 100%;right:calc(max(14px,50% - 330px) + 142px)}}
 
 /* pagine con il titolo in grande */
 .o-app .posto100 .head79{color:var(--scritta100);padding-bottom:47px;min-height:calc(var(--otop) + 178px)}

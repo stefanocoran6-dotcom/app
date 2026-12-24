@@ -1,60 +1,63 @@
-# L'isola, il palazzo e le lezioni nuove (prova su «Basi della finanza»)
+# La città di Rally e le lezioni nuove
 
-La scheda Impara ha due forme, e le lezioni sono le stesse:
+Tutta l'app italiana ha un aspetto solo, quello delle lezioni: in alto la scena di un posto con un colore, sotto un foglio con gli angoli tondi, contorni scuri, oggetti in 3D, Rally in costume.
 
-- **L'isola**, per «I miei soldi» (Ba1) e «Prima di investire» (Ba2): un capitolo è un posto vero e una moneta, una lezione è una luce. Tutto quello che la riguarda sta in `isola/LEGGIMI.md`.
-- **Il palazzo**, per «I conti che servono» (Nu1) e «Modelli e dati» (Nu2), e per tutti i corsi se il telefono non sa disegnare l'isola.
+- **La strada** è la scheda Impara. Un corso è una strada, un capitolo è un edificio con il suo posto intorno, una lezione è una riga del foglio. L'edificio comincia come modellino di gesso bianco: ogni lezione finita lo colora dal basso, la prova del capitolo colora la punta.
+- **La città** è la mappa: tutte le strade di tutti i corsi, più la ricerca.
+- **Allenati, News, AI Coach e Profilo** hanno ognuno il loro posto (la palestra, l'edicola, lo studio di Rally, casa mia) e usano gli stessi oggetti delle lezioni.
 
-Chi sta dove lo dice `ISOLE100` in `casa.js`.
-
-## Il palazzo
-
-La scheda Impara è una casa vista in sezione. Un capitolo è un palazzo, una lezione è una stanza da accendere, sopra c'è il tetto (la prova del capitolo) e sotto la strada ci sono le fondamenta (il livello universitario). Un corso è una via, le vie insieme sono la città. In basso c'è un tasto solo, e cambia da solo: riaccendi, accendi la prossima, metti il tetto, vai al prossimo palazzo.
-
-Solo in italiano. Oggi: tutta «Basi della finanza» (Ba1, Ba2, Nu1, Nu2), 115 lezioni nuove al posto di 173 vecchie. Un capitolo è portato fino al livello d'esame: Nu1, 2. Gli altri 31 corsi non cambiano.
+Vale per tutti i 35 corsi. Quelli già riscritti stanno in `BASI` dentro `prepara.py`; negli altri le righe aprono le lezioni di prima, con la stessa cornice. L'isola e il palazzo di prima non finiscono più nel sito: i file (`isola/`, `sito/isola*`, `sito/palazzo.js`, `sito/palazzo.css`, `sito/quadro.js`, `test-isola.mjs`, `test-palazzo.mjs`) sono rimasti solo per poter tornare indietro. Attenzione ai nomi: `sito/palazzi.js` e `sito/palazzi.json` sono di adesso.
 
 ## I file
 
 - `sito/`: quello che finisce in `/lezioni/` del sito.
-  - `palazzo.js`, `palazzo.css`: la casa, la città, i fogli. Non sa niente dell'app: riceve lo stato e chiama le azioni.
-  - `palazzi.json`: che cosa c'è in ogni stanza. **Generato** da `prepara.py`, non si modifica a mano.
-  - `quadro.js`: l'immagine da mandare a qualcuno.
-  - `motore.js`, `motore.css`: la lezione. `conti.js`: il piccolo linguaggio dei conti, uguale nelle lezioni, nella palestra e nei controlli. `patto.js`: la stanza diversa con la bilancia.
-  - `stampi.js`: da uno stampo e un numero di partenza nasce un esercizio (solo conti e testi). `palestra.js`: le schermate della palestra e del caso lungo. `palestra/<corso>-<capitolo>.json`: gli stampi, il caso e le letture. **Generati** da `officina/costruisci.py`. `mondi.js`, `citta.js`, `mappa.js`: gli edifici. `oggetti.js`: gli oggetti di scena. `disegni.js`: grafici e figure.
-  - `testi/<corso>.json`: le lezioni.
-  - `isola.js`, `isola.css`, `isola/`: l'isola. Vedi `isola/LEGGIMI.md`.
-  - `apri.js`: l'unica porta tra l'app e tutto il resto (`apri`, `interroga`, `allena`, `casa`, `isola`).
-- `host.js`: le lezioni nuove dentro la sequenza di Impara. `casa.js`: l'isola e il palazzo come schermata, le prove, i link a una stanza.
+  - `apri.js`: l'unica porta tra l'app e tutto il resto (`apri`, `apertura`, `interroga`, `allena`, `strada`, `citta`, `posto`, `oggettoDi`).
+  - `strada.js`, `strada.css`: la strada e il foglio del capitolo. `vie.js`: la città.
+  - `motore.js`, `motore.css`: la lezione. `aria.css`: i posti che si muovono, le gocce di colore, le luci. `base.css`: i colori e i caratteri comuni.
+  - `mondi.js`: per ogni capitolo il posto, i colori, l'edificio e il costume di Rally. `citta.js` e `mappa.js`: i disegni di riserva, per quello che non è ancora modellato.
+  - `oggetti.js`: gli oggetti di scena. `disegni.js`: grafici e figure. `materia.js`: volume e luce dei grafici.
+  - `resi.js`, `luoghi.js`, `palazzi.js` e le cartelle `resi/`, `luoghi/`, `edifici/`: i disegni in 3D. **Generati** da `studio/elenco.py`. `resi/p/` sono gli stessi oggetti in piccolo.
+  - `conti.js`: il piccolo linguaggio dei conti, uguale nelle lezioni, nella palestra e nei controlli. `patto.js`: la lezione diversa con la bilancia. `stampi.js` e `palestra.js`: gli esercizi con numeri sempre nuovi e il caso lungo.
+  - `testi/<corso>.json`: le lezioni. `palestra/<corso>-<capitolo>.json`: gli stampi, il caso e le letture. **Generati** da `officina/costruisci.py`.
+  - `palazzi.json`, `strade.json`: che cosa c'è in ogni riga del foglio. **Generati** da `prepara.py`.
+- `casa.js`: la strada, la città, le prove e il primo avvio come schermate dell'app. `host.js`: le lezioni nuove dentro la sequenza di Impara. `cornici.js`: la cornice di tutte le altre schermate e gli oggetti nelle righe, nelle notizie e nelle figurine. `casa.css`: il loro aspetto.
+- `studio/`: dove nascono i disegni in 3D. Si comincia da `studio/GUIDA.md`.
+- `officina/`: dove si scrivono le lezioni. Si comincia da `officina/AUTORI.md`.
+- `prova/`: la pagina con l'app intera da provare sul telefono prima di pubblicare.
 - `programma.json`: titolo, idea di partenza e lezioni di origine. **Generato** da `prepara.py`.
-- `index.mjs`: gli agganci alla build. `test-palazzo.mjs`, `test-isola.mjs`: i controlli.
+- `index.mjs`: gli agganci alla build. `test-strada.mjs`: i controlli.
+
+## I disegni in 3D
+
+Ogni oggetto, luogo ed edificio è un modello scritto in Python e fotografato con Blender: niente immagini prese da fuori. Se un modello manca, l'app mostra da sola il disegno di prima. Per aggiungerne uno: si scrive la funzione in `studio/`, si guarda la bozza, si fa la foto definitiva, poi `python elenco.py` la porta in `sito/`. L'insegna bianca di un edificio resta vuota: ci va l'oggetto del capitolo, messo dal codice.
 
 ## Che cosa viene salvato
 
-Le luci non hanno un registro loro: una stanza è accesa quando sono finite tutte le lezioni da cui nasce (`basi`), quindi chi aveva già studiato trova le luci accese. In più, in `fl2_state`:
+Il colore non ha un registro suo: una lezione nuova è fatta quando sono finite tutte le lezioni di prima da cui nasce (`basi`), quindi chi aveva già studiato trova gli edifici già colorati. In più, in `fl2_state`:
 
 - `nuove100[id]`: `s` com'è andata, `t` ultima volta, `g` giro di ripasso, `r` quante volte, `f` fondamenta fatte, `d` la stima detta, `x` l'appunto.
 - `palestra100['Nu1-2'][id]`: `n` quante volte risolto, `s` 1 se almeno una volta da solo, `p` 1 se la prima versione è già stata vista (poi i numeri cambiano). `caso100['Nu1-2']`: `n` a che domanda sei arrivato, `aiuti`, `fine`.
-- `tetti100['Ba1-1']`: quando è stato superato il test del capitolo (il tetto nel palazzo). `qui100`: il capitolo a cui stai lavorando.
-- `conio100['Ba1-1']`: quando è stata battuta la moneta, sull'isola. `forma100: 'palazzo'`: chi ce l'ha vede il palazzo al posto dell'isola.
+- `tetti100['Ba1-1']`: quando è stata superata la prova del capitolo. `qui100`: il capitolo a cui stai lavorando.
+- `conio100` e `forma100`: li scrivevano l'isola e il palazzo. Restano dove sono, non si leggono più.
 
-Una luce si abbassa dopo 1, 3, 7, 16, 35, 80 giorni. Una domanda giusta la porta al giro dopo, una sbagliata la riporta al primo. Al massimo un giro di cinque domande al giorno, poi il tasto torna alle lezioni.
+Una lezione chiede il ripasso dopo 1, 3, 7, 16, 35, 80 giorni. Una domanda giusta la porta al giro dopo, una sbagliata la riporta al primo. Al massimo un giro di cinque domande al giorno, poi il tasto torna alle lezioni.
 
-## Le stanze che non nascono da una lezione vecchia
+## Le lezioni che non nascono da una vecchia
 
-Hanno `d: []` in `officina/banco/lezioni.json`. Nella sequenza stanno dopo la lezione prima di loro, con un id `nuova:…`. Il loro progresso vive solo in `nuove100` (`t` vuol dire accesa): nessuna chiave inventata finisce in `basi` o nelle figurine. In `test-percorsi.mjs`, togliendole, la firma deve tornare quella di prima.
+Hanno `d: []` in `officina/banco/lezioni.json`. Nella sequenza stanno dopo la lezione prima di loro, con un id `nuova:…`. Il loro progresso vive solo in `nuove100` (`t` vuol dire fatta): nessuna chiave inventata finisce in `basi` o nelle figurine. In `test-percorsi.mjs`, togliendole, la firma deve tornare quella di prima.
 
 ## Un capitolo finito
 
-Oltre alle lezioni ha una stanza diversa (`diversa`), una storia vera (`storia`), dodici stampi, un caso lungo e due letture. Sotto le fondamenta compare «Per allenarti» con tre pietre: palestra, caso, letture. Si vede solo dove c'è `sito/palestra/<corso>-<capitolo>.json`. Come si scrive e come si controlla sta in `officina/LEGGIMI.md`.
+Oltre alle lezioni ha una lezione diversa (`diversa`), una storia vera (`storia`), dodici stampi, un caso lungo e due letture. In fondo al foglio compaiono la palestra, il caso e le letture. Si vede solo dove c'è `sito/palestra/<corso>-<capitolo>.json`. Come si scrive e come si controlla sta in `officina/LEGGIMI.md`.
 
 ## Aggiungere un corso
 
 1. I testi in `sito/testi/<corso>.json`.
 2. `python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>`.
-3. Il file dei testi in `guscio100` (`index.mjs`), e il numero di `CACHE` in `build.mjs`.
+3. Il corso in `BASI` dentro `prepara.py`, il file dei testi in `guscio100` (`index.mjs`), e il numero di `CACHE` in `build.mjs`.
 4. I test. In `impara/test-percorsi.mjs` la firma si aggiorna solo dopo aver controllato che gli altri corsi siano rimasti uguali.
 
-## Le domande del ripasso e del tetto
+## Le domande del ripasso e della prova
 
 Sono le stesse delle lezioni (`domanda`, `tosta`, `piana`), ma si vedono anche da sole, settimane dopo. Ogni domanda deve quindi contenere tutti i suoi dati: niente «lo stesso prestito», «il programma di prima», «la formula».
 
@@ -72,7 +75,7 @@ Negli esercizi la frase grande dice che cosa fare con le mani (`meta`), `ob` dic
 
 ## Chiedi a Rally
 
-Il tasto c'è in ogni passo: in alto, sotto la spiegazione, dopo una risposta sbagliata e dopo una giusta. Apre la chat dell'app sopra la lezione (`nav.askAbout`, in `host.js`). Rally riceve la pagina che hai davanti, la regola della lezione, la tua prima stima e la tua ultima risposta. Se non hai ancora risolto, riceve anche l'ordine di non dirti la soluzione. `COME100` gli dice come spiegare. Nelle prove del tetto e nei ripassi il tasto compare solo dopo la risposta.
+Il tasto c'è in ogni passo: in alto, sotto la spiegazione, dopo una risposta sbagliata e dopo una giusta. Apre la chat dell'app sopra la lezione (`nav.askAbout`, in `host.js`). Rally riceve la pagina che hai davanti, la regola della lezione, la tua prima stima e la tua ultima risposta. Se non hai ancora risolto, riceve anche l'ordine di non dirti la soluzione. `COME100` gli dice come spiegare. Nelle prove dei capitoli e nei ripassi il tasto compare solo dopo la risposta.
 
 ## Lo spazio sul telefono
 

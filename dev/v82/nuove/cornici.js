@@ -2,7 +2,10 @@
 // Chi arriva dalla strada resta nel posto del capitolo; Allenati, News, AI Coach e Profilo hanno ognuno il loro posto.
 let tabOra100='home',pronto100=null;
 // mentre una lezione arriva si vede già il colore del suo posto, non un lampo bianco
-const attesa100=(k,c)=>({position:'fixed',inset:0,zIndex:70,background:k&&c&&pronto100?.posto(k,c).colori['--tinta100']||'#fff'});
+const attesa100=(k,c)=>({position:'fixed',inset:0,zIndex:70,background:k&&c&&pronto100?.posto(k,c).colori['--tinta100']||'#99ecce'});
+// la sigla e il disegno del primo avvio aspettano questa promessa: sotto di loro la prima schermata si prepara, e quando sfumano c'è già
+let scenaFatta100=()=>{};
+if(LANG==='it'&&typeof window!=='undefined'){window.scena100=new Promise(ok=>{scenaFatta100=()=>ok()});window.addEventListener?.('sfuma100',()=>setTimeout(tingi100,420));setTimeout(()=>carica100().catch(()=>{}))}
 const quiOra100=()=>{const k=dove100(),q=s2get().qui100;return [k,q?.k===k&&mappa().corsi[k].caps[q.c-1]?q.c:1]};
 function usaPosto100(tab=tabOra100){
  const [m,metti]=useState(()=>pronto100);
@@ -16,6 +19,7 @@ function usaPosto100(tab=tabOra100){
 const davanti100=()=>[...document.querySelectorAll('.o-layer')].filter(e=>e.style.visibility!=='hidden').at(-1);
 const tema100=su=>{document.querySelector('meta[name=theme-color]')?.setAttribute('content',su);if(matchMedia('(max-width:520px)').matches)for(const e of [document.documentElement,document.body])e.style.backgroundColor=su};
 function tingi100(){
+ if(document.querySelector('.launch81,#boot.attende'))return;
  const e=davanti100();if(!e)return;const k=getComputedStyle(e.firstElementChild||e).backgroundColor,base=/^rgb\(/.test(k)?k:'#f4f6fa',orlo=document.querySelector('.orlo100');
  tema100(e.dataset.su||base);if(orlo){orlo.style.setProperty('--orlo',e.dataset.giu||base);orlo.classList.toggle('sfuma',!!e.querySelector('.o-tabs'))}
 }

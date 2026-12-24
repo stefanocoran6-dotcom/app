@@ -1,6 +1,6 @@
-cd /home/claude/app
-for t in dev/v82/nuove/test-palazzo.mjs dev/v82/nuove/test-isola.mjs dev/v82/impara/test-inventario.mjs dev/v82/impara/test-bilanci.mjs dev/v82/impara/test-percorsi.mjs dev/v82/impara/test-navigazione.mjs dev/v82/test-languages.mjs dev/v82/test-avvio.mjs dev/v82/test82.mjs; do
-  s=$(date +%s); if timeout 900 node $t > /tmp/t_$(basename $t).log 2>&1; then r=OK; else r="NO($?)"; fi
-  echo "$r $t $(( $(date +%s)-s ))s · $(tail -1 /tmp/t_$(basename $t).log | cut -c1-200)"
-done
-echo FINE
+# Tutti i controlli dell'app, insieme. Dalla radice del progetto, dopo node sfide/prepara-sito.mjs:  bash dev/v82/nuove/officina/controlli/tuttitest.sh [cartella dei registri]
+cd "$(dirname "$0")/../../../../.." || exit 1; R=${1:-$(mktemp -d)}; mkdir -p "$R"
+for t in dev/v82/nuove/test-strada dev/v82/impara/test-inventario dev/v82/impara/test-bilanci dev/v82/impara/test-percorsi dev/v82/impara/test-navigazione dev/v82/test-languages dev/v82/test-avvio dev/v82/test82; do
+  ( n=$(basename $t); if timeout 900 node $t.mjs > "$R/$n.log" 2>&1; then r=OK; else r="NO($?)"; fi
+    echo "$r $n · $(grep -v 'Warning\|Reparsing\|To elim\|trace-warn' "$R/$n.log" | tail -1 | cut -c1-200)" ) &
+done; wait; echo "registri in $R"

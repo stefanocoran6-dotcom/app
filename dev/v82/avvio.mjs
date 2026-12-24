@@ -70,6 +70,12 @@ export function avvioHtml(page,app,src,swap){
     ${lang[0]}
     (${preparaAvvio82.toString()})(document.getElementById('boot'),localStorage,sessionStorage,FL_LANG);
     document.getElementById('illustrazione82').remove();
+    // in italiano la prima schermata è disegnata dal motore delle lezioni: i suoi file partono insieme all'app, non dopo
+    if(FL_LANG==='it'&&document.head){
+      const anticipa=(rel,href,altro)=>document.head.append(Object.assign(document.createElement('link'),{rel,href,...altro}));
+      for(const f of ['ordine.js','sigla.js','lezioni/apri.js','lezioni/motore.js','lezioni/mondi.js','lezioni/strada.js','lezioni/oggetti.js'])anticipa('modulepreload',f);
+      anticipa('preload','lezioni/bricolage.woff2',{as:'font',type:'font/woff2',crossOrigin:'anonymous'});
+    }
   })();
   </script>`);
 }

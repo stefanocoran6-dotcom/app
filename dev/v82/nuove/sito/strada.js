@@ -154,7 +154,9 @@ export function strada(ospite,{leggi,azioni}){
   const tasti=e=>{if(mostra||e.target.closest?.('input,textarea'))return;if(e.key==='ArrowRight')vai(qui+1);else if(e.key==='ArrowLeft')vai(qui-1)};
   const occhio=new ResizeObserver(misura);occhio.observe(tutta);tutta.addEventListener('keydown',tasti);
   monta();
-  return{aggiorna,ferma(){omino.classList.remove('cammina')},corso:()=>S.k,vai,chiudi(){vivo=false;occhio.disconnect();timer.forEach(clearTimeout);tutta.remove()}}}
+  // dopo la sigla la strada si apre: sale il foglio, spunta l'edificio, arriva Rally
+  const entra=()=>{if(calma())return;tutta.classList.add('entra');timer.push(setTimeout(()=>tutta.classList.remove('entra'),1500))};
+  return{aggiorna,entra,ferma(){omino.classList.remove('cammina')},corso:()=>S.k,vai,chiudi(){vivo=false;occhio.disconnect();timer.forEach(clearTimeout);tutta.remove()}}}
 
 /* un posto come manifesto: fondale, edificio, Rally. Lo usano la strada e la mappa della città */
 export function manifesto(k,c,q=1,costume=true){

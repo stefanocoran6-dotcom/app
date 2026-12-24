@@ -87,13 +87,14 @@ function Disegnata100({nav,crea,tab,altrimenti}){
   let vivo=true,occhio;const posto=document.createElement('div');posto.style.cssText='position:absolute;inset:0';ref.current.replaceChildren(posto);
   carica100().then(m=>vivo?crea(m,posto):null).then(p=>{
    if(!p)return;if(!vivo){p.chiudi();return}viva.current=p;
+   if(tab==='home'){if(document.querySelector('.launch81'))addEventListener('sfuma100',()=>vivo&&p.entra?.(),{once:true});pronto100.arrivati(posto.shadowRoot).then(scenaFatta100)}
    const strato=ref.current.closest('.o-layer');if(strato){const guarda=()=>{if(strato.style.visibility==='visible')p.aggiorna();else p.ferma?.()};occhio=new MutationObserver(guarda);occhio.observe(strato,{attributes:true,attributeFilter:['style']})}
-  }).catch(er=>{console.error(er);vivo&&arrenditi(true)});
+  }).catch(er=>{console.error(er);scenaFatta100();vivo&&arrenditi(true)});
   return ()=>{vivo=false;occhio?.disconnect();viva.current?.chiudi();viva.current=null};
  },[]);
  useEffect(()=>{if(ref.current?.closest('.o-layer')?.style.visibility!=='hidden')viva.current?.aggiorna()},[s]);
  if(male)return altrimenti;
- return html`<div class="o-scr c82 casa100"><div ref=${ref} style="position:absolute;inset:0"></div><${TabBar} tab=${tab} go=${nav.tab}/></div>`;
+ return html`<div class="o-scr c82 casa100" style=${{background:tab==='home'?attesa100(...quiOra100()).background:'#fff'}}><div ref=${ref} style="position:absolute;inset:0"></div><${TabBar} tab=${tab} go=${nav.tab}/></div>`;
 }
 function Casa100({nav}){
  const entra=(id,altro)=>{const e=trova100(id);entra100(nav,e.x,e,altro)};
@@ -167,7 +168,7 @@ function Apertura100({rest,setRest,completa}){
  useEffect(()=>{
   let vivo=true;
   carica100().then(m=>vivo&&m.apertura(ref.current,{salvataggio:()=>campo.current?.querySelector('input')?.click(),avanti:detto=>{sipario100();subitoDentro100=true;s2set({caffe95:{stima:parseInt(detto,10)||0,bloccata:true,conclusa:true,giorno:dayKey()}});completa()}}))
-   .then(()=>vivo&&segna(true)).catch(er=>{console.error(er);vivo&&segna(false)});
+   .then(()=>{if(vivo){segna(true);pronto100.arrivati(ref.current.shadowRoot).then(scenaFatta100)}}).catch(er=>{console.error(er);scenaFatta100();vivo&&segna(false)});
   return ()=>{vivo=false};
  },[]);
  if(pronta===false)return html`<${Caffe95} rest=${rest} setRest=${setRest} completa=${completa}/>`;

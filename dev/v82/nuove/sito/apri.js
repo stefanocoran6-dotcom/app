@@ -47,6 +47,9 @@ export const posto=(k,c)=>{const id=k+(c||'');if(!posti.has(id)){const W=c?mondo
   posti.set(id,{id,nome:W.nome,notte:!!W.notte,fondale:W.fondale(),colori:{'--tinta100':q['--tinta'],'--foglio100':W.notte?'#f6f5ff':q['--foglio'],'--cta100':q['--cta'],'--ora100':q['--ora'],'--bordo100':q['--bordo-fig'],'--scritta100':q['--scritta']??'#121b2f','--piano100':q['--scritta-piano']??'#33405a'},
     edificio:alto=>dipinto(W.edificio,1,{alto}),rally:(posa,alto)=>rally(posa,W.costume,alto)})}
   return posti.get(id)};
+/* Quando i disegni che si vedono sono arrivati, o comunque dopo un attimo */
+export const arrivati=(radice,ms=1500)=>{const U=new Set();radice.querySelectorAll('img,image').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>0&&r.left<innerWidth&&r.bottom>0&&r.top<innerHeight)U.add(e.src||e.href?.baseVal)});
+  return Promise.race([Promise.all([...U].filter(Boolean).map(u=>{const i=new Image();i.src=u;return i.decode().catch(()=>{})})),new Promise(ok=>setTimeout(ok,ms))])};
 /* Gli oggetti delle lezioni per le altre schermate. oggettoDi: il primo della scena di quella lezione, o l'insegna del capitolo */
 export {oggetto} from './oggetti.js';
 export const oggettoDi=async(k,c,i,j=0)=>{const s=i&&(await datiDi('palazzi.json')).find(x=>x.k===k)?.cap.find(y=>y.n===c)?.lez.find(y=>y.i===i)?.scena;return s?(s[j]??s[0])[0]:mondo(k,c).insegna??'libro'};

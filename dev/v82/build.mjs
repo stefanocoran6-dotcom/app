@@ -1,5 +1,5 @@
 import {integra95} from './render/index.mjs';
-import {integra100,integraApp100,copia100,guscio100} from './nuove/index.mjs';
+import {integra100,integraApp100,sigla100,copia100,guscio100} from './nuove/index.mjs';
 import {integraAppSfida95} from './render/sfida.mjs';
 import {integra91} from "./impara/index.mjs";
 import {integra86} from './ateneo/margini/index.mjs';
@@ -106,7 +106,7 @@ export function build82(site){
  const extra=['menta.svg','lilla.svg','coppa.svg','stelle.svg'];
  for(const f of [...extra,'storage82.js'])put(f,src(f));
  for(const f of ['sigla.mp3','moneta.svg','favicon.svg','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'])cpSync(join(base,f),join(site,f));
- put('sigla.js',centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range));
+ put('sigla.js',sigla100(centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range)));
  const page=swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'");
  const manifest=JSON.parse(read('v81/manifest.webmanifest'));
  delete manifest.orientation;

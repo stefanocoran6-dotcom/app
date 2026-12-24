@@ -18,11 +18,11 @@ function area(items){
    setItem(k,v){if(!items)throw Error('disabled');items[k]=v}
  };
 }
-function start(data={},search='',session={},hash='',language='it-IT'){
- let boot={dataset:{},setAttribute(){},replaceChildren(){this.illustrated=true},querySelector(){return {}}};
+function start(data={},search='',session={},hash='',language='it-IT',scena=null){
+ let boot={dataset:{},style:{},classList:{add(){}},setAttribute(){},replaceChildren(){this.illustrated=true},querySelector(){return {}}};
  const tpl={content:{cloneNode(){return {}}},remove(){}};
- const window={localStorage:area(data),sessionStorage:area(session)};
- const context={window,URLSearchParams,location:{search,hash},navigator:{language},
+ const window={localStorage:area(data),sessionStorage:area(session),scena100:scena,dispatchEvent(){}};
+ const context={window,URLSearchParams,Promise,Event:class{},setTimeout:(f,ms)=>ms<1000&&f(),location:{search,hash},navigator:{language},
    document:{getElementById:id=>id==='boot'?boot:tpl}};
  boot.remove=()=>{boot=null};
  vm.runInNewContext(inline,context);
@@ -31,7 +31,7 @@ function start(data={},search='',session={},hash='',language='it-IT'){
  const hooks=[],layout=[];
  let i=0;
  Object.assign(context,{
-   React:{createElement:tag=>tag,useLayoutEffect:f=>layout.push(f)},
+   React:{Fragment:'insieme',createElement:(tag,_,...dentro)=>tag==='insieme'?dentro.filter(Boolean):tag,useLayoutEffect:f=>layout.push(f)},
    useState(init){
      const idx=i++;
      if(idx>=hooks.length)hooks.push(typeof init==='function'?init():init);
@@ -47,7 +47,7 @@ function start(data={},search='',session={},hash='',language='it-IT'){
    layout.splice(0).forEach(f=>f());
    return content;
  }
- return {mode,lang,visible:()=>!!boot,render,ready(user=null){hooks[0]=user;hooks[2]=false;return render()}};
+ return {mode,lang,visible:()=>!!boot,render,finita(){hooks[3]=false},ready(user=null){hooks[0]=user;hooks[2]=false;return render()}};
 }
 const user={uid:'a'},data={fl2_state:'{"ans":{"a":[[10,1]]}}'};
 const first=start(data);
@@ -62,6 +62,15 @@ const again=start(data);
 assert.equal(again.mode,'quick');
 assert.equal(again.render(),'splash');
 assert.equal(again.visible(),false);
+// in italiano la casa si prepara sotto la sigla, nello stesso posto dell'albero: quando la sigla finisce non si rimonta
+const sotto=start(data,'',{},'','it-IT',Promise.resolve());
+assert.deepEqual([...sotto.render()],['splash']);
+assert.deepEqual([...sotto.ready(user)],['home','splash']);
+sotto.finita();assert.deepEqual([...sotto.render()],['home']);
+// il disegno del primo avvio resta finché la prima domanda non è pronta
+let pronta;const lento=start({},'',{},'','it-IT',new Promise(ok=>{pronta=ok}));
+assert.equal(lento.render(),null);assert.equal(lento.ready(),'welcome');await new Promise(ok=>setTimeout(ok,5));assert.equal(lento.visible(),true);
+pronta();await new Promise(ok=>setTimeout(ok,5));assert.equal(lento.visible(),false);
 const preview=start(data,'?sigla=iniziale');
 assert.equal(preview.render(),null);
 assert.equal(preview.ready(user),'home');
