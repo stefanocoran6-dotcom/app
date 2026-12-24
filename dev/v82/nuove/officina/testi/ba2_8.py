@@ -174,7 +174,7 @@ L('Ba2',8,5,
    ("Perché i primi versamenti contano di più?",["hanno più anni per crescere","ogni anno rendono anche i guadagni di prima"]),
    ("Quando conviene aspettare?",["quando hai un debito caro","quando mancano i soldi per gli imprevisti"]),
    ("Un anno di versamenti vale 2.455 € e può crescere per 20 anni al 5%. Quanto costa saltarlo?",r"2.455\times1{,}05^{20}","6.514 €","Di tuo erano solo 2.400 €.\n#1 € dopo vent'anni|1 × 1,05^20|2,6533 €\n#quello che perdi|2.455 × 2,6533|6.514 €\n#quello che non hai versato|200 × 12|2.400 €"))],
- adesso="Il primo anno è quello che costa di più saltare.",scena=[['pianta','oggi'],['albero','tra 30 anni',1]],serve="Ba2.3.3",
+ adesso="L'anno più caro da saltare è il primo.",scena=[['pianta','oggi'],['albero','tra 30 anni',1]],serve="Ba2.3.3",
  vero="Hai una cosa lontana per cui vorresti mettere via dei soldi? Scrivi su un foglio tre numeri: quanto ti serve, tra quanti anni, quanto puoi versare al mese.")
 
 # ---- l'ingresso del capitolo e le consegne degli esercizi

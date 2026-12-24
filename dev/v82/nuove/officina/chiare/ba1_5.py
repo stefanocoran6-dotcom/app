@@ -62,7 +62,7 @@ S('Ba1-5-2',t="Perché 60 € di spese fanno il 14,6%",ft="Quanti soldi hai anco
  dp=[("Quanto costa la prima","Il tasso è zero: il costo sono le spese.\n#le rate|100 × 15|1.500 €\n#con le spese|1.500 + 90|1.590 €\n#costa|1.590 − 1.500|90 €"),
      ("Quanto costa la seconda","Non ci sono spese: il costo è dentro le rate.\n#le rate|104,05 × 15|1.560,75 €\n#costa|1.560,75 − 1.500|60,75 €\n#in meno della prima|90 − 60,75|29,25 €"),
      ("Perché 6% e 6,2% sono lo stesso prestito","Il TAN si divide per 12, e poi gli interessi del mese rendono anche loro.\n#il tasso di un mese|6% ÷ 12|0,5%\n#in un anno|1,005^12 − 1|6,2%\nSenza spese il TAEG è appena più alto del TAN. Il 9,8% della prima, invece, viene tutto dalle spese.")],
- no={"La prima":"Il TAN conta solo le rate. Le spese stanno nel TAEG, e lì la prima è più cara.\n#la prima costa||90 €\n#la seconda costa|104,05 × 15 − 1.500|60,75 €","Quasi":"TAN e TAEG non si sommano: il TAEG contiene già il TAN.\n#la prima costa||90 €\n#la seconda costa|104,05 × 15 − 1.500|60,75 €"},
+ no={"La prima: ha":"Il TAN conta solo le rate. Le spese stanno nel TAEG, e lì la prima è più cara.\n#la prima costa||90 €\n#la seconda costa|104,05 × 15 − 1.500|60,75 €","La prima: 0":"TAN e TAEG non si sommano: il TAEG contiene già il TAN.\n#la prima costa||90 €\n#la seconda costa|104,05 × 15 − 1.500|60,75 €"},
  ind="Quale dei due numeri conta anche le spese?",
  tok="Le spese sono sempre 48 €, ma tieni i soldi per quasi il doppio del tempo. Quindi in un anno pesano circa la metà.",
  tp=[("Quanto pesano le spese","Alla firma paghi 48 €, quindi ricevi 1.152 €. Questo è uguale nei due casi.\n#ricevi|1.200 − 48|1.152 €\n#il costo su quello che ricevi|48 ÷ 1.152|4,17%"),

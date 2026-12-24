@@ -27,7 +27,7 @@ S('Ba1-6-1',t="Perché 733 € al mese non tornano",ft="Quanto esce ogni mese, e
  tp=[("Quanto sale la casa in un anno","È l'1% di quello che vale adesso.\n#in un anno|180.000 × 1%|1.800 €"),
      ("Quanto fa in un mese","Il costo è scritto al mese, quindi porta al mese anche il guadagno.\n#in un mese|1.800 ÷ 12|150 €"),
      ("Toglilo dal costo","Quello che la casa guadagna riduce quello che perdi abitandola.\n#il costo che resta|650 − 150|500 €\nSe invece il prezzo scende dell'1%, i 150 € si aggiungono.\n#in quel caso|650 + 150|800 €")],
- tno={"Resta":"Il guadagno lo incassi solo quando vendi, è vero. Ma intanto la casa vale di più, e quei soldi sono tuoi.","Zero":"Hai confrontato il guadagno di un anno con il costo di un mese. In un anno il costo è molto più alto.\n#il costo di un anno|650 × 12|7.800 €"},
+ tno={"643,50":"Hai tolto l'1% dal costo di un mese. Ma l'1% in più è sul prezzo della casa, cioè su 180.000 €.\n#il tuo conto|650 − 650 × 1%|643,50 €","Zero":"Hai confrontato il guadagno di un anno con il costo di un mese. In un anno il costo è molto più alto.\n#il costo di un anno|650 × 12|7.800 €"},
  tind="La crescita è in un anno, il costo è in un mese. Portali allo stesso periodo.",
  pok="La casa è pagata, ma ha due costi: la manutenzione e il rendimento a cui rinunci.",
  pp=[("La manutenzione di un anno","È l'1% del prezzo.\n#in un anno|120.000 × 1%|1.200 €"),

@@ -91,7 +91,7 @@ S('Ba1-4-3',t="Perché con la palestra hai 8 settimane",ft="Quanto tempo hai per
  tind="Che cosa ti aveva detto la banca, prima che tu confermassi?",
  pok="Il bonifico è già arrivato, quindi i soldi sono sul suo conto. Deve dire di sì.",
  pp=[("Chi ha dato l'ordine","L'hai dato tu, e la banca l'ha eseguito. Un bonifico istantaneo arriva in 10 secondi: non fai in tempo a fermarlo."),
-     ("Che cosa puoi fare adesso","Avvisi subito la tua banca. Lei scrive a quella dell'altro e chiede indietro i 200 €. Se accetta, tornano. Se rifiuta, la legge gli impone di ridarteli lo stesso, ma per ottenerli ti serve un avvocato.")],
+     ("Che cosa puoi fare adesso","Avvisi subito la tua banca. Lei scrive a quella dell'altro e chiede indietro i 200 €. Se accetta, tornano. Se rifiuta, la legge gli impone di ridarteli lo stesso, ma deve ordinarglielo un giudice. Per una cifra così piccola puoi andarci anche senza avvocato.")],
  pno={"La banca, entro":"Le 8 settimane valgono per gli addebiti, cioè quando è un altro a prendere i soldi dal tuo conto. Qui li hai mandati tu.","Nessuno":"Una strada c'è: la tua banca può chiederli a chi li ha ricevuti. Ma serve che lui accetti."},
  nome="Un pagamento è **spinto** se lo fai partire tu, come il bonifico. È **tirato** se lo fa partire chi incassa, come l'addebito diretto. Da questo dipende quanto tempo hai per rimediare.")
 S('Ba1-4-4',t="Perché restano fuori 20.000 €",ft="Che fine fanno i soldi di Anna e Luca, se la banca fallisce",

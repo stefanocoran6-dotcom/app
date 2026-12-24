@@ -78,7 +78,7 @@ S('Ba2-8-3',t="Perché il primo anno sono 4 miliardi e non 30",ft="Quanti miliar
     ("Il secondo anno: 8 miliardi","A gennaio ne scadono altri 400. I primi 400 continuano a pagare il tasso nuovo.\n#rinnovati finora|400 × 2|800 miliardi\n#in più da pagare|800 × 1%|8 miliardi",None,2),
     ("Dall'ottavo anno: 30 miliardi","Mettiamo che ogni gennaio ne scadano 400, e che il tasso resti alto. L'ottavo anno si rinnovano gli ultimi. Da lì l'1% in più si paga su tutto.\n#rinnovati in sette anni|400 × 7|2.800 miliardi\n#gli ultimi, l'ottavo anno|3.000 − 2.800|200 miliardi\n#in più, su tutto|3.000 × 1%|30 miliardi",None,[3,4,5,6,7,8]),
     ("Quanto fa a testa","Gli interessi si pagano con le tasse di tutti. Mettiamo che gli abitanti siano 50 milioni. Un miliardo è mille milioni. Dividi i milioni di euro per i milioni di abitanti.\n#4 miliardi, in milioni|4 × 1.000|4.000\n#il primo anno, a testa|4.000 ÷ 50|80 €\n#30 miliardi, in milioni|30 × 1.000|30.000\n#dall'ottavo anno, a testa|30.000 ÷ 50|600 €",None,[1,8]),
-    ("Arriva anche a chi chiede un prestito","Se lo Stato paga di più, chi ha soldi da prestare chiede di più anche agli altri. Così i prestiti nuovi ad aziende e famiglie tendono a costare di più. Lo paghi anche tu.",None,None)],
+    ("Arriva anche a chi chiede un prestito","Se lo Stato paga di più, chi presta chiede di più anche agli altri. Così i prestiti nuovi ad aziende e famiglie tendono a costare di più. Lo paghi anche tu, se ne chiedi uno.",None,None)],
  q="Quando lo spread sale, lo Stato paga di più solo sui titoli nuovi. Il primo anno è poco, poi cresce ogni anno, e resta a lungo.",
  err="Applicare subito l'1% a tutto il debito. Il primo anno il conto viene troppo alto.\n#il conto sbagliato|3.000 × 1%|30 miliardi\n#quello giusto|400 × 1%|4 miliardi\n#di troppo|30 − 4|26 miliardi",
  tr="Titolo vecchio, tasso vecchio. Titolo nuovo, tasso nuovo.",
@@ -100,7 +100,7 @@ S('Ba2-8-3',t="Perché il primo anno sono 4 miliardi e non 30",ft="Quanti miliar
  pp=[("Prima la differenza","Togli il rendimento tedesco da quello italiano.\n#in percentuale|4% − 2,5%|1,5%"),
      ("Poi i punti","Un punto percentuale, cioè l'uno per cento, vale 100 punti di spread. Quindi moltiplichi per 100.\n#in punti|1,5 × 100|150")],
  pno={"1,5":"È la differenza in percentuale. Per averla in punti moltiplica per 100.\n#in punti|1,5 × 100|150","650":"Hai sommato i due rendimenti. Lo spread è una differenza.\n#il tuo conto|(4 + 2,5) × 100|650"},
- nome="Lo **spread** è la differenza tra quanto rendono due titoli. Si misura in punti, che si chiamano **punti base**: 100 punti sono l'1%.")
+ nome="Lo **spread** è la differenza tra quanto rendono due titoli. Si misura in punti, che si chiamano **punti base**: 100 punti sono l'1%. Lo spread di un mutuo è un'altra cosa: è la parte della banca, scritta nel contratto, e non cambia.")
 
 S('Ba2-8-4',t="Perché 200 punti da soli non dicono niente",ft="Gli stessi 200 punti, tolti a due indici: sopra quasi non si vedono",
  p=[("Un indice segue tante aziende insieme","Un'**azione** è un pezzetto di un'azienda. Si compra e si vende in Borsa. Un **indice di Borsa** segue il prezzo delle azioni di un gruppo di aziende. Le più grandi di solito contano di più.",None,None),
@@ -148,7 +148,7 @@ S('Ba2-8-5',t="Perché un anno di ritardo costa 10.103 €",ft="Quanto trova Nor
  err="Pensare che il ritardo costi solo i versamenti saltati. Così si dimentica la parte più grande.\n#i versamenti saltati|200 × 12|2.400 €\n#la crescita dimenticata|10.103 − 2.400|7.703 €",
  tr="Saltare l'inizio vuol dire perdere i versamenti che hanno più anni davanti.",
  e="Hai 1.000 € e li lasci al 5% fino a una data che è tra 30 anni. Oppure aspetti dieci anni, e ne restano 20.\n#se cominci oggi|1.000 × 1,05^30|4.322 €\n#se aspetti dieci anni|1.000 × 1,05^20|2.653 €\n#in meno|4.322 − 2.653|1.669 €\nHai messo sempre 1.000 €. È mancato solo il tempo.",
- fatto="Prima i soldi per gli imprevisti, poi quelli per la casa, poi la pensione. E un anno di ritardo si paga: per arrivare alla stessa cifra bisogna versare di più ogni mese.",
+ fatto="Prima i soldi per gli imprevisti, poi le date, poi il rischio. Per la pensione non serve aspettare la casa: anche pochi soldi, se partono subito, hanno più anni per crescere. Con un anno di ritardo, per la stessa cifra devi versare di più ogni mese.",
  ok="In 22 anni i versamenti hanno ancora il tempo di crescere. Trova meno di Nora, ma molto più di quello che versa.",
  dp=[("Quanti anni ha davanti","Dalla sua età alla pensione.\n#gli anni|67 − 45|22"),
      ("Quanto dà 1 € al mese","È la scorciatoia della spiegazione: dividi quello che rende 1 € in 22 anni per quello che rende in un mese.\n#in un mese rende|1,05^(1 ÷ 12) − 1|0,004074124 €\n#in 22 anni rende|1,05^22 − 1|1,92526 €\n#1 € al mese|1,92526 ÷ 0,004074124|472,56 €"),
@@ -158,7 +158,7 @@ S('Ba2-8-5',t="Perché un anno di ritardo costa 10.103 €",ft="Quanto trova Nor
  tok="La cifra è 163.075 €, ma tra 30 anni ogni cosa costerà di più. Comprerà quello che oggi si compra con circa 90.000 €.",
  tp=[("Quanto salgono i prezzi in 30 anni","Il 2% in più vuol dire per 1,02, ogni anno. Per trent'anni moltiplichi trenta volte.\n#quello che oggi costa 1 €|1 × 1,02^30|1,81136 €\n#i prezzi salgono del|1,81136 − 1|81%"),
      ("Quanto comprano quei soldi","Ogni cosa costa 1,81 volte quello di oggi. Quante volte ci sta, in 163.075?\n#in euro di oggi|163.075 ÷ 1,81136|90.029 €"),
-     ("Resta più di quello che ha versato","Anche togliendo l'aumento dei prezzi, ha guadagnato.\n#ha versato|200 × 12 × 30|72.000 €\n#in più|90.029 − 72.000|18.029 €")],
+     ("Resta più di quello che ha versato","Anche togliendo l'aumento dei prezzi, ha guadagnato.\n#ha versato|200 × 12 × 30|72.000 €\n#in più, almeno|90.029 − 72.000|18.029 €\nIl guadagno vero è più grande: anche i 200 € che versa tra vent'anni compreranno meno di 200 € di oggi.")],
  tno={"Come 163.075":"È la cifra che avrà sul conto. Ma con quei soldi comprerà meno di oggi: una spesa da 100 € costerà quasi il doppio.\n#tra 30 anni|100 × 1,02^30|181 €","Come circa 102.000":"Hai sommato il 2% per trenta volte. Ma ogni anno il 2% si calcola su prezzi già saliti.\n#il tuo aumento|2% × 30|60%\n#il tuo conto|163.075 ÷ 1,60|101.922 €"},
  tind="Se i prezzi salgono del 2% ogni anno, per quanto si moltiplicano in 30 anni?",
  pok="La prima sorella trova circa 41.000 € in più, e di suo ne ha versati solo 12.000 in più.",
