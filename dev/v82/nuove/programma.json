@@ -460,7 +460,7 @@
    },
    "4": {
     "q": "La testa dell’investitore",
-    "storia": "Nella casa degli specchi sembri più alto, più basso, più bravo. L’unico che non cambia mai sei tu, e tu sei l’ostacolo di questo capitolo.",
+    "storia": "Rally entra nella casa degli specchi. In uno sembra più alto, in un altro più bravo di com’è. Con i soldi succede lo stesso: quello che senti e quello che dicono i conti non sono uguali.",
     "sai": [
      "accorgerti quando decide la paura",
      "contare le fonti invece delle persone",
@@ -469,29 +469,29 @@
    },
    "5": {
     "q": "La pensione",
-    "storia": "Nella serra crescono piante che daranno frutti tra quarant’anni. Qualcuna la annaffi tu, qualcuna l’azienda, qualcuna chi non è ancora nato.",
+    "storia": "Nella grande serra crescono piante che daranno frutti tra quarant’anni. Rally ne ha una nuova, e vuole sapere chi la annaffia: lui, la sua azienda o lo Stato.",
     "sai": [
-     "sapere chi pagherà la tua pensione",
+     "dire chi pagherà la tua pensione",
      "calcolare quanto cambia uscire prima o dopo",
      "decidere dove mettere il TFR"
     ]
    },
    "6": {
     "q": "Leggere un’azienda",
-    "storia": "In officina un’azienda si apre come un motore. Dentro ci sono tre pezzi: quello che possiede, quello che incassa e quello che costa comprarla.",
+    "storia": "Rally lavora in officina, e oggi sul banco c’è un’azienda intera. La smonta in tre pezzi: quello che possiede, i soldi che ha in cassa, e quanto costa comprarla.",
     "sai": [
      "dire quanto resta ai soci, tolti i debiti",
-     "distinguere un utile dai soldi in cassa",
+     "distinguere l’utile dai soldi in cassa",
      "capire quando un prezzo è troppo alto"
     ]
    },
    "7": {
     "q": "L’economia intorno",
-    "storia": "Dietro la diga c’è tutta l’acqua: tassi, cambi, crisi. Qualcuno apre una paratoia a Francoforte, e a valle si muove la tua rata.",
+    "storia": "Alla diga l’acqua parte da lontano e arriva ore dopo. Tassi, cambi e crisi fanno lo stesso: poi arrivano ai tuoi conti.",
     "sai": [
-     "capire perché la rata cambia prima dell’annuncio",
-     "girare un cambio senza sbagliare verso",
-     "riconoscere una notizia già vecchia"
+     "perché i tassi si muovono prima",
+     "passare dai dollari agli euro",
+     "quando una notizia è già vecchia"
     ]
    },
    "8": {
@@ -880,11 +880,11 @@
    },
    "3": {
     "q": "Quanto ho guadagnato davvero?",
-    "storia": "Alla pesa pubblica si pesa quello che è rimasto, non quello che è scritto sul cartello. Nora ha un foglio con scritto +10%, e 10 € in più in tasca.",
+    "storia": "Alla pesa pubblica si pesa quello che c’è, non quello che è scritto sul cartello. Sul foglio di Nora c’è scritto +10%. Rally mette sulla bilancia i soldi di Nora: sono solo 10 € in più.",
     "sai": [
-     "riconoscere una media che racconta bugie",
-     "separare il lavoro del fondo dalle tue date",
-     "moltiplicare le percentuali invece di sommarle"
+     "trovare quanto hai davvero dopo anni buoni e cattivi",
+     "calcolare il rendimento annuo composto",
+     "separare quello che ha fatto il fondo da quello che hai fatto tu"
     ]
    },
    "4": {
@@ -898,7 +898,7 @@
    },
    "5": {
     "q": "Due cose si muovono insieme?",
-    "storia": "La giostra ha due posti legati da un filo che non si vede. A volte salgono insieme. A volte uno sale e l’altro no.",
+    "storia": "La giostra ha due posti, che salgono e scendono. Rally li guarda girare. Vuole capire se si muovono insieme, e se è uno dei due a muovere l’altro.",
     "sai": [
      "calcolare quanto rischio sparisce mescolando",
      "capire se un legame è una causa",

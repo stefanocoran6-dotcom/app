@@ -1,116 +1,129 @@
-"""Ba2, capitolo 7, «L'economia intorno». La diga. DA RIGUARDARE dopo ogni riunione della BCE: qui i fatti sono del 17 dicembre 2026."""
+"""Ba2, capitolo 7, «L'economia intorno». La diga.
+DA RIGUARDARE dopo ogni riunione della BCE: i fatti della 1 si fermano al 22 dicembre 2026. Quelli della 3 (il PIL dell'Istat) al 1° dicembre 2026.
+Attento agli orari: l'Euribor esce verso le 11, la decisione della BCE alle 14:15. Il valore del giorno della riunione è quindi di prima dell'annuncio."""
 from scrivi import *
-ck(rata(150000,.035/12,300),750.94); ck(rata(150000,.045/12,300),833.75); ck(833.75-750.94,82.81); ck(.5+3+.5*(3-2)+.5*(-1),3.5); ck(2+3.7+.5*1.7,6.55)
+BCE17=("Banca centrale europea, decisioni di politica monetaria, 17 dicembre 2026","https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.it.html")
+ORA=("Banca centrale europea, orari degli annunci, 27 giugno 2022","https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.it.html")
+EUR=("MutuiOnline, valori dell'Euribor, 23 dicembre 2026","https://mutuionline.it/news/aggiornamento-tassi/00049420-aggiornamento-tassi-mercoledi-23-dicembre-2026.asp")
+FACILE=("Facile.it, Euribor giorno per giorno, novembre e dicembre 2026","https://www.facile.it/mutui/news/aggiornamento-tassi-eurirs-euribor-17-dicembre-2026.html")
+PMI=("PMI.it, tassi BCE ed Euribor dal 29 ottobre al 17 dicembre 2026","https://www.pmi.it/finanza/risparmio/483777/tassi-bce-previsioni.html")
+SOND=("Italia Informa, il sondaggio Reuters del 7-9 dicembre 2026 su 73 economisti","https://italia-informa.com/bce-rialzo-tassi-dicembre-2026-previsioni-2027.aspx")
+TAYLOR=("Brookings, Ben Bernanke sulla regola di Taylor del 1993, aprile 2015","https://www.brookings.edu/articles/the-taylor-rule-a-benchmark-for-monetary-policy/")
+NEUTRO=("Federal Reserve di St. Louis, le stime del tasso di partenza a confronto, maggio 2026","https://www.stlouisfed.org/on-the-economy/2026/may/comparing-fomc-estimate-r-star-alternative-estimates")
+ck(.5+4+.5*(4-2)+.5*(-1),5); ck(.5+4+1+.5,6); ck(.5+4,4.5); ck((2+2.3+2.3)/3,2.2); ck(2.93-2.64,.29); ck(100000*.0364,3640); ck(120000*.02/12,200); ck(120000*.04/12,400); ck(100000*.0364/12,303.33); ck(100000*.0393/12,327.5)
+ck((55*2.5+37*2.75)/92,2.60); ck((6*2.5+84*2.75)/90,2.73); ck(rata(150000,.035/12,300),750.94); ck(rata(150000,.045/12,300),833.75); ck(833.75-750.94,82.81)
+# giorni veri: 29 ottobre → 23 dicembre 55, → 29 gennaio 92; 17 dicembre → 23 dicembre 6, → 17 marzo 90
+import datetime as _d
+ck((_d.date(2026,12,23)-_d.date(2026,10,29)).days,55); ck((_d.date(2027,1,29)-_d.date(2026,10,29)).days,92); ck((_d.date(2027,3,17)-_d.date(2026,12,17)).days,90); ck((_d.date(2026,12,17)-_d.date(2026,10,29)).days,49)
 L('Ba2',7,1,
- scommetti("Il 17 dicembre 2026 la Banca centrale europea alza il suo tasso dal 2,50 al 2,75%. L'Euribor, che decide la rata dei mutui variabili, il giorno prima era al 2,95%.","Quel giorno che cosa fa l'Euribor?",
-  ["Sale di 0,25, come il tasso della BCE","Resta quasi fermo","Sale di più di 0,25"],1,"Chiude al 2,93%. L'aumento c'era già dentro da settimane: tutti se lo aspettavano.",esito="In realtà"),
- guarda(fig('colonne',x=["BCE, 16/12","Euribor","BCE, 17/12","Euribor"],s=[["","a",[2.5,0,2.75,0]],["","m",[0,2.951,0,2.932]]],et='n2',min=0,max=3.3,leg=[['a','lo decide la BCE'],['m','lo decide il mercato']]),
-  "La BCE decide un tasso solo, quello dei prestiti di una notte tra banche e banca centrale. Tutti gli altri nascono dalle attese: quanto varrà quel tasso tra un mese, un anno, dieci?",
-  "Un temporale annunciato per le cinque. Alle quattro la spiaggia è già vuota. Quando arriva la pioggia non si muove nessuno: si erano mossi tutti prima. Se invece piove a sorpresa, corrono tutti insieme.",
-  "Ho aspettato la riunione per scegliere il mutuo. In ritardo."),
- fai('fila',"La stessa decisione, vista da lontano: dal primo sospetto alla spesa del sabato.","Metti in fila che cosa succede",
-  "Il fisso si muove al primo passo, il variabile al quarto, i prezzi per ultimi. Tra il primo e l'ultimo può passare più di un anno.",
-  fila=[["I prezzi corrono e tutti si aspettano un rialzo","I tassi fissi dei mutui salgono già qui."],["L'Euribor sale nelle settimane prima","Chi presta per tre mesi tiene conto di quello che arriva."],["La BCE si riunisce e alza il suo tasso","Se era previsto, sui mercati non succede quasi niente."],["La rata del variabile viene ricalcolata","Alla prima scadenza utile, non il giorno stesso."],["Famiglie e aziende spendono un po' meno","I soldi della rata non vanno più al ristorante."],["I prezzi rallentano","Era lo scopo di tutto il giro."]]),
- domanda("A una riunione la BCE non tocca i tassi. Ma dice una frase che nessuno si aspettava: «Potremmo aver finito con i rialzi». Che cosa fanno i tassi dei mutui fissi nei giorni dopo?",
-  [("Tendono a scendere",1),("Niente, il tasso non è cambiato","È cambiato quello che ci si aspetta, ed è da lì che nasce il fisso."),("Salgono, per sicurezza","Se tutti si aspettano tassi più bassi, prestare a lungo costa meno.")],
-  "Il fisso guarda la decisione di oggi o quelle dei prossimi anni?","Una decisione prevista non muove i mercati, una frase inattesa sì. Contano le attese, non gli annunci."),
- nome("Tasso di riferimento","Il variabile segue un **tasso di riferimento**, l'**Euribor**, più un margine fisso della banca. Se sale quello, sale la rata.",
-  [("un punto in più su 150.000 €, 25 anni",r"\A{83}=\B{834}-\C{751}"),("con le lettere",r"\A{\Delta R}=\B{R(e+1\%+m)}-\C{R(e+m)}")],
-  [(r"\Delta R","di quanto sale la rata, al mese"),("R(\\cdot)","la rata del mutuo a quel tasso"),("e","l'Euribor. m è il margine della banca")],"In un giorno di rialzo l'Euribor è rimasto quasi fermo: la rata si era già mossa prima."),
- piana=d3("Hai un mutuo a tasso fisso. La BCE alza i tassi. Che cosa cambia nella tua rata?",[("Niente",1),("Sale subito","Il fisso è fisso: è il motivo per cui l'hai pagato un po' di più."),("Sale dal mese dopo","Quello è il variabile.")],"Cambia il fisso dei prossimi mutui, non il tuo."),
- tosta=d3("Una regola famosa per scegliere il tasso: 0,5, più l'inflazione, più metà di quanto l'inflazione supera il 2%, più metà di quanto l'economia supera il normale. Inflazione 3%, economia un punto sotto. Che tasso dà?",[("3,5%",1),("4,5%","L'economia sotto il normale toglie mezzo punto, non lo aggiunge."),("3%, come l'inflazione","È solo il secondo pezzo della regola.")],
-  "0,5 + 3 + 0,5 − 0,5. Nessuna banca centrale la segue alla lettera, ma tutte la guardano.","Quattro pezzi: sommali uno alla volta, con il loro segno."),
- fondo=[perche("Perché una decisione prevista non muove niente?",["il tasso a tre mesi riflette il tasso di una notte atteso in quei tre mesi","nessun altro costo"],
-   [(r"e_0=\mathbb{E}_0[\,\bar\imath\,]","il tasso di oggi è la media che ci si aspetta per i prossimi tre mesi"),(r"\bar\imath\ \text{atteso}\uparrow\ \Rightarrow\ e_0\uparrow","se tutti si aspettano il rialzo, entra nel prezzo prima della riunione"),(r"\Delta e=\mathbb{E}_1[\cdot]-\mathbb{E}_0[\cdot]","il giorno della decisione si muove solo per quello che cambia nelle attese"),(r"\text{decisione prevista}\ \Rightarrow\ \Delta e\approx0","se non c'è sorpresa non c'è movimento")],
-   "Il 17 dicembre 2026: tasso BCE +0,25, Euribor a tre mesi da 2,95 a 2,93.","Se la decisione fosse una sorpresa totale, Δe sarebbe quasi tutto il rialzo."),
-  quandono("Quando alzare i tassi serve a poco","Un tasso più alto raffredda la spesa. Non fa arrivare più gas né più grano.",
-   [("I prezzi salgono perché tutti comprano troppo","funziona"),("I prezzi salgono perché manca l'energia","funziona poco e fa male a chi lavora"),("Quasi tutti hanno mutui fissi","l'effetto arriva più tardi"),("Tutti si aspettano prezzi in corsa","serve anche solo per convincerli del contrario")],
-   "A dicembre 2026 la BCE alzava per la terza volta in un anno, con prezzi saliti soprattutto per l'energia: esattamente il caso difficile."),
-  spiega(("Che cosa decide davvero la BCE?",["il tasso brevissimo, tra lei e le banche","gli altri nascono dalle attese"]),
-   ("Perché una decisione prevista non muove i mercati?",["era già dentro i prezzi","si muovono solo per le sorprese"]),
-   ("Quando un rialzo dei tassi serve a poco?",["quando i prezzi salgono per una scarsità","l'esempio dell'energia"]),
-   ("Euribor al 2,9%, margine della banca 1,1%. Che tasso paghi? E se l'Euribor scende di mezzo punto?",r"2{,}9\%+1{,}1\%\quad\text{e}\quad2{,}4\%+1{,}1\%","4% e 3,5%","Il margine non si muove mai."))],
- adesso="La BCE decide un tasso. Gli altri li decidono le attese.",scena=[['megafono','+0,25'],['casetta','e la mia rata?',1]],serve="Ba1.5.4",
- fonti=[("MutuiSupermarket, terzo rialzo della BCE nel 2026","https://www.mutuisupermarket.it/news-mutui/bce-terzo-rialzo-tassi-dicembre-2026/"),("FinanzaReport, Euribor e tassi BCE al 17 dicembre 2026","https://finanzareport.it/le-vostre-domande/tassi-bce-previsioni")],
- vero="Cerca l'Euribor a tre mesi di oggi e quello di un anno fa. La differenza è quello che è successo alle rate variabili.")
+ scommetti("Nei mutui variabili la rata cambia. La muove un tasso, cioè una percentuale di interessi: l'**Euribor**. La mattina del 17 dicembre 2026 è al 2,93%. Alle 14:15 la Banca centrale europea alza il suo tasso di 0,25 punti: dal 2,50% al 2,75%.","E l'Euribor, la mattina dopo?",
+  ["Sale di 0,25 anche lui","Resta al 2,93%","Sale di più di 0,25"],1,"Resta al 2,93%. Era già salito nelle settimane prima, mentre la BCE stava ferma.",esito="In realtà"),
+ guarda(fig('linee',x=[0,56],y=[2.42,3.04],s=[["","a",[[0,2.5],[49,2.5],[49,2.75],[56,2.75]]],["","m",[[0,2.643],[15,2.775],[22,2.849],[28,2.811],[32,2.789],[39,2.735],[43,2.843],[46,2.903],[48,2.951],[49,2.932],[50,2.931],[54,2.939]]]],
+   punti=[["0",0,"2,50%"],["56",0,"2,75%"],["0",1,"2,64%"],["49",1,"2,93%"]],xl=[["0","29 ottobre"],["49","17 dic."]],leg=[['a','il tasso deciso dalla BCE'],['m','l’Euribor a tre mesi']],lab="Dal 29 ottobre al 17 dicembre 2026 l'Euribor sale dal 2,64 al 2,93%, con una discesa a inizio dicembre. Il tasso della BCE resta al 2,50% e sale al 2,75% solo il 17 dicembre"),None,None),
+ fai('fila',"","","",
+  fila=[["I prezzi corrono, e tutti si aspettano un rialzo","I tassi fissi dei mutui nuovi salgono già adesso."],["L'Euribor sale, settimana dopo settimana","Chi presta per tre mesi tiene conto del rialzo che aspetta."],["La BCE annuncia che alza il suo tasso","Se tutti lo aspettavano, l'Euribor quasi non si muove."],["La banca ricalcola la rata dei mutui variabili","Succede alla data scritta nel contratto, per esempio ogni tre mesi."],["Le famiglie con il mutuo spendono un po' meno","I soldi che vanno nella rata non vanno più nei negozi."],["I prezzi rallentano","Chi vende trova meno compratori, e alza i prezzi di meno."]]),
+ domanda("La BCE si riunisce e non tocca il suo tasso. Però dice una frase che nessuno si aspettava: «Forse abbiamo finito con i rialzi». Che cosa fanno di solito, nei giorni dopo, i tassi fissi dei mutui nuovi?",
+  [("Tendono a scendere",1),("Restano fermi: la BCE non ha cambiato niente","-"),("Salgono","-")],"-","-"),
+ nome("Tasso di riferimento","-",
+  [("il mutuo variabile, a dicembre",r"\A{3{,}93\%}=\B{2{,}93\%}+\C{1\%}"),("con le lettere",r"\A{t}=\B{e}+\C{m}"),("gli interessi di un mese, a dicembre",r"\A{327{,}50}=\D{100.000}\times\dfrac{\A{3{,}93\%}}{12}"),("con le lettere",r"\A{I}=\D{D}\times\dfrac{\A{t}}{12}")],
+  [("t","il tasso del tuo mutuo, in un anno"),("e","l'Euribor: cambia, e lo decide il mercato"),("m","il margine della banca: è scritto nel contratto e non cambia"),("D","quanto devi ancora alla banca"),("I","gli interessi che paghi in un mese")],"L'Euribor è rimasto al 2,93%: il rialzo c'era già dentro.",
+  esame=[("tasso ufficiale (quello della BCE sui depositi)","policy rate, deposit facility rate"),("parametro di riferimento, o di indicizzazione","benchmark rate"),("tasso variabile: riferimento più margine","floating rate: benchmark plus spread"),("teoria delle aspettative: i tassi lunghi sono la media di quelli brevi attesi","expectations hypothesis")]),
+ piana=d3("Hai un mutuo a tasso fisso, firmato anni fa. La BCE alza i tassi. Che cosa succede alla tua rata?",[("Niente",1),("Sale subito","-"),("Sale dal prossimo ricalcolo","-")],"-"),
+ tosta=d3("L'inflazione è al 4%. L'economia è un punto sotto il normale. Che tasso viene, con questa regola?",[("5%",1),("6%","-"),("4,5%","-")],"-","-",
+  x="Una regola famosa propone un tasso alla banca centrale. Parti dallo 0,5%. Aggiungi l'inflazione, cioè di quanto salgono i prezzi in un anno. Aggiungi metà di quanto l'inflazione supera il 2%. Poi guarda quanto produce il Paese: se è sopra il suo livello normale aggiungi metà della distanza, se è sotto toglila."),
+ fondo=[perche("Perché una decisione prevista non muove niente?",["chi presta per tre mesi può anche prestare una notte alla volta","tutti sanno le stesse cose","non ci sono altri costi né rischi"],
+   [(r"e_0=\mathbb{E}_0[\,\bar\imath\,]","il tasso a tre mesi di oggi, la e con lo 0, è la media dei tassi di una notte che ci si aspetta. La i con la riga sopra è quella media. La E vuol dire «quello che ci si aspetta», e lo 0 «con quello che si sa oggi»"),(r"\text{rialzo atteso}\ \Rightarrow\ e_0\uparrow","se tutti si aspettano un rialzo, la media sale prima della riunione"),(r"\Delta e=\mathbb{E}_1[\,\bar\imath\,]-\mathbb{E}_0[\,\bar\imath\,]","il triangolo vuol dire «di quanto cambia», l'1 «il giorno dell'annuncio». Il tasso cambia solo se cambia quello che ci si aspetta"),(r"\text{nessuna sorpresa}\ \Rightarrow\ \Delta e\approx0","la decisione era già nella media, quindi non sposta niente")],
+   "Mettiamo di prestare per tre mesi dal 29 ottobre: sono 92 giorni. Il tasso nuovo vale dal 23 dicembre: 55 giorni sono al 2,50%, gli altri al 2,75%. Se invece presti dal 17 dicembre i giorni sono 90, e solo 6 sono al tasso vecchio. Nella media ogni tasso conta per i suoi giorni: moltiplichi, sommi, e dividi per tutti i giorni.\n#gli altri giorni, da ottobre|92 − 55|37\n#la media, il 29 ottobre|(55 × 2,50% + 37 × 2,75%) ÷ 92|2,60%\n#gli altri giorni, da dicembre|90 − 6|84\n#la media, il 17 dicembre|(6 × 2,50% + 84 × 2,75%) ÷ 90|2,73%\nLa media sale prima dell'annuncio, come l'Euribor vero.",
+   "L'Euribor vero era più alto della media: 2,64% e 2,93%.\n#il 29 ottobre|2,64% − 2,60%|0,04%\n#il 17 dicembre|2,93% − 2,73%|0,20%\nIn quella distanza ci sono altri rialzi che qualcuno si aspettava, e il rischio di prestare a una banca senza garanzie. Il modello non li conta."),
+  quandono("Quando alzare i tassi serve a poco","Un tasso più alto frena la spesa. Non fa arrivare più gas, né più grano.",
+   [("I prezzi salgono perché tutti comprano molto","funziona: con meno prestiti si compra di meno"),("I prezzi salgono perché manca l'energia","funziona poco: l'energia resta cara, e intanto si spende meno anche per il resto"),("Quasi tutti hanno mutui a tasso fisso","l'effetto arriva più tardi: le vecchie rate non cambiano"),("Tutti si aspettano prezzi sempre più alti","serve soprattutto a convincerli del contrario")],
+   "Il 17 dicembre 2026 la BCE ha alzato i tassi per la terza volta in un anno, e nel comunicato la causa principale è l'energia. È il caso difficile. La banca centrale lo fa per evitare che il rincaro dell'energia passi a tutti gli altri prezzi."),
+  spiega(("Che cosa decide davvero la BCE?",["quanto rendono alle banche i soldi lasciati una notte da lei","gli altri tassi nascono dalle attese"]),
+   ("Perché una decisione prevista non muove i mercati?",["chi presta per mesi ne ha già tenuto conto","si muovono solo per le sorprese"]),
+   ("Quando un rialzo dei tassi serve a poco?",["quando i prezzi salgono perché manca qualcosa","l'esempio dell'energia"]),
+   ("Un mutuo da 150.000 € dura 25 anni, cioè 300 rate. Di quanto sale la rata se il tasso passa dal 3,5% al 4,5%?",r"R=\dfrac{D\cdot i}{1-(1+i)^{-300}}","Circa 83 € al mese","R è la rata, D è il prestito, i è il tasso di un mese. Se le rate non finissero mai, basterebbe pagare gli interessi del mese. Invece sono 300, e valgono solo una parte di una fila senza fine: per questo dividi per quella parte. Per trovarla servono due cose. 1 + i è 1 più il tasso: con lo 0,291667% fa 1,00291667. L'esponente −300 vuol dire: moltiplichi 300 di quei numeri tra loro, poi fai 1 diviso il risultato.\n#tasso di un mese, al 3,5%|3,5% ÷ 12|0,291667%\n#1 più il tasso|1 + 0,291667%|1,00291667\n#la parte che valgono 300 rate|1 − 1,00291667^(−300)|0,582607\n#la rata|150.000 × 0,291667% ÷ 0,582607|750,94 €\n#tasso di un mese, al 4,5%|4,5% ÷ 12|0,375%\n#1 più il tasso|1 + 0,375%|1,00375\n#la parte che valgono 300 rate|1 − 1,00375^(−300)|0,674664\n#la rata|150.000 × 0,375% ÷ 0,674664|833,75 €\n#di quanto sale|833,75 − 750,94|82,81 €"))],
+ adesso="La BCE decide un tasso. Gli altri si muovono prima, con le attese.",scena=[['megafono','+0,25'],['casetta','e la mia rata?',1]],serve="Ba1.5.4",
+ fonti=[BCE17,ORA,PMI,FACILE,EUR,SOND,TAYLOR,NEUTRO],
+ vero="Cerca l'Euribor a tre mesi di oggi e quello di un anno fa. Fai quello di oggi meno quello di un anno fa. Se il risultato è 0,50, il tasso dei mutui variabili che lo seguono è salito di mezzo punto. Se è sotto zero, è sceso.")
 
-ck(1100/1.1,1000); ck(1100/1.0,1100); ck(1-1/1.1,.0909,.0001); ck(240/1.2,200); ck(200*1.2,240); ck(1.1*.98,1.078); ck(50/1.25,40); ck(1.08*1.02/1.05,1.0491,.0001)
+DCC=("Money.it, all'estero conviene pagare in euro o nella valuta locale?","https://www.money.it/bancomat-estero-conviene-pagare-euro-o-valuta-locale")
+UE=("Regolamento UE 2021/1230, sulle spese di conversione della valuta","https://eur-lex.europa.eu/eli/reg/2021/1230/oj/ita")
+ck(1100/1.1,1000); ck(200*1.15,230); ck(200/1.15,173.91); ck(69/1.15,60); ck(1/1.15,.87); ck(480/1.2,400); ck(480/.96,500); ck(80/1.6,50); ck(1/1.25,.8); ck(1-1/1.25,.2); ck(1/.8,1.25); ck(1680/1.4,1200); ck(1680/1.05,1600); ck(1680/1.05/(1680/1.4)-1,.3333,.0001); ck(132/1.1,120)
 L('Ba2',7,2,
- stima("Un albergo a New York costa 1.100 dollari. Quando 1 € vale 1,10 dollari lo paghi 1.000 €. Poi l'euro si indebolisce: adesso 1 € vale 1 dollaro.","Quanto lo paghi?",800,1400,10,1100,25,"€",
-  "L'albergo non ha toccato il prezzo. Ma i tuoi euro comprano meno dollari, e la vacanza costa 100 € in più.",esito="Lo paghi"),
- guarda(barre([["1 € = 1,10 dollari",[[1000,'m','1.000 €']],"1.100 dollari"],["1 € = 1 dollaro",[[1000,'m','1.000 €'],[100,'c','100']],"1.100 dollari"]],leg=[['m','quanto spendevi prima'],['c','quello che aggiunge il cambio']]),
-  "Il cambio dice quanti dollari ti danno per un euro. Se il numero scende, l'euro è più debole: ci compri meno cose americane, e gli americani comprano di più da noi.",
-  "Due mercati con due monete diverse. Allo sportello scambi i tuoi gettoni con i loro. Se te ne danno di meno, tutto quello che vendono lì costa di più, anche se i cartellini non sono cambiati.",
-  "Il prezzo era uguale. Il mio portafoglio invece no."),
- fai('conto',"Un amico torna da Londra: «Con la sterlina a 1,20 € ho speso 200 sterline, cioè 166 €». Qualcosa non torna.","Trova l'errore del tuo amico",
-  "La domanda da farsi è sempre una: quanti di questi per uno di quelli? Se la sterlina vale più di un euro, in euro il numero deve crescere.",
-  titolo="Girare la quotazione",conto=[
-   passo("«La sterlina a 1,20 €» che cosa vuol dire?",[("Per una sterlina servono 1,20 €",1),("Per un euro servono 1,20 sterline","È la quotazione al contrario: per un euro bastano 83 centesimi di sterlina."),("La sterlina vale il 20% in meno","Vale il 20% in più di un euro.")],r="1 sterlina = 1,20 €"),
-   scrivi("Quanti euro sono 200 sterline?",240,"€",r="200 sterline = 240 €",ok="200 per 1,20. Il tuo amico aveva diviso.",no="Per ogni sterlina servono 1,20 €: moltiplica."),
-   scrivi("Adesso al contrario: hai 60 €. Quante sterline ti danno?",50,"sterline",r="60 € = 50 sterline",ok="60 diviso 1,20.",no="Ogni sterlina costa 1,20 €: quante ce ne stanno in 60?"),
-   passo("Un controllo veloce, senza calcolatrice?",[("In sterline il numero deve essere più piccolo",1),("In sterline il numero deve essere più grande","Vale di più, quindi ne servono di meno."),("Il numero resta uguale","Solo se il cambio è 1.")],r="Moneta più forte, numero più piccolo")]),
- domanda("L'euro si indebolisce del 10% contro il dollaro. Chi festeggia?",
-  [("Un'azienda italiana che vende in America",1),("Chi fa benzina in Italia","Il petrolio si paga in dollari: costa di più."),("Chi va in vacanza a Miami","Con gli stessi euro compra meno dollari.")],
-  "Chi incassa dollari e poi li cambia in euro?","Incassa gli stessi dollari, che diventano più euro. Oppure abbassa il prezzo e vende di più."),
- nome("Tasso di cambio","Il **tasso di cambio** dice quanta moneta straniera ti danno per un euro. Per passare agli euro si divide.",
-  [("l'albergo, con l'euro a 1,10",r"\A{1.000}=\dfrac{\B{1.100}}{\C{1{,}10}}"),("con le lettere",r"\A{E}=\dfrac{\B{D}}{\C{s}}")],
-  [("E","quanto paghi in euro"),("D","il prezzo in dollari"),("s","quanti dollari per un euro")],conto="Lo paghi"),
- piana=d3("Un euro vale 1,25 dollari. Una maglietta costa 50 dollari. Quanti euro?",[("40 €",1),("62,50 €","Hai moltiplicato. Un euro vale di più di un dollaro: in euro il numero è più piccolo."),("50 €","Solo se il cambio fosse 1.")],"50 diviso 1,25."),
- tosta=d3("L'euro passa da 1,10 a 1 dollaro: ha perso il 9,1%. Di quanto si è rafforzato il dollaro contro l'euro?",[("Del 10%",1),("Del 9,1%, è lo stesso movimento","Prima un dollaro valeva 0,909 €, adesso 1. Il punto di partenza è diverso."),("Dello 0,1%","0,10 è la differenza tra i cambi, non una percentuale.")],
-  "Da 0,909 a 1 € per dollaro: +10%. Come con gli sconti: la stessa distanza, misurata da due punti di partenza.","Quanti euro valeva un dollaro prima? E adesso?"),
- fondo=[perche("Di quanto si muove l'altra moneta?",["s sono i dollari per un euro","l'euro perde una quota x"],
-   [(r"s_1=s_0\,(1-x)","l'euro vale meno dollari"),(r"d=\dfrac1s","un dollaro in euro è il contrario"),(r"\dfrac{d_1}{d_0}=\dfrac{s_0}{s_1}=\dfrac{1}{1-x}","quanto vale il dollaro, rispetto a prima"),(r"y=\dfrac{1}{1-x}-1=\dfrac{x}{1-x}","è il recupero che conosci già")],
-   "x = 9,09%: y = 10%.","Per movimenti piccolissimi x e y sono quasi uguali."),
-  quandono("Quando il cambio non dice chi è più caro","Il cambio dice quanti dollari per un euro. Non dice quanto ci compri.",
-   [("I prezzi americani salgono più dei nostri","l'America diventa cara anche a cambio fermo"),("Il cambio scende e i prezzi là pure","può non cambiare niente"),("Un caffè: 1,30 € qui, 5 dollari là","conta quello che compri davvero")],
-   "Il **cambio reale** tiene conto anche dei prezzi. È quello che decide se un paese è caro per chi arriva."),
-  spiega(("Che cosa vuol dire euro a 1,10?",["per un euro ti danno 1,10 dollari","per passare agli euro si divide"]),
-   ("Perché un prezzo fermo in dollari può rincarare?",["cambia quanti dollari compra un euro","se l'euro è più debole ne servono di più"]),
-   ("Quando un euro debole fa bene?",["quando vendi fuori","quando i turisti vengono qui"]),
-   ("Un computer costa 1.320 dollari. L'euro vale 1,20 dollari. Quanti euro?",r"\dfrac{1.320}{1{,}20}","1.100 €","Con l'euro a 1,10 sarebbero 1.200."))],
- adesso="Lo stesso prezzo in dollari può costarmi di più.",scena=[['valigia','1.100 dollari'],['mondo','quanti euro?',1]],
- vero="Prima di pagare con la carta all'estero guarda lo schermo: se ti chiede «euro o valuta locale?», scegli quella locale. Di solito costa meno.")
-ck(1320/1.2,1100); ck(1320/1.1,1200)
+ stima("Un albergo a New York costa 1.100 dollari. Quando 1 € vale 1,10 dollari, lo paghi 1.000 €. Poi l'euro si indebolisce: adesso 1 € vale 1 dollaro. L'albergo costa sempre 1.100 dollari.","Quanti euro ti servono, adesso?",800,1400,10,1100,25,"€",
+  "1.100 €: 100 in più di prima. L'albergo non ha toccato il prezzo, ma ogni tuo euro compra meno dollari.",esito="Ti servono"),
+ guarda(barre([["1 € vale 1,10 dollari",[[1000,'m','1.000 €']],"1.000 €"],["1 € vale 1 dollaro",[[1000,'m','1.000 €'],[100,'c']],"1.100 €"]],leg=[['m','quanto spendevi prima'],['c','quello che aggiunge il cambio']]),None,None),
+ fai('conto',"","","",
+  titolo="Dalle sterline agli euro, e ritorno",conto=[
+   passo("«La sterlina è a 1,15 €» che cosa vuol dire?",[("Per 1 sterlina servono 1,15 €",1),("Per 1 € servono 1,15 sterline","È il cambio letto al contrario. Per 1 € ti danno meno di una sterlina.\n#sterline per 1 €|1 ÷ 1,15|0,87 sterline"),("La sterlina vale meno di 1 €","È il contrario: per averne una servono più di 1 €.\n#una sterlina vale in più|1,15 − 1|0,15 €")],r=["1 sterlina","1,15 €"],ok="Attento: qui il cambio è girato. Con i dollari diceva quanti dollari per 1 €. Con la sterlina dice quanti euro per 1 sterlina."),
+   scrivi("Quanti euro sono 200 sterline?",230,"€",r=["200 sterline","230 €"],ok="Per ogni sterlina ci vogliono 1,15 €, e le sterline sono 200. Quindi moltiplichi. Il tuo amico aveva diviso.\n#in euro|200 × 1,15|230 €\n#il conto del tuo amico|200 ÷ 1,15|174 €",no="Per ogni sterlina servono 1,15 €, e le sterline sono 200."),
+   scrivi("Adesso al contrario: hai 69 €. Quante sterline ti danno?",60,"sterline",r=["69 €","60 sterline"],ok="Ogni sterlina costa 1,15 €. Dividi, per sapere quante ne compri.\n#le sterline|69 ÷ 1,15|60\n#la prova|60 × 1,15|69 €",no="Ogni sterlina costa 1,15 €: quante ne compri con 69 €?"),
+   passo("La sterlina vale più di un euro. Lo stesso prezzo, scritto in sterline, che numero è?",[("Un numero più piccolo",1),("Un numero più grande","Ogni sterlina vale di più, quindi ne servono di meno."),("Lo stesso numero","Succede solo se una sterlina vale esattamente 1 €.")],r=["Vale di più","numero più piccolo"],ok="È il controllo da fare sempre: 60 sterline, 69 €. Se il numero più grande è quello in sterline, hai sbagliato operazione.")]),
+ domanda("L'euro si indebolisce: prima valeva 1,20 dollari, adesso 0,96. I prezzi in dollari non cambiano. Chi dei tre ci guadagna?",
+  [("Velonda, che vende bici in America e incassa dollari",1),("Una torrefazione italiana, che paga il caffè in dollari","-"),("Una famiglia italiana, in vacanza a Miami","-")],"-","-"),
+ nome("Tasso di cambio","-",
+  [("l'albergo, prima",r"\A{1.000}=\dfrac{\B{1.100}}{\C{1{,}10}}"),("l'albergo, adesso",r"\A{1.100}=\dfrac{\B{1.100}}{\C{1}}"),("con le lettere",r"\A{E}=\dfrac{\B{D}}{\C{s}}")],
+  [("E","quanto paghi in euro"),("D","il prezzo in dollari"),("s","il cambio: quanti dollari per 1 €")],conto="Ti servono",
+  esame=[("tasso di cambio nominale","nominal exchange rate"),("quotazione certo per incerto: quanta moneta straniera per 1 €","indirect quotation"),("deprezzamento e apprezzamento: una moneta che perde valore, o ne guadagna","depreciation, appreciation"),("tasso di cambio reale: tiene conto anche dei prezzi","real exchange rate")]),
+ piana=d3("1 € vale 1,60 dollari. Una giacca costa 80 dollari. Quanti euro sono?",[("50 €",1),("128 €","-"),("80 €","-")],"-"),
+ tosta=d3("L'euro passa da 1,25 a 1 dollaro: ha perso il 20%. Di quanto si è rafforzato il dollaro contro l'euro?",[("Del 25%",1),("Del 20%: è lo stesso movimento","-"),("Dello 0,25%","-")],"-","-"),
+ fondo=[perche("Se l'euro perde x, quanto guadagna il dollaro?",["s sono i dollari per 1 €","d sono gli euro per 1 dollaro","l'euro perde una quota x, per esempio 0,20 se perde il 20%","il piccolo 0 vuol dire prima, il piccolo 1 vuol dire dopo"],
+   [(r"s_1=s_0\,(1-x)","se l'euro perde x, gli resta 1 meno x di quello che valeva"),(r"d=\dfrac1s","quanto costa un dollaro in euro: è il cambio, girato"),(r"\dfrac{d_1}{d_0}=\dfrac{s_0}{s_1}=\dfrac{1}{1-x}","dividi il dollaro di adesso per quello di prima, per sapere quante volte costa. Girando i cambi, prima e dopo si scambiano di posto"),(r"y=\dfrac{1}{1-x}-1=\dfrac{x}{1-x}","togli 1, cioè il valore di prima: resta y, l'aumento del dollaro")],
+   "Mettiamo che l'euro passi da 1,60 a 0,80 dollari.\n#l'euro ha perso|1 − 0,80 ÷ 1,60|50%\n#prima un dollaro costava|1 ÷ 1,60|0,625 €\n#adesso costa|1 ÷ 0,80|1,25 €\n#il dollaro è salito del|1,25 ÷ 0,625 − 1|100%\n#con la formula|50% ÷ (1 − 50%)|100%\nÈ lo stesso conto del recupero: chi perde il 50% deve fare il 100% per tornare pari.","Se il movimento è piccolo, x e y sono quasi uguali. Per esempio con l'1%:\n#il dollaro sale del|1% ÷ (1 − 1%)|1,01%"),
+  quandono("Quando il cambio da solo non basta","Il cambio dice quanti dollari prendi. Non dice quante cose ci compri.",
+   [("Il cambio resta a 1,10, ma l'albergo sale da 1.100 a 1.210 dollari","paghi di più anche se il cambio è fermo\n#prima|1.100 ÷ 1,10|1.000 €\n#dopo|1.210 ÷ 1,10|1.100 €"),("L'euro scende da 1,10 a 1, e l'albergo da 1.100 a 1.000 dollari","non cambia niente\n#prima|1.100 ÷ 1,10|1.000 €\n#dopo|1.000 ÷ 1|1.000 €"),("Un caffè costa 1,30 € qui e 5 dollari là. L'euro vale 1,25 dollari","là costa circa tre volte\n#il caffè là, in euro|5 ÷ 1,25|4 €\n#quante volte il nostro|4 ÷ 1,30|3,1")],
+   "Il **cambio reale** confronta la stessa spesa nei due Paesi, nella stessa moneta. Per esempio qui costa 100 €, là 132 dollari, e l'euro vale 1,10 dollari.\n#la spesa là, in euro|132 ÷ 1,10|120 €\n#rispetto alla nostra|120 ÷ 100|1,2\n#là costa di più del|1,2 − 1|20%"),
+  spiega(("Che cosa vuol dire euro a 1,10?",["per 1 € ti danno 1,10 dollari","per passare dai dollari agli euro si divide"]),
+   ("Perché un prezzo fermo in dollari può rincarare?",["cambia quanti dollari compra un euro","se l'euro è più debole servono più euro"]),
+   ("Quando un euro debole fa comodo?",["quando vendi fuori e incassi dollari","quando vuoi far venire qui i turisti americani"]),
+   ("Un computer costa 1.680 dollari. L'euro vale 1,40 dollari. Quanti euro paghi? E se l'euro scende a 1,05?",r"\dfrac{1.680}{1{,}40}\quad\text{e}\quad\dfrac{1.680}{1{,}05}","1.200 € e 1.600 €","Dividi sempre per quanti dollari compra un euro: così sai quanti euro servono.\n#prima|1.680 ÷ 1,40|1.200 €\n#dopo|1.680 ÷ 1,05|1.600 €\n#in più|1.600 − 1.200|400 €\n#in percentuale|400 ÷ 1.200|33%\n#eppure l'euro ha perso|1 − 1,05 ÷ 1,40|25%"))],
+ adesso="Lo stesso prezzo in dollari può costarmi di più.",scena=[['valigia','1.100 dollari'],['mondo','quanti euro?',1]],fonti=[DCC,UE],
+ vero="Se paghi con la carta fuori dalla zona euro, il lettore a volte chiede: «euro o moneta locale?». Con la moneta locale di solito spendi meno. Se scegli «euro», il cambio lo fa chi gestisce il lettore, e di solito ci aggiunge un suo costo. Prima di confermare leggi sullo schermo quanti euro ti chiede.")
 
-ck(.15*.8/(.15*.8+.85*.2),.4138,.0001); ck(.15*.9/(.15*.9+.85*.1),.6136,.0001); ck(.10*.8/(.10*.8+.9*.2),.3077,.0001)
+PIL1=("Istat, stima preliminare del PIL, terzo trimestre 2026, 30 ottobre 2026","https://www.istat.it/comunicato-stampa/stima-preliminare-del-pil-iii-trimestre-2026/")
+PIL2=("Istat, conti economici trimestrali, terzo trimestre 2026, 1° dicembre 2026","https://www.istat.it/comunicato-stampa/conti-economici-trimestrali-iii-trimestre-2026/")
+CEPR=("Comitato CEPR-EABCN, come si decide che c'è una recessione nell'area euro","https://eabcn.org/dc/faq")
+CURVA=("Federal Reserve di San Francisco, previsioni con la curva dei tassi, marzo 2018","https://www.frbsf.org/research-and-insights/publications/economic-letter/2018/03/economic-forecasts-with-yield-curve/")
+BMO=("BMO Economics, il segnale del 2022, settembre 2024","https://economics.bmo.com/publications/detail/9f5fe6ee-3de5-42b5-bf27-f67d7f591ebe/")
+FRED=("Federal Reserve di St. Louis, i mesi di recessione negli Stati Uniti secondo il comitato NBER","https://fred.stlouisfed.org/series/USREC")
+C2019=("Federal Reserve di St. Louis, la curva rovesciata del 2019, settembre 2019","https://www.stlouisfed.org/on-the-economy/2019/september/who-wants-bet-yield-curve-time-different")
+LEAD=("The Conference Board, gli indicatori anticipatori, coincidenti e ritardati","https://www.conference-board.org/topics/us-leading-indicators")
+ck(.15*.8/(.15*.8+.85*.2),.4138,.0001); ck(.2*.9/(.2*.9+.8*.1),.6923,.0001); ck(.1*.9/(.1*.9+.9*.3),.25,.0001)
 L('Ba2',7,3,
- scommetti("Un trimestre finisce il 30 settembre, e l'economia è andata indietro. Al telegiornale lo dicono quando esce il dato.","Quanto tempo dopo, di solito?",
-  ["Il giorno dopo","Circa un mese dopo","Un anno dopo"],1,"E poi il dato viene corretto, a volte più volte. Chi aspetta la notizia guarda una fotografia vecchia.",esito="In realtà"),
- guarda(fig('tempo',tappe=[["Mesi prima","Le fabbriche ricevono meno ordini, i magazzini si riempiono.","g"],["Durante","Si produce meno, si vende meno. Nessuno lo sa ancora con certezza.","c"],["Un mese dopo","Esce la prima stima del PIL. Il telegiornale dice: «Siamo in crisi».","a"],["Mesi dopo","Le aziende licenziano. La disoccupazione sale quando il peggio è già passato.","l"]]),
-  "Ogni numero ha il suo orologio. Alcuni si muovono prima dell'economia, altri insieme, altri dopo. Metterli nello stesso telegiornale non li rende contemporanei.",
-  "Tuono e fulmine. Il fulmine lo vedi subito, il tuono arriva dopo, e il rumore fa più paura. La disoccupazione è il tuono: forte, vero, e in ritardo.",
-  "L'hanno detto oggi, quindi è cominciata oggi. No?"),
- fai('abbina',"Quattro segnali. Ognuno guarda l'economia da un momento diverso.","Unisci ogni segnale al suo tempo",
-  "Chi investe guarda i primi, chi governa i secondi, i giornali quasi sempre gli ultimi.",
-  coppie=[["I titoli a due anni rendono più di quelli a dieci","Molto prima, e a volte si sbaglia","Chi presta a lungo si aspetta tassi più bassi, quindi guai."],
-   ["Gli ordini di macchinari crollano","Qualche mese prima","Un'azienda smette di ordinare prima di smettere di produrre."],
-   ["La produzione delle fabbriche scende","Insieme alla crisi","È la crisi stessa, misurata."],
-   ["Salgono i disoccupati","Dopo, quando il peggio sta passando","Si licenzia per ultimo, e si riassume per ultimo."]]),
- domanda("Il telegiornale dice: «Economia in recessione, disoccupazione in aumento». Un amico vuole vendere tutte le azioni. Qual è il problema?",
-  [("Quei dati raccontano mesi già passati",1),("Nessuno: se va male si vende","I prezzi delle azioni guardano avanti. Spesso hanno già smesso di scendere quando esce il dato."),("I dati sono falsi","Sono veri. Sono vecchi.")],
-  "Di quale mese parla il dato che hanno appena letto?","È il fulmine già passato. Chi vende adesso vende dopo il calo: l'hai già visto nella casa degli specchi."),
- nome("Recessione","Quando l'attività di un paese cala per mesi si parla di **recessione**. Di solito se ne contano due trimestri di fila. Un segnale che arriva prima si dice **anticipatore**.",
-  [("quanto vale un allarme",r"\A{41\%}=\dfrac{\B{15\%}\times\C{80\%}}{\B{15\%}\times\C{80\%}+85\%\times\D{20\%}}"),("con le lettere",r"\A{P}=\dfrac{\B{b}\,\C{v}}{\B{b}\,\C{v}+(1-\B{b})\,\D{f}}")],
-  [("P","la probabilità che l'allarme sia vero"),("b","quanto sono frequenti le recessioni"),("v","quante volte il segnale le vede"),("f","quante volte suona per niente")],"Il dato esce un mese dopo la fine del trimestre: era già tutto successo."),
- piana=d3("Un'azienda ha i magazzini pieni e riceve pochi ordini. Il PIL però è ancora in crescita. Quale dei due guarda avanti?",[("Gli ordini",1),("Il PIL","Il PIL racconta quello che è già stato prodotto."),("Nessuno dei due","Se non arrivano ordini, tra qualche mese si produrrà meno.")],"Gli ordini di oggi sono il PIL di domani."),
- tosta=d3("Un segnale vede 8 recessioni su 10. Ma suona per sbaglio 2 volte su 10, quando non c'è niente. Le recessioni capitano 15 volte su 100. Il segnale suona: quanto è probabile che sia vera?",[("Circa 41 su 100",1),("Circa 80 su 100","Questa è la probabilità che suoni se c'è una recessione. Tu vuoi il contrario."),("Circa 15 su 100","È quella di partenza, prima che suonasse.")],
-  "Su 100 anni suona 12 volte per davvero e 17 per niente. Più allarmi falsi che veri, anche con un segnale buono.","Su 100 casi, quante volte suona perché è vero e quante per sbaglio?"),
- fondo=[perche("Quanto vale un segnale che a volte sbaglia?",["recessioni con frequenza b","il segnale le vede con probabilità v e suona a vuoto con probabilità f"],
-   [(r"b\,v","suona, ed è vero"),(r"(1-b)\,f","suona, e non c'è niente"),(r"b\,v+(1-b)\,f","tutte le volte che suona"),(r"P=\dfrac{b\,v}{b\,v+(1-b)\,f}","la parte in cui ha ragione")],
-   "b = 15%, v = 80%, f = 20%: 12 su 29, il 41%.","Se f = 0 ogni allarme è vero. Se le recessioni sono rarissime quasi tutti sono falsi."),
-  quandono("Quando il segnale più famoso si è sbagliato","La curva rovesciata ha preceduto quasi tutte le recessioni americane dagli anni Sessanta. Non è una legge.",
-   [("Suona, e la crisi arriva dopo due anni","chi ha venduto subito ha perso due anni"),("Suona, e la crisi non arriva","succede"),("Non suona, e la crisi arriva da fuori","una pandemia non guarda i tassi"),("Lo guardano tutti","il segnale stesso cambia i comportamenti")],
-   "Un segnale serve a prepararsi, non a scommettere tutto su una data."),
-  spiega(("Che cos'è un segnale anticipatore?",["un dato che si muove prima dell'economia","gli ordini, le scorte, le attese sui tassi"]),
-   ("Perché la recessione comincia prima dell'annuncio?",["i dati escono settimane dopo","e poi vengono corretti"]),
-   ("Quando un buon segnale dà più allarmi falsi che veri?",["quando quello che cerca è raro","l'esempio dei 12 e dei 17"]),
-   ("Recessioni 10 volte su 100, il segnale ne vede 8 su 10 e suona a vuoto 2 volte su 10. Quanto è credibile quando suona?",r"\dfrac{0{,}10\times0{,}8}{0{,}10\times0{,}8+0{,}90\times0{,}2}","Il 31%","8 veri su 26."))],
+ scommetti("Tra luglio e settembre l'economia di un Paese è andata indietro. Il 30 settembre quei tre mesi sono finiti. Al telegiornale ne parlano quando esce il dato.","Quanto tempo dopo, di solito?",
+  ["Il giorno dopo","Circa un mese dopo","Un anno dopo"],1,"Circa un mese dopo. E quel primo numero, più avanti, può essere corretto.",esito="In realtà"),
+ guarda(fig('linee',x=[-6,14],y=[83,106],s=[["","g",[[-6,103],[-4.5,104],[-3,103],[1,95.5],[2.5,95],[4,96],[14,104]]],["","a",[[-6,99.6],[-1,100.8],[0,101],[1,100.6],[5,96.4],[6,96],[7,96.4],[14,101.500]]],["","c",[[-6,85],[2,84.8],[4,85.4],[9,89.8],[11,90.6],[13,90.2],[14,89.6]]]],
+   punti=[["0",1,"comincia"],["7",1,"la notizia"]],xl=[["-4.5","prima"],["0","gennaio"],["7","fine luglio"]],leg=[['g','gli ordini'],['a','la produzione'],['c','i disoccupati']],lab="Gli ordini scendono prima della produzione. La notizia della recessione arriva quando la produzione sta già risalendo. I disoccupati salgono per ultimi"),None,None),
+ fai('abbina',"","","",
+  coppie=[["I prestiti allo Stato di due anni rendono più di quelli di dieci","Molto prima, e a volte sbaglia","Di solito è il contrario. Chi presta si aspetta tassi più bassi, e i tassi scendono quando l'economia va male."],
+   ["Le aziende ordinano meno macchinari","Qualche mese prima","Le aziende smettono di ordinare macchinari prima di produrre meno."],
+   ["Le fabbriche producono meno","Insieme alla recessione","È proprio il calo, misurato mentre succede."],
+   ["Salgono i disoccupati","Dopo, a calo quasi finito","Le aziende licenziano quando sono sicure, e tornano ad assumere con calma."]]),
+ domanda("Il telegiornale dice: «Economia in recessione, disoccupazione in aumento». Un amico ha delle azioni, cioè piccole parti di aziende. Vuole venderle tutte oggi. Che cosa gli sfugge?",
+  [("Quei dati parlano di mesi già passati",1),("Niente: se l'economia va male si vende","-"),("Che i dati del telegiornale sono falsi","-")],"-","-"),
+ nome("Recessione","-",
+  [("quando lo dice il telegiornale",r"\A{7}=\B{2}\times\C{3}+\D{1}"),("con le lettere",r"\A{M}=\B{n}\times\C{t}+\D{a}")],
+  [("M","da quanti mesi è cominciata, quando esce la notizia"),("n","quanti trimestri in calo si aspettano"),("t","i mesi di un trimestre"),("a","i mesi che servono per fare i conti")],"Il dato esce un mese dopo, e racconta tre mesi già finiti.",
+  esame=[("recessione tecnica: due trimestri di fila in calo","technical recession"),("indicatore anticipatore","leading indicator"),("indicatore coincidente","coincident indicator"),("indicatore ritardato","lagging indicator")]),
+ piana=d3("Un'azienda oggi riceve pochi ordini. Il PIL dell'ultimo trimestre, però, è cresciuto. Quale dei due dice qualcosa sui prossimi mesi?",[("Gli ordini",1),("Il PIL","-"),("Nessuno dei due","-")],"-"),
+ tosta=d3("In un Paese la recessione comincia 15 anni su 100. Un segnale ne vede 8 su 10. Vuol dire che suona, cioè avvisa, 8 volte su 10. Negli anni tranquilli, però, suona per sbaglio 2 volte su 10. Quest'anno suona: quanto è probabile che la recessione arrivi davvero?",[("Circa 41 su 100",1),("Circa 80 su 100","-"),("Circa 15 su 100","-")],"-","-"),
+ fondo=[perche("Quanto vale un segnale che a volte sbaglia?",["la recessione arriva con probabilità b","se arriva, il segnale suona con probabilità v","se non arriva, suona a vuoto con probabilità f"],
+   [(r"b\,v","suona, e ha ragione. Prendi la parte b degli anni, e di questa la parte v: per questo si moltiplica"),(r"(1-b)\,f","suona, e non succede niente. Gli anni tranquilli sono tutti gli altri, 1 meno b"),(r"b\,v+(1-b)\,f","tutte le volte che suona: quelle giuste più quelle a vuoto"),(r"P=\dfrac{b\,v}{b\,v+(1-b)\,f}","dividi le volte giuste per tutte le volte che suona: è la probabilità che abbia ragione. È la **formula di Bayes**")],
+   "Mettiamo b = 20%, v = 90%, f = 10%. Sono la b, la v e la f di qui sopra. Conta su 100 anni.\n#con la recessione|100 × 20%|20\n#suona, e ha ragione|20 × 90%|18\n#senza recessione|100 − 20|80\n#suona, e sbaglia|80 × 10%|8\n#in tutto suona|18 + 8|26\n#ha ragione|18 ÷ 26|69%\nQuando suona, ha ragione circa 7 volte su 10.","Se f = 0 non suona mai a vuoto: ogni allarme è vero. Se le recessioni sono rarissime, quasi tutti gli allarmi sono falsi, anche con un segnale molto buono."),
+  quandono("Quando il segnale più famoso ha sbagliato","Negli Stati Uniti si guarda la **curva dei tassi**: quando i prestiti brevi allo Stato rendono più di quelli lunghi, si dice che è rovesciata. Tra il 1955 e il 2018 è successo prima di tutte e nove le recessioni. Non è una legge.",
+   [("Suona, e la recessione arriva","l'attesa è andata da 6 a 24 mesi: non dice quando"),("Suona a metà degli anni Sessanta","la recessione non è arrivata"),("Suona nel 2019","nel 2020 la recessione arriva, ma per una pandemia. Nessun tasso può prevedere un virus"),("Suona nel 2022","la recessione non è arrivata: ad agosto 2026, quasi quattro anni dopo, i dati ufficiali non ne segnano nessuna")],
+   "Nove recessioni sono poche. Con così pochi casi è difficile dire quanto sia affidabile. Serve a prepararsi, non a indovinare una data."),
+  spiega(("Che cos'è un segnale anticipatore?",["un dato che si muove prima della produzione","per esempio gli ordini alle fabbriche"]),
+   ("Perché la recessione comincia prima dell'annuncio?",["si aspettano due trimestri in calo","poi serve un altro mese per fare i conti"]),
+   ("Quando un buon segnale dà più allarmi falsi che veri?",["quando quello che cerca è raro","gli anni tranquilli sono tanti, e basta che suoni a vuoto in pochi"]),
+   ("La recessione arriva 10 anni su 100. Il segnale ne vede 9 su 10, e suona a vuoto 3 volte su 10. Se suona, quanto gli credi?",r"\dfrac{0{,}10\times0{,}90}{0{,}10\times0{,}90+0{,}90\times0{,}30}","Il 25%","Conta su 100 anni.\n#9 su 10|9 ÷ 10|90%\n#suona, e ha ragione|10 × 90%|9\n#gli anni tranquilli|100 − 10|90\n#3 su 10|3 ÷ 10|30%\n#suona, e sbaglia|90 × 30%|27\n#in tutto suona|9 + 27|36\n#ha ragione|9 ÷ 36|25%\nUna volta su quattro."))],
  adesso="Quando lo dice il telegiornale è già successo.",scena=[['giornale','«È crisi»'],['calendario','cominciata quando?',1]],serve="Ba2.4.3",
- vero="Alla prossima notizia economica cerca una cosa sola: di quale mese parla. È scritto, di solito in fondo.")
+ fonti=[PIL1,PIL2,CEPR,LEAD,CURVA,C2019,BMO,FRED],
+ vero="Alla prossima notizia sull'economia cerca una cosa sola: di quali mesi parla. Di solito è scritto nelle prime righe del comunicato.")
 
 # ---- l'ingresso del capitolo e le consegne degli esercizi
-racconto('Ba2',7,"Dietro la diga c'è tutta l'acqua: tassi, cambi, crisi. Qualcuno apre una paratoia a Francoforte, e a valle si muove la tua rata.",
- ["capire perché la rata cambia prima dell'annuncio", "girare un cambio senza sbagliare verso", "riconoscere una notizia già vecchia"])
-consegna('Ba2-7-1',"Tocca che cosa succede, dal primo fatto all'ultimo","I prezzi corrono, e la banca centrale alza i tassi. L'effetto arriva fino alla spesa del sabato.")
-consegna('Ba2-7-2',"Trova l'errore del tuo amico, un passo alla volta","Un amico torna da Londra: «Con la sterlina a 1,20 € ho speso 200 sterline, cioè 166 €». Qualcosa non torna.")
-consegna('Ba2-7-3',"Per ogni segnale tocca quando arriva","Quattro segnali di crisi. Qualcuno arriva prima, qualcuno insieme, qualcuno dopo.")
+racconto('Ba2',7,"Alla diga l'acqua parte da lontano e arriva ore dopo. Tassi, cambi e crisi fanno lo stesso: poi arrivano ai tuoi conti.",
+ ["perché i tassi si muovono prima", "passare dai dollari agli euro", "quando una notizia è già vecchia"])
+consegna('Ba2-7-1',"Tocca che cosa succede, dal primo fatto all'ultimo","Stavolta il rialzo lo aspettano tutti. Parti dai prezzi che corrono, cioè salgono in fretta, e arriva ai prezzi che rallentano. Hai finito quando i sei fatti sono in fila.")
+consegna('Ba2-7-2',"Trova l'errore del tuo amico, un passo alla volta","Un amico torna da Londra, dove si paga in sterline: «La sterlina è a 1,15 €. Ho speso 200 sterline, cioè circa 174 €». Ha sbagliato operazione: quanti euro ha speso davvero?")
+consegna('Ba2-7-3',"Per ogni segnale tocca quando arriva","Sono quattro segnali di recessione. Uno arriva molto prima, uno qualche mese prima, uno insieme e uno dopo. Hai finito quando ognuno ha il suo momento.")

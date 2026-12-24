@@ -1,83 +1,92 @@
-"""Nu1, capitolo 3, «Quanto ho guadagnato davvero?». La pesa pubblica."""
+"""Nu1, capitolo 3, «Quanto ho guadagnato davvero?». La pesa pubblica.
+Che cosa invecchia: i rendimenti della COVIP nelle regole della 1 (il comunicato esce ogni giugno)."""
 from scrivi import *
-ck(100*1.5*.6,90); ck(100*.95**2,90.25); ck(1/.6-1,.6667,.0001); ck(math.sqrt(.9)-1,-.0513,.0001); ck(1000*1.6*.6*1.6*.6,921.6); ck(1.1**4,1.4641); ck(.08-.5*.2**2,.06); ck(.05-.45**2/2,-.05125,.00001)
-ck(math.log(1.5),.405,.001); ck(math.log(.6),-.511,.001); ck(math.exp(math.log(1.5)+math.log(.6)),.9)
-P20=[math.comb(20,k)/2**20 for k in range(21)]; F20=[100*1.5**k*.6**(20-k) for k in range(21)]
-ck(sum(p for p,f in zip(P20,F20) if f<100),.748,.001); ck(100*1.05**20,265.33); ck(sum(p for p,f in zip(P20,F20) if f<10),.2517,.0001); ck(sum(p for p,f in zip(P20,F20) if 10<=f<50),.3364,.0001); ck(sum(p for p,f in zip(P20,F20) if 50<=f<100),.1602,.0001); ck(sum(p for p,f in zip(P20,F20) if 100<=f<500),.1201,.0001); ck(sum(p for p,f in zip(P20,F20) if f>=500),.1316,.0001)
-L('Nu1',3,1,
- scommetti("Due fondi, due anni, 100 € in ognuno. Il primo fa +50% e poi −40%: in media +5% l'anno. Il secondo fa −5% tutti e due gli anni.","Dove ti restano più soldi?",
-  ["Nel primo, ha la media più alta","Nel secondo","Sono pari"],1,
-  "Nel secondo, di poco: 90,25 € contro 90. Una media di +5% ha perso più di una media di −5%.",esito="Restano di più"),
- guarda(fig('linee',x=[0,2],s=[["","c",[[0,100],[1,150],[2,90]]],["","a",[[0,100],[1,95],[2,90.25]]]],y=[70,160],punti=[["0",0,"100 €"],["1",0,"150 €"],["2",0,"90 €"]],xl=[["0","oggi"],["1","1 anno"],["2","2 anni"]],leg=[['c','+50% e −40%'],['a','−5% e −5%']]),
-  "Le percentuali non si sommano: si moltiplicano. 100 per 1,50 per 0,60 fa 90. Il −40% arriva su una cifra più grande, e si porta via più di quello che il +50% aveva aggiunto.",
-  "Prova a girare gli anni: prima −40, poi +50. 100 diventa 60, poi 90. Stesso finale. Non è colpa dell'ordine: per ripagare un −40% ci vuole un +67%, e il 50 non basta.",
-  "Più 50, meno 40. Io avevo già brindato."),
- fai('lancia',"Il primo fondo, ogni anno, fa +50% o −40%, come una moneta. In media +5%. Ci lasci 100 € per vent'anni. Ogni tocco è una vita intera.","Quante volte, su cento, finisci sotto i 100 €?",
-  "Circa 75 volte su cento. La media di tutte le vite è alta, 265 €, ma la fanno in poche, fortunatissime. La media non è quello che succede a te.",
-  lancia=dict(nomi=["< 10 €","10–50","50–100","100–500","> 500 €"],calc=dict(k="somma(i,1,20,caso()<0.5)"),esito="se(k<=8,0,se(k<=10,1,se(k==11,2,se(k==12,3,4))))",vale="100*1.5^k*0.6^(20-k)",quanti=[1,10,100],verbo="Gioca",forti=[0,1,2],
-   val=[["Vite","n","n0"],["Finite sotto 100 €","(f0+f1+f2)/n","%0"]],ok="n>=200",attesi=[252,336,160,120,132],leg=[['c','hai meno di prima'],['a','hai di più']])),
- domanda("Un gestore scrive: «Rendimento medio degli ultimi quattro anni: +10%». Gli anni sono +60, −40, +60 e −40%. Avevi messo 1.000 €. Quanto hai?",
-  [("922 €",1),("1.464 €, cioè +10% per quattro anni","È quello che il numero ti fa credere. Prova a moltiplicare gli anni veri."),("1.400 €","Hai sommato le percentuali: +60 −40 +60 −40 fa +40. Ma si moltiplicano.")],
-  "Moltiplica, un anno alla volta.","1.000 × 1,60 × 0,60 × 1,60 × 0,60. La media era giusta, ed era quella sbagliata da raccontare."),
- nome("Media geometrica","Il tasso fisso che ti porta allo stesso risultato si chiama **media geometrica**, o rendimento annuo composto. La media normale è quella **aritmetica**, e non è mai più bassa.",
-  [("i due anni",r"1\A{-5{,}13\%}=\sqrt{\B{1{,}50}\times\C{0{,}60}}"),("con le lettere, per n anni",r"1+\A{g}=\sqrt[n]{\B{(1+r_1)}\cdots\C{(1+r_n)}}")],
-  [("g","il rendimento annuo composto"),("(1+r_1)","quello che ha fatto il primo anno"),("(1+r_n)","quello che ha fatto l'ultimo"),("n","quanti anni")],"+50 e −40 sono come due anni da −5,13%. Per questo perde contro −5 e −5."),
- piana=d3("100 € fanno +20%, poi −20%. Quanto hai?",[("96 €",1),("100 €, si annullano","Il +20 si calcola su 100, il −20 su 120. Non sono gli stessi venti euro."),("104 €","Il calo arriva su una cifra più grande: togli di più di quanto avevi aggiunto.")],"120, poi 24 in meno."),
- tosta=d3("Un fondo rende in media l'8% l'anno, ma oscilla del 20%. Più o meno, quanto cresce davvero ogni anno, sul lungo periodo?",[("Circa il 6%",1),("L'8%: è la media","È la media degli anni, non della strada. Le oscillazioni se ne mangiano un pezzo."),("Il −12%","Hai tolto tutta l'oscillazione. Se ne perde solo la metà del suo quadrato.")],
-  "8% meno la metà di 0,20 al quadrato: due punti. Più un fondo balla, più la crescita vera sta sotto la media.","Si perde circa metà dell'oscillazione al quadrato."),
- fondo=[perche("Quanto si mangiano le oscillazioni?",["rendimenti non enormi, con media μ","oscillazione σ"],
-   [(r"\ln(1+r)\approx r-\tfrac12 r^2","il logaritmo di una crescita, se r non è troppo grande"),(r"\text{in media: }\mu-\tfrac12(\sigma^2+\mu^2)","il quadrato porta dentro l'oscillazione"),(r"\ln(1+g)\approx g-\tfrac12 g^2","la media geometrica è la media dei logaritmi"),(r"g\approx\mu-\tfrac12\sigma^2","metti insieme: i pezzi piccoli si cancellano")],
-   "+50 e −40: μ = 5%, σ = 45%. La regola dà −5,1%, il conto vero −5,13.","Se σ = 0 le due medie sono uguali."),
-  quandono("Quale media, per quale domanda","Nessuna delle due è sbagliata. Rispondono a domande diverse.",
-   [("Quanto ho guadagnato fin qui?","geometrica"),("Che cosa mi aspetto l'anno prossimo?","aritmetica: +50 o −40, metà e metà, fa +5%"),("Voglio sommare gli anni","usa i logaritmi: +0,405 e −0,511 fanno −0,105, cioè 90 €"),("Due fondi con la stessa media","quello che oscilla meno cresce di più")],
-   "Un rendimento «medio» senza aggettivi quasi sempre è quello aritmetico, cioè il più bello dei due."),
-  spiega(("Che cos'è la media geometrica?",["il tasso fisso che dà lo stesso risultato finale","si ottiene moltiplicando e facendo la radice"]),
-   ("Perché +50 e −40 fanno perdere?",["il calo arriva su una cifra più grande","1,50 × 0,60 è meno di 1"]),
-   ("Quando le due medie sono uguali?",["quando tutti gli anni rendono uguale"]),
-   ("+30% e poi −10%. Quanto fa l'anno, composto?",r"\sqrt{1{,}30\times0{,}90}-1","8,17%","La media normale direbbe 10."))],
- adesso="La media degli anni non è la strada che ho fatto.",scena=[['grafico','+50%, −40%'],['bilancia','media +5%',1]],serve="Ba2.2.1",
- vero="Apri la scheda di un fondo e cerca il rendimento. C'è scritto «medio» o «annuo composto»? Se non lo dice, è una domanda da fare.")
-ck(math.sqrt(1.3*.9)-1,.0817,.0001)
+COVIP=("COVIP, comunicato stampa sulla Relazione per l'anno 2025, 10 giugno 2026","https://www.covip.it/sites/default/files/comunicatistampa/Comunicato%20stampa%20COVIP%20RA2025.pdf")
 
-xx=(-900+math.sqrt(810000+4*100*1010))/200; ck(xx**2-1,.0183,.0001); ck(100*1.1+900,1010); ck(900*1.1+100,1090); ck(1000*1.2,1200); ck((1200+2000)*.9,2880); ck(3000-2880,120); ck(1.2*.9,1.08); ck((1000*.5+1000)*2,3000); ck(1000*1.2+1000,2200)
+# ------------------------------------------------------------------ 1. la media e la strada
+ck(100*1.5*.6,90); ck(100*.95**2,90.25); ck(math.sqrt(.9)-1,-.0513,.0001); ck(100*1.05**2,110.25)
+# l'esercizio: +60% o −50%, quattro anni, contate tutte e sedici le storie
+import itertools
+S16=[100*math.prod(s) for s in itertools.product((1.6,.5),repeat=4)]
+ck(sum(x<100 for x in S16),11); ck(11/16,.6875); ck(sum(S16)/16,121.55); ck(100*1.05**4,121.55)
+for k,v in((4,655.36),(3,204.8),(2,64),(1,20),(0,6.25)): ck(100*1.6**k*.5**(4-k),v)
+ck([round(1000*math.comb(4,k)/16) for k in range(5)]==[62,250,375,250,62],1)
+ck(1000*(1.8*.4)**2,518.4); ck(1000*1.1**4,1464.1); ck(math.sqrt(1.28*.88)-1,.0613,.0001); ck(1.08**2-1.28*.88,.04,1e-9)
+ck(math.sqrt(1.24*.9)-1,.0564,.0001); ck(.07-.17**2/2,.05555,1e-9); ck(math.sqrt(1.3*.92)-1,.0936,.0001); ck((1.8*.4)**.5-1,-.1515,.0001)
+ck(math.log(1.5),.405465,1e-6); ck(math.log(.6),-.510826,1e-6)
+L('Nu1',3,1,
+ scommetti("Un fondo raccoglie i soldi di tante persone e li investe. Metti 100 € in due fondi, per due anni. Il primo fa +50% e poi −40%: in media +5% l'anno. Il secondo fa −5% tutti e due gli anni.","Dove ti restano più soldi?",
+  ["Nel primo: ha la media più alta","Nel secondo","Sono pari"],1,
+  "Nel secondo, per 25 centesimi: 90,25 € contro 90. Il fondo con la media di +5% ha perso di più.",esito="Restano di più"),
+ guarda(barre([["Primo fondo: +50%",[[100,'a'],[50,'m','+50 €']],"150 €"],["poi −40%",[[90,'a'],[60,'c','−60 €']],"90 €"],["Secondo fondo: −5%",[[95,'a'],[5,'c']],"95 €"],["poi −5%",[[90.25,'a'],[4.75,'c']],"90,25 €"]],max=150,leg=[['a','quello che hai'],['m','guadagnato'],['c','perso']]),None,None),
+ fai('lancia',"","","",
+  lancia=dict(nomi=["6 €","20 €","64 €","205 €","655 €"],calc=dict(k="somma(i,1,4,caso()<0.5)"),esito="k",vale="100*1.6^u*0.5^(4-u)",quanti=[1,10,100],verbo="Gioca",forti=[0,1,2],
+   val=[["Storie","n","n0"],["Sotto 100 €","(f0+f1+f2)/n","%0"],["In media","s/n","e0"]],ok="n>=200",attesi=[63,250,375,250,62],leg=[['c','hai meno di 100 €'],['a','hai di più']])),
+ domanda("Il gestore è chi decide dove investire i soldi di un fondo. Uno scrive: «Rendimento medio degli ultimi quattro anni: +10%». Gli anni sono stati +80%, −60%, +80% e −60%. Avevi messo 1.000 €. Quanto hai adesso?",
+  [("Circa 518 €",1),("1.464 €, cioè +10% per quattro anni","Gli anni veri non sono stati +10%."),("1.400 €, cioè +40% in tutto","Hai sommato le percentuali.")],"",""),
+ nome("Media geometrica","",
+  [("i due anni",r"1\A{-5{,}13\%}=\sqrt{\B{1{,}50}\times\C{0{,}60}}"),("con le lettere, per n anni",r"1+\A{g}=\sqrt[n]{\B{(1+r_1)}\cdots\C{(1+r_n)}}")],
+  [("g","il rendimento annuo composto: quello fisso, uguale tutti gli anni"),("(1+r_1)","quanto diventa 1 € nel primo anno"),("(1+r_n)","quanto diventa 1 € nell'ultimo anno"),("n","quanti anni sono"),(r"\sqrt[n]{\ }","il numero che, moltiplicato per sé stesso n volte, dà quello che sta sotto")],"+50% e −40% sono come due anni da −5,13%. Per questo il primo fondo arriva dietro al secondo, che fa −5% e −5%.",
+  esame=[("media geometrica dei rendimenti","geometric mean return"),("media aritmetica dei rendimenti","arithmetic mean return"),("rendimento annuo composto","compound annual growth rate, in breve CAGR"),("rendimento logaritmico, o composto nel continuo","log return, continuously compounded return")],
+  libri=(r"\bar r_G=\Big[\prod_{t=1}^{n}(1+r_t)\Big]^{1/n}-1",r"il simbolo \(\prod\) vuol dire «moltiplica tutti», dal primo anno all'ultimo. L'esponente \(1/n\) è la radice"),
+  regole=dict(anno=2026,x=["La COVIP è l'autorità che controlla i fondi pensione. Quando li confronta su più anni usa il rendimento medio annuo composto: è la media geometrica.","Un dato, dalla fine del 2015 alla fine del 2025. I fondi pensione che investono di più in azioni, cioè in pezzi di aziende, hanno reso circa il 5% composto l'anno, tolti costi e tasse. Il TFR è il trattamento di fine rapporto, cioè la liquidazione. Lasciato in azienda, è cresciuto del 2,5% l'anno, anche lui tolte le tasse. Sono dati del passato: non dicono che cosa succederà."],fonti=[COVIP])),
+ piana=d3("100 € fanno +20%, poi −20%. Quanto hai?",[("96 €",1),("100 €: si annullano","Non sono gli stessi euro."),("104 €","Il calo toglie di più.")],""),
+ tosta=d3("Un fondo fa +28% un anno e −12% l'anno dopo, e continua così. La media è 8%. Un punto è l'1%: ogni anno è lontano 20 punti dalla media, una volta sopra e una sotto. Di quanto cresce davvero ogni anno?",[("Circa il 6%",1),("L'8%: è la media","È la media degli anni."),("Il −12%: 8 meno 20","Hai tolto tutti i 20 punti.")],"",""),
+ fondo=[perche("Quanto si perde a salire e scendere?",["rendimenti non troppo grandi, con media μ (si legge «mu»)","oscillazione σ («sigma»): di quanto, di solito, un anno si allontana dalla media"],
+   [(r"\ln(1+r)\approx r-\tfrac12 r^2","il logaritmo ln trasforma le moltiplicazioni in somme. Se r non è troppo grande, vale quasi r meno metà del suo quadrato"),(r"\text{in media: }\mu-\tfrac12(\sigma^2+\mu^2)","fai la media di tutti gli anni. La media dei quadrati è σ² + μ², perché σ² è la media dei quadrati meno il quadrato della media"),(r"\ln(1+g)\approx g-\tfrac12 g^2","la stessa regola per g, la media geometrica. Il suo logaritmo è la media di tutti i logaritmi"),(r"g\approx\mu-\tfrac12\sigma^2","metti uguali le ultime due righe. μ e g sono vicini: i pezzi con μ² e con g² sono quasi uguali, e si cancellano")],
+   "Immagina un anno a +24% e uno a −10%.\n#la media μ|(24% − 10%) ÷ 2|7%\n#la distanza dalla media, σ|24% − 7%|17%\n#metà del suo quadrato|17% × 17% ÷ 2|1,445%\n#la regola dice|7% − 1,445%|5,555%\n#il conto vero, in due anni|1,24 × 0,90|1,116\n#in un anno|1,116^(1 ÷ 2) − 1|5,64%\n#la regola sbaglia di|5,64% − 5,555%|0,085%\nÈ meno di un decimo di punto.","Se σ = 0 tutti gli anni sono uguali, e le due medie danno lo stesso numero."),
+  quandono("Quale media, per quale domanda","Nessuna delle due è sbagliata. Rispondono a domande diverse.",
+   [("Quanto è cresciuto ogni euro fin qui?","la geometrica: segue i soldi un anno dopo l'altro"),("Quanto mi aspetto in un anno solo, se +50% e −40% escono con una moneta, metà delle volte ciascuno?","l'aritmetica\n#la media dei due casi|(50% − 40%) ÷ 2|5%"),("Voglio sommare gli anni, non moltiplicarli","usa i logaritmi: si chiamano rendimenti logaritmici. Il numero e vale circa 2,71828. Elevare e a un numero fa il contrario di ln, e ti riporta agli euro\n#il +50%|ln(1,50)|0,405465\n#il −40%|ln(0,60)|−0,510826\n#la somma|0,405465 − 0,510826|−0,105361\n#di nuovo in euro|100 × e^(−0,105361)|90 €"),("Due fondi con la stessa media aritmetica","di solito cresce di più quello che oscilla meno")],
+   "L'aritmetica non è mai più bassa della geometrica. Se leggi solo «rendimento medio», chiedi quale delle due è."),
+  spiega(("Che cos'è la media geometrica?",["il rendimento fisso che porta allo stesso risultato finale","si moltiplicano gli anni e si fa la radice"]),
+   ("Perché +50% e −40% fanno perdere?",["il calo si calcola su una cifra più alta","1,50 × 0,60 fa 0,90, che è meno di 1"]),
+   ("Quando le due medie sono uguali?",["quando tutti gli anni rendono uguale"]),
+   ("Un anno +30%, l'anno dopo −8%. Qual è il rendimento annuo composto?",r"\sqrt{1{,}30\times0{,}92}-1","9,36%","Ecco come si fa.\n#il primo anno|1 + 30%|1,30\n#il secondo anno|1 − 8%|0,92\n#1 € dopo due anni|1,30 × 0,92|1,196 €\n#dopo un anno|1,196^(1 ÷ 2)|1,0936 €\n#togli l'euro di partenza|1,0936 − 1|9,36%\n#la media aritmetica|(30% − 8%) ÷ 2|11%\nLa media aritmetica è più alta: promette più soldi di quelli che hai."))],
+ adesso="La media degli anni non dice quanti soldi ho alla fine.",scena=[['grafico','+50%, −40%'],['bilancia','media +5%',1]],serve="Ba2.2.1",
+ vero="Apri la scheda di un fondo, cioè il foglio che lo riassume, e cerca il rendimento di ogni anno. Trasforma ogni anno in un numero e moltiplicali: +3% è 1,03, −2% è 0,98. Se viene più di 1, chi c'era dall'inizio ha guadagnato. Poi cerca il rendimento su più anni. C'è scritto «composto», oppure «annualizzato», cioè riportato a un anno? Di solito è la media geometrica. Se c'è scritto solo «medio», chiedi quale media è.")
+
+# ------------------------------------------------------------------ 2. il fondo e i miei soldi
+xx=(-900+math.sqrt(810000+4*100*1010))/200; ck(xx,1.0091,.00005); ck(xx**2-1,.0183,.0001); ck(10/550,.0182,.0001); ck(100*1.1+900,1010); ck(900*1.1+100,1090)
+xm=(-100+math.sqrt(10000+4*900*1090))/1800; ck(xm**2-1,90/950,.0005)      # Marco: il tasso preciso e la scorciatoia danno 9,5%
+ck((1200+2000)*.9,2880); ck(1.2*.9,1.08); ck((1000*.5+1000)*2,3000); ck((10000*1.4+31000)*.8,36000); ck(10000*.9**2+31000*.9,36000); ck(1.4*.8,1.12)
+xg=(-2000+math.sqrt(4e6+4*1000*2880))/2000; ck(xg**2-1,-120/2000,.001)      # Giada: il tasso preciso e la scorciatoia danno −6%
+for r in(.1,.2): ck(-100+230/(1+r)-132/(1+r)**2,0,1e-9)
+ck(2000*1.3+2000-4000,600); ck(1.05*1.04,1.092); ck((210+290)*1.04,520); ck(1.05**12-1,.7959,.0001)
 L('Nu1',3,2,
- stima("Un fondo sale del 10% entro giugno, poi resta fermo. Nora ci mette 100 € a gennaio e 900 a luglio. A dicembre ha guadagnato 10 €.","In un anno, quanto hanno reso i soldi di Nora?",0,12,.1,1.8,.6,"%",
-  "Circa l'1,8%. Il fondo ha fatto +10% per tutti. Ma quasi tutti i soldi di Nora sono arrivati a salita finita."),
- guarda(fig('tempo',tappe=[["Gennaio","Nora mette 100 €",'g'],["Giugno","il fondo è salito del 10%: ha 110 €",'m'],["Luglio","ne aggiunge 900: ha 1.010 €",'g'],["Dicembre","il fondo è fermo: ha ancora 1.010 €",'n']]),
-  "Ci sono due domande diverse. Quanto ha reso il fondo? Il 10%. Quanto hanno reso i soldi di Nora? Molto meno: 900 € su 1.000 non c'erano, quando il fondo saliva.",
-  "Marco ha fatto il contrario: 900 € a gennaio e 100 a luglio. Stesso fondo, stesso totale versato. Lui ha guadagnato 90 €. A cambiare sono solo le date.",
-  "Il fondo fa +10, quindi anch'io. Mi pare logico."),
- fai('conto',"Un altro fondo: +20% nel primo semestre, −10% nel secondo. Giada mette 1.000 € a gennaio e 2.000 a luglio.","Quanto ha fatto il fondo? E quanto Giada?",
-  "Il gestore ha fatto +8%, Giada ha perso 120 €. Sono veri tutti e due: non è lui che ha deciso quando lei versava.",
+ stima("Un fondo raccoglie i soldi di tante persone e li investe. Questo sale del 10% da gennaio a giugno, poi resta fermo. Nora ci mette 100 € il 1° gennaio e altri 900 il 1° luglio. A fine anno ha guadagnato 10 €. Se 100 € ne guadagnano 5 in un anno, rendono il 5%.","Quanto hanno reso in un anno i soldi di Nora, in percentuale?",0,12,.1,1.8,.85,"%",
+  "Circa l'1,8%. Il fondo ha fatto +10%, ma quasi tutti i soldi di Nora sono arrivati quando la salita era finita. Se hai detto 1%, hai diviso 10 € per 1.000: ma 900 € sono rimasti dentro solo mezzo anno.",esito="Hanno reso"),
+ guarda(fig('colonne',n=["1","12"],s=[["","m","se(t<=6,100+10*t/6,0)"],["","g","se(t>6,1010,0)"]],max=1150,linea=["1010","1.010 €"],xl=[["1","gennaio"],["7","luglio"],["12","dicembre"]],leg=[['m','il fondo sale: da 100 a 110 €'],['g','il fondo è fermo: 1.010 €']]),None,None),
+ fai('conto',"","","",
   titolo="L'anno di Giada",conto=[
-   scrivi("A giugno il fondo è salito del 20%. Quanto valgono i primi 1.000 €?",1200,"€",r=["Giugno","1.200 €"],ok="1.000 per 1,20."),
-   scrivi("A luglio ne aggiunge 2.000. Poi il fondo perde il 10%. Quanto ha a dicembre?",2880,"€",r=["Dicembre","2.880 €"],ok="3.200 per 0,90.",no="Prima somma i 2.000 €, poi togli il 10% a tutto."),
-   scrivi("Ha versato 3.000 € in tutto. Quanto ha perso?",120,"€",r=["Giada","−120 €","tot"],ok="3.000 meno 2.880."),
-   passo("E il fondo, in tutto l'anno?",[("+8%",1),("+10%","Hai sommato +20 e −10. Si moltiplicano: 1,20 × 0,90."),("−4%","Questo è il risultato di Giada: 120 € su 3.000.")],r=["Il fondo","+8%","tot"])]),
- domanda("Il gestore di un fondo chiuso decide lui quando chiamare i soldi dei clienti e quando restituirli. Quale numero racconta meglio il suo lavoro?",
-  [("Quello che conta anche date e versamenti",1),("Quello che ignora i versamenti, come sempre","Si ignorano quando li decide il cliente. Qui le date le ha scelte lui: fanno parte del suo lavoro."),("Il guadagno in euro","Un fondo enorme guadagna più euro anche quando rende poco.")],
-  "Chi ha deciso le date, questa volta?","Si giudica una persona per quello che decide lei. Se sceglie anche i momenti, i momenti contano."),
- nome("Due rendimenti","Quello del fondo è **pesato per il tempo**: ignora quando versi. Quello dei tuoi soldi è **pesato per il denaro**, e si chiama anche **tasso interno**.",
+   scrivi("A giugno il fondo è salito del 20%. Quanto valgono i primi 1.000 €?",1200,"€",r=["Giugno","1.200 €"],ok="Il 20% in più vuol dire per 1,20: 1.000 × 1,20 = 1.200 €.",no="Il 20% di 1.000 è 200. Aggiungilo ai 1.000 €."),
+   scrivi("A luglio Giada aggiunge 2.000 €. Poi il fondo perde il 10%. Quanto ha a dicembre?",2880,"€",r=["Dicembre","2.880 €"],ok="Prima della discesa ha 1.200 + 2.000 = 3.200 €. Il 10% in meno vuol dire per 0,90: 3.200 × 0,90 = 2.880 €.",no="Prima aggiungi i 2.000 € ai 1.200. Poi togli il 10% a tutto."),
+   scrivi("In tutto ha versato 3.000 €. Quanto ha perso?",120,"€",r=["Giada","−120 €","tot"],ok="3.000 − 2.880 = 120 € in meno di quello che ha versato.",no="Fai quello che ha versato, meno quello che ha adesso."),
+   passo("E il fondo? Quanto ha reso in tutto l'anno?",[("+8%",1),("+10%","Hai sommato: 20% − 10% = 10%. Ma il calo si calcola su una cifra già salita. Quindi moltiplica: 1,20 × 0,90."),("−4%","Hai diviso la perdita di Giada per i suoi versamenti: 120 ÷ 3.000 = 4%. Ma il fondo si guarda senza i versamenti: segui solo 1 € messo a gennaio.")],r=["Il fondo","+8%","tot"],ok="1,20 × 0,90 = 1,08. Ogni euro messo a gennaio è diventato 1,08 €: è l’8% in più.")]),
+ domanda("Un fondo che compra aziende intere funziona così: il gestore, cioè chi investe i soldi, decide quando chiederli ai clienti e quando restituirli. Quale rendimento giudica meglio il suo lavoro?",
+  [("Quello che conta versamenti e date",1),("Quello che ignora i versamenti","Qui le date le sceglie il gestore."),("Il guadagno in euro","Dipende da quanto è grande il fondo.")],"",""),
+ nome("Due rendimenti","",
   [("il fondo",r"\B{1{,}10}\times\B{1{,}00}-1=\A{10\%}"),("i soldi di Nora",r"\C{100}\,x^2+\C{900}\,x=\D{1.010}"),("la soluzione",r"x=1{,}0091\ \Rightarrow\ x^2-1=\A{1{,}8\%}")],
-  [("x","la crescita di mezzo anno che fa tornare i conti"),("x^2","la crescita di un anno intero"),(r"\C{100},\ \C{900}","i versamenti: il primo lavora due semestri, il secondo uno"),(r"\D{1.010}","quello che Nora ha alla fine")],conto="Hanno reso"),
- piana=d3("Un fondo fa +10% entro giugno, poi resta fermo. Tu versi 1.000 € a luglio. Quanto hai guadagnato a dicembre?",[("Zero",1),("100 €","La salita c'è stata prima che arrivassi tu."),("50 €, metà anno","Metà anno sì, ma nella metà sbagliata.")],"Il fondo +10%, tu zero. Stesso fondo, stesso anno."),
- tosta=d3("Un fondo fa prima −50%, poi +100%. Nora mette 1.000 € all'inizio e altri 1.000 subito dopo il crollo. Come finisce?",[("Il fondo zero, Nora +1.000 €",1),("Zero tutti e due","Il fondo sì. Ma metà dei soldi di Nora ha preso solo il raddoppio."),("Il fondo +50%, Nora di più","0,50 × 2 fa 1: il fondo è tornato da dove era partito.")],
-  "500 € più 1.000 fa 1.500, che raddoppiano: 3.000. Le date possono anche giocare a favore.","Segui i soldi di Nora, un passo alla volta."),
- fondo=[perche("Come fa il fondo a ignorare i versamenti?",["si taglia il tempo ogni volta che entrano o escono soldi","dentro ogni pezzo la somma non cambia"],
-   [(r"V_1=V_0\,(1+r_1)","nel primo pezzo i soldi crescono di r₁"),(r"V_2=(V_1+C)\,(1+r_2)","entra un versamento C, e poi tutto cresce di r₂"),(r"\dfrac{V_1}{V_0}\cdot\dfrac{V_2}{V_1+C}","ogni pezzo si divide per quello che c'era quando è cominciato"),(r"=(1+r_1)(1+r_2)","C è sparito: resta solo quello che ha fatto il fondo")],
-   "Nora: 110 ÷ 100 per 1.010 ÷ 1.010 fa 1,10. Con un milione versato a luglio farebbe ancora 1,10.","Se nessuno versa e nessuno preleva, i due rendimenti coincidono."),
-  quandono("Quando il tasso interno fa i capricci","È il tasso che fa tornare i conti. A volte ne trova due, a volte nessuno.",
-   [("Metti, togli, rimetti","i segni cambiano due volte: può avere due soluzioni"),("Un incasso enorme dopo un mese","esplode, anche se in euro è poco"),("Due clienti dello stesso fondo","hanno tassi interni diversi: non si confrontano"),("Giudicare chi non decide le date","usa quello pesato per il tempo")],
-   "Quando vedi un rendimento chiediti sempre di chi è: del fondo o dei soldi."),
-  spiega(("Che differenza c'è tra i due rendimenti?",["uno giudica il fondo e ignora i versamenti","l'altro racconta i tuoi soldi, con le tue date"]),
-   ("Perché Nora ha guadagnato così poco?",["quasi tutti i soldi sono arrivati a salita finita"]),
-   ("Quando i due numeri sono uguali?",["quando non ci sono versamenti in mezzo"]),
-   ("Versi 1.000 € a gennaio e 1.000 a luglio. Il fondo fa +20%, poi zero. Quanto hai guadagnato in euro, e quanto ha reso il fondo?",r"1.000\times1{,}20+1.000-2.000","200 € e il 20%","Su 2.000 € versati, 200 sembrano il 10. Il fondo ha fatto il doppio."))],
+  [("x","quanto diventa 1 € in mezzo anno"),("x^2","quanto diventa in un anno intero, cioè in due mezzi anni"),(r"\C{100},\ \C{900}","i versamenti: il primo resta dentro due mezzi anni, il secondo uno"),(r"\D{1.010}","quello che Nora ha alla fine"),("-1","toglie l'euro di partenza e lascia solo la crescita")],conto="Hanno reso",
+  esame=[("rendimento pesato, o ponderato, per il tempo","time-weighted return"),("rendimento pesato, o ponderato, per il denaro","money-weighted return, dollar-weighted return"),("tasso interno di rendimento, in breve TIR","internal rate of return, in breve IRR"),("la scorciatoia dei 550 €: metodo Dietz modificato","modified Dietz method")],
+  libri=(r"\sum_{k}\dfrac{F_k}{(1+\text{TIR})^{t_k}}=0",r"\(F_k\) sono i movimenti: con il meno quelli che versi, con il più quello che hai alla fine. \(t_k\) è la data, in anni. Dividere per \(1+\text{TIR}\) toglie la crescita di un anno, e riporta i soldi al primo giorno. Il TIR è il tasso che fa tornare zero")),
+ piana=d3("Un fondo sale del 15% entro maggio, poi resta fermo fino a dicembre. Tu ci metti 2.000 € a luglio. A dicembre, quanto hai guadagnato?",[("Zero",1),("300 €: il 15%","La salita c'è stata prima."),("150 €: metà anno, metà guadagno","È la metà sbagliata.")],""),
+ tosta=d3("Un fondo fa prima −50%, poi +100%. Nora ci mette 1.000 € all'inizio, e altri 1.000 subito dopo il crollo. Come finisce?",[("Fondo in pari, Nora +1.000 €",1),("In pari tutti e due","Il fondo sì, Nora no."),("Fondo +50%, Nora di più","Hai sommato le percentuali.")],"",""),
+ fondo=[perche("Come fa il fondo a ignorare i versamenti?",["si divide il tempo in pezzi: ne comincia uno nuovo ogni volta che entrano o escono soldi","in ogni pezzo si sa quanto c'era all'inizio e quanto alla fine"],
+   [(r"V_1=V_0\,(1+r_1)","V₀ sono i soldi all'inizio, r₁ è il rendimento del primo pezzo. Alla fine del pezzo sono diventati V₁"),(r"V_2=(V_1+C)\,(1+r_2)","entra un versamento C. Poi tutto cresce di r₂, il rendimento del secondo pezzo, e diventa V₂"),(r"\dfrac{V_1}{V_0}\cdot\dfrac{V_2}{V_1+C}","ogni pezzo si divide per quello che c'era quando è cominciato, versamento compreso"),(r"=(1+r_1)(1+r_2)","C è sparito. Resta solo quello che ha fatto il fondo")],
+   "Immagina 200 € che diventano 210, poi un versamento di 290 €, poi un totale di 520 €.\n#il primo pezzo|210 ÷ 200|1,05\n#con il versamento hai|210 + 290|500 €\n#il secondo pezzo|520 ÷ 500|1,04\n#insieme|1,05 × 1,04|1,092\n#togli l'euro di partenza|1,092 − 1|9,2%\nImmagina invece di versare 29.000 €, con la stessa crescita del 4%.\n#con il versamento hai|210 + 29.000|29.210 €\n#cresce del 4%|29.210 × 1,04|30.378,40 €\n#il secondo pezzo|30.378,40 ÷ 29.210|1,04\nIl risultato è lo stesso: quanto versi non conta.","Se nessuno versa e nessuno preleva c'è un pezzo solo, e i due rendimenti sono uguali."),
+  quandono("Quando il tasso interno non aiuta","È il tasso che fa tornare i conti. A volte ce ne sono due, a volte nessuno.",
+   [("Versi, incassi, versi ancora","può avere due soluzioni. Immagina di versare 100 €, incassarne 230 dopo un anno e versarne altri 132 dopo due. Per ogni anno che passa dividi per 1 più il tasso, così riporti tutto al primo giorno\n#con il 10% torna zero|−100 + 230 ÷ 1,10 − 132 ÷ 1,10^2|0\n#con il 20% torna zero|−100 + 230 ÷ 1,20 − 132 ÷ 1,20^2|0"),("Guadagni 5 € su 100 in un mese","come tasso di un anno sembra enorme, perché immagina che ogni mese vada così. Ma in tasca hai 5 € in più\n#1 € dopo un mese|1 + 5 ÷ 100|1,05 €\n#ripetuto per dodici mesi|1,05^12 − 1|80%"),("Due clienti dello stesso fondo","di solito hanno tassi interni diversi, perché hanno versato in date diverse"),("Giudicare chi non decide le date","usa quello pesato per il tempo")],
+   "Quando vedi un rendimento, chiedi sempre di chi è: del fondo o dei tuoi soldi."),
+  spiega(("Che differenza c'è tra i due rendimenti?",["uno giudica il fondo, e ignora i versamenti","l'altro racconta i tuoi soldi, con le tue date"]),
+   ("Perché Nora ha guadagnato così poco?",["quasi tutti i suoi soldi sono arrivati quando la salita era finita"]),
+   ("Quando i due numeri sono uguali?",["sempre, quando non entrano e non escono soldi in mezzo","anche con i versamenti, se il fondo cresce sempre allo stesso ritmo"]),
+   ("Un fondo fa +30% da gennaio a giugno, poi zero. Versi 2.000 € a gennaio e 2.000 a luglio. Quanto guadagni, e quanto hanno reso i tuoi soldi?",r"\dfrac{2.000\times30\%}{2.000+2.000\times\tfrac12}","600 € e circa il 20%","Il fondo ha fatto +30%, i tuoi soldi circa +20%.\n#il guadagno|2.000 × 30%|600 €\n#i secondi 2.000 €, per mezzo anno|2.000 ÷ 2|1.000 €\n#è come averne per un anno|2.000 + 1.000|3.000 €\n#quanto hanno reso|600 ÷ 3.000|20%\nÈ la scorciatoia dei 550 €: il tasso interno preciso è poco sopra."))],
  adesso="Il fondo ha la sua storia. I miei soldi ne hanno un'altra.",scena=[['grafico','il fondo +10%'],['pilina','tu +10 €',1]],serve="Ba2.4.3",
- vero="Apri l'app dove hai un fondo o un piano. Cerca due numeri: quanto ha reso il fondo da inizio anno, e quanto hai guadagnato tu. Se sono diversi, adesso sai perché.")
+ vero="Apri l'app dove hai un fondo, anche se ci versi un po' ogni mese. Cerca due numeri: quanto ha reso il fondo da inizio anno, e quanto hai guadagnato tu nello stesso periodo. Se sono diversi, guarda le date dei tuoi versamenti. A fine anno puoi stimare il tuo rendimento: dividi il guadagno dell'anno per i soldi che erano dentro. Quelli che c'erano già il 1° gennaio contano per intero. Quelli entrati a inizio luglio contano per metà. Quelli entrati a inizio ottobre contano per un quarto, perché restano tre mesi su dodici.")
+z=(-2000+math.sqrt(4e6+4*2000*4600))/4000; ck(2000*z*z+2000*z,4600); ck(z*z-1,.203,.0005)
 
 # ---- l'ingresso del capitolo e le consegne degli esercizi
-racconto('Nu1',3,"Alla pesa pubblica si pesa quello che è rimasto, non quello che è scritto sul cartello. Nora ha un foglio con scritto +10%, e 10 € in più in tasca.",
- ["riconoscere una media che racconta bugie", "separare il lavoro del fondo dalle tue date", "moltiplicare le percentuali invece di sommarle"])
-consegna('Nu1-3-1',"Gioca almeno 200 vite, e guarda quante finiscono sotto i 100 €","Ogni anno il fondo fa +50% o −40%, come una moneta. In media +5%. Ci lasci 100 € per vent'anni: è una vita.","200 vite")
-consegna('Nu1-3-2',"Calcola due numeri: quanto ha fatto il fondo, e quanto Giada","Il fondo fa +20% nel primo semestre e −10% nel secondo. Giada mette 1.000 € a gennaio e 2.000 a luglio.")
+racconto('Nu1',3,"Alla pesa pubblica si pesa quello che c'è, non quello che è scritto sul cartello. Sul foglio di Nora c'è scritto +10%. Rally mette sulla bilancia i soldi di Nora: sono solo 10 € in più.",
+ ["trovare quanto hai davvero dopo anni buoni e cattivi", "calcolare il rendimento annuo composto", "separare quello che ha fatto il fondo da quello che hai fatto tu"])
+consegna('Nu1-3-1',"Gioca almeno 200 storie, e guarda quante finiscono sotto i 100 €","Metti 100 € in un altro fondo, per quattro anni: è una storia. Ogni anno si lancia una moneta: testa fa +60%, croce fa −50%. In media è +5% l'anno.","200 storie")
+consegna('Nu1-3-2',"Rispondi a quattro domande: trovi quanto ha perso Giada, e quanto ha reso il fondo","Un altro fondo fa +20% da gennaio a giugno, e −10% da luglio a dicembre. Giada mette 1.000 € all'inizio di gennaio e 2.000 all'inizio di luglio.")
