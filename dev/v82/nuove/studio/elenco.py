@@ -16,7 +16,7 @@ print(len(R),'oggetti,',round(sum((D/(n+'.webp')).stat().st_size for n in R)/102
 # i luoghi: luogo-<id>.webp e i suoi strati luogo-<id>-<nome>.webp
 Q2=Q/'luoghi-foto'; L={}; DL=S/'luoghi'; DL.mkdir(exist_ok=True)
 for f in sorted(Q2.glob('luogo-*.json')):
-    n=f.stem[6:]; J=json.loads(f.read_text()); d=J['strati']; SERIE={'mare':'mare.sole','monti':'monti.menta','pioggia':'pioggia.cielo','campi':'campi.sole'}
+    n=f.stem[6:]; J=json.loads(f.read_text()); d=J['strati']; SERIE={'mare':'mare.sole','monti':'monti.menta','pioggia':'pioggia.cielo','campi':'campi.sole','casa_':'casa'}
     nel=lambda x:SERIE.get(n,n)+x[6+len(n):]     # la luce di serie ha un nome anche lei
     for x in [f.stem]+[s['f'] for s in d]: shutil.copy(Q2/(x+'.webp'),DL/(nel(x)+'.webp'))
     L[SERIE.get(n,n)]={'s':[{**s,'f':nel(s['f'])} for s in d],'p':J.get('punti',{})}

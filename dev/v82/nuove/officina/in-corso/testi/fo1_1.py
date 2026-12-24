@@ -1,0 +1,113 @@
+"""Fo1, capitolo 1, «Perché comprare tutto insieme?». Il mercato all'ingrosso.
+Che cosa invecchia: le regole sui fondi (direttiva 2009/65/CE, cambiata dalla 2024/927; in Italia decreto legislativo 39 del 13 marzo 2026 e regolamento della Banca d'Italia, aggiornato a dicembre 2026; l'articolo 36 del Testo unico, riscritto dal decreto legislativo 47 del 27 marzo 2026),
+la scheda dell'indice MSCI World (30 ottobre 2026) e la stima di State Street sull'S&P 500. I fondi Porto, Vela e Largo, Pedalta e tutti i numeri degli esercizi sono inventati."""
+from scrivi import *
+UCITS76=("Direttiva 2009/65/CE, articolo 76: ogni quanto si pubblica il prezzo delle quote (ESMA, Interactive Single Rulebook)","https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ucits/article-76")
+UCITS18=("Direttiva 2009/65/CE, articolo 18 bis, aggiunto dalla direttiva (UE) 2024/927: gli strumenti per quando in tanti escono (ESMA, Interactive Single Rulebook)","https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ucits/article-18a")
+DLGS39=("Decreto legislativo 13 marzo 2026, n. 39, Gazzetta Ufficiale n. 72 del 27 marzo 2026","https://www.gazzettaufficiale.it/eli/id/2026/03/27/26G00056/sg")
+TUF36=("Testo unico della finanza, articolo 36: ogni fondo è un patrimonio autonomo","https://brocardi.it/testo-unico-intermediazione-finanziaria/parte-ii/titolo-iii/capo-ii/sezione-i/art36.html")
+UCITS52=("Direttiva 2009/65/CE, articolo 52: i limiti del 5, 10 e 40% (ESMA, Interactive Single Rulebook)","https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ucits/article-52")
+UCITS53=("Direttiva 2009/65/CE, articolo 53: i limiti del 20 e 35% per chi copia un indice (ESMA, Interactive Single Rulebook)","https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ucits/article-53")
+MSCI=("MSCI, scheda dell'indice MSCI World al 30 ottobre 2026: 1.248 titoli, primi dieci al 26,58%","https://www.msci.com/documents/10199/cad25553-6265-4a1b-9942-cb5be891015d")
+SSGA=("State Street, «Concentration is up. Diversification isn't gone»: numero effettivo dell'S&P 500","https://www.ssga.com/us/en/intermediary/insights/concentration-is-up-diversification-isnt-gone")
+
+# ------------------------------------------------------------------ 1. quanto vale una quota
+ck((105000-5000)/2000,50); ck((105000-5000)/10000,10); ck(200/50*50*1.1,220); ck(200/10*10*1.1,220)
+ck(60000/1500,40); dopo=lambda p:80000/(1500+20000/p); ck(dopo(20),32); ck(dopo(40),40); ck(1500*dopo(20),48000)
+ck(3000000/150000,20); ck(3600000/180000,20); ck((92000-2000)/3000,30); ck((500000-4000*50-3000)/6000,49.5)
+ck(dopo(50),42.11); ck(400*dopo(50),16842,1); ck((120000+60000)/(2500+60000/48),48); ck((120000+60000)/(2500+60000/24),36); ck((840000-40000)/32000,25); ck(850000/34000,25)
+L('Fo1',1,1,
+ scommetti("Un fondo è una cassa comune: raccoglie i soldi di tanti e compra pezzi di aziende. Due fondi hanno dentro le stesse cose, e gli stessi costi. Nel primo un pezzo del fondo costa 50 €, nel secondo 10 €. Tu metti 200 €.","I due fondi salgono del 10%. Con quale guadagni di più?",
+  ["Con il pezzo da 10 €: ne compro di più","Con il pezzo da 50 €: sale di più euro","Guadagno uguale con tutti e due"],2,"Guadagni 20 € in tutti e due i casi. Con pezzi piccoli ne hai di più, ma i tuoi soldi dentro il fondo sono gli stessi.",esito="In realtà"),
+ guarda(barre([["Che cosa c'è nel fondo",[[100,'m',"dei clienti"],[5,'c']],"105 €"],["Tagliato in 2 quote",[[50,'g',"50 €"],[50,'a',"50 €"]],"50 € l'una"],["Tagliato in 10 quote",[[10,'g' if j%2==0 else 'a',"10"] for j in range(10)],"10 € l'una"]],max=105,leg=[['m',"i soldi dei clienti"],['c',"i debiti del fondo"]]),None,None),
+ fai('leva',"Un fondo vale 60.000 €, tolti i debiti, ed è diviso in 1.500 quote. Arriva un cliente nuovo con 20.000 €, e il fondo crea per lui delle quote nuove. Decidi tu a che prezzo le compra.","Sposta il prezzo finché i vecchi clienti hanno ancora i loro 60.000 €","",ob="i vecchi clienti hanno 60.000 €",
+  leva=dict(nome="Il nuovo cliente paga ogni quota",min=20,max=60,step=2,da=20,u='e0',calc=dict(q="20000/x",v="80000/(1500+q)",vecchi="1500*v",nuovo="q*v"),
+   val=[["Quote che riceve","q","n0"],["Poi ogni quota vale","v","e2"]],ok="abs(vecchi-60000)<1",a=40,
+   fig=barre([["I vecchi clienti",[["vecchi",'m']],"{vecchi|e0}"],["Il nuovo cliente",[["nuovo",'a']],"{nuovo|e0}"]],max=80000,leg=[['m',"1.500 quote"],['a',"le quote nuove"]]))),
+ domanda("A marzo un fondo vale 3.000.000 €, tolti i debiti, ed è diviso in 150.000 quote. Ad aprile vale 3.600.000 € e le quote sono 180.000. Il fondo non dà soldi ai clienti: tiene tutto dentro. Il gestore, cioè chi investe i soldi, dice: «Siamo cresciuti del 20%». Tu hai sempre avuto 100 quote. Quanto hai guadagnato?",
+  [("Niente",1),("400 €","-"),("Ho perso: adesso siamo in di più","-")],"-","-"),
+ nome("Valore della quota","-",
+  [("con i numeri",r"\A{50}=\dfrac{\B{105.000}-\C{5.000}}{\D{2.000}}"),("con 10.000 quote",r"\A{10}=\dfrac{\B{105.000}-\C{5.000}}{\D{10.000}}"),("con le lettere",r"\A{q}=\dfrac{\B{A}-\C{D}}{\D{N}}")],
+  [("q","quanto vale una quota"),("A","tutto quello che c'è nel fondo: azioni, altri investimenti e soldi in cassa"),("D","i debiti del fondo, cioè i conti ancora da pagare"),("N","quante quote ci sono in tutto")],conto="Una quota vale",
+  esame=[("valore della quota","net asset value per share, NAV"),("patrimonio netto del fondo: quello che c'è dentro, meno i debiti","net assets"),("sottoscrizione: comprare quote nuove dal fondo","subscription"),("rimborso: ridare le quote al fondo e riavere i soldi","redemption")],
+  regole=dict(anno=2026,x=["Un fondo aperto ricompra le tue quote quando lo chiedi, nei giorni scritti nelle sue regole. Se segue le regole europee per i risparmiatori, pubblica il prezzo delle quote ogni volta che ne vende o ne ricompra, e almeno due volte al mese. Con il permesso dell'autorità che lo controlla, può bastare una volta al mese. Quasi tutti lo fanno ogni giorno in cui è aperta la Borsa, cioè il mercato dove si scambiano le azioni.",
+    "I soldi del fondo sono separati da quelli della società che lo gestisce. Se la società ha debiti, chi deve essere pagato da lei non può prendere i soldi del fondo.",
+    "Capita che in tanti vogliano uscire lo stesso giorno. Le regole arrivate nel 2026 chiedono a ogni fondo aperto di scegliere prima almeno due strumenti per quei giorni. Uno, per esempio, è far pagare una piccola spesa a chi esce. I fondi che tengono solo prestiti molto brevi, detti monetari, possono sceglierne uno."],fonti=[UCITS76,TUF36,UCITS18,DLGS39])),
+ piana=d3("In un fondo ci sono 92.000 € tra azioni, cioè pezzi di aziende, e soldi in cassa. I debiti sono 2.000 €. Le quote, cioè i pezzi uguali in cui è diviso il fondo, sono 3.000. Quanto vale una quota?",[("30 €",1),("30,67 €","-"),("31,33 €","-")],"-","-"),
+ tosta=d3("Un fondo vale 500.000 €, diviso in 10.000 quote da 50 €. Un cliente esce con 4.000 quote e riceve 50 € per ognuna. Per pagarlo, il fondo vende azioni in fretta: tra spese e prezzi più bassi ci perde 3.000 €. Quanto vale la quota di chi resta?",
+  [("49,50 €",1),("50 €","-"),("49,70 €","-")],"-","-"),
+ fondo=[perche("Qual è il prezzo che non toglie niente a nessuno?",["il nuovo cliente porta soldi, e il fondo gli crea quote nuove","il prezzo di ogni azione dentro il fondo è quello giusto in quel momento","comprare e vendere azioni non costa niente al fondo"],
+   [(r"q'=\dfrac{W+C}{N+C/p}","W è il **patrimonio netto**, cioè quello che c'è nel fondo meno i debiti. N sono le quote. Il nuovo cliente porta C euro e paga p ogni quota: ne riceve C diviso p. q′ è il valore di una quota dopo il suo ingresso"),
+    (r"\dfrac{W+C}{N+C/p}=\dfrac{W}{N}","chiedi che una quota valga come prima. Prima valeva W diviso N"),
+    (r"WN+CN=WN+\dfrac{WC}{p}","moltiplichi tutte e due le parti per i due numeri che stanno sotto: così spariscono le divisioni"),
+    (r"N=\dfrac{W}{p}","togli WN da tutte e due le parti: resta CN uguale a WC diviso p. Poi dividi tutto per C"),
+    (r"p=\dfrac{W}{N}","adesso scambia di posto N e p: il prezzo giusto è quanto valeva una quota prima. C non c'è più: il prezzo giusto è uguale per chi porta 100 € e per chi porta un milione")],
+   "Mettiamo che un fondo valga 120.000 € e abbia 2.500 quote, e che arrivino 60.000 € nuovi.\n#una quota vale|120.000 ÷ 2.500|48 €\n#se paga 48 €, quote nuove|60.000 ÷ 48|1.250\n#una quota, dopo|(120.000 + 60.000) ÷ (2.500 + 1.250)|48 €\n#se paga 24 €, quote nuove|60.000 ÷ 24|2.500\n#una quota, dopo|(120.000 + 60.000) ÷ (2.500 + 2.500)|36 €\n#ogni vecchia quota perde|48 − 36|12 €\n#i vecchi clienti perdono|12 × 2.500|30.000 €\nQuesta perdita di chi c'era già si chiama **diluizione**. Quei soldi non spariscono: li ha guadagnati il nuovo cliente.",
+   "Nella realtà comprare e vendere azioni costa. Quando qualcuno entra o esce, il fondo deve farlo, e la spesa ricade su tutti quelli che sono dentro. Con movimenti piccoli quasi non si vede, con quelli grandi sì."),
+  quandono("Quando il valore della quota non basta","Il conto è sempre lo stesso. Cambiano il giorno, i costi e il posto in cui compri.",
+   [("Paghi un prezzo vecchio","Mettiamo che una quota ieri valesse 50 € e oggi già 52. Se entri a 50 €, la differenza te la danno gli altri clienti.\n#per ogni quota|52 − 50|2 €\nPer questo di solito prima dai l'ordine, e solo dopo si calcola il prezzo."),
+    ("In tanti escono nello stesso giorno","Il fondo vende in fretta, e la spesa resta a chi non è uscito. Per evitarlo può spostare un po' il prezzo quel giorno: in inglese si dice **swing pricing**. Oppure può far pagare una commissione, cioè una piccola spesa, a chi esce."),
+    ("Compri quote in Borsa","La **Borsa** è il mercato dove si scambiano le azioni. Gli **ETF** sono fondi che si comprano lì, come un'azione. Spesso si comprano solo quote intere. Se versi 100 € al mese e una quota ne costa 120, quel mese non ne prendi nessuna.\n#quanto ti manca|120 − 100|20 €\nQui una quota bassa è davvero più comoda. Ma è comodità, non guadagno."),
+    ("Il fondo è chiuso","In un **fondo chiuso** di solito non ridai le quote quando vuoi. Le vendi a un'altra persona, e il prezzo può stare sotto il valore. Mettiamo che una quota valga 80 € e in Borsa ne costi 72. Dividi la differenza per 80, perché vuoi sapere che parte del valore è.\n#la differenza|80 − 72|8 €\n#lo sconto|8 ÷ 80|10%")],
+   "Se un fondo dimezza il prezzo della quota e raddoppia le quote, nessuno ha guadagnato o perso. Si chiama **frazionamento**. Nel grafico del prezzo può sembrare un crollo: guarda il grafico che ne tiene conto, di solito detto «rettificato»."),
+  spiega(("Che cos'è il valore della quota?",["quello che c'è nel fondo, meno i debiti","diviso per il numero di quote"]),
+   ("Perché una quota da 10 € non è un affare?",["è solo un pezzo più piccolo dello stesso fondo","con gli stessi soldi ne compri di più, e il guadagno è uguale"]),
+   ("Quando chi entra toglie qualcosa agli altri?",["quando paga meno di quello che una quota vale in quel momento","quando il suo ingresso fa spendere il fondo, e la spesa la pagano tutti"]),
+   ("Un fondo ha dentro 840.000 €, 40.000 di debiti e 32.000 quote. Entra un cliente con 50.000 € e paga il valore giusto. Quanto vale una quota, prima e dopo?",r"\dfrac{840.000-40.000}{32.000}","25 €",
+    "Prima e dopo vale uguale. Ecco come si vede.\n#tolti i debiti|840.000 − 40.000|800.000 €\n#una quota, prima|800.000 ÷ 32.000|25 €\n#quote del nuovo cliente|50.000 ÷ 25|2.000\n#il fondo, dopo|800.000 + 50.000|850.000 €\n#le quote, dopo|32.000 + 2.000|34.000\n#una quota, dopo|850.000 ÷ 34.000|25 €"))],
+ adesso="Una quota che costa poco è solo un pezzo più piccolo.",scena=[['scatolone','quota da 50 €'],['cestino','quota da 10 €',1]],serve="Ba2.6.1",
+ vero="Hai già un fondo? Nell'ultimo rendiconto, cioè il foglio che riassume i tuoi investimenti, trovi quante quote hai e quanto vale ognuna. Moltiplica i due numeri. Per esempio, 30 quote da 12 € fanno 30 × 12 = 360 €. È quanto valevano i tuoi soldi quel giorno, prima delle tasse. Il prezzo di una quota da solo non ti dice se il fondo va bene.",
+ fonti=[UCITS76,TUF36,UCITS18,DLGS39,("Altroconsumo Investi, che cos'è il NAV, con un esempio di calcolo","https://www.altroconsumo.it/investi/lexicon/n/nav")])
+
+# ------------------------------------------------------------------ 2. contano i pesi, non i nomi
+ck(1000*.12*.25,30); ck(1000*.03*.25,7.5); ck(1000/200*.25,1.25); neff=lambda w:1/sum(x*x for x in w)
+ck(neff([.12]+[.88/199]*199),54.67); ck(neff([.03]+[.97/39]*39),39.96); ck(neff([.5]+[.05]*10),3.64); ck(neff([.4,.3,.2,.1]),3.33)
+ck(12*.05*.4*2000,480); ck(3000*.08*.5,120); ck((.3+.7/1000)**.5,.55); ck(.2658*.25,.0664,.0001)
+L('Fo1',1,2,
+ stima("Metti 1.000 € nel fondo Porto, che è inventato. Raccoglie i soldi di tante persone e li divide tra 200 aziende. Il 12% va a una sola: Pedalta, inventata anche lei, che fa biciclette. Un giorno Pedalta perde un quarto del suo valore. Le altre 199 restano ferme.","Quanti euro perdi?",0,100,1,30,5,"€",
+  "30 €. Le aziende sono 200, ma in quella che è scesa c'erano 120 dei tuoi 1.000 €.",esito="Perdi"),
+ guarda(fig('quadro',f=[["200 aziende",fig('griglia',n=100,col=10,forma='moneta',gruppi=[[12,'c'],[88,'m']],lab="Fondo Porto: 12 monete su 100 sono in Pedalta")],["40 aziende",fig('griglia',n=100,col=10,forma='moneta',gruppi=[[3,'c'],[97,'m']],lab="Fondo Vela: 3 monete su 100 sono in Pedalta")]],leg=[['c','in Pedalta'],['m','nelle altre']]),None,None),
+ fai('indagine',"Il fondo Largo, inventato, copia un elenco di aziende già fatto. La pubblicità dice: «300 aziende: con noi non dipendi da nessuno».","Tocca le tre righe che smentiscono la pubblicità","",
+  indizi=dict(titolo="Scheda del fondo Largo",righe=[
+   ["Aziende nel fondo","300",0,"-"],
+   ["Costo ogni anno","0,20%",0,"-"],
+   ["La più grande pesa","18%",1,"-"],
+   ["Una quota, cioè un pezzo del fondo, costa","8 €",0,"-"],
+   ["Le prime cinque, insieme, pesano","52%",1,"-"],
+   ["Paesi in cui hanno la sede","9",0,"-"],
+   ["In aziende che vendono tutte alla stessa catena di negozi","40%",1,"-"]])),
+ domanda("Un fondo ha 20 aziende, tutte con lo stesso peso: il 5% dei soldi ciascuna. Dodici lavorano per la stessa fabbrica di auto. La fabbrica chiude, e ognuna delle dodici perde il 40% del suo valore. Le altre otto restano ferme. Tu avevi messo 2.000 €. Quanto perdi?",
+  [("480 €",1),("40 €","-"),("800 €","-")],"-","-"),
+ nome("Peso in portafoglio","-",
+  [("nel fondo Porto",r"\A{3\%}=\B{12\%}\times\C{25\%}"),("nel fondo Vela",r"\A{0{,}75\%}=\B{3\%}\times\C{25\%}"),("con le lettere",r"\A{L}=\B{w}\times\C{c}")],
+  [("L","quanto perde tutto il fondo, se le altre aziende restano ferme"),("w","il peso: la parte dei soldi del fondo che sta in quell'azienda"),("c","di quanto cala quell'azienda")],conto="Perdi",
+  esame=[("peso in portafoglio: la parte dei soldi messa in un'azienda","portfolio weight"),("rischio specifico: quello di una sola azienda","specific risk, idiosyncratic risk"),("rischio di concentrazione: troppi soldi in poche cose","concentration risk"),("numero effettivo di titoli: a quante aziende con pesi uguali somiglia il fondo","effective number of constituents")],
+  regole=dict(anno=2026,x=["Un fondo che segue le regole europee per i risparmiatori si chiama **OICVM**: organismo di investimento collettivo in valori mobiliari. Se sceglie da solo le aziende, può mettere in una sola al massimo il 10% dei soldi. Quelle sopra il 5%, tutte insieme, non possono superare il 40%.",
+    "Se il fondo copia un indice, cioè un elenco di aziende già fatto con i loro pesi, il limite sale al 20% per azienda. In casi eccezionali, e per una sola azienda, arriva al 35%. E la regola del 40% per lui non vale. Il fondo Porto può avere il 12% in Pedalta solo se copia un indice."],fonti=[UCITS52,UCITS53])),
+ piana=d3("Hai 3.000 € in un fondo, cioè una cassa comune che compra pezzi di tante aziende. Una pesa l'8%: vuol dire che lì c'è l'8% dei soldi. Quell'azienda perde metà del suo valore, le altre restano ferme. Quanto perdi?",[("120 €",1),("240 €","-"),("1.500 €","-")],"-","-"),
+ tosta=d3("Marco ha comprato da solo pezzi di 11 aziende. In una ha messo il 50% dei soldi, nelle altre dieci il 5% ciascuna. A quante aziende con pesi uguali somigliano le sue? Per saperlo scrivi ogni peso con la virgola, moltiplicalo per sé stesso e somma i risultati. Poi dividi 1 per la somma.",
+  [("Tra 3 e 4",1),("A 11","-"),("A 2","-")],"-","-"),
+ fondo=[perche("Perché 200 aziende ne valgono 55?",["tutte le aziende oscillano uguale, cioè il loro valore si allontana dalla media della stessa misura","ognuna si muove per conto suo","il peso \\(w_i\\) è la parte dei soldi messa nell'azienda numero i. Tutti i pesi insieme fanno 1"],
+   [(r"\sigma_F^2=\sigma^2\sum_i w_i^2","\\(\\sigma\\) è quanto oscilla una sola azienda, \\(\\sigma_F\\) quanto oscilla il fondo. Quando ognuna si muove per conto suo si sommano i quadrati. \\(\\sum\\) vuol dire «somma su tutte le aziende»"),
+    (r"\sigma_F^2=\dfrac{\sigma^2}{n}","se le aziende fossero n, tutte con lo stesso peso, ogni peso sarebbe 1 diviso n. La somma di n quadrati uguali fa 1 diviso n. Con 5 aziende, per esempio, 5 × 0,20 × 0,20 = 0,20, cioè un quinto"),
+    (r"\dfrac{1}{n}=\sum_i w_i^2","chiedi quante aziende uguali oscillano come il tuo fondo: metti uguali le due righe, e \\(\\sigma^2\\) se ne va"),
+    (r"n_{\text{eff}}=\dfrac{1}{\sum_i w_i^2}","si chiama **numero effettivo** di titoli")],
+   "Il fondo Porto ha il 12% in Pedalta. Mettiamo che le altre 199 aziende si dividano il resto in parti uguali. Un peso al quadrato è il peso moltiplicato per sé stesso.\n#Pedalta, al quadrato|0,12^2|0,0144\n#ognuna delle altre pesa|(1 − 0,12) ÷ 199|0,004422\n#i loro quadrati, tutti insieme|199 × 0,004422^2|0,003891\n#la somma dei quadrati|0,0144 + 0,003891|0,018291\n#numero effettivo di Porto|1 ÷ 0,018291|54,67\nÈ come avere quasi 55 aziende uguali. Adesso Vela, che ha 40 aziende: Pedalta al 3%, le altre 39 in parti uguali.\n#Pedalta, al quadrato|0,03^2|0,0009\n#ognuna delle altre pesa|(1 − 0,03) ÷ 39|0,024872\n#i loro quadrati, tutti insieme|39 × 0,024872^2|0,024126\n#la somma dei quadrati|0,0009 + 0,024126|0,025026\n#numero effettivo di Vela|1 ÷ 0,025026|39,96\nSono quasi 40, cioè tutte quelle che ha: lì i pesi sono quasi uguali.",
+   "Nell'insieme Porto resta più diviso di Vela: 55 contro 40. Però, se a scendere è proprio Pedalta, Porto perde quattro volte tanto. Il numero effettivo riassume tutti i pesi, il peso più grande dice il colpo peggiore da una sola azienda. Servono tutti e due."),
+  quandono("Quando i pesi non bastano","I pesi dicono dove sono i soldi. Non dicono se le aziende cadono insieme.",
+   [("Le aziende si muovono insieme","La **correlazione** dice quanto due cose si muovono insieme. Va da 1, sempre insieme, a −1, sempre all'opposto. Zero vuol dire che non tendono ad andare né insieme né all'opposto. Mettiamo mille aziende con pesi uguali, che oscillano uguale, e correlazione 0,3. La parte in comune, 0,3, resta tutta. Solo il resto si divide per mille.\n#il resto|1 − 0,3|0,7\n#diviso tra mille|0,7 ÷ 1.000|0,0007\n#con la parte in comune|0,3 + 0,0007|0,3007\nQuesto numero è un quadrato, come nella formula qui sopra. Per tornare indietro si fa la radice, cioè una potenza con esponente un mezzo.\n#un mezzo|1 ÷ 2|0,5\n#quanto oscilla il fondo, se una sola oscilla 1|0,3007^0,5|0,55\nIl fondo oscilla ancora più di metà di una sola azienda. Quello che resta è il **rischio di mercato**: colpisce tutte insieme, e non si toglie aggiungendo aziende."),
+    ("L'elenco è lungo, ma i primi pesano tanto","L'**MSCI World** è un elenco di grandi e medie aziende dei Paesi ricchi. Per esempio, il 30 ottobre 2026 aveva 1.248 titoli, e i primi dieci pesavano il 26,58%.\n#se quei dieci perdono un quarto, l'elenco perde|26,58% × 25%|6,6%"),
+    ("Cinquecento che ne valgono cinquanta","Per esempio l'**S&P 500**, che raccoglie circa 500 grandi aziende americane, nel 2026 ha un numero effettivo di circa 50: somiglia a 50 aziende con pesi uguali. Lo stima State Street, una società che gestisce fondi. Aggiunge però che l'elenco resta ben diviso."),
+    ("Conosci poco le aziende dentro","Due aziende con nomi e mestieri diversi possono avere lo stesso fornitore, lo stesso porto o lo stesso cliente. Nella scheda del fondo questo di solito non è scritto: va cercato nei bilanci delle aziende.")],
+   "Un fondo con poche aziende non è per forza sbagliato. Basta sapere che cosa stai comprando, e quanto dei tuoi soldi dipende da ognuna."),
+  spiega(("Che cosa vuol dire che un'azienda pesa il 12%?",["ogni 100 € messi nel fondo, 12 sono in quell'azienda"]),
+   ("Perché contare le aziende non basta?",["il danno dipende da quanti soldi ci sono in quella che scende","tante aziende possono dipendere dalla stessa cosa, e scendere insieme"]),
+   ("Quando il numero di aziende dice tutto?",["quando hanno tutte lo stesso peso","e quando ognuna va per conto suo"]),
+   ("Quattro aziende pesano 40, 30, 20 e 10%. Qual è il numero effettivo?",r"\dfrac{1}{0{,}4^2+0{,}3^2+0{,}2^2+0{,}1^2}","3,33",
+    "Le aziende sono quattro, ma oscillano come poco più di tre uguali.\n#la prima, al quadrato|0,4^2|0,16\n#la seconda|0,3^2|0,09\n#la terza|0,2^2|0,04\n#la quarta|0,1^2|0,01\n#+la somma|somma|0,30\n#numero effettivo|1 ÷ 0,30|3,33"))],
+ adesso="Conto quanti soldi ci sono in ogni azienda, non quante aziende ci sono.",scena=[['scaffale','200 aziende'],['bici','a lei il 12%',1]],serve="Ba2.2.2",
+ vero="Apri la scheda di un fondo e cerca le «prime dieci posizioni», cioè le dieci aziende più grandi. Somma i loro pesi. Poi dividi per quattro: è circa quanto perderebbe il fondo se tutte e dieci scendessero di un quarto e le altre restassero ferme. Per esempio, se insieme pesano il 36%, fai 36 ÷ 4 = 9: il fondo perderebbe il 9%.",
+ fonti=[UCITS52,UCITS53,MSCI,SSGA,("Advisor Perspectives, il numero effettivo dell'S&P 500, novembre 2026","https://www.advisorperspectives.com/smart-beta-content-hub/how-effective-n-reveals-true-portfolio-diversification")])
+
+racconto('Fo1',1,"Siamo al mercato all'ingrosso, dove si compra a casse intere. Rally spinge un carrello e vuole un pezzo di ogni azienda. Prende la cassa con il prezzo più basso e l'etichetta più lunga, sicuro di aver scelto bene.",
+ ["calcolare quanto vale una quota di un fondo","capire se chi entra o chi esce ti toglie qualcosa","vedere quanto perdi se va male una sola azienda del fondo"])

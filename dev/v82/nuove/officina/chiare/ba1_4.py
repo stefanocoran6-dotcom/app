@@ -41,6 +41,7 @@ S('Ba1-4-2',t="Perché hai 600 € ma puoi usarne 450",ft="Con la carta di debit
     ("Quando parti, il blocco finisce","Se non hai fatto danni, i 150 € tornano liberi, spesso dopo qualche giorno. Se hai rotto una lampada da 40 €, l'albergo prende solo quelli.\n#tornano liberi|150 − 40|110 €",None,1),
     ("La carta di credito usa soldi della banca","Con la **carta di credito** paga la banca, e tu le ridai i soldi il mese dopo. C'è un massimo, e si chiama **plafond**. Mettiamo che il tuo sia di 1.000 €.",None,4),
     ("Così la cauzione blocca il plafond","I 150 € vengono tolti da quello che la banca è disposta a prestarti. Il tuo conto resta com'era.\n#plafond che ti resta|1.000 − 150|850 €\n#sul conto, tutti liberi||600 €",None,[3,4]),
+    ("Con la prepagata conta quello che ci carichi","La **carta prepagata** è un borsellino: prima ci carichi i soldi, poi spendi quelli. Il blocco cade lì dentro, non sul conto. Mettiamo che ne carichi 200 €.\n#ne restano liberi|200 − 150|50 €",None,None),
     ("Quindi la tua carta non passa","La tua cauzione è sulla carta di debito: hai 450 € e la cena ne costa 500. Se fosse su quella di credito, sul conto ne avresti 600, e basterebbero.\n#dopo la cena ti resterebbero|600 − 500|100 €",None,[1,2,3])],
  q="Prima di spendere, guarda il saldo disponibile: è il saldo contabile meno i soldi bloccati.",
  err="Leggere 600 € e pensare di poterli spendere tutti. Una parte è bloccata.\n#quelli che leggi||600 €\n#quelli che puoi usare|600 − 150|450 €",
