@@ -9,6 +9,8 @@ const quesitiStima95=[
  {q:'Un abbonamento costa 8 € al mese o 72 € per un anno. Quanto risparmi in percentuale pagando subito l’anno?',u:'%',v:25,perche:'Dodici rate da 8 € costano 96 €. Pagando 72 € risparmi 24 €, un quarto di 96 €.'},
  {q:'Un biglietto da 40 € aumenta del 50%, poi scende del 30%. Quanto costa alla fine?',u:'€',v:42,perche:'L’aumento porta il biglietto a 60 €. Lo sconto successivo toglie 18 €, perché si applica al prezzo nuovo.'}
 ];
+// per ogni domanda, gli oggetti sul palco
+const cosaStima95=[['cassetto','tazza'],['scarpe','offerte'],['montagneRusse','grafico'],['salvadanaio','calendario'],['pizza','barattoli'],['telefono','calendario'],['biglietto','offerte']];
 const votoStima95=x=>Number.isInteger(x)&&x>=0&&x<=100;
 function leggiStima95(hash,now=Date.now()){
  if(typeof hash!=='string'||hash.length>55)return null;
@@ -100,15 +102,14 @@ function CondividiStima95({g}){
   ${manuale&&html`<input readOnly aria-label="Link da copiare" value=${url} onFocus=${e=>e.target.select()}/>`}
  </div>`;
 }
-function CartaStima95({q,i,valore}){
+function CartaStima95({q,i,valore,W}){
  return html`<div class="cartaS95">
   <div class="testoS95"><h2>${q.q}</h2>
    ${valore!=null&&html`<div class="adesivoS95"><small>Io ho detto</small>${valore}</div>`}</div>
   ${q.nota&&html`<p>${q.nota}</p>`}
   <div class="scenaS95" aria-hidden="true">
-   ${i===0?html`<div class="cassettoS95"><${Cassetto95}/></div><div class="tazzaS95"><${Tazza95}/></div>`:
-     html`<div class="moneteS95"><${Coin81} size=${66}/><${Coin81} size=${44}/></div>`}
-   <${Rally} pose="indica" w=${152} alt=""/>
+   ${cosaStima95[i].map(n=>html`<${Ogg100} key=${n} n=${n} alto=${120}/>`)}
+   <${Rally100} W=${W} posa="indica" alto=${96}/>
   </div>
  </div>`;
 }
@@ -144,7 +145,7 @@ function TempoStima95({u,conferma}){
  </section>`;
 }
 function Sfida95({nav,hash}){
- const s=useS2(),[g,cambia]=useState(()=>inizioSfida95(s,hash));
+ const W=usaPosto100('allenati'),s=useS2(),[g,cambia]=useState(()=>inizioSfida95(s,hash));
  const [fase,vai]=useState('pronto'),sc=useRef(null);
  const q=quesitiStima95[g.i],finita=g.b!=null,giocata=finita||g.invio&&g.id;
  const ultima=storicoStime95(s).find(p=>p.b!=null&&p.id!==g.id&&(p.i!==g.i||giocata));
@@ -166,13 +167,13 @@ function Sfida95({nav,hash}){
  }
  const titolo=g.errore?'Invito non disponibile':finita?'Ecco il risultato':g.invio?'Sfida un amico in dieci secondi':'Hai dieci secondi per rispondere';
  const valore=g.invio===true?g.a:g.invio===false?g.b:null;
- return html`<div class="o-scr stimaS95"><div ref=${sc} class="o-scroll"><div class="foglioS95">
-  <header><div><${IBtn} d=${D_X} onClick=${nav.back} label="Chiudi"/><b>Stima del giorno</b></div>
+ return html`<div class=${classe100('o-scr stimaS95',W)} style=${vesti100(W)}><div ref=${sc} class="o-scroll"><div class="foglioS95">
+  <header><${Cielo100} W=${W}/><div><${IBtn} d=${D_X} onClick=${nav.back} label="Chiudi"/><b>Stima del giorno</b></div>
    <h1>${titolo}</h1>
   </header>
   <div class="corpoS95">
    ${g.errore?html`<p role="alert">${g.errore}</p><button class="azioneS95" onClick=${rivincita}>Prova una stima</button>`:html`
-    <${CartaStima95} q=${q} i=${g.i} valore=${valore}/>
+    <${CartaStima95} q=${q} i=${g.i} valore=${valore} W=${W}/>
     ${fase==='gioca'?html`<${TempoStima95} u=${q.u} conferma=${conferma}/>`:giocata?html`
      ${finita?html`<${EsitoStima95} g=${g}/>`:html`<div class="soloS95">
       <strong>Risposta esatta · ${q.v} ${q.u}</strong>

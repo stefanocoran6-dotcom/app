@@ -46,6 +46,8 @@ export function integra100(s){
  uno('height: big ? 64 : 52,',"height: LANG==='it'?(big?80:58):big ? 64 : 52,");
  uno('}}>${miss ? \'?\' : (emoji || stickerSym(l))}${gold','}}>${LANG===\'it\'?html`<${Ogg100} di=${diLezione100(l)} alto=${big?64:44} cls=${miss?\'sagoma100\':\'\'}/>`:miss ? \'?\' : (emoji || stickerSym(l))}${gold');
  uno("icon=${[Coins,Dumbbell,ListChecks][i%3]}/>`)}","icon=${[Coins,Dumbbell,ListChecks][i%3]} ogg=${it82?['lampadina','lente','pagella'][i%3]:null}/>`)}");
+ // nella pagina Pro il ritratto di Rally sta sotto la scena, intero
+ uno('width:200px;height:200px;flex:none;margin-top:-28px;','width:200px;height:200px;flex:none;margin-top:${LANG===\'it\'?\'34px\':\'-28px\'};');
  // la sigla: lo stile c'è già al primo fotogramma, e alla fine aspetta che la strada sotto sia pronta
  uno(' const ref=useRef(null);\n useEffect(()=>{\n   ordInjectCss();\n   const quick=',' const ref=useRef(null);useMemo(()=>ordInjectCss(),[]);\n useEffect(()=>{\n   const quick=');
  uno("localStorage.setItem('fl_avvio81','1');}catch{}\n     onComplete();\n   });","localStorage.setItem('fl_avvio81','1');}catch{}\n     onComplete();\n   },LANG==='it'&&!full?window.scena100:null);");
@@ -58,13 +60,7 @@ export function integra100(s){
  return s;
 }
 // L'apertura e la casa sono una scena sola: la sigla finisce sul marchio, aspetta che sotto la strada sia pronta (al massimo un secondo e mezzo) e sfuma su di lei
-export function sigla100(s){
- const uno=(a,b)=>{if(s.split(a).length!==2)throw Error('Sigla · riferimento da aggiornare '+a);s=s.replace(a,()=>b)};
- uno('export function play81(root, quick, onDone) {','export function play81(root, quick, onDone, attendi) {\n let fino,sfuma=false;attendi?.then(()=>{attendi=null});\n const sfumata=()=>{if(!sfuma){sfuma=true;window.dispatchEvent(new Event(\'sfuma100\'))}};');
- uno('   now=time-start;\n','   now=time-start;\n   if(attendi&&now>5440){if(time<(fino??=time+1500)){start=time-5440;now=5440}else attendi=null}\n   if(now>=5470)sfumata();\n');
- uno('const finish=()=>{if(!closed){dispose();onDone();}};','const finish=()=>{if(!closed){sfumata();dispose();onDone();}};');
- return s;
-}
+export {sigla100} from './sigla.mjs';
 // Rally riceve anche le istruzioni su come spiegare, quando la pagina le manda
 export function integraApp100(s){
  const a="Rispondi partendo da questa pagina e usa gli stessi termini della lezione. Se chiede altro, rispondi lo stesso.`;";

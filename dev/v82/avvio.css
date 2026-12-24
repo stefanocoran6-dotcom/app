@@ -2,8 +2,7 @@
     #root:not(:empty) + #boot:not(.attende) { display:none }
     #boot.attende { z-index:900 }
     #boot[data-mode="reading"] {
-      background: radial-gradient(ellipse closest-side, #eeffbf99, transparent),
-                  linear-gradient(#9aebcc, #71ddb3);
+      background:#85e2bc;
       overflow:hidden;
     }
     #boot .lettura82 { display:block; width:100%; max-width:500px; height:100%; min-height:0 }

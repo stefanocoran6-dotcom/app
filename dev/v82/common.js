@@ -115,6 +115,9 @@ function Mark82({l}){
 }
 function Saved82({nav}){
  const list=marks82(useS2()).map(lessonByKey).filter(Boolean);
+ if(it82)return html`<${Page79} nav=${nav} title="Lezioni salvate" pose="insegna" pill=${list.length?list.length+(list.length===1?' lezione':' lezioni'):null}>
+   ${list.length?list.map(l=>html`<${Row82} key=${l.key} icon=${GraduationCap} title=${l.title} sub=${l.unit.name} click=${()=>nav.go('lezione',{key:l.key})}/>`):html`<p class="copy79">Apri una lezione e tocca il segnalibro per salvarla qui.</p>`}
+ <//>`;
  return html`<div class="o-scr"><div class="o-scroll"><div class="box82">
    <${IBtn} d=${D_BACK} label=${it82?'Indietro':'Back'} onClick=${nav.back}/>
    <h2 class="section82">${it82?'Lezioni salvate':'Saved lessons'}</h2>

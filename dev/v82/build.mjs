@@ -104,8 +104,10 @@ export function build82(site){
  for(const f of legacy)cpSync(join(site,f),join(prev,f),{recursive:true});
  put('v80/sw.js',swap(read('v80/sw.js'),"k !== CACHE","k.startsWith('finlearn-v80') && k !== CACHE"));
  const extra=['menta.svg','lilla.svg','coppa.svg','stelle.svg'];
- for(const f of [...extra,'storage82.js'])put(f,src(f));
- for(const f of ['sigla.mp3','moneta.svg','favicon.svg','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'])cpSync(join(base,f),join(site,f));
+ for(const f of [...extra,'moneta.svg','storage82.js'])put(f,src(f));
+ // Rally con bandana, cuffie, corona, tocco e maschera: gli accessori ridisegnati come lui (nuove/studio/come-rally/accessori.mjs)
+ cpSync(new URL('./rally/',import.meta.url),join(site,'rally'),{recursive:true});
+ for(const f of ['sigla.mp3','favicon.svg','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'])cpSync(join(base,f),join(site,f));
  put('sigla.js',sigla100(centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range)));
  const page=swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'");
  const manifest=JSON.parse(read('v81/manifest.webmanifest'));

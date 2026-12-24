@@ -1,9 +1,12 @@
-.stimaS95{--ocw:530px;background:#d3c4ff;color:#151c30}
+.stimaS95{--ocw:530px;background:var(--foglio100,#fff);color:#151c30}
 .o-app .stimaS95 .foglioS95{min-height:100%;display:flex;flex-direction:column;max-width:530px;margin:auto}
-.foglioS95 header{padding:calc(var(--otop) + 7px) 20px 18px}
+.foglioS95 header{position:relative;padding:calc(var(--otop) + 7px) 20px 48px}
+.foglioS95 header>:not(.cielo100){position:relative}
+/* il titolo sta nel cielo: la strada scende dietro al foglio */
+.foglioS95 .cielo100{bottom:-104px}
 .foglioS95 header>div,.tempoTitoloS95,.votiS95{display:flex;gap:12px;align-items:center;font-size:15px;font-weight:800}
 .foglioS95 h1{max-width:14em;margin-top:12px;font-size:clamp(28px,8.5vw,36px);line-height:1.04;font-weight:800;letter-spacing:-.043em;text-wrap:balance}
-.corpoS95{background:#fff;border-radius:32px 32px 0 0;padding:20px 20px max(26px,env(safe-area-inset-bottom));flex:1}
+.corpoS95{position:relative;margin-top:-28px;background:var(--foglio100,#fff);border-radius:32px 32px 0 0;padding:20px 20px max(26px,env(safe-area-inset-bottom));flex:1}
 .corpoS95 h2{line-height:1.15;font-size:21px;font-weight:800;letter-spacing:-.025em}
 .corpoS95 p{margin:10px 0 0;font-size:15px;line-height:1.34;font-weight:600;overflow-wrap:anywhere}
 .cartaS95{border:2px solid #161d2e;border-radius:21px 21px 0 0;overflow:hidden;padding:18px 14px 0;background:#92ebd3}
@@ -13,12 +16,11 @@
 .adesivoS95{background:#ffdf53;font-size:25px;line-height:1;text-align:center;transform:rotate(6deg);font-weight:850;padding:9px 10px;border:2px solid;border-radius:13px;box-shadow:2px 3px #151c30}
 .adesivoS95 small{display:block;font-size:12px;font-weight:800;margin-bottom:3px}
 .scenaS95{position:relative;margin:0 -14px;padding:0 12px;overflow:hidden;height:clamp(102px,29vw,140px);display:flex;align-items:flex-end;gap:7px;isolation:isolate}
-.scenaS95:before{content:'';position:absolute;inset:30% -5% -50%;background:#4fca9b;border-radius:100% 100% 0 0;z-index:-1;transform:rotate(-7deg);box-shadow:-60px -8px #70dcad}
-.scenaS95>img{position:absolute;bottom:-27%;right:-6%;width:55%!important;height:145%!important;object-fit:contain}
-.cassettoS95,.tazzaS95{width:37%;align-self:flex-end;margin-bottom:4%;position:relative}
-.cassettoS95 svg,.tazzaS95 svg{display:block;width:100%;height:auto}
-.tazzaS95{width:17%}
-.moneteS95{display:flex;align-items:flex-end;gap:4px;padding-bottom:7%;padding-left:6%}
+.scenaS95:before{content:'';position:absolute;inset:46% -12% -60%;background:#5fcfa3;border-radius:50% 50% 0 0/38% 38% 0 0;z-index:-1;transform:rotate(-3deg);box-shadow:-70px -14px #7fe0bb,inset 0 4px #a5f0d2}
+.scenaS95 .ogg100{height:88%;grid-template-rows:100%;place-items:end start;flex:none}
+.scenaS95 .ogg100 .reso{width:auto;height:100%;max-width:none;max-height:none}
+.scenaS95 .ogg100+.ogg100{height:70%}
+.scenaS95 .rally100{margin-left:auto;flex:none}
 .o-app .stimaS95 .azioneS95,.o-app .stimaS95 .copiaS95{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:11px 15px;border-radius:15px;background:#cebaff;width:100%;font-size:17px;font-weight:800;margin-top:14px;text-align:center}
 .o-app .stimaS95 .viaS95{margin-top:0;border:2px solid #161d2e;border-top:0;border-radius:0 0 20px 20px;box-shadow:0 3px #161d2e;background:#fff;margin-bottom:17px}
 .o-app .stimaS95 .copiaS95{margin-top:2px;background:transparent;font-size:15px;text-decoration:underline;min-height:44px}
@@ -48,13 +50,11 @@
 .cursoreS95 input{flex:1;min-width:0;accent-color:#5b3e92;height:44px;width:100%}
 .o-app .cursoreS95 button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid;font-size:25px;line-height:1;flex-shrink:0}
 @media(max-height:700px),(max-width:350px){
- .foglioS95 header{padding:var(--otop) 15px 12px}
+ .foglioS95 header{padding:calc(var(--otop) + 4px) 15px 42px}
  .foglioS95 h1{font-size:25px;margin-top:7px}
  .corpoS95{padding:12px 13px max(15px,env(safe-area-inset-bottom))}
  .cartaS95{padding:12px 12px 0}
- .scenaS95{height:80px;margin:0 -12px}
- .cassettoS95{max-width:98px;margin-bottom:2%}
- .tazzaS95{max-width:41px;margin-bottom:2%}
+ .scenaS95{height:100px;margin:0 -12px}
  .soloS95,.esitoS95{padding:11px;margin-bottom:11px}
  .tempoS95{padding:9px 10px}
  .tempoS95 output{font-size:24px}
@@ -63,5 +63,4 @@
 }
 @media(min-width:600px){
  .stimaS95{background:#eee9ff}
- .stimaS95 .foglioS95{background:#d3c4ff}
 }

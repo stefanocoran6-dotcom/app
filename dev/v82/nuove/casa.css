@@ -30,7 +30,7 @@
 .scheda100 .switch82{margin-top:0;background:#fff;border:2.4px solid var(--nero100)}
 .scheda100 .switch82 button[aria-pressed=true]{background:var(--nero100);color:#fff;box-shadow:none}
 .scheda100 :is(.banner82,.lead82,.user82){border:2.4px solid var(--nero100);border-radius:24px;box-shadow:0 5px 0 var(--nero100);margin-bottom:5px}
-.scheda100 .feature82{min-height:0;padding-bottom:20px;background:linear-gradient(172deg,transparent 62%,#ffce6b 62.4%)}
+.scheda100 .feature82{min-height:0;padding-bottom:20px;background:radial-gradient(circle at 80% 72px,#ffeaa6 0 74px,#0000 74.5px),#ffda6e}
 .scheda100 .feature82 strong{max-width:none}
 .scheda100 .ic82{border:2.2px solid var(--nero100);border-radius:14px}
 /* Rally sta già nella scena: qui sotto non si ripete */
@@ -70,7 +70,7 @@
 .capo100{position:absolute;z-index:71;inset:calc(env(safe-area-inset-top) + 10px) max(20px,calc(50% - 280px)) auto;height:44px;display:flex;align-items:center;justify-content:space-between}
 .avviso100{position:absolute;z-index:71;left:20px;right:20px;bottom:74px;padding:11px 14px;border-radius:14px;background:#fff0ee;color:#a52118;font-weight:700}
 
-/* ---- gli oggetti in 3D delle lezioni nelle altre schermate ---- */
+/* ---- gli oggetti delle lezioni nelle altre schermate ---- */
 .ogg100{display:grid;place-items:center;line-height:0}
 .ogg100 :is(svg,.reso){display:block;width:auto;height:auto;max-width:100%;max-height:var(--alto)}
 .tegola100{flex:none;display:grid;place-items:center;width:54px;height:54px;border:2.2px solid #191b21;border-radius:16px}
@@ -84,8 +84,8 @@
 .premio100{position:absolute;right:-6px;top:14px;width:46%;height:168px;pointer-events:none}
 .scheda100 .banner82{isolation:isolate}
 .scheda100 .banner82 .premio100{z-index:0}
-.scheda100 .daily82{background:radial-gradient(circle at 78% 36%,#fff9 0,#fff0 46%),linear-gradient(#cbb8ff,#a98bf2)}
-.scheda100 .arena82{background:url(./stelle.svg) center/cover,radial-gradient(circle at 76% 36%,#6d74d8 0,#43498d00 48%),linear-gradient(#262d63,#171e40)}
+.scheda100 .daily82{background:radial-gradient(circle at 80% 42%,#dccfff 0 92px,#0000 92.5px),radial-gradient(circle at 80% 42%,#cbbaff 0 136px,#0000 136.5px),#b9a5f8}
+.scheda100 .arena82{background:url(./stelle.svg) center/cover,radial-gradient(circle at 78% 42%,#434d9f 0 92px,#0000 92.5px),radial-gradient(circle at 78% 42%,#323b83 0 136px,#0000 136.5px),#232a66}
 .scheda100 .feature82>.notizia100{position:absolute;right:12px;top:10px;width:42%;height:112px}
 /* una figurina che manca: si vede solo la sagoma */
 .sagoma100 :is(svg,.reso){filter:brightness(0);opacity:.16}

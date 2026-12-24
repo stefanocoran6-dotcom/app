@@ -17,46 +17,17 @@ function premioCaffe95(){
  s2set({caffe95:{...c,premiata:true}});
  addXp(10);
 }
-function Cassetto95(){
- return html`<svg class="cassetto95" viewBox="0 0 168 126" fill="none" stroke="#1b2029" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-   <path d="M3 73L19 45H148L165 73Z" fill="#79502a"/>
-   <g transform="rotate(-5 88 47)">
-    <rect x="34" y="13" width="106" height="56" rx="5" fill="#85ecc0"/>
-    <rect x="39" y="18" width="96" height="46" rx="3" stroke="#328568" stroke-width="1.5"/>
-    <g fill="#185442" stroke="none" font-weight="800" font-size="12">
-     <text x="44" y="32">100</text><text x="105" y="59">100</text>
-    </g>
-    <image href="./moneta.svg" x="71" y="25" width="32" height="32"/>
-   </g>
-   <path d="M4 109V119M164 109V119" stroke-width="3.5"/>
-   <path d="M1.5 72H166.5V113H1.5Z" fill="#eaa84f"/>
-   <path d="M10 80H158V105H10Z" stroke="#bd7733" stroke-width="1.7"/>
-   <circle cx="84" cy="92.5" r="7" fill="#ffdc4c"/>
- </svg>`;
-}
-function Tazza95(){
- return html`<svg class="tazza95" viewBox="0 0 54 68" stroke="#1b2029" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-   <g class="vapore95" stroke="#5c9db8" opacity=".7">
-    <path d="M19 21C12 14 26 10 19 3M31 21C24 14 38 10 31 3"/>
-   </g>
-   <ellipse cx="27" cy="62" rx="25" ry="3.5" fill="#fff"/>
-   <path d="M41 35C58 32 54 49 40 51"/>
-   <path d="M10 32V47Q10 59 22 60H33Q44 59 44 47V32Z" fill="#fff"/>
-   <path d="M36 36V57Q43 56 43 47V34Z" stroke="none" fill="#e1e9f4"/>
-   <ellipse cx="27" cy="32" rx="17" ry="4.25" fill="#a65c29"/>
-   <path d="M19 32Q25 30 30 31" stroke="#f6c587" stroke-width="1.25"/>
- </svg>`;
-}
+function Cassetto95(){return html`<${Ogg100} n="cassetto" alto=${126} cls="cassetto95"/>`}
+function Tazza95(){return html`<${Ogg100} n="tazza" alto=${68} cls="tazza95"/>`}
 function CentoCaffe95(){
- return html`<svg class="cento95" viewBox="0 0 298 228" role="img" aria-label="Dei 100 caffè di oggi, tra vent’anni ne compri 50. Ogni riga rappresenta 10 caffè." fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+ return html`<svg class="cento95" viewBox="0 0 298 228" role="img" aria-label="Dei 100 caffè di oggi, tra vent’anni ne compri 50. Ogni riga rappresenta 10 caffè.">
    ${Array.from({length:100},(_,i)=>{
-    const pieno=i<50;
-    return html`<g key=${i} stroke=${pieno?'#171d26':'#b0c1d6'} stroke-dasharray=${pieno?undefined:'2 2.5'}
-     transform=${'translate('+(3+(i%10)*30)+' '+(4+Math.floor(i/10)*23)+')'}>
+    const pieno=i<50,[luce,ombra]=pieno?['#58DDAB','#2FB385']:['#E9E6F5','#D6D1EA'];
+    return html`<g key=${i} transform=${'translate('+(3+(i%10)*30)+' '+(4+Math.floor(i/10)*23)+')'}>
      <g class=${pieno?'pieno95':''} style=${{animationDelay:(i%10*18+Math.floor(i/10)*80)+'ms'}}>
-      <path d="M18 5C25 3 25 13 18 13"/>
-      <path d="M1 4V11Q1 18 9 18H11Q18 18 18 11V4Z" fill="#fff"/>
-      ${pieno?html`<ellipse cx="9.5" cy="4" rx="8.5" ry="3" fill="#aa5b2f"/>`:html`<path d="M1 4H18"/>`}
+      <path d="M17 6C25 4 25 13 17 12.500" fill="none" stroke=${ombra} strokeWidth="2.6" strokeLinecap="round"/>
+      <path d="M0 4H19V10Q19 18 11 18H8Q0 18 0 10Z" fill=${ombra}/><path d="M0 4H15V10Q15 16 9 16H7Q0 16 0 9Z" fill=${luce}/>
+      <ellipse cx="9.5" cy="4" rx="9.5" ry="3" fill=${luce}/>${pieno&&html`<ellipse cx="9.5" cy="4.300" rx="7.300" ry="2" fill="#8A4A22"/>`}
      </g>
     </g>`;
    })}

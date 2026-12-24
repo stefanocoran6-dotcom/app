@@ -30,7 +30,7 @@ const grembiule=(t,{lacci=t,poi='',luce=[4,3]}={})=>dentro(SOTTO,tr('M64 102L56 
 const tasca=(x,y,w,h,t)=>vol(`M${x} ${y}H${x+w}V${y+h*.5}Q${x+w} ${y+h} ${x+w*.5} ${y+h}Q${x} ${y+h} ${x} ${y+h*.5}Z`,t,{luce:[2.4,2.4]});
 
 // gli occhiali tondi: montatura grossa, lenti quasi trasparenti, gli occhi restano vivi
-const occhiali=(t,r=16)=>{const c=el(62.5,46,r)+el(97.5,46,r),a='M46 42Q38 39 33 41M114 42Q122 39 127 41';return p(c,'#fff',.13)+tr(a,tinta(t)[1],4)+g('translate(1 2)',tr(c,PELLE,4.6,.35))+tr(c,tinta(t)[1],5.4)+g('translate(-.7 -.7)',tr(c,tinta(t)[0],3.6))+tr('M52 34.500Q55 31.500 60 31',tinta(t)[2],2)};
+export const occhiali=(t,r=16)=>{const c=el(62.5,46,r)+el(97.5,46,r),a='M46 42Q38 39 33 41M114 42Q122 39 127 41';return p(c,'#fff',.13)+tr(a,tinta(t)[1],4)+g('translate(1 2)',tr(c,PELLE,4.6,.35))+tr(c,tinta(t)[1],5.4)+g('translate(-.7 -.7)',tr(c,tinta(t)[0],3.6))+tr('M52 34.500Q55 31.500 60 31',tinta(t)[2],2)};
 
 // una stella cicciotta a cinque punte
 const stellina=(x,y,r,q=.56,b=3)=>tondo(Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*q:r;return[x+Math.cos(a)*k,y+Math.sin(a)*k]}),b),stella=(x,y,r,t='oro')=>vol(stellina(x,y,r),t,{luce:[r*.16,r*.16]});
@@ -49,7 +49,7 @@ const cuffie=(arco,cuscino)=>{const a='M31 44C26 -24 134 -24 129 44',pad=(x,l)=>
   return g('translate(1 4.500)',dentro(TESTA,tr(a,PELLE,8,.4)))+tr(a,tinta(arco)[1],10)+g('translate(-1.300 -1.300)',tr(a,tinta(arco)[0],7))+tr('M42 9Q50 -2 62 -5',tinta(arco)[2],3)+vol('M56 -7Q80 -14 104 -7L107 1Q80 -6 53 1Z',cuscino,{luce:[2,2.400]})+pad(29,-1)+pad(131,1)};
 // la salopette: pettorina e due gambe corte
 const SALOPETTE='M61 101Q80 107 99 101L101 115Q109 117 112 121L113 137L109 151H84L80 144L76 151H51L47 137L48 121Q51 117 59 115Z';
-const bandana=(poi,t='corallo',coda=true)=>{const d='M33 28Q80 0 127 28L128.500 41Q80 15 31.500 41Z';return(coda?vol('M124 30C134 26 144 29 152 24Q154 34 146 39C138 42 131 39 124 37Z',t,{luce:[2,3]})+vol('M123 33C131 37 139 45 141 55Q131 57 126 50C122 45 120 41 120 36Z',t,{luce:[3,1.500]}):'')+fronte(d,4.500)+vol(d,t,{luce:[2.400,4],poi})+(coda?vol(el(124,33.500,6.500,7.500),t,{luce:[2,2]}):'')};
+export const bandana=(poi,t='corallo',coda=true)=>{const d='M33 28Q80 0 127 28L128.500 41Q80 15 31.500 41Z';return(coda?vol('M124 30C134 26 144 29 152 24Q154 34 146 39C138 42 131 39 124 37Z',t,{luce:[2,3]})+vol('M123 33C131 37 139 45 141 55Q131 57 126 50C122 45 120 41 120 36Z',t,{luce:[3,1.500]}):'')+fronte(d,4.500)+vol(d,t,{luce:[2.400,4],poi})+(coda?vol(el(124,33.500,6.500,7.500),t,{luce:[2,2]}):'')};
 const canotta='M55 86L52 99Q57 108 53 116L49 137Q80 152 111 137L107 116Q103 108 108 99L105 86L95 88Q93 108 80 108Q67 108 65 88Z';
 const GIALLO=['#FFE14D','#EFAE20','#FFF6B0','#B5720E'];
 const ape=(x,y,s=1)=>g(`translate(${x} ${y}) scale(${s})`,vol(el(-3,-9,5,7),'vetro',{luce:[1.500,1.500]}),vol(el(5,-9,5,7),'vetro',{luce:[1.500,1.500]}),vol(el(0,0,11,8),'oro',{luce:[2,2.400],poi:tr('M-2 -9V9M4.500 -9V9',T.bruno[1],3.400)}),ell([-7,-1.500,1.500],T.bruno[1]));
