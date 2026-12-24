@@ -99,6 +99,8 @@ for l in LEZ:
         if f and not f.get('esame'): guaio(l,"mancano i nomi d'esame")
     if (l['corso'],l['cap']) in SPIEGATI:
         l['minuti']=7 if diversa else 3+round(strada(l)/180)  # 180 parole al minuto, più tre minuti per giocare e per i tasti (misurato): è quello che promette il palazzo
+        for q in (p['q'] for p in l['passi'] if p['k']=='stima'):
+            if not q.strip().endswith('?'): guaio(l,f"la domanda d'inizio non finisce con il punto interrogativo: «{q[-60:]}»")
         for d in (p for p in l['passi'] if p['k']=='disegno'):
             for t in d['passi']:
                 if t[0] in('Di che cosa parliamo','Il conto','La differenza','Perché succede'): guaio(l,f'titoletto che non dice il contenuto: «{t[0]}»')

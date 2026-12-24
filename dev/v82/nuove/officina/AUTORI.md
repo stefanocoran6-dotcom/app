@@ -74,16 +74,33 @@ Poi: `q` la regola in una frase; `err` l'errore più comune **con il suo conto**
 - `no`: per ogni risposta sbagliata, **da dove esce quel numero** (con il conto) e che cosa sfugge a chi la sceglie. Le sbagliate sono errori che si fanno davvero.
 - `ind`: un indizio che fa fare il primo passo, senza dire il risultato.
 
-### Gli errori trovati finora dai controllori (non rifarli)
+### Che cosa hanno corretto finora lettori e professori
 
-- **Gli stessi numeri due volte.** L'esercizio, la domanda, quella difficile e «A fondo» usano numeri nuovi, diversi tra loro e diversi dalla spiegazione. Se no si risponde a memoria.
-- **Una scrittura mai vista.** La formula di «Ricorda» usa solo numeri e scritture già comparsi nei passi: se scrivi 0,80 devi aver detto che è l'80%, se scrivi 1,05 devi aver mostrato 1 + 5%.
-- **Il «− 1» e il «÷ 100» senza motivo.** Di' che «− 1» toglie quello che avevi in partenza e lascia solo l'aumento, e che dividere per il totale dice quanta parte è.
-- **Il risultato e poi basta.** Dopo l'ultimo numero di un esercizio di' che cosa significa, e perché quello prima non bastava ancora.
-- **Le frasi troppo larghe.** «Salgono tutti i prezzi», «ci guadagni tu», «è l'indice delle 40 più grandi»: di' quando è vero e quando no. Se è un modello, scrivi «nel modello». Se è senza tasse e senza costi, scrivilo.
-- **Due cose vicine scambiate.** Un indice e la sua variazione, il MIB30 di ieri e il FTSE MIB di oggi, l'Euribor e lo spread, il prezzo e il valore, la probabilità del modello e quella vera.
-- **I tempi non detti.** Inizio o fine anno, da quando si paga, quando scade: se il conto dipende da quello, sta scritto.
-- **Una legge detta a metà**, senza l'eccezione che cambia il risultato.
+Quasi trecento correzioni sui primi capitoli. Sono quasi sempre queste. Prima di consegnare passa la lista voce per voce, lezione per lezione.
+
+**Chiarezza (tre correzioni su quattro)**
+
+1. **Ogni cambio di scrittura è un passaggio.** Da 20 € su 100 a 20%, da 20% a 0,20, da 3/4 a 0,75, da 5% a 1,05, da 0,333% a 1,00333, da 100 − 98,04 a «quasi due in meno»: la riga ci va sempre. La formula di «Ricorda» usa solo scritture già viste nei passi.
+2. **Le parole che a te sembrano di tutti.** Interessi, tasso, azione, obbligazione, titolo, titolo di Stato e BTP, fondo, quota, indice, ETF, Borsa, dividendo, cedola, utile, ricavi, capitale, rendimento, leva, spread, commissione, gestore, settore, punto percentuale, media pesata, radice, esponente, logaritmo. Alla prima comparsa **in quella lezione** hanno la loro mezza frase, anche nella domanda d'inizio, nell'esercizio, nelle risposte e in «A fondo». Una sigla ha il nome intero.
+3. **Ogni divisione dice che cosa cerca.** «Divido per 80 perché voglio sapere quanta parte è di 80.» Lo stesso vale per la radice, il quadrato, l'esponente col meno. Il «− 1» toglie quello che avevi in partenza e lascia solo l'aumento.
+4. **Le parti che si guardano meno sono quelle con più buchi**: le risposte sbagliate, l'altro esempio, la domanda corta, quella difficile, «A fondo», «Nella vita vera». Stessa cura dei passi. L'altro esempio finisce con che cosa significa il risultato. «Nella vita vera» dice come si fa quel conto e come si legge.
+5. **L'ultimo passo risponde alla domanda d'inizio**, con le stesse parole e con il numero. Se la situazione della domanda aveva due strade, dice com'è finita anche l'altra.
+6. **Il gioco dice che cosa muovere, quando hai finito, e alla fine che cosa hai scoperto.** Tutte le parole del gioco sono già spiegate prima di giocare. Etichette e consegna non svelano la risposta.
+7. **Niente doppie negazioni** («ti manca −1 €»), niente «quello», «lì», «così» senza dire che cosa.
+
+**Verità**
+
+8. **Gli stessi numeri due volte.** L'esercizio, la domanda, quella difficile, quella corta, l'altro esempio e «A fondo» usano numeri nuovi, diversi tra loro e diversi dalla spiegazione. Vale anche per i risultati: se no si risponde a memoria.
+9. **La regola detta per intero vale solo in un caso.** «Insieme oscillano meno» (se oscillano uguale), «i primi pagano sempre», «nessuna polizza», «con la garanzia nessuno corre». Di' quando è vero. Se è un modello scrivi «nel modello», se è senza tasse e costi scrivilo.
+10. **Una legge detta a metà**, senza l'eccezione, il limite o la scadenza che cambia il risultato.
+11. **Esempi che nella realtà sono vietati o fanno danni.** Un prestito inventato con un tasso annuo oltre la soglia di usura, un'assicurazione auto pagata dopo la scadenza, una scadenza fiscale che non esiste. Calcola il tasso annuo di ogni prestito che inventi e confrontalo con la soglia di oggi.
+12. **La media di chi?** Il dato di un sito di confronto non è la media di tutti. Di' chi lo ha misurato, su che cosa, quando.
+13. **Due cose vicine scambiate.** Un indice e la sua variazione, il MIB30 di ieri e il FTSE MIB di oggi, l'Euribor e lo spread, il prezzo e il valore, il debito e gli interessi, punti e percentuali, valore di oggi e soldi spesi, tasso prima e dopo i costi, la probabilità del modello e quella vera.
+14. **Il commento che contraddice i suoi numeri.** Rileggi ogni frase che dice «di più», «di meno», «prima», «più in fretta» con il conto accanto.
+15. **Una domanda con due risposte difendibili.** Aggiungi il dato che manca. Nella stima accetta anche il conto semplice, se è ragionevole, e di' perché il risultato è un altro.
+16. **I tempi non detti** (inizio o fine anno, da quando si paga, quando scade) e **le frasi che invecchiano** («tra quasi due anni», «manca il voto»): scrivi la data.
+17. **La stessa lettera per due cose** in «Ricorda» e in «A fondo».
+18. **La fonte sbagliata.** Una circolare di quando l'aliquota era un'altra, un articolo di giornale al posto del comunicato ufficiale, una pagina che non dice quella cosa.
 
 ### La figura
 
