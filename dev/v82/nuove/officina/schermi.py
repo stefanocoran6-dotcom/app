@@ -1,0 +1,53 @@
+# schermi.py: gioca una lezione come uno studente e fotografa ogni schermata. uso: schermi.py ba1-1-3 [sbaglia]
+import os,sys
+QUI=os.path.dirname(os.path.abspath(__file__)); SITO=os.path.normpath(os.path.join(QUI,'..')) if os.path.exists(os.path.join(QUI,'..','index.html')) else os.path.normpath(os.path.join(QUI,'..','sito')); sys.path.insert(0,QUI)
+import sys
+from foto import server; from playwright.sync_api import sync_playwright; from PIL import Image
+import io,json
+def gioca(g,les,foto=None,sbaglia=False,pulito=True,limite=60):
+    base='http://127.0.0.1:%d/index.html'%PORTA
+    if pulito: g.goto(base); g.evaluate("localStorage.clear()")
+    g.goto(base+'#corsi'); g.wait_for_timeout(120); g.goto(base+'#prova-'+les); g.wait_for_selector('.lz .lz-f .cta',timeout=8000)
+    g.evaluate("async l=>{const[k,c,i]=l.split('-');const K=k[0].toUpperCase()+k.slice(1);const D=await(await fetch('testi/'+K+'.json')).json();const N=[];const v=o=>{if(o&&typeof o==='object'){if(typeof o.num==='number')N.push(o.num);Object.values(o).forEach(v)}};v(D.find(x=>x.cap==c&&x.i==i));window.__num=N}",les)
+    visti=[]; k=0
+    while k<limite:
+        k+=1; g.wait_for_timeout(60)
+        if foto is not None: foto.append(g.screenshot(type='jpeg',quality=80))
+        s=g.evaluate("""(sb)=>{const q=s=>document.querySelector(s),A=s=>[...document.querySelectorAll(s)];const c=q('.lz-c'),f=q('.lz-f');if(!c)return'uscito';
+          const larga=c.scrollWidth-c.clientWidth;if(larga>1)console.error('LARGA '+larga+' '+c.className);
+          const strane=c.innerText.match(/(?<![\d,.])(?:\d{1,3}(?:\.\d{3})+|\d{4,})(?:,\d+)?\s?%/);if(strane)console.error('PERCENTO '+strane[0]);
+          for(const e of A('.lz .katex-error'))console.error('KATEX '+e.textContent);
+          const cta=f.querySelector('.cta'),stato=c.className+' | '+(cta?cta.textContent:'')+' | '+f.className;
+          if(c.classList.contains('fine'))return'fine';
+          const L=window.__l;
+          if(cta&&!cta.disabled&&!/Controlla|Conferma/.test(cta.textContent)){cta.click();return stato}
+          // stima
+          const r=c.querySelector('.stima input:not(:disabled)');if(r&&cta&&/Conferma/.test(cta.textContent)){if(cta.disabled){r.value=(+r.min+ +r.max)/2;r.dispatchEvent(new Event('input',{bubbles:true}));return'muovo'}cta.click();return stato}
+          if(cta&&/Controlla|Conferma/.test(cta.textContent)){if(!cta.disabled){cta.click();return stato}const O=A('.lz-c .opz:not(:disabled)');const n=window.__n=(window.__n||0)+1;O[sb?n%O.length:0].click();return'scelgo'}
+          // giochi
+          const te=c.querySelector('.tela');if(te&&cta&&cta.disabled){Element.prototype.setPointerCapture=()=>{};const z=te.getBoundingClientRect(),o={clientX:z.left+z.width*.9,clientY:z.top+z.height*.45,pointerId:1,bubbles:true};te.dispatchEvent(new PointerEvent('pointerdown',o));te.dispatchEvent(new PointerEvent('pointerup',o));return'sposto'}
+          const lev=c.querySelector('.leva input[type=range]');const sg=A('.lz-c .segmenti button');
+          if(lev||sg.length){const R=A('.lz-c .leva input[type=range]');const n=window.__k=(window.__k||0)+1;for(const x of R){const p=(n%41)/40;x.value=+x.min+Math.round(p*(x.max-x.min)/x.step)*x.step;x.dispatchEvent(new Event('input',{bubbles:true}))}if(sg.length)sg[Math.floor(n/ (R.length?41:1))%sg.length].click();return'leva'}
+          const la=A('.lz-c .lanci button');if(la.length){la.at(-1).click();return'lancio'}
+          const ns=A('.lz-c input.scrivi:not(:disabled)');if(ns.length){const x=ns.at(-1);window.__j=(window.__j||0)+1;x.value=String(window.__num[window.__j%window.__num.length]).replace('.',',');x.dispatchEvent(new Event('input',{bubbles:true}));const bt=x.parentElement.querySelector('button')||x.closest('div').querySelector('button');bt&&bt.click();return'scrivo'}
+          const b=A('.lz-c .scene button:not(:disabled),.lz-c .tessera:not(:disabled),.lz-c .chips button:not(:disabled),.lz-c .indizi button:not(:disabled),.lz-c .piccolo');
+          if(b.length){window.__r=((window.__r||12345)*48271)%2147483647;b[window.__r%b.length].click();return'gioco '+b.length}
+          return'fermo '+stato}""",sbaglia)
+        visti.append(s)
+        if s in('fine','uscito') or s.startswith('fermo'): break
+        if s=='leva' and foto is not None and len(visti)>1 and visti[-2]=='leva': foto.pop()
+    return visti
+PORTA=8770
+if __name__=='__main__':
+    sv=server(PORTA); err=[]
+    with sync_playwright() as p:
+        b=p.chromium.launch(); c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=1,reduced_motion='reduce'); g=c.new_page(); g.on('pageerror',lambda e:err.append(str(e))); g.on('console',lambda m:err.append(m.text) if m.type=='error' else None)
+        F=[]; v=gioca(g,sys.argv[1],F,len(sys.argv)>2 and sys.argv[2]=='sbaglia'); print(v[-3:],len(F)); print('errori',err[:8])
+        im=[Image.open(io.BytesIO(x)) for x in F]; pr=[]; 
+        for x in im:
+            if not pr or x.resize((40,80)).tobytes()!=pr[-1].resize((40,80)).tobytes(): pr.append(x)
+        MAXF=int(sys.argv[3]) if len(sys.argv)>3 else 14
+        if len(pr)>MAXF: pr=pr[:MAXF//2]+pr[-(MAXF-MAXF//2):]
+        n=len(pr); col=7; W,H=300,649; out=Image.new('RGB',(col*W,((n+col-1)//col)*H),'#888')
+        for i,x in enumerate(pr): out.paste(x.resize((W-6,H-6)),((i%col)*W+3,(i//col)*H+3))
+        out.save('/tmp/s.jpg',quality=84); print(out.size,n); b.close()

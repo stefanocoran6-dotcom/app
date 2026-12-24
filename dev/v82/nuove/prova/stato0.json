@@ -1,0 +1,10 @@
+{
+ "finlearn_fig": "1",
+ "finlearn_data_guest_1797933721636": "{\"stats\":{\"xp\":10,\"coins\":0,\"level\":1,\"streak\":0,\"quizzes\":0,\"correct\":0,\"cards\":0},\"completedLessons\":[],\"activeLesson\":1,\"settings\":{\"timerEnabled\":false}}",
+ "finlearn_user": "{\"uid\":\"guest_1797933721636\",\"email\":null,\"displayName\":\"\",\"photoURL\":null,\"guest\":true}",
+ "fl2_state": "{\"v\":1,\"name\":\"\",\"onboard\":{\"goal\":\"zero\",\"start\":\"zero\",\"level\":true,\"t\":1797933721636},\"mis\":{\"goal\":\"zero\",\"level\":\"zero\",\"known\":[],\"more\":[],\"add\":[],\"t\":1797933721636,\"go\":null},\"started\":[],\"cur\":\"basi\",\"basi\":[],\"expl\":{\"d\":\"\",\"n\":0},\"tests\":{},\"ans\":{},\"duel\":{\"w\":0,\"l\":0,\"last\":null},\"serie\":{\"best\":0,\"n\":0,\"last\":0},\"labs\":{},\"arena\":{},\"xp\":{\"2026-12-21\":10},\"gold\":{},\"seen\":{},\"settings\":{\"goalMin\":10,\"remind\":false,\"remindAt\":\"19:30\",\"lang\":\"Italiano\",\"examEn\":true},\"caffe95\":{\"stima\":80,\"bloccata\":true,\"conclusa\":true,\"giorno\":\"2026-12-22\",\"premiata\":true},\"rotta78\":\"I miei soldi\",\"qui100\":{\"k\":\"Ba1\",\"c\":1},\"ripresa100\":\"80\u00a0caff\u00e8\"}",
+ "finlearn_theme": "light",
+ "finlearn_los_progress": "[]",
+ "cc82-source": "80",
+ "fl_avvio81": "1"
+}
