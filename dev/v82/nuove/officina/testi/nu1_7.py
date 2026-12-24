@@ -111,3 +111,10 @@ L('Nu1',7,3,
    ("Una probabilità del 20%, con 1.600 giocate. Di quanto balla?",r"\sqrt{\dfrac{0{,}2\times0{,}8}{1.600}}","1 punto","Tra 19 e 21, di solito."))],
  adesso="Preciso non vuol dire giusto.",scena=[['pc','1.000 volte'],['dadi','5%, circa',1]],serve="Nu1.7.2",
  vero="Quando leggi una previsione con due cifre dopo la virgola, chiediti: quali ipotesi ci sono dietro? Di solito sono scritte in piccolo.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',7,"In fonderia si fanno campane tutte uguali. Poi una mattina ne esce una storta, e il fonditore dice che era impossibile.",
+ ["riconoscere una serie fortunata", "sapere che cosa la campana non vede", "dire di quanto balla una simulazione"])
+consegna('Nu1-7-1',"Tira almeno 300 serie, e conta quelle con tre gol su tre","Al posto del piede c'è una moneta: testa è gol, croce è fuori.","300 serie")
+consegna('Nu1-7-2',"Indovina quanto sono rari tre giorni di Borsa","Un giorno normale si muove di una deviazione, in su o in giù. Qui guardi quelli molto più agitati.")
+consegna('Nu1-7-3',"Aumenta le giocate finché l'errore scende a 0,2 punti","Il computer rigioca il futuro tante volte. Più giocate fa, meno sbaglia, e più ci mette.","errore 0,2 punti")

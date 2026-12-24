@@ -142,3 +142,11 @@ L('Ba2',2,4,
  adesso="L'1% l'anno, in trent'anni, è un quarto di tutto.",scena=[['forbici','1% l\'anno'],['pila','57.435 €',1]],serve="Ba1.1.3",
  vero="Se hai un fondo, cerca «costi correnti» o «TER» nel documento di sintesi. Moltiplica per quello che hai dentro: è la spesa di quest'anno.")
 ck(10000*1.04**20,21911.2,.1); ck(10000*1.05**20,26533,.1); ck(1-(1.05/1.058)**20,.1414,.001); ck(1/.95-1,.0526,.0001)
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Ba2',2,"Dalla ruota si vede tutto il porto. Sale, scende, risale. Rally vuole il biglietto per la parte in cui si sale e basta.",
+ ["calcolare quanto serve per tornare in pari", "mescolare due cose rischiose e rischiare meno", "riconoscere un costo piccolo che diventa grande"])
+consegna('Ba2-2-1',"Aumenta la perdita finché, per tornare in pari, devi raddoppiare","Parti da 100 €. Più perdi, più è lunga la strada per tornare a 100.","serve un guadagno del 100%")
+consegna('Ba2-2-2',"Trascina i pallini: quanto oscillano insieme, se si somigliano sempre meno?","Due titoli, e da soli oscillano del 20% tutti e due. Se si muovono identici anche insieme fanno 20%: è il primo pallino.")
+consegna('Ba2-2-3',"Indovina tre numeri, uno alla volta","È l'investimento di prima: cresce in media del 6% l'anno e oscilla del 18. Adesso lo tieni più a lungo.")
+consegna('Ba2-2-4',"Calcola quanto ti pesa una commissione fissa","Ogni volta che compri paghi 10 €. È uguale se versi 200 € o 2.000.")

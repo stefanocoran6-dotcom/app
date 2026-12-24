@@ -166,3 +166,9 @@ L('Ba1',2,4,
    ("Un programma costa 90 € l'anno o 9 € al mese. Ti serve per un progetto di quattro mesi. Quanto risparmi con il mensile?",r"90-4\times9=54","54 €","L'annuale conviene solo dopo il decimo mese."))],
  adesso="L'annuale conviene solo se arrivo in fondo.",scena=[['tessera','120 € subito'],['calendario','o 12 al mese',1]],serve="Ba1.2.3",
  vero="Scegli una cosa che vuoi comprare. Scrivi la cifra e la data, poi dividi la cifra per i mesi che mancano: è quello che devi mettere via ogni mese.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+consegna('Ba1-2-1',"Per ogni spesa tocca che tipo è","Fissa: uguale tutti i mesi. Variabile: cambia, e un po' la decidi tu. Una volta l'anno: arriva tutta insieme.")
+consegna('Ba1-2-2',"Decidi quando pagare, e arriva a fine aprile senza andare sotto zero","Sul conto hai 500 €. Ogni mese arriva una spesa. Quanto costa è deciso, quando pagarla lo scegli tu.")
+consegna('Ba1-2-3',"Ferma qualche spesa, finché la riserva dura più di 4 mesi","I Riva hanno 4.200 € da parte e spendono 1.400 € al mese. Affitto e cibo, 800 €, non si toccano.","più di 4 mesi")
+consegna('Ba1-2-4',"Scegli che cosa rispondere a Toni: firma solo se vai in pari entro 6 mesi","Sei al banco della palestra, e Toni vuole venderti l'annuale. Ogni cosa che ottieni ti fa andare in pari prima.")

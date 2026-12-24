@@ -150,3 +150,9 @@ L('Ba1',6,4,
  fonti=[("Banca d'Italia, «Il mutuo per la casa in parole semplici», febbraio 2026","https://bancafucino.it/sites/default/files/2026-09/Guida-Il-Mutuo-per-la-casa_Mod_Feb_2026.pdf")],
  vero="Se in casa c'è un mutuo, confronta il suo tasso con quelli di oggi. Se la differenza è un punto e mancano dieci anni, vale una telefonata.")
 ck(s2/2-2500,5115,.6); ck(risp(15)-5000,3839,.6); ck((520-495)*96,2400); ck(o_*180-100000,33144,.5); ck(r3*180-100000,24305,.5)
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+consegna('Ba1-6-1',"Per ogni spesa tocca: quei soldi tornano a te o no?","Sono spese di chi compra casa, o di chi sta in affitto.")
+consegna('Ba1-6-2',"Abbassa il mutuo finché i Riva ce la fanno anche con il tasso al 5,5%","I Riva guadagnano 2.400 € e ne spendono 1.500. La banca concede 160.000 € in 25 anni a tasso variabile. Oggi è al 3,5%.","nel mese brutto non manca niente")
+consegna('Ba1-6-3',"Tocca i passi nell'ordine giusto, dalla banca alle chiavi","Se li fai nell'ordine sbagliato rischi di perdere migliaia di euro.")
+consegna('Ba1-6-4',"Trascina i pallini: quanto risparmi, se al mutuo mancano meno anni?","Sposti il mutuo dal 4 al 3%. Con 15 anni davanti risparmi 8.839 €, ed è il primo pallino. Gli altri mettili dove pensi tu.")

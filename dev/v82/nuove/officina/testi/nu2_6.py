@@ -107,3 +107,10 @@ L('Nu2',6,3,
    ("Una parola compare in 50 testi su 1.000, e nel tuo due volte. Quanto pesa?",r"2\times\ln\dfrac{1.000}{50}","6","2 per 3."))],
  adesso="Prima scrivo che cosa decido domattina. Poi apro i dati.",scena=[['giornale','40.000 reclami'],['clessidra','domattina alle 8',1]],serve="Nu2.6.2",
  vero="Prendi un compito vago che ti hanno dato. Riscrivilo con quattro cose: chi, quando, quale risposta, e quanto costa sbagliare.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu2',6,"Nella miniera si scava da anni e i carrelli sono pieni. Nessuno si ricorda più che cosa si stava cercando.",
+ ["scegliere la misura giusta quando il caso è raro", "trovare la colonna che conosce già la risposta", "trasformare «analizza i dati» in una domanda"])
+consegna('Nu2-6-1',"Calcola i voti che contano davvero","Un programma guarda 1.000 pagamenti con 15 frodi. Ne ferma 20, e 12 erano frodi davvero.")
+consegna('Nu2-6-2',"Tocca le 3 colonne che conoscono già il futuro","Vuoi prevedere i ritardi il giorno in cui la fattura parte. Tre di queste cose quel giorno non si possono sapere.")
+consegna('Nu2-6-3',"Tocca i passi nell'ordine giusto: comincia dal primo","È il progetto sui reclami, dall'inizio.")

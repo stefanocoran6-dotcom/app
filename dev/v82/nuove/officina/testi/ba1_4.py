@@ -159,3 +159,9 @@ L('Ba1',4,4,
  adesso="Fino a 100.000 € a testa sono protetti, e i titoli restano miei.",scena=[['cassaforte','220.000 €'],['ombrello','quanto copre?',1]],
  fonti=[("FITD, opuscolo informativo","https://www.fitd.it/Content/public/FITD_opuscolo_informativo_cosa_facciamo.pdf"),("Banca d'Italia, «Come sono gestite le crisi bancarie»","https://www.bancaditalia.it/media/approfondimenti/2015/gestione-crisi-bancarie/index.html"),("Federal Reserve, revisione su Silicon Valley Bank, aprile 2023","https://www.federalreserve.gov/publications/2023-april-svb-executive-summary.htm")],
  vero="Somma quello che hai nella stessa banca: conto, deposito, libretto. Se ti avvicini a 100.000 €, sai già che cosa fare.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+consegna('Ba1-4-1',"Fai i conti, uno alla volta: chi paga di più?","Ada ha un conto da 31 € l'anno e ci tiene 2.000 €. Bruno ha un conto gratis e ci tiene 12.000 €. I prezzi salgono del 2%.")
+consegna('Ba1-4-2',"Tocca le 3 righe da togliere ancora dai 600 €","È venerdì sera, e il saldo contabile dice 600 €. Alcune spese sono già state tolte da quella cifra, altre no.")
+consegna('Ba1-4-3',"Tocca i passi nell'ordine giusto: comincia dal primo","L'idraulico ti scrive: «Ho cambiato IBAN, manda lì i 1.000 €». Potrebbe essere lui, o qualcuno che si finge lui.")
+consegna('Ba1-4-4',"La banca è fallita: per ogni cosa tocca che fine fa","Garantito: te lo ridanno, fino a 100.000 €. Tuo comunque: non è mai stato della banca. A rischio: puoi perderlo.")

@@ -102,3 +102,9 @@ L('Nu2',5,2,
    ("30 anni e 10 mila €, contro 34 anni e 13 mila €. Quanto distano, in anni e migliaia?",r"\sqrt{4^2+3^2}","5","In euro sarebbero 3.000."))],
  adesso="I gruppi li decide anche chi sceglie il metro.",scena=[['salvadanaio','Ida, 27 anni'],['occhiali','Rina, 68 anni',1]],serve="Nu1.4.2",
  vero="Dividi in gruppi le tue ultime venti spese. Poi rifallo guardando quando le hai fatte, e non che cosa hai comprato.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu2',5,"In questa scuola i robot prendono tutti dieci. Poi esce una domanda che non era sul libro, e in classe cala il silenzio.",
+ ["riconoscere chi ha imparato a memoria", "provare un modello su dati che non ha visto", "scegliere il metro prima di fare i gruppi"])
+consegna('Nu2-5-1',"Tocca le 4 righe che dicono: ha imparato a memoria","Un fornitore ti manda la scheda del suo programma per i prestiti.")
+consegna('Nu2-5-2',"Per ogni cliente tocca il suo gruppo","Adesso i gruppi li fai tu, guardando insieme l'età e i risparmi.")

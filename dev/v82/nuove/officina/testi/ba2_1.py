@@ -142,3 +142,11 @@ L('Ba2',1,4,
  adesso="Prima la data, poi lo strumento.",scena=[['calendario','giugno'],['salvadanaio','5.000 €',1]],serve="Ba1.2.3",
  fonti=[("Il Sole 24 Ore Radiocor, BTP decennale al 4,21%, 21 dicembre 2026","https://www.ilsole24ore.com/radiocor/nRC_21.12.2026_17.34_43110431")],
  vero="Scrivi tre cose per cui stai mettendo via soldi, ognuna con la sua data. Poi guarda dove li tieni: la data e il posto vanno d'accordo?")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Ba2',1,"Al mercato coperto ci sono quattro banchi: azioni, obbligazioni, fondi, depositi. I Riva hanno 12.000 € in tasca e nessuna idea di che cosa stanno per comprare.",
+ ["dire quanto costa tutta un'azienda", "sapere chi viene pagato per primo se va male", "scegliere dove tenere soldi che servono presto"])
+consegna('Ba2-1-1',"Indovina tre numeri, uno alla volta","Un'azienda è una torta, e le azioni sono le fette. Adesso la tagli tu.")
+consegna('Ba2-1-2',"Per ogni cosa tocca a chi va: a chi ha prestato o ai soci?","L'azienda Velonda deve 80 milioni a chi le ha prestato i soldi. Quello che resta è dei soci.")
+consegna('Ba2-1-3',"Fai fallire aziende finché il fondo perde il 10%","Il fondo ha dentro 500 aziende, e ogni quadratino ne vale 5. In Borsa un calo del 10% capita quasi ogni anno.","il fondo perde il 10%")
+consegna('Ba2-1-4',"Per ogni obiettivo tocca lo strumento giusto","Quattro obiettivi, quattro date. Ogni strumento va bene per uno solo.")

@@ -159,3 +159,11 @@ L('Ba2',4,4,
    ("Un gestore batte il mercato dell'1% l'anno e il vantaggio oscilla del 5. Quanti anni servono?",r"\left(\dfrac{2\times5}{1}\right)^2","100 anni","Più di quanti ne vivrà il fondo."))],
  adesso="Prima di stupirmi chiedo quanti hanno provato.",scena=[['dadi','1.024 persone'],['corona','un genio?',1]],serve="Ba2.2.4",
  vero="Alla prossima storia di successo fatti una domanda: quanti hanno fatto la stessa cosa e non sono stati intervistati?")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Ba2',4,"Nella casa degli specchi sembri più alto, più basso, più bravo. L'unico che non cambia mai sei tu, e tu sei l'ostacolo di questo capitolo.",
+ ["accorgerti quando decide la paura", "contare le fonti invece delle persone", "distinguere la fortuna dalla bravura"])
+consegna('Ba2-4-1',"Tocca l'azione che venderesti","Ti servono 1.000 €. Hai due azioni e oggi valgono 1.000 € tutte e due. Una l'avevi pagata 700, l'altra 1.400. Per il futuro sono uguali.")
+consegna('Ba2-4-2',"Fai i conti, uno alla volta: segui il tuo indizio o la fila?","Due ristoranti, A e B. Il tuo indizio dice A, ma i primi due della fila sono entrati in B. Ogni indizio è giusto 6 volte su 10.")
+consegna('Ba2-4-3',"Dentro o fuori? Prova a fare meglio di chi non tocca niente","Dodici mesi, sei decisioni. Leggi il giornale e scegli se tenere i soldi in Borsa. Com'è andata lo scopri dopo.")
+consegna('Ba2-4-4',"Tocca le 3 righe che potrebbero essere solo fortuna","Un fondo ti si presenta così. Tre righe non dimostrano nessuna bravura.")

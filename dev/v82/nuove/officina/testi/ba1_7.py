@@ -232,3 +232,13 @@ L('Ba1',7,6,
    ("Hai 3.200 €, ogni mese ne mancano 300 e ti aspetta una spesa da 800. Quanti mesi reggi?",r"\dfrac{3.200-800}{300}","8 mesi","Senza la spesa sarebbero stati più di dieci."))],
  adesso="Un trimestre in positivo può avere un mese sotto zero.",scena=[['cedolino','uno stipendio solo'],['mesi','tre mesi',1]],serve="Ba1.2.2",
  vero="Prendi un foglio e scrivi i prossimi tre mesi: quanto entra, quanto esce, quanto resta. Cerchia il numero più basso.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+consegna('Ba1-7-1',"Per ogni rischio tocca: te lo tieni o lo assicuri?","Non guardare quante volte capita. Guarda quanto ti farebbe male, nel caso peggiore.")
+consegna('Ba1-7-2',"Calcola quanto ti rimborsa la polizza, in tre danni diversi","I primi 500 € li paghi sempre tu: si chiama franchigia. Oltre 10.000 € non paga più: è il **massimale**.")
+consegna('Ba1-7-3',"Tocca i 3 messaggi che ti dicono: è una truffa","Ti scrive la «banca», e il numero è proprio il suo. Falsificarlo costa pochi centesimi.")
+consegna('Ba1-7-4',"Tocca la strada che sceglieresti","Hai due figli piccoli e in casa entra solo il tuo stipendio. Puoi spendere 100 € al mese.")
+consegna('Ba1-7-5',"Tocca i passi nell'ordine giusto: comincia dal primo","La banca ti ha preso 180 € di commissioni mai spiegate. Hai ragione tu, ma devi dimostrarlo.")
+consegna('Ba1-7-6',"Porta i Riva a fine marzo senza andare mai sotto zero","Sono tre prove, una dopo l'altra. Dividi le spese, decidi che cosa spostare, poi controlli il piano.")
+consegna(('Ba1-7-6', 0),"Per ogni spesa tocca: resta, si sposta o si riduce?")
+consegna(('Ba1-7-6', 1),"Decidi mese per mese, e arriva a fine marzo senza andare sotto zero")

@@ -73,3 +73,9 @@ L('Nu2',1,2,
    ("25 casi, 4 informazioni, R² del 50%. Quanto fa corretto?",r"1-0{,}50\times\dfrac{24}{20}","40%","Dieci punti in meno."))],
  adesso="Sui dati già visti niente sembra inutile. La prova si fa su quelli nuovi.",scena=[['lente','spiega il 60%'],['barattoli','più 5 a caso',1]],serve="Nu1.10.2",
  vero="Quando qualcuno ti dice «il mio modello spiega il 95%», chiedi due numeri: quanti casi aveva, e quante informazioni ha usato.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu2',1,"Ogni rendimento entra in questa sala e sale sulla bilancia, un pezzo alla volta. Prima il mercato, poi il settore. Quello che resta sul piatto è poco, e tutti lo chiamano bravura.",
+ ["separare la bravura dal rischio preso", "accorgerti quando nel conto manca una causa", "capire se un'informazione in più serve davvero"])
+consegna('Nu2-1-1',"Calcola quanto è merito del gestore","Il mercato fa +3%, il settore +2%. Il fondo di Nora segue il mercato 1,1 volte e il settore 0,5 volte. Ha fatto +4%.")
+consegna('Nu2-1-2',"Aggiungi colonne inutili finché sulle case nuove non indovina più niente","Il modello ha studiato trenta case, con tre informazioni buone. Con ogni colonna inutile sembra più bravo, ma solo sulle case vecchie.","0% sulle case nuove")

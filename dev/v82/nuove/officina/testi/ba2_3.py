@@ -148,3 +148,11 @@ L('Ba2',3,4,
  adesso="Ribilancio per tenere fermo il rischio, non per guadagnare di più.",scena=[['bilancia','60 e 40'],['pila','+30%',1]],serve="Ba2.2.2",
  vero="Scrivi quale parte vuoi in azioni e quale nel resto. Poi guarda com'è oggi. La differenza dice dove va il prossimo versamento.")
 ck((1+.2)*(1-.1429)-1,.0286,.0002); ck(.4*.2857/4,.0286,.0001); ck(910*30/70-300,90)
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Ba2',3,"Dal rifugio la cima sembra vicina. Rally vorrebbe correre su in un colpo. La guida gli chiede solo una cosa: a che passo riesci ad arrivarci?",
+ ["scegliere se entrare subito o a tappe", "calcolare a mente quando i soldi raddoppiano", "rimettere in equilibrio un portafoglio senza vendere"])
+consegna('Ba2-3-1',"Ogni anno scegli: tutti subito o mille al mese?","Cinque anni, ogni volta con 12.000 € nuovi. Prima scegli, poi scopri com'è andato l'anno.")
+consegna('Ba2-3-2',"Calcola quanto ti è costata, in media, una quota","Versi 200 € al mese per tre mesi. Una quota costa 20 €, poi 25, poi 40.")
+consegna('Ba2-3-3',"Indovina in quanti anni si raddoppia: tre casi","Il trucco è 72 diviso il tasso. Si fa a mente.")
+consegna('Ba2-3-4',"Scegli che cosa dire a Marco, e riportalo vicino a 60","Marco ha 66 € su 100 in azioni, e voleva averne 60. Di vendere non vuole sentir parlare.")

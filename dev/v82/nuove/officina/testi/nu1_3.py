@@ -75,3 +75,9 @@ L('Nu1',3,2,
    ("Versi 1.000 € a gennaio e 1.000 a luglio. Il fondo fa +20%, poi zero. Quanto hai guadagnato in euro, e quanto ha reso il fondo?",r"1.000\times1{,}20+1.000-2.000","200 € e il 20%","Su 2.000 € versati, 200 sembrano il 10. Il fondo ha fatto il doppio."))],
  adesso="Il fondo ha la sua storia. I miei soldi ne hanno un'altra.",scena=[['grafico','il fondo +10%'],['pilina','tu +10 €',1]],serve="Ba2.4.3",
  vero="Apri l'app dove hai un fondo o un piano. Cerca due numeri: quanto ha reso il fondo da inizio anno, e quanto hai guadagnato tu. Se sono diversi, adesso sai perché.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',3,"Alla pesa pubblica si pesa quello che è rimasto, non quello che è scritto sul cartello. Nora ha un foglio con scritto +10%, e 10 € in più in tasca.",
+ ["riconoscere una media che racconta bugie", "separare il lavoro del fondo dalle tue date", "moltiplicare le percentuali invece di sommarle"])
+consegna('Nu1-3-1',"Gioca almeno 200 vite, e guarda quante finiscono sotto i 100 €","Ogni anno il fondo fa +50% o −40%, come una moneta. In media +5%. Ci lasci 100 € per vent'anni: è una vita.","200 vite")
+consegna('Nu1-3-2',"Calcola due numeri: quanto ha fatto il fondo, e quanto Giada","Il fondo fa +20% nel primo semestre e −10% nel secondo. Giada mette 1.000 € a gennaio e 2.000 a luglio.")

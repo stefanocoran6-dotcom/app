@@ -76,3 +76,9 @@ L('Nu1',9,2,
    ("Un controllo blocca 100 onesti, a 15 € l'uno, e lascia passare 4 frodi da 300 €. Quanto costa in tutto?",r"100\times15+4\times300","2.700 €","Circa 290 € più del punto migliore."))],
  adesso="Più severo vuol dire anche più innocenti fermati.",scena=[['tessera','10.000 pagamenti'],['scudo','116 bloccati',1]],serve="Nu1.9.1",
  vero="Ti hanno mai bloccato la carta per un acquisto normale? Era un errore di primo tipo. Qualcuno ha deciso che valeva la pena.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',9,"Al tiro a segno c'è sempre qualcuno che fa centro. Il proprietario del banco non dice mai quanti hanno provato.",
+ ["capire che cosa vuol dire «significativo»", "dare un costo a ogni tipo di errore", "scegliere una soglia che conviene"])
+consegna('Nu1-9-1',"Tocca le 3 righe che ti fanno dubitare","Una newsletter annuncia: «Comprare azioni di martedì rende di più. Risultato significativo».")
+consegna('Nu1-9-2',"Abbassa la severità finché il costo in tutto è il più basso possibile","Un controllo cerca 20 frodi in 10.000 pagamenti. Bloccare un cliente onesto costa 15 €. Lasciar passare una frode ne costa 300.","il costo più basso")

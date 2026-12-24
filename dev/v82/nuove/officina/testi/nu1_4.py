@@ -104,3 +104,10 @@ L('Nu1',4,3,
    ("Vinci 3 € otto volte su dieci, ne perdi 10 le altre due. Quanto vale una mano?",r"0{,}8\times3-0{,}2\times10","+0,40 €","Questa volta, in media, conviene."))],
  adesso="Non conto quante volte vinco: conto quanto resta.",scena=[['pilina','+1 €, 95 volte'],['sacco','−25 €, 5 volte',1]],serve="Nu1.4.2",
  vero="Pensa a una cosa che va bene quasi sempre: un parcheggio in divieto, una mail senza allegato. Quanto costa la volta che va male?")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',4,"Allo stadio corrono in mille, e il tabellone mostra un numero solo. Oggi impari a chiedere gli altri due.",
+ ["scegliere tra media e mediana", "misurare quanto ci si allontana dal centro", "scoprire un gioco che vince sempre e perde soldi"])
+consegna('Nu1-4-1',"Alza il prezzo della villa finché la media raddoppia","In una via ci sono nove case in vendita. Otto costano 200.000 €. La nona è la villa, e il prezzo lo decidi tu.","prezzo medio 400.000 €")
+consegna('Nu1-4-2',"Tocca il corriere che scegli","Consegni fiori per i matrimoni. In chiesa devono arrivare entro 30 minuti: se arrivi tardi perdi 200 €.")
+consegna('Nu1-4-3',"Gioca 300 mani, e guarda che cosa ti resta in tasca","Comincia con una mano alla volta. Poi vai di corsa.","300 mani")

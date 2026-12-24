@@ -186,3 +186,14 @@ L('Nu2',7,5,
    ("Una strategia batte la Borsa del 2% l'anno e se ne allontana dell'8%. Quanti anni servono per esserne abbastanza sicuri?",r"\Big(\dfrac{2\times8}{2}\Big)^2","64","Più di una carriera."))],
  adesso="Prima di «quanto rende» chiedo «quel giorno si poteva fare?».",scena=[['cronometro','17:30, compra'],['megafono','18:10, l’annuncio',1]],serve="Nu2.7.1",
  vero="Trova un annuncio che promette un rendimento. Fagli le quattro domande. A quante risponde?")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu2',7,"Nel simulatore si può cadere quante volte si vuole. Il guaio è chi ti vende il volo perfetto, e non dice quanti ne ha buttati.",
+ ["chiedere quante prove c'erano prima di questa", "rimettere nel conto chi è sparito", "smontare una strategia troppo bella"])
+consegna('Nu2-7-1',"Prova strategie a caso finché ne passano 5","Sono tutte inventate, e nessuna funziona. Il controllo ne promuove qualcuna lo stesso.","5 promosse","f1")
+consegna('Nu2-7-2',"Rifai la media, contando anche i fondi spariti","Vent'anni fa c'erano venti fondi. Sedici ci sono ancora, e hanno reso in media l'8% l'anno. Quattro hanno chiuso, con una media di −22%.")
+consegna('Nu2-7-3',"Tocca i passi nell'ordine giusto: comincia dal primo","Una strategia nuova, provata come si deve su vent'anni di dati.")
+consegna('Nu2-7-4',"Trova l'anno in cui avere poche azioni non ti salvava","Hai 100.000 €. Sono tre anni brutti, successi davvero in America. Scegli un anno, poi abbassa le azioni.","poche azioni, e perdi lo stesso")
+consegna('Nu2-7-5',"Smonta la strategia di Dario, un pezzo alla volta","È la prova finale del corso, in quattro pezzi.")
+consegna(('Nu2-7-5', 0),"Tocca le 3 righe che nascondono un errore")
+consegna(('Nu2-7-5', 1),"Alza il costo finché non resta più niente",None,"resta zero")

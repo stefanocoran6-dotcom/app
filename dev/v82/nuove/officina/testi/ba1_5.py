@@ -196,3 +196,10 @@ L('Ba1',5,5,
  adesso="La rata comoda non è la rata conveniente.",scena=[['cedolino','300 € in meno'],['cento','quanti te ne danno?',1]],serve="Ba1.5.2",
  fonti=[("Banca d'Italia, tassi rilevati per il quarto trimestre 2026","https://www.bancaditalia.it/media/comunicati/documenti/2026-02/cs-rilevazione-trim-antiusura-30.09.2026.pdf"),("Altroconsumo, «Cessione del quinto», 8 luglio 2026","https://www.altroconsumo.it/soldi/lavoro-pensione/news/cessione-del-quinto")],
  vero="Alla prossima offerta di prestito chiedi una cosa sola: «Quanto restituisco in tutto?» Poi togli quello che ti danno.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+consegna('Ba1-5-1',"Vai avanti un anno alla volta, finché il verde supera l'arancione","È un mutuo da 100.000 € al 4%. Arancione: gli interessi che paghi in quell'anno. Verde: il debito che restituisci.","verde più grande dell'arancione")
+consegna('Ba1-5-2',"Tocca le 3 righe che fanno salire il TAEG","Il **TAN** è il tasso scritto sulle rate. Il **TAEG** conta anche tutte le spese che sei obbligato a pagare.")
+consegna('Ba1-5-3',"Abbassa la rata finché il debito smette di scendere","Devi 2.000 € su una carta che costa l'1,5% al mese. La linea è quanto dovrai nei prossimi cinque anni.","la linea resta piatta")
+consegna('Ba1-5-4',"Tocca il mutuo che consigli ai Rossi","Guadagnano 2.000 € al mese e ne spendono 1.150, mutuo escluso. Da parte hanno 1.500 €. Chiedono 150.000 € in 25 anni.")
+consegna('Ba1-5-5',"Fai i conti, uno alla volta: quale banca costa meno?","Ti servono 20.000 €. La banca A chiede 250 € al mese per 120 mesi. La B ne chiede 300 per 84 mesi.")

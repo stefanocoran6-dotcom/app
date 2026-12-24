@@ -107,3 +107,10 @@ L('Ba2',7,3,
    ("Recessioni 10 volte su 100, il segnale ne vede 8 su 10 e suona a vuoto 2 volte su 10. Quanto è credibile quando suona?",r"\dfrac{0{,}10\times0{,}8}{0{,}10\times0{,}8+0{,}90\times0{,}2}","Il 31%","8 veri su 26."))],
  adesso="Quando lo dice il telegiornale è già successo.",scena=[['giornale','«È crisi»'],['calendario','cominciata quando?',1]],serve="Ba2.4.3",
  vero="Alla prossima notizia economica cerca una cosa sola: di quale mese parla. È scritto, di solito in fondo.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Ba2',7,"Dietro la diga c'è tutta l'acqua: tassi, cambi, crisi. Qualcuno apre una paratoia a Francoforte, e a valle si muove la tua rata.",
+ ["capire perché la rata cambia prima dell'annuncio", "girare un cambio senza sbagliare verso", "riconoscere una notizia già vecchia"])
+consegna('Ba2-7-1',"Tocca che cosa succede, dal primo fatto all'ultimo","I prezzi corrono, e la banca centrale alza i tassi. L'effetto arriva fino alla spesa del sabato.")
+consegna('Ba2-7-2',"Trova l'errore del tuo amico, un passo alla volta","Un amico torna da Londra: «Con la sterlina a 1,20 € ho speso 200 sterline, cioè 166 €». Qualcosa non torna.")
+consegna('Ba2-7-3',"Per ogni segnale tocca quando arriva","Quattro segnali di crisi. Qualcuno arriva prima, qualcuno insieme, qualcuno dopo.")

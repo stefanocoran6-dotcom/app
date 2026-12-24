@@ -187,3 +187,12 @@ L('Nu2',4,5,
    ("Errori di 2, 2 e 5. Quanto fa l'RMSE?",r"\sqrt{\dfrac{2^2+2^2+5^2}{3}}","3,3","L'errore medio è 3."))],
  adesso="Il passato l'hanno visto tutti. Il voto si dà sui mesi nuovi.",scena=[['corona','perfetto, ieri'],['calendario','e domani?',1]],serve="Nu2.1.2",
  vero="Scrivi oggi una previsione con un numero e una data, e mettila in calendario. Quel giorno misura di quanto hai sbagliato.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu2',4,"Dall'osservatorio il mare di ieri si vede benissimo. Quello di domani no. Qualche onda però torna sempre, e qualcuna arriva in gruppo.",
+ ["capire se una serie torna indietro o va a spasso", "confrontare un mese con quello giusto", "dare un voto a una previsione"])
+consegna('Nu2-4-1',"Fai tre previsioni, una alla volta","Gli ordini di solito sono 100, e questo mese sono 150. Ogni mese resta l'80% di quello che è fuori posto.")
+consegna('Nu2-4-2',"Per ogni titolo tocca il confronto giusto","Quattro titoli scritti in fretta. Ognuno paragona due cose che non si possono paragonare.")
+consegna('Nu2-4-3',"Per ogni caso tocca: la spinta passa o resta?","Dai una spinta a una serie di numeri. Qualcuna dopo un po' torna come prima, qualcuna resta dove l'hai spinta.")
+consegna('Nu2-4-4',"Aumenta la sorpresa di ieri finché oggi si balla più del 2,5%","Il modello guarda solo quanto è stata grossa la sorpresa, non da che parte è andata.","oggi oltre il 2,5%")
+consegna('Nu2-4-5',"Tocca il modello che scegli, poi difendilo","Velonda deve ordinare i telai per sei mesi. Tre modelli hanno studiato lo stesso anno, e poi hanno previsto sei mesi mai visti.")

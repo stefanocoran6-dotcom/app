@@ -82,3 +82,9 @@ L('Nu1',5,2,
  adesso="Se due cose salgono insieme, cerco la terza.",scena=[['gelato','gelati'],['occhiali','occhiali?',1]],serve="Nu1.5.1",
  vero="Trova un titolo di giornale con «chi fa X ha più Y». Prova a scrivere la terza cosa che potrebbe spiegare tutto.")
 ck(.72-.9*.8,0)
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',5,"La giostra ha due posti legati da un filo che non si vede. A volte salgono insieme. A volte uno sale e l'altro no.",
+ ["calcolare quanto rischio sparisce mescolando", "capire se un legame è una causa", "trovare la terza cosa nascosta"])
+consegna('Nu1-5-1',"Abbassa il legame finché l'insieme oscilla del 10%","Due azioni, metà e metà. Legame 1: si muovono sempre uguali. Zero: non si guardano. Meno 1: sempre opposte.","insieme oscillano del 10%")
+consegna('Nu1-5-2',"Tocca i 3 titoli in cui la causa potrebbe essere un'altra","Cinque titoli di giornale. I dati sono giusti, la spiegazione forse no.")

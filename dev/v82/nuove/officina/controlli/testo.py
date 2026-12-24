@@ -1,7 +1,7 @@
 """Un capitolo intero come testo, per le tre riletture: quello che legge chi studia, nell'ordine in cui lo legge. uso: testo.py Nu1 2 [file]
 Con la palestra e il caso lungo, se ci sono: ogni esercizio con i numeri della prima volta e poi con altri due."""
 import json,os,re,subprocess,sys
-QUI=os.path.dirname(os.path.realpath(__file__)); SITO=os.path.normpath(os.path.join(QUI,'..','..','sito')); K,C=sys.argv[1],int(sys.argv[2]); out=[]
+QUI=os.path.dirname(os.path.realpath(__file__)); SITO=os.environ.get('CENTCRAFT_SITO') or os.path.normpath(os.path.join(QUI,'..','..','sito')); K,C=sys.argv[1],int(sys.argv[2]); out=[]
 from orfani import piano
 def piatto(t):
     "le righe di conto come le vede chi legge: che cos'è: il conto = il risultato"

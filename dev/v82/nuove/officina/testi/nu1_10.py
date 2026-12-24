@@ -123,3 +123,12 @@ L('Nu1',10,3,
    ("Nora mette 1.000 € a gennaio e 1.000 a luglio. Il fondo fa +10%, poi −10%. Quanto ha a dicembre?",r"(1.000\times1{,}10+1.000)\times0{,}90","1.890 €","Il fondo −1%, lei sotto di 110 €."))],
  adesso="Due numeri diversi, due domande diverse.",scena=[['grafico','il fondo +5%'],['pila','Nora −1.180 €',1]],serve="Nu1.3.2",
  vero="Prova a spiegare a qualcuno, con parole tue, come un fondo può guadagnare mentre un suo cliente perde. Se ci riesci in due frasi, il corso è tuo.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',10,"La funivia va dritta, la montagna no. Finché resta vicina al fianco si vede tutto. Poi il cavo continua, e sotto non c'è più niente.",
+ ["disegnare la retta che passa tra i punti", "fermarti dove finiscono i dati", "spiegare a Nora perché il fondo guadagna e lei no"])
+consegna('Nu1-10-1',"Trascina i pallini: quante vaschette vende, fino a 40 gradi?","Un gelataio ha segnato le vendite fino a 25 gradi: 15 vaschette in più ogni cinque gradi. Come continua, secondo te?")
+consegna('Nu1-10-2',"Tocca i 3 grafici in cui la retta inganna","Quattro grafici. La retta è la stessa, e «spiega» sempre il 67%.")
+consegna('Nu1-10-3',"Ricostruisci l'anno di Nora, in quattro pezzi","Usi quello che hai imparato in tutto il corso.")
+consegna(('Nu1-10-3', 0),"Calcola quanto ha fatto il fondo")
+consegna(('Nu1-10-3', 1),"Abbassa il tasso finché i due numeri sono uguali",None,"i due numeri uguali")

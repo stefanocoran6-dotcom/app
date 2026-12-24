@@ -150,3 +150,11 @@ L('Ba2',5,4,
  fonti=[("Fiscozen, adesione automatica e contributo del datore dal 2026","https://www.fiscozen.it/news/previdenza-complementare-cosa-cambia-dal-2026-tra-adesione-automatica-portabilita-del-contributo-datoriale-e-nuovo-limite-di-deducibilita/"),("Centro Fiscale, TFR in azienda o nel fondo","https://centrofiscale.com/tfr-azienda-fondo-pensione-dove-conviene/")],
  vero="Chiedi all'ufficio del personale una cosa sola: «Se verso al fondo del contratto, quanto aggiungete voi?»")
 ck(1.0249/(1.217)**.1-1,.0050,.0002); ck(62160+30946,93106,60); ck(62160+13500+52229,127889,60)
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Ba2',5,"Nella serra crescono piante che daranno frutti tra quarant'anni. Qualcuna la annaffi tu, qualcuna l'azienda, qualcuna chi non è ancora nato.",
+ ["sapere chi pagherà la tua pensione", "calcolare quanto cambia uscire prima o dopo", "decidere dove mettere il TFR"])
+consegna('Ba2-5-1',"Aggiungi lavoratori finché la pensione è due terzi dello stipendio","Ogni lavoratore versa il 33% dello stipendio, e quei soldi pagano subito i pensionati.","pensione a due terzi dello stipendio")
+consegna('Ba2-5-2',"Indovina tre numeri sulla pensione, uno alla volta","Hai messo insieme 300.000 € di contributi, e il tuo stipendio è di 30.000 € lordi. Valgono le regole dal 2027.")
+consegna('Ba2-5-3',"Calcola quante tasse paghi, nei tre momenti","Nel fondo pensione le tasse passano tre volte: quando versi, mentre rende, quando riprendi i soldi.")
+consegna('Ba2-5-4',"Tocca la persona a cui conviene lasciare il TFR in azienda","Tre persone devono scegliere dove mettere il TFR dei prossimi anni.")

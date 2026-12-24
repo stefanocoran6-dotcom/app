@@ -77,3 +77,9 @@ L('Nu1',6,2,
    ("Una scatola contiene 200 € una volta su quattro. Costa 40 €. Quanto vale in media?",r"\tfrac14\times200","50 €","In media 10 € più del prezzo. Se ne puoi aprire tante, conviene."))],
  adesso="In media conviene. Ma la media va potuta aspettare.",scena=[['zero','4 volte su 5'],['cento','60 €, una su 5',1]],serve="Nu1.4.3",
  vero="Pensa all'ultima garanzia in più che ti hanno proposto in negozio. Quanto costava, e quante volte si rompe davvero quell'oggetto?")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',6,"Sotto il tendone un mago vende scatole chiuse, e una campanella suona ogni volta che fiuta un guaio. Suona spesso.",
+ ["dire quante volte ha ragione un allarme", "dare un prezzo a una scommessa", "capire quando la media non basta"])
+consegna('Nu1-6-1',"Fai i conti: con l'esame positivo, quanto devi preoccuparti?","Una malattia rara colpisce una persona su 1.000. L'esame trova tutti i malati, ma dà positivo per sbaglio al 5% dei sani. Il tuo è positivo.")
+consegna('Nu1-6-2',"Scegli che cosa dire al mago, e porta la scatola a 6 €","Hai 20 € in tasca. Il mago sa che in media la scatola ne vale 12.")

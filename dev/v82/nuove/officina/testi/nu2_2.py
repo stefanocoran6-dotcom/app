@@ -126,3 +126,10 @@ L('Nu2',2,3,
    ("Togli 3 informazioni e l'errore passa da 80 a 98. I dati liberi sono 40. Quanto fa F?",r"\dfrac{(98-80)/3}{80/40}","3","6 diviso 2."))],
  adesso="Prima di buttare via tutto, provo a togliere tutto insieme.",scena=[['megafono','la radio'],['giornale','i giornali',1]],serve="Nu2.2.1",
  vero="Hai due abbonamenti che fanno quasi la stessa cosa? Chiediti che cosa succede senza il primo, senza il secondo, e senza tutti e due.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu2',2,"Sotto il tendone gli specchi sono tutti un po' storti. Un numero preciso, qui, può essere sbagliato con eleganza. Il mago sorride: lui lo sa.",
+ ["riconoscere due informazioni che dicono la stessa cosa", "leggere il disegno degli errori", "provare un gruppo di cause tutto insieme"])
+consegna('Nu2-2-1',"Tocca le 4 righe che tradiscono due colonne gemelle","Un'agenzia ti manda il modello dei prezzi di casa. È fatto con metri quadri e stanze.")
+consegna('Nu2-2-2',"Per ogni disegno tocca che cosa non va","Ogni puntino è quanto ha sbagliato il modello in un mese. La riga in mezzo è zero errori.")
+consegna('Nu2-2-3',"Tocca che cosa togliere, poi difendi la scelta","Il capo vuole un modello più semplice, e ti chiede quale informazione si può buttare.")

@@ -73,3 +73,9 @@ L('Nu1',8,2,
    ("Media 50, errore standard 2. Qual è l'intervallo al 95%?",r"50\pm1{,}96\times2","da 46,08 a 53,92","Per averlo largo la metà servono quattro volte i dati."))],
  adesso="Il 95% parla del metodo, non del mio colpo.",scena=[['bersaglio','20 lanci'],['lente','quanti a vuoto?',1]],serve="Nu1.8.1",
  vero="Al prossimo sondaggio cerca in fondo la scritta «margine di errore». Se due partiti sono più vicini di così, chi è avanti non si sa.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',8,"Per sapere se il brodo è salato non serve berlo tutto. Basta un cucchiaio, se prima hai mescolato bene.",
+ ["scegliere quanti dati servono", "leggere un intervallo al 95%", "accorgerti quando un campione è storto"])
+consegna('Nu1-8-1',"Leggi abbastanza scontrini da sbagliare di 1 €, senza spendere più di 55 €","Vuoi sapere quanto spende in media un cliente. Ogni scontrino ti costa 50 centesimi di tempo. I primi 25 li hai già letti.")
+consegna('Nu1-8-2',"Fai almeno 200 prove, e conta quante mancano la linea","La linea è la media vera. A ogni prova leggi altri cento scontrini, e l'intervallo cerca di prenderla.","200 prove")

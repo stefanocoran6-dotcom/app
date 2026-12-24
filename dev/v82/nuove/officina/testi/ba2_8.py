@@ -188,3 +188,14 @@ L('Ba2',8,5,
  adesso="Il primo anno è quello che costa di più saltare.",scena=[['pianta','oggi'],['albero','tra 30 anni',1]],serve="Ba2.3.3",
  vero="Scegli una cifra piccola e fai partire un versamento automatico per il mese prossimo. Potrai sempre cambiarla, ma avrai cominciato.")
 ck(FV(1),2454.53,.5); ck(FV(1)*1.05**29,10103,.6); ck(2455*1.05**20,6514,1); ck(163075/1.02**30,90029,1); ck(FV(22),94500,600); ck(1.02**30-1,.8114,.0001)
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Ba2',8,"Piove, e all'edicola i titoli sono tutti in prima pagina. Ognuno dice un numero vero. A ognuno manca un pezzo.",
+ ["trovare il numero che il titolo non dice", "distinguere deficit e debito", "leggere un calo di Borsa in percentuale"])
+consegna('Ba2-8-1',"Tocca le 4 righe che dicono se c'è davvero più lavoro","Il titolo è: «Disoccupazione in calo, il lavoro riparte». Ecco i dati completi del mese.")
+consegna('Ba2-8-2',"Aumenta l'avanzo finché il debito smette di salire","Il debito è il 137% di quello che il paese produce in un anno. Costa il 3%, e il paese cresce del 2,5%. L'avanzo è quello che lo Stato mette da parte prima di pagare gli interessi.","debito fermo a 137")
+consegna('Ba2-8-3',"Indovina tre numeri, dallo Stato fino all'azienda sotto casa","Quando lo spread sale lo Stato paga di più per farsi prestare soldi. Segui il rincaro.")
+consegna('Ba2-8-4',"Correggi quattro titoli di giornale","Sono veri per metà. Di ognuno tocca la versione onesta.")
+consegna('Ba2-8-5',"Costruisci il piano di Nora, un pezzo alla volta","Nora ha 32 anni, 3.000 € sul conto e 200 € al mese che le avanzano. Vuole una casa tra otto anni e una pensione tra trentacinque.")
+consegna(('Ba2-8-5', 0),"Tocca le mosse di Nora nell'ordine giusto")
+consegna(('Ba2-8-5', 1),"Alza il versamento finché Nora arriva a 163.000 €",None,"163.000 € alla fine")

@@ -5,7 +5,15 @@ Formule tra \\( e \\), parole nuove tra ** e **. L'apostrofo dritto diventa curv
 Una risposta giusta è ("testo",1), una sbagliata è ("testo","perché qualcuno la sceglie e che cosa gli sfugge").
 """
 import math,re
-LEZ=[]; DATI={}
+LEZ=[]; DATI={}; RACCONTI={}; CONSEGNE={}; SECCHI={}
+def consegna(l,meta,x=None,ob=None,obc=None):
+    """la frase grande dell'esercizio (che cosa fare con le mani, e quando hai finito), quello che serve sapere, l'obiettivo da tenere d'occhio.
+    l = 'Ba2-8-5', oppure ('Ba2-8-5',0) per il primo pezzo di un esercizio a pezzi. Vale più di quello che c'è in fai()"""
+    assert l not in CONSEGNE,l; CONSEGNE[l]=(meta,x,ob,obc)
+def secchi_di(l,nomi,frasi): SECCHI[l]=(nomi,frasi)
+def racconto(corso,cap,testo,sai):
+    "l'ingresso del capitolo: due o tre frasi, e le tre cose che si sanno fare all'uscita"
+    assert len(sai)==3,(corso,cap,'servono tre cose'); RACCONTI[corso,cap]=(testo,list(sai))
 def E(x,d=None):
     x=round(x+0.0,10); d=(0 if abs(x-round(x))<.005 else 2) if d is None else d
     return N_(x,d)+' €'

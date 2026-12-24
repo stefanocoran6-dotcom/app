@@ -75,3 +75,9 @@ L('Nu1',1,2,
    ("Il 6% l'anno, calcolato ogni mese. Quanto fa davvero?",r"\left(1+\dfrac{0{,}06}{12}\right)^{12}-1","6,17%","Al 6% la differenza è piccola, al 18% è un punto e mezzo.\n#ogni mese|6% ÷ 12|0,5%\n#dopo dodici mesi|1,005^12 − 1|6,17%\n#con il 18%, ogni mese|18% ÷ 12|1,5%\n#dopo dodici mesi|1,015^12 − 1|19,56%"))],
  adesso="Di un tasso chiedo sempre ogni quanto si calcola.",scena=[['forbici','6% + 6%'],['grafico','12,36%',1]],serve="Nu1.1.1",
  vero="Prendi il foglio di una carta o di un prestito e cerca due sigle, TAN e TAEG. Il primo è il tasso nominale. Il secondo è quello che paghi davvero, spese comprese.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',1,"Dalla stazione i treni partono solo in due direzioni: ieri e domani. Ogni euro ha un biglietto con la data. Marco vuole pagarti, ma tra un anno.",
+ ["dire quanto vale oggi una somma che arriva dopo", "trovare il tasso che rende pari due offerte", "confrontare due tassi, contati più o meno spesso"])
+consegna('Nu1-1-1',"Muovi il tasso finché le due offerte valgono uguale","Marco ti dà 100 € subito, oppure 110 tra un anno. Che cosa conviene dipende da quanto rendono i tuoi soldi.","i due numeri uguali")
+consegna('Nu1-1-2',"Fai i conti, uno alla volta: quale prestito costa meno?","Due banche ti prestano 1.000 € per un anno. A chiede il 10%, contato una volta sola. B chiede il 9,8%, contato ogni mese. Tutti e due i prestiti si pagano alla fine.")

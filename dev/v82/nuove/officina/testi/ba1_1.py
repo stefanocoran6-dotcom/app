@@ -104,3 +104,10 @@ piu('De2',2,3,[['dadi','su o giù'],['bici','100 €',1]],
     [("Lo stesso",1),("Più alto la prima","La copia usa i due prezzi possibili e il tasso. Quanto è probabile salire non entra nel conto."),("Più alto la seconda","L'incertezza sulle probabilità non entra nel conto. Contano i due prezzi possibili.")],
     "La copia costa uguale per tutte e due. Chi è sicura che salga compra più bici, non paga di più il diritto.","Quali numeri hai usato per costruire la copia?"),
   "Prendi un foglio e disegna tre bivi per un prezzo che conosci. In quanti punti puoi finire?",None,"Vale")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+consegna('Ba1-1-1',"Trascina gli anni finché restano meno di 50 caffè","Hai sempre 100 €. Ogni anno il caffè costa il 3% in più.","meno di 50 caffè")
+consegna('Ba1-1-2',"Tocca le 2 offerte che ti fregano","È arrivato il volantino del supermercato. Due offerte danno meno di quello che promettono.")
+consegna('Ba1-1-3',"Trascina gli anni finché il giallo supera l'azzurro","Metti 1.000 € e li lasci lì. Verde: i tuoi soldi. Azzurro: i loro interessi. Giallo: gli interessi sugli interessi.","giallo più grande dell'azzurro")
+consegna('Ba1-1-4',"Per ogni conto tocca: con quei soldi compri di più o di meno?","Se il conto rende più di quanto salgono i prezzi, compri di più. Se rende meno, compri di meno.")
+secchi_di('Ba1-1-4',["Compri di più", "Compri di meno"],{"4% e 1%": "Conto +4%, prezzi +1%", "2% e 5%": "Conto +2%, prezzi +5%", "0% e 2%": "Conto 0%, prezzi +2%", "6% e 3%": "Conto +6%, prezzi +3%", "7% e 9%": "Conto +7%, prezzi +9%", "1% e 0%": "Conto +1%, prezzi fermi"})

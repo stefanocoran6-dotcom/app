@@ -157,3 +157,9 @@ L('Ba1',3,4,
    ("1.900 € per 13 mensilità, più un premio di 1.200 € che arriva tre anni su quattro. Quanto vale in media un anno?",r"1.900\times13+0{,}75\times1.200","25.600 €","24.700 sicuri, più 900 in media."))],
  adesso="Prima porto tutto a un anno, poi confronto.",scena=[['offerte','13 o 14?'],['cedolino','quale firmi?',1]],serve="Ba1.3.2",
  vero="Prendi uno stipendio che conosci e portalo a un anno: mensilità, premi, buoni pasto. Poi togli quanto costa andare al lavoro.")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+consegna('Ba1-3-1',"Tocca le 3 righe che torneranno a Marco","È la sua busta paga di un mese. Tre righe non arrivano sul conto adesso, eppure sono sue: le vedrà più avanti.")
+consegna('Ba1-3-2',"Alza il reddito finché, in media, Marco paga il 25%","Il reddito riempie un bicchiere alla volta, e ogni bicchiere ha la sua percentuale. La media è quanto paga in tutto, diviso quanto guadagna.","in media 25%")
+consegna('Ba1-3-3',"Indovina tre numeri, uno alla volta","Il TFR sono i soldi che l'azienda mette da parte per te. Ogni anno cresce, e dipende dai prezzi.")
+consegna('Ba1-3-4',"Scegli che cosa dire, e porta l'offerta sopra i 24.000 €","L'offerta A ti piace di più, ma vale 22.750 € netti l'anno. Stai parlando con l'ufficio del personale.")

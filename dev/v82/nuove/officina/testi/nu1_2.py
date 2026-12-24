@@ -364,3 +364,15 @@ L('Nu1',2,9,
  vero="Nel piano di un prestito guarda la colonna della quota capitale. Se è sempre uguale il piano è italiano, se cresce è francese.",
  fonti=[GUIDA,SEZIONI])
 ck(6000*13/24,3250)
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu1',2,"Il treno ha trenta vagoni tutti uguali, uno per anno. Rally guarda il primo e l'ultimo, e giura che pesano lo stesso.",
+ ["dire quanto vale oggi una fila di pagamenti", "calcolare una rata, e quanto devi ancora", "trovare il tasso nascosto in un'offerta a rate"])
+consegna('Nu1-2-1',"Trascina i pallini: quanto vale, alla fine, ogni versamento?","Versi 1.000 € ogni dicembre, per trent'anni. L'ultimo vale 1.000 €, perché non ha avuto tempo di crescere. Gli altri mettili dove pensi tu.")
+consegna('Nu1-2-2',"Indovina quanto valgono tre rendite senza fine","Il trucco è una divisione: quanto paga ogni anno, diviso il tasso.")
+consegna('Nu1-2-3',"Trova il primo anno in cui il verde vale più di tutto il grigio","Un garage rende 1.200 € l'anno, al 4%. Il verde sono gli anni che ti pagano. Il grigio sono tutti quelli dopo, e non finiscono mai.","il verde vale più del grigio, con meno anni possibile")
+consegna('Nu1-2-4',"Compila il piano, una casella alla volta, finché il debito arriva a zero","Ti prestano 3.310 € al 10% l'anno. Li restituisci in tre rate da 1.331 €, una all'anno.")
+consegna('Nu1-2-6',"Per ogni cifra tocca quanto durano i soldi","Parti sempre da 100.000 € al 3% l'anno. Il primo mese rendono 250 €.")
+consegna('Nu1-2-7',"Alza il tasso finché i 25 pagamenti valgono quanto il debito","Con il tasso a zero valgono 29,8 milioni: è la somma. Più alzi il tasso, meno valgono visti dal 2000.","i 25 pagamenti valgono 5,9 milioni")
+consegna('Nu1-2-8',"Decidi che cosa fare di cinque aumenti: tienine almeno tre per te, e arriva a 135.000 €","Oggi versi 100 € al mese, che rendono il 4% l'anno. Ogni sei anni lo stipendio sale di 60 € al mese.")
+consegna('Nu1-2-9',"Per ogni frase tocca di quale piano parla","Francese: la rata è fissa. Italiano: è fissa la parte di debito che restituisci ogni mese.")

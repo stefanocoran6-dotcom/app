@@ -14,8 +14,8 @@ LEZ=scrivi.LEZ
 import spiega; spiega.carica(); SPIEGATE={f"{l['corso']}-{l['cap']}-{l['i']}" for l in LEZ if spiega.applica(l,scrivi.T)}
 # ogni riga di conto si rifà da capo
 guai+=scrivi.controlla_righe()
-# le consegne degli esercizi stanno tutte in un posto solo (consegne.py)
-from consegne import C,RIGHE
+# le consegne degli esercizi e il racconto d'ingresso stanno nel file del capitolo: consegna(), secchi_di(), racconto()
+C,RIGHE=scrivi.CONSEGNE,scrivi.SECCHI
 for l in LEZ:
     s=f"{l['corso']}-{l['cap']}-{l['i']}"; m=next((p for p in l['passi'] if p['k']=='mani'),None)
     if not m: continue  # la stanza diversa non ha un esercizio come le altre
@@ -23,8 +23,8 @@ for l in LEZ:
         if v:
             z['meta']=scrivi.T(v[0])
             if v[1]: z['x']=scrivi.T(v[1])
-            if len(v)>2: z['ob']=scrivi.T(v[2])
-            if len(v)>3: z['obc']=v[3]
+            if v[2]: z['ob']=scrivi.T(v[2])
+            if v[3]: z['obc']=v[3]
     if s in RIGHE: m['secchi']=RIGHE[s][0]; m['scene']=[[scrivi.T(RIGHE[s][1][r[0]]),*r[1:]] for r in m['scene']]
 # le risposte cambiano posto, sempre allo stesso modo
 def sparge(l,q,n):
@@ -49,10 +49,14 @@ def strada(l):
         T+=[t for d,t in testi({k:v for k,v in p.items() if k not in('facile','indizio','fig','limiti','dice','andato','occhio')}) if len(t)>1]
         if p['k']=='domanda': T=[t for t in T if t not in[o[2] for o in p['opz'] if not o[1]]]
     return sum(len(re.findall(r'[A-Za-zÀ-ÿ]{2,}|\d[\d.,]*',re.sub(r'\\[a-zA-Z]+',' ',t))) for t in T)
-# i capitoli portati a livello d'esame: qui valgono le regole nuove (nomi d'esame, titoletti che dicono il contenuto, Gulpease)
-FINITI={('Nu1',2)}; GULP=[]; import gulpease
-# i capitoli spiegati fino all'ultimo passaggio: nessun numero dal nulla, titoletti che dicono il contenuto, soluzione completa dopo ogni domanda
-SPIEGATI={('Nu1',1),('Nu1',2)}; sys.path.insert(0,Q+'/controlli'); import orfani
+# ogni capitolo è spiegato fino all'ultimo passaggio: nessun numero dal nulla, titoletti che dicono il contenuto, soluzione completa dopo ogni domanda, nomi d'esame.
+# vecchi.txt elenca quelli scritti prima di questa regola: quando uno viene rifatto si toglie da lì. Nel banco di un capitolo solo la regola vale sempre
+SOLO=os.environ.get('CENTCRAFT_SOLO'); GULP=[]; import gulpease
+VECCHI=set() if SOLO else {(r.split()[0],int(r.split()[1])) for r in open(f'{Q}/vecchi.txt',encoding='utf-8') if r.strip() and r[0]!='#'}
+SENZA_ESAME={('Nu1',1)}  # spiegato bene, ma senza i nomi d'esame
+class Tutti(set):
+    def __contains__(self,k): return k not in VECCHI
+SPIEGATI=Tutti(); FINITI=type('F',(Tutti,),{'__contains__':lambda s,k:k not in VECCHI and k not in SENZA_ESAME})(); sys.path.insert(0,Q+'/controlli'); import orfani
 visti=set(); conta=collections.Counter()
 for l in LEZ:
     k=(l['corso'],l['cap'],l['i'])
@@ -130,12 +134,12 @@ for c,x in corsi.items():
 for l in prog:
     l.pop('w',None)
     if (l['k'],l['c'],l['i']) in visti: l['w']=1
-from capitoli import STORIE
+STORIE=scrivi.RACCONTI
 CO=json.load(open(f'{SITO}/corsi.json',encoding='utf-8'))
 for c in CO:
     for x in c['cap']:
         if (c['k'],x['n']) in STORIE: a,b=STORIE[c['k'],x['n']]; x['storia']=scrivi.T(a); x['sai']=[scrivi.T(z) for z in b]
-        if any(k[0]==c['k'] and k[1]==x['n'] for k in visti) and not x.get('storia'): print('manca il racconto di',c['k'],x['n'])
+        if any(k[0]==c['k'] and k[1]==x['n'] for k in visti) and not x.get('storia'): guai.append(f"manca il racconto di {c['k']} {x['n']}"); print('GUAIO manca il racconto di',c['k'],x['n'])
 open(f'{SITO}/corsi.json','w',encoding='utf-8').write('[\n'+',\n'.join(json.dumps(c,ensure_ascii=False,separators=(',',':')) for c in CO)+'\n]\n')
 if not guai: open(f'{SITO}/lezioni.json','w',encoding='utf-8').write('[\n'+',\n'.join(json.dumps(l,ensure_ascii=False,separators=(',',':')) for l in prog)+'\n]\n')
 # la palestra e il caso lungo dei capitoli finiti

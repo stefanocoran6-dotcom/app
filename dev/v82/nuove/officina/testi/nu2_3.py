@@ -108,3 +108,10 @@ L('Nu2',3,3,
    ("Quattro punti con x uguale a 1, 2, 3 e 10. Quanta leva ha l'ultimo?",r"\dfrac14+\dfrac{(10-4)^2}{9+4+1+36}","0,97","Quasi tutta: la retta passa dove vuole lui."))],
  adesso="Un punto solo può girare tutta la retta. Provo sempre anche senza di lui.",scena=[['bici','1, 2, 3…'],['zero','…e poi zero',1]],serve="Nu1.10.1",
  vero="Prendi una media che ti riguarda: voti, spese, tempi di viaggio. Rifalla senza il caso più strano. Quanto cambia?")
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Nu2',3,"Davanti alla sbarra passano tutti, e a ognuno si risponde sì o no. Ma dietro ogni sì c'è una probabilità, e qualcuno ha deciso dove tagliare.",
+ ["passare dalle quote alle probabilità", "mettere una soglia che ha un motivo", "trovare il caso che sposta tutto"])
+consegna('Nu2-3-1',"Passa dalle percentuali alle quote, e ritorno","Le quote sono quanti sì ci sono per ogni no. Tre casi, uno alla volta.")
+consegna('Nu2-3-2',"Scegli che cosa dire al direttore, e porta la soglia sotto il 5%","Vuole bloccare solo chi è «più colpevole che innocente», cioè dal 50% in su.")
+consegna('Nu2-3-3',"Abbassa il quarto mese finché la retta smette di salire","I primi tre mesi restano 1, 2 e 3. Muovi solo il quarto.","la retta è piatta")

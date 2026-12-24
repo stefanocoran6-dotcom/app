@@ -108,3 +108,10 @@ L('Ba2',6,3,
  adesso="Un'ottima azienda pagata troppo è un pessimo affare.",scena=[['corona','l\'azienda perfetta'],['targhetta','50 volte gli utili',1]],serve="Ba2.1.1",
  vero="Cerca il P/E di un'azienda che ti piace. Poi chiediti quanto deve crescere, e per quanti anni, perché quel prezzo abbia senso.")
 ck(100*1.08**5*12/20,88.16,.01)
+
+# ---- l'ingresso del capitolo e le consegne degli esercizi
+racconto('Ba2',6,"In officina un'azienda si apre come un motore. Dentro ci sono tre pezzi: quello che possiede, quello che incassa e quello che costa comprarla.",
+ ["dire quanto resta ai soci, tolti i debiti", "distinguere un utile dai soldi in cassa", "capire quando un prezzo è troppo alto"])
+consegna('Ba2-6-1',"Togli valore finché ai soci non resta niente","L'azienda possiede cose per 10 milioni e ne deve 8. Prima si paga il debito, poi vengono i soci.","ai soci resta zero")
+consegna('Ba2-6-2',"Decidi mese per mese, e non restare senza soldi in cassa","Il bar «Da Rally» parte con 5.000 € in cassa e tanti clienti. Quattro mesi, quattro decisioni.")
+consegna('Ba2-6-3',"Tocca l'azienda che rende di più a chi compra oggi","Tre aziende. Tra dieci anni il mercato le pagherà tutte 15 volte gli utili.")
