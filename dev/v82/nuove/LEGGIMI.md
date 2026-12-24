@@ -1,6 +1,15 @@
-# Il palazzo e le lezioni nuove (prova su «Basi della finanza»)
+# L'isola, il palazzo e le lezioni nuove (prova su «Basi della finanza»)
 
-Per i corsi di base la scheda Impara è una casa vista in sezione. Un capitolo è un palazzo, una lezione è una stanza da accendere, sopra c'è il tetto (la prova del capitolo) e sotto la strada ci sono le fondamenta (il livello universitario). Un corso è una via, le vie insieme sono la città. In basso c'è un tasto solo, e cambia da solo: riaccendi, accendi la prossima, metti il tetto, vai al prossimo palazzo.
+La scheda Impara ha due forme, e le lezioni sono le stesse:
+
+- **L'isola**, per «I miei soldi» (Ba1) e «Prima di investire» (Ba2): un capitolo è un posto vero e una moneta, una lezione è una luce. Tutto quello che la riguarda sta in `isola/LEGGIMI.md`.
+- **Il palazzo**, per «I conti che servono» (Nu1) e «Modelli e dati» (Nu2), e per tutti i corsi se il telefono non sa disegnare l'isola.
+
+Chi sta dove lo dice `ISOLE100` in `casa.js`.
+
+## Il palazzo
+
+La scheda Impara è una casa vista in sezione. Un capitolo è un palazzo, una lezione è una stanza da accendere, sopra c'è il tetto (la prova del capitolo) e sotto la strada ci sono le fondamenta (il livello universitario). Un corso è una via, le vie insieme sono la città. In basso c'è un tasto solo, e cambia da solo: riaccendi, accendi la prossima, metti il tetto, vai al prossimo palazzo.
 
 Solo in italiano. Oggi: tutta «Basi della finanza» (Ba1, Ba2, Nu1, Nu2), 115 lezioni nuove al posto di 173 vecchie. Un capitolo è portato fino al livello d'esame: Nu1, 2. Gli altri 31 corsi non cambiano.
 
@@ -13,10 +22,11 @@ Solo in italiano. Oggi: tutta «Basi della finanza» (Ba1, Ba2, Nu1, Nu2), 115 l
   - `motore.js`, `motore.css`: la lezione. `conti.js`: il piccolo linguaggio dei conti, uguale nelle lezioni, nella palestra e nei controlli. `patto.js`: la stanza diversa con la bilancia.
   - `stampi.js`: da uno stampo e un numero di partenza nasce un esercizio (solo conti e testi). `palestra.js`: le schermate della palestra e del caso lungo. `palestra/<corso>-<capitolo>.json`: gli stampi, il caso e le letture. **Generati** da `officina/costruisci.py`. `mondi.js`, `citta.js`, `mappa.js`: gli edifici. `oggetti.js`: gli oggetti di scena. `disegni.js`: grafici e figure.
   - `testi/<corso>.json`: le lezioni.
-  - `apri.js`: l'unica porta tra l'app e tutto il resto (`apri`, `interroga`, `allena`, `casa`).
-- `host.js`: le lezioni nuove dentro la sequenza di Impara. `casa.js`: il palazzo come schermata, le prove, i link a una stanza.
+  - `isola.js`, `isola.css`, `isola/`: l'isola. Vedi `isola/LEGGIMI.md`.
+  - `apri.js`: l'unica porta tra l'app e tutto il resto (`apri`, `interroga`, `allena`, `casa`, `isola`).
+- `host.js`: le lezioni nuove dentro la sequenza di Impara. `casa.js`: l'isola e il palazzo come schermata, le prove, i link a una stanza.
 - `programma.json`: titolo, idea di partenza e lezioni di origine. **Generato** da `prepara.py`.
-- `index.mjs`: gli agganci alla build. `test-palazzo.mjs`: i controlli.
+- `index.mjs`: gli agganci alla build. `test-palazzo.mjs`, `test-isola.mjs`: i controlli.
 
 ## Che cosa viene salvato
 
@@ -24,7 +34,8 @@ Le luci non hanno un registro loro: una stanza è accesa quando sono finite tutt
 
 - `nuove100[id]`: `s` com'è andata, `t` ultima volta, `g` giro di ripasso, `r` quante volte, `f` fondamenta fatte, `d` la stima detta, `x` l'appunto.
 - `palestra100['Nu1-2'][id]`: `n` quante volte risolto, `s` 1 se almeno una volta da solo, `p` 1 se la prima versione è già stata vista (poi i numeri cambiano). `caso100['Nu1-2']`: `n` a che domanda sei arrivato, `aiuti`, `fine`.
-- `tetti100['Ba1-1']`: quando è stato messo il tetto. `qui100`: il palazzo a cui stai lavorando.
+- `tetti100['Ba1-1']`: quando è stato superato il test del capitolo (il tetto nel palazzo). `qui100`: il capitolo a cui stai lavorando.
+- `conio100['Ba1-1']`: quando è stata battuta la moneta, sull'isola. `forma100: 'palazzo'`: chi ce l'ha vede il palazzo al posto dell'isola.
 
 Una luce si abbassa dopo 1, 3, 7, 16, 35, 80 giorni. Una domanda giusta la porta al giro dopo, una sbagliata la riporta al primo. Al massimo un giro di cinque domande al giorno, poi il tasto torna alle lezioni.
 

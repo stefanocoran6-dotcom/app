@@ -1,6 +1,10 @@
-// Il palazzo è la schermata Impara dei corsi di base: un capitolo è una casa, una lezione una stanza da accendere.
-// Non tiene un registro suo: le luci sono le lezioni già finite, qui si aggiungono solo tetti, fondamenta e giri di ripasso.
+// La schermata Impara dei corsi di base. Una materia che ha già la sua isola si apre lì: un capitolo è una moneta, una lezione una luce.
+// Le altre stanno nel palazzo: un capitolo è una casa, una lezione una stanza da accendere.
+// Non c'è un registro a parte: le luci sono le lezioni già finite, qui si aggiungono solo test superati, monete battute, livello universitario e giri di ripasso.
 const BASI100=Object.keys(PROGRAMMA100),GIRI100=[1,3,7,16,35,80];
+const ISOLE100={sardi:{t:'La zecca di Sardi',corsi:['Ba1','Ba2']}};
+let piatto100=false; // questo telefono non disegna l'isola: per tutta la visita si resta nel palazzo
+const isola100=k=>!piatto100&&s2get().forma100!=='palazzo'&&Object.keys(ISOLE100).find(n=>ISOLE100[n].corsi.includes(k))||null;
 let motore100;const carica100=()=>motore100??=import('./lezioni/apri.js').catch(e=>{motore100=null;throw e});
 const elenco100=k=>sequenza91(rotta79(k)).filter(e=>e.nuova);
 const sigla100=e=>`${e.x.corso.code}-${e.nuova.c}-${e.nuova.i}`;
@@ -14,11 +18,16 @@ function stato100(){
   if(fatta100(e))luci[id]={fioca:!!q.t&&oggi-giorno100(q.t)>=GIRI100[Math.min(q.g||0,5)]};
   if(q.f)fondo[id]=1;
  }
- return {luci,fondo,palestra:{...s.palestra100},caso:{...s.caso100},tetti:{...s.tetti100},qui:s.qui100,serie:streakDays(),posta:s.stime95?.giorno!==dayKey(),ripassato:s.riaccese100===dayKey(),aMeta:s.ripresa100?'Ba1-1-1':null};
+ return {luci,fondo,palestra:{...s.palestra100},caso:{...s.caso100},tetti:{...s.tetti100},conio:{...s.conio100},qui:s.qui100,serie:streakDays(),posta:s.stime95?.giorno!==dayKey(),ripassato:s.riaccese100===dayKey(),aMeta:s.ripresa100?'Ba1-1-1':null};
 }
 // il corso che stai seguendo ha il palazzo?
 function basi100(){if(invito100())return true;const r=attiva79(),x=piano91(r).prossimo?.x||r.caps.at(-1);return !!PROGRAMMA100[x.corso.code]}
 const qui100=(k,c)=>s2set({qui100:{k,c}});
+// la moneta è tua dopo i tre colpi di maglio: qui si segna quando
+const conia100=ids=>s2set(q=>({conio100:{...q.conio100,...Object.fromEntries(ids.map(id=>[id,q.conio100?.[id]||Date.now()]))}}));
+const dove100=()=>{const k=s2get().qui100?.k;return PROGRAMMA100[k]?k:attiva79().id in PROGRAMMA100?attiva79().id:BASI100[0]};
+// cambia materia: si arriva al primo capitolo ancora da fare
+const passaA100=k=>{const e=elenco100(k).find(a=>!fatta100(a));qui100(k,e?e.nuova.c:+Object.keys(PROGRAMMA100[k].cap)[0])};
 // Il link di una stanza: …#stanza-ba1-1-1-80. Chi lo apre gioca subito quella domanda, e il numero dell'amico lo vede dopo aver detto il suo
 function invito100(){
  const m=LANG==='it'&&/^#stanza-([a-z0-9]+)-(\d+)-(\d+)(?:-(\d+))?$/i.exec(location.hash),k=m&&BASI100.find(a=>a.toLowerCase()===m[1].toLowerCase()),e=k&&trova100(`${k}-${+m[2]}-${+m[3]}`);
@@ -29,26 +38,32 @@ function chiedi100(id,domanda){
  const e=trova100(id),d=s2get().nuove100?.[e.nuova.id]?.d,t=domanda||e.nuova.t,n=d&&!d.includes(',')&&/^\d+/.exec(d.replace(/\./g,''))?.[0];
  return {testo:d?`${t} Io ho detto ${d}. E tu?`:`${t} Tu che cosa dici?`,link:`${casa0100()}#stanza-${id.toLowerCase()}${n?'-'+n:''}`};
 }
+// il cielo di notte e una moneta che gira, se l'isola ci mette più di mezzo secondo ad arrivare
+const ATTESA100='<style>@keyframes gira100{to{transform:rotateY(360deg)}}@keyframes vedi100{to{opacity:1}}</style><div style="position:absolute;left:50%;top:44%;width:54px;height:54px;margin:-27px;opacity:0;animation:vedi100 .3s .6s forwards"><div style="width:54px;height:54px;border-radius:50%;background:#ffda48;border:4px solid #191b21;box-shadow:inset 0 0 0 5px #efae1c;animation:gira100 1.1s linear infinite"></div></div>';
 function Casa100({nav}){
- const ref=useRef(null),casa=useRef(null),[vecchia,arrenditi]=useState(false),s=useS2();
+ const ref=useRef(null),casa=useRef(null),[vecchia,arrenditi]=useState(false),s=useS2(),k=dove100(),forma=isola100(k)||'palazzo';
  useEffect(()=>{
-  let vivo=true,occhio;
   const vai=(id,da,amico)=>{const e=trova100(id);qui100(e.x.corso.code,e.nuova.c);nav.go('nuova100',{rid:e.x.corso.code,id:e.id,casa:true,da,amico})};
-  const invitato=()=>{const i=invito100();if(!i)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}vai(i.id,undefined,i.amico)};
-  invitato();window.addEventListener('hashchange',invitato);
-  const altri=Object.keys(mappa().corsi).filter(k=>!PROGRAMMA100[k]).length;
-  carica100().then(m=>vivo&&ref.current&&m.casa(ref.current,{corsi:BASI100,primo:!Object.keys(s2get().nuove100||{}).length,leggi:stato100,altri:{t:'Altre materie',p:`Azioni, obbligazioni, derivati: ${altri} corsi`},
-   azioni:{entra:id=>vai(id),fondo:id=>vai(id,'fondo'),tetto:(k,c)=>{qui100(k,c);nav.go('prova100',{tipo:'tetto',k,c})},riaccendi:ids=>nav.go('prova100',{tipo:'riaccendi',ids}),allena:(k,c,che)=>{qui100(k,c);nav.go('palestra100',{k,c,che})},
-    posta:()=>nav.go('sfida95'),altri:()=>nav.go('catalogo'),qui:qui100,chiedi:chiedi100,indirizzo:casa0100}})).then(p=>{
-   if(!p||!vivo)return;casa.current=p;
-   // le schermate aperte sopra lasciano la casa dov'è: quando torna visibile si guarda che cosa è cambiato
-   const strato=ref.current.closest('.o-layer');if(strato){occhio=new MutationObserver(()=>strato.style.visibility==='visible'&&p.aggiorna());occhio.observe(strato,{attributes:true,attributeFilter:['style']})}
-  }).catch(er=>{console.error(er);vivo&&arrenditi(true)});
-  return ()=>{vivo=false;occhio?.disconnect();window.removeEventListener('hashchange',invitato)};
+  casa.vai=vai;const invitato=()=>{const i=invito100();if(!i)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}vai(i.id,undefined,i.amico)};
+  invitato();window.addEventListener('hashchange',invitato);return ()=>window.removeEventListener('hashchange',invitato);
  },[]);
+ useEffect(()=>{
+  let vivo=true,occhio;const vai=(...a)=>casa.vai(...a),posto=document.createElement('div');posto.style.cssText='position:absolute;inset:0';if(forma!=='palazzo')posto.innerHTML=ATTESA100;ref.current.replaceChildren(posto);casa.current=null;
+  const altri=Object.keys(mappa().corsi).filter(a=>!PROGRAMMA100[a]).length,cose={primo:!Object.keys(s2get().nuove100||{}).length,leggi:stato100,altri:{t:'Altre materie',p:`Azioni, obbligazioni, derivati: ${altri} corsi`},
+   azioni:{entra:id=>vai(id),fondo:id=>vai(id,'fondo'),tetto:(a,c)=>{qui100(a,c);nav.go('prova100',{tipo:'tetto',k:a,c})},riaccendi:ids=>nav.go('prova100',{tipo:'riaccendi',ids}),allena:(a,c,che)=>{qui100(a,c);nav.go('palestra100',{k:a,c,che})},
+    posta:()=>nav.go('sfida95'),altri:()=>nav.go('catalogo'),qui:qui100,conia:conia100,altrove:passaA100,chiedi:chiedi100,indirizzo:casa0100}};
+  // nel palazzo restano le materie che non hanno ancora un'isola; se l'isola non si può disegnare, ci stanno tutte
+  const palazzo=m=>m.casa(posto,{...cose,corsi:BASI100.filter(a=>!isola100(a)),isole:Object.keys(ISOLE100).filter(n=>isola100(ISOLE100[n].corsi[0])).map(n=>({k:ISOLE100[n].corsi[0],t:ISOLE100[n].t,p:ISOLE100[n].corsi.map(a=>rotta79(a).title).join(', ')}))});
+  carica100().then(m=>!vivo?null:forma==='palazzo'?palazzo(m):m.isola(posto,{...cose,isola:forma,corsi:BASI100}).catch(er=>{console.warn('Isola: '+er.message);if(!vivo)return null;piatto100=true;posto.shadowRoot?.replaceChildren();return palazzo(m)})).then(p=>{
+   if(!p)return;if(!vivo){p.chiudi?.();return}casa.current=p;
+   // le schermate aperte sopra lasciano la casa dov'è: quando torna visibile si guarda che cosa è cambiato
+   const strato=ref.current.closest('.o-layer');if(strato){const guarda=()=>{if(strato.style.visibility==='visible')p.aggiorna();else if(strato.style.visibility==='hidden')p.ferma?.()};occhio=new MutationObserver(guarda);occhio.observe(strato,{attributes:true,attributeFilter:['style']})}
+  }).catch(er=>{console.error(er);vivo&&arrenditi(true)});
+  return ()=>{vivo=false;occhio?.disconnect();casa.current?.chiudi?.();casa.current=null};
+ },[forma]);
  useEffect(()=>{const strato=ref.current?.closest('.o-layer');if(strato?.style.visibility!=='hidden')casa.current?.aggiorna()},[s]);
  if(vecchia)return html`<${Learn82} nav=${nav}/>`;
- return html`<div class="o-scr c82 casa100" style="background:#9fd8ff"><style>.o-app .casa100 .o-tabs::after{display:none}</style><div ref=${ref} style="position:absolute;inset:0"></div><${TabBar} tab="home" go=${nav.tab}/></div>`;
+ return html`<div class="o-scr c82 casa100" style=${`background:${forma==='palazzo'?'#9fd8ff':'linear-gradient(#3b4899,#7f86d6 60%)'}`}><style>.o-app .casa100 .o-tabs::after{display:none}</style><div ref=${ref} style="position:absolute;inset:0"></div><${TabBar} tab="home" go=${nav.tab}/></div>`;
 }
 /* il tetto di un palazzo, o le stanze da riaccendere: solo domande */
 function Prova100({nav,tipo,k,c,ids}){
@@ -67,7 +82,7 @@ function Prova100({nav,tipo,k,c,ids}){
    }
    addXp(tipo==='tetto'?(passa?50:5):esiti.length*3);s2set({ripasso95:dayKey(),...(tipo==='riaccendi'?{riaccese100:dayKey()}:{})});
   };
-  carica100().then(m=>vivo&&ref.current&&m.interroga(ref.current,{tipo,corso:tipo==='tetto'?k:stanze[0].k,capitolo:tipo==='tetto'?c:stanze[0].c,stanze,soglia:4,seme:giorno100(oggi),segna,chiedi:rally100(nav,'prova_'+(k||'')+(c||''),tipo==='tetto'?'Test del capitolo':'Ripasso',tipo==='tetto'?PROGRAMMA100[k].cap[c].q:''),esci:nav.back,dopo:{vai:nav.back}}))
+  carica100().then(m=>vivo&&ref.current&&m.interroga(ref.current,{tipo,isola:isola100(tipo==='tetto'?k:stanze[0].k),corso:tipo==='tetto'?k:stanze[0].k,capitolo:tipo==='tetto'?c:stanze[0].c,stanze,soglia:4,seme:giorno100(oggi),segna,chiedi:rally100(nav,'prova_'+(k||'')+(c||''),tipo==='tetto'?'Test del capitolo':'Ripasso',tipo==='tetto'?PROGRAMMA100[k].cap[c].q:''),esci:nav.back,dopo:{vai:nav.back}}))
    .catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[male>=0?male:0]);

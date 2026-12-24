@@ -59,7 +59,7 @@ function Nuova100({nav,rid,id,casa,da,amico}){
   carica100().then(m=>vivo&&ref.current&&m.apri(ref.current,{corso:e.x.corso.code,area:P.area,capitolo:n.c,numero:n.i,
    livello:media>=1.5?1:media<=-1?-1:0,segna,esci:()=>nav.back(),dopo,
    appunto:{testo:s.nuove100?.[n.id]?.x||'',salva:x=>registra({x})},
-   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
+   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,isola:isola100(e.x.corso.code),diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
   })).catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[id,male>=0?male:0]);

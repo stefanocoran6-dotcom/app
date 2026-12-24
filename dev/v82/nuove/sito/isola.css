@@ -1,0 +1,78 @@
+/* L'isola. Si appoggia agli stili del palazzo (testa, tasto, fogli): qui c'è solo quello che cambia */
+.is{overflow:clip;--c1:var(--k0);--c2:var(--k1);--c3:var(--k2);background:linear-gradient(var(--k0),var(--k1) 16%,var(--k2) 32%,var(--k3) 52%);overscroll-behavior:none}
+.is .cielo{overflow:hidden}
+.notte-s{position:absolute;inset:0 0 40%;background-image:var(--stelle);background-position:var(--gira,0) 0;opacity:var(--stelle-o,0)}
+.astro-s{position:absolute;right:max(20px,calc(50% - 176px));top:0;transform:translateY(calc(var(--astro-y,130px) - 50%));opacity:var(--astro-o,1);color:transparent}
+.astro-s svg{display:block}.astro-s .luna{opacity:0}.luna-si .astro-s .luna{opacity:1}
+.nube{position:absolute;left:0;height:auto;overflow:visible;translate:var(--gira,0) 0}
+.u1{top:142px;margin-left:7%;animation:vento 90s linear infinite alternate}.u2{top:206px;margin-left:58%;animation:vento 120s linear infinite alternate-reverse}.u3{top:176px;margin-left:88%;animation:vento 105s linear infinite alternate}
+.tela,.tocca,.perni{position:absolute;inset:0}.tela{width:100%;height:100%;opacity:0;transition:opacity .45s}.tela.si{opacity:1}
+.tocca{touch-action:none;cursor:grab;outline:0}.tocca:active{cursor:grabbing}.tocca:focus-visible{box-shadow:inset 0 0 0 3px #ffda48}
+.is .fiocchi{pointer-events:none;opacity:.8}
+.perni{pointer-events:none;overflow:hidden;z-index:3}
+.perno{position:absolute;left:0;top:0;pointer-events:auto;padding:0 5px;will-change:transform;transition:opacity .22s}
+.perno span{display:flex;flex-direction:column;align-items:center}.perno svg{display:block}
+.perno::after{content:"";display:block;width:4px;height:9px;margin:-2px auto 0;border-radius:0 0 3px 3px;background:#191b21}
+.perno em{margin-top:-7px;padding:2px 9px 3px;white-space:nowrap;font-style:normal;font-size:12.500px;font-weight:750;line-height:1.25;color:#121b2f;background:#fff;border:2.200px solid var(--nero);border-radius:99px}.perno.ora::after{margin-top:-1px;height:8px}
+.perno.ora span{animation:posto 2.6s ease-in-out infinite}
+@keyframes posto{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+.perno.pronta.ora span{animation:pronta 1.1s ease-in-out infinite}
+@keyframes pronta{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.perno.posata span{animation:posata .8s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes posata{0%{transform:scale(1.5)}60%{transform:scale(.92)}100%{transform:none}}
+.dis.ombra{opacity:.62}
+.rito .perni,.rito>.testa,.rito>.lato,.rito>.piede{opacity:0;pointer-events:none}.perni,.is>.testa,.lato,.is>.piede{transition:opacity .25s}
+/* testa */
+.is .testa{background:none;pointer-events:none}.is>.testa::before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--k0) 86%,transparent) 30%,transparent);pointer-events:none}@media(min-width:600px){.is>.testa::before{left:-50vw;right:-50vw}}.is .testa button{pointer-events:auto}
+.is h1{text-wrap:balance;font-size:min(var(--h,24px),6.3vw)}.is .tit small{opacity:.92}
+.borsa{position:relative;background:#fff}.borsa b{position:absolute;right:-7px;top:-7px;min-width:22px;height:22px;padding:0 4px;display:grid;place-items:center;border-radius:11px;background:#ffda48;border:2.200px solid var(--nero);font-size:12.500px;line-height:1;font-weight:800;color:#121b2f}
+.giro{justify-content:flex-start;gap:3px;max-width:440px}.giro button{max-width:42px;min-height:38px;color:var(--testa)}.giro .qui{background:#ffffff33}.giro .volta{flex:0 0 38px;margin-left:auto}
+.lato{position:absolute;right:14px;bottom:calc(var(--sotto) + 88px);z-index:5;display:flex;flex-direction:column;gap:9px}.lato .tondo{position:relative}.lato b{position:absolute;right:-5px;top:-5px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#ffda48;border:2.200px solid var(--nero);font-size:12px;line-height:1}
+/* tasto */
+.is .vai b{display:block;text-wrap:balance}.vai b.medio{font-size:17px}.vai b.fitto{font-size:15.500px;line-height:1.2;letter-spacing:0}.is .vai{padding-block:8px}.vai.oro{background:#ffda48;color:#121b2f;box-shadow:0 0 0 3px var(--nero)}.vai.oro small{color:#4a3c05}.vai.oro i{background:#121b2f}.vai.oro i svg{stroke:#fff}
+/* quello che dice Rally */
+.voce{position:absolute;left:0;top:0;z-index:4;width:max-content;max-width:min(268px,calc(100vw - 84px));padding:9px 13px 10px;background:#fff;border:2.6px solid var(--nero);border-radius:16px;font-size:14.500px;font-weight:700;line-height:1.26;text-wrap:pretty;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .18s}
+.voce.su{visibility:visible;opacity:1}.voce em{display:block;margin-top:3px;font-style:normal;font-size:13.500px;font-weight:800;color:#2f6fd0}.voce b{display:block;font-weight:800;margin-bottom:2px}
+.voce::after{content:"";position:absolute;top:-9px;left:calc(var(--px,50%) - 8px);width:14px;height:14px;background:#fff;border:2.6px solid var(--nero);border-right:0;border-bottom:0;transform:rotate(45deg);border-radius:4px 0 0}
+.voce.alta::after{top:auto;bottom:-9px;transform:rotate(225deg)}
+/* i fogli dell'isola */
+.velo-f.leggero{background:none;animation:none}.leggero .foglio{max-height:min(66%,560px);display:flex;flex-direction:column;overflow:hidden}.leggero .f-testo{overflow:auto;overscroll-behavior:contain;padding-bottom:12px;flex:1 1 auto}
+.foglio-su .perno:not(.ora),.foglio-su>.lato,.foglio-su>.piede,.foglio-su .giro{opacity:0;pointer-events:none}
+.p-testa{display:flex;align-items:center;gap:14px;padding:14px 60px 12px 16px;border-bottom:3px solid var(--nero);background:#fff8e1}.p-testa svg{flex:none}.p-testa small{font-size:13.500px;font-weight:700;color:#4b5670}.p-testa h2{font-size:21px;line-height:1.12;font-weight:800;letter-spacing:-.01em;text-wrap:balance}.p-testa p{font-size:14.500px;font-weight:700;color:#4b5670;margin-top:2px}
+.fatto{padding:12px 14px 11px;border-radius:17px;background:#fff1c9}.fatto b{font-size:16px;font-weight:800}.fatto p{font-size:15.500px;font-weight:560;line-height:1.36;margin-top:2px;text-wrap:pretty}.f-testo .fatto small{display:block;margin-top:5px;font-size:12.800px;font-weight:650;color:#6b5a1e}
+.f-testo>.fatto+.cta{margin-top:16px}
+.luci{list-style:none;padding:0;margin-top:6px}.luci li+li{border-top:1.600px solid #e3e7f0}.luci button{display:flex;align-items:center;gap:11px;width:100%;min-height:54px;padding:7px 0}.luci .fi{flex:none}.luci span{flex:1}.luci b{display:block;font-size:16px;font-weight:750;line-height:1.22;text-wrap:pretty}.luci small{font-size:13.500px;font-weight:600}.va-i{flex:none;opacity:.5}
+.fi.spenta path:last-child{fill:#c3cadb}
+.pietre{display:grid;gap:9px;margin-top:9px}.pietre .pietra{width:100%;margin:0;background:#efeaff;border-radius:17px;padding:10px 12px;box-shadow:none}.pietre .pietra.si{background:#cebcff}
+.f-piede{padding:10px 18px calc(var(--sotto) + 2px);border-top:2.200px solid #e3e7f0;background:#fff}.f-piede .cta{margin-top:0}
+.centro{text-align:center}.centro .f-vero{text-align:center;margin-top:16px}
+.f-moneta{display:grid;place-items:center;padding:22px 0 14px;border-bottom:3px solid var(--nero);background:radial-gradient(circle at 50% 46%,#fff7d8,#ffe48a)}
+.gira-m{position:relative;width:164px;height:171px;perspective:900px}.gira-m span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,.8,.3,1.05)}.gira-m .r{transform:rotateY(180deg)}.girata .d{transform:rotateY(-180deg)}.girata .r{transform:none}
+/* la collezione */
+.is .cc{background:linear-gradient(var(--k0),var(--k2) 46%,var(--k3));z-index:9}.cc.va{opacity:0;transition:opacity .2s}.is .cc-t{background:linear-gradient(var(--k0) 80%,color-mix(in srgb,var(--k0),transparent))}
+.is .cc-t h1{color:var(--testa)}.mon .via-t p{margin-top:0}
+.vassoio{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:14px 6px;margin:0 14px;padding:16px 9px 15px;border:3px solid var(--nero);border-radius:24px;background:#fffaf0}
+.vassoio button{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.vassoio button>span:last-child{font-size:clamp(11.200px,2.95vw,12.800px);font-weight:700;line-height:1.18;letter-spacing:-.012em;text-wrap:balance}.vassoio .no>span:last-child{color:#5b6785}
+.spec{position:relative;display:block;width:var(--s);height:var(--s)}.spec img{display:block;width:100%;height:100%;border-radius:50%}.spec svg{position:absolute;inset:0;width:100%;height:100%}.spec.no{border-radius:50%;background:#26326b;box-shadow:inset 0 0 0 4px #1d2858,0 0 0 2.4px #191b21;isolation:isolate}.spec.no img{mix-blend-mode:luminosity;opacity:.34;filter:contrast(1.35)}
+.f-moneta .spec{filter:drop-shadow(0 7px 0 #0b123422)}
+.is .altri{margin-bottom:12px}
+/* si batte la moneta */
+.conio{position:absolute;inset:0;z-index:12;color:var(--testa);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c-dire{position:absolute;left:24px;right:24px;top:calc(var(--otop,8px) + 22px);text-align:center;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .3s}.c-dire b{display:block;font-size:27px;line-height:1.1;font-weight:800;letter-spacing:-.02em;text-wrap:balance}.c-dire span{display:block;margin-top:6px;font-size:16.500px;font-weight:650}
+.vista .c-dire{opacity:1;transform:none}.vista .c-dire.meno,.zitta .c-dire,.fatta .c-dire{opacity:0}
+.c-faccia{position:absolute;left:50%;top:calc(var(--otop,8px) + clamp(84px,14vh,128px));width:150px;margin-left:-75px;opacity:0;transition:opacity .3s .2s}.vista .c-faccia{opacity:1}.c-faccia svg{display:block;filter:drop-shadow(0 7px 0 #0b123433)}
+.botta svg{animation:botta .34s}
+@keyframes botta{0%{transform:scale(1.18,.80)}45%{transform:scale(.95,1.08)}100%{transform:none}}
+.c-batti{position:absolute;left:50%;bottom:calc(var(--sotto) + 16px);width:104px;height:104px;margin-left:-52px;border-radius:50%;opacity:0;transform:translateY(20px);transition:opacity .3s .25s,transform .3s .25s;animation:pronta 1.2s ease-in-out infinite;filter:drop-shadow(0 6px 0 #0b123444)}.vista .c-batti{opacity:1;transform:none}.c-batti:active{scale:.93}.c-batti svg{display:block}
+.fatta .c-batti{opacity:0;visibility:hidden;transition:opacity .2s}.c-faccia.esce svg{animation:esce 1s cubic-bezier(.2,.8,.3,1.1)}
+@keyframes esce{0%{transform:scale(.7) rotateY(0)}100%{transform:none rotateY(1080deg)}}
+.c-fine{position:absolute;left:0;right:0;bottom:0;padding:22px 22px calc(var(--sotto) + 10px);background:#fff;color:#121b2f;border:3px solid var(--nero);border-bottom:0;border-radius:28px 28px 0 0;text-align:center;transform:translateY(110%);transition:transform .38s .35s cubic-bezier(.2,.9,.3,1.05);max-width:480px;margin:0 auto;cursor:default}.fatta .c-fine{transform:none}.esce .c-fine,.esce .c-dire,.esce .c-giro{transition:transform .25s,opacity .2s;transform:translateY(110%)}.esce .c-dire,.esce .c-giro,.esce .c-faccia{opacity:0;transform:none}
+.c-fine small{font-size:14px;font-weight:700;color:#4b5670}.c-fine h2{font-size:26px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-top:2px;text-wrap:balance}.c-fine p{font-size:16px;font-weight:560;line-height:1.35;margin:8px auto 0;max-width:34ch;text-wrap:pretty}.fila-m{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0 2px}
+.vola{position:absolute;left:0;top:0;z-index:13;pointer-events:none;transform-style:preserve-3d}
+/* il giorno e la moneta speciale */
+.raggi{position:absolute;left:50%;top:32%;width:260vmax;height:260vmax;margin:-130vmax;opacity:0;background:repeating-conic-gradient(from 0deg,#ffe27a 0 9deg,#ffd346 9deg 18deg);transition:opacity .7s;pointer-events:none}.metallo .raggi{opacity:1;animation:ruota 60s linear infinite}
+@keyframes ruota{to{transform:rotate(360deg)}}
+.fin .c-dire{top:calc(var(--otop,8px) + 40px)}.fin .c-dire b{font-size:34px}
+.c-giro{position:absolute;left:50%;transform:translate(-50%,-50%)!important;opacity:0;transition:opacity .4s;pointer-events:none}.c-giro svg{display:block}.fatta .c-giro{opacity:1}
+@media (max-height:700px){.is .testa{padding-top:calc(var(--otop,8px) + 1px)}.giro{margin-top:5px}.is .piede{padding-top:4px}.is .vai{min-height:60px}.lato{bottom:calc(var(--sotto) + 74px)}.c-faccia{top:calc(var(--otop,8px) + 74px);scale:.86;transform-origin:50% 0}.leggero .foglio{max-height:70%}}
+@media (min-width:600px){.is .testa{max-width:760px;margin:auto}.leggero .foglio{max-height:70%}.vassoio,.mon .via-t{max-width:760px;margin-inline:auto}.is .altri{max-width:732px;margin-inline:auto}.lato{right:max(14px,calc(50% - 366px));bottom:26px}}

@@ -18,3 +18,5 @@ dev/giochi/conti.jsonl
 dev/ordine/azioni.json
 dev/en/mappa_en.json
 dev/en/lavoro/mappa_da_tradurre.txt
+dev/v82/nuove/isola/node_modules
+dev/v82/nuove/isola/package-lock.json

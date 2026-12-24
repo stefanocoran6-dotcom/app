@@ -1,0 +1,8 @@
+{
+  "name": "centcraft-isole",
+  "private": true,
+  "type": "module",
+  "description": "Prepara i modelli delle isole di Centcraft. Serve solo a chi li cambia: l'app usa i file già pronti in ../sito/isola",
+  "scripts": { "cuoci": "node cuoci.mjs" },
+  "devDependencies": { "three": "0.187.0" }
+}
