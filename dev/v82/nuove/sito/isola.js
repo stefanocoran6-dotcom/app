@@ -81,7 +81,7 @@ export function isola(ospite,{nome='sardi',programma,altrove=[],leggi,azioni,ade
   let cieloV='';
   function cielo(){const c=Q.ora(giorno,sera),n=c.notte,k=[giorno,sera].join();O.astro=[.52,1,n>.6?[1,.94,.70]:[1,.95,.80]];
     const st=box.style,or=cam.oriz??200,y=giorno<.4||sera?or-mix(26,64,1-cam.z):mix(or-8,or-mix(34,86,1-cam.z),fra((giorno-.5)/.5,0,1));st.setProperty('--astro-y',Math.round(y)+'px');st.setProperty('--astro-o',fra((.92-cam.z)*3,0,1).toFixed(2));st.setProperty('--gira',(-cam.a*46).toFixed(1)+'px');if(k===cieloV)return;cieloV=k;
-    c.cielo.forEach((x,i)=>st.setProperty('--k'+i,css(x)));st.setProperty('--stelle-o',fra(n*1.25-.2,0,1).toFixed(2));st.setProperty('--testa',giorno>.62&&!sera?'#121b2f':'#fff');st.setProperty('--nube',css([1,1,1].map((v,i)=>mix(v,c.cielo[2][i]*1.25,.25+n*.6))));st.setProperty('--nube-b',n>.4?css(c.spento[2]):B);st.setProperty('--astro',giorno<.62?'#ffc266':'#ffe06b');box.classList.toggle('luna-si',giorno<.4||!!sera);box.classList.toggle('chiara',giorno>.62&&!sera)}
+    c.cielo.forEach((x,i)=>st.setProperty('--k'+i,css(x)));st.setProperty('--mare',css(c.mare[0]));st.setProperty('--stelle-o',fra(n*1.25-.2,0,1).toFixed(2));st.setProperty('--testa',giorno>.62&&!sera?'#121b2f':'#fff');st.setProperty('--nube',css([1,1,1].map((v,i)=>mix(v,c.cielo[2][i]*1.25,.25+n*.6))));st.setProperty('--nube-b',n>.4?css(c.spento[2]):B);st.setProperty('--astro',giorno<.62?'#ffc266':'#ffe06b');box.classList.toggle('luna-si',giorno<.4||!!sera);box.classList.toggle('chiara',giorno>.62&&!sera)}
 
   /* ---- Rally ---- */
   const FIG=Q.figure.rally={si:false,im:null,tinta:null};if(RD){const im=new Image();im.decoding='async';im.onload=()=>{FIG.im=im;FIG.si=true;sporca()};im.src=RD.src}

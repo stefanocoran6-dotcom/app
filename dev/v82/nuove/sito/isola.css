@@ -1,5 +1,5 @@
 /* L'isola. Si appoggia agli stili del palazzo (testa, tasto, fogli): qui c'è solo quello che cambia */
-.is{overflow:clip;--c1:var(--k0);--c2:var(--k1);--c3:var(--k2);background:linear-gradient(var(--k0),var(--k1) 16%,var(--k2) 32%,var(--k3) 52%);overscroll-behavior:none}
+.is{overflow:clip;--c1:var(--k0);--c2:var(--k1);--c3:var(--k2);background:linear-gradient(var(--k0),var(--k1) 16%,var(--k2) 32%,var(--k3) 52%,var(--mare,var(--k3)) 58%);overscroll-behavior:none}
 .is .cielo{overflow:hidden}
 .notte-s{position:absolute;inset:0 0 40%;background-image:var(--stelle);background-position:var(--gira,0) 0;opacity:var(--stelle-o,0)}
 .astro-s{position:absolute;right:max(20px,calc(50% - 176px));top:0;transform:translateY(calc(var(--astro-y,130px) - 50%));opacity:var(--astro-o,1);color:transparent}
