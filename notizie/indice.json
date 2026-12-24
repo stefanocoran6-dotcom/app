@@ -1,11 +1,65 @@
 {
  "v": 1,
- "aggiornato": "2026-12-22",
+ "aggiornato": "2026-12-24",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-24-carburanti-natale",
+   "data": "2026-12-24",
+   "cat": "Prezzi",
+   "titolo": "Pieno di Natale, il gasolio costa il 30,4% in più di un anno fa",
+   "nastro": "Gasolio, quasi 50 cent più di un anno fa",
+   "numero": "+30,4%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-24-export-extra-ue",
+   "data": "2026-12-24",
+   "cat": "Export",
+   "titolo": "Istat, l'export fuori dall'Ue sale del 12,5%. Ma l'energia pesa",
+   "nastro": "Export fuori dall'Ue +12,5% in un anno",
+   "numero": "+12,5%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-24-borsa-milano",
+   "data": "2026-12-24",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano sale dell'1,1% prima di Natale. Petrolio giù",
+   "nastro": "Milano +1,10%, petrolio in forte calo",
+   "numero": "+1,10%",
+   "min": 2
+  },
+  {
+   "id": "2026-12-23-manovra-camera",
+   "data": "2026-12-23",
+   "cat": "Tasse",
+   "titolo": "Manovra, sì della Camera: tasse, affitti, bollo e pensioni",
+   "nastro": "Manovra, sì della Camera: ora il Senato",
+   "numero": "210",
+   "min": 3
+  },
+  {
+   "id": "2026-12-23-prezzi-produzione",
+   "data": "2026-12-23",
+   "cat": "Prezzi",
+   "titolo": "Istat, i prezzi delle fabbriche salgono del 15,2% in un anno",
+   "nastro": "Prezzi delle fabbriche +15,2% in un anno",
+   "numero": "+15,2%",
+   "min": 2
+  },
+  {
+   "id": "2026-12-23-borsa-milano",
+   "data": "2026-12-23",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano sale dello 0,59% con le banche, giù i chip",
+   "nastro": "Milano +0,59%, giù i titoli dei chip",
+   "numero": "50.635",
+   "min": 2
+  },
   {
    "id": "2026-12-22-carburanti-minimi",
    "data": "2026-12-22",
