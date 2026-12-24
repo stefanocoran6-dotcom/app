@@ -866,7 +866,7 @@
     "sai": [
      "dire quanto vale oggi una somma che arriva dopo",
      "trovare il tasso che rende pari due offerte",
-     "confrontare due tassi che si pagano a scadenze diverse"
+     "confrontare due tassi, contati più o meno spesso"
     ]
    },
    "2": {
@@ -968,7 +968,7 @@
     "id": "pratica-effettivo",
     "c": 1,
     "i": 2,
-    "t": "12% in due rate fa 12,36%",
+    "t": "12% contato due volte fa 12,36%",
     "p": "12% l’anno è 12% comunque lo paghi.",
     "s": "12,36% se pagato due volte l’anno, 12,68% ogni mese, 12,75% in ogni istante.",
     "da": [

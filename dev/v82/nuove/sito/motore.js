@@ -54,8 +54,8 @@ const DIS={
     if(mn<=0)b+=`<path d="M4 ${Y(0)}h${W-8}"/>`;
     S.forEach(([,k,p],j)=>{const d=p.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('');b+=`<g data-r="${j+1}"><path d="${d}" stroke-width="7.4"/><path d="${d}" stroke-width="3.6" stroke="${K[k]}"/></g>`});
     const mete=(f.punti??[]).map(([x,i,l])=>{const q=calcola(x,c);if(q<a||q>z)return null;const e=f.s[i][2],y=Array.isArray(e)?S[i][2].find(p=>Math.abs(p[0]-q)<1e-9)?.[1]:calcola(e,{...c,x:q});return y==null?null:[X(q),Y(y),l&&riempi(l,{...c,x:q,y}),K[S[i][1]]]}).filter(Boolean);
-    for(const[px,py,,k]of mete)b+=`<circle cx="${px}" cy="${py}" r="7" fill="${k}"/>`;
-    const occupati=(f.yl??[]).map(([y,l])=>{const q=Y(calcola(y,c));return[4,q-17,6+riempi(l,c).length*7,q]}),tracce=S.flatMap(s=>s[2].slice(1).map((p,i)=>[X(s[2][i][0]),Y(s[2][i][1]),X(p[0]),Y(p[1])]));
+    for(const[px,py,,k]of mete)b+=`<circle cx="${Math.min(W-9,Math.max(9,px))}" cy="${py}" r="7" fill="${k}"/>`;
+    const occupati=(f.yl??[]).map(([y,l])=>{const q=Y(calcola(y,c));return[4,q-17,6+riempi(l,c).length*7,q]}),tracce=[...S.flatMap(s=>s[2].slice(1).map((p,i)=>[X(s[2][i][0]),Y(s[2][i][1]),X(p[0]),Y(p[1])])),...(f.yl??[]).map(([y])=>{const q=Y(calcola(y,c));return[4,q,W-4,q]})];
     for(const[px,py,l]of mete)if(l){const[x,y,o,r]=posto(px,py,l,W,H-(f.xl?20:2),tracce,mete,occupati);occupati.push(r);b+=tx(x,y,l,o+' style="stroke:#fff;stroke-width:4.5px;paint-order:stroke"')}
     for(const[x,l]of f.xl??[]){const q=X(calcola(x,c));b+=tx(Math.min(W-3,Math.max(3,q)),H-6,riempi(l,c),(q<24?'':q>W-40?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Grafico a linee')},
@@ -132,7 +132,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const conti=g=>{const R=g.split('\n').map(r=>{const[a,c='',v='']=r.slice(1).split('|'),tot=a[0]==='+';return[tot?a.slice(1):a,c,v,tot]}),conta=R.filter(r=>r[1]||r[2]);
     // con tante righe dal nome corto («tra 3 anni») nome, conto e risultato stanno su una riga sola
     return h('dl',{class:'conti'+(conta.length>3&&conta.every(r=>r[0].length<12)?' fitte'+(R.length>8?' lunga':''):'')},R.map(([nome,c,v,tot])=>h('div',{class:tot?'tot':c?'':v?'nudo':'salto'},nome&&h('dt',{},parla(nome)),(c||v)&&h('dd',{},h('span',{},c?parla(c):''),v&&h('b',{},(c?'= ':'')+v)))))};
-  const testo=t=>{t=String(t??'');return/(^|\n)#/.test(t)?gruppi(t).map(g=>g[0]==='#'?conti(g):h('span',{class:'capo'},parla(g))):parla(t)};
+  const testo=t=>{t=String(t??'');return/(^|\n)#/.test(t)?gruppi(t).map(g=>g[0]==='#'?conti(g):h('span',{class:'frase'},parla(g))):parla(t)};
   const aParole=t=>String(t??'').replace(/^#\+?([^|\n]*)(?:\|([^|\n]*))?(?:\|(.*))?$/gm,(_,a,c,v)=>[a,[c,v].filter(Boolean).join(' = ')].filter(Boolean).join(': '));
   // una formula che va a capo per poco si stringe fino a stare su una riga; se non basta resta grande e va a capo
   const adatta=c=>{stringi(c);document.fonts?.ready?.then(()=>c.isConnected&&stringi(c))},stringi=c=>{for(const k of c.querySelectorAll('.forme .katex-html,.fila .katex-html,.tessera .katex-html,.forma .katex-html,.stretti .katex-html,.conti .katex-html')){const e=k.closest('.katex').parentElement,v=k.closest('dd,li,.tessera,div,.calcolo');if(!v||!k.offsetParent)continue;let q=1;e.style.fontSize='';

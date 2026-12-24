@@ -28,7 +28,7 @@ def numeri(t):
 def futile(v,d,u,s,t,pos):
     if u=='°' or (1500<=v<=2100 and d==0 and '.' not in s and u not in('€','%')): return True
     dopo=piano(t)[pos+len(s):pos+len(s)+14].strip().lower()
-    return d==0 and v<=60 and not u and (re.match(r'(ann|mes|rat|volt|giorn|settiman|person|or[ae]|minut|su \d|°)',dopo) is not None or v<=12)
+    return d==0 and v<=60 and not u and (re.match(r'(gennaio|dicembre|giugno|luglio|marzo|ann|mes|rat|volt|giorn|settiman|person|or[ae]|minut|su \d|°)',dopo) is not None or v<=12)
 def stesso(a,b):
     """lo stesso numero, scritto con più o meno cifre: 3.322 e 3.321,94 sì, 5 e 5,02 no"""
     d=min(a[1],b[1]); giro=lambda x,y,dx,dy:abs(x-y)<1e-9 or (abs(x-y)<=.51*10**-min(dx,dy) and (min(dx,dy)>=1 or min(x,y)>=100))
@@ -38,15 +38,15 @@ def in_casa(x,casa,circa=False):
     if 1<x[0]<2 and not x[2] and any(c[2]=='%' and abs(x[0]-1-c[0]/100)<=.51*10**-min(x[1],c[1]+2)+1e-9 for c in casa): return True   # 1,05 nasce dal 5%
     return circa and any(c[0] and abs(x[0]/c[0]-1)<=.05 for c in casa)
 # un numero che scegliamo noi è un dato, se lo si dice: «se metti 105 €», «immagina 1.000 €». «Se li sommi viene 66.439 €» invece è un numero dal nulla
-IPOTESI=re.compile(r'\b(se metti|se rend\w+|se i tuoi soldi rend\w+|se i prezzi|se avessi|se hai|se fosse\w*|se scrivesse|se paghi|se versi|se versassi|se il tasso|se lo|immagina|mettiamo|supponi|per esempio|prova con|chied\w+ il|chied\w+ l’|prov\w+ con|l’uno)\b',re.I)
-NOTI={(136.2,'€'),(365,''),(360,''),(12,''),(52,''),(2.71828,'')}   # un fatto con la sua fonte (il titolo olandese), i giorni, i mesi, le settimane, il numero e
+IPOTESI=re.compile(r'\b(se metti|se rend\w+|se i tuoi soldi rend\w+|se i prezzi|se avessi|se hai|se fosse\w*|se scrivesse|se paghi|se versi|se versassi|se il tasso|se lo|immagina|mettiamo|supponi|per esempio|prova con|chied\w+ il|chied\w+ l’|prov\w+ con|l’uno|ogni 100)\b',re.I)
+NOTI={(136.2,'€'),(365,''),(360,''),(12,''),(52,''),(2.71828,''),(2.71828,'€')}   # un fatto con la sua fonte (il titolo olandese), i giorni, i mesi, le settimane, il numero e
 CIRCA=re.compile(r'(circa|quasi|poco (?:più|meno) di|meno di|più di|oltre|scars[ie]|appena)\s*(?:il |l’|lo |i |gli |a |al )?$',re.I)
 def conti(t):
     "le uguaglianze scritte: (numeri a sinistra, numeri a destra)"
     for pezzo in re.split(r'[;\n]|(?<=[€%])\s*\.\s|(?<=\d)\.\s',piano(t)):
         L=pezzo.split('=')
         for a,b in zip(L,L[1:]):
-            if re.search(r'[×÷+−^²³]|\bper\b|\bmeno\b|\bpiù\b',a) and numeri(b): yield numeri(a),numeri(b)[:1]
+            if re.search(r'[×÷+−^²³]|ln\(|\bper\b|\bmeno\b|\bpiù\b',a) and numeri(b): yield numeri(a),numeri(b)[:1]
 def spacca(t):
     """un testo con le righe di conto diventa: frasi, e conti nell'ordine in cui si leggono: («a = b» da controllare, oppure un risultato che nasce da una somma), con i numeri dell'etichetta"""
     F=[];R=[]
@@ -60,7 +60,7 @@ def spacca(t):
         if v and c: F.append(a.lstrip('+'))
     return F,R
 # un tentativo è un dato: «con il 10%», «dopo 7 anni», «277 volte»
-TENTATIVO=re.compile(r'^\+?(con (il |l’)?[\d.,]+\s?%|(tra|dopo) \d+ (ann|mes)|\d+ volte)',re.I)
+TENTATIVO=re.compile(r'^\+?((?:con|se cresce) (il |l’|del )?[\d.,]+\s?%|(tra|dopo) \d+ (ann|mes)|\d+ volte)',re.I)
 def blocco(casa,pezzi):
     "pezzi: i testi, nell'ordine in cui si leggono. Restituisce gli orfani e allarga la casa. Dentro un pezzo il conto può stare prima o dopo la frase che usa il suo risultato"
     O=[]

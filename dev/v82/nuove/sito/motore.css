@@ -43,7 +43,7 @@
 .lz .conti>.nudo{display:flex;align-items:baseline;gap:10px}.lz .conti>.nudo dt{flex:1}
 .lz .conti>.salto{padding-block:4px}.lz .conti>.salto dt{font-style:italic}
 .lz .conti.fitte>div:not(.salto){display:flex;align-items:baseline;gap:8px;padding-block:5px}.lz .conti.fitte.lunga>div:not(.salto){padding-block:3px}.lz .conti.fitte dt{flex:none;width:5.300em}.lz .conti.fitte dd{flex:1;min-width:0}
-.lz .conti .katex{font-size:1.04em}.capo{display:block}.lz .capo+.conti,.lz .conti+.capo{margin-top:7px}
+.lz .conti .katex{font-size:1.04em}.lz .frase{display:block}.lz .frase+.conti,.lz .conti+.frase{margin-top:7px}
 .lz p>.conti:first-child{margin-top:4px}
 /* dentro un passo la tabella parte dal bordo: sul telefono serve tutta la larghezza */
 .lz .passetti .conti{margin-left:-38px}

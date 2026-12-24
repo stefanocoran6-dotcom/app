@@ -11,14 +11,15 @@ def piatto(t):
         a,c,v=(r[1:].split('|')+['',''])[:3] if '|' in r else (r[1:],'',''); R.append('     · '+(a.lstrip('+')+(': ' if a and (c or v) else ''))+(piano(c).replace('-',' − ').replace('+',' + ')+' = ' if c else '')+v)
     return '\n'.join(R)
 P=lambda *a:out.append(' '.join(piatto(x) for x in a if x not in(None,'')).replace('\u00a0',' '))
+capo=lambda x:('\n' if str(x).startswith('#') else ' ')+str(x)
 def svolta(passi):
-    for i,(t,x) in enumerate(passi or [],1): P(f'   {i}) {t}. {x}')
+    for i,(t,x) in enumerate(passi or [],1): P(f'   {i}) {t}.'+capo(x))
 def domanda(t,q):
     if not q: return
     P(f'\n**{t}.**',q.get('x') or '',q['q'])
     for i,o in enumerate(q['opz']): P(f"- {'ABC'[i]}) {o[0]}",'✓' if o[1] else f'✗ → {o[2]}')
     if q.get('indizio'): P('Indizio:',q['indizio'])
-    P('Quando è giusta:',q['giusto'])
+    P('Quando è giusta:'+capo(q['giusto']))
     if q.get('passi'): P('I passaggi, dopo la risposta:'); svolta(q['passi'])
 def gioco(m):
     z={a:b for a,b in m.items() if a not in('k','att','fatto','x','ob','obc','meta','fig','passi')}
@@ -46,7 +47,7 @@ for l in L:
         if k=='stima': P('\n### 1. Indovina\n',p.get('x'),'**'+p['q']+'**',' / '.join(p['opz']) if p.get('opz') else f"[da {p['min']} a {p['max']} {p['unita']}]"); P('Risposta:',p['opz'][p['giusto']] if p.get('opz') else f"{p['giusto']} {p['unita']}")
         elif k=='disegno':
             P('\n### 2. Capisci:',p['titolo']); P('(figura:',json.dumps(p['fig'],ensure_ascii=False)[:420]+')')
-            for i,s in enumerate(p['passi'],1): P(f"{i}. **{s[0]}.** {s[1]}",f"[{s[2]}]" if len(s)>2 and s[2] else '')
+            for i,s in enumerate(p['passi'],1): P(f"{i}. **{s[0]}.**"+capo(s[1]),f"[{s[2]}]" if len(s)>2 and s[2] else '')
             P('Quindi:',p['quindi']); P("L'errore più comune:",p.get('errore')); P('Per ricordarlo:',p.get('trucco')); P('Un altro esempio:',p.get('facile'))
         elif k=='mani': P('\n### 3. Prova tu:',p['meta']); P(p.get('x'),'Obiettivo: '+p['ob'] if p.get('ob') else ''); gioco(p); P('Alla fine:',p['fatto']); svolta(p.get('passi'))
         elif k=='domanda': P('\n### 4. Rispondi'); domanda('Domanda',p)
