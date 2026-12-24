@@ -61,6 +61,7 @@ Due file per capitolo. `testi/<corso>_<capitolo>.py` ha la lezione, `chiare/<cor
 
 - **Il titoletto dice la scoperta**, non la fase: «Il 5% in più vuol dire per 1,05», non «Il conto». Vietati «Di che cosa parliamo», «Il conto», «La differenza», «Perché succede».
 - **Al massimo 35 parole** oltre alle righe di conto. Se non bastano, fai due passi. Mai togliere un passaggio per starci.
+- **Corto abbastanza da tenere la figura in vista.** Sul telefono la figura resta in alto e si stringe per far posto al passo. Con 3 righe di testo e 2 o 3 righe di conto si vede sempre; oltre si ripiega in una striscia, e chi studia perde il disegno proprio mentre gli serve. Un conto lungo va in due passi: prima i pezzi, poi la somma. Oltre 4 righe di conto si arriva solo se il conto non si può spezzare.
 - **Le righe `#`** si rifanno da sole a ogni costruzione, cifra per cifra, con i numeri che si vedono. `#+in tutto|somma|…` somma quelle sopra. `#… e così via` è un salto dichiarato.
 - **`parte`** accende il pezzo del disegno di cui stai parlando (un numero o una lista, da 1). Usalo ogni volta che si può: chi guarda deve sapere dove guardare.
 - La scaletta che funziona quasi sempre: che cosa sappiamo e che cosa vuol dire → il pezzo più piccolo → il caso in piccolo, intero → il caso vero → che cosa significa il risultato → perché succede → la risposta alla domanda d'inizio.

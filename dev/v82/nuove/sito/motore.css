@@ -57,8 +57,16 @@
 [data-r]{transition:opacity .25s}.parti [data-r]:not(.acceso){opacity:.24}.parti [data-r] [data-r]:not(.acceso),.parti [data-r] [data-r]{opacity:1}
 /* la barra ha il colore della scena. Il disegno resta in vista mentre arrivano i passi, e quelli vecchi gli spariscono dietro */
 .lz.conscena[data-passo=guarda] .lz-b{background:var(--tinta)}
-.posto-fig.tieni{position:sticky;top:calc(var(--su) + 47px);z-index:2;margin:-9px -16px 0;padding:9px 16px 4px;background:var(--foglio)}
-.posto-fig.tieni::after{content:"";position:absolute;inset:100% 0 auto;height:16px;background:linear-gradient(var(--foglio),transparent);pointer-events:none}
+.posto-fig.viva{position:sticky;top:calc(var(--su) + 55px);z-index:2;margin:-9px -16px 0;pointer-events:none}
+.banda{position:relative;padding:9px 16px 4px;background:var(--foglio)}
+.banda::after{content:"";position:absolute;inset:100% 0 auto;height:16px;background:linear-gradient(var(--foglio),transparent)}
+.teca{position:relative;pointer-events:auto;overflow:hidden;background:#fff;border:2.400px solid var(--nero);border-radius:20px;box-shadow:0 4px 0 var(--nero)}
+.spiega .teca>.fig{border:0;box-shadow:none;border-radius:0;background:none;transform-origin:0 0}
+.riapri{position:absolute;inset:0;border:0;background:none;padding:0 13px;display:flex;align-items:flex-start;justify-content:flex-end;font:inherit;color:#121b2f;cursor:pointer}
+.riapri[hidden]{display:none}
+.riapri>:last-child{display:grid;place-items:center;width:28px;height:28px;margin:7px -6px 0 0;border-radius:50%;background:#fff;border:2.200px solid var(--nero);transition:rotate .25s}
+.riapri svg{rotate:90deg}.riapri.su{align-items:flex-end;padding-bottom:5px}.riapri.su>:last-child{rotate:180deg}.riapri.su>:first-child{line-height:28px;text-align:right;padding-right:12px;color:#4b5670;font-size:15px}
+.riapri>:first-child{flex:1;text-align:left;font-size:15.500px;line-height:41px;font-weight:760}
 .lungo .posto-fig{position:static}
 .lz-n{font-size:13.500px;line-height:1.1;font-weight:760;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--scritta)}
 .lz[data-passo=prova] .lz-n{color:var(--scritta-tavolo)}
@@ -301,6 +309,11 @@
 .prova .pagina>p,.prova .pagina>h1,.prova .pila>.dom,.prova .pila>p:not(.eco){text-shadow:0 0 4px var(--tavolo),0 0 4px var(--tavolo),0 0 8px var(--tavolo)}
 .diario li{background:#ffffffe8;color:#121b2f;border-radius:14px;padding:9px 13px}
 .diario ul{list-style:none;display:grid;gap:5px;margin-top:6px}
+.diario li.buona,.fc p.io.buona{position:relative}
+.diario li.buona{background:#d5f6e4;padding-left:36px}
+.diario li.buona::before,.fc p.io.buona::before{content:"";position:absolute;left:11px;top:12px;width:9px;height:15px;border:solid #0f5a38;border-width:0 3px 3px 0;rotate:42deg;transform:translate(2px,-3px)}
+.fc p.io.buona{padding-left:38px}.fc p.io:not(.buona):has(~.buona),.fc p.io.buona~p.io:not(.buona){background:#fff}
+.nota-via{font-size:14px;font-weight:600;color:#4b5670}
 .casi{background:#fff;color:#121b2f;border:2.200px solid var(--nero);border-radius:19px;overflow:hidden}
 .casi div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 15px;padding:12px 15px;border-top:1.500px solid #dfe5ec;align-items:baseline;line-height:1.3}
 .casi div:first-child{border-top:0}

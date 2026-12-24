@@ -102,7 +102,7 @@ def prova(i):
             c,g=pagina(b,390,664); spiegazione(g,l); s=g.locator('.lz-f .quieti button',has_text='Mostra tutto'); s.count() and s.click(); g.wait_for_timeout(150)
             R=g.evaluate("()=>{const c=document.querySelector('.lz-c'),b=document.querySelector('.lz-b');return[c.clientHeight-b.offsetHeight-14,[...c.querySelectorAll('.passetti>li')].map(e=>e.offsetHeight)]}")
             for n,a in enumerate(R[1]):
-                if a>R[0]: guaio(l,f'il passo {n+1} della spiegazione è alto {a}, sullo schermo ce ne stanno {R[0]}: dividilo o togli righe')
+                if a>R[0]-66: guaio(l,f'il passo {n+1} della spiegazione è alto {a}, sotto la figura ripiegata ce ne stanno {R[0]-66}: dividilo in due passi')
             c.close()
         b.close()
     return list(guai)
