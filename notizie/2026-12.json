@@ -3,6 +3,219 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-24-carburanti-natale",
+   "cat": "Prezzi",
+   "nastro": "Gasolio, quasi 50 cent più di un anno fa",
+   "titolo": "Pieno di Natale, il gasolio costa il 30,4% in più di un anno fa",
+   "evid": "il 30,4% in più",
+   "sommario": "Mercoledì 23 dicembre benzina e gasolio sono scesi ancora di qualche millesimo. Ma secondo il Codacons, rispetto al Natale 2025, un litro di gasolio costa quasi 50 centesimi in più e uno di benzina quasi 19.",
+   "numero": "+30,4%",
+   "nota": "benzina +11,2%",
+   "didascalia": "Quanto costa in più un litro di gasolio rispetto alla settimana di Natale del 2025, secondo le stime del Codacons diffuse mercoledì 23 dicembre 2026",
+   "breve": [
+    "Mercoledì 23 dicembre, secondo i dati del ministero delle Imprese, la benzina self costava in media 1,865 € al litro e il gasolio self 2,124 €.",
+    "Secondo il Codacons, rispetto alla settimana di Natale del 2025 il gasolio costa il 30,4% in più, cioè 49,6 centesimi al litro, e la benzina l'11,2% in più, cioè 18,8 centesimi.",
+    "Per l'associazione, chi viaggia in auto per le feste spenderà in tutto circa 310 milioni di euro in più dell'anno scorso."
+   ],
+   "corpo": [
+    {
+     "h": "I prezzi alla pompa",
+     "p": [
+      "Ogni giorno il ministero delle Imprese e del Made in Italy calcola la media dei prezzi comunicati dai distributori. Mercoledì 23 dicembre, sulle strade normali, un litro di benzina al self service costava in media 1,865 € e uno di gasolio 2,124 €. Il calo rispetto al giorno prima è stato di uno o due millesimi.",
+      "In autostrada si paga di più: in media 1,910 € per la benzina e 2,162 € per il gasolio, sempre al self service."
+     ]
+    },
+    {
+     "h": "Il confronto con un anno fa",
+     "p": [
+      "Il Codacons, un'associazione che difende i consumatori, ha confrontato i prezzi con quelli della settimana di Natale del 2025: secondo i suoi calcoli un litro di benzina costa l'11,2% in più, cioè 18,8 centesimi. Un litro di gasolio costa il 30,4% in più, cioè 49,6 centesimi.",
+      "Su un pieno la differenza diventa evidente. Sempre secondo il Codacons, un pieno di benzina costa circa 9,4 € più di un anno fa, uno di gasolio circa 24,8 € in più. Per l'associazione i prezzi scendono da settimane, ma restano più alti di un anno fa."
+     ]
+    },
+    {
+     "h": "Chi riguarda",
+     "p": [
+      "Il Codacons stima che circa 15 milioni di auto percorreranno le autostrade italiane da nord a sud, e che in tutto si spenderanno circa 310 milioni di euro in più ai distributori rispetto al Natale 2025.",
+      "Con i prezzi medi di mercoledì 23 dicembre, un pieno da 50 litri al self costa circa 93,25 € con la benzina e circa 106,20 € con il gasolio."
+     ]
+    },
+    {
+     "h": "Che cosa guardare",
+     "p": [
+      "Benzina e gasolio si ricavano dal petrolio e il loro prezzo tende a seguirlo, con qualche giorno di ritardo. Mercoledì 23 dicembre il petrolio è sceso con forza sui mercati internazionali: il Brent, il petrolio di riferimento in Europa, è tornato sotto i 90 dollari al barile.",
+      "Le medie del ministero sono un riferimento: il prezzo cambia da un distributore all'altro, anche nella stessa città, e si può controllare sul sito Osservaprezzi carburanti."
+     ]
+    }
+   ],
+   "perche": "Il carburante è una spesa che torna ogni settimana per chi usa l'auto, e a Natale pesa di più perché si viaggia. Confrontare i prezzi di oggi con quelli di un anno fa aiuta a capire quanto l'energia stia ancora pesando sui conti delle famiglie.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "I prezzi medi del Mimit, ancora in calo (23 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/23/mimit-scende-ancora-il-prezzo-medio-dei-carburanti-in-italia_7308157c-b89e-429b-b502-c284f3826c5b.html"
+    },
+    {
+     "nome": "Auto.it",
+     "titolo": "Prezzi medi di benzina e gasolio in strada e in autostrada (23 dicembre)",
+     "url": "https://www.auto.it/news/attualita/caro-benzina-costi-carburante/2026/12/23-9403321/carburanti_i_prezzi_di_benzina_e_diesel_mercoled_23_dicembre"
+    },
+    {
+     "nome": "Il Tabloid",
+     "titolo": "Le stime del Codacons sul costo dei viaggi di Natale in auto (23 dicembre)",
+     "url": "https://www.iltabloid.it/2026/12/23/caro-carburanti-codacons-stangata-su-spostamenti-in-auto.html"
+    },
+    {
+     "nome": "IMGPress",
+     "titolo": "Codacons: quanto costa in più il pieno rispetto al Natale 2025 (23 dicembre)",
+     "url": "https://www.imgpress.it/attualita/carburanti-codacons-a-natale-stangata-da-310-mln-su-spostamenti-in-auto/"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "Il Brent in calo nella seduta del 23 dicembre",
+     "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-ftse-mib-23-12-2026"
+    }
+   ],
+   "data": "2026-12-24"
+  },
+  {
+   "id": "2026-12-24-export-extra-ue",
+   "cat": "Export",
+   "nastro": "Export fuori dall'Ue +12,5% in un anno",
+   "titolo": "Istat, l'export fuori dall'Ue sale del 12,5%. Ma l'energia pesa",
+   "evid": "sale del 12,5%",
+   "sommario": "A novembre le vendite italiane verso i paesi fuori dall'Unione europea sono salite del 6,3% in un mese e del 12,5% in un anno. Gli acquisti dall'estero però crescono di più, soprattutto per l'energia.",
+   "numero": "+12,5%",
+   "nota": "import +28,9%",
+   "didascalia": "La variazione in un anno delle esportazioni italiane verso i paesi fuori dall'Unione europea a novembre 2026, secondo le stime Istat",
+   "breve": [
+    "Secondo le stime dell'Istat, a novembre l'export verso i paesi fuori dall'Ue è salito del 6,3% rispetto a ottobre e del 12,5% rispetto a novembre 2025.",
+    "L'import dagli stessi paesi è sceso dell'1,3% in un mese, ma in un anno è salito del 28,9%; gli acquisti di energia sono cresciuti del 91,2%.",
+    "L'avanzo commerciale, cioè quanto si vende più di quanto si compra, è sceso a 4.407 milioni di euro, da 6.768 milioni un anno prima."
+   ],
+   "corpo": [
+    {
+     "h": "Il dato",
+     "p": [
+      "Mercoledì 23 dicembre l'Istat, l'istituto nazionale di statistica, ha pubblicato le prime stime sul commercio con i paesi fuori dall'Unione europea a novembre. L'export è quello che le imprese italiane vendono all'estero, l'import quello che l'Italia compra.",
+      "A novembre l'export è salito del 6,3% rispetto a ottobre, dopo tre mesi di calo. Rispetto a novembre 2025 la crescita è del 12,5%; a ottobre era del 4,2%. Una parte dell'aumento viene dalla vendita di navi: senza queste, l'export cresce del 4,6% in un mese e del 10,7% in un anno."
+     ]
+    },
+    {
+     "h": "Dove vendiamo di più",
+     "p": [
+      "In un anno le vendite sono salite del 32,2% verso la Svizzera, del 29,2% verso la Cina, del 16,2% verso il Regno Unito e del 14,8% verso gli Stati Uniti. Sono scese invece verso i paesi dell'Opec, i grandi produttori di petrolio (−9,4%), e verso il Giappone (−1,5%)."
+     ]
+    },
+    {
+     "h": "Il peso dell'energia",
+     "p": [
+      "L'import è sceso dell'1,3% in un mese, ma in un anno è salito del 28,9%. A spingerlo è soprattutto l'energia, cioè petrolio e gas: gli acquisti di energia dai paesi fuori dall'Ue sono cresciuti del 91,2% rispetto a novembre 2025.",
+      "Per questo il saldo è peggiorato. A novembre l'Italia ha venduto a questi paesi 4.407 milioni di euro più di quanto ha comprato, contro 6.768 milioni un anno prima. Solo per l'energia, invece, ha speso 5.990 milioni più di quanto ha incassato, contro 3.341 milioni a novembre 2025. Senza l'energia l'avanzo è di 10.396 milioni, un po' più di un anno fa."
+     ]
+    },
+    {
+     "h": "Che cosa vuol dire",
+     "p": [
+      "Le imprese italiane vendono bene fuori dall'Europa. Ma l'energia comprata all'estero costa molto più di un anno fa, e una parte di quello che si guadagna con l'export se ne va per pagarla. Da gennaio a novembre l'avanzo con questi paesi è di 43,0 miliardi di euro, contro 42,2 miliardi negli stessi mesi del 2025.",
+      "Sono stime: l'Istat pubblicherà più avanti i dati completi, che comprendono anche il commercio con i paesi dell'Unione europea."
+     ]
+    }
+   ],
+   "perche": "Quando l'export cresce, le imprese che vendono all'estero producono e assumono di più. Il conto dell'energia comprata fuori dall'Europa, invece, mostra quanto costano all'Italia il petrolio e il gas che non produce.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "Export extra Ue a novembre, dati Istat (23 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/23/istat-a-novembre-export-extra-ue-63-mese-125-anno_9f31dad4-319d-4fef-bbdd-51e42c428e2d.html"
+    },
+    {
+     "nome": "Agenzia Nova",
+     "titolo": "Saldo, energia e paesi nel commercio extra Ue di novembre (23 dicembre)",
+     "url": "https://www.agenzianova.com/news/istat-avanzo-commerciale-extra-ue-a-44-miliardi-a-novembre/"
+    },
+    {
+     "nome": "ItaliaOggi",
+     "titolo": "Tutti i numeri del commercio extra Ue di novembre (23 dicembre)",
+     "url": "https://www.italiaoggi.it/economia-e-politica/commercio-estero-6-3-export-extra-ue-e-1-3-import-a-novembre-su-mese-rh4abahy"
+    },
+    {
+     "nome": "Reuters (Investing.com)",
+     "titolo": "L'avanzo commerciale extra Ue scende a 4,4 miliardi (23 dicembre)",
+     "url": "https://it.investing.com/news/economic-indicators/italia-avanzo-commercio-extraue-novembre-cala-a-44-mld-euro--istat-3697812"
+    }
+   ],
+   "data": "2026-12-24"
+  },
+  {
+   "id": "2026-12-24-borsa-milano",
+   "cat": "Borsa",
+   "nastro": "Milano +1,10%, petrolio in forte calo",
+   "titolo": "Borsa, Milano sale dell'1,1% prima di Natale. Petrolio giù",
+   "evid": "sale dell'1,1%",
+   "sommario": "Mercoledì 23 dicembre, nell'ultima seduta prima di Natale, Piazza Affari ha chiuso in rialzo dell'1,10% insieme alle altre Borse europee. Il petrolio è sceso con forza.",
+   "numero": "+1,10%",
+   "nota": "51.193 punti",
+   "didascalia": "La variazione del Ftse Mib, l'indice delle 40 principali società della Borsa di Milano, mercoledì 23 dicembre 2026",
+   "breve": [
+    "Mercoledì 23 dicembre il Ftse Mib è salito dell'1,10% a 51.193 punti; Francoforte ha guadagnato l'1,41% e Parigi l'1,07%.",
+    "Il petrolio è sceso con forza dopo che il presidente americano Donald Trump ha detto di non avere in programma azioni militari contro l'Iran.",
+    "Lo spread tra Btp e Bund è salito a circa 106 punti base."
+   ],
+   "corpo": [
+    {
+     "h": "Come è andata",
+     "p": [
+      "Mercoledì 23 dicembre è stata l'ultima seduta prima della pausa di Natale. Il Ftse Mib, l'**indice** che riassume l'andamento delle 40 principali società quotate a Milano, ha chiuso in rialzo dell'1,10% a 51.193 punti.",
+      "Anche le altre Borse europee sono salite: Francoforte dell'1,41%, Parigi dell'1,07%. Gli scambi però sono stati più bassi del solito, come capita spesso nei giorni prima delle feste: le **azioni** comprate e vendute sono state meno della media delle ultime settimane."
+     ]
+    },
+    {
+     "h": "Chi è salito e chi è sceso",
+     "p": [
+      "Tra le grandi società il titolo migliore è stato Stellantis, il gruppo che produce auto come Fiat e Peugeot, con un +2,93%. Il titolo ha recuperato il calo di mercoledì 16 dicembre, legato a timori sui pagamenti ai fornitori, problemi che l'azienda ha poi escluso. Bene anche Unipol (+2,57%) e le banche.",
+      "In calo Nexi (−0,76%) e Amplifon (−0,64%). Eni è scesa dello 0,24% insieme al petrolio."
+     ]
+    },
+    {
+     "h": "Il petrolio",
+     "p": [
+      "Il petrolio è sceso con forza dopo che Donald Trump ha detto di non avere in programma azioni militari contro l'Iran, uno dei grandi paesi produttori. Il Brent, il petrolio di riferimento in Europa, è tornato sotto i 90 dollari al barile. Il prezzo del petrolio conta per tutti, perché da lì vengono benzina e gasolio."
+     ]
+    },
+    {
+     "h": "Lo spread e gli Stati Uniti",
+     "p": [
+      "Lo **spread** è la differenza tra quanto rende un **Btp**, il titolo di Stato italiano a dieci anni, e un **Bund**, l'equivalente tedesco. Misura quanto i mercati chiedono in più per prestare soldi all'Italia. Mercoledì 23 dicembre è salito a circa 106 **punti base**: un punto base è un centesimo di punto percentuale.",
+      "Negli Stati Uniti l'economia corre: nel terzo trimestre il **Pil**, il valore di tutto quello che si produce, è aumentato del 4,3% in ritmo annuo. Secondo gli operatori, dati così forti rendono più probabile che la **Fed**, la banca centrale americana, continui con tassi alti o li alzi ancora."
+     ]
+    }
+   ],
+   "perche": "La Borsa e il petrolio si muovono ogni giorno e una sola seduta dice poco sul lungo periodo. Il prezzo del petrolio e lo spread, però, arrivano nella vita di tutti: il primo nel costo del pieno, il secondo in quanto paga lo Stato per i suoi debiti.",
+   "fonti": [
+    {
+     "nome": "Teleborsa",
+     "titolo": "La chiusura di Piazza Affari e delle Borse europee (23 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/23/chiusura-in-denaro-per-milano-e-il-resto-dell-europa-185.html"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Rialzo prima di Natale, Stellantis e il petrolio (23 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/23/borsa-rialzo-pre-natalizio-a-milano-11-balzo-di-stellantis_e81e9d98-79cd-4629-bac7-09ea406c26d0.html"
+    },
+    {
+     "nome": "Money.it",
+     "titolo": "Indici e titoli del Ftse Mib alla chiusura (23 dicembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-in-rialzo-ftse-mib-23-12-2026"
+    },
+    {
+     "nome": "Borse.it",
+     "titolo": "Borse europee, spread, petrolio e dati americani (23 dicembre)",
+     "url": "https://www.borse.it/articolo/ultime-notizie/chiusura-positiva-per-le-borse-ue-petrolio-in-forte-calo-linflazione-usa-supera-le-attese"
+    }
+   ],
+   "data": "2026-12-24"
+  },
+  {
    "id": "2026-12-23-manovra-camera",
    "cat": "Tasse",
    "nastro": "Manovra, sì della Camera: ora il Senato",
