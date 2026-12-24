@@ -11,31 +11,25 @@
 @keyframes scende{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(-46px,calc(var(--h,330px)*1.120),0) rotate(320deg)}}
 @keyframes esala{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:1}100%{transform:translate3d(22px,calc(var(--h,330px)*-.8),0);opacity:0}}
 @keyframes lucciola{0%,100%{opacity:.1;transform:translate3d(0,0,0)}50%{opacity:1;transform:translate3d(14px,-18px,0)}}
-/* I luoghi in 3D: un quadro quadrato appoggiato in basso, con gli strati che si muovono. Su schermi larghi scende un po', così si vede la parete e non solo il pavimento */
+/* I luoghi: un quadro quadrato appoggiato in basso, fatto di strati piatti; alcuni si muovono. Su schermi larghi scende un po', così si vede la parete e non solo il pavimento */
 .diorama{position:absolute;inset:0;overflow:hidden;container-type:size}
 .diorama>div{position:absolute;left:50%;bottom:min(0px,calc(27cqh - 24cqw));width:max(100%,100cqh);aspect-ratio:1;transform:translateX(-50%)}
-.diorama img{position:absolute;inset:0;width:100%;height:auto;user-select:none;-webkit-user-select:none;pointer-events:none}
+.diorama svg{position:absolute;inset:0;display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;pointer-events:none}
 .apre .diorama>div{animation:l-entra 1.5s cubic-bezier(.16,.7,.2,1) backwards;transform-origin:50% 78%}
 @keyframes l-entra{from{scale:1.09}}
-.diorama .fermo{inset:auto}
 .diorama .gira{inset:auto;animation:l-gira var(--giro) linear infinite;animation-direction:var(--verso,normal)}
 .diorama .dondola{inset:auto;animation:l-dondola var(--giro) ease-in-out infinite alternate}
 .diorama .scorre{inset:auto;animation:l-scorre var(--giro) ease-in-out infinite alternate}
 .diorama .galleggia{inset:auto;animation:l-galleggia var(--giro) ease-in-out infinite alternate}
 .diorama .pulsa{inset:auto;animation:l-pulsa var(--giro) ease-in-out infinite alternate}
-/* la velatura dietro il titolo: il colore del posto che scende dall'alto */
-.diorama::after{content:"";position:absolute;inset:0;background:linear-gradient(104deg,color-mix(in srgb,var(--velo-l,var(--tinta)) 58%,transparent),color-mix(in srgb,var(--velo-l,var(--tinta)) 34%,transparent) 38%,transparent 68%);-webkit-mask:linear-gradient(#000 45%,transparent 72%);mask:linear-gradient(#000 45%,transparent 72%)}
-/* il fascio del faro */
-.diorama .faro{position:absolute;width:190%;aspect-ratio:1;margin:-95% 0 0 -95%;border-radius:50%;background:conic-gradient(from 248deg,transparent,#fff2b0 7deg 21deg,transparent 28deg,transparent 180deg,#fff2b0 187deg 201deg,transparent 208deg);-webkit-mask:radial-gradient(closest-side,#000a,transparent 82%);mask:radial-gradient(closest-side,#000a,transparent 82%);mix-blend-mode:screen;animation:l-faro 8s ease-in-out infinite alternate}
-@keyframes l-faro{from{rotate:-9deg}to{rotate:13deg}}
 @keyframes l-gira{to{rotate:360deg}}
 @keyframes l-dondola{from{rotate:calc(var(--quanto,5)*-1deg)}to{rotate:calc(var(--quanto,5)*1deg)}}
 @keyframes l-scorre{from{translate:calc(var(--quanto,3)*-1%) 0}to{translate:calc(var(--quanto,3)*1%) 0}}
 @keyframes l-galleggia{from{translate:0 calc(var(--quanto,3)*-1%)}to{translate:0 calc(var(--quanto,3)*1%)}}
 @keyframes l-pulsa{from{opacity:.55}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.aria{display:none}.diorama img,.diorama i{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.aria{display:none}.diorama svg{animation:none!important}}
 
-/* il colore che sale su un palazzo: gocce di vernice lucide saltano dal bordo mentre passa */
+/* il colore che sale su un palazzo: gocce di vernice saltano dal bordo mentre passa */
 .gocce{position:absolute;inset:0;pointer-events:none;z-index:2}
-.gocce i{position:absolute;left:var(--x);top:var(--y);width:var(--g);height:var(--g);margin:calc(var(--g)/-2);border-radius:50%;border:1.800px solid #191b21;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#fff0 42%) var(--k);opacity:0;animation:goccia .8s var(--t) cubic-bezier(.3,0,.7,1) forwards}
+.gocce i{position:absolute;left:var(--x);top:var(--y);width:var(--g);height:var(--g);margin:calc(var(--g)/-2);border-radius:50%;background:radial-gradient(circle at 42% 40%,var(--k) 58%,var(--z) 59%);opacity:0;animation:goccia .8s var(--t) cubic-bezier(.3,0,.7,1) forwards}
 @keyframes goccia{0%{opacity:1;transform:scale(.3)}45%{opacity:1;transform:translate(calc(var(--v)*.6),var(--s)) scale(1)}82%{opacity:1}100%{opacity:0;transform:translate(var(--v),16px) scale(.6)}}

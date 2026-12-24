@@ -28,7 +28,7 @@ function barraTelefono100(su,giu,ospite){
  if(e){if(su)e.dataset.su=su;if(giu)e.dataset.giu=giu;tingi100()}else if(su)tema100(su);
  if(giu&&ospite)ospite.style.background=giu;
 }
-const Cielo100=({W})=>W&&html`<div class="cielo100" aria-hidden="true" dangerouslySetInnerHTML=${{__html:W.fondale}}></div>`;
+function Cielo100({W}){const d=useMemo(()=>W?.fondale(),[W]);return W&&html`<div class="cielo100" aria-hidden="true" dangerouslySetInnerHTML=${{__html:d}}></div>`}
 const Rally100=({W,posa,alto=104})=>W&&html`<span class="rally100" aria-hidden="true" dangerouslySetInnerHTML=${{__html:W.rally(POSE100[posa]||'indica',alto)}}></span>`;
 // le pose che esistono anche in costume. Le altre si avvicinano
 const POSE100={...Object.fromEntries('calmo festeggia giusto indica insegna moneta occhiolino pensa saluta scrive telefono triste'.split(' ').map(p=>[p,p])),allena:'giusto',allena2:'giusto',sfida:'pensa',coach:'saluta',coach2:'insegna',re:'festeggia',re2:'festeggia','festa-grad':'festeggia',sbircia:'occhiolino'};

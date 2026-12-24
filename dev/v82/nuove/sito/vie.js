@@ -10,10 +10,10 @@ export function citta(ospite,{leggi,azioni}){
   const pagina=h('div',{class:'vie'},h('header',{},h('div',{class:'riga-t'},h('button',{type:'button',class:'tasto','aria-label':'Indietro',onclick:()=>azioni.indietro()},raw(ico('sx',24,3))),h('h1',{},'La città')),h('label',{class:'campo'},raw(ico('lente',21,2.6)),campo,via),zone),corpo,esito);
   let attesa;radice.querySelector('.vie')?.remove();radice.append(pagina);azioni.tinta?.(getComputedStyle(pagina.querySelector('header')).backgroundColor,getComputedStyle(pagina).backgroundColor);
 
-  // una strada vista di fianco. Si disegna solo quando sta per entrare nello schermo
-  const occhio=new IntersectionObserver(v=>{for(const x of v)if(x.isIntersecting){occhio.unobserve(x.target);disegna(x.target)}},{root:pagina,rootMargin:'500px 0px'});
+  // una strada vista di fianco. Si disegna quando sta per entrare nello schermo e si toglie quando è lontana: 269 palazzi tutti insieme sarebbero troppi
+  const occhio=new IntersectionObserver(v=>{for(const x of v)if(!x.isIntersecting)x.target.replaceChildren();else if(!x.target.firstChild)disegna(x.target)},{root:pagina,rootMargin:'700px 0px'});
   function disegna(e){const c=tutti().find(x=>x.k===e.dataset.k),n=c.q.length,qui=Math.max(0,c.q.findIndex(q=>q<1)),w=mondo(c.k,qui+1);e.style.background=w.css['--tinta'];e.classList.toggle('notte',!!w.notte);
-    e.innerHTML=w.fondale()+`<span class="case">${c.q.map((q,i)=>`<i>${dipinto(mondo(c.k,i+1).edificio,q,{alto:n>10?66:n>8?74:n>6?84:98})}</i>`+(c.k===S.qui&&i===qui?rally('calmo',w.costume,n>8?44:52):'')).join('')}</span>`}
+    e.innerHTML=w.fondale(true)+`<span class="case">${c.q.map((q,i)=>`<i>${dipinto(mondo(c.k,i+1).edificio,q,{alto:n>10?66:n>8?74:n>6?84:98})}</i>`+(c.k===S.qui&&i===qui?rally('calmo',w.costume,n>8?44:52):'')).join('')}</span>`}
   const scheda=c=>{const n=c.q.filter(q=>q>=1).length,p=c.q.some(q=>q>0),e=h('span',{class:'scena','data-k':c.k,'aria-hidden':'true'});e.style.background=mondo(c.k,1).css['--tinta'];occhio.observe(e);
     return h('button',{type:'button',class:'strada'+(c.k===S.qui?' qui':''),onclick:()=>azioni.strada(c.k)},e,h('span',{class:'nome'},h('span',{},h('small',{},QUARTIERI[c.k]),h('b',{},c.t)),h('em',{class:n===c.q.length?'si':p?'parte':''},n===c.q.length?'A colori':p?`${n} su ${c.q.length}`:`${c.q.length} posti`)))};
   function mostra(){

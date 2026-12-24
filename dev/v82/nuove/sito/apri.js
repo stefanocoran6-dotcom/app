@@ -44,7 +44,7 @@ export async function apertura(ospite,{avanti,salvataggio}){
 /* Un posto della città per le schermate che non sono disegnate dal motore: il capitolo k-c, oppure un posto fisso ('news', 'coach'…) */
 const posti=new Map();
 export const posto=(k,c)=>{const id=k+(c||'');if(!posti.has(id)){const W=c?mondo(k,c):luogo(k),q=W.css;
-  posti.set(id,{id,nome:W.nome,notte:!!W.notte,fondale:W.fondale(),colori:{'--tinta100':q['--tinta'],'--foglio100':W.notte?'#f6f5ff':q['--foglio'],'--cta100':q['--cta'],'--ora100':q['--ora'],'--bordo100':q['--bordo-fig'],'--scritta100':q['--scritta']??'#121b2f','--piano100':q['--scritta-piano']??'#33405a'},
+  posti.set(id,{id,nome:W.nome,notte:!!W.notte,fondale:()=>W.fondale(),colori:{'--tinta100':q['--tinta'],'--foglio100':W.notte?'#f6f5ff':q['--foglio'],'--cta100':q['--cta'],'--ora100':q['--ora'],'--bordo100':q['--bordo-fig'],'--scritta100':q['--scritta']??'#121b2f','--piano100':q['--scritta-piano']??'#33405a'},
     edificio:alto=>dipinto(W.edificio,1,{alto}),rally:(posa,alto)=>rally(posa,W.costume,alto)})}
   return posti.get(id)};
 /* Quando i disegni che si vedono sono arrivati, o comunque dopo un attimo */

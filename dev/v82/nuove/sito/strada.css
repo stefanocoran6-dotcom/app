@@ -29,7 +29,6 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .cielo,.via{position:absolute;inset:0 0 auto;height:var(--h);transform:translate3d(0,var(--sy),0);will-change:transform;overflow:hidden}
 .via{overflow:visible;pointer-events:none}
 .cielo .f{position:absolute;inset:0 -40px;overflow:hidden;opacity:0;will-change:opacity,transform}
-.cielo .fondale{position:absolute;inset:0;width:100%;height:100%}
 .fila{position:absolute;inset:0;will-change:transform}
 .posto{position:absolute;bottom:calc(var(--pav) - 9px);transform:translate3d(-50%,0,0);transform-origin:50% 100%}
 .posto>svg{display:block;height:var(--alto,130px);width:auto;transform-origin:50% 100%}
@@ -140,7 +139,6 @@ button.riga:active{background:#ffffff70!important}
 .manifesto b{font-size:16.500px;line-height:1.17;font-weight:780;letter-spacing:-.01em;margin-top:7px;text-wrap:pretty}
 .manifesto small{color:#4b5670}
 .poster{position:relative;display:block;aspect-ratio:1/1.080;border:2.500px solid var(--nero);border-radius:20px;overflow:hidden;isolation:isolate}
-.poster .fondale{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .poster .p-casa{position:absolute;left:41%;bottom:9.500%;transform:translateX(-50%)}
 .poster .p-casa>svg{display:block;height:min(108px,29vw);width:auto}
 .poster .rally{position:absolute!important;right:7%;bottom:8%}
@@ -183,7 +181,6 @@ button.riga:active{background:#ffffff70!important}
 .strada:active{transform:scale(.985)}
 .strada.qui{box-shadow:0 0 0 4px #ffda48}
 .scena{position:relative;display:block;height:138px;overflow:hidden;isolation:isolate}
-.scena .fondale{position:absolute;inset:auto 0 0;width:100%;height:auto;aspect-ratio:393/380;z-index:-1}
 .case{position:absolute;inset:auto 0 9px;display:flex;align-items:flex-end;justify-content:space-evenly;padding:0 8px}
 .case i{display:block;flex:0 1 auto;margin-inline:-5px}
 .case i>svg{display:block;max-width:100%;overflow:visible}

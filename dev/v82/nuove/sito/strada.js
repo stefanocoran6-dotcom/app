@@ -36,6 +36,8 @@ export function strada(ospite,{leggi,azioni}){
   const fatte=c=>c.righe.filter(r=>r.fatta).length,quota=c=>c.righe.length?Math.min(1,fatte(c)/c.righe.length):1,finito=c=>c.righe.length&&fatte(c)===c.righe.length&&c.tetto!=='pronto';
   // il colore arriva in cima solo quando il capitolo è finito davvero, prova compresa
   const colore=c=>finito(c)?1:quota(c)*.92,casa=(i,q=colore(cap[i]))=>{const w=W(i);return dipinto(w.edificio,q,{alto:200,titolo:w.nome})};
+  // un palazzo è fatto di centinaia di pezzi: si disegnano solo quelli che si stanno per vedere
+  const vicini=()=>posti.forEach((e,j)=>{const d=Math.abs(j-qui);if(d<=2&&!e.firstChild)e.innerHTML=casa(j);else if(d>4&&e.firstChild)e.replaceChildren()});
 
   /* ---- misure: il pavimento del fondale è a 42 su 380 dal basso, e tutto ci poggia sopra ---- */
   function misura(){
@@ -64,6 +66,7 @@ export function strada(ospite,{leggi,azioni}){
   function arriva(n,subito){
     qui=n;const w=W(n),c=cap[n];veste(tutta,w);azioni.tinta?.(w.css['--tinta'],w.css['--foglio']);fumetto.hidden=true;
     for(const j of[n-1,n,n+1])if(cap[j])riempi(j);
+    vicini();
     omino.innerHTML=(subito?'':'<span class="sbuffo" aria-hidden="true"></span>')+rally(c.righe.length&&fatte(c)===c.righe.length?'giusto':subito?'saluta':'calmo',w.costume,120);
     omino.dataset.n=n;proporziona(n);segna();prima.hidden=n===0;dopo.hidden=n===cap.length-1;
     fogli.forEach((s,j)=>{s.inert=j!==n;if(j!==n)s.scrollTop=0});alza()}
@@ -130,7 +133,7 @@ export function strada(ospite,{leggi,azioni}){
   function vai(n){n=Math.max(0,Math.min(cap.length-1,n));giro.scrollTo({left:n*larga,behavior:calma()||Math.abs(n-qui)>3?'instant':'smooth'});if(calma()||Math.abs(n-qui)>3){p=n;arriva(n);muovi()}}
   function monta(){
     cap=S.cap;posti.length=0;fogli.length=0;for(const e of fondi.values())e.remove();fondi.clear();
-    fila.replaceChildren(...cap.map((c,j)=>{const e=raw(casa(j),'posto');e.style.left=`calc(var(--centro) + ${j} * var(--passo))`;posti.push(e);return e}));
+    fila.replaceChildren(...cap.map((c,j)=>{const e=h('span',{class:'posto'});e.style.left=`calc(var(--centro) + ${j} * var(--passo))`;posti.push(e);return e}));
     giro.replaceChildren(...cap.map((c,j)=>{const s=h('section',{class:'cap','aria-label':`Capitolo ${c.n}: ${c.q}`});fogli.push(s);return s}));
     qui=indice(S.qui);arriva(qui,true);misura()}
 
@@ -146,11 +149,11 @@ export function strada(ospite,{leggi,azioni}){
   function aggiorna(){
     const N=leggi(),prima=cap.map(c=>colore(c)),fermo=senza(N)===senza(S),altro=N.k!==S.k||N.cap.length!==cap.length;S=N;cap=N.cap;
     if(altro)return monta();
-    const n=indice(S.qui),su=[];if(!fermo){prima.forEach((q,j)=>{const a=colore(cap[j]);if(a>q)su.push([j,q]);else if(a<q)posti[j].innerHTML=casa(j)});
+    const n=indice(S.qui),su=[];if(!fermo){prima.forEach((q,j)=>{const a=colore(cap[j]);if(a>q)su.push([j,q]);else if(a<q&&posti[j].firstChild)posti[j].innerHTML=casa(j)});
       segna();fogli.forEach((s,j)=>{if(s.dataset.pieno)riempi(j,true)})}
     // si guarda crescere il posto da cui si torna
     if(n!==qui){giro.scrollLeft=n*larga;p=n;arriva(n,true);muovi()}
-    for(const[j,q]of su)j===n?cresci(j,q):posti[j].innerHTML=casa(j)}
+    for(const[j,q]of su)if(j===n)cresci(j,q);else if(posti[j].firstChild)posti[j].innerHTML=casa(j)}
   const tasti=e=>{if(mostra||e.target.closest?.('input,textarea'))return;if(e.key==='ArrowRight')vai(qui+1);else if(e.key==='ArrowLeft')vai(qui-1)};
   const occhio=new ResizeObserver(misura);occhio.observe(tutta);tutta.addEventListener('keydown',tasti);
   monta();
@@ -161,4 +164,4 @@ export function strada(ospite,{leggi,azioni}){
 /* un posto come manifesto: fondale, edificio, Rally. Lo usano la strada e la mappa della città */
 export function manifesto(k,c,q=1,costume=true){
   const w=mondo(k,c),e=h('span',{class:'poster'+(w.notte?' notte':''),'aria-hidden':'true'});e.style.background=w.css['--tinta'];
-  e.innerHTML=w.fondale()+`<span class="p-casa">${dipinto(w.edificio,q,{alto:100})}</span>`+(costume?rally('calmo',w.costume,44):'');return e}
+  e.innerHTML=w.fondale(true)+`<span class="p-casa">${dipinto(w.edificio,q,{alto:100})}</span>`+(costume?rally('calmo',w.costume,44):'');return e}

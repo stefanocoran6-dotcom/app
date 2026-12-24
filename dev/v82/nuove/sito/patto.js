@@ -1,7 +1,8 @@
 // La stanza diversa: una trattativa con la bilancia. Chi compra ha dei limiti, e li dice solo quando li superi.
 // Nessun numero sta qui: prezzo, tasso, prima offerta, leve, limiti e battute arrivano dai dati della lezione.
 import {fmt,riempi} from './conti.js';
-import {OGG} from './oggetti.js';
+import {reso} from './oggetti.js';
+import {T as TINTE,vol,tr,rr,el,terra,taglio,fresco} from './mano.js';
 const va=(i,n)=>(1-(1+i)**-n)/i;
 const tondo=(x,d)=>Math.round((x+Number.EPSILON)*10**d)/10**d;
 /* quanto vale oggi un'offerta: a subito, n rate da r, la prima tra q mesi. Si arrotonda a ogni passaggio come nel conto che si vede alla fine:
@@ -11,19 +12,17 @@ export const oggi=(o,i)=>conto(o,i).v;
 export const somma=o=>o.a+o.r*o.n;
 /* che cosa non va a chi compra, nell'ordine in cui lo dice. Se manca poco lo fa capire */
 export const rifiuta=(o,L)=>o.q<L.q?'q':o.n>L.n?'n':o.r>L.r?(o.r<=L.r*1.15?'rq':'r'):o.a>L.a?(o.a<=L.a*1.2?'aq':'a'):null;
-const MESI=q=>q===1?'un mese':q===12?'un anno':q+' mesi',NERO='#191b21';
+const MESI=q=>q===1?'un mese':q===12?'un anno':q+' mesi';
 
 export const patto=T=>{const{h,raw,testo,schermo,cta,foglio,esito,pagina,cornice,scena,corsa,segui,st,info,testata,accendi,finisci,calma,segnaScelta}=T;
   /* la bilancia: a sinistra quello che vendi, a destra quello che ti danno, visto da oggi */
-  const bilancia=(cosa,prezzo)=>{const[v,d]=OGG[cosa],[w,a]=v.split(' ').map(Number),q=88/w;
-    const piatto=`<path d="M0 0L-46 64M0 0L46 64" stroke-width="2"/>`,sotto=`<path d="M-54 64H54Q46 83 0 83T-54 64z" fill="#fff"/>`;
-    const e=raw(`<svg viewBox="0 4 340 146" role="img" aria-label="La bilancia"><g stroke="${NERO}" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round" fill="none">
-      <path d="M170 30V134" stroke-width="7"/><path d="M130 144h80l-9-12h-62z" fill="#eaa84f"/>
-      <g class="sx">${piatto}<svg x="-44" y="${64-a*q}" width="88" height="${a*q}" viewBox="${`0 0 ${w} ${a}`}" overflow="visible" stroke-width="${2.6/q}">${d}</svg>${sotto}</g>
-      <g class="dx">${piatto}<g class="soldi"></g>${sotto}</g>
-      <g class="asta"><path d="M-96 0H96" stroke-width="7"/><circle r="7.500" fill="#ffda48"/></g></g></svg>`,'bilancia-p'),q1=s=>e.querySelector(s);
+  const bilancia=(cosa,prezzo)=>{const f=reso(cosa),q=Math.min(96/f.w,70/f.h),w=f.w*q,a=f.h*q;
+    const catene=tr('M0 0L-45 65M0 0L45 65',TINTE.acciaio[1],2.4),piatto=()=>vol('M-55 64H55Q51 84 24 85H-24Q-51 84 -55 64Z','oro',{luce:[4,4.5],lampo:[-32,70,12,2.4,0]});
+    const e=raw(`<svg viewBox="0 4 340 146" role="img" aria-label="La bilancia">${fresco(terra(170,144,60,5)+vol(rr(163.500,30,13,108,6),'viola',{luce:[5,0]})+vol('M124 145Q126 130 148 129H192Q214 130 216 145Z','viola',{luce:[5,4],lampo:[146,133.500,9,2,-6]})+
+      `<g class="sx">${catene}<image href="${f.src}" x="${(-w/2).toFixed(1)}" y="${(66-a*f.b).toFixed(1)}" width="${w.toFixed(1)}" height="${a.toFixed(1)}"/>${piatto()}</g><g class="dx">${catene}<g class="soldi"></g>${piatto()}</g>`+
+      `<g class="asta">${vol(rr(-101,-5.500,202,11,5.500),'oro',{luce:[0,3]})+vol(el(-96,0,6.500),'corallo',{luce:[1.800,1.800]})+vol(el(96,0,6.500),'corallo',{luce:[1.800,1.800]})+vol(el(0,0,12),'corallo',{luce:[3,3],lampo:[-4,-5,3.600,2,-28]})}</g>`)}</svg>`,'bilancia-p'),q1=s=>e.querySelector(s);
     let ang=0,meta=0,giro;const posa=()=>{const r=ang*Math.PI/180,x=96*Math.cos(r),y=96*Math.sin(r);q1('.asta').setAttribute('transform',`translate(170 32) rotate(${ang.toFixed(2)})`);q1('.sx').setAttribute('transform',`translate(${(170-x).toFixed(1)} ${(32-y).toFixed(1)})`);q1('.dx').setAttribute('transform',`translate(${(170+x).toFixed(1)} ${(32+y).toFixed(1)})`)};
-    const pesa=val=>{const n=Math.max(1,Math.min(12,Math.round(val/1000)));q1('.soldi').innerHTML=Array.from({length:n},(_,k)=>{const col=k%2?14:-14,al=Math.floor(k/2)*7;return`<path d="M${col-15} ${62-al}v-5a15 4.500 0 0 1 30 0v5a15 4.500 0 0 1-30 0z" fill="${k>=n-2?'#ffda48':'#ffb332'}" stroke-width="1.800"/>`}).join('');
+    const pesa=val=>{const n=Math.max(1,Math.min(12,Math.round(val/1000)));q1('.soldi').innerHTML=fresco(Array.from({length:n},(_,k)=>taglio((k%2?14:-14)-16,56-Math.floor(k/2)*8,32,11)).join(''));
       meta=Math.max(-13,Math.min(13,(val-prezzo)/prezzo*95));cancelAnimationFrame(giro);if(calma){ang=meta;return posa()}const passo=()=>{ang+=(meta-ang)*.2;if(Math.abs(meta-ang)<.06)ang=meta;posa();if(ang!==meta&&e.isConnected)giro=requestAnimationFrame(passo)};posa();giro=requestAnimationFrame(passo)};
     return{e,pesa}};
 

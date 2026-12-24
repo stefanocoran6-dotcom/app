@@ -3,7 +3,7 @@ import json,re,sys,glob,os,random,runpy,collections
 Q=os.path.dirname(os.path.abspath(__file__)); SITO=os.path.join(Q,'..') if os.path.exists(os.path.join(Q,'..','index.html')) else os.path.join(Q,'..','sito'); sys.path.insert(0,Q)
 import scrivi
 prog=json.load(open(f'{SITO}/lezioni.json')); PR={(l['k'],l['c'],l['i']):l for l in prog}
-OGG=set(re.findall(r'^  (\w+):\[',open(f'{SITO}/oggetti.js',encoding='utf-8').read(),re.M)); guai=[]; avvisi=[]
+OGG=set(re.findall(r'"(\w+)":\[',open(f'{SITO}/resi.js',encoding='utf-8').read())); guai=[]; avvisi=[]
 def guaio(l,t): guai.append(f"{l['corso']}.{l['cap']}.{l['i']}: {t}")
 def avviso(l,t): avvisi.append(f"{l['corso']}.{l['cap']}.{l['i']}: {t}")
 for f in sorted(glob.glob(f'{Q}/testi/*.py')):

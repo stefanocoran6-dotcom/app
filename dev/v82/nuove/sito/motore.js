@@ -4,13 +4,14 @@ import {FIG as VECCHIE,LEVE,LEG,num} from './disegni.js';
 import {calcola,contesto,fmt,riempi} from './conti.js';
 import {rally,dipinto,colora,aria} from './mondi.js';
 import {oggetto,brillante} from './oggetti.js';
-import {K,NERO,sfuma,url,fondo,blocco,palla,tubo,piano,nodo,freccia,SAGOME} from './materia.js';
+import {K,INCHIOSTRO,veste,blocco,palla,tubo,piano,nodo,freccia,filo,SAGOME} from './materia.js';
 import {patto} from './patto.js';
 import {palestra} from './palestra.js';
 
 /* ---------- figure: sempre su fondo bianco, con i colori dell'app ---------- */
 const esc=t=>String(t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
-const svg=(w,hh,b,lab)=>`<svg viewBox="0 0 ${w} ${hh}" role="img" aria-label="${esc(lab)}"><g stroke="${NERO}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">${sfuma(b)}</g></svg>`;
+const svg=(w,hh,b,lab)=>`<svg viewBox="0 0 ${w} ${hh}" role="img" aria-label="${esc(lab)}"><g stroke="${INCHIOSTRO}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">${b}</g></svg>`;
+const NOTO='#4a4f86'; // un punto che si sa già
 let ALTO=1; // quanto può crescere in altezza una figura, se nello schermo c'è posto
 const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" stroke="none" ${o}>${esc(t)}</text>`;
 const MEZZO='text-anchor="middle"',FINE='text-anchor="end"',TENUE='style="font-weight:560;fill:#4b5670"',ALONE='stroke:#fff;stroke-width:4.5px;paint-order:stroke;stroke-linejoin:round';
@@ -28,18 +29,18 @@ const bel=x=>{const e=10**Math.floor(Math.log10(Math.abs(x)||1));return Math.cei
 const DIS={
   // barre orizzontali: r=[etichetta,[[valore,colore,testo?],…],in fondo?]
   barre(f,c,h){const R=f.r.map(([l,p,e])=>[riempi(l,c),p.map(([v,k,t])=>[Math.max(0,calcola(v,c)),k,t==null?'':riempi(t,c)]),e==null?'':riempi(e,c)]),mx=f.max?calcola(f.max,c):Math.max(1e-9,...R.map(r=>r[1].reduce((a,x)=>a+x[0],0)));
-    return h('div',{class:'fb'},R.map(([l,p,e],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},e)),h('div',{class:'fb-b'},p.filter(x=>x[0]>0).map(([v,k,t])=>h('i',{style:`width:${(v/mx*100).toFixed(2)}%;--c:${K[k]}`},t))))))},
+    return h('div',{class:'fb'},R.map(([l,p,e],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},e)),h('div',{class:'fb-b'},p.filter(x=>x[0]>0).map(([v,k,t])=>h('i',{style:`width:${(v/mx*100).toFixed(2)}%;${veste(K[k])}`},t))))))},
   // colonne nel tempo: x=[etichette] oppure n=[da,a]; s=[[nome,colore,valori o conto in t],…]
   colonne(f,c){const X=f.n?Array.from({length:Math.round(calcola(f.n[1],c)-calcola(f.n[0],c))+1},(_,i)=>calcola(f.n[0],c)+i):f.x.map((_,i)=>i);
     const S=f.s.map(([nome,k,e])=>[nome,k,X.map((t,i)=>Array.isArray(e)?calcola(e[i],{...c,t}):calcola(e,{...c,t}))]);
     const alti=X.map((_,i)=>S.reduce((a,s)=>a+Math.max(0,s[2][i]),0)),bassi=X.map((_,i)=>S.reduce((a,s)=>a+Math.min(0,s[2][i]),0));
-    const mx=Math.max(f.max!=null?calcola(f.max,c):0,...alti,1e-9),mn=Math.min(f.min!=null?calcola(f.min,c):0,...bassi),W=320,H=Math.round(196*ALTO),w=(W-19)/X.length,L=Math.min(w*.8,54),d=fondo(L),e=d*.62,su=(f.et?20:8)+e,giu=mn<0&&f.et?42:27,Y=v=>su+(mx-v)/(mx-mn)*(H-su-giu),fino=f.fino!=null?calcola(f.fino,c):Infinity;let b=piano(2,W-2,Y(0)),cifre='';
-    X.forEach((t,i)=>{let a=0,z=0;const x=4+i*w+(w-L)/2;b+=`<g class="blocchi" ${alti[i]<=0&&bassi[i]<0?'data-giu="1" ':''}data-r="${i+1}" opacity="${t<=fino?1:.16}" stroke-width="${X.length>24?.9:X.length>14?1.2:2}">`;const vivi=S.filter(s=>s[2][i]>0).length;let u=0;
-      for(const[,k,v]of S){const q=v[i];if(!q)continue;const y0=q>0?a:z,y1=y0+q;q>0?(a=y1,u++):z=y1;b+=blocco(x,Math.min(Y(y0),Y(y1)),L,Math.max(.8,Math.abs(Y(y1)-Y(y0))),K[q<0?f.neg??'c':k],d,q>0&&u===vivi)}b+='</g>';
-      if(f.et&&t<=fino){const q=a+z;cifre+=tx(x+(L+d*.7)/2,q>=0?Y(Math.max(a,0))-5-(a>0?e:7):Y(z)+15,fmt(q,f.et),MEZZO+` style="font-size:12px${f.linea?';'+ALONE:''}"`)}});
+    const mx=Math.max(f.max!=null?calcola(f.max,c):0,...alti,1e-9),mn=Math.min(f.min!=null?calcola(f.min,c):0,...bassi),W=320,H=Math.round(196*ALTO),w=(W-19)/X.length,L=Math.min(w*.8,54),su=f.et?22:9,giu=mn<0&&f.et?42:27,Y=v=>su+(mx-v)/(mx-mn)*(H-su-giu),fino=f.fino!=null?calcola(f.fino,c):Infinity;let b=piano(2,W-2,Y(0)),cifre='';
+    X.forEach((t,i)=>{let a=0,z=0;const x=4+i*w+(w-L)/2;b+=`<g class="blocchi" ${alti[i]<=0&&bassi[i]<0?'data-giu="1" ':''}data-r="${i+1}" opacity="${t<=fino?1:.16}">`;const vivi=S.filter(s=>s[2][i]>0).length,morti=S.filter(s=>s[2][i]<0).length,st=w>7?1.8:.7;let u=0,g=0;
+      for(const[,k,v]of S){const q=v[i];if(!q)continue;const y0=q>0?a:z,y1=y0+q;q>0?(a=y1,u++):(z=y1,g++);b+=blocco(x,Math.min(Y(y0),Y(y1))+(q<0&&g===1?5:0),L,Math.max(.8,Math.abs(Y(y1)-Y(y0))-(q<0&&g===1?5:0)),K[q<0?f.neg??'c':k],q>0?(u===vivi?1:0):g===morti?-1:0,(q>0?u:g)>1?st:0)}b+='</g>';
+      if(f.et&&t<=fino){const q=a+z;cifre+=tx(x+L/2,q>=0?Y(Math.max(a,0))-(a>0?6:9):Y(z)+15,fmt(q,f.et),MEZZO+` style="font-size:12px${f.linea?';'+ALONE:''}"`)}});
     if(f.linea){const y=calcola(f.linea[0],c),nome=riempi(f.linea[1],c),lun=nome.length*6.9,st='font-weight:600;fill:#3b4560',
         // c'è posto fra da e a, fra le altezze su1 e giu1? contano le colonne e i loro numeri
-        libero=(da,a,su1,giu1)=>!X.some((_,i)=>{const x=4+i*w+(w-L)/2;return alti[i]>0&&x+L>da&&x<a&&Y(alti[i])-e-(f.et?17:0)<giu1&&su1<Y(0)});
+        libero=(da,a,su1,giu1)=>!X.some((_,i)=>{const x=4+i*w+(w-L)/2;return alti[i]>0&&x+L>da&&x<a&&Y(alti[i])-(f.et?18:0)<giu1&&su1<Y(0)});
       b+=`<path d="M2 ${Y(y)}h${W-4}" stroke-dasharray="5 5" stroke-width="1.8"/>`;
       // il nome sta sulla linea, a destra o a sinistra; se ci passano le colonne va in alto con il suo trattino
       b+=libero(W-4-lun,W-4,Y(y)-18,Y(y)-5)?tx(W-4,Y(y)-6,nome,FINE+` style="${st}"`):libero(4,4+lun,Y(y)-18,Y(y)-5)?tx(4,Y(y)-6,nome,`style="${st}"`):
@@ -53,7 +54,7 @@ const DIS={
     for(const[y,l,lato]of f.yl??[]){const q=calcola(y,c);b+=`<path d="M4 ${Y(q)}h${W-8}" stroke-width="1.4" stroke-dasharray="3 6" stroke="#8a94a8"/>`;b+=lato?tx(W-6,Y(q)-6,riempi(l,c),TENUE+' '+FINE):tx(6,Y(q)-5,riempi(l,c),TENUE)}
     if(mn<=0)b=(mn<0?`<path d="M4 ${Y(0)}h${W-8}"/>`:piano(2,W-2,Y(0)))+b;const base=Y(Math.max(mn,Math.min(0,mx)));
     const D=S.map(([,,p])=>p.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('')); // prima tutte le velature, poi le linee: nessuna linea resta coperta
-    S.forEach(([,k,p],j)=>{if(p.length>1&&k!=='b')b+=`<g class="tira" data-r="${j+1}"><path class="velina" d="${D[j]}L${X(p.at(-1)[0]).toFixed(1)} ${base.toFixed(1)}L${X(p[0][0]).toFixed(1)} ${base.toFixed(1)}z" fill="${url('a',K[k])}" fill-opacity="${S.length>1?.55:.9}" stroke="none"/></g>`});
+    S.forEach(([,k,p],j)=>{if(p.length>1&&k!=='b')b+=`<g class="tira" data-r="${j+1}"><path class="velina" d="${D[j]}L${X(p.at(-1)[0]).toFixed(1)} ${base.toFixed(1)}L${X(p[0][0]).toFixed(1)} ${base.toFixed(1)}z" fill="${K[k]}" fill-opacity="${S.length>1?.2:.3}" stroke="none"/></g>`});
     S.forEach(([,k],j)=>{b+=`<g class="tira" data-r="${j+1}">${tubo(D[j],K[k])}</g>`});
     const mete=(f.punti??[]).map(([x,i,l])=>{const q=calcola(x,c);if(q<a||q>z)return null;const e=f.s[i][2],y=Array.isArray(e)?S[i][2].find(p=>Math.abs(p[0]-q)<1e-9)?.[1]:calcola(e,{...c,x:q});return y==null?null:[X(q),Y(y),l&&riempi(l,{...c,x:q,y}),K[S[i][1]]]}).filter(Boolean);
     for(const[px,py,,k]of mete)b+=palla(Math.min(W-10,Math.max(10,px)),py,8.4,k);
@@ -68,42 +69,42 @@ const DIS={
     const G=[...new Set(P.map(q=>q[2]))]; // le parti da accendere: prima i punti, colore per colore, poi le rette, poi le distanze
     if(f.scarti)b+=`<g data-r="${G.length+f.rette.length+1}">`+P.map(([x,y])=>`<path d="M${X(x)} ${Y(y)}V${Y(calcola(f.rette[0][0],{...c,x}))}" stroke-width="2" stroke="#d2694a"/>`).join('')+'</g>';
     (f.rette??[]).forEach(([e,k,da,al],i)=>{const u=calcola(da??a,c),v=calcola(al??z,c),d=`M${X(u)} ${Y(calcola(e,{...c,x:u}))}L${X(v)} ${Y(calcola(e,{...c,x:v}))}`;b+=`<g class="tira" data-r="${G.length+i+1}">${tubo(d,K[k],4)}</g>`});
-    G.forEach((g,i)=>{b+=`<g data-r="${i+1}">`+P.filter(q=>q[2]===g).map(([x,y,k])=>palla(X(x),Y(y),P.length>30?4.2:6.6,K[k],P.length>30?1.2:1.8)).join('')+'</g>'});
+    G.forEach((g,i)=>{b+=`<g data-r="${i+1}">`+P.filter(q=>q[2]===g).map(([x,y,k])=>palla(X(x),Y(y),P.length>30?4.2:6.6,K[k],P.length>30?.7:1.4)).join('')+'</g>'});
     for(const[x,l]of f.xl??[]){const q=X(calcola(x,c));b+=tx(Math.min(W-3,Math.max(3,q)),H-6,riempi(l,c),(q<34?'':q>W-50?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Punti sparsi')},
   // due o quattro figure piccole, una accanto all'altra: f=[[nome,figura],…]
   quadro(f,c,h){return h('div',{class:'quadro'},f.f.map(([n,g],i)=>{const r=DIS[g.t](g,c,h),e=h('figure',{'data-r':i+1},h('figcaption',{},n));if(typeof r==='string'){const d=h('div',{});d.innerHTML=r;e.append(d)}else e.append(r);return e}))},
   // tanti intervalli attorno a un valore vero: verdi se lo prendono, arancioni se lo mancano
   intervalli(f,c){const[a,z]=f.x.map(v=>calcola(v,c)),V=f.v,W=320,r=Math.min(18,190/Math.max(8,V.length)),H=30+r*Math.max(8,V.length),X=x=>10+(Math.min(z,Math.max(a,x))-a)/(z-a)*(W-20),o=calcola(f.vero,c);let b=`<path d="M${X(o)} 4V${H-20}" stroke-width="2" stroke-dasharray="5 5"/>`;
-    V.forEach(([l,u],i)=>{const y=10+r*(i+.5),si=l<=o&&u>=o;const q=Math.min(5.4,r*.42);b+=`<g data-r="${i+1}"><path d="M${X(l)} ${y}H${X(u)}" stroke-width="${q+Math.min(3.4,r*.3)}"/><path d="M${X(l)} ${y}H${X(u)}" stroke-width="${q}" stroke="${K[si?'m':'c']}"/><path d="M${X(l)} ${y-q*.2}H${X(u)}" stroke-width="${q*.26}" stroke="#fff" stroke-opacity=".8"/></g>`});
+    V.forEach(([l,u],i)=>{const y=10+r*(i+.5),si=l<=o&&u>=o;const q=Math.min(5.4,r*.42);b+=`<g data-r="${i+1}">${tubo(`M${X(l)} ${y}H${X(u)}`,K[si?'m':'c'],q)}</g>`});
     for(const[x,l]of f.xl??[])b+=tx(X(calcola(x,c)),H-4,riempi(l,c),MEZZO+' '+TENUE);return svg(W,H,b,f.lab??`${V.filter(([l,u])=>l<=o&&u>=o).length} intervalli su ${V.length} prendono il valore vero`)},
   // n sagome, le prime «pieni» colorate
   griglia(f,c){const n=calcola(f.n,c),p=Math.round(calcola(f.pieni??0,c)),col=f.col??10,s=316/col,r=Math.ceil(n/col),k=K[f.c??'g'],F=SAGOME[f.forma??'punto'];let b='';
     const tinte=(f.gruppi??[]).flatMap(([q,t],j)=>Array(Math.round(calcola(q,c))).fill([K[t],j+1]));
-    for(let i=0;i<n;i++){const t=f.gruppi?tinte[i]?.[0]:i<p?k:null;b+=`<g ${tinte[i]?`data-r="${tinte[i][1]}" `:''}transform="translate(${(i%col+.5)*s+2} ${(Math.floor(i/col)+.5)*s+2})" stroke-width="${col>20?.8:1.7}">${F(s,t)}</g>`}
+    for(let i=0;i<n;i++){const t=f.gruppi?tinte[i]?.[0]:i<p?k:null;b+=`<g ${tinte[i]?`data-r="${tinte[i][1]}" `:''}transform="translate(${(i%col+.5)*s+2} ${(Math.floor(i/col)+.5)*s+2})">${F(s,t)}</g>`}
     return svg(320,r*s+4,b,f.lab??`${p} su ${n}`)},
   // un foglio: righe [voce, valore, stile?] con stile «tot», «sez» o «meno»
   foglio(f,c,h){return h('div',{class:'ff'},f.titolo&&h('p',{class:'ff-t'},f.titolo),f.righe.map(([a,b,s])=>h('p',{class:s??''},h('span',{},riempi(a,c)),b==null?null:h('b',{},riempi(b,c)))))},
   // tappe in fila: [quando, che cosa, colore?]
-  tempo(f,c,h){return h('ol',{class:'ft'},f.tappe.map(([q,t,k],i)=>h('li',{'data-r':i+1,style:'--c:'+K[k??'g']},h('b',{},riempi(q,c)),h('span',{},riempi(t,c)))))},
+  tempo(f,c,h){return h('ol',{class:'ft'},f.tappe.map(([q,t,k],i)=>h('li',{'data-r':i+1,style:veste(K[k??'g'])},h('b',{},riempi(q,c)),h('span',{},riempi(t,c)))))},
   chat(f,c,h){return h('div',{class:'fc'},f.m.map(([chi,t,mio])=>h('p',{class:mio?'io':''},chi&&h('small',{},chi),riempi(t,c))))},
   tabella(f,c,h){const[t,...r]=f.righe;return h('table',{class:'fx'},h('thead',{},h('tr',{},t.map(x=>h('th',{},x)))),h('tbody',{},r.map((z,i)=>h('tr',{'data-r':i+1},z.map((x,j)=>h(j?'td':'th',{},riempi(x,c)))))))},
   // dal totale a quello che resta: [voce, quanto si aggiunge o si toglie] oppure [voce, 'tot']
   cascata(f,c,h){let t=0;const R=f.r.map(([l,v,k])=>{if(v==='tot')return[riempi(l,c),0,t,k??'m',t];const q=calcola(v,c),da=t;t+=q;return[riempi(l,c),Math.min(da,t),Math.abs(q),k??(q<0?'c':'a'),q]}),mx=Math.max(...R.map(r=>r[1]+r[2]));
-    return h('div',{class:'fb'},R.map(([l,da,q,k,v],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},fmt(v,(i&&f.r[i][1]!=='tot'&&v>0?'+':'')+(f.u??'e')))),h('div',{class:'fb-b'},h('i',{style:`margin-left:${da/mx*100}%;width:${Math.max(.8,q/mx*100)}%;--c:${K[k]};border-radius:7px`})))))},
+    return h('div',{class:'fb'},R.map(([l,da,q,k,v],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},fmt(v,(i&&f.r[i][1]!=='tot'&&v>0?'+':'')+(f.u??'e')))),h('div',{class:'fb-b'},h('i',{style:`margin-left:${da/mx*100}%;width:${Math.max(.8,q/mx*100)}%;${veste(K[k])};border-radius:8px`})))))},
   // bicchieri che si riempiono in ordine: [capienza, etichetta sopra, etichetta sotto]
-  bicchieri(f,c,h){let r=calcola(f.versi,c);return h('div',{class:'fg'},f.b.map(([cap,su,giu],i)=>{const q=Math.min(r,calcola(cap,c));r-=q;return h('div',{'data-r':i+1},h('b',{},su),h('div',{class:'fg-v'},h('i',{style:`height:${q/calcola(cap,c)*100}%;--c:${K['mgcla'[i%5]]}`})),h('span',{},riempi(giu,{...c,q})))}))},
+  bicchieri(f,c,h){let r=calcola(f.versi,c);return h('div',{class:'fg'},f.b.map(([cap,su,giu],i)=>{const q=Math.min(r,calcola(cap,c));r-=q;return h('div',{'data-r':i+1},h('b',{},su),h('div',{class:'fg-v'},h('i',{style:`height:${q/calcola(cap,c)*100}%;${veste(K['mgcla'[i%5]])}`})),h('span',{},riempi(giu,{...c,q})))}))},
   // soldi che entrano (su) ed escono (giù): [etichetta, valore]
-  flussi(f,c){const V=f.f.map(([l,v])=>[l,calcola(v,c)]),W=320,H=Math.round(176*ALTO),n=V.length,w=(W-16)/n,mx=Math.max(...V.map(v=>Math.abs(v[1]))),m=H/2-4;let b=`<path d="M6 ${m-3}H${W-6}V${m+3}H6z" fill="#c9d3e5" stroke-width="1.6"/>`;
-    V.forEach(([l,v],i)=>{const x=8+w*i+w/2;if(v){const s=Math.sign(v),y=m-s*Math.max(24,Math.abs(v)/mx*(m-28));b+=`<g class="blocchi" ${v<0?'data-giu="1" ':''}data-r="${i+1}">${freccia(x,m-s*3,y,v>0?K.m:K.c,n>9?6:Math.min(13,w*.3))}</g>`;if(n<=7||i===0||i===n-1||Math.abs(v)===mx)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?y-8:y+18,fmt(v,f.u??'e0'),(i===0&&n>3?'':i===n-1&&n>3?FINE:MEZZO)+' style="font-size:12px"')}
+  flussi(f,c){const V=f.f.map(([l,v])=>[l,calcola(v,c)]),W=320,H=Math.round(176*ALTO),n=V.length,w=(W-16)/n,mx=Math.max(...V.map(v=>Math.abs(v[1]))),m=H/2-4;let b=piano(6,W-6,m-3.5);
+    V.forEach(([l,v],i)=>{const x=8+w*i+w/2;if(v){const s=Math.sign(v),y=m-s*Math.max(24,Math.abs(v)/mx*(m-28));b+=`<g class="blocchi" ${v<0?'data-giu="1" ':''}data-r="${i+1}">${freccia(x,m-s*5,y,v>0?K.m:K.c,n>9?6:Math.min(13,w*.3))}</g>`;if(n<=7||i===0||i===n-1||Math.abs(v)===mx)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?y-8:y+18,fmt(v,f.u??'e0'),(i===0&&n>3?'':i===n-1&&n>3?FINE:MEZZO)+' style="font-size:12px"')}
       if(l)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?m+19:m-10,l,(x<l.length*3.7+3?'':x>W-l.length*3.7-3?FINE:MEZZO)+' '+TENUE.replace('style="','style="font-size:12px;'))});return svg(W,H,b,f.lab??'Soldi che entrano ed escono')},
   // curva a campana con una coda colorata; misure in deviazioni standard
   campana(f,c){const W=320,H=Math.round(170*ALTO),B=H-32,X=z=>160+z*44,Y=z=>B-Math.exp(-z*z/2)*(B-20),cur=(a,z)=>{let d='';for(let i=0;i<=40;i++){const t=a+(z-a)*i/40;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1)}return d};let b=piano(2,318,B);
-    b+=`<path d="${cur(-3.4,3.4)}L${X(3.4)} ${B}L${X(-3.4)} ${B}z" fill="#f4f7fc" stroke="none"/>`;for(const[a,z,k]of f.aree??[]){const p=Math.max(-3.4,calcola(a,c)),q=Math.min(3.4,calcola(z,c));if(q>p)b+=`<path d="${cur(p,q)}L${X(q)} ${B}L${X(p)} ${B}z" fill="${url('v',K[k])}" stroke-width="1.4"/>`}
+    b+=`<path d="${cur(-3.4,3.4)}L${X(3.4)} ${B}L${X(-3.4)} ${B}z" fill="#eeecf9" stroke="none"/>`;for(const[a,z,k]of f.aree??[]){const p=Math.max(-3.4,calcola(a,c)),q=Math.min(3.4,calcola(z,c));if(q>p)b+=`<path d="${cur(p,q)}L${X(q)} ${B}L${X(p)} ${B}z" fill="${K[k]}" stroke="none"/>`}
     b+=tubo(cur(-3.4,3.4),'#ffffff',3.4);for(const[z,l,su]of f.segni??[]){const q=calcola(z,c);b+=`<path d="M${X(q)} ${B}V${su?22:Y(q)}" stroke-dasharray="4 5" stroke-width="1.6"/>`+tx(Math.min(316,Math.max(4,X(q))),su?16:B+20,riempi(l,c),(X(q)<50?'':X(q)>270?FINE:MEZZO)+(su?'':' '+TENUE))}return svg(W,H,b,f.lab??'Curva a campana')},
   // bivi: livelli di nodi, dall'oggi in poi; sotto ogni nodo, se c'è, una seconda riga
   albero(f,c){const L=f.livelli,n=L.length-1,W=330,H=60+n*62,X=i=>36+i*(W-72)/n,Y=(i,j)=>H/2+(j-i/2)*62;let b='';
-    for(let i=0;i<n;i++)L[i].forEach((_,j)=>{for(const d of[0,1])if(L[i+1][j+d]!=null)b+=`<path d="M${X(i)} ${Y(i,j)}L${X(i+1)} ${Y(i+1,j+d)}" stroke-width="7"/><path d="M${X(i)} ${Y(i,j)}L${X(i+1)} ${Y(i+1,j+d)}" stroke="#dfe5ef" stroke-width="3.4"/>`});
+    for(let i=0;i<n;i++)L[i].forEach((_,j)=>{for(const d of[0,1])if(L[i+1][j+d]!=null)b+=filo(`M${X(i)} ${Y(i,j)}L${X(i+1)} ${Y(i+1,j+d)}`)});
     L.forEach((r,i)=>r.forEach((v,j)=>{if(v==null)return;const[p,s]=Array.isArray(v)?v:[v],y=Y(i,j);b+=nodo(X(i)-32,y-(s?20:15),64,s?40:30,K[i===0?'g':i===n?'m':'b'])+tx(X(i),y+(s?-3:5),riempi(p,c),MEZZO+' style="font-size:12.5px"')+(s?tx(X(i),y+13,riempi(s,c),MEZZO+' style="font-size:11.5px;font-weight:560"'):'')}));return svg(W,H,b,f.lab??'Albero di prezzi')},
   // chi dà che cosa a chi: nodi [nome,colonna,riga,colore], frecce [da,a,testo]
   schema(f,c){const C=Math.max(...f.nodi.map(n=>n[1]))+1,R=Math.max(...f.nodi.map(n=>n[2]))+1,W=330,H=R*92-30,X=n=>W/C*(n[1]+.5),Y=n=>32+n[2]*92,LN=Math.min(104,W/C-14);let b='';const da=new Map();
@@ -351,7 +352,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
         qui.replaceChildren(h('p',{class:'dom'},testo(c[0])),h('div',{class:'chips'},ord.filter(j=>j>=i).map(j=>h('button',{type:'button',onclick:e=>{if(j===i){poni(c);i++;if(i===C.length-1){poni(C[i]);i++}turno();segui(qui)}else{err++;e.currentTarget.disabled=true;e.currentTarget.classList.add('no');sotto.replaceChildren(esito('no','Questo va con un altro.'))}}},testo(C[j][1])))),sotto)};
       if(st.tutto)C.forEach(poni);else turno();return[fatte,qui]},
     disegna(p,fatto){const D=p.disegna,n=D.x.length,noti=D.noti??1,w=320,H=210,X=i=>30+i*(w-60)/(n-1),Y=v=>14+(D.max-v)/(D.max-D.min)*(H-46),mie=D.veri.map((v,i)=>i<noti?v:D.veri[noti-1]??Math.round((D.min+(D.max-D.min)/3)/D.step)*D.step);let chiuso=st.tutto;const e=h('div',{class:'fig tela'});
-      const linea=(v,k)=>{const d=v.map((y,i)=>(i?'L':'M')+X(i)+' '+Y(y)).join('');return`<path d="${d}" stroke-width="7.4"/><path d="${d}" stroke-width="3.6" stroke="${K[k]}"/>`};
+      const linea=(v,k)=>{const d=v.map((y,i)=>(i?'L':'M')+X(i)+' '+Y(y)).join('');return tubo(d,K[k],4.600)};
       const cifra=(v,i)=>{const t=fmt(v,D.u);return i&&i<noti&&t.length*6.7>(w-60)/(n-1)-6?'':tx(X(i),Math.max(12,Y(v)-17),t,MEZZO+' style="font-size:12px;'+ALONE+'"')};
       // ogni cifra prova otto posti attorno al suo pallino e prende quello dove passano meno linee, pallini e altre cifre
       const cifre=()=>{const ostacoli=[],messe=[[4,Y(D.veri[0])-29,52,18]];for(const V of st.tutto?[D.veri]:[D.veri,mie])V.forEach((v,i)=>{for(let q=0;q<(i?12:1);q++){const f=i?q/12:0;ostacoli.push([X(i)-(i?(X(i)-X(i-1))*f:0),Y(v)-(i?(Y(v)-Y(V[i-1]))*f:0)])}});for(let x=8;x<w;x+=9)ostacoli.push([x,Y(Math.max(0,D.min))]);
@@ -359,7 +360,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
           for(const[a,b]of[[0,-17],[A,-10],[-A,-10],[A,0],[-A,0],[A,11],[-A,11],[0,17]]){const cx=X(i)+a,cy=Y(v)+b,q=[cx-l/2,cy-7,l,14];if(q[0]<1||q[0]+l>w-1||q[1]<1||q[1]+14>H-18)continue;
             const male=ostacoli.filter(([x,y])=>x>q[0]-4&&x<q[0]+l+4&&y>q[1]-4&&y<q[1]+18).length+20*messe.filter(z=>q[0]<z[0]+z[2]&&z[0]<q[0]+l&&q[1]<z[1]+z[3]&&z[1]<q[1]+14).length;if(!meglio||male<meglio[0])meglio=[male,cx,cy+4.3,q];if(!male)break}
           if(!meglio)return'';messe.push(meglio[3]);return tx(meglio[1],meglio[2],t,MEZZO+' style="font-size:12px;'+ALONE+'"')}).join('')};
-      const dis=()=>{e.innerHTML=svg(w,H,`<path d="M6 ${Y(Math.max(0,D.min))}h${w-12}" stroke-width="1.8"/>`+(chiuso?linea(D.veri,'m'):'')+(st.tutto?'':linea(mie,'g')+mie.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i<noti?6:chiuso?7:12}" fill="${i<noti?NERO:K.g}"/>`+(i<noti||chiuso?'':`<path d="M${X(i)-4} ${Y(v)-2.5}l4-4 4 4M${X(i)-4} ${Y(v)+2.5}l4 4 4-4" stroke-width="2.2"/>`)+(i>=noti&&chiuso?'':cifra(v,i))).join(''))+(st.tutto?D.veri.slice(0,noti).map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="6" fill="${NERO}"/>`+cifra(v,i)).join(''):'')+(chiuso?D.veri.map((v,i)=>i<noti?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="6" fill="${K.m}"/>`).join('')+cifre():'')+D.x.map((t,i)=>tx(X(i),H-6,t,MEZZO+' '+TENUE)).join(''),'Il tuo disegno')};
+      const dis=()=>{e.innerHTML=svg(w,H,piano(4,w-4,Y(Math.max(0,D.min)))+(chiuso?linea(D.veri,'m'):'')+(st.tutto?'':linea(mie,'g')+mie.map((v,i)=>palla(X(i),Y(v),i<noti?6.500:chiuso?7.500:13,i<noti?NOTO:K.g)+(i<noti||chiuso?'':`<path d="M${X(i)-4} ${Y(v)-2.5}l4-4 4 4M${X(i)-4} ${Y(v)+2.5}l4 4 4-4" stroke-width="2.2"/>`)+(i>=noti&&chiuso?'':cifra(v,i))).join(''))+(st.tutto?D.veri.slice(0,noti).map((v,i)=>palla(X(i),Y(v),6.500,NOTO)+cifra(v,i)).join(''):'')+(chiuso?D.veri.map((v,i)=>i<noti?'':palla(X(i),Y(v),6.500,K.m)).join('')+cifre():'')+D.x.map((t,i)=>tx(X(i),H-6,t,MEZZO+' '+TENUE)).join(''),'Il tuo disegno')};
       const muovi=ev=>{const q=e.firstChild.getBoundingClientRect(),x=(ev.clientX-q.left)/q.width*w,y=(ev.clientY-q.top)/q.height*H,i=Math.round((x-30)/((w-60)/(n-1)));if(i<noti||i>=n)return;const s=D.step??1,v=D.max-(y-14)/(H-46)*(D.max-D.min);mie[i]=Math.min(D.max,Math.max(D.min,Math.round(v/s)*s));dis();if(!mosso){mosso=true;mano.remove();pronto()}};let giu=false,mosso=false;
       const mano=h('i',{class:'mano su','aria-hidden':'true',style:`left:calc(${(X(noti)/w*100).toFixed(1)}% - 2px);top:calc(${(Y(mie[noti])/H*100).toFixed(1)}% + 4px)`});mano.innerHTML=MANO;const quadro=h('div',{class:'corsa'},e,!chiuso&&!calma&&mano);
       const pronto=()=>cta('Fatto, fammi vedere',()=>{chiuso=true;dis();const scarto=mie.reduce((a,v,i)=>a+(i<noti?0:Math.abs(v-D.veri[i])),0)/(n-noti);fatto(scarto<=(D.vicino??(D.max-D.min)*.08)?0:1,'In verde quella vera.');new ResizeObserver(()=>segui(quadro)).observe(quadro.closest('.lz-c'))});

@@ -51,8 +51,8 @@ export function integra100(s){
  uno("localStorage.setItem('fl_avvio81','1');}catch{}\n     onComplete();\n   });","localStorage.setItem('fl_avvio81','1');}catch{}\n     onComplete();\n   },LANG==='it'&&!full?window.scena100:null);");
  const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')+readFileSync(qui('cornici.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
  // lo stile delle schermate che non sono disegnate dal motore
- // i luoghi in 3D delle lezioni stanno anche dietro ai titoli delle schede: stesse regole, dalla stessa fonte
- const strati=readFileSync(qui('sito/aria.css'),'utf8'),luoghi=strati.slice(strati.indexOf('/* I luoghi in 3D'),strati.indexOf('/* il colore che sale su un palazzo')).replaceAll('var(--tinta)','var(--tinta100)');if(!luoghi.includes('.diorama img'))throw Error('aria.css: non trovo le regole dei luoghi');
+ // i luoghi delle lezioni stanno anche dietro ai titoli delle schede: stesse regole, dalla stessa fonte
+ const strati=readFileSync(qui('sito/aria.css'),'utf8'),luoghi=strati.slice(strati.indexOf('/* I luoghi:'),strati.indexOf('/* il colore che sale su un palazzo'));if(!luoghi.includes('.diorama svg'))throw Error('aria.css: non trovo le regole dei luoghi');
  uno('`;\nfunction ordInjectCss()',readFileSync(qui('casa.css'),'utf8')+luoghi+'\n`;\nfunction ordInjectCss()');
  uno('const SCREENS = {',codice+'\nconst SCREENS = {\n nuova100:p=>html`<${Nuova100} key=${p.id} ...${p}/>`,\n prova100:p=>html`<${Prova100} ...${p}/>`,\n palestra100:p=>html`<${Palestra100} ...${p}/>`,');
  return s;
@@ -85,4 +85,4 @@ export function integraApp100(s){
 const FUORI100=/\/(isola(\/|\.|$)|palazzo\.(js|css)$|quadro\.js$)/;
 export function copia100(sito){cpSync(fileURLToPath(qui('sito')),join(sito,'lezioni'),{recursive:true,filter:f=>!FUORI100.test(f.split('/nuove/sito')[1]??'')})}
 const cartella=(d,re)=>readdirSync(qui('sito/'+d)).filter(f=>re.test(f)).sort().map(f=>d+'/'+f);
-export const guscio100=['apri.js','motore.js','conti.js','patto.js','stampi.js','palestra.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','materia.js','resi.js','luoghi.js','palazzi.js','strada.js','vie.js','base.css','motore.css','strada.css','aria.css','palazzi.json','strade.json','katex/katex.min.css','katex/katex.min.js',...cartella('katex',/^KaTeX_(Main-Regular|Math-Italic|AMS-Regular|Size\d-Regular)\.woff2$/),'bricolage.woff2',...cartella('testi',/\.json$/),...cartella('palestra',/\.json$/)].map(f=>'./lezioni/'+f);
+export const guscio100=['apri.js','motore.js','conti.js','patto.js','stampi.js','palestra.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','materia.js','resi.js','mano.js','luoghi1.js','luoghi2.js','luoghi3.js','palazzi1.js','palazzi2.js','palazzi3.js','costumi1.js','strada.js','vie.js','base.css','motore.css','strada.css','aria.css','palazzi.json','strade.json','katex/katex.min.css','katex/katex.min.js',...cartella('katex',/^KaTeX_(Main-Regular|Math-Italic|AMS-Regular|Size\d-Regular)\.woff2$/),'bricolage.woff2',...cartella('testi',/\.json$/),...cartella('palestra',/\.json$/)].map(f=>'./lezioni/'+f);

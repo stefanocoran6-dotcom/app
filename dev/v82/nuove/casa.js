@@ -161,7 +161,7 @@ function sipario100(via){
  let e=document.getElementById('sipario100');
  if(via){if(e){e.style.opacity=0;setTimeout(()=>e.remove(),280)}return}
  if(e)return;e=document.createElement('div');e.id='sipario100';e.setAttribute('aria-hidden','true');e.style.cssText='position:fixed;inset:0;z-index:200;transition:opacity .25s;background:#99ecce;overflow:hidden';
- carica100().then(m=>{e.innerHTML='<style>#sipario100 svg{position:absolute;inset:0;width:100%;height:100%}</style>'+m.posto('Ba1',1).fondale});document.body.append(e);setTimeout(()=>sipario100(true),6000);
+ carica100().then(m=>{e.innerHTML=m.posto('Ba1',1).fondale()});document.body.append(e);setTimeout(()=>sipario100(true),6000);
 }
 function Apertura100({rest,setRest,completa}){
  const ref=useRef(null),campo=useRef(null),[pronta,segna]=useState(null);

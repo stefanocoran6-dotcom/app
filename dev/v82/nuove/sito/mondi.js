@@ -1,112 +1,61 @@
 // I mondi: ogni capitolo è un edificio, e dentro l'edificio la lezione cambia faccia.
-// Un mondo ha un fondale, una cornice sotto la barra, un tavolo di lavoro, una targa per il nome nuovo,
+// Un mondo ha uno sfondo, una cornice sotto la barra, un tavolo di lavoro, una targa per il nome nuovo,
 // un cursore suo, un passaggio suo tra una schermata e l'altra e un costume per Rally.
+// Palazzi, sfondi e costumi sono disegnati con la mano di Rally (mano.js): ricette che prendono i colori del capitolo.
 import {MAPPA} from './mappa.js';
-import {LUOGHI} from './luoghi.js';
-import {PALAZZI,FOGLIO} from './palazzi.js';
-import {costruisci,tinteDi,GUARDAROBA,mx} from './citta.js';
-import {OGG,reso} from './oggetti.js';
-const B='#191b21',S='#121b2f';
+import {P as P1} from './palazzi1.js';
+import {P as P2} from './palazzi2.js';
+import {P as P3} from './palazzi3.js';
+import {L as L1} from './luoghi1.js';
+import {L as L2} from './luoghi2.js';
+import {L as L3} from './luoghi3.js';
+import {C as COSTUMI} from './costumi1.js';
+import {aria as luci,tinta,fresco,inPiccolo,gesso,terra} from './mano.js';
+import {costruisci,tinteDi,TINTE} from './citta.js';
+import {reso} from './oggetti.js';
+const PALAZZI={...P1,...P2,...P3},LUOGHI={...L1,...L2,...L3};
 export const QUI=new URL('./',import.meta.url).href;
-const svg=(v,d,o='')=>`<svg viewBox="${v}" fill="none" stroke="${B}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ${o}>${d}</svg>`;
 const url=(w,h,d)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`)}")`;
-const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-const moneta=(x,y,q=10)=>`<g transform="translate(${x} ${y}) scale(${q/10})" stroke="${B}"><circle r="10" fill="#ffda48" stroke-width="2.2"/><path d="M4 -4A5.6 5.6 0 1 0 4 4" stroke-width="3.3"/></g>`;
-const ruota=(x,y,r,n,k,vel,fondo='none')=>{let d='';for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+.28)/n*6.2832,c=(i+.5)/n*6.2832,e=(i+.78)/n*6.2832,p=(t,q)=>`${(Math.cos(t)*q).toFixed(1)} ${(Math.sin(t)*q).toFixed(1)}`;d+=`${i?'L':'M'}${p(a,r)}L${p(b,r)}L${p(c,r*.82)}L${p(e,r*.82)}`}
-  return`<g transform="translate(${x} ${y})"><g class="gira" style="--giro:${vel}s"><path d="${d}z" fill="${k}" stroke="none"/><circle r="${r*.34}" fill="${fondo}" stroke="none"/></g></g>`};
-const onda=(y,k,p=36,q=7,w=430)=>`<path d="M-10 ${y}${R(Math.ceil(w/p)+1,()=>`q${p/4} -${q} ${p/2} 0t${p/2} 0`)}V400H-10z" fill="${k}" stroke="none"/>`;
+const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),n1=x=>+x.toFixed(1);
 
-/* ---- il costume di Rally: coordinate delle pose frontali (calmo, indica, insegna, pensa…) ---- */
-const CAP=k=>`<g stroke-width="3.1">${k}</g>`;
-const COSTUMI={
-  orologiaio:CAP(`<path d="M34 34Q36 10 80 10T126 34Q80 24 34 34z" fill="#5b4a8a"/><path d="M30 38Q80 24 130 38l1-6Q80 17 29 32z" fill="#ffda48"/><circle cx="101" cy="52" r="16" fill="#cfeeff" fill-opacity=".45"/><path d="M116 47l13-11" stroke-width="3.6"/>`),
-  bottegaio:CAP(`<path d="M42 33l4-23h68l4 23Q80 25 42 33z" fill="#fff"/><path d="M53 31l2-20M67 28.500l1-18M81 28V10M95 28.500l-1-18M108 31l-2-20" stroke="#46c79b" stroke-width="5"/><path d="M42 33l4-23h68l4 23Q80 25 42 33z"/><path d="M57 104h46l5 34q-28 9-56 0z" fill="#46c79b"/><path d="M66 118h28v12q-14 5-28 0z" fill="#fff"/>`),
-  impiegato:CAP(`<circle cx="63" cy="52" r="15" fill="#fff" fill-opacity=".25"/><circle cx="98" cy="52" r="15" fill="#fff" fill-opacity=".25"/><path d="M78 51q2.500-2 5 0"/><path d="M73 103h15l-3 9 6 23-10.500 9-10.500-9 6-23z" fill="#ff6b6b"/><path d="M76 112h9"/>`),
-  cassiere:CAP(`<path d="M31 33Q80 6 129 33l-3 7Q80 22 34 40z" fill="#46c79b"/><path d="M26 41Q80 18 134 41q6 12-6 11Q80 34 32 52q-12 1-6-11z" fill="#85eabe" fill-opacity=".9"/><path d="M64 106l16 7 16-7v16l-16-7-16 7z" fill="#a88beb"/>`),
-  capocantiere:CAP(`<path d="M32 33Q35 4 80 4Q124 4 128 33Z" fill="#ffda40"/><path d="M48 18Q53 13 63 12" stroke="#fff9cd" stroke-width="3.6"/><path d="M69 30L71 6L74 0H86L89 6L91 30Z" fill="#ffe478"/><circle cx="80" cy="18" r="10.200" fill="#fff"/><path d="M84 14A5.600 5.600 0 1 0 84 22" stroke-width="4.300"/><path d="M19 34Q80 23 141 34Q147 36 142 44Q139 47 131 44Q80 35 29 44Q21 47 18 42Q15 37 19 34Z" fill="#ffb332"/>`),
-  imbianchino:CAP(`<path d="M36 34L52 6l56 0 16 28Q80 24 36 34z" fill="#fff"/><path d="M52 6l28 21L108 6M44 22h12M100 18h12M62 9h34" stroke-width="2.200"/><path d="M26 39Q80 24 134 39l-10-9Q80 20 36 30z" fill="#ffe98a"/><path d="M110 9q9-3 10 6" stroke="#ff6b6b" stroke-width="5"/>`),
-  guardiano:CAP(`<path d="M40 32Q42 3 80 3t40 29z" fill="#ffda48"/><path d="M12 45Q22 28 80 27t68 18q3 6-5 6-22-13-63-13T17 51q-8 0-5-6z" fill="#ffc93a"/><path d="M80 4v22M58 9q-5 8-6 18M102 9q5 8 6 18" stroke-width="2.200"/><path d="M55 104q25 12 50 0l5 14q-30 13-60 0z" fill="#ffda48"/>`),
-  ballerino:CAP(`<path d="M63 38l4.500 10 11 1-8.500 7.500 2.500 11-9.500-5.500L53.500 67.500l2.500-11-8.500-7.500 11-1z" fill="#ff7bc1"/><path d="M98 38l4.500 10 11 1-8.500 7.500 2.500 11-9.500-5.500-9.500 5.500 2.500-11-8.500-7.500 11-1z" fill="#ff7bc1"/><path d="M76 53h9"/><path d="M64 106l16 7 16-7v16l-16-7-16 7z" fill="#5fe3e0"/>`)
-};
-Object.assign(COSTUMI,GUARDAROBA);
-export const rally=(posa='calmo',costume,alto=100)=>`<span class="rally" style="height:${alto}px;width:${Math.round(alto*228/236)}px"><img src="${QUI}rally/${posa}.svg" alt="">${costume&&COSTUMI[costume]?svg('-34 -44 228 236',COSTUMI[costume]):''}</span>`;
+/* ---- Rally, con il costume del posto addosso ---- */
+export const rally=(posa='calmo',costume,alto=100)=>`<span class="rally" style="height:${alto}px;width:${Math.round(alto*228/236)}px"><img src="${QUI}rally/${posa}.svg" alt="">${COSTUMI[costume]?`<svg viewBox="-34 -44 228 236" aria-hidden="true">${fresco(COSTUMI[costume])}</svg>`:''}</span>`;
 
-/* ---- gli edifici, visti da fuori. Poggiano tutti su y=196 ---- */
-const porta=`<path d="M58 196V167a14 14 0 0 1 28 0v29Z" fill="#ad5732"/><circle cx="80" cy="181" r="2.3" stroke="none" fill="#ffdc54"/>`,Y='#ffeb8c',V='#bce6ff';
-const EDIFICI={
-  torre:[25,0,94,`<path d="M72 22V4L90 10L72 15" fill="#ffda40"/><path d="M46 98H98V196H46Z" fill="#fff3cd"/><path d="M84 98H97V194H84Z" fill="#ffdf95" stroke="none"/><path d="M37 196V178H107V196ZM42 107V97H102V107Z" fill="#f3a64b"/><path d="M43 97V53H101V97Z" fill="#8fc6ff"/><path d="M88 96V54H100V96Z" fill="#65a8ee" stroke="none"/><path d="M37 54L72 20L107 54Z" fill="#ff8d59"/><path d="M72 23L80 52H102Z" stroke="none" fill="#e66c35"/><circle cx="72" cy="75" r="17.5" fill="#fff"/><path d="M72 63V75L80 81M72 59V61M56 75H58M72 91V89M88 75H86"/><path d="M65 145V134a7 7 0 0 1 14 0V145ZM72 128V145" fill="#ffedaf"/><g transform="translate(18 39.2) scale(.75 .8)" stroke-width="3.6">${porta}</g>`],
-  bottega:[5,68,134,`<rect x="17" y="106" width="110" height="90" fill="#fff3cd"/><rect x="34" y="73" width="75" height="30" rx="6" fill="#fff"/>${moneta(51,88,9)}<path d="M68 84H96M68 92H86" stroke-width="3.3"/><path d="M24 147H80V183H24Z" fill="${V}"/><path d="M21 182H84V187H21Z" fill="#eca24b"/><path d="M93 196V147H117V196Z" fill="#ff8e5e"/><rect x="97" y="153" width="16" height="15" rx="2" fill="${Y}"/><g fill="#ffb840" stroke-width="2.3"><ellipse cx="42" cy="176" rx="9" ry="5.8" transform="rotate(10 42 176)"/><ellipse cx="60" cy="176" rx="9" ry="5.8" transform="rotate(10 60 176)"/></g><path d="M10 103H134V113H10Z" fill="#eca24b"/>${R(6,i=>`<path transform="translate(${9+21*i} 121)" d="M0 0H21V22A10.5 10.5 0 0 1 0 22Z" fill="${i%2?'#fff':'#46c49d'}"/>`)}`],
-  ufficio:[14,8,116,`<path d="M53 51V19L59 13H91V51Z" fill="#fff"/><path d="M62 23H82M62 31H82M62 39H74"/><path d="M25 51H119V196H25Z" fill="#8fc6ff"/><path d="M97 52H117V194H97Z" fill="#64a8ee" stroke="none"/><path d="M20 48H124V58H20Z" fill="#fff"/>${R(12,i=>`<rect x="${36+i%3*26}" y="${67+25*Math.floor(i/3)}" width="19" height="16" rx="2.7" fill="${i===1||i===7?'#ecf6ff':Y}"/>`)}<path d="M57 196V168H87V196Z" fill="${S}"/><path d="M72 167V195" stroke="#bce6ff" stroke-width="2"/><path d="M50 163H94V170H50Z" fill="#fff"/>`],
-  banca:[0,51,144,`<path d="M72 77V56L91 62L72 68" fill="#49c49e"/><path d="M22 116H122V189H22Z" fill="#a88beb"/><path d="M60 181V151a12 12 0 0 1 24 0V181Z" fill="${S}"/>${[24,46,87,109].map(x=>`<rect x="${x}" y="122" width="11" height="55" fill="#fff"/>`).join('')}<path d="M12 114H132V125H12ZM11 176H133V188H11Z" fill="#fff"/><path d="M4 196V186H140V196ZM7 114L72 77L137 114Z" fill="#cfbaff"/>${moneta(72,101,10)}`],
-  ponte:[0,116,144,`<path d="M21 200L52 167H92L123 200" stroke="none" fill="#68baff"/><path d="M49 193Q56 189 63 193T77 193" stroke="#fff" stroke-width="2"/><path d="M15 163V138Q72 113 129 138V163M34 134V150M53 127V149M72 126V148M91 127V149M110 134V150"/><path d="M12 136Q72 109 132 136V141Q72 114 12 141Z" fill="#ff935e"/><path d="M9 196V156Q72 129 135 156V196H117C110 164 34 164 27 196Z" fill="#ffdf93"/><path d="M29 188C38 160 106 160 115 188C98 166 46 166 29 188" fill="#eda14f" stroke="none"/>${[11,133].map(x=>`<rect x="${x-6}" y="148" width="12" height="48" fill="#fff5cf"/><circle cx="${x}" cy="144" r="7" fill="${Y}"/>`).join('')}`],
-  casa:[6,66,132,`<path d="M95 114V73H111V114Z" fill="#fff5cf"/><path d="M92 79H114V72H92Z" fill="#eca24b"/><path d="M24 196V128H120V196Z" fill="#ffc0c1"/><path d="M92 129H118V194H92Z" fill="#ff93ac" stroke="none"/><path d="M14 135L72 83L130 135Z" fill="#ff8e5e"/><path d="M73 87L83 133H124Z" fill="#e6673c" stroke="none"/><circle cx="72" cy="118" r="9" fill="${Y}"/><path d="M63 118H81M72 109V127" stroke-width="2"/>${porta}${[42,102].map(x=>`<g transform="translate(${x} 0)"><rect x="-10" y="149" width="20" height="22" rx="2" fill="${V}"/><path d="M-10 160H10M0 149V171M-12 174H12" stroke-width="2.1"/><g stroke="none"><circle cx="-6" cy="171" r="4" fill="#ff6464"/><circle cy="170" r="4" fill="${Y}"/><circle cx="6" cy="171" r="4" fill="#ef5482"/></g></g>`).join('')}`],
-  faro:[10,12,124,`<path d="M47 176L56 61H88L97 176Z" fill="#fff"/><path d="M54 91L56 67H88L90 91ZM51 114H93L95 140H49Z" fill="#ff6669"/><path d="M58 69V41H86V69Z" fill="${Y}"/><path d="M72 42V67"/><path d="M50 71V62H94V71ZM64 176V157a8 8 0 0 1 16 0V176Z" fill="${S}"/><path d="M53 42L72 22L91 42Z" fill="#ff696b"/><circle cx="72" cy="19" r="4" fill="${Y}"/><path d="M14 196Q18 170 46 173H98Q126 170 130 196Z" fill="#a8bcd5"/>`],
-  balera:[0,44,144,`<path d="M72 78V52" /><circle cx="72" cy="60" r="13" fill="#d9f6ff"/><path d="M59 60h26M72 47v26M62 52q10 6 20 0M62 68q10-6 20 0" stroke-width="1.7"/><path d="M14 196V112Q72 58 130 112V196Z" fill="#ff7bc1"/><path d="M106 98Q120 104 128 113V194H106Z" fill="#e2559f" stroke="none"/><path d="M6 118H138V130H6Z" fill="#fff"/>${R(9,i=>`<circle cx="${15+i*14.200}" cy="124" r="2.600" fill="${i%2?Y:'#5fe3e0'}" stroke-width="1.500"/>`)}<path d="M50 196V152a22 16 0 0 1 44 0v44z" fill="${S}"/><path d="M72 140v56" stroke="#5fe3e0" stroke-width="2"/>${[30,114].map(x=>`<rect x="${x-9}" y="146" width="18" height="24" rx="9" fill="${Y}"/>`).join('')}`]
-};
-// il disegno nudo di un edificio: [x, y, larghezza, contenuto]. Il palazzo ne prende il tetto
-export const sagoma=id=>EDIFICI[id];
-/* ---- i palazzi modellati in 3D stanno nello stesso quadro dei disegni: la terra a y=196, il centro a x=72.
-   Sotto c'è il modellino di gesso, sopra lo stesso palazzo a colori: il pennello lo scopre dal basso, una lezione alla volta ---- */
-function quadro3(id){const w=M[id],t=w?.tipo??id,p=PALAZZI[t];if(!p)return null;const[a,b,terra,cx,s,su,giu,z]=p,k=Math.min(200/b,158/a);
-  return{t,k,W:a*k,H:b*k,X:72-cx*a*k,Y:196-terra*b*k,s,su,giu,z,insegna:w?.insegna}}
-const n1=x=>+x.toFixed(1);
-// l'oggetto del capitolo dentro il tondo bianco della facciata, girato come la facciata
-function segno3(q){if(!q.s||!q.insegna)return'';const x=q.X+q.s[0]*q.k,y=q.Y+q.s[1]*q.k,r=q.s[2]*q.k,f=reso(q.insegna);let dentro,a,b;
-  if(f){[a,b]=[f.w,f.h*(.5+f.b/2)];const s=r*1.72/Math.hypot(a,b);dentro=`<image href="${f.src}" x="${n1(-a*s/2)}" y="${n1(-b*s/2)}" width="${n1(a*s)}" height="${n1(f.h*s)}"/>`}
-  else{const[v,d]=OGG[q.insegna]??OGG.zero;[a,b]=v.split(' ').map(Number);const s=r*1.66/Math.hypot(a,b);dentro=`<svg x="${n1(-a*s/2)}" y="${n1(-b*s/2)}" width="${n1(a*s)}" height="${n1(b*s)}" viewBox="0 0 ${a} ${b}" fill="none" stroke="${B}" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round" overflow="visible">${d}</svg>`}
-  return`<g transform="translate(${n1(x)} ${n1(y)}) skewY(3) scale(.95 1)">${dentro}</g>`}
-// in piccolo le foto vengono tutte da un foglio solo
-function foto3(q,gesso,piccolo){const[x,y]=gesso?q.giu:q.su,w=n1(q.W),h=n1(q.H);
-  if(!piccolo)return`<image href="${QUI}edifici/${q.t}${gesso?'-gesso':''}.webp" x="${n1(q.X)}" y="${n1(q.Y)}" width="${w}" height="${h}"/>`;
-  const z=q.z/q.k;return`<svg style="overflow:hidden!important;max-width:none!important" x="${n1(q.X)}" y="${n1(q.Y)}" width="${w}" height="${h}" viewBox="${x} ${y} ${n1(q.W*z)} ${n1(q.H*z)}"><image href="${QUI}edifici/tutti.webp" width="${FOGLIO[0]}" height="${FOGLIO[1]}"/></svg>`}
-function palazzo3(id,quota,{alto,titolo}){
-  const q=quadro3(id);if(!q)return null;const p=alto<=110,n='pn'+(++pennelli),o=Math.round(q.X)-40,colore=foto3(q,0,p)+segno3(q);
-  return`<svg class="p3" viewBox="${n1(q.X)} ${n1(q.Y)} ${n1(q.W)} ${n1(q.H)}" height="${Math.round(alto*q.H/200)}" role="img" aria-label="${titolo}">${foto3(q,1,p)}${quota>=1?colore:`<g opacity=".38">${segno3(q)}</g><clipPath id="${n}"><path class="pennello" transform="translate(0 ${livello(id,quota).toFixed(1)})" d="M${o} 0${R(9,()=>'q8-9 16 0t16 0')}V280H${o}z"/></clipPath><g clip-path="url(#${n})">${colore}</g>`}</svg>`}
-
-// quota: da 0 (lotto vuoto) a 1 (in piedi)
-export function edificio(id,quota=1,{n='',alto=170,titolo=''}={}){
-  if(quota>=1){const t=palazzo3(id,1,{alto,titolo});if(t)return t}
-  const E=EDIFICI[id];
-  if(quota<=0||!E)return`<svg viewBox="0 0 140 204" height="${alto}" fill="none" stroke="${B}" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="${titolo||'Lotto '+n}"><path d="M8 199L23 177H132L117 199Z" stroke="#16785d" stroke-width="2.6" fill="#3fbc98" stroke-dasharray="6 7"/><path d="M70 188V163" stroke-width="4"/><circle cx="70" cy="159" r="18" stroke-width="3.5" fill="#fff"/><text x="70" y="166" fill="${B}" stroke="none" text-anchor="middle" font-size="21" font-weight="800">${n}</text></svg>`;
-  const[x,y,w,c]=E,h=204-y,v=`${x} ${y} ${w} ${h}`,capo=`fill="none" stroke="${B}" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="${titolo}"`;
-  if(quota>=1)return`<svg viewBox="${v}" height="${Math.round(alto*h/200)}" ${capo}><ellipse cx="72" cy="198" rx="${(w-7)/2}" ry="5" fill="#145846" stroke="none" opacity=".29"/>${c}</svg>`;
-  const H=Math.min(145,h*108/w),q=Math.round(200-H*(.18+.82*quota)),gan=44+17*(1-quota),tav=`<svg x="3" y="55" width="108" height="145" viewBox="${v}" preserveAspectRatio="xMidYMax meet">${c}</svg>`;
-  return`<svg viewBox="0 0 158 204" height="${alto}" ${capo}><ellipse cx="57" cy="198" rx="54" ry="5" fill="#145846" stroke="none" opacity=".29"/><g opacity=".2">${tav}</g><svg x="0" y="${q}" width="115" height="${202-q}" viewBox="0 ${q} 115 ${202-q}" overflow="hidden">${tav}</svg><g stroke-width="2.2"><path d="M123 193V16H136V193Z" fill="#ffda40"/><path d="${R(9,i=>`M123 ${32+18*i}L136 ${19+18*i}`)}"/><path d="M119 196V188H141V196Z" fill="${B}"/><path d="M49 10H151V18H49Z" fill="#ffda40"/><path d="M121 4H138V20H121Z" fill="#bce6ff"/><path d="M142 22H155V33H142Z" fill="#939baa"/><path d="M60 18V${gan}" stroke-width="2.4"/>${[9,41,73,105].map(z=>`<rect x="${z-2}" y="55" width="4" height="142" rx="2" fill="#ffb84f" stroke-width="1.8"/>`).join('')}${[75,110,145,180].map(z=>`<rect x="4" y="${z}" width="106" height="6" fill="#eea247"/>`).join('')}</g>${moneta(60,gan,12)}</svg>`;
-}
-
-/* ---- la città è un disegno da colorare: ogni lezione finita dà un altro po' di colore al suo edificio, dal basso in su ---- */
-const luce=k=>{const n=parseInt(k.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+(n&255)*.11)/255};
-// lo stesso disegno senza colore: i contorni restano neri, i pieni diventano carta
-const carta=s=>s.replace(/(fill|stroke)="(#[0-9a-f]{6})"/gi,(z,a,k)=>k===B?z:`${a}="${mx(k,'#ffffff',a==='fill'?(luce(k)<.3?.74:.88):luce(k)<.3?.35:.62)}"`);
-let pennelli=0;
+/* ---- i palazzi. Il disegno poggia sulla riga y=300 con il centro in x=150; qui si porta tutto alla stessa altezza.
+   È un disegno da colorare: sotto c'è quello di carta, sopra lo stesso a colori, e il pennello lo scopre dal basso, una lezione alla volta ---- */
+const modelli=new Map();let pennelli=0;
+// la ricetta con i colori del capitolo. In piccolo (la mappa, i manifesti) si disegna solo il necessario
+const modello=(id,piccolo)=>{const k=id+(piccolo?' piccolo':'');if(!modelli.has(k)){const w=M[id],q=w?.colori??TINTE.cielo,c={muro:tinta(q.A),tetto:tinta(q.R),altro:tinta(q.c),oro:tinta(q.o)},P=PALAZZI[w?.tipo??id],fa=()=>P(c);
+  if(!P)return null;const m=piccolo?inPiccolo(fa):fa(),[x,y,l,a]=m.box;modelli.set(k,{...m,x,y,l,a,k:Math.min(200/a,158/l),ogg:w?.insegna})}return modelli.get(k)};
+// quanto è alto un palazzo su 200, e che cosa gli serve: c'è per ogni capitolo
+export const sagoma=id=>modello(id,true);
+// l'oggetto del capitolo dentro il tondo bianco della facciata
+const segno=m=>{const f=m.insegna&&m.ogg&&reso(m.ogg);if(!f)return'';const[x,y,r]=m.insegna,s=r*1.62/Math.hypot(f.w,f.h);return`<image href="${f.piccolo}" x="${n1(x-f.w*s/2)}" y="${n1(y-f.h*s/2)}" width="${n1(f.w*s)}" height="${n1(f.h*s)}"/>`};
 // la prima lezione deve vedersi: all'inizio il colore sale un po' di più, e la punta resta bianca fino alla prova del capitolo
 const salita=q=>q<=.92?.9*(q/.92)**.82:.9+(Math.min(1,q)-.92)*1.25;
-export const livello=(id,quota)=>{const t=quadro3(id);if(t){const g=t.Y+t.H;return quota<=0?g+8:g+2-(t.H+2)*salita(quota)}const[,y]=EDIFICI[id];return quota<=0?208:206-(206-y)*Math.min(1,quota)};
+export const livello=(id,quota)=>{const m=modello(id,true),g=m.y+m.a;return quota<=0?g+12:g+3-(m.a+3)*salita(quota)};
+export function dipinto(id,quota=1,{alto=170,titolo=''}={}){
+  const m=modello(id,alto<=110),n='pn'+(++pennelli),o=Math.round(m.x)-70,colore=()=>fresco(m.d)+segno(m);
+  return`<svg class="palazzo" viewBox="${n1(m.x)} ${n1(m.y)} ${n1(m.l)} ${n1(m.a)}" height="${Math.round(alto*m.a*m.k/200)}" role="img" aria-label="${titolo}">${m.terra?terra(...m.terra):''}${quota>=1?colore():`${fresco(gesso(m.d))}<g opacity=".38">${segno(m)}</g>${quota>0||alto>110?`<clipPath id="${n}"><path class="pennello" transform="translate(0 ${n1(livello(id,quota))})" d="M${o} 0${'q13-15 26 0t26 0'.repeat(Math.ceil((m.l+200)/52))}V460H${o}z"/></clipPath><g clip-path="url(#${n})">${colore()}</g>`:''}`}</svg>`}
+export const edificio=(id,quota=1,o)=>dipinto(id,quota,o);
 /* il colore che sale, nella strada e alla fine della lezione: gocce di vernice saltano dal bordo mentre passa. fine() quando è arrivato in cima */
 export function colora(e,id,da,a,{T=1250,attesa=450,tinte=[],fine}={}){
   const pen=e.querySelector('.pennello'),svg=e.querySelector('svg');if(!pen||!svg)return fine?.();
-  const A=livello(id,da),Z=livello(id,a),b=svg.viewBox.baseVal,sale=x=>1-(1-x)**3,g=document.createElement('span'),n=11,K=[...tinte,'#ffda48','#85eabe','#ff8f6b','#8fc5ff','#ffb4c8'];
-  g.className='gocce';g.ariaHidden='true';g.innerHTML=Array.from({length:n},(_,i)=>{const x=(i+.5)/n*.86,y=(A+(Z-A)*sale(x)-b.y)/b.height*100,p=14+(i*47)%73;return`<i style="--x:${p}%;--y:${Math.max(0,Math.min(98,y)).toFixed(1)}%;--t:${Math.round(attesa+x*T)}ms;--v:${(p-50)*.7|0}px;--s:${-(34+(i*31)%38)}px;--g:${8+(i*5)%8}px;--k:${K[i%K.length]}"></i>`}).join('');
+  const A=livello(id,da),Z=livello(id,a),b=svg.viewBox.baseVal,sale=x=>1-(1-x)**3,g=document.createElement('span'),n=11,K=[...tinte,'#ffcf3f','#62dbaf','#ff7f68','#7dbbfb','#ff9dc0'];
+  g.className='gocce';g.ariaHidden='true';g.innerHTML=Array.from({length:n},(_,i)=>{const x=(i+.5)/n*.86,y=(A+(Z-A)*sale(x)-b.y)/b.height*100,p=14+(i*47)%73;return`<i style="--x:${p}%;--y:${Math.max(0,Math.min(98,y)).toFixed(1)}%;--t:${Math.round(attesa+x*T)}ms;--v:${(p-50)*.7|0}px;--s:${-(34+(i*31)%38)}px;--g:${8+(i*5)%8}px;--k:${K[i%K.length]};--z:${tinta(K[i%K.length])[1]}"></i>`}).join('');
   svg.after(g);let t0;setTimeout(()=>g.remove(),attesa+T+900);
-  const su=t=>{if(!pen.isConnected)return;t0??=t;const x=Math.max(0,Math.min(1,(t-t0-attesa)/T)),m=sale(x);pen.setAttribute('transform',`translate(${(-32*m).toFixed(1)} ${(A+(Z-A)*m).toFixed(1)})`);if(x<1)requestAnimationFrame(su);else fine?.()};requestAnimationFrame(su)}
-export function dipinto(id,quota=1,{alto=170,titolo=''}={}){
-  if(quota>=1)return edificio(id,1,{alto,titolo});const tre=palazzo3(id,quota,{alto,titolo});if(tre)return tre;
-  const[x,y,w,c]=EDIFICI[id],h=204-y,n='pn'+(++pennelli),o=x-60;
-  return`<svg viewBox="${x} ${y} ${w} ${h}" height="${Math.round(alto*h/200)}" fill="none" stroke="${B}" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="${titolo}"><ellipse cx="72" cy="198" rx="${(w-7)/2}" ry="5" fill="#145846" stroke="none" opacity=".29"/>${carta(c)}<clipPath id="${n}"><path class="pennello" transform="translate(0 ${livello(id,quota).toFixed(1)})" d="M${o} 0${R(9,()=>'q8-9 16 0t16 0')}V240H${o}z"/></clipPath><g clip-path="url(#${n})">${c}</g></svg>`}
+  const su=t=>{if(!pen.isConnected)return;t0??=t;const x=Math.max(0,Math.min(1,(t-t0-attesa)/T)),m=sale(x);pen.setAttribute('transform',`translate(${(-52*m).toFixed(1)} ${(A+(Z-A)*m).toFixed(1)})`);if(x<1)requestAnimationFrame(su);else fine?.()};requestAnimationFrame(su)}
 
-/* ---- i fondali: 393 x 380, il pavimento è a 338. In alto a sinistra resta calmo: lì sta il titolo ---- */
-const fon=d=>`<svg class="fondale" viewBox="0 0 393 380" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
-const FONDALI={
-  torre:()=>fon(`<g opacity=".9"><circle cx="352" cy="96" r="118" fill="#c9f7e3"/><circle cx="352" cy="96" r="104" stroke="#5fd3a8" stroke-width="3"/>${R(12,i=>`<path d="M352 0v${i%3?9:17}" transform="rotate(${i*30} 352 96) translate(0 -5)" stroke="#3fb98c" stroke-width="${i%3?4:7}"/>`)}<g transform="translate(352 96)"><g class="gira" style="--giro:46s"><path d="M0 8V-82" stroke="#2c9d75" stroke-width="7"/></g><g class="gira" style="--giro:220s"><path d="M0 8L-52 30" stroke="#2c9d75" stroke-width="10"/></g><circle r="9" fill="#ffda48"/></g></g>
-    ${ruota(24,300,58,12,'#63d6a9',38,'#96e9cb')}${ruota(104,346,42,9,'#74dfb6',-28,'#96e9cb')}${ruota(372,300,50,10,'#63d6a9',-34,'#96e9cb')}<path d="M0 338H393V380H0z" fill="#4cc79a"/><path d="M0 338H393" stroke="#2c9d75" stroke-width="3"/>`),
-  bottega:()=>fon(`<path d="M0 0H393V338H0z" fill="#ffe7bd"/><g opacity=".85"><path d="M0 238H393M0 300H393" stroke="#e0b06a" stroke-width="9"/>${[[10,'#85eabe'],[44,'#ffab8a'],[78,'#ffda48'],[262,'#8fc5ff'],[298,'#ffab8a'],[334,'#cebcff'],[366,'#85eabe']].map(([x,k],i)=>`<rect x="${x}" y="${i%2?196:204}" width="25" height="${i%2?38:30}" rx="6" fill="${k}" opacity=".8"/><rect x="${x+2}" y="${i%2?190:198}" width="21" height="8" rx="3" fill="#d99a4e"/>`).join('')}${[[4,40],[48,30],[316,34],[354,40]].map(([x,w])=>`<rect x="${x}" y="266" width="${w}" height="30" rx="4" fill="#f6cf90"/>`).join('')}</g><path d="M0 338H393V380H0z" fill="#d9924a"/><path d="M0 338H393" stroke="#a8652a" stroke-width="3"/>`),
-  ufficio:()=>fon(`<path d="M0 0H393V338H0z" fill="#9dcdff"/><g opacity=".75"><rect x="196" y="70" width="220" height="190" rx="10" fill="#d6ebff"/><path d="M212 260V196h30v64M250 260v-92h34v92M292 260v-54h26v54M326 260V150h36v110M368 260v-70h40v70" fill="#b4d8ff"/><path d="M270 70v190M344 70v190M196 160h220" stroke="#fff" stroke-width="7"/></g><g opacity=".9"><rect x="0" y="222" width="74" height="116" rx="5" fill="#78b2f2"/><path d="M0 260h74M0 298h74M26 241h20M26 279h20M26 317h20" stroke="#4d8bd1" stroke-width="4"/></g><path d="M0 338H393V380H0z" fill="#4d8bd1"/><path d="M0 338H393" stroke="#2f69aa" stroke-width="3"/>`),
-  banca:()=>fon(`<path d="M0 0H393V338H0z" fill="#d6c6ff"/><g opacity=".95"><circle cx="338" cy="196" r="92" fill="#bda5fa"/><circle cx="338" cy="196" r="74" fill="#e8deff"/><g transform="translate(338 196)"><g class="gira" style="--giro:60s">${R(6,i=>`<path d="M0 -10V-54" transform="rotate(${i*60})" stroke="#a083ec" stroke-width="9"/>`)}<circle r="24" fill="#ffda48"/><circle r="10" fill="#e8deff"/></g></g>${R(10,i=>`<circle cx="${(338+83*Math.cos(i*.6283)).toFixed(1)}" cy="${(196+83*Math.sin(i*.6283)).toFixed(1)}" r="5" fill="#e8deff"/>`)}</g>${[8,74].map(x=>`<g opacity=".9"><rect x="${x}" y="150" width="34" height="188" fill="#efe8ff"/><path d="M${x+10} 162V326M${x+24} 162V326" stroke="#cdbbff" stroke-width="4"/><rect x="${x-7}" y="138" width="48" height="14" rx="3" fill="#fff"/></g>`).join('')}<path d="M0 338H393V380H0z" fill="#9a7fe6"/>${R(9,i=>`<path d="M${i*46-14} 380l16-42h23l-16 42z" fill="#b9a2f5"/>`)}<path d="M0 338H393" stroke="#6f52c4" stroke-width="3"/>`),
-  ponte:()=>fon(`<path d="M0 0H393V380H0z" fill="#c8ebff"/><circle cx="330" cy="86" r="34" fill="#ffe98a"/><g fill="#fff"><path d="M52 120q3-17 20-15 6-13 21-9 12 3 12 14 17-2 18 12z"/><path d="M232 66q3-12 14-10 5-10 16-6 8 2 9 10 11 0 12 8z"/></g><path d="M0 214q60-46 130-18t130-16 133 20v90H0z" fill="#a4e3c6"/>${onda(292,'#7cc4ff',44,8)}<g><path d="M-10 262Q196 176 403 262" stroke="#e2784a" stroke-width="9"/>${R(11,i=>{const x=8+i*38,y=262-Math.sin((x+10)/413*3.14159)*43;return`<path d="M${x} ${y}v${30+Math.sin((x+10)/413*3.14)*6}" stroke="#e2784a" stroke-width="5"/>`})}<path d="M-10 300Q196 214 403 300v26q-60-46-100-46t-96 46q-40-46-104-46T-10 326z" fill="#ffd98a"/></g>${onda(326,'#5aaef5',40,7)}${onda(350,'#3f95e3',52,7)}`),
-  casa:()=>fon(`<path d="M0 0H393V338H0z" fill="#ffc8cf"/><g fill="#ffb4be">${R(40,i=>`<path d="M${(i%8)*54+(Math.floor(i/8)%2)*27} ${20+Math.floor(i/8)*62}q7-9 14 0-7 13-14 0z"/>`)}</g><g opacity=".5"><rect x="250" y="96" width="118" height="126" rx="8" fill="#bfe6ff"/><path d="M250 190q28-26 60-8t58-10v50H250z" fill="#a4e3c6"/><path d="M309 96v126M250 158h118" stroke="#fff" stroke-width="7"/><rect x="250" y="96" width="118" height="126" rx="8" stroke="#fff" stroke-width="9"/><path d="M238 226h142" stroke="#fff" stroke-width="12"/><g>${R(6,i=>`<circle cx="${256+i*21}" cy="${212-(i%2)*6}" r="8" fill="${['#ff6464','#ffda48','#ef5482'][i%3]}"/>`)}</g></g><path d="M0 254H393V338H0z" fill="#ff9fae"/><path d="M0 254H393" stroke="#fff" stroke-width="6"/>${R(9,i=>`<path d="M${22+i*46} 262v76" stroke="#ff8b9d" stroke-width="3"/>`)}<path d="M0 338H393V380H0z" fill="#c9704a"/><path d="M0 338H393M0 358H393M60 338v20M190 338v20M320 338v20M126 358v22M256 358v22" stroke="#a4552f" stroke-width="3"/>`),
-  faro:()=>fon(`<defs><linearGradient id="nf" x2="0" y2="1"><stop stop-color="#1b2050"/><stop offset=".7" stop-color="#4b469c"/><stop offset="1" stop-color="#7d69c9"/></linearGradient></defs><path d="M0 0H393V380H0z" fill="url(#nf)"/>${R(40,i=>`<circle cx="${(i*i*37.700+i*61.300)%393}" cy="${(i*i*23.100+i*41.900)%236}" r="${.8+(i%3)*.5}" fill="#fff" opacity="${.45+(i%4)*.14}"/>`)}<g class="fascio"><path d="M346 118L-60 20V236z" fill="#fff4a8" opacity=".17"/><path d="M346 118L-60 66V186z" fill="#fff4a8" opacity=".17"/></g><g stroke="#0d1230" stroke-width="2.600"><path d="M322 330l9-190h31l9 190z" fill="#fff"/><path d="M329 186l2-46h31l2 46zM324 282l2-48h41l2 48z" fill="#ff6b6b"/><path d="M332 134v-32h29v32z" fill="#ffeb8c"/><path d="M322 142v-9h49v9z" fill="#121b2f"/><path d="M327 103l20-20 20 20z" fill="#ff6b6b"/></g>${onda(300,'#3a3f90',46,9)}${onda(322,'#2b3078',38,8)}${onda(346,'#1f2460',50,8)}`),
-  balera:()=>fon(`<defs><linearGradient id="nb" x2="0" y2="1"><stop stop-color="#23164f"/><stop offset="1" stop-color="#53309c"/></linearGradient></defs><path d="M0 0H393V380H0z" fill="url(#nb)"/><g class="luci"><path d="M330 0L150 338H292z" fill="#ff7bc1" opacity=".26"/><path d="M330 0L300 338H420z" fill="#5fe3e0" opacity=".24"/><path d="M330 0L10 338H120z" fill="#ffda48" opacity=".18"/></g><path d="M330 0v44" stroke="#fff" stroke-width="2"/><g><circle cx="330" cy="76" r="33" fill="#d9f6ff"/>${R(5,i=>`<path d="M299 ${58+i*9}q31 ${(i-2)*5} 62 0" stroke="#8fb6e8" stroke-width="2"/>`)}${R(5,i=>`<path d="M${330+(i-2)*13} 44q${(i-2)*9} 32 0 64" stroke="#8fb6e8" stroke-width="2"/>`)}<path d="M314 60l7-6" stroke="#fff" stroke-width="5"/></g><g>${R(3,r=>R(9,i=>{const y0=262+r*r*13+r*24,y1=262+(r+1)*(r+1)*13+(r+1)*24,f=y=>(y-120)/142,cx=196,w=50,k=['#ff7bc1','#5fe3e0','#ffda48','#a88beb'][(i*3+r*5)%4],q=(j,y)=>(cx+(j-4.500)*w*f(y)).toFixed(1);return`<path class="piastra" style="--r:${(i+r*2)%5}" d="M${q(i,y0)} ${y0}L${q(i+1,y0)} ${y0}L${q(i+1,y1)} ${y1}L${q(i,y1)} ${y1}z" fill="${k}" stroke="#23164f" stroke-width="2.500"/>`}))}</g>`)
-};
+/* ---- gli sfondi: un quadro 1200 x 1200 appoggiato in basso, fatto a strati. I pezzi di SVG stanno fermi, quelli con «moto» si muovono da soli
+   (ingranaggi, onde, nuvole), ognuno al suo posto in percentuale. In piccolo è un disegno solo, fermo ---- */
+const quadri=new Map(),q100=v=>+(v/12).toFixed(3)+'%';
+const strati=(nome,t,notte,piccolo)=>{const k=[nome,t,piccolo?1:''].join();if(!quadri.has(k)){const fa=()=>LUOGHI[nome](luci(t,notte));quadri.set(k,piccolo?inPiccolo(fa):fa())}return quadri.get(k)};
+export function diorama(nome,t,notte=false,piccolo=false){
+  if(!LUOGHI[nome])return'';const S=strati(nome,t,notte,piccolo);
+  const dentro=piccolo?`<svg viewBox="0 0 1200 1200">${S.map(s=>typeof s==='string'?fresco(s):`<g transform="translate(${n1(s.x)} ${n1(s.y)}) scale(${s.k??1})">${fresco(s.d)}</g>`).join('')}</svg>`
+    :S.map(s=>{if(typeof s==='string')return`<svg viewBox="0 0 1200 1200">${fresco(s)}</svg>`;const k=s.k??1,[x,y,l,a]=s.box,[px,py]=s.perno??[x+l/2,y+a/2];
+      return`<svg class="${s.moto}" viewBox="${s.box.join(' ')}" style="left:${q100(s.x+x*k)};top:${q100(s.y+y*k)};width:${q100(l*k)};--giro:${Math.abs(s.dura)}s;${s.dura<0?'--verso:reverse;':''}${s.quanto?`--quanto:${s.quanto};`:''}transform-origin:${n1((px-x)/l*100)}% ${n1((py-y)/a*100)}%">${fresco(s.d)}</svg>`}).join('');
+  return`<div class="diorama" aria-hidden="true"><div>${dentro}</div></div>`}
 
 /* ---- la scheda di ogni mondo. I colori diventano variabili di stile ---- */
 const M={
@@ -151,25 +100,21 @@ const M={
       '--cornice':url(96,18,`<g stroke="#120a30" stroke-width="2"><rect x="1" y="1" width="22" height="15" fill="#ff7bc1"/><rect x="25" y="1" width="22" height="15" fill="#5fe3e0"/><rect x="49" y="1" width="22" height="15" fill="#ffda48"/><rect x="73" y="1" width="22" height="15" fill="#a88beb"/></g>`),
       '--pollice':url(40,40,`<circle cx="20" cy="20" r="16" fill="#d9f6ff" stroke="#191b21" stroke-width="2.600"/><path d="M5 15q15 6 30 0M5 25q15-6 30 0M14 5q-5 15 0 30M26 5q5 15 0 30" stroke="#7aa8e0" stroke-width="2"/>`)}}
 };
-/* il luogo modellato in 3D, se c'è: la foto del fondo e, sopra, gli strati che si muovono (ingranaggi, onde, nuvole), ognuno al suo posto in percentuale */
-const LUCI={ // la luce che si muove sopra la foto: parte da un punto segnato nel modello
-  faro:(x,y)=>`<i class="faro" style="left:${x};top:${y}"></i>`};
-export const diorama=id=>{const L=LUOGHI[id]?.s,q=n=>+(n*100).toFixed(2)+'%';return L&&`<div class="diorama" aria-hidden="true"><div><img src="${QUI}luoghi/${id}.webp" alt="" decoding="async" draggable="false">${L.map(s=>`<img class="${s.moto}" src="${QUI}luoghi/${s.f}.webp" alt="" decoding="async" draggable="false" style="left:${q(s.x)};top:${q(s.y)};width:${q(s.w)};--giro:${Math.abs(s.dura)}s;${s.dura<0?'--verso:reverse;':''}${s.quanto?`--quanto:${s.quanto};`:''}${s.vela?`opacity:${s.vela};`:''}transform-origin:${q(s.px)} ${q(s.py)}">`).join('')}${Object.values(LUOGHI[id].p??{}).map(([x,y])=>LUCI[id]?.(q(x),q(y))??'').join('')}</div></div>`};
-for(const[k,x]of Object.entries(M)){x.id=k;x.fondale=()=>diorama(k)??FONDALI[k]()}
+for(const[k,x]of Object.entries(M)){x.id=k;x.fondale=piccolo=>diorama(k,x.css['--tinta'],!!x.notte,piccolo)}
 // Ba1 e la balera sono disegnati a mano. Tutti gli altri nascono dalla loro riga in mappa.js, la prima volta che servono.
 const A_MANO={Ba1:['torre','bottega','ufficio','banca','ponte','casa','faro'],De2:[,'balera']};
 const POSTO=Object.fromEntries(Object.entries(MAPPA).flatMap(([k,r])=>r.map((_,i)=>[k,i])).map(([k,i],n)=>[k+'-'+(i+1),n]));
 const ORDINE=Object.keys(MAPPA);
-const TINTE_DI={},veste=w=>{const piatto=w.fondale;w.fondale=()=>diorama(w.paesaggio+(w.paesaggio==='fondale'?'':'.'+w.luce))??piatto();return w};
+const TINTE_DI={},veste=w=>{w.fondale=piccolo=>diorama(w.paesaggio,w.colori.t,!!w.notte,piccolo);return w};
 export const mondo=(corso,cap)=>{
   const mano=A_MANO[corso]?.[cap-1];if(mano)return M[mano];
   const id=corso+'-'+cap,riga=MAPPA[corso]?.[cap-1];if(!riga)return M.torre;
-  if(!M[id]){const j=ORDINE.indexOf(corso),T=TINTE_DI[corso]??=tinteDi(MAPPA[corso],POSTO[corso+'-1'],j);M[id]=veste(costruisci(id,riga,POSTO[id],j,T[cap-1]));EDIFICI[id]=M[id].forma}
+  if(!M[id]){const j=ORDINE.indexOf(corso),T=TINTE_DI[corso]??=tinteDi(MAPPA[corso],POSTO[corso+'-1'],j);M[id]=veste(costruisci(id,riga,POSTO[id],j,T[cap-1]))}
   return M[id]};
 export const MONDI=M;
 /* I posti fissi: le altre schede dell'app stanno nella stessa città della strada */
 const FISSI={allenati:'La palestra|stadio|gara|atleta|citta|lavanda',news:'L’edicola|edicola|giornale|giornalista|citta|pesca',coach:'Lo studio di Rally|biblioteca|lampadina|cuffie|colline|cielo',profilo:'Casa mia|casaalbero|casetta|-|colline|menta'};
-export const luogo=id=>{if(!M[id]){M[id]=veste(costruisci(id,FISSI[id],3,7));EDIFICI[id]=M[id].forma}return M[id]};
+export const luogo=id=>{if(!M[id]){M[id]=veste(costruisci(id,FISSI[id],3,7))}return M[id]};
 /* ---- l'aria di ogni posto: neve, pioggia, foglie, lucciole. Pochi elementi, solo transform e opacità ---- */
 const ARIA={monti:'neve',neve:'neve',pioggia:'pioggia',colline:'foglie',foresta:'foglie',campi:'foglie',stelle:'lucciole',spazio:'lucciole',faro:'lucciole',sipario:'stelline',balera:'stelline',fondale:'bolle',mare:'bolle',macchine:'vapore',torre:'vapore',citta:'foglie',nuvole:'bolle'};
 export const aria=W=>{const t=ARIA[W.paesaggio??W.id];return t?`<div class="aria ${t}" aria-hidden="true">${Array.from({length:t==='pioggia'?18:11},(_,i)=>`<i style="--x:${(i*37+(i*i*7)%23)%100}%;--t:${-((i*1.7)%7).toFixed(1)}s;--d:${(5+(i*13%40)/10).toFixed(1)}s;--q:${(.6+(i*29%50)/70).toFixed(2)}"></i>`).join('')}</div>`:''};
