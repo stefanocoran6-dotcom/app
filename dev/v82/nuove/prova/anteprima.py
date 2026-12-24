@@ -22,7 +22,7 @@ uno('https://esm.sh/react@18.3.1",','./libs/react.js",'); uno('https://esm.sh/re
 uno('  <link rel="manifest" href="manifest.webmanifest" />\n','')
 i=h.index("  <script>\n    if ('serviceWorker' in navigator)"); j=h.index('</script>',i)+9; h=h[:i]+h[j:]
 uno('<title>Centcraft</title>','''<title>Centcraft, prova</title>
-  <meta name="claude:search" content="Prova giocabile dell'app Centcraft per imparare le basi della finanza. Si apre con una domanda sul prezzo del caffè. Ogni capitolo è un palazzo: ogni lezione accende una stanza, il test mette il tetto, e 32 palazzi fanno una città. 115 lezioni in cinque passi con la spiegazione un passo alla volta, esercizi, ripasso, livello universitario e il tasto Chiedi a Rally, a cui risponde Claude. Una striscia in alto porta avanti nel tempo: test, ripasso, un mese dopo, di notte, alla fine." />''')
+  <meta name="claude:search" content="Prova giocabile dell'app Centcraft per imparare le basi della finanza. Si apre sul capitolo «Quanto vale una fila di pagamenti?»: nove stanze da accendere, una palestra di 12 esercizi con i numeri che cambiano e un caso lungo da smontare. Ogni capitolo è un palazzo, ogni lezione accende una stanza, il test mette il tetto. 115 lezioni in cinque passi, ripasso, livello universitario e il tasto Chiedi a Rally, a cui risponde Claude. Una striscia in alto fa ripartire da capo o salta avanti nel tempo." />''')
 E_=json.load(open(QUI+'chiavi.json')); base=json.loads(json.load(open(QUI+'stato0.json'))['fl2_state'][:0] or '{}')
 uno('<body>','''<body>
   <!-- Striscia di prova: solo qui, non fa parte dell'app -->
