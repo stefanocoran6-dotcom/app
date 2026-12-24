@@ -3,14 +3,15 @@
 import {FIG as VECCHIE,LEVE,LEG,num} from './disegni.js';
 import {calcola,contesto,fmt,riempi} from './conti.js';
 import {rally,dipinto,livello as tinta,aria} from './mondi.js';
-import {oggetto} from './oggetti.js';
+import {oggetto,brillante} from './oggetti.js';
+import {K,NERO,sfuma,url,fondo,blocco,palla,tubo,piano,nodo,freccia,SAGOME} from './materia.js';
 import {patto} from './patto.js';
 import {palestra} from './palestra.js';
 
 /* ---------- figure: sempre su fondo bianco, con i colori dell'app ---------- */
-const K={m:'#85eabe',g:'#ffda48',a:'#8fc5ff',l:'#cebcff',c:'#ffab8a',b:'#ffffff',n:'#dfe5ef'},NERO='#191b21';
 const esc=t=>String(t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
-const svg=(w,hh,b,lab)=>`<svg viewBox="0 0 ${w} ${hh}" role="img" aria-label="${esc(lab)}"><g stroke="${NERO}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">${b}</g></svg>`;
+const svg=(w,hh,b,lab)=>`<svg viewBox="0 0 ${w} ${hh}" role="img" aria-label="${esc(lab)}"><g stroke="${NERO}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">${sfuma(b)}</g></svg>`;
+let ALTO=1; // quanto può crescere in altezza una figura, se nello schermo c'è posto
 const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" stroke="none" ${o}>${esc(t)}</text>`;
 const MEZZO='text-anchor="middle"',FINE='text-anchor="end"',TENUE='style="font-weight:560;fill:#4b5670"',ALONE='stroke:#fff;stroke-width:4.5px;paint-order:stroke;stroke-linejoin:round';
 // dove scrivere il nome di un punto: vicino, senza coprire linee, altri punti e altre scritte
@@ -27,19 +28,18 @@ const bel=x=>{const e=10**Math.floor(Math.log10(Math.abs(x)||1));return Math.cei
 const DIS={
   // barre orizzontali: r=[etichetta,[[valore,colore,testo?],…],in fondo?]
   barre(f,c,h){const R=f.r.map(([l,p,e])=>[riempi(l,c),p.map(([v,k,t])=>[Math.max(0,calcola(v,c)),k,t==null?'':riempi(t,c)]),e==null?'':riempi(e,c)]),mx=f.max?calcola(f.max,c):Math.max(1e-9,...R.map(r=>r[1].reduce((a,x)=>a+x[0],0)));
-    return h('div',{class:'fb'},R.map(([l,p,e],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},e)),h('div',{class:'fb-b'},p.filter(x=>x[0]>0).map(([v,k,t])=>h('i',{style:`width:${(v/mx*100).toFixed(2)}%;background:${K[k]}`},t))))))},
+    return h('div',{class:'fb'},R.map(([l,p,e],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},e)),h('div',{class:'fb-b'},p.filter(x=>x[0]>0).map(([v,k,t])=>h('i',{style:`width:${(v/mx*100).toFixed(2)}%;--c:${K[k]}`},t))))))},
   // colonne nel tempo: x=[etichette] oppure n=[da,a]; s=[[nome,colore,valori o conto in t],…]
   colonne(f,c){const X=f.n?Array.from({length:Math.round(calcola(f.n[1],c)-calcola(f.n[0],c))+1},(_,i)=>calcola(f.n[0],c)+i):f.x.map((_,i)=>i);
     const S=f.s.map(([nome,k,e])=>[nome,k,X.map((t,i)=>Array.isArray(e)?calcola(e[i],{...c,t}):calcola(e,{...c,t}))]);
     const alti=X.map((_,i)=>S.reduce((a,s)=>a+Math.max(0,s[2][i]),0)),bassi=X.map((_,i)=>S.reduce((a,s)=>a+Math.min(0,s[2][i]),0));
-    const mx=Math.max(f.max!=null?calcola(f.max,c):0,...alti,1e-9),mn=Math.min(f.min!=null?calcola(f.min,c):0,...bassi),W=320,H=196,su=f.et?20:8,giu=mn<0&&f.et?40:24,Y=v=>su+(mx-v)/(mx-mn)*(H-su-giu),w=(W-8)/X.length,L=Math.min(w*.82,54),fino=f.fino!=null?calcola(f.fino,c):Infinity;let b='',cifre='';
-    X.forEach((t,i)=>{let a=0,z=0;const x=4+i*w+(w-L)/2;b+=`<g data-r="${i+1}" opacity="${t<=fino?1:.16}" stroke-width="${X.length>14?1.1:2}">`;
-      for(const[,k,v]of S){const q=v[i];if(!q)continue;const y0=q>0?a:z,y1=y0+q;q>0?a=y1:z=y1;b+=`<rect x="${x}" y="${Math.min(Y(y0),Y(y1))}" width="${L}" height="${Math.max(.8,Math.abs(Y(y1)-Y(y0)))}" fill="${K[q<0?f.neg??'c':k]}"/>`}b+='</g>';
-      if(f.et&&t<=fino){const q=a+z;cifre+=tx(x+L/2,q>=0?Y(Math.max(a,0))-5:Y(z)+15,fmt(q,f.et),MEZZO+` style="font-size:12px${f.linea?';'+ALONE:''}"`)}});
-    b+=`<path d="M2 ${Y(0)}h${W-4}"/>`;
+    const mx=Math.max(f.max!=null?calcola(f.max,c):0,...alti,1e-9),mn=Math.min(f.min!=null?calcola(f.min,c):0,...bassi),W=320,H=Math.round(196*ALTO),w=(W-19)/X.length,L=Math.min(w*.8,54),d=fondo(L),e=d*.62,su=(f.et?20:8)+e,giu=mn<0&&f.et?42:27,Y=v=>su+(mx-v)/(mx-mn)*(H-su-giu),fino=f.fino!=null?calcola(f.fino,c):Infinity;let b=piano(2,W-2,Y(0)),cifre='';
+    X.forEach((t,i)=>{let a=0,z=0;const x=4+i*w+(w-L)/2;b+=`<g class="blocchi" ${alti[i]<=0&&bassi[i]<0?'data-giu="1" ':''}data-r="${i+1}" opacity="${t<=fino?1:.16}" stroke-width="${X.length>24?.9:X.length>14?1.2:2}">`;const vivi=S.filter(s=>s[2][i]>0).length;let u=0;
+      for(const[,k,v]of S){const q=v[i];if(!q)continue;const y0=q>0?a:z,y1=y0+q;q>0?(a=y1,u++):z=y1;b+=blocco(x,Math.min(Y(y0),Y(y1)),L,Math.max(.8,Math.abs(Y(y1)-Y(y0))),K[q<0?f.neg??'c':k],d,q>0&&u===vivi)}b+='</g>';
+      if(f.et&&t<=fino){const q=a+z;cifre+=tx(x+(L+d*.7)/2,q>=0?Y(Math.max(a,0))-5-(a>0?e:7):Y(z)+15,fmt(q,f.et),MEZZO+` style="font-size:12px${f.linea?';'+ALONE:''}"`)}});
     if(f.linea){const y=calcola(f.linea[0],c),nome=riempi(f.linea[1],c),lun=nome.length*6.9,st='font-weight:600;fill:#3b4560',
         // c'è posto fra da e a, fra le altezze su1 e giu1? contano le colonne e i loro numeri
-        libero=(da,a,su1,giu1)=>!X.some((_,i)=>{const x=4+i*w+(w-L)/2;return alti[i]>0&&x+L>da&&x<a&&Y(alti[i])-(f.et?17:0)<giu1&&su1<Y(0)});
+        libero=(da,a,su1,giu1)=>!X.some((_,i)=>{const x=4+i*w+(w-L)/2;return alti[i]>0&&x+L>da&&x<a&&Y(alti[i])-e-(f.et?17:0)<giu1&&su1<Y(0)});
       b+=`<path d="M2 ${Y(y)}h${W-4}" stroke-dasharray="5 5" stroke-width="1.8"/>`;
       // il nome sta sulla linea, a destra o a sinistra; se ci passano le colonne va in alto con il suo trattino
       b+=libero(W-4-lun,W-4,Y(y)-18,Y(y)-5)?tx(W-4,Y(y)-6,nome,FINE+` style="${st}"`):libero(4,4+lun,Y(y)-18,Y(y)-5)?tx(4,Y(y)-6,nome,`style="${st}"`):
@@ -48,40 +48,39 @@ const DIS={
     for(const[t,l]of xl){const i=X.indexOf(calcola(t,c));if(i<0)continue;const x=4+i*w+w/2;b+=tx(Math.min(W-3,Math.max(3,x)),H-6,l,(xl.length<=3&&i===0&&X.length>5?'':xl.length<=3&&i===X.length-1&&X.length>5?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Grafico a colonne')},
   // linee: x=[da,a]; s=[[nome,colore,conto in x oppure punti],…]
-  linee(f,c){const[a,z]=f.x.map(v=>calcola(v,c)),W=320,H=200,su=12,giu=24,S=f.s.map(([nome,k,e])=>[nome,k,Array.isArray(e)?e.map(([x,y])=>[calcola(x,c),calcola(y,c)]):Array.from({length:61},(_,i)=>{const x=a+(z-a)*i/60;return[x,calcola(e,{...c,x})]})]);
+  linee(f,c){const[a,z]=f.x.map(v=>calcola(v,c)),W=320,H=Math.round(200*ALTO),su=12,giu=27,S=f.s.map(([nome,k,e])=>[nome,k,Array.isArray(e)?e.map(([x,y])=>[calcola(x,c),calcola(y,c)]):Array.from({length:61},(_,i)=>{const x=a+(z-a)*i/60;return[x,calcola(e,{...c,x})]})]);
     const tutti=S.flatMap(s=>s[2].map(p=>p[1])),mn=f.y?calcola(f.y[0],c):Math.min(0,...tutti),mx=f.y?calcola(f.y[1],c):Math.max(...tutti)*1.06,X=x=>6+(x-a)/(z-a)*(W-12),Y=y=>su+(mx-Math.min(mx,Math.max(mn,y)))/(mx-mn)*(H-su-giu);let b='';
     for(const[y,l,lato]of f.yl??[]){const q=calcola(y,c);b+=`<path d="M4 ${Y(q)}h${W-8}" stroke-width="1.4" stroke-dasharray="3 6" stroke="#8a94a8"/>`;b+=lato?tx(W-6,Y(q)-6,riempi(l,c),TENUE+' '+FINE):tx(6,Y(q)-5,riempi(l,c),TENUE)}
-    if(mn<=0)b+=`<path d="M4 ${Y(0)}h${W-8}"/>`;
-    S.forEach(([,k,p],j)=>{const d=p.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('');b+=`<g data-r="${j+1}"><path d="${d}" stroke-width="7.4"/><path d="${d}" stroke-width="3.6" stroke="${K[k]}"/></g>`});
+    if(mn<=0)b=(mn<0?`<path d="M4 ${Y(0)}h${W-8}"/>`:piano(2,W-2,Y(0)))+b;const base=Y(Math.max(mn,Math.min(0,mx)));
+    const D=S.map(([,,p])=>p.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('')); // prima tutte le velature, poi le linee: nessuna linea resta coperta
+    S.forEach(([,k,p],j)=>{if(p.length>1&&k!=='b')b+=`<g class="tira" data-r="${j+1}"><path class="velina" d="${D[j]}L${X(p.at(-1)[0]).toFixed(1)} ${base.toFixed(1)}L${X(p[0][0]).toFixed(1)} ${base.toFixed(1)}z" fill="${url('a',K[k])}" fill-opacity="${S.length>1?.55:.9}" stroke="none"/></g>`});
+    S.forEach(([,k],j)=>{b+=`<g class="tira" data-r="${j+1}">${tubo(D[j],K[k])}</g>`});
     const mete=(f.punti??[]).map(([x,i,l])=>{const q=calcola(x,c);if(q<a||q>z)return null;const e=f.s[i][2],y=Array.isArray(e)?S[i][2].find(p=>Math.abs(p[0]-q)<1e-9)?.[1]:calcola(e,{...c,x:q});return y==null?null:[X(q),Y(y),l&&riempi(l,{...c,x:q,y}),K[S[i][1]]]}).filter(Boolean);
-    for(const[px,py,,k]of mete)b+=`<circle cx="${Math.min(W-9,Math.max(9,px))}" cy="${py}" r="7" fill="${k}"/>`;
+    for(const[px,py,,k]of mete)b+=palla(Math.min(W-10,Math.max(10,px)),py,8.4,k);
     const occupati=(f.yl??[]).map(([y,l])=>{const q=Y(calcola(y,c));return[4,q-17,6+riempi(l,c).length*7,q]}),tracce=[...S.flatMap(s=>s[2].slice(1).map((p,i)=>[X(s[2][i][0]),Y(s[2][i][1]),X(p[0]),Y(p[1])])),...(f.yl??[]).map(([y])=>{const q=Y(calcola(y,c));return[4,q,W-4,q]})];
     for(const[px,py,l]of mete)if(l){const[x,y,o,r]=posto(px,py,l,W,H-(f.xl?20:2),tracce,mete,occupati);occupati.push(r);b+=tx(x,y,l,o+' style="stroke:#fff;stroke-width:4.5px;paint-order:stroke"')}
     for(const[x,l]of f.xl??[]){const q=X(calcola(x,c));b+=tx(Math.min(W-3,Math.max(3,q)),H-6,riempi(l,c),(q<24?'':q>W-40?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Grafico a linee')},
   // punti sparsi: p=[[x,y,colore?],…], rette=[[conto in x,colore,da?,a?],…], scarti=1 disegna la distanza di ogni punto dalla prima retta
-  nuvola(f,c){const[a,z]=f.x.map(v=>calcola(v,c)),[mn,mx]=f.y.map(v=>calcola(v,c)),W=320,H=208,X=x=>14+(x-a)/(z-a)*(W-28),Y=y=>12+(mx-Math.min(mx,Math.max(mn,y)))/(mx-mn)*(H-42),P=f.p.map(([x,y,k])=>[calcola(x,c),calcola(y,c),k??'a']);let b='';
+  nuvola(f,c){const[a,z]=f.x.map(v=>calcola(v,c)),[mn,mx]=f.y.map(v=>calcola(v,c)),W=320,H=Math.round(208*ALTO),X=x=>14+(x-a)/(z-a)*(W-28),Y=y=>12+(mx-Math.min(mx,Math.max(mn,y)))/(mx-mn)*(H-42),P=f.p.map(([x,y,k])=>[calcola(x,c),calcola(y,c),k??'a']);let b='';
     for(const[y,l]of f.yl??[]){const q=Y(calcola(y,c));b+=`<path d="M4 ${q}h${W-8}" stroke-width="1.4" stroke-dasharray="3 6" stroke="#8a94a8"/>`+tx(6,q-5,riempi(l,c),TENUE)}
-    b+=`<path d="M4 ${Y(Math.max(mn,Math.min(0,mx)))}h${W-8}"/>`;
+    b=piano(2,W-2,Y(Math.max(mn,Math.min(0,mx)))+3)+b;
     const G=[...new Set(P.map(q=>q[2]))]; // le parti da accendere: prima i punti, colore per colore, poi le rette, poi le distanze
     if(f.scarti)b+=`<g data-r="${G.length+f.rette.length+1}">`+P.map(([x,y])=>`<path d="M${X(x)} ${Y(y)}V${Y(calcola(f.rette[0][0],{...c,x}))}" stroke-width="2" stroke="#d2694a"/>`).join('')+'</g>';
-    (f.rette??[]).forEach(([e,k,da,al],i)=>{const u=calcola(da??a,c),v=calcola(al??z,c),d=`M${X(u)} ${Y(calcola(e,{...c,x:u}))}L${X(v)} ${Y(calcola(e,{...c,x:v}))}`;b+=`<g data-r="${G.length+i+1}"><path d="${d}" stroke-width="7.4"/><path d="${d}" stroke-width="3.6" stroke="${K[k]}"/></g>`});
-    G.forEach((g,i)=>{b+=`<g data-r="${i+1}">`+P.filter(q=>q[2]===g).map(([x,y,k])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${P.length>30?3.8:5.6}" fill="${K[k]}" stroke-width="${P.length>30?1.2:2}"/>`).join('')+'</g>'});
+    (f.rette??[]).forEach(([e,k,da,al],i)=>{const u=calcola(da??a,c),v=calcola(al??z,c),d=`M${X(u)} ${Y(calcola(e,{...c,x:u}))}L${X(v)} ${Y(calcola(e,{...c,x:v}))}`;b+=`<g class="tira" data-r="${G.length+i+1}">${tubo(d,K[k],4)}</g>`});
+    G.forEach((g,i)=>{b+=`<g data-r="${i+1}">`+P.filter(q=>q[2]===g).map(([x,y,k])=>palla(X(x),Y(y),P.length>30?4.2:6.6,K[k],P.length>30?1.2:1.8)).join('')+'</g>'});
     for(const[x,l]of f.xl??[]){const q=X(calcola(x,c));b+=tx(Math.min(W-3,Math.max(3,q)),H-6,riempi(l,c),(q<34?'':q>W-50?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Punti sparsi')},
   // due o quattro figure piccole, una accanto all'altra: f=[[nome,figura],…]
   quadro(f,c,h){return h('div',{class:'quadro'},f.f.map(([n,g],i)=>{const r=DIS[g.t](g,c,h),e=h('figure',{'data-r':i+1},h('figcaption',{},n));if(typeof r==='string'){const d=h('div',{});d.innerHTML=r;e.append(d)}else e.append(r);return e}))},
   // tanti intervalli attorno a un valore vero: verdi se lo prendono, arancioni se lo mancano
   intervalli(f,c){const[a,z]=f.x.map(v=>calcola(v,c)),V=f.v,W=320,r=Math.min(18,190/Math.max(8,V.length)),H=30+r*Math.max(8,V.length),X=x=>10+(Math.min(z,Math.max(a,x))-a)/(z-a)*(W-20),o=calcola(f.vero,c);let b=`<path d="M${X(o)} 4V${H-20}" stroke-width="2" stroke-dasharray="5 5"/>`;
-    V.forEach(([l,u],i)=>{const y=10+r*(i+.5),si=l<=o&&u>=o;b+=`<g data-r="${i+1}"><path d="M${X(l)} ${y}H${X(u)}" stroke-width="${Math.min(9,r*.72)}"/><path d="M${X(l)} ${y}H${X(u)}" stroke-width="${Math.min(5,r*.4)}" stroke="${K[si?'m':'c']}"/></g>`});
+    V.forEach(([l,u],i)=>{const y=10+r*(i+.5),si=l<=o&&u>=o;const q=Math.min(5.4,r*.42);b+=`<g data-r="${i+1}"><path d="M${X(l)} ${y}H${X(u)}" stroke-width="${q+Math.min(3.4,r*.3)}"/><path d="M${X(l)} ${y}H${X(u)}" stroke-width="${q}" stroke="${K[si?'m':'c']}"/><path d="M${X(l)} ${y-q*.2}H${X(u)}" stroke-width="${q*.26}" stroke="#fff" stroke-opacity=".8"/></g>`});
     for(const[x,l]of f.xl??[])b+=tx(X(calcola(x,c)),H-4,riempi(l,c),MEZZO+' '+TENUE);return svg(W,H,b,f.lab??`${V.filter(([l,u])=>l<=o&&u>=o).length} intervalli su ${V.length} prendono il valore vero`)},
   // n sagome, le prime «pieni» colorate
-  griglia(f,c){const n=calcola(f.n,c),p=Math.round(calcola(f.pieni??0,c)),col=f.col??10,s=316/col,r=Math.ceil(n/col),k=K[f.c??'g'],F={
-      punto:`<circle cx="0" cy="0" r="${s*.33}"/>`,moneta:`<circle cx="0" cy="0" r="${s*.38}"/><path d="M${s*.13} ${-s*.12}a${s*.18} ${s*.18} 0 1 0 0 ${s*.24}M0 ${-s*.24}v${s*.48}" fill="none"/>`,
-      casa:`<path d="M${-s*.36} ${-s*.02}L0 ${-s*.36}L${s*.36} ${-s*.02}V${s*.34}H${-s*.36}z"/>`,persona:`<circle cx="0" cy="${-s*.2}" r="${s*.14}"/><path d="M${-s*.24} ${s*.34}v${-s*.12}a${s*.24} ${s*.2} 0 0 1 ${s*.48} 0v${s*.12}z"/>`,
-      telefono:`<rect x="${-s*.2}" y="${-s*.36}" width="${s*.4}" height="${s*.72}" rx="${s*.07}"/>`}[f.forma??'punto'];let b='';
+  griglia(f,c){const n=calcola(f.n,c),p=Math.round(calcola(f.pieni??0,c)),col=f.col??10,s=316/col,r=Math.ceil(n/col),k=K[f.c??'g'],F=SAGOME[f.forma??'punto'];let b='';
     const tinte=(f.gruppi??[]).flatMap(([q,t],j)=>Array(Math.round(calcola(q,c))).fill([K[t],j+1]));
-    for(let i=0;i<n;i++){const t=f.gruppi?tinte[i]?.[0]:i<p?k:null;b+=`<g ${tinte[i]?`data-r="${tinte[i][1]}" `:''}transform="translate(${(i%col+.5)*s+2} ${(Math.floor(i/col)+.5)*s+2})" stroke-width="${col>20?.8:1.8}" fill="${t??'#fff'}" opacity="${t?1:.42}">${F}</g>`}
+    for(let i=0;i<n;i++){const t=f.gruppi?tinte[i]?.[0]:i<p?k:null;b+=`<g ${tinte[i]?`data-r="${tinte[i][1]}" `:''}transform="translate(${(i%col+.5)*s+2} ${(Math.floor(i/col)+.5)*s+2})" stroke-width="${col>20?.8:1.7}">${F(s,t)}</g>`}
     return svg(320,r*s+4,b,f.lab??`${p} su ${n}`)},
   // un foglio: righe [voce, valore, stile?] con stile «tot», «sez» o «meno»
   foglio(f,c,h){return h('div',{class:'ff'},f.titolo&&h('p',{class:'ff-t'},f.titolo),f.righe.map(([a,b,s])=>h('p',{class:s??''},h('span',{},riempi(a,c)),b==null?null:h('b',{},riempi(b,c)))))},
@@ -91,28 +90,28 @@ const DIS={
   tabella(f,c,h){const[t,...r]=f.righe;return h('table',{class:'fx'},h('thead',{},h('tr',{},t.map(x=>h('th',{},x)))),h('tbody',{},r.map((z,i)=>h('tr',{'data-r':i+1},z.map((x,j)=>h(j?'td':'th',{},riempi(x,c)))))))},
   // dal totale a quello che resta: [voce, quanto si aggiunge o si toglie] oppure [voce, 'tot']
   cascata(f,c,h){let t=0;const R=f.r.map(([l,v,k])=>{if(v==='tot')return[riempi(l,c),0,t,k??'m',t];const q=calcola(v,c),da=t;t+=q;return[riempi(l,c),Math.min(da,t),Math.abs(q),k??(q<0?'c':'a'),q]}),mx=Math.max(...R.map(r=>r[1]+r[2]));
-    return h('div',{class:'fb'},R.map(([l,da,q,k,v],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},fmt(v,(i&&f.r[i][1]!=='tot'&&v>0?'+':'')+(f.u??'e')))),h('div',{class:'fb-b'},h('i',{style:`margin-left:${da/mx*100}%;width:${Math.max(.8,q/mx*100)}%;background:${K[k]};border-radius:5px`})))))},
+    return h('div',{class:'fb'},R.map(([l,da,q,k,v],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},fmt(v,(i&&f.r[i][1]!=='tot'&&v>0?'+':'')+(f.u??'e')))),h('div',{class:'fb-b'},h('i',{style:`margin-left:${da/mx*100}%;width:${Math.max(.8,q/mx*100)}%;--c:${K[k]};border-radius:7px`})))))},
   // bicchieri che si riempiono in ordine: [capienza, etichetta sopra, etichetta sotto]
-  bicchieri(f,c,h){let r=calcola(f.versi,c);return h('div',{class:'fg'},f.b.map(([cap,su,giu],i)=>{const q=Math.min(r,calcola(cap,c));r-=q;return h('div',{'data-r':i+1},h('b',{},su),h('div',{class:'fg-v'},h('i',{style:`height:${q/calcola(cap,c)*100}%;background:${K['mgcla'[i%5]]}`})),h('span',{},riempi(giu,{...c,q})))}))},
+  bicchieri(f,c,h){let r=calcola(f.versi,c);return h('div',{class:'fg'},f.b.map(([cap,su,giu],i)=>{const q=Math.min(r,calcola(cap,c));r-=q;return h('div',{'data-r':i+1},h('b',{},su),h('div',{class:'fg-v'},h('i',{style:`height:${q/calcola(cap,c)*100}%;--c:${K['mgcla'[i%5]]}`})),h('span',{},riempi(giu,{...c,q})))}))},
   // soldi che entrano (su) ed escono (giù): [etichetta, valore]
-  flussi(f,c){const V=f.f.map(([l,v])=>[l,calcola(v,c)]),W=320,H=176,n=V.length,w=(W-16)/n,mx=Math.max(...V.map(v=>Math.abs(v[1]))),m=H/2-4;let b=`<path d="M6 ${m}h${W-12}"/>`;
-    V.forEach(([l,v],i)=>{const x=8+w*i+w/2;if(v){const s=Math.sign(v),y=m-s*Math.max(19,Math.abs(v)/mx*56);b+=`<path d="M${x} ${m}V${y}" stroke-width="${n>9?4:7}" stroke="${NERO}"/><path d="M${x} ${m-s*2}V${y+s*2}" stroke-width="${n>9?2:4}" stroke="${v>0?K.m:K.c}"/><path d="M${x-6} ${y+s*7}L${x} ${y}L${x+6} ${y+s*7}" stroke-width="2.4"/>`;if(n<=7||i===0||i===n-1||Math.abs(v)===mx)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?y-7:y+17,fmt(v,f.u??'e0'),(i===0&&n>3?'':i===n-1&&n>3?FINE:MEZZO)+' style="font-size:12px"')}
-      if(l)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?m+17:m-8,l,(x<l.length*3.7+3?'':x>W-l.length*3.7-3?FINE:MEZZO)+' '+TENUE.replace('style="','style="font-size:12px;'))});return svg(W,H,b,f.lab??'Soldi che entrano ed escono')},
+  flussi(f,c){const V=f.f.map(([l,v])=>[l,calcola(v,c)]),W=320,H=Math.round(176*ALTO),n=V.length,w=(W-16)/n,mx=Math.max(...V.map(v=>Math.abs(v[1]))),m=H/2-4;let b=`<path d="M6 ${m-3}H${W-6}V${m+3}H6z" fill="#c9d3e5" stroke-width="1.6"/>`;
+    V.forEach(([l,v],i)=>{const x=8+w*i+w/2;if(v){const s=Math.sign(v),y=m-s*Math.max(24,Math.abs(v)/mx*(m-28));b+=`<g class="blocchi" ${v<0?'data-giu="1" ':''}data-r="${i+1}">${freccia(x,m-s*3,y,v>0?K.m:K.c,n>9?6:Math.min(13,w*.3))}</g>`;if(n<=7||i===0||i===n-1||Math.abs(v)===mx)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?y-8:y+18,fmt(v,f.u??'e0'),(i===0&&n>3?'':i===n-1&&n>3?FINE:MEZZO)+' style="font-size:12px"')}
+      if(l)b+=tx(Math.min(W-4,Math.max(4,x)),v>0?m+19:m-10,l,(x<l.length*3.7+3?'':x>W-l.length*3.7-3?FINE:MEZZO)+' '+TENUE.replace('style="','style="font-size:12px;'))});return svg(W,H,b,f.lab??'Soldi che entrano ed escono')},
   // curva a campana con una coda colorata; misure in deviazioni standard
-  campana(f,c){const W=320,H=170,X=z=>160+z*44,Y=z=>138-Math.exp(-z*z/2)*118,cur=(a,z)=>{let d='';for(let i=0;i<=40;i++){const t=a+(z-a)*i/40;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1)}return d};let b='';
-    for(const[a,z,k]of f.aree??[]){const p=Math.max(-3.4,calcola(a,c)),q=Math.min(3.4,calcola(z,c));if(q>p)b+=`<path d="${cur(p,q)}L${X(q)} 138L${X(p)} 138z" fill="${K[k]}" stroke-width="1.4"/>`}
-    b+=`<path d="${cur(-3.4,3.4)}"/><path d="M6 138h308"/>`;for(const[z,l,su]of f.segni??[]){const q=calcola(z,c);b+=`<path d="M${X(q)} 138V${su?22:Y(q)}" stroke-dasharray="4 5" stroke-width="1.6"/>`+tx(Math.min(316,Math.max(4,X(q))),su?16:155,riempi(l,c),(X(q)<50?'':X(q)>270?FINE:MEZZO)+(su?'':' '+TENUE))}return svg(W,H,b,f.lab??'Curva a campana')},
+  campana(f,c){const W=320,H=Math.round(170*ALTO),B=H-32,X=z=>160+z*44,Y=z=>B-Math.exp(-z*z/2)*(B-20),cur=(a,z)=>{let d='';for(let i=0;i<=40;i++){const t=a+(z-a)*i/40;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(t).toFixed(1)}return d};let b=piano(2,318,B);
+    b+=`<path d="${cur(-3.4,3.4)}L${X(3.4)} ${B}L${X(-3.4)} ${B}z" fill="#f4f7fc" stroke="none"/>`;for(const[a,z,k]of f.aree??[]){const p=Math.max(-3.4,calcola(a,c)),q=Math.min(3.4,calcola(z,c));if(q>p)b+=`<path d="${cur(p,q)}L${X(q)} ${B}L${X(p)} ${B}z" fill="${url('v',K[k])}" stroke-width="1.4"/>`}
+    b+=tubo(cur(-3.4,3.4),'#ffffff',3.4);for(const[z,l,su]of f.segni??[]){const q=calcola(z,c);b+=`<path d="M${X(q)} ${B}V${su?22:Y(q)}" stroke-dasharray="4 5" stroke-width="1.6"/>`+tx(Math.min(316,Math.max(4,X(q))),su?16:B+20,riempi(l,c),(X(q)<50?'':X(q)>270?FINE:MEZZO)+(su?'':' '+TENUE))}return svg(W,H,b,f.lab??'Curva a campana')},
   // bivi: livelli di nodi, dall'oggi in poi; sotto ogni nodo, se c'è, una seconda riga
   albero(f,c){const L=f.livelli,n=L.length-1,W=330,H=60+n*62,X=i=>36+i*(W-72)/n,Y=(i,j)=>H/2+(j-i/2)*62;let b='';
-    for(let i=0;i<n;i++)L[i].forEach((_,j)=>{for(const d of[0,1])if(L[i+1][j+d]!=null)b+=`<path d="M${X(i)} ${Y(i,j)}L${X(i+1)} ${Y(i+1,j+d)}"/>`});
-    L.forEach((r,i)=>r.forEach((v,j)=>{if(v==null)return;const[p,s]=Array.isArray(v)?v:[v],y=Y(i,j);b+=`<rect x="${X(i)-32}" y="${y-(s?20:15)}" width="64" height="${s?40:30}" rx="12" fill="${K[i===0?'g':i===n?'m':'b']}"/>`+tx(X(i),y+(s?-3:5),riempi(p,c),MEZZO+' style="font-size:12.5px"')+(s?tx(X(i),y+13,riempi(s,c),MEZZO+' style="font-size:11.5px;font-weight:560"'):'')}));return svg(W,H,b,f.lab??'Albero di prezzi')},
+    for(let i=0;i<n;i++)L[i].forEach((_,j)=>{for(const d of[0,1])if(L[i+1][j+d]!=null)b+=`<path d="M${X(i)} ${Y(i,j)}L${X(i+1)} ${Y(i+1,j+d)}" stroke-width="7"/><path d="M${X(i)} ${Y(i,j)}L${X(i+1)} ${Y(i+1,j+d)}" stroke="#dfe5ef" stroke-width="3.4"/>`});
+    L.forEach((r,i)=>r.forEach((v,j)=>{if(v==null)return;const[p,s]=Array.isArray(v)?v:[v],y=Y(i,j);b+=nodo(X(i)-32,y-(s?20:15),64,s?40:30,K[i===0?'g':i===n?'m':'b'])+tx(X(i),y+(s?-3:5),riempi(p,c),MEZZO+' style="font-size:12.5px"')+(s?tx(X(i),y+13,riempi(s,c),MEZZO+' style="font-size:11.5px;font-weight:560"'):'')}));return svg(W,H,b,f.lab??'Albero di prezzi')},
   // chi dà che cosa a chi: nodi [nome,colonna,riga,colore], frecce [da,a,testo]
   schema(f,c){const C=Math.max(...f.nodi.map(n=>n[1]))+1,R=Math.max(...f.nodi.map(n=>n[2]))+1,W=330,H=R*92-30,X=n=>W/C*(n[1]+.5),Y=n=>32+n[2]*92,LN=Math.min(104,W/C-14);let b='';const da=new Map();
     for(const[i,j,t]of f.frecce){const A=f.nodi[i],B=f.nodi[j],k=[Math.min(i,j),Math.max(i,j)].join(),q=da.get(k)??0;da.set(k,q+1);const doppia=f.frecce.filter(z=>[Math.min(z[0],z[1]),Math.max(z[0],z[1])].join()===k).length>1,sp=doppia?(q?11:-11):0;let x1=X(A),y1=Y(A),x2=X(B),y2=Y(B);const oriz=A[2]===B[2],dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);
       if(oriz){x1+=dx*LN/2;x2-=dx*(LN/2+4);y1+=sp;y2+=sp}else{y1+=dy*20;y2-=dy*24;x1+=sp*1.6;x2+=sp*1.6}
-      const g=Math.atan2(y2-y1,x2-x1),p=(r,s)=>`${x2-r*Math.cos(g)+s*Math.sin(g)} ${y2-r*Math.sin(g)-s*Math.cos(g)}`;b+=`<path d="M${x1} ${y1}L${x2} ${y2}M${p(9,6)}L${x2} ${y2}L${p(9,-6)}"/>`;
+      const g=Math.atan2(y2-y1,x2-x1),p=(r,s)=>`${x2-r*Math.cos(g)+s*Math.sin(g)} ${y2-r*Math.sin(g)-s*Math.cos(g)}`;b+=`<path d="M${x1} ${y1}L${x2} ${y2}M${p(10,7)}L${x2} ${y2}L${p(10,-7)}" stroke-width="3.4"/>`;
       if(t){const mx=(x1+x2)/2,my=(y1+y2)/2;b+=oriz?tx(mx,sp>0?my+17:my-8,t,MEZZO+' style="font-size:12px;font-weight:600"'):tx(mx+(sp<0?-8:8),my+4,t,(sp<0?FINE:'')+' style="font-size:12px;font-weight:600"')}}
-    for(const n of f.nodi){b+=`<rect x="${X(n)-LN/2}" y="${Y(n)-20}" width="${LN}" height="40" rx="12" fill="${K[n[3]??'b']}"/>`+tx(X(n),Y(n)+5,n[0],MEZZO)}return svg(W,H,b,f.lab??'Chi dà che cosa a chi')}
+    for(const n of f.nodi){b+=nodo(X(n)-LN/2,Y(n)-20,LN,40,K[n[3]??'b'])+tx(X(n),Y(n)+5,n[0],MEZZO)}return svg(W,H,b,f.lab??'Chi dà che cosa a chi')}
 };
 
 /* ---------- la lezione, una schermata alla volta ---------- */
@@ -144,20 +143,32 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   /* la prima volta che la vedi la figura si disegna da sola: le colonne crescono, le linee si tracciano, il resto arriva un pezzo alla volta */
   const nasce=(f,dopo=0)=>{const P=[...f.querySelectorAll('[data-r]')].filter(e=>!e.parentElement.closest('[data-r]')),passo=Math.min(120,900/(P.length||1)),molla='cubic-bezier(.2,.9,.3,1.12)';
     P.forEach((e,i)=>{const muovi=(x,k,d,a='ease-out')=>x.animate(k,{duration:d,delay:dopo+i*passo,easing:a,fill:'backwards'}),R=e.matches('g')?[...e.children].filter(x=>x.matches('rect')):[],T=e.matches('g')?[...e.children].filter(x=>x.matches('path')&&!x.getAttribute('stroke-dasharray')):[],B=e.querySelectorAll(':scope>.fb-b>i');
-      if(R.length)for(const x of R){x.style.transformBox='fill-box';x.style.transformOrigin='50% 100%';muovi(x,{transform:['scaleY(0)','none']},460,molla)}
+      if(e.classList.contains('blocchi')){const giu=e.dataset.giu;e.style.transformBox='fill-box';e.style.transformOrigin=giu?'50% 0%':'50% 100%';muovi(e,{transform:['scaleY(0)','none']},480,molla)}
+      else if(e.classList.contains('tira'))for(const x of e.querySelectorAll('path')){if(x.classList.contains('velina')){muovi(x,{opacity:[0,1]},700).effect.updateTiming({delay:dopo+i*passo+420});continue}const L=x.getTotalLength();x.style.strokeDasharray=L;muovi(x,{strokeDashoffset:[L,0]},900,'cubic-bezier(.5,0,.2,1)').finished.then(()=>x.style.strokeDasharray='',()=>{})}
+      else if(R.length)for(const x of R){x.style.transformBox='fill-box';x.style.transformOrigin='50% 100%';muovi(x,{transform:['scaleY(0)','none']},460,molla)}
       else if(T.length&&T.length===e.children.length&&T.length<3)for(const x of T){const L=x.getTotalLength();x.style.strokeDasharray=L;muovi(x,{strokeDashoffset:[L,0]},900,'cubic-bezier(.5,0,.2,1)').finished.then(()=>x.style.strokeDasharray='',()=>{})}
       else if(B.length)for(const x of B)muovi(x,{clipPath:['inset(-3px 100% -3px 0)','inset(-3px -3px -3px 0)']},520,'cubic-bezier(.3,.7,.2,1)');
       else muovi(e,e.hasAttribute('transform')?{opacity:[0,1]}:{opacity:[0,1],transform:['translateY(9px)','none']},320,molla)});
-    for(const x of f.querySelectorAll('svg text,svg circle'))if(!x.closest('[data-r]'))x.animate({opacity:[0,1]},{duration:300,delay:dopo+Math.min(700,P.length*passo),fill:'backwards'})};
+    for(const x of f.querySelectorAll('svg text,svg circle,svg image'))if(!x.closest('[data-r]'))x.animate({opacity:[0,1]},{duration:300,delay:dopo+Math.min(700,P.length*passo),fill:'backwards'})};
   /* giusto: una manciata di stelle parte da quello che hai toccato */
   const STELLA='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2l3 6.600 7 .8-5.200 4.800 1.500 7L12 17.600 5.700 21.200l1.500-7L2 9.400l7-.8z" fill="currentColor" stroke="#191b21" stroke-width="2" stroke-linejoin="round"/></svg>';
   const stelle=el=>{if(calma||st.tutto||!el)return;const mezza=Math.min(150,el.offsetWidth/2),e=h('span',{class:'stelle','aria-hidden':'true'});if(getComputedStyle(el).position==='static')el.style.position='relative';
     e.innerHTML=Array.from({length:14},(_,i)=>{const lato=i%2?1:-1,x=lato*(mezza*.35+(i*37%60)/60*mezza*.8),y=-(26+(i*53%70));return`<i style="--x:${x.toFixed(0)}px;--y:${y}px;--g:${lato*(120+i*31%200)}deg;--q:${(.5+(i*29%50)/80).toFixed(2)};--t:${(i%5)*28}ms;color:${['#ffda48','#fff','#8fc5ff','#ffb4c8','#ffab8a'][i%5]}">${STELLA}</i>`}).join('');el.append(e);setTimeout(()=>e.remove(),1300)};
   const cielo=()=>raw(W.fondale()+(calma||st.tutto?'':aria(W)));
   const dice=(posa,t,alto=74)=>h('div',{class:'dice'},raw(rally(posa,W.costume,alto),'chi'),h('p',{},typeof t==='string'?testo(t):t));
-  const figura=(f,c={})=>{const vec=Object.keys(f).length===1||!DIS[f.t]?VECCHIE[f.t]:null,e=h('div',{class:'fig'}),r=vec?vec(f):DIS[f.t](f,c,h),leg=vec?LEG[f.t]:f.leg?.map(([k,t])=>[K[k],riempi(t,c)]);
+  const figura=(f,c={})=>{const vec=Object.keys(f).length===1||!DIS[f.t]?VECCHIE[f.t]:null,e=h('div',{class:'fig f-'+f.t}),r=vec?vec(f):DIS[f.t](f,c,h),leg=vec?LEG[f.t]:f.leg?.map(([k,t])=>[K[k],riempi(t,c)]);
     if(f.tit)e.append(h('b',{class:'fig-t'},f.tit));if(typeof r==='string')e.append(raw(r));else e.append(r);
-    if(leg)e.append(h('div',{class:'leg'},leg.map(([k,t])=>h('span',{},h('b',{style:'background:'+k}),t))));if(f.nota)e.append(h('p',{class:'sotto'},riempi(f.nota,c)));return e};
+    if(leg)e.append(h('div',{class:'leg'},leg.map(([k,t])=>h('span',{},h('b',{style:'background:'+k}),t))));if(f.nota)e.append(h('p',{class:'sotto'},riempi(f.nota,c)));
+    e.tipo=f.t;if(typeof r==='string')e.rifai=k=>{const v=e.querySelector('svg'),d=h('div',{});ALTO=k;try{d.innerHTML=vec?vec(f):DIS[f.t](f,c,h)}finally{ALTO=1}v.replaceWith(d.firstElementChild);return e.querySelector('svg')};return e};
+  /* I grafici sono elastici: larghi quanto il foglio, alti quanto serve. Le scritte restano della stessa misura, cambiano le colonne.
+     Se nello schermo avanza posto la figura se lo prende; appena parte la spiegazione torna compatta */
+  const ELASTICI=/^(colonne|linee|nuvola|flussi|campana)$/,misure=F=>{const v=F.querySelector('svg');if(!v)return;v.style.maxHeight='';const tetto=parseFloat(getComputedStyle(v).maxHeight)||1e3;v.style.maxHeight='none';const largo=v.parentElement.clientWidth,b=v.viewBox.baseVal;F.naturale??=Math.min(430,largo)*b.height/b.width;return{tetto,pieno:F.naturale}};
+  const alza=(F,px)=>{const v=F.querySelector('svg');if(ELASTICI.test(F.tipo)&&F.rifai){const n=F.rifai(Math.max(.7,Math.min(1.5,px/F.naturale)));n.style.maxHeight='none';return n}v.style.maxHeight=Math.min(px,F.naturale)+'px';return v};
+  const allunga=c=>{if(st.tutto||!/guarda|nome/.test(c.className))return;const P=c.querySelector('.pagina'),F=P?.querySelector(':scope>.fig,:scope>.posto-fig .fig');if(!F)return;
+    const libero=()=>{const u=[...P.children].findLast(x=>x.offsetHeight);return c.clientHeight-(u.getBoundingClientRect().bottom-c.getBoundingClientRect().top+c.scrollTop)-14};
+    const prova=()=>{if(!c.isConnected)return;F.classList.remove('comoda');if(!F.rifai||F.querySelector('.quadro')){if(libero()>58)F.classList.add('comoda');if(libero()<0)F.classList.remove('comoda');return}
+      const{tetto,pieno}=misure(F);F.basso=Math.min(tetto,pieno);alza(F,F.basso);const su=libero();if(su>14)alza(F,F.basso+su*.9)};
+    prova();document.fonts?.ready?.then(()=>{if(F.isConnected&&libero()<-2)prova()})};
 
   /* la cornice: barra in alto, corpo che scorre, piede con il tasto */
   const passi=[...l.passi,...l.fondo],palle=l.diversa?[]:passi.map((p,i)=>h('i',{class:i>=l.passi.length?'f':''})),fatti=new Set();
@@ -205,7 +216,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
     metti(tipo,h('div',{role:'status'},h('h2',{},titolo),righe.map(x=>h('p',{},x))),h('button',{type:'button',class:'cta bianca',onclick:f},t),quieti(altre));piede.querySelector('.cta').focus({preventScroll:true})};
   let primo=true;const schermo=(classe,p,nodi,giu)=>{const c=h('div',{class:'lz-c '+classe,tabindex:'-1'},nodi.flat(5).filter(Boolean));
     if(st.tutto){box.querySelector('.lungo').append(c);corpo=c;giu?.();adatta(c);return}
-    passa(()=>{corpo.replaceWith(c);corpo=c;tutta.dataset.passo=classe.split(' ')[0];tutta.classList.toggle('sola',!!l.diversa);tutta.classList.toggle('conscena',/spiega/.test(classe));chiama(classe,p);davanti=p??altraDomanda;altraDomanda=null;occhio.disconnect();for(const x of[c,...c.children])occhio.observe(x);c.addEventListener('scroll',guarda,{passive:true});metti('');if(p)adesso(p);giu?.();adatta(c);c.scrollTop=0;c.focus({preventScroll:true});if(!calma)for(const f of c.querySelectorAll('.fig'))nasce(f,primo?120:330);primo=false})};
+    passa(()=>{corpo.replaceWith(c);corpo=c;tutta.dataset.passo=classe.split(' ')[0];tutta.classList.toggle('sola',!!l.diversa);tutta.classList.toggle('conscena',/spiega/.test(classe));chiama(classe,p);davanti=p??altraDomanda;altraDomanda=null;occhio.disconnect();for(const x of[c,...c.children])occhio.observe(x);c.addEventListener('scroll',guarda,{passive:true});metti('');if(p)adesso(p);giu?.();adatta(c);cresce(c);allunga(c);c.scrollTop=0;c.focus({preventScroll:true});if(!calma)for(const f of c.querySelectorAll('.fig'))nasce(f,primo?120:330);primo=false})};
   const foglietto=()=>{const prima=[...piede.childNodes],cl=piede.className;metti('nota',h('h2',{},'Il tuo appunto'),nota,h('button',{type:'button',class:'cta bianca',onclick:()=>{piede.className=cl;piede.replaceChildren(...prima)}},'Chiudi'))};
 
   /* l'ordine dei passi. La lezione si regola qui: st.s sale quando va liscia, scende quando serve una mano */
@@ -260,7 +271,8 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
       tasto.hidden=!aperta&&S>F*.9;tasto.classList.toggle('su',aperta);tasto.setAttribute('aria-expanded',String(aperta));tasto.setAttribute('aria-label',aperta?'Rimpicciolisci la figura':'Ingrandisci la figura');scritta.textContent=aperta?'Rimpicciolisci':piega?'Rivedi la figura':''};
     const anima=v=>{cancelAnimationFrame(giro);if(calma){m=v;return disegna()}const da=m,t0=performance.now(),su=t=>{const x=Math.min(1,Math.max(0,t-t0)/300);m=da+(v-da)*(1-(1-x)**3);disegna();if(x<1)giro=requestAnimationFrame(su)};giro=requestAnimationFrame(su)};
     const misura=()=>{const f=fig.offsetHeight+5;if(!fig.offsetHeight||Math.abs(f-F)<1)return;const intera=S>=F-3,su=px(banda,'paddingTop');F=f;K=px(pag,'paddingTop')+px(posto,'marginTop')+su;posto.style.height=F+su+'px';posto.style.top=aggancio()-su-corpo.getBoundingClientRect().top+'px';if(intera)S=m=F;ora=-1;disegna()};
-    return{monta(){misura();S=m=F;corpo.addEventListener('scroll',disegna,{passive:true});new ResizeObserver(()=>{misura();ultimo&&this.sta(ultimo,true)}).observe(fig)},
+    return{strizza(){const v=fig.querySelector('svg'),prima=F,h1=v?.getBoundingClientRect().height;if(!fig.basso||h1<fig.basso+4)return;const n=alza(fig,fig.basso),h0=n.getBoundingClientRect().height;misura();if(prima>F+2){m=prima;ora=-1;disegna();if(!calma){n.style.transformOrigin='50% 0';n.animate({transform:[`scaleY(${(h1/h0).toFixed(3)})`,'none']},{duration:300,easing:'ease-out'})}}},
+      monta(){misura();S=m=F;corpo.addEventListener('scroll',disegna,{passive:true});new ResizeObserver(()=>{misura();ultimo&&this.sta(ultimo,true)}).observe(fig)},
       // il passo che arriva si porta subito sotto il disegno, con quelli prima se c'è posto. Se si vede già tutto non si muove niente
       sta(el,fermo){ultimo=el;aperta=false;requestAnimationFrame(()=>{if(!corpo.contains(posto)||!F)return;
         const C=corpo.getBoundingClientRect().bottom,su=aggancio(),blocchi=[...pag.querySelectorAll(':scope>.passetti>li,:scope>.quindi,:scope>.scheda')],fondo=P(blocchi.at(-1))+blocchi.at(-1).offsetHeight,A=C-su-SOTTO-14,resto=A-(fondo-P(el)),g=scorso();
@@ -382,10 +394,18 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
     return h('details',{class:'calc'},h('summary',{},'Calcolatrice'),v,h('div',{},tasti.map(t=>h('button',{type:'button','aria-label':t==='C'?'Cancella':t,onclick:()=>{if(t==='C')s='';else if(t==='='){try{const r=calcola(s);s=isFinite(r)?String(+r.toFixed(6)):''}catch{s=''}}else s+=dt[t]??t;scrivi()}},t))))};
   const cornice=()=>h('div',{class:'cornice','aria-hidden':'true'}),pagina=(...f)=>h('div',{class:'pagina'},f.flat(6).filter(Boolean));
 
-  const scena=()=>{const palco=(l.scena??[]).map(o=>{const[id,et,oro]=Array.isArray(o)?o:[o];return h('figure',{class:id==='freccia'?'va':''},raw(oggetto(id,id==='freccia'?24:l.scena.length>3?62:76)),et&&h('figcaption',{class:oro?'oro':''},et))});
+  const scena=()=>{const palco=(l.scena??[]).map((o,i)=>{const[id,et,oro]=Array.isArray(o)?o:[o];return h('figure',{class:id==='freccia'?'va':'',style:'--q:'+i},raw(brillante(id,id==='freccia'?24:l.scena.length>3?62:76,i)),et&&h('figcaption',{class:oro?'oro':''},et))});
     return h('div',{class:'apre'},cielo(),info.apertura&&dice('occhiolino','Ciao, sono Rally! A occhio…',64),h('h1',{},info.titolo),h('div',{class:'palco'},palco,palco.length<3&&raw(rally('pensa',W.costume,84),'chi')))};
   const storia=()=>l.storia&&h('small',{class:'cartello storia'},l.storia);
   const fonti=F=>F?.length?h('p',{class:'fonti'},F.length>1?'Fonti: ':'Fonte: ',F.map(([t,u],j)=>[j?'; ':'',h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},t)]).flat()):null;
+  /* gli oggetti sul palco crescono finché c'è posto: la domanda e i tasti restano sempre in vista */
+  const cresce=c=>{const P=c.querySelector('.palco');if(!P?.querySelector('.reso')||st.tutto)return;const molti=P.children.length>3,metti=(a,r,w)=>{P.style.setProperty('--a',a);P.style.setProperty('--ra',r);P.classList.toggle('fitto',w)};
+    const ci=()=>[...P.children].reduce((s,x)=>s+Math.max(x.scrollWidth,x.offsetWidth),0)+(P.children.length-1)*(parseFloat(getComputedStyle(P).columnGap)||0)<=P.clientWidth+12;
+    const prova=()=>{if(!c.isConnected)return;P.style.paddingTop='';metti(74,1,false);const u=c.lastElementChild,libero=()=>c.clientHeight-(u.getBoundingClientRect().bottom-c.getBoundingClientRect().top+c.scrollTop),A=Math.round(Math.max(80,Math.min(molti?112:140,74+libero()*.72))); // se la pagina scorre comunque, il palco non si rimpicciolisce più di così
+      // le etichette stanno su una riga; se la fila è troppo larga si stringe prima Rally, poi un po' gli oggetti, poi vanno a capo le etichette
+      const prove=[];for(const[da,a,r,w]of[[A,Math.max(70,A*.86),1,false],[A,Math.max(70,A*.8),.78,false],[A,Math.max(66,A*.72),1,true],[A,46,.78,true]])for(let x=da;x>=a;x-=3)prove.push([x,r,w]);
+      for(const p of prove){metti(...p);if(ci())break}
+      const r=libero();if(r>26)P.style.paddingTop=Math.min(46,Math.round((r-20)*.55))+'px'};prova();document.fonts?.ready?.then(prova);for(const i of P.querySelectorAll('img'))if(!i.complete)i.addEventListener('load',prova,{once:true})};
   const FA={
     stima(p){
       const poi=(ok,v)=>{st.scommessa=v;st.vicino=ok;st.giusta=p.opz?p.opz[p.giusto]:num(p.giusto,0,2)+(p.unita==='%'?'':'\u00a0')+p.unita;if(ok)st.s++;accendi(p);oltre()};
@@ -409,10 +429,10 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
       if(st.tutto){V.forEach(passo);pag.append(...[quindi,errore,trucco,facile].filter(Boolean));return schermo('guarda spiega',p,[testa,pag])}
       // che cosa arriva a ogni tocco: un passo, poi la regola, poi errore e trucco insieme
       const coda1=[...V.map(v=>()=>{luce(v[3]);return passo(v)}),()=>{luce(null);pag.append(quindi);return quindi}];if(errore||trucco)coda1.push(()=>{pag.append(...[errore,trucco].filter(Boolean));return errore||trucco});let n=0;
-      const altre=()=>[n<coda1.length-1&&['Mostra tutto',()=>{while(n<coda1.length)coda1[n++]();piedi();viva.sta(pag.lastChild)}],n>=coda1.length&&p.facile&&!facile.isConnected&&['Un altro esempio',()=>{st.s--;pag.append(facile);piedi();viva.sta(facile)}],rallyRisponde()];
+      const altre=()=>[n<coda1.length-1&&['Mostra tutto',()=>{viva.strizza();while(n<coda1.length)coda1[n++]();piedi();viva.sta(pag.lastChild)}],n>=coda1.length&&p.facile&&!facile.isConnected&&['Un altro esempio',()=>{st.s--;pag.append(facile);piedi();viva.sta(facile)}],rallyRisponde()];
       // il tasto dice quanti passi mancano e che cosa arriva: chi legge sa sempre a che punto è
       const dove=()=>n<V.length?`Avanti · ${n+1} di ${V.length}`:n===V.length?'La regola':errore?'L’errore più comune':'Per ricordarlo';
-      const piedi=()=>n<coda1.length?cta(n?dove():'Vediamo perché',avanti,{altre:altre()}):cta('Ho capito',()=>{accendi(p);oltre()},{altre:altre()}),avanti=()=>{const e=coda1[n++]();piedi();viva.sta(e)};
+      const piedi=()=>n<coda1.length?cta(n?dove():'Vediamo perché',avanti,{altre:altre()}):cta('Ho capito',()=>{accendi(p);oltre()},{altre:altre()}),avanti=()=>{viva.strizza();const e=coda1[n++]();piedi();viva.sta(e)};
       // prima si vedono la risposta e il disegno. Il primo passo c'è già solo se ci sta tutto: niente titoli tagliati a metà
       schermo('guarda spiega',p,[testa,pag],()=>{piedi();
         viva.monta();const e=coda1[n++]();piedi();if(corpo.scrollHeight-corpo.clientHeight>6){e.remove();n=0;luce(null);piedi()}})},

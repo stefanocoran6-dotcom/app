@@ -106,6 +106,10 @@ Quasi trecento correzioni sui primi capitoli. Sono quasi sempre queste. Prima di
 
 Ce n'è una per lezione e resta ferma in alto mentre arrivano i passi. Deve mostrare **la risposta o il perché**, non decorare. Ha un titolo (`ft`) che dice che cosa si vede, etichette corte, una legenda. Tipi: `barre`, `colonne`, `linee`, `nuvola`, `quadro`, `intervalli`, `griglia`, `foglio`, `tempo`, `chat`, `tabella`, `cascata`, `bicchieri`, `flussi`, `campana`, `albero`, `schema`. Colori: `m` verde, `g` giallo, `a` azzurro, `l` lilla, `c` arancione, `n` grigio, `b` bianco. Per i parametri guarda gli esempi già scritti: `grep -n "fig('albero'" testi/*.py`.
 
+Le figure e gli oggetti hanno volume e luce: li disegna il motore, tu scrivi solo i dati. Gli oggetti della prima schermata (`OGGETTI.md`) sono modellati in 3D: scegline da uno a tre, che raccontino la scena.
+
+**Le tabelle dei conti.** Se una tabella ha più di tre righe con un calcolo e tutti i nomi delle righe hanno meno di 12 caratteri, il motore la stringe da solo e sul telefono sta in una schermata. Quindi nomi corti («Interessi», «Tasse», «Netto»): il nome lungo va nella frase sopra.
+
 ---
 
 ## 3. Che cosa non deve mai succedere

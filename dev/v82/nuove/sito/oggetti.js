@@ -1,5 +1,7 @@
 // Gli oggetti di scena: ogni lezione ne sceglie due o tre e li mette sul palco del suo capitolo.
 // Ognuno poggia sul fondo della sua inquadratura. Tratto nero, colori piatti, come il resto dell'app.
+import {RESI} from './resi.js';
+const QUI=new URL('./',import.meta.url).href;
 const B='#191b21',m='#85eabe',mv='#46c79b',g='#ffda48',gd='#ffb332',a='#8fc5ff',ad='#62a6f0',l='#cebcff',ld='#a88beb',c='#ffab8a',cd='#ff8357',r='#ff6b6b',rs='#ffb4c8',w='#fff',cr='#fff3cd',le='#eaa84f',lo='#c47a2c',n='#dfe5ef',s='#121b2f';
 const moneta=(x,y,q=10)=>`<g transform="translate(${x} ${y}) scale(${q/10})"><circle r="10" fill="${g}" stroke-width="2.4"/><path d="M4 -4A5.6 5.6 0 1 0 4 4" stroke-width="3.2" fill="none"/></g>`;
 const t=(x,y,x2,q=16,o='')=>`<text x="${x}" y="${y}" stroke="none" fill="${s}" font-size="${q}" font-weight="800" text-anchor="middle" ${o}>${x2}</text>`;
@@ -220,4 +222,9 @@ export const OGG={
   registratoreCassa:['116 104',`<path d="M20 44V8l6 4 6-4 6 4 6-4v36z" fill="${w}"/><path d="M74 24v20" stroke-width="7"/><rect x="54" y="6" width="50" height="22" rx="4" fill="${s}"/><path d="M64 17h30" stroke="${m}" stroke-width="5"/><path d="M18 40h80l10 36H8z" fill="${cd}"/><path d="M32 50h.1M48 50h.1M64 50h.1M28 64h.1M46 64h.1M64 64h.1" stroke="${w}" stroke-width="9"/><path d="M80 48h10l4 18H82z" fill="${m}" stroke-width="2"/><path d="M4 76h108v26H4z" fill="${c}"/><path d="M46 89h24" stroke-width="5"/>`],
   lumaca:['124 84',`<path d="M98 34l-4-22M108 34l8-20" stroke-width="4"/><path d="M4 80q14-14 30-14h46q8 0 8-14 0-20 16-20 14 0 14 16 0 32-34 32z" fill="${m}"/><circle cx="50" cy="40" r="34" fill="${cd}"/><path d="M50 40a5 5 0 0 1 10 0 10 10 0 0 1-20 0 15 15 0 0 1 30 0 20 20 0 0 1-40 0" stroke-width="3"/><circle cx="106" cy="46" r="3" fill="${B}"/><circle cx="94" cy="11" r="4" fill="${B}"/><circle cx="116" cy="13" r="4" fill="${B}"/>`]
 };
-export const oggetto=(id,alto=92)=>{const[v,d]=OGG[id]??OGG.zero,[x,y]=v.split(' ').map(Number);return`<svg viewBox="-2 -2 ${x+4} ${y+4}" width="${Math.round(alto*(x+4)/(y+4))}" height="${alto}" fill="none" stroke="${B}" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`};
+// l'oggetto modellato in 3D, se c'è: una foto con il fondo trasparente. --r è altezza/larghezza, --b dove tocca terra (il resto è ombra)
+export const reso=id=>RESI[id]&&{src:`${QUI}resi/${id}.webp`,w:RESI[id][0],h:RESI[id][1],b:RESI[id][2]};
+export const oggetto=(id,alto=92)=>{const f=reso(id);if(f)return`<img class="reso" src="${f.src}" width="${Math.round(alto*f.w/f.h)}" height="${alto}" style="--r:${(f.h/f.w).toFixed(4)};--b:${f.b}" alt="" decoding="async" draggable="false">`;
+  const[v,d]=OGG[id]??OGG.zero,[x,y]=v.split(' ').map(Number);return`<svg viewBox="-2 -2 ${x+4} ${y+4}" width="${Math.round(alto*(x+4)/(y+4))}" height="${alto}" fill="none" stroke="${B}" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${d}</svg>`};
+// sul palco della lezione l'oggetto arriva con un salto e poi gli passa sopra un lampo di luce
+export const brillante=(id,alto,q=0)=>{const f=reso(id);return f?`<span class="reso vivo" style="--r:${(f.h/f.w).toFixed(4)};--b:${f.b};--q:${q};aspect-ratio:${f.w}/${f.h}">${oggetto(id,alto)}<i style="-webkit-mask-image:url(${f.src});mask-image:url(${f.src})"></i></span>`:oggetto(id,alto)};

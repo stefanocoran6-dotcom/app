@@ -82,6 +82,7 @@ button.adesso:active{transform:translateY(4px);box-shadow:0 1px 0 var(--nero)}
 .quadro{width:92px;height:92px;display:grid;place-items:center;border-radius:18px;background:var(--tinta);overflow:hidden}
 .ogg{display:grid;place-items:center}
 .ogg svg{display:block;max-width:100%;height:auto}
+.ogg .reso{display:block;width:auto;height:auto;max-width:86px;max-height:84px;margin-bottom:calc((var(--b,1) - 1)*60px)}
 .adesso .testo b{display:block;font-size:20.500px;line-height:1.14;font-weight:800;letter-spacing:-.02em;margin-top:3px;text-wrap:pretty}
 .adesso small{color:#4b5670}
 .cta{display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:8px 18px!important;border-radius:16px;background:#ffda48!important;color:#121b2f!important;font-weight:800!important;font-size:18px!important;text-align:center!important}
@@ -98,6 +99,7 @@ ol.righe::before{content:"";position:absolute;left:33px;top:30px;bottom:30px;bor
 button.riga:active{background:#ffffff70!important}
 .riga .ogg{width:54px;height:54px;border-radius:16px;border:2.200px solid var(--nero);background:#fff;padding:6px}
 .riga .ogg svg{max-height:40px;max-width:42px}
+.riga .ogg .reso{max-width:46px;max-height:43px;margin-bottom:-2px}
 .riga .testo{min-width:0}
 .riga b{display:block;font-size:17px;line-height:1.2;font-weight:760;letter-spacing:-.01em;text-wrap:pretty}
 .riga small{display:block;margin-top:2px;color:var(--scritta-piano);text-wrap:pretty}
@@ -196,7 +198,7 @@ button.riga:active{background:#ffffff70!important}
 .mini{width:52px;height:52px;display:grid;place-items:end center;padding-bottom:4px;border:2.200px solid var(--nero);border-radius:14px;overflow:hidden}
 .mini svg{max-width:44px;max-height:44px;height:auto}
 [hidden]{display:none!important}
-@media (max-width:360px){.st{font-size:16px}.st h1{font-size:26px}.quadro{width:78px;height:78px}.adesso .testo b{font-size:18.500px}.testa{padding-inline:16px}.griglia{grid-template-columns:1fr 1fr}}
+@media (max-width:360px){.st{font-size:16px}.st h1{font-size:26px}.quadro{width:78px;height:78px}.ogg .reso{max-width:72px;max-height:70px}.adesso .testo b{font-size:18.500px}.testa{padding-inline:16px}.griglia{grid-template-columns:1fr 1fr}}
 @media (max-height:600px){.testa{padding-top:calc(var(--su) + 50px)}.st h1{font-size:26px}}
 @media (min-width:700px){.st h1{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

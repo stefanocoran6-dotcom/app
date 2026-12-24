@@ -2,7 +2,10 @@
 // Un mondo ha un fondale, una cornice sotto la barra, un tavolo di lavoro, una targa per il nome nuovo,
 // un cursore suo, un passaggio suo tra una schermata e l'altra e un costume per Rally.
 import {MAPPA} from './mappa.js';
-import {costruisci,GUARDAROBA,mx} from './citta.js';
+import {LUOGHI} from './luoghi.js';
+import {PALAZZI,FOGLIO} from './palazzi.js';
+import {costruisci,tinteDi,GUARDAROBA,mx} from './citta.js';
+import {OGG,reso} from './oggetti.js';
 const B='#191b21',S='#121b2f';
 export const QUI=new URL('./',import.meta.url).href;
 const svg=(v,d,o='')=>`<svg viewBox="${v}" fill="none" stroke="${B}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" ${o}>${d}</svg>`;
@@ -42,8 +45,27 @@ const EDIFICI={
 };
 // il disegno nudo di un edificio: [x, y, larghezza, contenuto]. Il palazzo ne prende il tetto
 export const sagoma=id=>EDIFICI[id];
+/* ---- i palazzi modellati in 3D stanno nello stesso quadro dei disegni: la terra a y=196, il centro a x=72.
+   Sotto c'è il modellino di gesso, sopra lo stesso palazzo a colori: il pennello lo scopre dal basso, una lezione alla volta ---- */
+function quadro3(id){const w=M[id],t=w?.tipo??id,p=PALAZZI[t];if(!p)return null;const[a,b,terra,cx,s,su,giu,z]=p,k=Math.min(200/b,158/a);
+  return{t,k,W:a*k,H:b*k,X:72-cx*a*k,Y:196-terra*b*k,s,su,giu,z,insegna:w?.insegna}}
+const n1=x=>+x.toFixed(1);
+// l'oggetto del capitolo dentro il tondo bianco della facciata, girato come la facciata
+function segno3(q){if(!q.s||!q.insegna)return'';const x=q.X+q.s[0]*q.k,y=q.Y+q.s[1]*q.k,r=q.s[2]*q.k,f=reso(q.insegna);let dentro,a,b;
+  if(f){[a,b]=[f.w,f.h*(.5+f.b/2)];const s=r*1.72/Math.hypot(a,b);dentro=`<image href="${f.src}" x="${n1(-a*s/2)}" y="${n1(-b*s/2)}" width="${n1(a*s)}" height="${n1(f.h*s)}"/>`}
+  else{const[v,d]=OGG[q.insegna]??OGG.zero;[a,b]=v.split(' ').map(Number);const s=r*1.66/Math.hypot(a,b);dentro=`<svg x="${n1(-a*s/2)}" y="${n1(-b*s/2)}" width="${n1(a*s)}" height="${n1(b*s)}" viewBox="0 0 ${a} ${b}" fill="none" stroke="${B}" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round" overflow="visible">${d}</svg>`}
+  return`<g transform="translate(${n1(x)} ${n1(y)}) skewY(3) scale(.95 1)">${dentro}</g>`}
+// in piccolo le foto vengono tutte da un foglio solo
+function foto3(q,gesso,piccolo){const[x,y]=gesso?q.giu:q.su,w=n1(q.W),h=n1(q.H);
+  if(!piccolo)return`<image href="${QUI}edifici/${q.t}${gesso?'-gesso':''}.webp" x="${n1(q.X)}" y="${n1(q.Y)}" width="${w}" height="${h}"/>`;
+  const z=q.z/q.k;return`<svg style="overflow:hidden!important;max-width:none!important" x="${n1(q.X)}" y="${n1(q.Y)}" width="${w}" height="${h}" viewBox="${x} ${y} ${n1(q.W*z)} ${n1(q.H*z)}"><image href="${QUI}edifici/tutti.webp" width="${FOGLIO[0]}" height="${FOGLIO[1]}"/></svg>`}
+function palazzo3(id,quota,{alto,titolo}){
+  const q=quadro3(id);if(!q)return null;const p=alto<=110,n='pn'+(++pennelli),o=Math.round(q.X)-40,colore=foto3(q,0,p)+segno3(q);
+  return`<svg class="p3" viewBox="${n1(q.X)} ${n1(q.Y)} ${n1(q.W)} ${n1(q.H)}" height="${Math.round(alto*q.H/200)}" role="img" aria-label="${titolo}">${foto3(q,1,p)}${quota>=1?colore:`<g opacity=".38">${segno3(q)}</g><clipPath id="${n}"><path class="pennello" transform="translate(0 ${livello(id,quota).toFixed(1)})" d="M${o} 0${R(9,()=>'q8-9 16 0t16 0')}V280H${o}z"/></clipPath><g clip-path="url(#${n})">${colore}</g>`}</svg>`}
+
 // quota: da 0 (lotto vuoto) a 1 (in piedi)
 export function edificio(id,quota=1,{n='',alto=170,titolo=''}={}){
+  if(quota>=1){const t=palazzo3(id,1,{alto,titolo});if(t)return t}
   const E=EDIFICI[id];
   if(quota<=0||!E)return`<svg viewBox="0 0 140 204" height="${alto}" fill="none" stroke="${B}" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="${titolo||'Lotto '+n}"><path d="M8 199L23 177H132L117 199Z" stroke="#16785d" stroke-width="2.6" fill="#3fbc98" stroke-dasharray="6 7"/><path d="M70 188V163" stroke-width="4"/><circle cx="70" cy="159" r="18" stroke-width="3.5" fill="#fff"/><text x="70" y="166" fill="${B}" stroke="none" text-anchor="middle" font-size="21" font-weight="800">${n}</text></svg>`;
   const[x,y,w,c]=E,h=204-y,v=`${x} ${y} ${w} ${h}`,capo=`fill="none" stroke="${B}" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="${titolo}"`;
@@ -57,9 +79,9 @@ const luce=k=>{const n=parseInt(k.slice(1),16);return((n>>16)*.3+(n>>8&255)*.59+
 // lo stesso disegno senza colore: i contorni restano neri, i pieni diventano carta
 const carta=s=>s.replace(/(fill|stroke)="(#[0-9a-f]{6})"/gi,(z,a,k)=>k===B?z:`${a}="${mx(k,'#ffffff',a==='fill'?(luce(k)<.3?.74:.88):luce(k)<.3?.35:.62)}"`);
 let pennelli=0;
-export const livello=(id,quota)=>{const[,y]=EDIFICI[id];return quota<=0?208:206-(206-y)*Math.min(1,quota)};
+export const livello=(id,quota)=>{const t=quadro3(id);if(t){const g=t.Y+t.H;return quota<=0?g+8:g+2-(t.H+2)*Math.min(1,quota)}const[,y]=EDIFICI[id];return quota<=0?208:206-(206-y)*Math.min(1,quota)};
 export function dipinto(id,quota=1,{alto=170,titolo=''}={}){
-  if(quota>=1)return edificio(id,1,{alto,titolo});
+  if(quota>=1)return edificio(id,1,{alto,titolo});const tre=palazzo3(id,quota,{alto,titolo});if(tre)return tre;
   const[x,y,w,c]=EDIFICI[id],h=204-y,n='pn'+(++pennelli),o=x-60;
   return`<svg viewBox="${x} ${y} ${w} ${h}" height="${Math.round(alto*h/200)}" fill="none" stroke="${B}" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="${titolo}"><ellipse cx="72" cy="198" rx="${(w-7)/2}" ry="5" fill="#145846" stroke="none" opacity=".29"/>${carta(c)}<clipPath id="${n}"><path class="pennello" transform="translate(0 ${livello(id,quota).toFixed(1)})" d="M${o} 0${R(9,()=>'q8-9 16 0t16 0')}V240H${o}z"/></clipPath><g clip-path="url(#${n})">${c}</g></svg>`}
 
@@ -120,20 +142,25 @@ const M={
       '--cornice':url(96,18,`<g stroke="#120a30" stroke-width="2"><rect x="1" y="1" width="22" height="15" fill="#ff7bc1"/><rect x="25" y="1" width="22" height="15" fill="#5fe3e0"/><rect x="49" y="1" width="22" height="15" fill="#ffda48"/><rect x="73" y="1" width="22" height="15" fill="#a88beb"/></g>`),
       '--pollice':url(40,40,`<circle cx="20" cy="20" r="16" fill="#d9f6ff" stroke="#191b21" stroke-width="2.600"/><path d="M5 15q15 6 30 0M5 25q15-6 30 0M14 5q-5 15 0 30M26 5q5 15 0 30" stroke="#7aa8e0" stroke-width="2"/>`)}}
 };
-for(const[k,x]of Object.entries(M)){x.id=k;x.fondale=FONDALI[k]}
+/* il luogo modellato in 3D, se c'è: la foto del fondo e, sopra, gli strati che si muovono (ingranaggi, onde, nuvole), ognuno al suo posto in percentuale */
+const LUCI={ // la luce che si muove sopra la foto: parte da un punto segnato nel modello
+  faro:(x,y)=>`<i class="faro" style="left:${x};top:${y}"></i>`};
+export const diorama=id=>{const L=LUOGHI[id]?.s,q=n=>+(n*100).toFixed(2)+'%';return L&&`<div class="diorama" aria-hidden="true"><div><img src="${QUI}luoghi/${id}.webp" alt="" decoding="async" draggable="false">${L.map(s=>`<img class="${s.moto}" src="${QUI}luoghi/${s.f}.webp" alt="" decoding="async" draggable="false" style="left:${q(s.x)};top:${q(s.y)};width:${q(s.w)};--giro:${Math.abs(s.dura)}s;${s.dura<0?'--verso:reverse;':''}${s.quanto?`--quanto:${s.quanto};`:''}transform-origin:${q(s.px)} ${q(s.py)}">`).join('')}${Object.values(LUOGHI[id].p??{}).map(([x,y])=>LUCI[id]?.(q(x),q(y))??'').join('')}</div></div>`};
+for(const[k,x]of Object.entries(M)){x.id=k;x.fondale=()=>diorama(k)??FONDALI[k]()}
 // Ba1 e la balera sono disegnati a mano. Tutti gli altri nascono dalla loro riga in mappa.js, la prima volta che servono.
 const A_MANO={Ba1:['torre','bottega','ufficio','banca','ponte','casa','faro'],De2:[,'balera']};
 const POSTO=Object.fromEntries(Object.entries(MAPPA).flatMap(([k,r])=>r.map((_,i)=>[k,i])).map(([k,i],n)=>[k+'-'+(i+1),n]));
 const ORDINE=Object.keys(MAPPA);
+const TINTE_DI={},veste=w=>{const piatto=w.fondale;w.fondale=()=>diorama(w.paesaggio+(w.paesaggio==='fondale'?'':'.'+w.luce))??piatto();return w};
 export const mondo=(corso,cap)=>{
   const mano=A_MANO[corso]?.[cap-1];if(mano)return M[mano];
   const id=corso+'-'+cap,riga=MAPPA[corso]?.[cap-1];if(!riga)return M.torre;
-  if(!M[id]){M[id]=costruisci(id,riga,POSTO[id],ORDINE.indexOf(corso));EDIFICI[id]=M[id].forma}
+  if(!M[id]){const j=ORDINE.indexOf(corso),T=TINTE_DI[corso]??=tinteDi(MAPPA[corso],POSTO[corso+'-1'],j);M[id]=veste(costruisci(id,riga,POSTO[id],j,T[cap-1]));EDIFICI[id]=M[id].forma}
   return M[id]};
 export const MONDI=M;
 /* I posti fissi: le altre schede dell'app stanno nella stessa città della strada */
-const FISSI={allenati:'La palestra|stadio|gara|atleta|citta|lavanda',news:'L’edicola|edicola|giornale|giornalista|citta|sole',coach:'Lo studio di Rally|biblioteca|lampadina|cuffie|colline|cielo',profilo:'Casa mia|casaalbero|casetta|-|colline|menta'};
-export const luogo=id=>{if(!M[id]){M[id]=costruisci(id,FISSI[id],3,7);EDIFICI[id]=M[id].forma}return M[id]};
+const FISSI={allenati:'La palestra|stadio|gara|atleta|citta|lavanda',news:'L’edicola|edicola|giornale|giornalista|citta|pesca',coach:'Lo studio di Rally|biblioteca|lampadina|cuffie|colline|cielo',profilo:'Casa mia|casaalbero|casetta|-|colline|menta'};
+export const luogo=id=>{if(!M[id]){M[id]=veste(costruisci(id,FISSI[id],3,7));EDIFICI[id]=M[id].forma}return M[id]};
 /* ---- l'aria di ogni posto: neve, pioggia, foglie, lucciole. Pochi elementi, solo transform e opacità ---- */
 const ARIA={monti:'neve',neve:'neve',pioggia:'pioggia',colline:'foglie',foresta:'foglie',campi:'foglie',stelle:'lucciole',spazio:'lucciole',faro:'lucciole',sipario:'stelline',balera:'stelline',fondale:'bolle',mare:'bolle',macchine:'vapore',torre:'vapore',citta:'foglie',nuvole:'bolle'};
 export const aria=W=>{const t=ARIA[W.paesaggio??W.id];return t?`<div class="aria ${t}" aria-hidden="true">${Array.from({length:t==='pioggia'?18:11},(_,i)=>`<i style="--x:${(i*37+(i*i*7)%23)%100}%;--t:${-((i*1.7)%7).toFixed(1)}s;--d:${(5+(i*13%40)/10).toFixed(1)}s;--q:${(.6+(i*29%50)/70).toFixed(2)}"></i>`).join('')}</div>`:''};

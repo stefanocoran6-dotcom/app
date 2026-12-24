@@ -9,17 +9,21 @@ const [{OGG},{mondo,sagoma,luogo,dipinto,rally,livello},{TIPO}]=await Promise.al
 const palazzi=JSON.parse(sito('lezioni/palazzi.json')),strade=JSON.parse(sito('lezioni/strade.json'));
 
 /* 1. ogni capitolo di ogni corso è un posto: un nome, un edificio che si colora, un paesaggio, un costume, e che cosa si impara */
-const nomi=new Set();let posti=0;
+const nomi=new Set();let posti=0,tre=0;
+// i disegni modellati in 3D sono foto: ognuna di quelle nominate deve esserci davvero
+const foto=(x,id)=>{for(const [,f] of x.matchAll(/(?:src|href)="(file:[^"]+)"/g))assert.ok(existsSync(new URL(f)),id+' manca la foto '+f);return x};
 for(const [k,C] of Object.entries(strade)){
  const cap=Object.values(C.cap);assert.ok(cap.length,k);assert.ok(C.fine?.trim(),k+' senza traguardo');
  cap.forEach((x,i)=>{
   const id=k+'-'+(i+1),W=mondo(k,i+1);posti++;
-  assert.ok(sagoma(W.edificio),id+' senza edificio');assert.match(W.fondale(),/^<svg .*<\/svg>$/s,id);assert.ok(W.css['--tinta']&&W.css['--foglio']&&W.css['--cta'],id+' senza colori');
+  assert.ok(sagoma(W.edificio),id+' senza edificio');assert.match(foto(W.fondale(),id),/^(<svg .*<\/svg>|<div class="diorama".*<\/div>)$/s,id);assert.ok(W.css['--tinta']&&W.css['--foglio']&&W.css['--cta'],id+' senza colori');
   assert.ok(W.nome&&!nomi.has(W.nome),id+' stesso nome di un altro posto: '+W.nome);nomi.add(W.nome);
   assert.ok(x.f?.trim(),id+' senza la domanda da cui parte');assert.ok(!x.sai||x.sai.length===3,id+' «Alla fine sai» ha tre righe');
   // il colore sale con la quota, e il disegno di carta e quello a colori hanno la stessa sagoma
   const alti=[0,.25,.5,1].map(q=>livello(W.edificio,q));assert.ok(alti.every((y,j)=>!j||y<alti[j-1]),id+' il colore non sale');
-  for(const q of[0,.4,1])assert.match(dipinto(W.edificio,q),/^<svg .*<\/svg>$/s,id);
+  for(const alto of[200,60])for(const q of[0,.4,1]){const d=foto(dipinto(W.edificio,q,{alto}),id);assert.match(d,/^<svg .*<\/svg>$/s,id);if(d.startsWith('<svg class="p3"')){tre++;
+   // un palazzo in 3D: prima il gesso, poi il colore, e sulla facciata l'oggetto del capitolo
+   assert.equal(d.includes('class="pennello"'),q<1,id);assert.ok(alto<110?d.includes('tutti.webp'):d.includes('-gesso.webp'),id);if(W.insegna)assert.ok(d.includes('skewY'),id+' senza insegna')}}
  });
 }
 assert.equal(Object.keys(strade).length,35);assert.equal(posti,269);

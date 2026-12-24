@@ -1,6 +1,7 @@
 // La città: da una riga di mappa.js nasce un mondo intero. Forma dell'edificio, insegna, fondale, colori,
 // tavolo di lavoro, cornice, cursore, costume e passaggio si combinano, e due capitoli non sono mai uguali.
 import {OGG} from './oggetti.js';
+import {LUOGHI} from './luoghi.js';
 const B='#191b21',S='#121b2f',w='#fff',Y='#ffeb8c',G='#ffda48',V='#bce6ff',L='#eca24b',Lo='#c47a2c',M='#85eabe',Mv='#46c79b',Ac='#68baff',cr='#fff3cd';
 const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const url=(a,b,d)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${a}" height="${b}" viewBox="0 0 ${a} ${b}" fill="none" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`)}")`;
@@ -147,13 +148,16 @@ export const GUARDAROBA={
 };
 
 const PASSA=['iride','sipario','onda','rombo','pagina','treno','scale','nebbia','saracinesca','porta','assi','piastre','lancetta','ascensore'];
-const LUCE=Object.keys(TINTE).filter(k=>!TINTE[k].notte),BUIO={stelle:['notte','bosco','viola'],spazio:['viola','notte'],fondale:['abisso'],sipario:['vino','viola','bosco']};
+/* le luci in cui ogni posto è stato modellato (studio/): il mare al tramonto sì, il mare marrone no */
+const MODI=Object.fromEntries(Object.entries({colline:'erba cielo pesca menta lavanda',mare:'sole cielo acqua pesca lavanda',monti:'menta cielo rosa ghiaccio lavanda',citta:'cielo lavanda pesca sabbia menta',stelle:'notte viola bosco',campi:'sole erba sabbia cielo pesca',neve:'ghiaccio lavanda cielo rosa',deserto:'pesca sabbia mattone sole',fondale:'abisso',scaffali:'sabbia menta rosa lavanda cielo',macchine:'menta cielo lilla sole lavanda',lavagna:'menta sabbia cielo pesca lilla',mappa:'sabbia acqua pesca cielo',nuvole:'cielo rosa lavanda sole pesca',foresta:'erba menta acqua sole',spazio:'viola notte',finestra:'pesca cielo lavanda erba rosa',pioggia:'cielo lavanda ghiaccio menta rosa',sipario:'vino viola bosco',binari:'cielo erba pesca lavanda menta',grafico:'menta cielo'}).map(([k,v])=>[k,v.split(' ')]));
+/* da un corso intero alle sue tinte: si tiene quella scritta nella mappa se il posto la regge, altrimenti la prima che non ripete il capitolo prima */
+export const tinteDi=(righe,n,j)=>{const T=[];righe.forEach((r,i)=>{const[,,,,f,t]=r.split('|'),V=MODI[f]?.filter(x=>LUOGHI[f+'.'+x]),L=V?.length?V:MODI[f],q=(n+i)*5+j*3; // solo le luci già fotografate
+    T.push(!L?t:L.includes(t)&&t!==T[i-1]?t:L.map((_,k)=>L[(q+k)%L.length]).find(x=>x!==T[i-1])??L[0])});return T};
 /* da una riga di mappa a un mondo: nome|forma|insegna|costume|fondo|tinta. n è il numero del capitolo nella città */
-export function costruisci(id,riga,n,j){
-  const[nome,forma,insegna,costume,fondo,tinta]=riga.split('|'),buio=BUIO[fondo];
-  const tk=tinta||(buio?buio[(j+Math.floor(n/2))%buio.length]:LUCE[(n*5+j*3)%LUCE.length]),p=TINTE[tk],scegli=(o,k)=>{const q=Object.keys(o);return o[q[k%q.length]]};
+export function costruisci(id,riga,n,j,tk){
+  const[nome,forma,insegna,costume,fondo,tinta]=riga.split('|');tk??=tinta;const p=TINTE[tk],scegli=(o,k)=>{const q=Object.keys(o);return o[q[k%q.length]]};
   const a=p.notte?mx(p.t,w,.12):mx(p.t,w,.42),b=p.notte?mx(p.t,w,.2):mx(mx(p.t,p.D,.3),'#3a4a68',.1);
-  return{id,nome,tipo:forma,insegna,paesaggio:fondo,colori:{t:p.t,A:p.A,D:p.D,R:p.R,c:p.c,o:p.o},edificio:id,forma:FORME[forma](p,(x,y,r)=>ins(insegna,x,y,r)),costume,passa:PASSA[(n*3+j)%PASSA.length],notte:p.notte,targa:1+(n*3+j)%7,
+  return{id,nome,tipo:forma,insegna,paesaggio:fondo,luce:tk,colori:{t:p.t,A:p.A,D:p.D,R:p.R,c:p.c,o:p.o},edificio:id,forma:FORME[forma](p,(x,y,r)=>ins(insegna,x,y,r)),costume,passa:PASSA[(n*3+j)%PASSA.length],notte:p.notte,targa:1+(n*3+j)%7,
     fondale:()=>`<svg class="fondale" viewBox="0 0 393 380" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${FONDI[fondo](p,a,b)}</svg>`,
     css:{'--tinta':p.t,'--foglio':p.f,'--tavolo':p.v,'--cta':p.c,'--ora':p.o,'--bordo-fig':p.b,...(p.notte?{'--scritta':'#fff','--scritta-tavolo':'#fff','--scritta-piano':mx(p.t,w,.78)}:{}),
       '--trama':scegli(TRAME,n*5+j)(p.p),'--cornice':scegli(CORNICI,n*3+j*2)(p),'--pollice':url(40,40,scegli(POLLICI,n*7+j)(p))}};

@@ -1,0 +1,2 @@
+// Gli oggetti modellati in 3D: larghezza, altezza, dove toccano terra. Lo scrive dev/v82/nuove/studio/elenco.py
+export const RESI={"bilancia":[583,414,0.878],"calendario":[515,504,0.912],"casetta":[580,504,0.891],"cassetto":[583,370,0.855],"cedolino":[556,535,0.932],"fabbrichetta":[497,505,0.89],"giornale":[554,506,0.909],"lente":[549,506,0.917],"mesi":[583,288,0.829],"polizza":[459,504,0.899],"sacco":[583,449,0.879],"tazza":[583,342,0.913]};
