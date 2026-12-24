@@ -19,7 +19,7 @@ const figura=(r,W,alto)=>oggetto(r.o?.[0]??(r.tipo==='Lezione'&&W.insegna||TIPO[
 const minuti=m=>m===1?'1 minuto':`${m} minuti`;
 
 export function strada(ospite,{leggi,azioni}){
-  const radice=ospite.shadowRoot;let S=leggi(),cap=S.cap,qui=0,p=0,larga=0,passo=270,vivo=true,mostra=null,timer=[];
+  const radice=ospite.shadowRoot;let S=leggi(),cap=S.cap,qui=0,p=0,larga=0,passo=270,minima=112,vivo=true,mostra=null,timer=[];
   const fondi=new Map(),posti=[],fogli=[];
   const cielo=h('div',{class:'cielo','aria-hidden':'true'}),via=h('div',{class:'via','aria-hidden':'true'}),fila=h('div',{class:'fila'}),omino=h('div',{class:'omino'}),fumetto=h('p',{class:'fumetto',role:'status',hidden:true});
   via.append(fila,omino);
@@ -39,9 +39,12 @@ export function strada(ospite,{leggi,azioni}){
 
   /* ---- misure: il pavimento del fondale è a 42 su 380 dal basso, e tutto ci poggia sopra ---- */
   function misura(){
-    const w=tutta.clientWidth,a=tutta.clientHeight;if(!w||!a)return;larga=w;
-    const H=Math.round(Math.max(270,Math.min(a*(a<620?.455:.47),470))),k=Math.max(w/393,H/380);passo=Math.max(236,Math.min(w*.68,420));
-    tutta.style.setProperty('--h',H+'px');tutta.style.setProperty('--mezzo',w/2+'px');tutta.style.setProperty('--pav',(42*k).toFixed(1)+'px');tutta.style.setProperty('--passo',passo+'px');tutta.style.setProperty('--centro',Math.round(w/2-Math.min(w*.13,70))+'px');
+    const w=tutta.clientWidth,a=tutta.clientHeight;if(!w||!a)return;larga=w;tutta.style.setProperty('--mezzo',w/2+'px');
+    // la scena è alta quanto serve al titolo più lungo della strada: l'edificio gli sta sempre sotto
+    minima=a<620?84:112;const riga=h('h1'),metro=h('div',{class:'cap metro','aria-hidden':'true'},h('div',{class:'testa'},h('p',{class:'luogo'},'A'),riga));tutta.append(metro);
+    const basso=Math.max(...cap.map(c=>{riga.textContent=c.q;return riga.offsetTop+riga.offsetHeight}));metro.remove();
+    let H=Math.max(270,Math.min(a*(a<620?.455:.47),470)),k=Math.max(w/393,H/380);H=Math.round(Math.max(H,basso+42*k+minima+2));k=Math.max(k,H/380);passo=Math.max(236,Math.min(w*.68,420));
+    tutta.style.setProperty('--h',H+'px');tutta.style.setProperty('--pav',(42*k).toFixed(1)+'px');tutta.style.setProperty('--passo',passo+'px');tutta.style.setProperty('--centro',Math.round(w/2-Math.min(w*.13,70))+'px');
     giro.scrollLeft=qui*w;p=qui;fogli.forEach((f,n)=>f.dataset.pieno&&proporziona(n));muovi()}
 
   /* ---- il paesaggio: due fondali alla volta, quello dopo sfuma sopra quello prima ---- */
@@ -102,7 +105,7 @@ export function strada(ospite,{leggi,azioni}){
     s.onscroll=()=>n===qui&&alza();proporziona(n)}
   function proporziona(n){
     const t=fogli[n]?.querySelector('h1');if(!t||!larga)return;const st=getComputedStyle(tutta),H=parseFloat(st.getPropertyValue('--h')),libero=H-parseFloat(st.getPropertyValue('--pav'))+8-(t.offsetTop+t.offsetHeight)-10;
-    const a=Math.max(112,Math.min(libero,larga<700?H*.62:H*.72));posti[n].style.setProperty('--alto',a+'px');if(n===qui)omino.style.setProperty('--alto',Math.max(92,Math.min(a*.64,170))+'px')}
+    const a=Math.max(minima,Math.min(libero,larga<700?H*.62:H*.72));posti[n].style.setProperty('--alto',a+'px');if(n===qui)omino.style.setProperty('--alto',Math.max(92,Math.min(a*.64,170))+'px')}
   // la fiamma porta alle cose di oggi
   function oggi(){const s=fogli[qui],o=s.querySelector('.oggi');s.scrollTo({top:o.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop-testata.offsetHeight-14,behavior:calma()?'instant':'smooth'})}
   // un assaggio degli altri quartieri, come cartoline

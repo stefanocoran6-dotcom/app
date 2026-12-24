@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Centcraft, la versione nuova da provare</title>
+<meta name="claude:search" content="Prova giocabile della versione nuova di Centcraft, app italiana per imparare la finanza da zero. Si comincia da una domanda, si entra in una strada illustrata dove ogni capitolo è un edificio da colorare, si aprono le lezioni con scene disegnate, cursori e figure animate, e si guarda la mappa della città. Non contiene notizie, giochi, coach e profilo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="prova.css">
+</head>
+<body>
+<div id="palco"></div>
+<nav id="barra" hidden>
+  <span><b>Versione di prova</b><small id="avanti">Si apre la strada…</small></span>
+  <button type="button" id="cosa">Che cosa c’è</button>
+</nav>
+<dialog id="guida" aria-labelledby="titolo-guida">
+  <div class="foglio">
+    <h1 id="titolo-guida" tabindex="-1" autofocus>Che cosa stai provando</h1>
+    <p>È la versione nuova di Centcraft, con i disegni e le lezioni nuove. L’app che usi oggi non è cambiata.</p>
+    <h2>Comincia da questi capitoli</h2>
+    <p id="quanti"></p>
+    <div id="pronti"></div>
+    <h2>Che cosa manca qui</h2>
+    <p>Allenati, News, Coach, Profilo e «Chiedi a Rally» non sono in questa pagina. Negli altri corsi vedi la strada, ma le lezioni sono ancora quelle di prima e si aprono solo nell’app.</p>
+    <button type="button" class="cta" id="chiudi">Continua a provare</button>
+    <button type="button" class="filo" id="daccapo">Ricomincia da capo</button>
+  </div>
+</dialog>
+<p id="avviso" role="status" hidden></p>
+<script type="module" src="prova.js"></script>
+</body>
+</html>

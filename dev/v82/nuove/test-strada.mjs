@@ -52,7 +52,7 @@ for(const c of pronti){
 
 /* 3. tutto quello che serve per aprire una strada senza rete sta nel guscio; l'isola e il palazzo non ci sono più */
 const sw=sito('sw.js'),visti=new Set(),segui=f=>{if(visti.has(f))return;visti.add(f);assert.ok(existsSync(via('lezioni/'+f)),f);assert.ok(sw.includes(`./lezioni/${f}`),f+' non è nel guscio');if(f.endsWith('.js')&&!f.includes('/'))for(const [,g] of sito('lezioni/'+f).matchAll(/from '\.\/([^']+)'/g))segui(g)};
-for(const f of['apri.js','base.css','motore.css','strada.css','palazzi.json','strade.json'])segui(f);
+for(const f of['apri.js','base.css','aria.css','motore.css','strada.css','palazzi.json','strade.json'])segui(f);
 for(const f of['isola.js','palazzo.js','quadro.js','isola/scena.js'])assert.ok(!existsSync(via('lezioni/'+f)),f+' è ancora nel sito');
 
 /* 4. lo stato, con le funzioni vere dell'app */
