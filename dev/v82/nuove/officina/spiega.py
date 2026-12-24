@@ -35,12 +35,16 @@ def applica(l,T):
     for a,b in(('e','facile'),('err','errore'),('tr','trucco')):
         if k.get(a): d[b]=T(k[a])
     for c in('rally','x','altro'): d.pop(c,None)
+    if k.get('ft'): d['fig']['tit']=T(k['ft'])
     if k.get('fatto'): m['fatto']=T(k['fatto'])
+    if k.get('fp'): m['passi']=[[T(t),T(x)] for t,x in k['fp']]  # da dove escono i numeri dell'esercizio
     for a,z in(('',q),('t',l.get('tosta')),('p',l.get('piana'))):
         if not z: continue
         if k.get(a+'ok'): z['giusto']=T(k[a+'ok'])
         if k.get(a+'ind'): z['indizio']=T(k[a+'ind'])
         _opz(z,{x:T(y) for x,y in (k.get(a+'no') or {}).items()},s+' '+a)
+        # i passaggi della soluzione: dp per la domanda, tp per quella difficile, pp per quella corta
+        if k.get((a or 'd')+'p'): z['passi']=[[T(t),T(x)] for t,x in k[(a or 'd')+'p']]
     if k.get('nome'): f['x']=T(k['nome'])
     for n,t in (k.get('r') or {}).items():
         R=m.get('scene') or (m.get('indizi') or {}).get('righe'); assert R,(s,'righe'); R[n-1][-1]=T(t)

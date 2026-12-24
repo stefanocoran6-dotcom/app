@@ -93,7 +93,7 @@ def conto(t):
         if not m: break
         a=chiusa(s,m.end()-1); b=chiusa(s,a+1); s=s[:m.start()]+'(('+s[m.end():a]+')/('+s[a+2:b]+'))'+s[b+1:]
     while '^{' in s: i=s.index('^{'); j=chiusa(s,i+1); s=s[:i]+'**('+s[i+2:j]+')'+s[j+1:]
-    s=re.sub(r'\\ln\\left\(',r'log(',s).replace('\\left','').replace('\\right',''); s=re.sub(r'\\ln\s*([\d.]+)',r'log(\1)',s)
+    s=re.sub(r'\\ln\\left\(|\\ln\(',r'log(',s).replace('\\left','').replace('\\right',''); s=re.sub(r'\\ln\s*([\d.]+)',r'log(\1)',s)
     s=s.replace('\\times','*').replace('\\div','/').replace('\\%','/100').replace('\\,','')
     assert not re.search(r'[\\{}a-km-z]',s.replace('log','')),('non leggo',t,s); return eval(s,{'log':math.log})
 def riga(t):
@@ -135,7 +135,7 @@ if __name__=='__main__':
         if m is not None:
             C[id]['mano']+=1; amano[id]+=abs(m-E['ris'])<=E['tol']+1e-9
         try:
-            for p in E['passi']:
+            for p in E['passi']+[['','',E.get('provaF') or []]]:
                 for f in p[2]: righe+=sum(riga(f))
         except AssertionError as e: no('riga',e.args[0])
         for o in E['errori']: gap[id]=min(gap[id],abs(o['v']-E['ris'])/E['tol'])
@@ -168,7 +168,7 @@ if __name__=='__main__':
         json.dump(d['caso']['domande'],open('/tmp/_st.json','w'),ensure_ascii=False); subprocess.run(['node','/tmp/_st.mjs','/tmp/_st.json','1','/tmp/_ca.jsonl'],check=True); E=[json.loads(r) for r in open('/tmp/_ca.jsonl',encoding='utf-8')]; f,tol=CASI[k]; v=f(E[0]['num'])
         for e,x,t in zip(E,v,tol):
             if abs(x-e['ris'])>t: guai.append((k,'caso',e['id'],'due strade, due numeri',x,e['ris']))
-            for p in e['passi']:
+            for p in e['passi']+[['','',e.get('provaF') or []]]:
                 for q in p[2]:
                     try: righe+=sum(riga(q))
                     except AssertionError as z: guai.append((k,'caso','riga',z.args[0]))

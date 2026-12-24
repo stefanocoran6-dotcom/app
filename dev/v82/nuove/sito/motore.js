@@ -122,20 +122,28 @@ const ICO={chiudi:'M6 6l12 12M18 6L6 18',penna:'M4 20l1-5L16.500 3.500a2 2 0 0 1
 const ico=(k,q=22,p=2.6)=>`<svg viewBox="0 0 24 24" width="${q}" height="${q}" fill="none" stroke="currentColor" stroke-width="${p}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
 const VICINO=['Ci hai preso! E adesso guarda perché.','Preciso. Io non ci sarei arrivato.','Come hai fatto? Fammi vedere.'],LONTANO=['Avrei detto così anch’io.','Ci cascavo anch’io.','Aspetta. Guarda che cosa succede.'];
 
-export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,segna=()=>({}),livello=0,esci}){
+export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,ritorno,segna=()=>({}),livello=0,esci}){
   const st={s:livello,scommessa:null,vicino:false,tutto:false,piana:false,tosta:false},calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const seme=semeDi(info.id),uno=a=>a[seme%a.length],raw=(t,c='')=>{const e=h('div',{class:c});e.innerHTML=t;return e};
   const mat=(t,c='m')=>{const e=formula(t);e.className=c;return e};
+  /* I conti stanno dentro i testi, una riga per ogni operazione: «#che cos'è|il conto|il risultato». Con #+ è un totale, con il solo testo è un salto («e così via»).
+     Le righe vicine fanno una tabella sola: chi legge deve poter rifare ogni numero */
+  const gruppi=t=>{const R=[];for(const r of String(t??'').split('\n').filter(Boolean)){if(r[0]==='#'&&R.at(-1)?.[0]==='#')R[R.length-1]+='\n'+r;else R.push(r)}return R};
+  const conti=g=>{const R=g.split('\n').map(r=>{const[a,c='',v='']=r.slice(1).split('|'),tot=a[0]==='+';return[tot?a.slice(1):a,c,v,tot]}),conta=R.filter(r=>r[1]||r[2]);
+    // con tante righe dal nome corto («tra 3 anni») nome, conto e risultato stanno su una riga sola
+    return h('dl',{class:'conti'+(conta.length>3&&conta.every(r=>r[0].length<12)?' fitte'+(R.length>8?' lunga':''):'')},R.map(([nome,c,v,tot])=>h('div',{class:tot?'tot':c?'':v?'nudo':'salto'},nome&&h('dt',{},parla(nome)),(c||v)&&h('dd',{},h('span',{},c?parla(c):''),v&&h('b',{},(c?'= ':'')+v)))))};
+  const testo=t=>{t=String(t??'');return/(^|\n)#/.test(t)?gruppi(t).map(g=>g[0]==='#'?conti(g):h('span',{class:'capo'},parla(g))):parla(t)};
+  const aParole=t=>String(t??'').replace(/^#\+?([^|\n]*)(?:\|([^|\n]*))?(?:\|(.*))?$/gm,(_,a,c,v)=>[a,[c,v].filter(Boolean).join(' = ')].filter(Boolean).join(': '));
   // una formula che va a capo per poco si stringe fino a stare su una riga; se non basta resta grande e va a capo
-  const adatta=c=>{stringi(c);document.fonts?.ready?.then(()=>c.isConnected&&stringi(c))},stringi=c=>{for(const k of c.querySelectorAll('.forme .katex-html,.fila .katex-html,.tessera .katex-html,.forma .katex-html,.stretti .katex-html')){const e=k.closest('.katex').parentElement,v=k.closest('dd,li,.tessera,div,.calcolo');if(!v||!k.offsetParent)continue;let q=1;e.style.fontSize='';
+  const adatta=c=>{stringi(c);document.fonts?.ready?.then(()=>c.isConnected&&stringi(c))},stringi=c=>{for(const k of c.querySelectorAll('.forme .katex-html,.fila .katex-html,.tessera .katex-html,.forma .katex-html,.stretti .katex-html,.conti .katex-html')){const e=k.closest('.katex').parentElement,v=k.closest('dd,li,.tessera,div,.calcolo');if(!v||!k.offsetParent)continue;let q=1;e.style.fontSize='';
     const B=()=>[...k.children].filter(b=>b.classList.contains('base')).map(b=>b.getBoundingClientRect()),rotta=()=>B().some((r,i,a)=>i&&r.left<a[i-1].right-5),fuori=()=>Math.max(0,...B().map(r=>r.right))>v.getBoundingClientRect().right-4;
     const largo=fuori();while(q>(innerWidth<385?.5:.68)&&(rotta()||fuori())){q-=.04;e.style.fontSize=q.toFixed(2)+'em'}if(rotta()&&!largo)e.style.fontSize=''}};
-  const righe=t=>String(t??'').split('\n').filter(Boolean).map(testo);
+  const righe=t=>gruppi(t).map(testo);
   const esito=(c,...f)=>h('div',{class:'esito '+c},f.filter(Boolean).map(x=>h('p',{},x)));
   const pila=(...f)=>h('div',{class:'pila'},f.flat(6).filter(Boolean));
   const dice=(posa,t,alto=74)=>h('div',{class:'dice'},raw(rally(posa,W.costume,alto),'chi'),h('p',{},typeof t==='string'?testo(t):t));
   const figura=(f,c={})=>{const vec=Object.keys(f).length===1||!DIS[f.t]?VECCHIE[f.t]:null,e=h('div',{class:'fig'}),r=vec?vec(f):DIS[f.t](f,c,h),leg=vec?LEG[f.t]:f.leg?.map(([k,t])=>[K[k],riempi(t,c)]);
-    if(typeof r==='string')e.append(raw(r));else e.append(r);
+    if(f.tit)e.append(h('b',{class:'fig-t'},f.tit));if(typeof r==='string')e.append(raw(r));else e.append(r);
     if(leg)e.append(h('div',{class:'leg'},leg.map(([k,t])=>h('span',{},h('b',{style:'background:'+k}),t))));if(f.nota)e.append(h('p',{class:'sotto'},riempi(f.nota,c)));return e};
 
   /* la cornice: barra in alto, corpo che scorre, piede con il tasto */
@@ -149,10 +157,11 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
   const chiediRally=()=>{const p=davanti;if(!info.chiedi)return;const fatta=ultima&&ultima.p===p?ultima:null,domanda=p?.opz&&p.q,nome=domanda?p.q:p?.titolo||p?.meta||p?.nome||p?.q||info.titolo;
     const senza=!p?.risolto&&!fatta?.giusta&&!fatti.has(p)&&(domanda||p?.perRally||p?.k==='mani'||p?.k==='stima'),S=l.passi.find(x=>x.k==='stima'),D=l.passi.find(x=>x.k==='disegno');
     info.chiedi({passo:(p?.k??'q')+semeDi(nome),nome:`${NOMI[p?.k]??'Una domanda in più'}: ${nome}`,
-      testo:[p?.perRally?p.perRally():domanda?`Domanda: ${p.q}\nRisposte: ${p.opz.map((o,i)=>'ABC'[i]+') '+o[0]).join('; ')}\nQuella giusta: ${p.opz.find(o=>o[1])[0]}. Perché: ${p.giusto}\nPerché le altre no: ${p.opz.filter(o=>!o[1]).map(o=>`${o[0]}: ${o[2]}`).join(' ')}`:p?.passi?[...p.passi.map(([t,x,c],i)=>`${i+1}. ${t}: ${x}${c?` Conto: ${c}`:''}`),'Quindi: '+p.quindi,p.errore&&'L’errore più comune: '+p.errore,p.trucco&&'Per ricordarlo: '+p.trucco,p.facile&&'Un altro esempio: '+p.facile].filter(Boolean).join('\n'):parole(p).join('\n').replace(/\\[A-E]\{/g,'{'),
+      testo:[p?.perRally?p.perRally():domanda?`Domanda: ${p.q}\nRisposte: ${p.opz.map((o,i)=>'ABC'[i]+') '+o[0]).join('; ')}\nQuella giusta: ${p.opz.find(o=>o[1])[0]}. Perché: ${p.giusto}\nPerché le altre no: ${p.opz.filter(o=>!o[1]).map(o=>`${o[0]}: ${o[2]}`).join(' ')}`:p?.k==='disegno'&&p.passi?[...p.passi.map(([t,x,c],i)=>`${i+1}. ${t}: ${x}${c?` Conto: ${c}`:''}`),'Quindi: '+p.quindi,p.errore&&'L’errore più comune: '+p.errore,p.trucco&&'Per ricordarlo: '+p.trucco,p.facile&&'Un altro esempio: '+p.facile].filter(Boolean).join('\n'):parole(p).join('\n').replace(/\\[A-E]\{/g,'{'),
         p!==D&&D?.quindi&&'La regola di questa lezione: '+D.quindi,
+        p?.passi&&domanda&&'I passaggi della soluzione:\n'+p.passi.map(([t,x],i)=>`${i+1}. ${t}: ${x}`).join('\n'),
         S&&p!==S&&st.scommessa&&`All’inizio la lezione ha chiesto: ${S.x??''} ${S.q} Lo studente ha detto ${st.scommessa}, la risposta è ${st.giusta}.`,
-        fatta&&`Lo studente ha risposto «${fatta.detto}», ${fatta.giusta?'ed è giusto':'ma non è giusto'}.`,senza&&'ATTENZIONE: lo studente non è ancora arrivato alla soluzione. Non dirgliela: aiutalo a ragionare, un indizio alla volta.'].filter(Boolean).join('\n\n'),
+        fatta&&`Lo studente ha risposto «${fatta.detto}», ${fatta.giusta?'ed è giusto':'ma non è giusto'}.`,senza&&'ATTENZIONE: lo studente non è ancora arrivato alla soluzione. Non dirgliela: aiutalo a ragionare, un indizio alla volta.'].filter(Boolean).map(aParole).join('\n\n'),
       prima:fatta?fatta.giusta?`Hai risposto «${fatta.detto}», ed è giusto. Che cosa vuoi capire meglio?`:`Hai risposto «${fatta.detto}», ma non è quella. Vuoi che ci ragioniamo insieme? Dimmi come ci sei arrivato.`:senza?`Stai lavorando su «${nome}». Ti aiuto a ragionarci, senza dirti subito la soluzione. Da dove partiamo?`:`Stai guardando «${nome}». Che cosa non ti torna? Posso spiegartelo più piano, rifare il conto con altri numeri o farti una domanda.`})};
   const rallyRisponde=()=>info.chiedi&&['Chiedi a Rally',chiediRally];
   const chiedi=info.chiedi&&!info.prova&&h('button',{type:'button',class:'lz-t lz-q','aria-label':'Chiedi a Rally',onclick:chiediRally},raw(ico('chat',20,2.4)),h('span',{},'Chiedi'));
@@ -190,14 +199,19 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
       if(st.s<0&&l.piana&&!st.piana){coda.unshift({...p,gia:1});return FA.piana(l.piana,'Prima una più corta. Poi quella vera.')}}
     FA[p.k](p.gia?l.passi.find(x=>x.k===p.k):p)};
 
+  const soluzione=(p,nome='I passaggi')=>p.passi?.length?h('section',{class:'svolto'},h('h2',{},nome),h('ol',{class:'passetti'},p.passi.map(([t,x])=>h('li',{},t&&h('b',{},testo(t)),righe(x).map(z=>h('p',{},z)))))):null;
+  const mostraPassi=(S,dove)=>{if(!S)return;dove.append(S);adatta(S);requestAnimationFrame(()=>S.closest('.lz-c')?.scrollBy({top:S.getBoundingClientRect().top-barra.getBoundingClientRect().bottom-64,behavior:calma?'auto':'smooth'}))};
   const quesito=(p,finita)=>{const giusta=p.opz.findIndex(o=>o[1]);let scelta=-1,sbagli=0;
     const T=p.opz.map((o,j)=>h('button',{type:'button',class:'opz',onclick:()=>{scelta=j;T.forEach((b,z)=>b.setAttribute('aria-pressed',String(z===j)));attivo()}},h('i',{},'ABC'[j]),h('span',{},testo(o[0]))));
     const attivo=()=>cta('Controlla',controlla,{fermo:scelta<0});
-    const controlla=()=>{ultima={p:davanti,detto:p.opz[scelta][0],giusta:scelta===giusta};if(scelta===giusta){T.forEach((b,z)=>{b.disabled=true;b.removeAttribute('aria-pressed');b.classList.toggle('si',z===giusta)});foglio('si',sbagli?'Adesso sì.':'Giusto.',righe(p.giusto),...((a)=>[a[0],a[1],[...(a[2]??[]),rallyRisponde()]])(finita(sbagli)))}
-      else{const b=T[scelta],perche=p.opz[scelta][2];b.disabled=true;b.classList.add('no');b.setAttribute('aria-pressed','false');sbagli++;foglio('no','Non ancora.',[...righe(perche),p.opz.length-sbagli===1?'Ne resta una sola.':p.indizio&&[h('b',{},'Un indizio. '),...testo(p.indizio)]],'Riprova',()=>{scelta=-1;attivo()},[rallyRisponde()])}};
+    /* la soluzione, un passaggio alla volta: arriva dopo ogni risposta, o quando la chiedi. Il foglio sotto dice solo com'è andata */
+    const chiusa=titolo=>{T.forEach((b,z)=>{b.disabled=true;b.removeAttribute('aria-pressed');b.classList.toggle('si',z===giusta)});
+      foglio('si',titolo,righe(p.giusto),...((a)=>[a[0],a[1],[...(a[2]??[]),rallyRisponde()]])(finita(sbagli)));mostraPassi(soluzione(p),T[0].closest('.pagina,.chiedi'))};
+    const controlla=()=>{ultima={p:davanti,detto:p.opz[scelta][0],giusta:scelta===giusta};if(scelta===giusta)chiusa(sbagli?'Adesso sì.':'Giusto.')
+      else{const b=T[scelta],perche=p.opz[scelta][2];b.disabled=true;b.classList.add('no');b.setAttribute('aria-pressed','false');sbagli++;foglio('no','Non ancora.',[...righe(perche),p.opz.length-sbagli===1?'Ne resta una sola.':p.indizio&&[h('b',{},'Un indizio. '),...testo(p.indizio)]],'Riprova',()=>{scelta=-1;attivo()},[p.passi&&['Fammi vedere i passaggi',()=>{sbagli++;ultima.giusta=true;chiusa('Ecco come si fa.')}],rallyRisponde()])}};
     if(st.tutto)T.forEach((b,z)=>{b.disabled=true;if(z===giusta)b.classList.add('si')});
     const nodi=[p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),h('h1',{class:'dom'},testo(p.q)),h('div',{class:'scelte'},T)];
-    if(st.tutto)nodi.push(esito('si',testo(p.giusto)),...p.opz.filter(o=>!o[1]).map(o=>esito('no',[h('b',{},'«',testo(o[0]),'» '),...testo(o[2])])),p.indizio&&esito('',[h('b',{},'L’indizio. '),...testo(p.indizio)]));
+    if(st.tutto)nodi.push(soluzione(p),esito('si',testo(p.giusto)),...p.opz.filter(o=>!o[1]).map(o=>esito('no',[h('b',{},'«',testo(o[0]),'» '),...testo(o[2])])),p.indizio&&esito('',[h('b',{},'L’indizio. '),...testo(p.indizio)]));
     return{nodi,attivo}};
 
   const cursore=(p,poi)=>{const d=p.step<1?(String(p.step).split('.')[1]??'').length:0,dico=v=>num(v,0,d)+(p.unita==='%'?'':'\u00a0')+p.unita,out=h('output',{},'?');let b={};
@@ -344,11 +358,16 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
       // che cosa arriva a ogni tocco: un passo, poi la regola, poi errore e trucco insieme
       const coda1=[...V.map(v=>()=>{luce(v[3]);return passo(v)}),()=>{luce(null);pag.append(quindi);return quindi}];if(errore||trucco)coda1.push(()=>{pag.append(...[errore,trucco].filter(Boolean));return pag.lastChild});let n=0;
       const altre=()=>[n<coda1.length-1&&['Mostra tutto',()=>{while(n<coda1.length)coda1[n++]();segui(pag.lastChild);piedi()}],n>=coda1.length&&p.facile&&!facile.isConnected&&['Un altro esempio',()=>{st.s--;pag.append(facile);segui(facile);piedi()}],rallyRisponde()];
-      const piedi=()=>n<coda1.length?cta(n?'Avanti':'Vediamo perché',avanti,{altre:altre()}):cta('Ho capito',()=>{accendi(p);oltre()},{altre:altre()}),avanti=()=>{const e=coda1[n++]();segui(e);piedi()};
+      // il tasto dice quanti passi mancano e che cosa arriva: chi legge sa sempre a che punto è
+      const dove=()=>n<V.length?`Avanti · ${n+1} di ${V.length}`:n===V.length?'La regola':errore?'L’errore più comune':'Per ricordarlo';
+      const piedi=()=>n<coda1.length?cta(n?dove():'Vediamo perché',avanti,{altre:altre()}):cta('Ho capito',()=>{accendi(p);oltre()},{altre:altre()}),avanti=()=>{const e=coda1[n++]();segui(e);piedi()};
       // prima si vedono la risposta e il disegno. Il primo passo c'è già solo se ci sta tutto: niente titoli tagliati a metà
-      schermo('guarda spiega',p,[testa,pag],()=>{const e=coda1[n++]();piedi();if(corpo.scrollHeight-corpo.clientHeight>6){e.remove();n=0;luce(null);piedi()}requestAnimationFrame(()=>{if(innerHeight-fig.offsetHeight>382)posto.classList.add('tieni')})})},
-    mani(p){let detto=false;const fatto=(err,t)=>{if(detto)return;detto=true;accendi(p);if(err===0&&!p.leva&&!p.lancia)st.s++;if(err>2)st.s--;foglio('si',p.leva?'Trovato.':p.lancia?'Visto?':err?'Fatto.':'Al primo colpo.',[t,...righe(p.fatto)],'Continua',oltre,[rallyRisponde()])};
-      const g=gioca(p,fatto);const pg=pagina(h('h1',{},testo(p.meta)),p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),g.nodi);if(p.leva||p.tratta||p.lancia)pg.classList.add('col');schermo('prova',p,[cornice(),pg],()=>{if(st.tutto)return corpo.append(esito('si',...righe(p.fatto)));if(g.attivo)g.attivo();else if(p.leva||p.simula||p.lancia)metti('leggero',quieti([['Salta l’esercizio',oltre]]))})},
+      schermo('guarda spiega',p,[testa,pag],()=>{piedi();
+        // il disegno resta fermo in alto solo se sotto ci sta anche il passo più alto: un titolo non deve finirci dietro
+        const alto=Math.max(...V.map(v=>passo(v).offsetHeight));lista.replaceChildren();if(corpo.clientHeight-barra.offsetHeight-posto.offsetHeight-alto>30)posto.classList.add('tieni');
+        const e=coda1[n++]();piedi();if(corpo.scrollHeight-corpo.clientHeight>6){e.remove();n=0;luce(null);piedi()}})},
+    mani(p){let detto=false;const fatto=(err,t)=>{if(detto)return;detto=true;accendi(p);if(err===0&&!p.leva&&!p.lancia)st.s++;if(err>2)st.s--;foglio('si',p.leva?'Trovato.':p.lancia?'Visto?':err?'Fatto.':'Al primo colpo.',[t,...righe(p.fatto)],'Continua',oltre,[rallyRisponde()]);mostraPassi(soluzione(p,'Da dove escono i numeri'),pg)};
+      const g=gioca(p,fatto);const pg=pagina(h('h1',{},testo(p.meta)),p.x&&h('p',{},testo(p.x)),p.fig&&figura(p.fig),g.nodi);if(p.leva||p.tratta||p.lancia)pg.classList.add('col');schermo('prova',p,[cornice(),pg],()=>{if(st.tutto)return corpo.append(esito('si',...righe(p.fatto)),soluzione(p,'Da dove escono i numeri')??'');if(g.attivo)g.attivo();else if(p.leva||p.simula||p.lancia)metti('leggero',quieti([['Salta l’esercizio',oltre]]))})},
     domanda(p){const q=quesito(p,sbagli=>{accendi(p);if(info.prova){esiti.push([p.id,sbagli]);return['Continua',oltre]}if(sbagli>1)st.s--;
         if(sbagli>1&&l.piana&&!st.piana)return['Rifacciamola più corta',()=>FA.piana(l.piana,'Stessa idea, con meno cose in mezzo.')];
         return['Continua',oltre,[!sbagli&&l.tosta&&!st.tosta&&['Dammene una più difficile',()=>FA.tosta(l.tosta)]]]});
@@ -371,7 +390,8 @@ export function lezione({box,l,info,mondo:W,h,testo,formula,nota,dopo,ritorno,se
         p.esame&&!p.regole&&fonti(l.fonti))],
         ()=>cta('Fine lezione',()=>fine(false),{altre:[]}).after?.(h('button',{type:'button',class:'afondo',onclick:attico},h('b',{},'Vuoi capire perché?'),h('small',{},'Livello universitario'))))},
     perche(p){const V=p.passaggi,ok=h('ol',{class:'fila'}),resto=h('div',{class:'pila'});let k=0;const poni=()=>{const[t,x]=V[k++];ok.append(h('li',{},h('div',{},mat(t,'')),h('p',{},testo(x))))};
-      const chiuso=()=>foglio('viola','Dimostrato.',[p.prova&&[h('b',{},'Controllo. '),...testo(p.prova)],p.limite&&[h('b',{},'Caso limite. '),...testo(p.limite)],p.anche&&testo(p.anche)],'Continua',()=>{accendi(p);oltre()});
+      // la prova con i numeri sta nella pagina, riga per riga; quelle a parole restano nel foglio
+      const conNumeri=/(^|\n)#/.test(p.prova??''),chiuso=()=>{if(conNumeri)mostraPassi(h('section',{class:'svolto'},h('h2',{},'La prova, con i numeri'),righe(p.prova).map(z=>h('div',{},z))),ok.closest('.pagina'));foglio('viola','Dimostrato.',[!conNumeri&&p.prova&&[h('b',{},'Controllo. '),...testo(p.prova)],p.limite&&[h('b',{},'Caso limite. '),...testo(p.limite)],p.anche&&testo(p.anche)],'Continua',()=>{accendi(p);oltre()})};
       const aiuto=h('div',{class:'dice piccolo-d'});const turno=()=>{if(V.length-k<=1){while(k<V.length)poni();resto.replaceChildren();aiuto.replaceChildren();return chiuso()}
         aiuto.replaceChildren(raw(rally('scrive',W.costume,58),'chi'),h('p',{},'Quale passaggio viene adesso?'));const chi=[k,k+1,k+2].filter(i=>i<V.length);
         resto.replaceChildren(...mescola(chi.length,seme+k).map(z=>{const i=chi[z],b=h('button',{type:'button',class:'tessera',onclick:()=>{if(i===k){poni();turno();return}b.classList.remove('trema');void b.offsetWidth;b.classList.add('trema');aiuto.lastChild.replaceChildren(h('b',{},'Un indizio. '),...testo(V[k][1]))}},mat(V[i][0],''));return b}))};

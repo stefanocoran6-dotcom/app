@@ -29,6 +29,26 @@ Servono Python 3 con `playwright` e `pillow`.
 - `perche(titolo, [condizioni], [(formula, spiegazione) ×4], prova, limite)`, `quandono(titolo, x, [(caso, esito)], nota)`, `spiega(tre domande…, (domanda, formula, risultato, commento))`
 - `ck(conto, numero)` ferma tutto se un numero scritto a mano non torna. Mettilo per ogni numero.
 
+## I conti riga per riga
+
+In qualsiasi testo una riga che comincia con `#` è un'operazione: `#che cos'è|il conto|il risultato`. Esempio:
+
+    Il secondo anno il 5% si prende anche sugli interessi.
+    #dopo un anno|1.000 × 1,05|1.050 €
+    #dopo due anni|1.000 × 1,05^2|1.102,50 €
+    #+in tutto|somma|2.152,50 €
+
+- Nel conto si scrive come sul quaderno: `×  ÷  +  −  ^  %  ( )  ln( )  e^`. Diventa LaTeX da solo. L'esponente con un'operazione va tra parentesi: `1,03^(1 ÷ 12)`.
+- `#+` è un totale; con `somma` al posto del conto somma le righe sopra, dall'ultimo totale in poi. Senza conto (`#il terzo, appena versato||1.000 €`) è un dato. Il solo testo (`#… e così via`) è un salto.
+- `costruisci.py` rifà ogni riga con i numeri che si vedono, cifra per cifra. Se non torna si ferma.
+- Con più di tre righe e nomi corti («tra 3 anni») nome, conto e risultato vanno su una riga sola.
+
+Le spiegazioni stanno in `chiare/`. Oltre ai campi descritti in cima a `spiega.py` ci sono: `ft` il titolo del disegno, `dp`, `tp`, `pp` i passaggi della soluzione della domanda, di quella difficile e di quella corta, `fp` da dove escono i numeri dell'esercizio. Sono liste di (titolo, testo).
+
+`python3 controlli/orfani.py Nu1 2 -v` elenca i numeri orfani: quelli che compaiono senza il conto che li fa nascere. Per i capitoli in `SPIEGATI` (in `costruisci.py`) devono essere zero, se no la costruzione si ferma. Senza argomenti conta tutto il corso: al 24 dicembre 2026 ne restano circa mille negli altri capitoli.
+
+Negli stampi della palestra un passo può avere più righe: `(titolo, testo, [(che cos'è, formula, unità), …])`. `uno(tasso, volte)` e `fattore(tasso, volte)` scrivono da soli le tre operazioni di «1 € al mese per n mesi».
+
 Nei testi: `**parola nuova**`, formule tra `\( \)`, `\A{} \B{} \C{} \D{}` colorano un numero come la lettera che gli corrisponde. Niente € dentro le formule.
 
 ## Un capitolo a livello d'esame
@@ -47,7 +67,8 @@ Prima di darlo a qualcuno:
 2. `python3 collauda.py nu1-2 390` e `320`, anche con `sbaglia`; `python3 collauda_palestra.py 390 664` e `320 568` giocano tutto, compresi gli errori.
 3. `python3 controlli/conti.py` rifà i conti scritti nelle lezioni, anche quelli in LaTeX.
 4. `python3 formule.py nu1-2 390` (e 360, 320) trova le formule tagliate. `xvfb-run /usr/bin/python3 controlli/wk_lez.py nu1-2- 390` e `controlli/wk_pal.py 390 664` rifanno tutto con il motore di Safari.
-5. `python3 controlli/testo.py Nu1 2 file.md` scrive il capitolo intero come testo. Su quello si fanno le tre riletture: chi parte da zero, il professore (un agente separato), chi si annoia.
+5. `python3 controlli/alti.py nu1-2- 390 664` dice se ogni passo della spiegazione sta intero in una schermata (anche 360 640 e 756 1158, l'iPad). `python3 controlli/vedi_spiega.py nu1-2-1 390 664` fotografa la spiegazione intera e una domanda con i passaggi.
+6. `python3 controlli/testo.py Nu1 2 file.md` scrive il capitolo intero come testo. Su quello si fanno le tre riletture: chi parte da zero, il professore (un agente separato), chi si annoia.
 
 ## I giochi
 
@@ -83,6 +104,6 @@ Qui l'officina sta dentro l'app. `python3 monta.py` prepara il banco di lavoro i
 - `chiare/`: le spiegazioni passo per passo, un file per capitolo. Le applica `spiega.py`.
 - `consegne.py`: le consegne degli esercizi.
 - `banco/`: il programma e la pagina su cui girano i controlli.
-- `controlli/`: i controlli fatti a mano. `conti.py` rifà i conti scritti nei testi, `testo.py` scrive un capitolo intero come testo, `leggi2.py` legge una lezione, `spv.py`, `dock.py`, `copre.py` e `figtutte.py` fanno le foto, `wk.py`, `wk_lez.py` e `form_wk.py` usano il motore di Safari, `b3.py` prova la pagina del link (prende le regole da `b1.py`), `tuttitest.sh` lancia i test dell'app. Aspettano il repo in `/home/claude/app`, il banco in `/home/claude/cc` e le librerie in `/tmp/libs`.
+- `controlli/`: i controlli. `orfani.py` cerca i numeri senza conto, `alti.py` i passi più alti dello schermo, `vedi_spiega.py` fa le foto delle spiegazioni, `conti.py` rifà i conti scritti nei testi, `testo.py` scrive un capitolo intero come testo, `leggi2.py` legge una lezione, `spv.py`, `dock.py`, `copre.py` e `figtutte.py` fanno le foto, `wk.py`, `wk_lez.py` e `form_wk.py` usano il motore di Safari, `b3.py` prova la pagina del link (prende le regole da `b1.py`), `tuttitest.sh` lancia i test dell'app. Aspettano il repo in `/home/claude/app`, il banco in `/home/claude/cc` e le librerie in `/tmp/libs`.
 
 Lo script del link di prova è in `../prova/`.

@@ -36,8 +36,54 @@ def ck(a,b,tol=.006):
     "ferma tutto se un numero scritto a mano non torna"
     a=eval(a,{**AMB,**DATI}) if isinstance(a,str) else a
     assert abs(a-b)<=tol,f"il conto dà {a}, nel testo c'è {b}"
+# ---- i conti dentro i testi: «#che cos'è|il conto|il risultato», una riga per ogni operazione. #+ è un totale, il solo testo è un salto («e così via»)
+RIGHE=[]
+def _chiude(s,i):
+    n=0
+    for j in range(i,len(s)):
+        n+={'(':1,')':-1}.get(s[j],0)
+        if n==0: return j
+    raise AssertionError(('parentesi',s))
+def tex(c):
+    "1.000 × 1,05^2 diventa LaTeX"
+    o='';i=0
+    while i<len(c):
+        if c[i]=='^':
+            if c[i+1]=='(': j=_chiude(c,i+1); d=c[i+2:j]; i=j+1
+            else: m=re.match(r'−?\d+(?:,\d+)?',c[i+1:]); assert m,('esponente',c); d=m[0]; i+=1+len(d)
+            o+='^{'+tex(d.replace(' ÷ ','/'))+'}'; continue
+        o+=c[i]; i+=1
+    return re.sub(r'(?<=\d),(?=\d)','{,}',o).replace(' × ','\\times ').replace(' ÷ ','\\div ').replace(' + ','+').replace(' − ','-').replace('−','-').replace('%','\\%').replace('…','\\dots').replace('ln(','\\ln(')
+def conto(c):
+    "il valore di un conto scritto come sul quaderno"
+    c=re.sub(r'(?<=\d)\.(?=\d{3}(?!\d))','',c).replace(',','.').replace('×','*').replace('÷','/').replace('−','-').replace('^','**').replace('%','/100').replace('ln(','log(')
+    c=re.sub(r'(\d+(?:\.\d+)?)/100',r'(\1/100)',c); c=re.sub(r'\be\b','(2.718281828459045)',c); assert not re.search(r'[A-Za-z]',c.replace('log','')),('non leggo il conto',c); return eval(c,{'log':math.log})
+def controlla_righe():
+    """ogni riga si rifà da capo con i numeri che si vedono: il risultato scritto deve essere quello, cifra per cifra"""
+    guai=[]
+    for testo_,righe in RIGHE:
+        fatte=[]
+        for a,c,v in righe:
+            if '{' in c+v or not v: continue
+            m=re.match(r'^(−?[\d.]*\d(?:,\d+)?)\s*(%)?',v.replace('\u00a0',' ')); assert m,('risultato',v); s=m[1]; x=float(s.replace('.','').replace(',','.').replace('−','-')); d=len(s.split(',')[1]) if ',' in s else 0
+            if c:
+                y=sum(fatte) if c=='somma' else conto(c)*(100 if m[2] else 1)
+                if abs(y-x)>.5*10**-d+1e-9*max(1,abs(y)): guai.append(f'riga che non torna: {a} | {c} = {v}, ma fa {y:.6f}')
+            fatte=[] if a[:1]=='+' else fatte+[x]
+    return guai
+def _righe(s):
+    "una riga di conto: il conto diventa LaTeX, il resto resta testo"
+    blocco=[];o=[]
+    for r in s.split('\n'):
+        if r[:1]!='#': blocco=[]; o.append(T(r)); continue
+        z=re.split(r'\|(?![^{]*\})',r[1:]); z+=['']*(3-len(z)); assert len(z)==3,r
+        if not blocco: RIGHE.append((r,blocco:=[]))
+        blocco.append(tuple(z)); c=z[1]
+        o.append('#'+'|'.join([T(z[0]),'' if not c else 'sommi le righe' if c=='somma' else '\\('+tex(c)+'\\)' if '{' not in c else c,T(z[2])]) if z[1] or z[2] else '#'+T(z[0]))
+    return '\n'.join(o)
 def T(s):
     if not isinstance(s,str): return s
+    if re.search(r'(^|\n)#',s): return _righe(re.sub(r'\[\[(.+?)\]\]',lambda m:str(eval(m[1],{**AMB,**DATI})),s))
     s=re.sub(r'\[\[(.+?)\]\]',lambda m:str(eval(m[1],{**AMB,**DATI})),s)
     parti=re.split(r'(\\\(.*?\\\))',s)
     for i in range(0,len(parti),2):
@@ -58,8 +104,8 @@ def guarda(fig,x,altro,rally=None): return _p(k='disegno',fig=fig,x=x,altro=altr
 def fai(att,x,meta,fatto,**gioco):
     if 'scelte' in gioco and gioco['scelte'].get('difendi'): gioco['scelte']['difendi']=gioco['scelte']['difendi']
     return _p(k='mani',att=att,x=x,meta=meta,fatto=fatto,**gioco)
-def domanda(q,o,indizio,giusto,x=None,fig=None): return _p(k='domanda',x=x,q=q,opz=opz(o),indizio=indizio,giusto=giusto,fig=fig)
-def d3(q,o,giusto,indizio=None,x=None,fig=None): return _p(x=x,q=q,opz=opz(o),indizio=indizio,giusto=giusto,fig=fig)
+def domanda(q,o,indizio,giusto,x=None,fig=None,passi=None): return _p(k='domanda',x=x,q=q,opz=opz(o),indizio=indizio,giusto=giusto,fig=fig,passi=passi)
+def d3(q,o,giusto,indizio=None,x=None,fig=None,passi=None): return _p(x=x,q=q,opz=opz(o),indizio=indizio,giusto=giusto,fig=fig,passi=passi)
 def nome(n,x,righe=None,simboli=None,ritorno=None,fig=None,conto=None,esame=None,libri=None,regole=None):
     """esame=[(nome italiano, nome inglese), …]: come si chiama all'università.  libri=(formula, come si legge): la notazione dei libri.
     regole=dict(anno=2026, x=[frasi], fonte=(testo, link)): le regole italiane stanno solo qui, con l'anno in cui valgono"""

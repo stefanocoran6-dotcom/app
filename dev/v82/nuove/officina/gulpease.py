@@ -1,6 +1,6 @@
 """Indice Gulpease: quanto è facile un testo italiano. 89 + (300 × frasi − 10 × lettere) ÷ parole.
 Sopra 80 lo legge bene chi ha la licenza elementare, sopra 60 chi ha la terza media. Qui si chiede più di 70.
-Le formule e i conti non sono parole: si tolgono. I due punti non chiudono la frase, e i pezzi con meno di quattro parole non contano: così l'indice non si gonfia."""
+Le formule, i conti e le righe con «#» non sono frasi: si tolgono. I due punti non chiudono la frase, e i pezzi con meno di quattro parole non contano: così l'indice non si gonfia."""
 import re
 def pulisci(t):
     t=re.sub(r'\\\(.*?\\\)',' ',t).replace('**','').replace('\u00a0',' ')
@@ -9,7 +9,7 @@ def pulisci(t):
 def misura(testi):
     fr=pa=le=0
     for t in testi:
-        t=pulisci(t)
+        t=pulisci('\n'.join(r for r in t.split('\n') if r[:1]!='#'))
         for f in re.split(r'(?<=[.?!])\s+|\n',t):
             w=re.findall(r"[A-Za-zÀ-ÿ]+|\d+(?:,\d+)?",f)  # anche le cifre contano come lettere: un numero lungo si legge piano
             if len(w)<4: continue

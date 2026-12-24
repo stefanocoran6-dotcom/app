@@ -2,15 +2,26 @@
 Con la palestra e il caso lungo, se ci sono: ogni esercizio con i numeri della prima volta e poi con altri due."""
 import json,os,re,subprocess,sys
 QUI=os.path.dirname(os.path.realpath(__file__)); SITO=os.path.normpath(os.path.join(QUI,'..','..','sito')); K,C=sys.argv[1],int(sys.argv[2]); out=[]
-P=lambda *a:out.append(' '.join(str(x) for x in a if x not in(None,'')).replace('\u00a0',' '))
+from orfani import piano
+def piatto(t):
+    "le righe di conto come le vede chi legge: che cos'è: il conto = il risultato"
+    R=[]
+    for r in str(t).split('\n'):
+        if not re.match(r'#[^# ]',r): R.append(r); continue
+        a,c,v=(r[1:].split('|')+['',''])[:3] if '|' in r else (r[1:],'',''); R.append('     · '+(a.lstrip('+')+(': ' if a and (c or v) else ''))+(piano(c).replace('-',' − ').replace('+',' + ')+' = ' if c else '')+v)
+    return '\n'.join(R)
+P=lambda *a:out.append(' '.join(piatto(x) for x in a if x not in(None,'')).replace('\u00a0',' '))
+def svolta(passi):
+    for i,(t,x) in enumerate(passi or [],1): P(f'   {i}) {t}. {x}')
 def domanda(t,q):
     if not q: return
     P(f'\n**{t}.**',q.get('x') or '',q['q'])
     for i,o in enumerate(q['opz']): P(f"- {'ABC'[i]}) {o[0]}",'✓' if o[1] else f'✗ → {o[2]}')
     if q.get('indizio'): P('Indizio:',q['indizio'])
     P('Quando è giusta:',q['giusto'])
+    if q.get('passi'): P('I passaggi, dopo la risposta:'); svolta(q['passi'])
 def gioco(m):
-    z={a:b for a,b in m.items() if a not in('k','att','fatto','x','ob','obc','meta','fig')}
+    z={a:b for a,b in m.items() if a not in('k','att','fatto','x','ob','obc','meta','fig','passi')}
     for a,b in z.items():
         if a=='leva': P('Leva:',json.dumps({x:y for x,y in b.items() if x!='fig'},ensure_ascii=False))
         elif a=='conto':
@@ -37,7 +48,7 @@ for l in L:
             P('\n### 2. Capisci:',p['titolo']); P('(figura:',json.dumps(p['fig'],ensure_ascii=False)[:420]+')')
             for i,s in enumerate(p['passi'],1): P(f"{i}. **{s[0]}.** {s[1]}",f"[{s[2]}]" if len(s)>2 and s[2] else '')
             P('Quindi:',p['quindi']); P("L'errore più comune:",p.get('errore')); P('Per ricordarlo:',p.get('trucco')); P('Un altro esempio:',p.get('facile'))
-        elif k=='mani': P('\n### 3. Prova tu:',p['meta']); P(p.get('x'),'Obiettivo: '+p['ob'] if p.get('ob') else ''); gioco(p); P('Alla fine:',p['fatto'])
+        elif k=='mani': P('\n### 3. Prova tu:',p['meta']); P(p.get('x'),'Obiettivo: '+p['ob'] if p.get('ob') else ''); gioco(p); P('Alla fine:',p['fatto']); svolta(p.get('passi'))
         elif k=='domanda': P('\n### 4. Rispondi'); domanda('Domanda',p)
         elif k=='formula':
             P(f"\n### 5. Ricorda: {p['nome']}\n",p['x'])
@@ -47,7 +58,7 @@ for l in L:
             if p.get('libri'): P('Nei libri:',p['libri'][0],p['libri'][1])
             if p.get('regole'): P(f"In Italia, nel {p['regole']['anno']}:",' '.join(p['regole']['x']),'Fonti:','; '.join(a for a,_ in p['regole']['fonti']))
         elif k=='patto':
-            P('\n### La trattativa\n',p['x']); P(p['chi']+':',p['apre']); P('Scelte:',p['firma'],'→',p['dopofirma'],'//',p['conta'],'→',p['dopoconta']); P('Consegna:',p['consegna'],'| prima offerta',p['offerta'],'| limiti nascosti',p['limiti'],'| pazienza',p['pazienza'])
+            P('\n### La trattativa\n',p['x']); P(p['chi']+':',p['apre']); P('Scelte:',p['firma'],'→',p['dopofirma'],'//',p['conta'],'→',p['dopoconta']); P(p.get('conto')); P('Consegna:',p['consegna'],'| prima offerta',p['offerta'],'| limiti nascosti',p['limiti'],'| pazienza',p['pazienza'])
             for a,b in p['dice'].items(): P(f'- {a}: «{b}»')
             P('Se accetta sotto il prezzo:',p['occhio']); P('Se finisce la pazienza:',p['andato']); P('Quindi:',p['quindi']); P('Errore:',p['errore']); P('Per ricordarlo:',p['trucco'])
     if l.get('domanda'): domanda('La domanda per i ripassi',l['domanda'])
@@ -76,8 +87,8 @@ if os.path.exists(f):
         if E.get('opz'): P('Risposte:',' / '.join(o[0]+(' ✓' if o[1] else '') for o in E['opz']))
         P(f"Risposta: {E['detto']} (tolleranza {E['tol']})")
         if not intero: return
-        for i,p in enumerate(E['passi'],1): P(f"{i}. **{p[0]}.** {p[1]}",' ; '.join(p[2]))
-        P('La prova:',E['prova']); P('Trucco:',E['trucco']); P('Indizio:',E.get('ind')); P('Errori riconosciuti:')
+        for i,p in enumerate(E['passi'],1): P(f"{i}. **{p[0]}.** {p[1]}"); [P('     ·',(p[3][j]+': ' if len(p)>3 and p[3] else '')+piano(f).replace('-',' − ').replace('=',' = ')) for j,f in enumerate(p[2])]
+        P('La prova:',E['prova']); [P('     ·',E['provaL'][j]+':',piano(f).replace('-',' − ').replace('=',' = ')) for j,f in enumerate(E.get('provaF') or [])]; P('Trucco:',E['trucco']); P('Indizio:',E.get('ind')); P('Errori riconosciuti:')
         for o in E['errori']: P(f"  - se scrive {o['v']:.2f}: {o['x']}")
         for a,t in E.get('forma') or []: P(f'- {a}: ${t}$')
         P('Legenda:','; '.join(f'{a} = {b}' for a,b in E.get('legenda') or [])); P("All'università:",E.get('esame')); P('Quando è giusta:',E.get('poi'))

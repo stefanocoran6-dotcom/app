@@ -3,8 +3,11 @@
 import {fmt,riempi} from './conti.js';
 import {OGG} from './oggetti.js';
 const va=(i,n)=>(1-(1+i)**-n)/i;
-/* quanto vale oggi un'offerta: a subito, n rate da r, la prima tra q mesi */
-export const oggi=(o,i)=>o.a+o.r*va(i,o.n)/(1+i)**(o.q-1);
+const tondo=(x,d)=>Math.round((x+Number.EPSILON)*10**d)/10**d;
+/* quanto vale oggi un'offerta: a subito, n rate da r, la prima tra q mesi. Si arrotonda a ogni passaggio come nel conto che si vede alla fine:
+   così chi lo rifà con la calcolatrice trova gli stessi numeri */
+export const conto=(o,i)=>{const senza=tondo(1/i,4),dopo=tondo(senza/(1+i)**o.n,4),uno=tondo(senza-dopo,4),rate=tondo(o.r*uno,2),riport=tondo(rate/(1+i)**(o.q-1),2);return{senza,dopo,uno,rate,riport,v:tondo(o.a+riport,2)}};
+export const oggi=(o,i)=>conto(o,i).v;
 export const somma=o=>o.a+o.r*o.n;
 /* che cosa non va a chi compra, nell'ordine in cui lo dice. Se manca poco lo fa capire */
 export const rifiuta=(o,L)=>o.q<L.q?'q':o.n>L.n?'n':o.r>L.r?(o.r<=L.r*1.15?'rq':'r'):o.a>L.a?(o.a<=L.a*1.2?'aq':'a'):null;
@@ -34,9 +37,9 @@ export const patto=T=>{const{h,raw,testo,schermo,cta,foglio,esito,pagina,cornice
 
     /* 1. il messaggio: l'offerta sembra buona */
     const messaggio=()=>{testata();const chat=h('div',{class:'fc'},bolla(p.chi,p.apre)),qui=h('div',{class:'pila'});
-      const scelto=(b,firma)=>{for(const x of T2)x.disabled=true;b.classList.add(firma?'no':'si');qui.replaceChildren(esito(firma?'no':'si',testo(firma?p.dopofirma:p.dopoconta)));if(!firma)st.s++;segui(qui);cta('Trattiamo',tavolo)};
+      const scelto=(b,firma)=>{for(const x of T2)x.disabled=true;b.classList.add(firma?'no':'si');qui.replaceChildren(esito(firma?'no':'si',testo(firma?p.dopofirma:p.dopoconta)),h('div',{},testo(p.conto)));if(!firma)st.s++;segui(qui);cta('Trattiamo',tavolo)};
       const T2=[[p.firma,true],[p.conta,false]].map(([t,firma])=>h('button',{type:'button',class:'tessera sx',onclick:e=>scelto(e.currentTarget,firma)},t));
-      if(st.tutto)return schermo('inizio',p,[scena(),pagina(h('p',{},testo(p.x)),chat,...T2,esito('no',testo(p.dopofirma)),esito('si',testo(p.dopoconta)))],()=>{accordo({a:p.limiti[0].a,r:p.limiti[0].r-20,n:p.limiti[0].n,q:p.limiti[0].q})});
+      if(st.tutto)return schermo('inizio',p,[scena(),pagina(h('p',{},testo(p.x)),chat,...T2,esito('no',testo(p.dopofirma)),esito('si',testo(p.dopoconta)),h('div',{},testo(p.conto)))],()=>{accordo({a:p.limiti[0].a,r:p.limiti[0].r-20,n:p.limiti[0].n,q:p.limiti[0].q})});
       schermo('inizio',p,[scena(),pagina(h('p',{},testo(p.x)),chat,h('div',{class:'pila'},T2),qui)])};
 
     /* 2. il tavolo: quattro leve, la bilancia, e uno che dice di no. Sta tutto in una schermata: chi tratta deve vedere insieme le tre cose */
@@ -63,12 +66,13 @@ export const patto=T=>{const{h,raw,testo,schermo,cta,foglio,esito,pagina,cornice
         h('div',{class:'banco stretto'},B.e,h('div',{class:'pesa'},h('p',{},h('span',{},'La tua auto'),h('b',{},fmt(P,'e0'))),h('p',{},h('span',{},'Oggi vale'),peso)),h('p',{class:'riga-p'},h('span',{},'In tutto fanno ',tutto),diff)),leve)],()=>{fiato();nota();aggiorna();pulsante()})};
 
     /* 3. l'accordo: il conto con i numeri tuoi, e quanto vale ogni leva */
-    const accordo=o=>{const v=V(o),a0=o.r*va(i,o.n),meglio=V({a:L.a,r:L.r,n:L.n,q:L.q}),e=(x,d=0)=>fmt(x,'e'+d),lista=h('ol',{class:'passetti'}),k=o.q-1;
-      const passi=[o.a>0&&['Quello che arriva subito vale quanto c’è scritto',null,e(o.a)],
-        [`Le ${o.n} rate, se partissero tra un mese`,`Un euro al mese per ${o.n} mesi, al tuo tasso, oggi vale ${fmt(va(i,o.n),'e2')}.`,`${e(o.r)} × ${fmt(va(i,o.n),'n2')} = ${e(a0)}`],
-        k>0&&[`Però partono ${k===1?'un mese':k+' mesi'} più tardi`,`Ogni mese di attesa costa lo ${fmt(i*100,'p1')}. Dividi per ${fmt(1+i,'n3')} tante volte quanti sono i mesi.`,`\\(${fmt(a0,'n0')}\\div${fmt(1+i,'n3').replace(',','{,}')}^{${k}}=${fmt(a0/(1+i)**k,'n0')}\\) €`],
-        o.a>0&&['Tutto insieme, oggi',null,`${e(o.a)} + ${e(a0/(1+i)**k)} = ${e(v)}`]].filter(Boolean);
-      for(const[t,x,c]of passi)lista.append(h('li',{},h('b',{},t),x&&h('p',{},testo(x)),h('p',{class:'calcolo'},testo(c))));
+    const accordo=o=>{const v=V(o),K=conto(o,i),meglio=V({a:L.a,r:L.r,n:L.n,q:L.q}),e=(x,d=0)=>fmt(x,'e'+d),lista=h('ol',{class:'passetti'}),k=o.q-1;
+      const x=(n,d)=>fmt(n,d==null?'x':'n'+d).replace(/,/g,'{,}'),riga=(nome,c,ris)=>`#${nome}|${c?`\\(${c}\\)`:''}|${ris}`,uno=x(1+i);
+      const passi=[[`1 € al mese per ${o.n} mesi vale ${e(K.uno,2)}`,['È la strada corta: la fila senza fine, meno la parte che viene dopo.',riga('1 € al mese, senza fine',`1\\div ${x(i)}`,e(K.senza)),riga(`la parte dopo ${o.n} mesi`,`${x(K.senza)}\\div ${uno}^{${o.n}}`,e(K.dopo,4)),riga(`restano ${o.n} mesi`,`${x(K.senza)}-${x(K.dopo,4)}`,e(K.uno,4))]],
+        [`Le tue ${o.n} rate da ${e(o.r)}`,[k?'Prima facciamo finta che la prima arrivi tra un mese.':'La prima arriva tra un mese.',riga('moltiplichi per la rata',`${o.r}\\times ${x(K.uno,4)}`,e(K.rate,2))]],
+        k>0&&[`Però la prima arriva ${k===1?'un mese':k+' mesi'} più tardi`,[`Dividi per ${fmt(1+i,'x')}, una volta per ogni mese di attesa in più.`,riga('viste da oggi',`${x(K.rate,2)}\\div ${uno}^{${k}}`,e(K.riport,2))]],
+        o.a>0&&['Aggiungi quello che arriva subito',['Quei soldi valgono quanto c’è scritto.',riga('le rate, viste da oggi','',e(K.riport,2)),riga('subito','',e(o.a)),`#+oggi vale|sommi le righe|${e(v,2)}`]]].filter(Boolean);
+      for(const[t,r]of passi)lista.append(h('li',{},h('b',{},t),h('p',{},testo(r.join('\n')))));
       // una leva alla volta, partendo dal tuo accordo
       const cambi=[['10 € in più al mese',V({...o,r:o.r+10})-v],['12 rate in più',V({...o,n:o.n+12})-v],o.q>1&&[`La prima rata ${o.q===12?'11':'5'} mesi prima`,V({...o,q:1})-v],['100 € subito, alla firma',100]].filter(Boolean).sort((x,y)=>y[1]-x[1]);
       const scheda=(c,t,x)=>h('div',{class:c},h('b',{},t),h('p',{},testo(x))),d=Math.round(v)-P;
@@ -76,7 +80,7 @@ export const patto=T=>{const{h,raw,testo,schermo,cta,foglio,esito,pagina,cornice
         h('div',{class:'ff carta'},h('p',{class:'ff-t'},'Il tuo accordo'),o.a>0&&h('p',{},h('span',{},'Subito'),h('b',{},e(o.a))),h('p',{},h('span',{},`${o.n} rate da ${e(o.r)}, la prima tra ${MESI(o.q)}`),h('b',{},e(o.r*o.n))),h('p',{},h('span',{},'In tutto'),h('b',{},e(somma(o)))),h('p',{class:'tot'},h('span',{},'Oggi vale'),h('b',{},e(v)))),
         meglio-v>60&&h('p',{},testo(`Con questo ${p.chi} si poteva arrivare fino a **${e(meglio)}**: ${L.a?e(L.a)+' subito, poi ':''}${L.n} rate da ${e(L.r)}.`)),
         h('h1',{class:'medio'},`Da dove esce ${e(v)}`),lista,
-        h('h1',{class:'medio'},'Quanto vale ogni leva, partendo dal tuo accordo'),h('dl',{class:'casi'},cambi.map(([t,x])=>h('div',{},h('dt',{},t),h('dd',{},'+'+e(x))))),
+        h('h1',{class:'medio'},'Quanto vale ogni leva, partendo dal tuo accordo'),h('p',{},'Rifai lo stesso conto cambiando una cosa sola. Questa è la differenza, vista da oggi.'),h('dl',{class:'casi'},cambi.map(([t,x])=>h('div',{},h('dt',{},t),h('dd',{},'+'+e(x))))),
         scheda('quindi','Quindi',p.quindi),scheda('scheda errore','L’errore più comune',p.errore),scheda('scheda trucco','Per ricordarlo',p.trucco))],
         ()=>{accendi(p);if(!st.tutto)cta('Fine',finisci,{altre:[[`Rigioca: ${p.chi} avrà altri limiti`,()=>T.rigioca(p)]]})})};
     // chi rigioca va dritto al tavolo

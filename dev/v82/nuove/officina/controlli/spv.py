@@ -17,7 +17,7 @@ with sync_playwright() as p:
         g.wait_for_timeout(250)
         for i in range(10):
             foto(); t=g.evaluate("document.querySelector('.lz-f .cta').textContent")
-            if t not in('Avanti','Vediamo perché'): break
+            if not t.startswith(('Avanti','Vediamo perché','La regola','L’errore','Per ricordarlo')): break
             g.locator('.lz-f .cta').click(); g.wait_for_timeout(260)
         if g.locator('.quieti button').count():
             g.locator('.quieti button').first.click(); g.wait_for_timeout(260); foto()

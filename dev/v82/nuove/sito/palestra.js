@@ -47,9 +47,12 @@ export const palestra=T=>{const{h,raw,testo,mat,schermo,cta,metti,quieti,foglio,
 
   // il risultato non si stacca mai dalla sua unità: se la riga è lunga va a capo prima dell'uguale
   const conto=f=>{const m=/^\\\((.*)=(.*)\\\)(.*)$/.exec(f);return h('p',{class:'calcolo'},m?[mat(m[1],''),h('span',{class:'ris'},mat('{}='+m[2],''),m[3])]:testo(f))};
-  const passetto=([t,x,F])=>h('li',{},h('b',{},t),x&&h('p',{},testo(x)),[].concat(F??[]).map(conto));
+  // i conti si vedono come nelle lezioni: che cos'è, l'operazione, il risultato
+  const piano=t=>t.replace(/\{,\}/g,',').replace(/\\%/g,'%').replace(/^-/,'−'),riga=(f,nome='')=>{const m=/^\\\((.*)=(.*)\\\)(.*)$/.exec(f);return m&&`#${nome}|\\(${m[1]}\\)|${piano(m[2])}${m[3]}`};
+  const tabella=(F,L)=>F.map((f,i)=>riga(f,L?.[i])).join('\n');
+  const passetto=([t,x,F,L])=>h('li',{},h('b',{},t),x&&h('p',{},testo(x)),F?.length?F.every(f=>f.includes('='))?h('p',{},testo(tabella(F,L))):F.map(conto):null);
   const scheda=(c,t,x)=>x&&h('div',{class:c},h('b',{},t),h('p',{},testo(x)));
-  const perRally=(E,extra='')=>()=>`Esercizio: ${E.t}\n${E.x}\n${E.q}\nRisposta giusta: ${E.detto}.\nCome ci si arriva:\n${E.passi.map(([t,x,F],i)=>`${i+1}. ${t}: ${x} ${[].concat(F??[]).join(' ; ')}`).join('\n')}${extra}`;
+  const perRally=(E,extra='')=>()=>`Esercizio: ${E.t}\n${E.x}\n${E.q}\nRisposta giusta: ${E.detto}.\nCome ci si arriva:\n${E.passi.map(([t,x,F,L],i)=>`${i+1}. ${t}: ${x} ${(F??[]).map((f,j)=>(L?.[j]?L[j]+': ':'')+f).join(' ; ')}`).join('\n')}${extra}`;
 
   /* un esercizio in cui si scrive il numero. dopo(aiutato): che cosa succede quando è giusto */
   const numero=(E,{sotto=[],p,dopo,soluzione,cartello})=>{let visti=0,errati=0,b;const lista=h('ol',{class:'passetti stretti'}),ultimo=E.passi.length-1;lista.hidden=true;
@@ -67,7 +70,7 @@ export const palestra=T=>{const{h,raw,testo,mat,schermo,cta,metti,quieti,foglio,
 
   const lettere=E=>[E.forma?.length&&h('h1',{class:'medio'},'La formula, con le lettere'),E.forma?.length&&h('dl',{class:'forme'},E.forma.map(([a,t])=>h('div',{},h('dt',{},a),h('dd',{},mat(t))))),
     E.legenda?.length&&h('dl',{class:'lettere'},E.legenda.flatMap(([z,t])=>{const c=z.replace(/\\[a-z]+/gi,'x').length>9?'largo':null;return[h('dt',{class:c},mat(z,'')),h('dd',{class:c},testo(t))]}))];
-  const spiegata=E=>[h('ol',{class:'passetti stretti'},E.passi.map(passetto)),scheda('scheda facile','La prova',E.prova),...E.errori.slice(0,2).map(o=>scheda('scheda errore',`Se ti è venuto ${fmt(o.v,E.fm)}`,o.x)),scheda('scheda trucco','Per ricordarlo',E.trucco),lettere(E),
+  const spiegata=E=>[h('ol',{class:'passetti stretti'},E.passi.map(passetto)),scheda('scheda facile','La prova',E.prova+(E.provaF?'\n'+tabella(E.provaF,E.provaL):'')),...E.errori.slice(0,2).map(o=>scheda('scheda errore',`Se ti è venuto ${fmt(o.v,E.fm)}`,o.x)),scheda('scheda trucco','Per ricordarlo',E.trucco),lettere(E),
     E.esame&&h('p',{},h('b',{},'All’università: '),E.esame+'.'),E.nota&&h('div',{class:'regole'},h('b',{},'Nella vita vera'),h('p',{},testo(E.nota[0])),fonti([[E.nota[1],E.nota[2]]]))];
 
   /* la palestra: l'elenco, un esercizio, la sua soluzione */
@@ -85,7 +88,7 @@ export const palestra=T=>{const{h,raw,testo,mat,schermo,cta,metti,quieti,foglio,
     const apri=(id,altri)=>{const s=S.find(x=>x.id===id);semi[id]=altri||stato[id]?.p?(info.palestra.seme?.(id)??nuovo()):semi[id]??0;const E=esercizio(s,semi[id]),p={k:'esercizio',titolo:E.t};p.perRally=perRally(E);barra(E);
       const vai=a=>{salva(id,{n:(stato[id]?.n??0)+1,s:a?stato[id]?.s??0:1,p:1});barra(E);const q=prossimo(id);
         foglio('si',a?'Adesso sì.':'Giusto.',[testo(a?`${E.detto}. Rifallo con altri numeri, senza aiuti: è lì che lo impari.`:`${E.detto}. ${E.trucco}`)],...(a?['Rifallo con altri numeri',()=>apri(id,true)]:[q?'Il prossimo':'Torna agli esercizi',()=>q?apri(q.id):elenco()]),[a?['Torna agli esercizi',elenco]:['Altri numeri',()=>apri(id,true)],['Guarda il conto',()=>soluzione(E)],rallyRisponde()])};
-      if(E.liv===1){let aiutato=0;const lista=h('ol',{class:'passetti stretti',hidden:true}),q=quesito({q:E.q,opz:E.opz,giusto:`${E.passi.at(-1)[0]}: ${E.passi.at(-1)[2][0]}`,indizio:E.passi[0][1]},sbagli=>{p.risolto=true;const a=sbagli+aiutato;salva(id,{n:(stato[id]?.n??0)+1,s:a?stato[id]?.s??0:1,p:1});barra(E);const z=prossimo(id);
+      if(E.liv===1){let aiutato=0;const lista=h('ol',{class:'passetti stretti',hidden:true}),q=quesito({q:E.q,opz:E.opz,giusto:`${E.passi.at(-1)[0]}: ${E.passi.at(-1)[2].at(-1)}`,indizio:E.passi[0][1]},sbagli=>{p.risolto=true;const a=sbagli+aiutato;salva(id,{n:(stato[id]?.n??0)+1,s:a?stato[id]?.s??0:1,p:1});barra(E);const z=prossimo(id);
             return a?['Rifallo con altri numeri',()=>apri(id,true),[['Torna agli esercizi',elenco],['Guarda il conto',()=>soluzione(E)]]]:[z?'Il prossimo':'Torna agli esercizi',()=>z?apri(z.id):elenco(),[['Altri numeri',()=>apri(id,true)],['Guarda il conto',()=>soluzione(E)]]]});
         const K=tastiera({cambia:()=>{},manda:()=>{},aperta:true}),n=()=>{lista.hidden=false;lista.append(passetto(E.passi[aiutato++]));adatta(lista);segui(lista.lastChild);if(aiutato>=E.passi.length-1)passo.remove()},passo=h('button',{type:'button',class:'piccolo',onclick:n},'Dammi un passo');
         return schermo('usa numero-e',p,[cornice(),pagina(h('h1',{class:'medio'},E.t),h('p',{class:'dati'},testo(E.x)),q.nodi,lista,passo,h('details',{class:'calc nuova'},h('summary',{},'Calcolatrice'),K.e))],q.attivo)}

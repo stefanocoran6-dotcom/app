@@ -12,6 +12,8 @@ for f in sorted(glob.glob(f'{Q}/testi/*.py')):
 LEZ=scrivi.LEZ
 # le spiegazioni, un passo alla volta (spiega.py e la cartella chiare/)
 import spiega; spiega.carica(); SPIEGATE={f"{l['corso']}-{l['cap']}-{l['i']}" for l in LEZ if spiega.applica(l,scrivi.T)}
+# ogni riga di conto si rifà da capo
+guai+=scrivi.controlla_righe()
 # le consegne degli esercizi stanno tutte in un posto solo (consegne.py)
 from consegne import C,RIGHE
 for l in LEZ:
@@ -38,9 +40,19 @@ def testi(x,p=''):
     elif isinstance(x,dict):
         for k,y in x.items():
             if k not in('calc','ok','k','att','t','corso','serve','fonti','url','scena'): yield from testi(y,f'{p}.{k}')
-def parole(t): return len(re.sub(r'\\\(.*?\\\)','x',t).split())
+def frasi(t): return '\n'.join(r for r in t.split('\n') if r[:1]!='#')  # senza le righe di conto
+def parole(t): return len(re.sub(r'\\\(.*?\\\)','x',frasi(t)).split())
+def strada(l):
+    "le parole e i numeri che legge chi va dritto, conti compresi: la stima, la spiegazione senza l'altro esempio, l'esercizio, la domanda con i passaggi, il nome. Senza «A fondo»"
+    T=[]
+    for p in l['passi']:
+        T+=[t for d,t in testi({k:v for k,v in p.items() if k not in('facile','indizio','fig','limiti','dice','andato','occhio')}) if len(t)>1]
+        if p['k']=='domanda': T=[t for t in T if t not in[o[2] for o in p['opz'] if not o[1]]]
+    return sum(len(re.findall(r'[A-Za-zÀ-ÿ]{2,}|\d[\d.,]*',re.sub(r'\\[a-zA-Z]+',' ',t))) for t in T)
 # i capitoli portati a livello d'esame: qui valgono le regole nuove (nomi d'esame, titoletti che dicono il contenuto, Gulpease)
 FINITI={('Nu1',2)}; GULP=[]; import gulpease
+# i capitoli spiegati fino all'ultimo passaggio: nessun numero dal nulla, titoletti che dicono il contenuto, soluzione completa dopo ogni domanda
+SPIEGATI={('Nu1',1),('Nu1',2)}; sys.path.insert(0,Q+'/controlli'); import orfani
 visti=set(); conta=collections.Counter()
 for l in LEZ:
     k=(l['corso'],l['cap'],l['i'])
@@ -75,16 +87,22 @@ for l in LEZ:
         if '[[' in t or ']]' in t: guaio(l,f'conto non risolto in {dove}')
         if dove.startswith(('.passi','.piana')) and 'righe' not in dove and 'simboli' not in dove:
             tutto+=parole(t)
-            for fr in re.split(r'(?<=[.?!:])\s',t):
+            for fr in re.split(r'(?<=[.?!:])\s',frasi(t)):
                 if parole(fr)>27: avviso(l,f"frase di {parole(fr)} parole in {dove}: «{fr[:60]}…»")
     if tutto>560: avviso(l,f'{tutto} parole prima dell’attico')
     if (l['corso'],l['cap']) in FINITI:
-        l['minuti']=6 if diversa else 2+round(tutto/180)  # 180 parole al minuto, più due minuti per giocare: è quello che promette il palazzo
         f=next((p for p in l['passi'] if p['k']=='formula'),None)
         if f and not f.get('esame'): guaio(l,"mancano i nomi d'esame")
+    if (l['corso'],l['cap']) in SPIEGATI:
+        l['minuti']=7 if diversa else 3+round(strada(l)/180)  # 180 parole al minuto, più tre minuti per giocare e per i tasti (misurato): è quello che promette il palazzo
         for d in (p for p in l['passi'] if p['k']=='disegno'):
             for t in d['passi']:
                 if t[0] in('Di che cosa parliamo','Il conto','La differenza','Perché succede'): guaio(l,f'titoletto che non dice il contenuto: «{t[0]}»')
+                if parole(t[1])>35: guaio(l,f'passo di {parole(t[1])} parole, oltre al conto (al massimo 35): «{t[0]}»')
+        for dove,n in orfani.lezione(l).items():
+            if n: guaio(l,f"numeri senza il conto che li fa nascere in «{dove}»: {', '.join(n)}")
+        for q in [next((p for p in l['passi'] if p['k']=='domanda'),None) or l.get('domanda'),l['piana'],l['tosta']]:
+            if not q.get('passi'): guaio(l,f"domanda senza i passaggi della soluzione: «{q['q'][:50]}»")
         g=gulpease.lezione(l); GULP.append((g,l))
         if g<70: avviso(l,f'indice Gulpease {g:.0f}: sotto 70')
     if len(l.get('vero') or '')<20: avviso(l,'manca «portala fuori»')
@@ -129,5 +147,5 @@ for f in sorted(glob.glob(f'{Q}/palestra/*_*.py')):
         if dove.endswith(('.conto','.fm','.id','.tol','.u')): continue
         z=re.search(VIETATE,t,re.I)
         if z: guai.append(f"palestra {k}.{n}: parola vietata in {dove}: «{z[0]}»")
-if GULP: print('Gulpease dei capitoli finiti:',' '.join(f"{l['cap']}.{l['i']}={g:.0f}" for g,l in GULP))
+if GULP: print('Gulpease dei capitoli spiegati:',' '.join(f"{l['cap']}.{l['i']}={g:.0f}" for g,l in GULP))
 print(f"{len(visti)} lezioni scritte, risposte giuste per posto {dict(sorted(conta.items()))}, guai {len(guai)}, avvisi {len(avvisi)}"); sys.exit(bool(guai))

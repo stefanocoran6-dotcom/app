@@ -15,8 +15,9 @@ export function esercizio(s,seme=0){
   // un errore che dà lo stesso numero della risposta giusta, o di un altro errore, non insegna niente: si salta
   for(const[e,x]of s.errori??[]){const v=calcola(e,c);if(!isFinite(v)||v<=0||Math.abs(v-ris)<=tol*1.5||visti.some(o=>Math.abs(o.v-v)<=tol*.5))continue;visti.push({v,x:t(x)})}
   const E={id:s.id,seme,veste:q,liv:s.liv,t:s.t,da:s.da,esame:s.esame,x:t(V.x),q:t(V.q),ris,tol,u:s.u,fm:s.fm,detto:dico(ris),
-    passi:s.passi.map(([a,b,f,u])=>[t(a),t(b),f?[].concat(f).map(g=>tex(g,u)):[]]),
-    forma:s.forma,legenda:s.legenda,errori:visti,prova:t(s.prova),trucco:t(s.trucco),ind:t(s.ind),poi:t(s.poi),aiuto:s.aiuto&&{conto:s.aiuto.conto,dice:t(s.aiuto.dice)},nota:s.nota,num:c};
+    // ogni passo: titolo, frase, conti e, se ci sono, che cos'è ogni riga
+    passi:s.passi.map(([a,b,f,u])=>Array.isArray(f)?[t(a),t(b),f.map(r=>tex(r[1],r[2])),f.map(r=>t(r[0]))]:[t(a),t(b),f?[tex(f,u)]:[]]),
+    forma:s.forma,legenda:s.legenda,errori:visti,...Array.isArray(s.prova)?{prova:t(s.prova[0]),provaF:s.prova[1].map(r=>tex(r[1],r[2])),provaL:s.prova[1].map(r=>t(r[0]))}:{prova:t(s.prova)},trucco:t(s.trucco),ind:t(s.ind),poi:t(s.poi),aiuto:s.aiuto&&{conto:s.aiuto.conto,dice:t(s.aiuto.dice)},nota:s.nota,num:c};
   if(s.liv===1){ // tre risposte: quella giusta e due errori veri. La giusta a volte è la più bassa, a volte sta in mezzo, a volte è la più alta
     const lontana=o=>o.v>ris*2||o.v<ris*.5,buoni=[];for(const o of visti.map(o=>[lontana(o)+caso(),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]))if(dico(o.v)!==E.detto&&!buoni.some(z=>dico(z.v)===dico(o.v)))buoni.push(o);
     const vicine=buoni.filter(o=>!lontana(o)),B=vicine.length>1?vicine:buoni,giu=B.filter(o=>o.v<ris),su=B.filter(o=>o.v>ris),posti=[0,1,2].filter(k=>k<=giu.length&&2-k<=su.length),k=posti[Math.floor(caso()*posti.length)];

@@ -8,7 +8,8 @@ primo:  i numeri della prima volta, scelti a mano
 se:     condizioni che i numeri devono rispettare
 calc:   i conti, in ordine. L'ultimo si chiama ris: è la risposta
 tol:    quanto può sbagliare chi scrive il numero e ha arrotondato
-passi:  (titolo, testo, formula, unità dopo la formula)
+passi:  (titolo, testo, formula, unità dopo la formula) oppure (titolo, testo, [(che cos'è, formula, unità), ...]): una riga per ogni operazione
+prova:  una frase, oppure (frase, righe) con le righe come nei passi
 aiuto:  dict(conto, dice): dove non c'è una formula si prova un tasso (la x del conto) e si vede che cosa viene
 poi:    una frase da dire quando la risposta è giusta (nel caso lungo porta alla domanda dopo)
 errori: (conto sbagliato, che cosa hai fatto e perché non va). Nei facili diventano le altre due risposte
@@ -19,12 +20,16 @@ from scrivi import T,ck,rata,residuo,va,tir
 import math
 STAMPI=[]; CASI=[]; LEGGI=[]; DOVE=STAMPI
 def _n(v): return dict(da=v[0],a=v[1],ogni=v[2]) if isinstance(v,tuple) else list(v)
-def _passi(P): return [[T(p[0]),T(p[1]),p[2] if len(p)>2 else None,p[3] if len(p)>3 else ''] for p in P]
+def _passi(P): return [[T(p[0]),T(p[1]),[[T(r[0]),r[1],r[2] if len(r)>2 else ''] for r in p[2]] if len(p)>2 and isinstance(p[2],list) else p[2] if len(p)>2 else None,p[3] if len(p)>3 else ''] for p in P]
+# quanto vale oggi 1 € al mese (o all'anno) per n volte: la fila senza fine, meno la parte che viene dopo. Tre operazioni, una per riga, come nelle lezioni
+def fattore(i,n,P='p',H='h',F='f'): return {P:f"arr(1/{i},6)",H:f"arr({P}/(1+{i})^{n},6)",F:f"arr({P}-{H},6)"}
+def uno(i,n,P='p',H='h',F='f',che='al mese',per='mesi'):
+    return [(f"1 € {che}, senza fine",rf"1\div@{i}|x@=@{P}|x@","€"),(f"la parte dopo {{{n}|n0}} {per}",rf"@{P}|x@\div@1+{i}|x@^{{@{n}|n0@}}=@{H}|x@","€"),(f"restano {{{n}|n0}} {per}",rf"@{P}|x@-@{H}|x@=@{F}|x@","€")]
 def _v(k): return {a:b for a,b in k.items() if b is not None}
 def veste(x,q,num=None,primo=None,se=None,calc=None): return _v(dict(x=T(x),q=T(q),num={a:_n(b) for a,b in num.items()} if num else None,primo=primo,se=se,calc=calc))
 def stampo(id,liv,t,da,esame,vesti,num,primo,calc,passi,errori,prova,trucco,u='€',fm='e2',tol='0.02',se=(),forma=(),legenda=(),ind=None,aiuto=None,nota=None,poi=None):
     DOVE.append(_v(dict(id=id,liv=liv,t=T(t),da=da,esame=T(esame) if esame else None,vesti=vesti,num={a:_n(b) for a,b in num.items()},primo=primo,se=list(se),calc=calc,u=u,fm=fm,tol=tol,passi=_passi(passi),
-        forma=[[T(a),b] for a,b in forma],legenda=[[a,T(b)] for a,b in legenda],errori=[[a,T(b)] for a,b in errori],prova=T(prova),trucco=T(trucco),ind=T(ind) if ind else None,aiuto=dict(conto=aiuto['conto'],dice=T(aiuto['dice'])) if aiuto else None,poi=T(poi) if poi else None,nota=[T(nota[0]),*nota[1:]] if nota else None)))
+        forma=[[T(a),b] for a,b in forma],legenda=[[a,T(b)] for a,b in legenda],errori=[[a,T(b)] for a,b in errori],prova=T(prova) if isinstance(prova,str) else [T(prova[0]),[[T(r[0]),r[1],r[2] if len(r)>2 else ''] for r in prova[1]]],trucco=T(trucco),ind=T(ind) if ind else None,aiuto=dict(conto=aiuto['conto'],dice=T(aiuto['dice'])) if aiuto else None,poi=T(poi) if poi else None,nota=[T(nota[0]),*nota[1:]] if nota else None)))
 def caso(t,x,foglio,parole,base,calc,domande,fine):
     """un documento e cinque domande collegate. base: i numeri del foglio; calc: i conti che servono a tutte le domande.
     domande: funzioni senza argomenti che chiamano stampo(...); fine: titolo, righe (voce, valore), schede (stile, titolo, testo)"""
