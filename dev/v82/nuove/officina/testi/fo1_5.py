@@ -24,7 +24,7 @@ ck(100*1.1*.9,99); ck(100*1.1*1.1,121); ck(100*1.0389*1.179/1.1750,104.24); ck(1
 L('Fo1',5,1,
  scommetti("Un fondo compra azioni americane, cioè pezzi di aziende che a New York si pagano in dollari. Tu lo compri in euro, e ci metti 100 €. In un anno le azioni salgono del 10%. Il dollaro invece perde il 10%: con ogni dollaro compri il 10% di euro in meno.","Quanti euro trovi?",
   ["110 €: l'ho comprato in euro","100 €: sono in pari","99 €: ho perso qualcosa"],2,"99 €. Le azioni sono salite, ma dentro il fondo ci sono dollari, e ogni dollaro vale meno euro.",esito="Ne trovi"),
- guarda(barre([["Oggi metti",[[100,'n',"100 €"]],"100 €"],["Dopo un anno, in dollari",[[100,'n',"100 $"],[10,'g']],"110 $"],["In euro, se il dollaro scende",[[99,'a',"99 €"],[11,'c',"−11"]],"99 €"],["In euro, se il dollaro sale",[[110,'a',"110 €"],[11,'m',"+11"]],"121 €"]],max=121,leg=[['g',"le azioni"],['c',"il dollaro toglie"],['m',"il dollaro aggiunge"]]),None,None),
+ guarda(barre([["Oggi metti",[[100,'n',"100 €"]],"100 €"],["Dopo un anno, in dollari",[[100,'n',"100 $"],[10,'g',"+10"]],"110 $"],["In euro, se il dollaro scende",[[99,'a',"99 €"],[11,'c',"−11"]],"99 €"],["In euro, se il dollaro sale",[[110,'a',"110 €"],[11,'m',"+11"]],"121 €"]],max=121,leg=[['g',"le azioni"],['c',"il dollaro toglie"],['m',"il dollaro aggiunge"]]),None,None),
  fai('leva',"Hai messo 1.000 € in un fondo di azioni americane. All'inizio 1 $ costa 1 €. In un anno le azioni salgono del 25%: nel fondo hai 1.250 $. Di quanto deve scendere il dollaro per cancellare tutto il guadagno?","Sposta il dollaro finché ti ritrovi con 1.000 €","",ob="hai di nuovo 1.000 €",
   leva=dict(nome="Il dollaro cambia del",min=-40,max=10,step=5,da=0,u='+p',calc=dict(d="1+x/100",v="1250*d"),
    val=[["Un dollaro vale","d","e2"],["I tuoi soldi","v","e0"]],ok="abs(v-1000)<1",a=-20,
@@ -82,7 +82,7 @@ L('Fo1',5,2,
      ["Pag. 2 · Costi totali, dopo 7 anni","1.020 €",1,"Li paghi comunque, anche se il fondo scende."],
      ["Pag. 3 · Reclami","per email",0,"Utile dopo, non per scegliere."]])),
    dict(x="Il 3 va dal 5 al 12% l'anno. Il 4 va dal 12 al 20. Il 5 va dal 20 al 30. Il 6 va dal 30 all'80.",meta="Quanto si muove ogni fondo in un anno? Mettilo sul suo gradino",fatto="Il 6 tiene insieme fondi molto diversi.",
-    secchi=["Rischio 3","Rischio 4","Rischio 6"],scene=[["Fondo Acero, 10%",0,"Più di 5 e meno di 12."],["Fondo Pino, 19%",1,"Più di 12 e meno di 20."],["Fondo Betulla, 35%",2,"Più di 30 e meno di 80."],["Fondo Larice, 13%",1,"Appena sopra il 12: è già un 4."],["Fondo Cedro, 72%",2,"Si muove il doppio di Betulla, ma il numero è lo stesso."]])]),
+    secchi=["Rischio 3","Rischio 4","Rischio 6"],scene=[["Fondo Acero, 10%",0,"Più di 5 e meno di 12."],["Fondo Pino, 19%",1,"Più di 12 e meno di 20."],["Fondo Betulla, 35%",2,"Più di 30 e meno di 80."],["Fondo Larice, 13%",1,"Appena sopra il 12: è già un 4."],["Fondo Cedro, 72%",2,"Si muove più del doppio di Betulla, ma il numero è lo stesso."]])]),
  domanda("Hai 10.000 €. Tra un anno te ne servono 9.000 per rifare il bagno. In banca ti propongono il fondo Abete: «È rischio 3 su 7, meno della metà della scala». Questa è la sua pagina. Che cosa rispondi?",
   [("No: tra un anno potrei averne 8.500",1),("Sì: 3 su 7 è poco rischio","-"),("Sì: di solito arrivo a 12.100 €","-")],"-","-",
   fig=fig('foglio',titolo="Fondo Abete",schermo=["su 10.000 €","3 su 7","rischio"],righe=[["Periodo consigliato","5 anni"],["Stress, dopo 1 anno","6.400 €"],["Sfavorevole, dopo 1 anno","8.500 €"],["Moderato, dopo 5 anni","12.100 €"],["Costi totali, dopo 5 anni","650 €"]])),
@@ -163,5 +163,6 @@ L('Fo1',5,3,
  fonti=[SCARTO,VENTISEI,ART52,PRESTITO,SEDE,SEDE2])
 ck(8000*5*.003*1.05**4,145.86); ck(8000*(1.048**5-1.045**5),143.93)
 
+consegna('Fo1-5-2',"Trova le righe che contano, poi metti ogni fondo sul suo gradino")
 racconto('Fo1',5,"Nella sala delle etichette ogni cassetto è un fondo, e i cassetti sono centinaia. Rally li cerca con la lente. Legge solo il nome, la moneta e il numero più grande, e pensa di sapere tutto.",
  ["capire se dentro un fondo comprato in euro c'è un'altra moneta","leggere il numero di rischio da 1 a 7 e sapere quanto puoi perdere","scegliere tra due fondi che copiano lo stesso elenco"])

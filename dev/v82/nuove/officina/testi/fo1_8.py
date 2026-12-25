@@ -122,5 +122,6 @@ L('Fo1',8,2,
  vero="Prendi una proposta che hai ricevuto, o la pubblicità di un fondo. Scrivi le sei domande su un foglio e cerca le risposte. Se una manca, chiedila per scritto prima di firmare.",
  fonti=[COSTI,CONFRONTO,TUF39,MINUS])
 
+consegna('Fo1-8-2',"Leggi la proposta, conta i costi e decidi per Carla")
 racconto('Fo1',8,"Dal balcone di Nora si vede tutto il quartiere. Rally dipinge la ringhiera, lei scrive il suo piano: 100 € al mese, un fondo, poche cose da pagare. Poi arriva una proposta mai vista.",
  ["costruire un piano da 100 € al mese","contare il costo totale di un fondo","leggere da solo una proposta mai vista"])
