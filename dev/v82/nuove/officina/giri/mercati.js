@@ -57,13 +57,14 @@ Il compito:
 - Ogni capitolo regge da solo: chi lo apre senza aver fatto quelli prima trova dentro tutti i dati, e ogni parola tecnica è rispiegata in mezza frase.
 ${g.map(c => c.nota).filter(Boolean).join('\n')}
 
-Lavora lezione per lezione, lanciando spesso il controllo. Alla fine, per ogni capitolo: zero guai con il comando semplice e con «gioca», foto di ogni lezione guardate davvero, le tre riletture di AUTORI.md e le sette domande di PROMPT-MERCATI.md fatte. Rispondi con l'esito strutturato: in «cambiato» le cose più importanti, non tutto.`
+Lavora lezione per lezione, lanciando spesso il controllo. Prima di consegnare passa ogni lezione con la tabella «Gli errori che tornano», in fondo a PROMPT-MERCATI.md. Alla fine, per ogni capitolo: zero guai con il comando semplice e con «gioca», foto di ogni lezione guardate davvero, le tre riletture di AUTORI.md e le sette domande di PROMPT-MERCATI.md fatte. Rispondi con l'esito strutturato: in «cambiato» le cose più importanti, non tutto.`
 const zero = g => `Sei una persona sveglia che non sa niente di finanza: non hai mai comprato un'azione né un fondo, ti confondi con le percentuali, e quando un testo salta un passaggio te ne accorgi subito perché ti perdi. Sei anche bravissimo a riscrivere in modo chiaro. Un autore ha appena scritto alcuni capitoli di Centcraft e tu li controlli per primo.
 
 ${base(g)}
 
 Leggi ${O}/PROMPT-MERCATI.md e ${O}/AUTORI.md (regole e metodo). Poi lancia «testo» su ogni capitolo e leggilo dall'inizio alla fine, in ordine, come lo leggerebbe chi studia. Non leggere prima i file sorgente: l'autore ti influenzerebbe.
 Per ogni riga chiediti: questo numero da dove esce? questa parola me l'hanno spiegata, in questa lezione? perché esiste questa cosa, a chi serve? chi paga chi, e quando? perché si fa proprio questa operazione? che cosa significa il risultato? quanto posso perdere? la domanda d'inizio ha ricevuto risposta? l'esempio in più è svolto fino in fondo? l'esercizio dice che cosa devo fare e quando ho finito? la spiegazione di una risposta sbagliata mi fa capire il mio errore?
+Parti dalla tabella «Gli errori che tornano», in fondo a PROMPT-MERCATI.md: sono quelli trovati nei capitoli prima di questi, e chi scrive non li vede.
 Per ogni lezione fai due prove. Prima: rifai a mano, da zero, un conto seguendo solo quello che c'è scritto; se devi aggiungere qualcosa di tuo, manca un passaggio. Seconda: senza riguardare, scrivi in tre frasi come la spiegheresti a un amico; se non ci riesci, la spiegazione non basta e va allungata.
 Fai le foto di ogni lezione e guardale: la figura si capisce da sola? si legge? i passi si seguono?
 Poi correggi tu, direttamente nei file, tutto quello che non va, senza accorciare e senza togliere passaggi: si aggiunge, si divide, si chiarisce. Non cambiare ciò che è già chiaro. Rilancia i controlli fino a zero guai (anche «gioca»).
