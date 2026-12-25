@@ -1,6 +1,7 @@
 """Le spiegazioni del capitolo 2 di Az1. Ogni numero ha accanto il conto che lo fa nascere: «#che cos'è|il conto|il risultato».
 Le righe dei conti di Velonda si chiamano sempre allo stesso modo: ricavi, costi variabili, costi fissi, ammortamenti, interessi, imposte, utile.
-«Quello che resta» prima degli ammortamenti (30 milioni) non è mai chiamato utile."""
+«Quello che resta» prima degli ammortamenti (30 milioni) non è mai chiamato utile.
+Il pareggio dell'azienda conta tutti i costi fermi, anche ammortamenti e interessi: (90 + 6 + 4) ÷ 40% = 250 milioni. Senza gli interessi è il pareggio operativo: 240."""
 S('Az1-2-1',t="Dove finiscono 100 € di vendite",ft="Da 100 € di vendite ai 5 € dei soci",
  p=[("Ogni euro entra da un cliente","Un cliente compra una bici e paga. Quei soldi si chiamano **ricavi**: le vendite di un anno, prima di togliere i costi. Per capire dove vanno, seguiamo 100 € soltanto.",None,1),
     ("60 € pagano i pezzi","Telaio, motore, batteria, montaggio. Se vendi una bici in meno, questi pezzi non li compri. Si chiamano **costi variabili**, perché salgono e scendono con le vendite.\n#restano|100 − 60|40 €",None,2),
@@ -127,7 +128,7 @@ S('Az1-2-4',t="Perché −10% di vendite diventa −40%",ft="Dove finiscono le v
     ("Quei 18 milioni non sono l'utile","Mancano tre righe. Gli **ammortamenti** sono il pezzo di quest'anno delle macchine. Gli **interessi** vanno alla banca. Le imposte allo Stato: mettiamo il 25%.\n#tolte macchine e banca|18 − 6 − 4|8 milioni\n#le imposte|8 × 25%|2 milioni\n#l'utile|8 − 2|6 milioni",None,2),
     ("L'utile cala ancora di più: −60%","Prima del calo l'utile era 15 milioni. Neanche macchine e interessi scendono con le vendite: sono altri costi fermi.\n#prima|(30 − 6 − 4) × (1 − 25%)|15 milioni\n#il calo|(15 − 6) ÷ 15|60%",None,None),
     ("Funziona anche in salita","Se le vendite salgono del 10%, la fabbrica costa sempre 90 milioni.\n#le vendite|300 × (1 + 10%)|330\n#restano|330 × 40% − 90|42 milioni\n#in più|(42 − 30) ÷ 30|40%",None,3),
-    ("A 225 milioni non resta niente","Di ogni euro, tolti i pezzi, restano 40 centesimi. Dividi per sapere quante vendite pagano i 90 milioni fissi.\n#il pareggio dell'azienda|90 ÷ 40%|225 milioni\nSotto perde. Mettiamo che venda per 210 milioni.\n#resta|210 × 40% − 90|−6 milioni",None,4),
+    ("Per non perdere servono 250 milioni","Di ogni euro, tolti i pezzi, restano 40 centesimi. Dividi, per sapere quante vendite pagano tutti i costi fermi.\n#fabbrica e persone, macchine, banca|90 + 6 + 4|100 milioni\n#il pareggio dell'azienda|100 ÷ 40%|250 milioni\nLì ne restano 10, che pagano macchine e banca. L'utile è zero.\n#tolti pezzi, fabbrica e persone|250 × 40% − 90|10 milioni",None,4),
     ("Come lo riconosci in un'azienda vera","Costi fissi e variabili spesso non sono scritti. Allora guarda due anni di seguito. Se il risultato si muove molto più delle vendite, la leva è lunga.",None,None),
     ("Vendite −10%, quello che resta −40%","Hai perso 30 milioni di vendite, e hai risparmiato solo i pezzi.\n#vendite in meno|300 − 270|30 milioni\n#pezzi risparmiati|30 × 60%|18 milioni\n#in meno per l'azienda|30 − 18|12 milioni\n#il calo|12 ÷ 30|40%",None,[1,2])],
  q="Più costi restano fermi, più il risultato si muove rispetto alle vendite. In su e in giù.",
@@ -136,7 +137,7 @@ S('Az1-2-4',t="Perché −10% di vendite diventa −40%",ft="Dove finiscono le v
  e="Un maestro di sci affitta una pista per 200 € al giorno, comunque vada. Ogni allievo gli lascia 25 €. Di solito ne ha 10.\n#guadagna|10 × 25 − 200|50 €\n#con 9 allievi|9 × 25 − 200|25 €\nUn allievo in meno su dieci, e il guadagno è la metà.",
  fatto="Basta perdere uno spettatore su sei, e al cinema non resta niente.",
  fp=[("Quanto lascia ogni biglietto","Dal prezzo togli quello che va a chi ha fatto il film.\n#ogni biglietto|10 − 2|8 €"),
-     ("All'inizio restano 8.000 €","Gli spettatori sono 6.000.\n#dai biglietti|6.000 × 8|48.000 €\n#tolti affitto e stipendi|48.000 − 40.000|8.000 €"),
+     ("All'inizio restano 8.000 €","Gli spettatori sono 6.000.\n#dai biglietti|6.000 × 8|48.000 €\n#tolti i costi fissi|48.000 − 40.000|8.000 €"),
      ("Quanti ne servono per non perdere","Dividi i costi fissi per quello che lascia un biglietto.\n#spettatori|40.000 ÷ 8|5.000\n#in meno|6.000 − 5.000|1.000\n#il calo|1.000 ÷ 6.000|16,7%")],
  ok="Ogni bici lascia 1.600 €. Con 3.000 bici fanno 4,8 milioni, e il reparto ne costa 8.",
  dp=[("Quanto lascia ogni bici","Togli i pezzi dal prezzo.\n#una bici|4.000 − 2.400|1.600 €"),
@@ -144,17 +145,17 @@ S('Az1-2-4',t="Perché −10% di vendite diventa −40%",ft="Dove finiscono le v
      ("Quante ne servivano","Dividi il costo del reparto per quello che lascia una bici.\n#bici|8.000.000 ÷ 1.600|5.000\n#ne mancano|5.000 − 3.000|2.000")],
  no={"Guadagna 4 milioni":"Hai tolto il reparto, ma non i pezzi.\n#le vendite|3.000 × 4.000|12.000.000 €\n#il tuo conto, in milioni|12 − 8|4\n#i pezzi, dimenticati|3.000 × 2.400|7.200.000 €","Guadagna 4,8":"Hai tolto i pezzi, ma non il reparto. Costa 8 milioni anche se le bici vendute sono poche.\n#il tuo conto|3.000 × 1.600|4.800.000 €"},
  ind="Quanto lascia una bici, tolti i pezzi? E quanto fanno in tutto?",
- tok="Lo sconto è di 10 €, ed esce tutto dai 40 € che lasciava ogni borsa. Per pagare l'affitto ne servono un terzo in più.",
+ tok="Lo sconto è di 10 €, ed esce tutto dai 40 € che lasciava ogni borsa. Per pagare gli stessi costi ne servono un terzo in più.",
  tp=[("Quanto lascia una borsa, adesso","Il prezzo scende, il cuoio no.\n#il prezzo|100 × (1 − 10%)|90 €\n#lascia|90 − 60|30 €"),
-     ("Quante ne servono","Dividi affitto e stipendi per quello che lascia una borsa.\n#prima|20.000 ÷ 40|500\n#adesso|20.000 ÷ 30|666,7\nMezza borsa non si vende: ne servono 667."),
+     ("Quante ne servono","Dividi i costi fissi per quello che lascia una borsa.\n#prima|20.000 ÷ 40|500\n#adesso|20.000 ÷ 30|666,7\nMezza borsa non si vende: ne servono 667."),
      ("Quante in più","Rispetto alle 500 di prima.\n#in più|667 − 500|167\n#in percentuale|167 ÷ 500|33,4%")],
- tno={"550":"Hai aggiunto il 10%, come lo sconto. Ma lo sconto esce tutto da quello che lascia la borsa.\n#lasciava|100 − 60|40 €\n#lascia|90 − 60|30 €","Sempre 500":"Con 500 borse, adesso, l'affitto non lo paghi tutto.\n#lasciano|500 × 30|15.000 €\n#mancano|20.000 − 15.000|5.000 €"},
+ tno={"550":"Hai aggiunto il 10%, come lo sconto. Ma lo sconto esce tutto da quello che lascia la borsa.\n#lasciava|100 − 60|40 €\n#lascia|90 − 60|30 €","Sempre 500":"Con 500 borse, adesso, i costi fissi non li paghi tutti.\n#lasciano|500 × 30|15.000 €\n#mancano|20.000 − 15.000|5.000 €"},
  tind="Dopo lo sconto, quanti euro lascia ogni borsa?",
  pind="Quanto lascia un panino, tolti gli ingredienti?",
  pok="Ogni panino lascia 3 €. Ne servono mille per arrivare a 3.000 €.",
  pp=[("Quanto lascia un panino","Dal prezzo togli gli ingredienti.\n#un panino|5 − 2|3 €"),("Quanti ne servono","Dividi, perché vuoi sapere quante volte 3 € stanno in 3.000.\n#panini|3.000 ÷ 3|1.000")],
- pno={"600":"Hai diviso per il prezzo intero. Ma 2 € di ogni panino vanno negli ingredienti.\n#il tuo conto|3.000 ÷ 5|600","1.500":"Hai diviso per il costo degli ingredienti.\n#il tuo conto|3.000 ÷ 2|1.500\nL'affitto si paga con quello che resta: 3 €."},
- nome="La **leva operativa** dice quante volte il risultato si muove più delle vendite, perché i costi fissi restano fermi. Il **pareggio dell'azienda** sono le vendite che bastano a coprire tutti i costi.")
+ pno={"600":"Hai diviso per il prezzo intero. Ma 2 € di ogni panino vanno negli ingredienti.\n#il tuo conto|3.000 ÷ 5|600","1.500":"Hai diviso per il costo degli ingredienti.\n#il tuo conto|3.000 ÷ 2|1.500\nI costi fissi si pagano con quello che resta: 3 €."},
+ nome="La **leva operativa** dice quante volte il risultato si muove più delle vendite, perché i costi fissi restano fermi. Il **pareggio dell'azienda** sono le vendite che bastano a coprire tutti i costi, interessi compresi.")
 
 S('Az1-2-5',t="Perché 75 volte su 100 resti sotto la media",ft="Cento anni possibili per l'utile di Velonda",
  p=[("Chi compra un'azione compra gli anni che verranno","L'**utile** è quello che resta delle vendite dopo tutti i costi, gli interessi e le tasse. Quello di quest'anno è 15 milioni. Quello dell'anno prossimo non lo sa nessuno.",None,None),

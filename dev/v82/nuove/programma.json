@@ -1429,18 +1429,18 @@
     "q": "Come la compro?",
     "storia": "Hai deciso: vuoi 250 azioni di Velonda, l’azienda di bici di questo corso. Apri l’app della banca e il dito è già sul tasto «Compra». Tra quel tasto e le azioni tue c’è una sala intera di gente che chiede, offre e aspetta.",
     "sai": [
-     "Leggi i due prezzi di un’azione e sai quale ti tocca",
-     "Scegli l’ordine giusto, e sai che cosa non ti promette",
-     "Riconosci una notizia che non puoi usare"
+     "leggere i due prezzi di un’azione, e dire quale ti tocca",
+     "scegliere l’ordine giusto, e dire che cosa non ti promette",
+     "riconoscere una notizia che non puoi usare"
     ]
    },
    "7": {
     "q": "Cosa mi spetta da socio?",
     "storia": "Nora ha 250 azioni di Velonda, l’azienda di bici inventata per questo corso. Le ha pagate 12 € l’una. Una mattina trova 83,25 € sul conto, e il prezzo dell’azione è sceso. Poi cominciano ad arrivare le lettere: ognuna chiede una scelta.",
     "sai": [
-     "Leggi un dividendo e sai che cosa ti resta in tasca",
-     "Davanti a una lettera ai soci calcoli ogni strada, anche quella di non fare niente",
-     "Sai quando il tuo voto pesa, e quando un’offerta ti può portare via le azioni"
+     "leggere un dividendo, e dire che cosa ti resta in tasca",
+     "fare il conto di ogni strada davanti a una lettera ai soci, anche quella di non fare niente",
+     "dire quando il tuo voto pesa, e quando un’offerta ti può portare via le azioni"
     ]
    },
    "8": {
@@ -2504,7 +2504,7 @@
      "Le impronte nei residui",
      "Le due colonne gemelle"
     ],
-    "m": 6
+    "m": 7
    },
    {
     "id": "pratica-ventaglio",
@@ -2517,7 +2517,7 @@
      "Le previsioni a ventaglio",
      "Errori che si ripetono nel tempo"
     ],
-    "m": 6
+    "m": 7
    },
    {
     "id": "studio27-II-002.2",
@@ -2529,7 +2529,7 @@
     "da": [
      "Due coefficienti alla prova insieme"
     ],
-    "m": 6
+    "m": 7
    },
    {
     "id": "studio-Nu2-3",
@@ -2776,9 +2776,9 @@
     "q": "Quanto vale una cosa che paga per sempre?",
     "storia": "Qui non ci sono prodotti né fabbriche: solo una fila di pagamenti che non finisce. Rally ti chiede quanto la pagheresti. Per rispondere bene serve una dimostrazione, e qualche compito da fare a mano.",
     "sai": [
-     "Dimostri la formula di Gordon e dici quando non vale",
-     "Risolvi un compito d’esame con dividendi, crescita e rendimento richiesto",
-     "Ricavi dal prezzo di mercato quale crescita si aspetta chi compra"
+     "dimostrare la formula di Gordon e dire quando non vale",
+     "risolvere un compito d’esame con dividendi, crescita e rendimento richiesto",
+     "ricavare dal prezzo di mercato la crescita che si aspetta chi compra"
     ],
     "uni": [
      "Az1",

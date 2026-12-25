@@ -2,10 +2,14 @@
 Le lettere sono sempre le stesse: D il dividendo per azione (tra un anno, oppure appena pagato: lo dice il testo), r quello che chiedono i soci, g la crescita, d = r − g,
 u l'utile per azione dell'anno prossimo, k la parte di utile che va ai soci, R il ROE. Le percentuali sono già in punti: 9 vuol dire 9%.
 vero: lo stesso risultato senza nessun arrotondamento in mezzo. Si tengono solo i numeri per cui le due strade danno la stessa cifra scritta.
-altra: la risposta rifatta sommando i dividendi uno per uno. Bastano 1.200 anni: con r − g di almeno 2,5 punti quello che resta fuori non arriva a un miliardesimo."""
+altra: la risposta rifatta sommando i dividendi uno per uno, con fila(). Mai la formula della soluzione."""
 from stampi import *
 from ateneo import tocca,parte,chiede
 SOTTO=("quello che chiedono, meno la crescita",r"@r|p@-@g|p@=@d|p@")
+# che cosa vuol dire ogni lettera: le stesse parole in tutti gli esercizi. Dove cambia, la coppia si scrive per intero
+# l'ordine conta: la prima lettera della legenda è azzurra come \A nella formula, poi \B gialla, \C viola, \D verde, \E pesca
+LETTERE={"P_0":"il prezzo di oggi","D_0":"il dividendo appena pagato","D_1":"il dividendo tra un anno","u_1":"l'utile per azione dell'anno prossimo","r":"quello che chiedono i soci","g":"di quanto cresce il dividendo ogni anno","b":"la parte di utile che resta in azienda","ROE":"quanto rende in un anno il patrimonio","PVGO":"gli euro di prezzo che dipendono dalla crescita","n":"quanti anni passano"}
+def lettere(*chi): return [(a,LETTERE[a]) if isinstance(a,str) else a for a in chi]
 
 # ------------------------------------------------------------------ facili: tre risposte, le sbagliate sono errori veri
 stampo('un-anno',1,"Compri oggi, rivendi tra un anno",1,"modello dei dividendi su un solo periodo, single-period dividend discount model",[
@@ -21,7 +25,7 @@ stampo('un-anno',1,"Compri oggi, rivendi tra un anno",1,"modello dei dividendi s
   ("arr(s*(1-r/100),2)","Hai tolto {r|il} dalla cifra di domani. Ma quel guadagno si conta su quello che paghi oggi: per tornare indietro si divide."),
   ("s","Hai fatto la somma e ti sei fermato. Quei soldi arrivano tra un anno, e oggi valgono meno."),
   ("arr(s*q,2)","Hai moltiplicato. Così porti i soldi avanti di un anno, non indietro.")],
- forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_1}+\B{P_1}}{1+\C{r}}")],legenda=[("P_0","il prezzo di oggi"),("D_1","il dividendo tra un anno"),("P_1","il prezzo tra un anno, dopo il dividendo"),("r","quello che chiedono i soci")],
+ forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_1}+\D{P_1}}{1+\C{r}}")],legenda=lettere("P_0","D_1","r",("P_1","il prezzo tra un anno, dopo il dividendo")),
  prova=("Paghi {ris|e2} e aspetti un anno. Con {r|il} in più devi ritrovare dividendo e prezzo insieme.",[("dopo un anno",r"@ris|n2@\times@q|x@=@s|n2@","€")]),trucco="Stesso giorno, una somma. Un anno di attesa, una divisione.",
  altra="lineare(lambda x:x*(1+r/100)-D-P)")
 
@@ -38,28 +42,28 @@ stampo('gordon',1,"Un dividendo che cresce per sempre",2,"modello di Gordon, con
   ("arr(ris/(1+r/100),2)","Hai riportato il risultato indietro di un altro anno. Ma la divisione dà già il valore di oggi."),
   ("arr(ris+D,2)","Hai aggiunto un dividendo incassato subito. Il primo arriva tra un anno, e la divisione lo conta già."),
   ("arr(D/((r+g)/100),2)","Hai sommato la crescita. Va tolta: un dividendo che cresce vale di più di uno fermo, non di meno.")],
- forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_1}}{\C{r}-\D{g}}")],legenda=[("P_0","il prezzo di oggi"),("D_1","il dividendo tra un anno"),("r","quello che chiedono i soci"),("g","di quanto cresce il dividendo ogni anno")],
+ forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_1}}{\C{r}-\D{g}}")],legenda=lettere("P_0","D_1","r","g"),
  prova=("Quanto rende un'azione pagata {ris|e2}? Una parte è il dividendo, l'altra è la crescita. Insieme devono fare {r|il}.",[("il dividendo, diviso il prezzo",r"@D|n2@\div@ris|n2@=@d|p2@",""),("con la crescita",r"@d|p@+@g|p@=@r|p@","")]),trucco="Sopra il dividendo di domani. Sotto quello che chiedono, meno quello che cresce.",
- altra="fila(D,r,g,1200)")
+ altra="fila(D,r,g)")
 
 stampo('appena-pagato',1,"Il dividendo già pagato",3,"modello di Gordon con il dividendo corrente (trailing dividend)",[
   veste("Vetrosera fa bottiglie. Ieri ha pagato {D|e2} di dividendo per azione. Il dividendo cresce {g|del} l'anno, per sempre. I soci chiedono {r|il} l'anno.","Quanto vale oggi un'azione?"),
   veste("Una catena di librerie ha appena distribuito {D|e2} per azione. Il dividendo si paga una volta l'anno, e ogni volta sale {g|del}, senza fine. Chi compra chiede {r|il} l'anno.","Quanto vale oggi un'azione?"),
   veste("Una società scava pozzi. Sul suo sito trovi l'ultimo dividendo: {D|e2} per azione, pagato la settimana scorsa. Cresce {g|del} l'anno, per sempre. I soci chiedono {r|il} l'anno.","Quanto vale oggi un'azione?")],
- num=dict(D=(.5,4,.1),g=(1,5,.5),r=(7,12,.5)),primo=dict(D=3,g=5,r=12),se=["r-g>=2.5","arr(((F+E)/ris-1)*100,1)==r"],
+ num=dict(D=(.5,4,.1),g=(1,5,.5),r=(7,12,.5)),primo=dict(D=3,g=5,r=12),se=["r-g>=2.5","arr(E,2)==E","arr(((F+E)/ris-1)*100,1)==r"],
  calc=dict(d="r-g",E="arr(D*(1+g/100),6)",ris="arr(E/(d/100),2)",F="arr(ris*(1+g/100),2)"),
- passi=[("Il dividendo che arriva tra un anno","Il dividendo da {D|e2} è già uscito: chi compra oggi non lo riceve. Il prossimo è più alto {g|del}.",r"@D|n2@\times@1+g/100|x@=@E|x@","€"),
+ passi=[("Il dividendo che arriva tra un anno","Il dividendo da {D|e2} è già uscito: chi compra oggi non lo riceve. Il prossimo è più alto {g|del}.",r"@D|n2@\times@1+g/100|x@=@E|n2@","€"),
   ("Quello che chiedono, meno la crescita","È la parte di guadagno che deve arrivare dal dividendo.",r"@r|p@-@g|p@=@d|p@",""),
-  ("Dividi il prossimo dividendo","Adesso sopra c'è quello giusto: arriva tra un anno.",r"@E|x@\div@d|p@=@ris|n2@","€")],
+  ("Dividi il prossimo dividendo","Adesso sopra c'è quello giusto: arriva tra un anno.",r"@E|n2@\div@d|p@=@ris|n2@","€")],
  errori=[("arr(D/(d/100),2)","Hai messo sopra il dividendo già pagato. Chi compra oggi non lo prende: il primo che riceve è quello dell'anno prossimo, già cresciuto."),
   ("arr(ris+D,2)","Hai aggiunto il dividendo appena pagato. Quei soldi sono già andati a chi aveva l'azione prima."),
   ("arr(E*(1+g/100)/(d/100),2)","Hai fatto crescere il dividendo due volte. Da quello già pagato al prossimo passa un anno solo."),
   ("arr(E/(r/100),2)","Hai diviso per {r|il} intero. Così il dividendo sale una volta sola e poi resta fermo."),
   ("arr(ris/(1+r/100),2)","Hai riportato il risultato indietro di un altro anno. Ma la divisione dà già il valore di oggi.")],
- forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_0}\,(1+\D{g})}{\C{r}-\D{g}}")],legenda=[("P_0","il prezzo di oggi"),("D_0","il dividendo appena pagato"),("r","quello che chiedono i soci"),("g","di quanto cresce il dividendo ogni anno")],
- prova=("Tieni l'azione un anno. Il prezzo sale come il dividendo, {g|del}, e in più incassi il dividendo. Devi aver guadagnato {r|il}.",[("il prezzo tra un anno",r"@ris|n2@\times@1+g/100|x@=@F|n2@","€"),("con il dividendo",r"@F|n2@+@E|x@=@F+E|x@","€"),("il guadagno, su quanto hai pagato",r"@F+E|x@\div@ris|n2@-1=@r|p1@","")]),
+ forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_0}\,(1+\D{g})}{\C{r}-\D{g}}")],legenda=lettere("P_0","D_0","r","g"),
+ prova=("Tieni l'azione un anno. Il prezzo sale come il dividendo, {g|del}, e in più incassi il dividendo. Devi aver guadagnato {r|il}.",[("il prezzo tra un anno",r"@ris|n2@\times@1+g/100|x@=@F|n2@","€"),("con il dividendo",r"@F|n2@+@E|n2@=@F+E|n2@","€"),("il guadagno, su quanto hai pagato",r"@F+E|n2@\div@ris|n2@-1=@r|p1@","")]),
  trucco="Davanti a un dividendo chiediti: chi compra oggi lo riceve? Se no, fallo crescere di un anno.",
- altra="fila(D*(1+g/100),r,g,1200)")
+ altra="fila(D*(1+g/100),r,g)")
 
 stampo('crescita-roe',1,"Da dove viene la crescita",4,"tasso di crescita sostenibile, sustainable growth rate",[
   veste("Una società fa sciroppi per la tosse. Il patrimonio, cioè i soldi dei soci, rende {R|il} l'anno: è il suo ROE. Ai soci va {k|il} dell'utile, il resto rimane in azienda e rende allo stesso modo. Chi compra le azioni chiede {r|il} l'anno.","Di quanto cresce l'utile, ogni anno?"),
@@ -73,8 +77,8 @@ stampo('crescita-roe',1,"Da dove viene la crescita",4,"tasso di crescita sosteni
   ("arr(r*b/100,2)","Hai usato {r|il}, cioè quello che chiedono i soci. La crescita viene da quello che il patrimonio rende davvero: {R|il}."),
   ("R","Questo è il ROE intero. Crescerebbe così solo un'azienda che tiene tutto l'utile. Questa ne dà una parte ai soci."),
   ("b","Questa è la parte di utile che resta in azienda. Manca quanto rende, una volta reinvestita.")],
- forma=[("con le lettere",r"\D{g}=\B{ROE}\cdot\C{b}")],legenda=[("g","di quanto cresce l'utile ogni anno"),("ROE","quanto rende in un anno il patrimonio"),("b","la parte di utile che resta in azienda")],
- prova=("Parti da 100 € di patrimonio e vivi due anni.",[("l'utile del primo anno",r"100\times@R|p@=@R|n2@","€"),("la parte che resta dentro",r"@R|n2@\times@b|p@=@ris|n2@","€"),("il patrimonio, l'anno dopo",r"100+@ris|n2@=@100+ris|n2@","€"),("l'utile del secondo anno",r"@100+ris|n2@\times@R|p@=@arr((100+ris)*R/100,4)|x@","€"),("quanto è cresciuto",r"@arr((100+ris)*R/100,4)|x@\div@R|n2@-1=@ris|p2@","")]),
+ forma=[("con le lettere",r"\A{g}=\B{ROE}\cdot\C{b}")],legenda=lettere(("g","di quanto cresce l'utile ogni anno"),"ROE","b"),
+ prova=("Parti da 100 € di patrimonio e vivi due anni.",[("l'utile del primo anno",r"100\times@R|p@=@R|n2@","€"),("la parte che resta dentro",r"@R|n2@\times@b|p@=@ris|n2@","€"),("il patrimonio, l'anno dopo",r"100+@ris|n2@=@100+ris|n2@","€"),("l'utile del secondo anno",r"@100+ris|n2@\times@R|p@=@arr((100+ris)*R/100,4)|n4@","€"),("quanto è cresciuto",r"@arr((100+ris)*R/100,4)|n4@\div@R|n2@-1=@ris|p2@","")]),
  trucco="Quanto rende, per quanto resta. Se l'utile esce tutto, la crescita è zero.",
  altra="(lambda p:100*((p+p*R/100*(100-k)/100)*R/100-p*R/100)/(p*R/100))(250.0)")
 
@@ -93,9 +97,9 @@ stampo('tra-anni',2,"Il prezzo tra qualche anno",3,"prezzo atteso all'anno n, te
   ("Z","Questo è il prezzo di oggi. Tra {n} anni il dividendo è più alto, e il prezzo sale con lui."),
   ("arr(ris/(1+r/100)^n,2)","Hai riportato il prezzo a oggi. La domanda chiede quanto varrà tra {n} anni, non quanto vale adesso."),
   ("arr(D*(1+n*g/100)/(d/100),2)","Hai sommato {n} volte {g|il}. Ma ogni aumento si calcola sul dividendo dell'anno prima: si moltiplica, non si somma.")],
- forma=[("con le lettere",r"\A{P_n}=\dfrac{\B{D_1}\,(1+\D{g})^{n}}{\C{r}-\D{g}}")],legenda=[("P_n","il prezzo tra n anni, dopo il dividendo"),("D_1","il dividendo tra un anno"),("r","quello che chiedono i soci"),("g","di quanto cresce il dividendo ogni anno"),("n","quanti anni passano")],
+ forma=[("con le lettere",r"\A{P_n}=\dfrac{\B{D_1}\,(1+\D{g})^{\E{n}}}{\C{r}-\D{g}}")],legenda=lettere(("P_n","il prezzo tra n anni, dopo il dividendo"),"D_1","r","g","n"),
  prova=("C'è anche la strada corta: il prezzo cresce come il dividendo. Parti da quello di oggi.",[("il prezzo di oggi",r"@D|n2@\div@d|p@=@Z|n2@","€"),("dopo {n} anni",r"@Z|n2@\times@k|n6@=@ris|n2@","€")]),trucco="Il prezzo dell'anno {n} guarda avanti: sopra va il dividendo dell'anno {n+1}.",
- ind="Chi compra tra {n} anni, quale dividendo riceve per primo?",altra="(fila(D,r,g,1200)-fila(D,r,g,n))*(1+r/100)**n")
+ ind="Chi compra tra {n} anni, quale dividendo riceve per primo?",altra="(fila(D,r,g)-fila(D,r,g,n))*(1+r/100)**n")
 
 stampo('anni-senza',2,"I primi anni senza dividendi",3,"dividendi differiti, deferred growing perpetuity",[
   veste("Una società fa robot per i magazzini. Per ora investe tutto e non paga niente. Il primo dividendo arriva tra {k} anni: {D|e2} per azione. Poi cresce {g|del} l'anno, per sempre. I soci chiedono {r|il} l'anno.","Quanto vale oggi un'azione?"),
@@ -111,14 +115,14 @@ stampo('anni-senza',2,"I primi anni senza dividendi",3,"dividendi differiti, def
   ("arr(D/(r/100)/(1+r/100)^(k-1),2)","Hai diviso per {r|il} intero, senza togliere la crescita. Così il dividendo resta fermo per sempre."),
   ("arr(V*(1-(k-1)*r/100),2)","Hai tolto {r|il} per ogni anno di attesa. Per tornare indietro nel tempo si divide, non si toglie."),
   ("arr(V/(1+g/100)^(k-1),2)","Hai riportato il valore a oggi con {g|il}, la crescita. Per tornare indietro si usa quello che chiedono i soci: {r|il}.")],
- forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_k}}{\C{r}-\D{g}}\cdot\dfrac{1}{(1+\C{r})^{k-1}}")],legenda=[("P_0","il prezzo di oggi"),("D_k","il primo dividendo, tra k anni"),("r","quello che chiedono i soci"),("g","di quanto cresce il dividendo ogni anno"),("k","tra quanti anni arriva il primo")],
+ forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_k}}{\C{r}-\D{g}}\cdot\dfrac{1}{(1+\C{r})^{\E{k}-1}}")],legenda=lettere("P_0",("D_k","il primo dividendo, tra k anni"),"r","g",("k","tra quanti anni arriva il primo")),
  prova=("Al contrario: metti via {ris|e2} e falli rendere {r|il} l'anno. Dopo {k-1} anni devi ritrovare il valore di allora.",[("dopo {k-1} anni",r"@ris|n2@\times@h|n6@=@V|n2@","€")]),trucco="Primo dividendo tra {k} anni, {k-1} divisioni: sempre una in meno.",
- ind="La formula dà il valore un anno prima del primo dividendo. Che anno è?",altra="fila(D,r,g,1200,k)")
+ ind="La formula dà il valore un anno prima del primo dividendo. Che anno è?",altra="fila(D,r,g,da=k)")
 
 stampo('promessa',2,"Quanto del prezzo è una promessa",5,"valore attuale delle opportunità di crescita, PVGO (present value of growth opportunities)",[
-  veste("Nidolce fa culle. Ha {N} milioni di azioni, e in Borsa ognuna costa {P|e0}. L'anno prossimo farà {U|n} milioni di euro di utile, e ne darà ai soci {k|il}. I soci chiedono {r|il} l'anno.","Quale parte del prezzo dipende dalla crescita?"),
-  veste("Una società di strumenti per barche ha {N} milioni di azioni. Ognuna si compra a {P|e0}. L'utile atteso per l'anno prossimo è di {U|n} milioni di euro: ai soci ne andrà {k|il}. Chi compra chiede {r|il} l'anno.","Quale parte del prezzo è crescita che deve ancora arrivare?"),
-  veste("Una società di videochiamate dà ai soci {k|il} dell'utile, e usa il resto per crescere. L'anno prossimo farà {U|n} milioni di euro di utile. Le azioni sono {N} milioni, e in Borsa costano {P|e0} l'una. I soci chiedono {r|il} l'anno.","Quale parte del prezzo sparirebbe, se la società non crescesse più?")],
+  veste("Nidolce fa culle. Ha {N} milioni di azioni, e in Borsa ognuna costa {P|e0}. L'anno prossimo farà {U|n} milioni di euro di utile, e ne darà ai soci {k|il}. I soci chiedono {r|il} l'anno.","Quale parte del prezzo dipende dalla crescita, in percentuale?"),
+  veste("Una società di strumenti per barche ha {N} milioni di azioni. Ognuna si compra a {P|e0}. L'utile atteso per l'anno prossimo è di {U|n} milioni di euro: ai soci ne andrà {k|il}. Chi compra chiede {r|il} l'anno.","Quale parte del prezzo è crescita che deve ancora arrivare, in percentuale?"),
+  veste("Una società di videochiamate dà ai soci {k|il} dell'utile, e usa il resto per crescere. L'anno prossimo farà {U|n} milioni di euro di utile. Le azioni sono {N} milioni, e in Borsa costano {P|e0} l'una. I soci chiedono {r|il} l'anno.","Se la società non crescesse più, quale parte del prezzo sparirebbe, in percentuale?")],
  num=dict(P=(15,120,1),N=[10,20,25,40,50],u=(1,6,.1),k=[40,50,60,70,80],r=(7,12,.5)),primo=dict(P=80,N=20,u=4.2,k=50,r=7),se=["abs(P-100)>=1","abs(ris-50)>=1","ris>=10","ris<=70","100*D/P>=2.5","gm>=1","100*gm/(100-k)<=30","ris==arr(vero,2)","arr(P*ris/100,2)==w"],
  calc=dict(U="arr(N*u,2)",D="arr(u*k/100,2)",v="arr(u/(r/100),2)",w="arr(P-v,2)",gm="r-100*D/P",vero="100*(1-u/(r/100)/P)",ris="arr(w/P*100,2)"),u='%',fm='p2',tol="0.1",
  passi=[("L'utile di ogni azione","L'utile del testo è di tutta la società. Si divide per il numero di azioni.",r"@U|n@\div@N|n0@=@u|n2@","€"),
@@ -130,9 +134,9 @@ stampo('promessa',2,"Quanto del prezzo è una promessa",5,"valore attuale delle 
   ("arr(100*w/v,2)","Hai diviso per il valore senza crescita. La domanda chiede una parte del prezzo: si divide per {P|e0}."),
   ("w","Questi sono gli euro che dipendono dalla crescita. Manca l'ultimo passo: dividerli per il prezzo."),
   ("arr(gm,2)","Questa è la crescita di ogni anno che il prezzo dà per vera. Qui si chiede quanta parte del prezzo dipende da lei.")],
- forma=[("gli euro di crescita",r"\D{PVGO}=\A{P_0}-\dfrac{\B{u_1}}{\C{r}}"),("la parte sul prezzo",r"\dfrac{\D{PVGO}}{\A{P_0}}")],legenda=[("PVGO","gli euro di prezzo che dipendono dalla crescita"),("P_0","il prezzo di oggi"),("u_1","l'utile per azione dell'anno prossimo"),("r","quello che chiedono i soci")],
+ forma=[("gli euro di crescita",r"\D{PVGO}=\A{P_0}-\dfrac{\B{u_1}}{\C{r}}"),("la parte sul prezzo",r"\dfrac{\D{PVGO}}{\A{P_0}}")],legenda=lettere("P_0","u_1","r","PVGO"),
  prova=("Le due parti insieme devono rifare il prezzo.",[("la parte che dipende dalla crescita",r"@P|n0@\times@ris|p2@=@w|n2@","€"),("con il valore senza crescita",r"@w|n2@+@v|n2@=@P|n0@","€")]),trucco="Utile diviso quello che chiedono i soci: è il prezzo di chi sta fermo. Tutto il resto è una promessa.",
- ind="Quanto varrebbe l'azione, se l'utile restasse uguale per sempre?",altra="100*(1-fila(U/N,r,0,1200)/P)")
+ ind="Quanto varrebbe l'azione, se l'utile restasse uguale per sempre?",altra="100*(1-fila(U/N,r,0)/P)")
 
 stampo('multiplo',2,"Quanto pagare un euro di utile",5,"P/E giustificato dai fondamentali, justified forward P/E",[
   veste("Una società gestisce autostrade. Il patrimonio, cioè i soldi dei soci, rende {R|il} l'anno, anche quello nuovo. Ai soci va {k|il} dell'utile, il resto si reinveste. I soci chiedono {r|il} l'anno.","Quanto è giusto pagare per ogni euro di utile dell'anno prossimo? È il P/E."),
@@ -149,20 +153,20 @@ stampo('multiplo',2,"Quanto pagare un euro di utile",5,"P/E giustificato dai fon
   ("arr(100/r,2)","Questo è il P/E di chi dà via tutto l'utile e non cresce mai. Qui {b|il} dell'utile resta dentro."),
   ("arr(k*(1+g/100)/d,2)","Questo è il P/E sull'ultimo utile, quello già fatto. Qui si divide per l'utile dell'anno prossimo."),
   ("arr(k/(r-R*k/100),2)","Hai trovato la crescita con la parte che va ai soci. A far crescere l'utile è la parte che resta: {b|il}.")],
- forma=[("con le lettere",r"\A{\dfrac{P_0}{u_1}}=\dfrac{\B{1-b}}{\C{r}-\D{ROE\cdot b}}")],legenda=[("P_0","il prezzo di oggi"),("u_1","l'utile per azione dell'anno prossimo"),("b","la parte di utile che resta in azienda"),("ROE","quanto rende in un anno il patrimonio"),("r","quello che chiedono i soci")],
+ forma=[("con le lettere",r"\dfrac{\A{P_0}}{\E{u_1}}=\dfrac{1-\B{b}}{\C{r}-\D{ROE}\cdot\B{b}}")],legenda=lettere("P_0","b","r","ROE","u_1"),
  prova=("Prova con un'azione che farà 10 € di utile. Il suo prezzo deve essere dieci volte tanto.",[("il dividendo",r"10\times@k|p@=@k/10|n2@","€"),("il prezzo",r"@k/10|n2@\div@d|p2@=@X|n2@","€"),("ogni euro di utile",r"@X|n2@\div10=@ris|n2@","€")]),trucco="Il P/E giusto è un prezzo come gli altri: quello di un'azione che fa 1 € di utile.",
- ind="Di 1 € di utile, quanto arriva ai soci? E di quanto cresce ogni anno?",altra="fila(k/100,r,((100/R+1-k/100)/(100/R)-1)*100,1200)")
+ ind="Di 1 € di utile, quanto arriva ai soci? E di quanto cresce ogni anno?",altra="fila(k/100,r,((100/R+1-k/100)/(100/R)-1)*100)")
 
 # ------------------------------------------------------------------ da esame: più conti in fila, e il numero lo scrivi tu
 stampo('due-velocita',3,"Tre anni di corsa, poi piano",3,"modello a due stadi, two-stage dividend discount model",[
   veste("Una società installa colonnine per auto elettriche. Ha appena pagato {D|e2} di dividendo per azione. Per i prossimi tre anni il dividendo cresce {G|del} l'anno. Dal quarto anno in poi cresce {g|del}, per sempre. I soci chiedono {r|il} l'anno.","Quanto vale oggi un'azione?"),
-  veste("Parlamondo è un'app per imparare le lingue. L'ultimo dividendo, pagato ieri, è di {D|e2} per azione. I prossimi tre saranno ogni volta più alti {G|del}. Dal quarto in poi la crescita scende {g|al} l'anno, e resta quella. Chi compra chiede {r|il} l'anno.","Quanto vale oggi un'azione?")],
+  veste("Una società ha un'app per imparare le lingue. L'ultimo dividendo, pagato ieri, è di {D|e2} per azione. I prossimi tre saranno ogni volta più alti {G|del}. Dal quarto in poi la crescita scende {g|al} l'anno, e resta quella. Chi compra chiede {r|il} l'anno.","Quanto vale oggi un'azione?")],
  num=dict(D=(.5,3,.1),G=[6,8,10,12,15,20],g=(2,4,.5),r=(8,12,.5)),primo=dict(D=1,G=10,g=3,r=9,_v=0),se=["r-g>=2.5","G-g>=3","ris>=8","ris<=150","ris==arr(vero,2)","arr(Y3,2)==V"],
  calc=dict(d="r-g",q="1+r/100",m="1+G/100",a="arr(D*m,4)",b="arr(a*m,4)",c="arr(b*m,4)",e="arr(c*(1+g/100),4)",V="arr(e/(d/100),2)",A="arr(a/q,4)",B="arr(b/q^2,4)",C="arr((c+V)/q^3,4)",vero="D*m/q+D*m^2/q^2+D*m^3/q^3*(1+(1+g/100)/(d/100))",ris="arr(A+B+C,2)",Y1="arr(ris*q-a,4)",Y2="arr(Y1*q-b,4)",Y3="Y2*q-c"),tol="max(0.03,arr(0.5/d,2))",
- passi=[("I dividendi dei tre anni di corsa","Ognuno è quello prima, più alto {G|del}.",[("tra un anno",r"@D|n2@\times@m|x@=@a|x@","€"),("tra due anni",r"@a|x@\times@m|x@=@b|x@","€"),("tra tre anni",r"@b|x@\times@m|x@=@c|x@","€")]),
-  ("Il primo dividendo della crescita lenta","È il quarto. Da qui in poi la crescita è {g|il}, e non cambia più.",r"@c|x@\times@1+g/100|x@=@e|x@","€"),
-  ("Quanto valgono, tra tre anni, tutti quelli dopo","Adesso la crescita è regolare e la formula si può usare. Sopra va il quarto dividendo, quindi il valore è quello di tre anni da oggi.",[SOTTO,("il valore tra tre anni",r"@e|x@\div@d|p@=@V|n2@","€")]),
-  ("Tutto riportato a oggi","Il terzo dividendo e quel valore hanno la stessa data: prima si sommano, poi si dividono insieme.",[("il primo dividendo",r"@a|x@\div@q|x@=@A|n4@","€"),("il secondo",r"@b|x@\div@q|x@^{2}=@B|n4@","€"),("il terzo, con tutto quello che viene dopo",r"(@c|x@+@V|n2@)\div@q|x@^{3}=@C|n4@","€")]),
+ passi=[("I dividendi dei tre anni di corsa","Ognuno è quello prima, più alto {G|del}.",[("tra un anno",r"@D|n2@\times@m|x@=@a|n4@","€"),("tra due anni",r"@a|n4@\times@m|x@=@b|n4@","€"),("tra tre anni",r"@b|n4@\times@m|x@=@c|n4@","€")]),
+  ("Il primo dividendo della crescita lenta","È il quarto. Da qui in poi la crescita è {g|il}, e non cambia più.",r"@c|n4@\times@1+g/100|x@=@e|n4@","€"),
+  ("Quanto valgono, tra tre anni, tutti quelli dopo","Adesso la crescita è regolare e la formula si può usare. Sopra va il quarto dividendo, quindi il valore è quello di tre anni da oggi.",[SOTTO,("il valore tra tre anni",r"@e|n4@\div@d|p@=@V|n2@","€")]),
+  ("Tutto riportato a oggi","Il terzo dividendo e quel valore hanno la stessa data: prima si sommano, poi si dividono insieme.",[("il primo dividendo",r"@a|n4@\div@q|x@=@A|n4@","€"),("il secondo",r"@b|n4@\div@q|x@^{2}=@B|n4@","€"),("il terzo, con tutto quello che viene dopo",r"(@c|n4@+@V|n2@)\div@q|x@^{3}=@C|n4@","€")]),
   ("Il prezzo di oggi","I pezzi sono tutti visti da oggi: si possono sommare.",r"@A|n4@+@B|n4@+@C|n4@=@ris|n2@","€")],
  errori=[("arr(A+B+c/q^3+V,2)","Hai aggiunto il valore di fine corsa senza riportarlo a oggi. È il valore tra tre anni: va diviso anche lui tre volte."),
   ("arr(A+B+(c+c/(d/100))/q^3,2)","Nella formula hai messo sopra il terzo dividendo. Ma quello l'hai già contato a parte. Sopra va il quarto, il primo della crescita lenta."),
@@ -171,11 +175,11 @@ stampo('due-velocita',3,"Tre anni di corsa, poi piano",3,"modello a due stadi, t
   ("arr(D*(1+g/100)/(d/100),2)","Hai usato la crescita lenta da subito. Per tre anni il dividendo sale {G|del}, e quei pezzi si contano uno per uno."),
   ("arr(A+B+(c+c*m/(d/100))/q^3,2)","Hai fatto crescere {G|del} anche il quarto dividendo. La corsa dura tre anni: dal quarto si usa {g|il}."),
   ("arr(vero/m,2)","Hai contato il dividendo appena pagato come se fosse il primo da incassare. Il primo arriva tra un anno, ed è già più alto {G|del}.")],
- forma=[("il prezzo di oggi",r"\A{P_0}=\dfrac{\B{D_1}}{1+\C{r}}+\dfrac{\B{D_2}}{(1+\C{r})^{2}}+\dfrac{\B{D_3}+P_3}{(1+\C{r})^{3}}"),("il valore di fine corsa",r"P_3=\dfrac{\B{D_3}\,(1+\D{g})}{\C{r}-\D{g}}")],
- legenda=[("P_0","il prezzo di oggi"),(r"D_1,\ D_2,\ D_3","i dividendi dei tre anni di corsa"),("P_3","il valore tra tre anni, dopo il terzo dividendo"),("r","quello che chiedono i soci"),("g","la crescita lenta, quella che resta")],
- prova=("Vivi i tre anni. Paghi {ris|e2}, ogni anno la cifra cresce {r|del} e incassi un dividendo. Alla fine deve restare il valore di allora.",[("dopo il primo anno",r"@ris|n2@\times@q|x@-@a|x@=@Y1|n4@","€"),("dopo il secondo",r"@Y1|n4@\times@q|x@-@b|x@=@Y2|n4@","€"),("dopo il terzo",r"@Y2|n4@\times@q|x@-@c|x@=@V|n2@","€")]),
+ forma=[("il prezzo di oggi",r"\A{P_0}=\dfrac{\B{D_1}}{1+\C{r}}+\dfrac{\B{D_2}}{(1+\C{r})^{2}}+\dfrac{\B{D_3}+\E{P_3}}{(1+\C{r})^{3}}"),("il valore di fine corsa",r"\E{P_3}=\dfrac{\B{D_3}\,(1+\D{g})}{\C{r}-\D{g}}")],
+ legenda=lettere("P_0",(r"D_1,\ D_2,\ D_3","i dividendi dei tre anni di corsa"),"r",("g","la crescita lenta, quella che resta"),("P_3","il valore tra tre anni, dopo il terzo dividendo")),
+ prova=("Vivi i tre anni. Paghi {ris|e2}, ogni anno la cifra cresce {r|del} e incassi un dividendo. Alla fine deve restare il valore di allora.",[("dopo il primo anno",r"@ris|n2@\times@q|x@-@a|n4@=@Y1|n4@","€"),("dopo il secondo",r"@Y1|n4@\times@q|x@-@b|n4@=@Y2|n4@","€"),("dopo il terzo",r"@Y2|n4@\times@q|x@-@c|n4@=@V|n2@","€")]),
  trucco="Conta a mano finché la crescita cambia. La formula si usa una volta sola, dal primo anno in cui la crescita è quella di sempre.",
- ind="Disegna gli anni: tre dividendi veloci, poi tutti gli altri. A quale data la formula raccoglie quelli dopo?",altra="fila(D*(1+G/100),r,G,3)+fila(D*(1+G/100)**3*(1+g/100),r,g,1200,4)")
+ ind="Disegna gli anni: tre dividendi veloci, poi tutti gli altri. A quale data la formula raccoglie quelli dopo?",altra="fila(D*(1+G/100),r,G,3)+fila(D*(1+G/100)**3*(1+g/100),r,g,da=4)")
 
 stampo('trattenere',3,"Tenere più utili conviene?",4,"creazione e distruzione di valore, con un ROE sotto il rendimento richiesto",[
   veste("Una fabbrica di stampanti ha un ROE {R|del}: ogni 100 € dei soci fanno {R|e0} di utile l'anno. I soldi nuovi renderanno lo stesso. I soci chiedono {r|il}. Tra un anno l'utile sarà {u|e2} per azione, e {k|il} va ai soci. Il nuovo capo vuole crescere di più: darà ai soci solo {h|il} e reinvestirà il resto.","Di quanti euro cambia il valore di un'azione? Scrivi solo la cifra, senza segno."),
@@ -191,10 +195,10 @@ stampo('trattenere',3,"Tenere più utili conviene?",4,"creazione e distruzione d
   ("arr(abs(u*k/(r-R*k/100)-u*h/(r-R*h/100)),2)","Hai trovato la crescita con la parte che va ai soci. A far crescere l'utile è la parte che resta."),
   ("arr(100*ris/P1,2)","Questo è il calo in percentuale. La domanda lo chiede in euro."),
   ("arr(D1-D2,2)","Questa è la differenza tra i due dividendi dell'anno prossimo. Ma il prezzo conta tutti i dividendi, non uno solo.")],
- forma=[("il valore, con ogni piano",r"\A{P_0}=\dfrac{\B{(1-b)\,u_1}}{\C{r}-\D{ROE\cdot b}}")],legenda=[("P_0","il valore di oggi"),("u_1","l'utile per azione dell'anno prossimo"),("b","la parte di utile che resta in azienda"),("ROE","quanto rende in un anno il patrimonio"),("r","quello che chiedono i soci")],
- prova=("Se i soldi trattenuti rendono meno di quello che chiedono i soci, la cosa migliore è non trattenere niente. Quel valore deve stare sopra tutti e due.",[("tutto l'utile ai soci",r"@u|n2@\div@r|p@=@V0|n2@","€"),("in ordine",r"@P2|n2@<@P1|n2@<@V0|n2@","€")]),
+ forma=[("il valore, con ogni piano",r"\A{P_0}=\dfrac{(1-\E{b})\,\B{u_1}}{\C{r}-\D{ROE}\cdot\E{b}}")],legenda=lettere(("P_0","il valore di oggi"),"u_1","r","ROE","b"),
+ prova=("Se i soldi trattenuti rendono meno di quello che chiedono i soci, conviene dare ai soci tutto l'utile. Con tutti e due i piani deve mancare qualcosa, e di più con quello nuovo.",[("tutto l'utile ai soci",r"@u|n2@\div@r|p@=@V0|n2@","€"),("quanto manca con il piano di oggi",r"@V0|n2@-@P1|n2@=@V0-P1|n2@","€"),("quanto manca con quello nuovo",r"@V0|n2@-@P2|n2@=@V0-P2|n2@","€")]),
  trucco="Prima di tutto confronta il ROE con quello che chiedono i soci. Se è più basso, crescere toglie valore. Se è uguale, non cambia niente.",
- ind="Fai due volte lo stesso conto: con la parte che va ai soci oggi, e con quella nuova.",altra="(lambda V:V(k/100)-V(h/100))(lambda p:fila(u*p,r,100*((50+50*R/100*(1-p))/50-1),1200))")
+ ind="Fai due volte lo stesso conto: con la parte che va ai soci oggi, e con quella nuova.",altra="(lambda V:V(k/100)-V(h/100))(lambda p:fila(u*p,r,100*((50+50*R/100*(1-p))/50-1)))")
 
 stampo('patrimonio',3,"Quanto vale un euro di patrimonio",5,"P/B giustificato dai fondamentali, justified price-to-book",[
   veste("Una banca di provincia ha {B|e0} di patrimonio per azione: sono i soldi dei soci. Ogni anno il patrimonio rende {R|il} e cresce {g|del}. I soci chiedono {r|il} l'anno. Poi arriva un concorrente. Da quest'anno il patrimonio renderà solo {S|il}, e crescerà come prima.","Di quanti euro scende il prezzo giusto di un'azione?"),
@@ -211,10 +215,10 @@ stampo('patrimonio',3,"Quanto vale un euro di patrimonio",5,"P/B giustificato da
   ("arr(x-y,2)","Questo è quanto perde 1 € di patrimonio. Un'azione ne ha {B|e0}."),
   ("arr(B*(R-S)/100,2)","Questo è l'utile che manca in un anno solo. Il prezzo conta tutti gli anni."),
   ("arr(100*ris/P,2)","Questo è il calo in percentuale. La domanda lo chiede in euro.")],
- forma=[("il P/B giusto",r"\A{\dfrac{P_0}{B_0}}=\dfrac{\B{ROE}-\D{g}}{\C{r}-\D{g}}")],legenda=[("P_0","il prezzo di oggi"),("B_0","il patrimonio per azione, oggi"),("ROE","quanto rende in un anno il patrimonio"),("r","quello che chiedono i soci"),("g","di quanto cresce il patrimonio ogni anno")],
+ forma=[("il P/B giusto",r"\dfrac{\A{P_0}}{\E{B_0}}=\dfrac{\B{ROE}-\D{g}}{\C{r}-\D{g}}")],legenda=lettere("P_0","ROE","r",("g","di quanto cresce il patrimonio ogni anno"),("B_0","il patrimonio per azione, oggi")),
  prova=("Rifai i prezzi con i dividendi. Il primo anno l'azienda tiene {W|e2} per azione, per crescere {g|del}. Il resto dell'utile va ai soci.",[("il dividendo, prima",r"@B|n0@\times@R|p@-@W|n2@=@B*(R-g)/100|n2@","€"),("il prezzo, prima",r"@B*(R-g)/100|n2@\div@d|p@=@arr(B*(R-g)/d,2)|n2@","€"),("il dividendo, dopo",r"@B|n0@\times@S|p@-@W|n2@=@B*(S-g)/100|n2@","€"),("il prezzo, dopo",r"@B*(S-g)/100|n2@\div@d|p@=@arr(B*(S-g)/d,2)|n2@","€")]),
  trucco="Se il ROE è uguale a quello che chiedono i soci, il P/B è 1. Se è più alto sta sopra 1, se è più basso sta sotto.",
- ind="Di quello che il patrimonio rende, una parte serve per crescere. Ai soci arriva solo il resto.",altra="fila(B*R/100-B*g/100,r,g,1200)-fila(B*S/100-B*g/100,r,g,1200)")
+ ind="Di quello che il patrimonio rende, una parte serve per crescere. Ai soci arriva solo il resto.",altra="fila(B*R/100-B*g/100,r,g)-fila(B*S/100-B*g/100,r,g)")
 
 stampo('implicito',3,"Il rendimento nascosto nel prezzo",6,"rendimento implicito, implied cost of equity. La crescita media composta si chiama CAGR",[
   veste("Un'azione di una società di spazzaneve costa {P|e0}. Il dividendo appena pagato è {D|e2} per azione. Quello di {n} anni fa era {E|e2}. Immagina che continui a crescere allo stesso ritmo, per sempre.","Quale rendimento all'anno si aspetta chi compra a questo prezzo?"),
@@ -231,8 +235,8 @@ stampo('implicito',3,"Il rendimento nascosto nel prezzo",6,"rendimento implicito
   ("arr(100*((D/E)^(1/(n-1))*(1+D/P)-1),2)","Hai contato {n-1} aumenti. Da {n} anni fa a oggi ce ne sono {n}."),
   ("y","Questo è solo il dividendo diviso il prezzo. Chi compra conta anche sulla crescita: {g|il} l'anno."),
   ("g","Questa è solo la crescita. Manca quello che incassi ogni anno: il dividendo diviso il prezzo.")],
- forma=[("il rendimento",r"\C{r}=\dfrac{\B{D_0}\,(1+\D{g})}{\A{P_0}}+\D{g}"),("la crescita di un anno",r"\D{g}=\left(\dfrac{\B{D_0}}{D_{-n}}\right)^{\frac{1}{n}}-1")],
- legenda=[("r","il rendimento che il mercato si aspetta"),("D_0","il dividendo appena pagato"),("P_0","il prezzo di oggi"),("g","di quanto cresce il dividendo ogni anno"),("D_{-n}","il dividendo di n anni fa"),("n","quanti anni sono passati")],
+ forma=[("il rendimento",r"\C{r}=\dfrac{\B{D_0}\,(1+\D{g})}{\A{P_0}}+\D{g}"),("la crescita di un anno",r"\D{g}=\left(\dfrac{\B{D_0}}{\E{D_{-n}}}\right)^{\frac{1}{n}}-1")],
+ legenda=lettere("P_0","D_0",("r","il rendimento che il mercato si aspetta"),"g",("D_{-n}","il dividendo di n anni fa"),("n","quanti anni sono passati")),
  prova=("Al contrario: se i soci chiedono {ris|il}, la formula deve ridarti il prezzo.",[("quello che chiedono, meno la crescita",r"@ris|p2@-@g|p2@=@y|p2@",""),("il prezzo",r"@a|n4@\div@y|p2@=@P|n0@","€")]),
  trucco="Il rendimento ha due pezzi: il dividendo di domani sul prezzo di oggi, e la crescita.",
  ind="Prima trova di quanto è cresciuto il dividendo ogni anno. Poi usa quello che arriva tra un anno.",altra="(lambda c:100*(P*c+D*c-P)/P)(math.exp((math.log(D)-math.log(E))/n))")
@@ -242,40 +246,40 @@ stampo('implicito',3,"Il rendimento nascosto nel prezzo",6,"rendimento implicito
 # le schede finali non fanno conti: i loro numeri si rifanno qui. Crescita 8,5 − 1,56 ÷ 52; quanto devono rendere i soldi tenuti, crescita ÷ 35%; quanto rende con la crescita di oggi, 3 + 4,2; valore 1,56 ÷ 4,3%
 assert [round(x,y) for x,y in((8.5-156/52,2),((8.5-156/52)/.35,1),(156/52+4.2,1),(1.56/.043,2))]==[5.5,15.7,7.2,36.28]
 COMUNE=dict(roe="arr(u/B*100,2)",b="100-k",g="arr(roe*b/100,2)",D="arr(u*k/100,2)",d="arr(r-g,2)",V="arr(D/(d/100),2)",v0="arr(u/(r/100),2)",w="arr(P-v0,2)",y="arr(D/P*100,2)",gm="arr(r-y,2)")
-def onda_roe(): stampo('onda-roe',3,"Il ROE, sotto la macchia",4,None,[veste("Il ROE è coperto da una macchia. Ma si ritrova con altre due righe del foglio: è l'utile di un anno, diviso i soldi dei soci.","Quanto rende in un anno il patrimonio di Ondafredda?")],{},{},
+def onda_roe(): stampo('onda-roe',3,"Il ROE, sotto la macchia",4,None,[veste("Il ROE è coperto da una macchia. Ma si ritrova con altre due righe del foglio: è l'utile di un anno, diviso i soldi dei soci.","Quanto rende in un anno il patrimonio di Ondafredda, in percentuale?")],{},{},
  dict(ris="roe"),u='%',fm='p2',tol="0.05",
  passi=[("L'utile diviso il patrimonio","Sul foglio sono tutti e due per azione, quindi si possono dividere.",r"@u|n2@\div@B|n0@=@ris|p2@","")],
  errori=[("arr(u/P*100,2)","Hai diviso l'utile per il prezzo in Borsa. Così vedi quanto rende a chi compra oggi, non quanto rendono i soldi che sono dentro l'azienda."),("arr(D/B*100,2)","Hai usato il dividendo. Il ROE guarda tutto l'utile, anche la parte che resta in azienda."),
   ("arr(Z/B*100,2)","Hai usato l'ultimo dividendo. Il ROE guarda l'utile: {u|e2} per azione."),("r","Questo è quello che i soci chiedono. Il ROE è quello che l'azienda rende davvero."),("arr(D/P*100,2)","Questo è il dividendo diviso il prezzo. Il ROE mette sopra l'utile e sotto il patrimonio.")],
- prova=("Al contrario: {B|e0} di patrimonio, al {ris|p}, devono fare l'utile del foglio.",[("l'utile",r"@B|n0@\times@ris|p@=@u|n2@","€")]),trucco="Il ROE parla dei soldi che stanno dentro l'azienda. Il prezzo in Borsa non c'entra.",ind="Ti servono due righe: l'utile per azione e il patrimonio per azione.",poi="Rende più di quello che chiedono i soci. Allora tenere una parte dell'utile può creare valore.",
+ prova=("Al contrario: {B|e0} di patrimonio, al {ris|p}, devono fare l'utile del foglio.",[("l'utile",r"@B|n0@\times@ris|p@=@u|n2@","€")]),trucco="Il ROE parla dei soldi che stanno dentro l'azienda. Il prezzo in Borsa non c'entra.",ind="Ti servono due righe: l'utile per azione e il patrimonio per azione.",poi="Rende più di quello che chiedono i soci. Allora tenere una parte dell'utile può creare valore.",forma=[("con le lettere",r"\A{ROE}=\dfrac{\B{u_1}}{\C{B_0}}")],legenda=lettere("ROE","u_1",("B_0","il patrimonio per azione, oggi")),
  altra="lineare(lambda x:B*(1+x/100)-B-u)")
-def onda_crescita(): stampo('onda-crescita',3,"La crescita, sotto la macchia",4,None,[veste("Ai soci va {k|il} dell'utile. Il resto rimane in azienda, e rende come il patrimonio di oggi: {roe|il}.","Di quanto crescono, ogni anno, utile e dividendo?")],{},{},
+def onda_crescita(): stampo('onda-crescita',3,"La crescita, sotto la macchia",4,None,[veste("Ai soci va {k|il} dell'utile. Il resto rimane in azienda, e rende come il patrimonio di oggi: {roe|il}.","Di quanto crescono ogni anno utile e dividendo, in percentuale?")],{},{},
  dict(ris="g"),u='%',fm='p2',tol="0.05",
  passi=[("Quanta parte dell'utile resta dentro","Quella che non va ai soci.",r"100\%-@k|p@=@b|p@",""),("Quanto rende la parte che resta","Sono soldi nuovi che lavorano come i vecchi.",r"@roe|p@\times@b|p@=@ris|p2@","")],
  errori=[("arr(roe*k/100,2)","Hai preso la parte che va ai soci. Quei soldi escono: a far crescere l'azienda è la parte che resta."),("arr(r*b/100,2)","Hai usato quello che chiedono i soci. Conta quello che l'azienda rende davvero: {roe|il}."),
   ("roe","Questo è il ROE intero. Crescerebbe così solo se tenesse tutto l'utile."),("arr(roe-r,2)","Hai tolto dal ROE quello che chiedono i soci. Quella differenza dice se crescere conviene, non di quanto si cresce."),("b","Questa è la parte di utile che resta dentro. Manca quanto rende.")],
- prova=("Vivi un anno. Il patrimonio parte da {B|e0} per azione, e ci resta dentro una parte dell'utile.",[("resta dentro",r"@u|n2@\times@b|p@=@arr(u*b/100,2)|n2@","€"),("quanto cresce il patrimonio",r"@arr(u*b/100,2)|n2@\div@B|n0@=@ris|p2@","")]),trucco="Quanto rende, per quanto resta.",ind="Quale parte dell'utile non va ai soci? E quanto rende?",poi="È la crescita che Ondafredda si paga da sola, senza chiedere altri soldi.",
+ prova=("Vivi un anno. Il patrimonio parte da {B|e0} per azione, e ci resta dentro una parte dell'utile.",[("resta dentro",r"@u|n2@\times@b|p@=@arr(u*b/100,2)|n2@","€"),("quanto cresce il patrimonio",r"@arr(u*b/100,2)|n2@\div@B|n0@=@ris|p2@","")]),trucco="Quanto rende, per quanto resta.",ind="Quale parte dell'utile non va ai soci? E quanto rende?",poi="È la crescita che Ondafredda si paga da sola, senza chiedere altri soldi.",forma=[("con le lettere",r"\A{g}=\B{ROE}\cdot\C{b}")],legenda=lettere("g","ROE","b"),
  altra="100*((B+u-u*k/100)*(u/B)/u-1)")
 def onda_valore(): stampo('onda-valore',3,"Quanto vale con i dividendi",3,None,[veste("Immagina che Ondafredda vada avanti così per sempre: stessa crescita, stessa parte di utile ai soci, stesso rendimento richiesto.","Quanto vale oggi un'azione?")],{},{},
  dict(ris="V"),tol="0.1",
  passi=[("Il dividendo tra un anno","L'utile del foglio è già quello dell'anno prossimo. Ai soci ne va {k|il}.",r"@u|n2@\times@k|p@=@D|n2@","€"),("Quello che chiedono, meno la crescita","È la parte di guadagno che deve arrivare dal dividendo.",r"@r|p@-@g|p@=@d|p@",""),("Il valore di oggi","Il primo dividendo è tra un anno, quindi la formula dà proprio il valore di oggi.",r"@D|n2@\div@d|p@=@ris|n2@","€")],
  errori=[("arr(u/(d/100),2)","Hai messo sopra tutto l'utile. Ma ai soci ne arriva {k|il}: il resto serve per crescere."),("arr(D*(1+g/100)/(d/100),2)","Hai fatto crescere il dividendo di un anno. Ma viene dall'utile dell'anno prossimo: è già quello giusto."),
   ("arr(Z/(d/100),2)","Hai usato l'ultimo dividendo, {Z|e2}. Quello è già stato pagato: chi compra oggi riceve il prossimo."),("arr(D/(r/100),2)","Hai diviso per {r|il} intero. La crescita va tolta."),("v0","Questo è il valore se l'azienda desse via tutto l'utile e non crescesse mai. Ondafredda ne tiene una parte.")],
- prova=("Quanto rende un'azione pagata {ris|e2}? Dividendo e crescita, insieme, devono fare quello che chiedono i soci.",[("il dividendo, diviso il prezzo",r"@D|n2@\div@ris|n2@=@d|p2@",""),("con la crescita",r"@d|p@+@g|p@=@r|p@","")]),trucco="Sopra quello che arriva ai soci tra un anno. Sotto quello che chiedono, meno quello che cresce.",ind="Prima il dividendo dell'anno prossimo: una parte dell'utile atteso.",poi="In Borsa però costa {P|e0}. Da dove viene la differenza?",
- altra="fila(u*k/100,r,100*((B+u*(1-k/100))/B-1),1200)")
+ prova=("Quanto rende un'azione pagata {ris|e2}? Dividendo e crescita, insieme, devono fare quello che chiedono i soci.",[("il dividendo, diviso il prezzo",r"@D|n2@\div@ris|n2@=@d|p2@",""),("con la crescita",r"@d|p@+@g|p@=@r|p@","")]),trucco="Sopra quello che arriva ai soci tra un anno. Sotto quello che chiedono, meno quello che cresce.",ind="Prima il dividendo dell'anno prossimo: una parte dell'utile atteso.",poi="In Borsa però costa {P|e0}. Da dove viene la differenza?",forma=[("con le lettere",r"\A{P_0}=\dfrac{(1-\E{b})\,\B{u_1}}{\C{r}-\D{g}}")],legenda=lettere("P_0","u_1","r","g","b"),
+ altra="fila(u*k/100,r,100*((B+u*(1-k/100))/B-1))")
 def onda_promessa(): stampo('onda-promessa',3,"La parte di prezzo che è crescita",5,None,[veste("In Borsa un'azione costa {P|e0}. Una parte di quel prezzo reggerebbe anche con un utile fermo per sempre. Il resto è crescita che deve ancora arrivare.","Quanti euro del prezzo di Borsa dipendono dalla crescita?")],{},{},
  dict(ris="w"),tol="0.05",
  passi=[("Il valore senza crescita","Se l'azienda non investe più, può dare ai soci tutto l'utile: {u|e2} ogni anno, sempre uguale.",r"@u|n2@\div@r|p@=@v0|n2@","€"),("Il resto del prezzo","Quello che si paga in più è il valore della crescita futura: il PVGO.",r"@P|n0@-@v0|n2@=@ris|n2@","€")],
  errori=[("arr(V-v0,2)","Sei partito dal valore che hai calcolato tu. La domanda parte dal prezzo di Borsa: {P|e0}."),("arr(P-D/(r/100),2)","Hai usato il dividendo. Ma un'azienda che non cresce può dare ai soci tutto l'utile: {u|e2}."),("v0","Questa è la parte che reggerebbe senza crescita. La domanda chiede l'altra."),
   ("arr(P-V,2)","Questa è la distanza tra la Borsa e il tuo valore. Ma anche nel tuo valore c'è già un po' di crescita."),("P-B","Hai tolto il patrimonio. Il valore senza crescita è un'altra cosa: l'utile di sempre, diviso quello che chiedono i soci.")],
- prova=("Le due parti devono rifare il prezzo.",[("insieme",r"@v0|n2@+@ris|n2@=@P|n0@","€")]),trucco="Utile diviso quello che chiedono i soci: è il prezzo di chi sta fermo. Il resto è una promessa.",ind="Quanto varrebbe l'azione, con {u|e2} di utile all'anno e basta?",poi="È il {arr(w/P*100,0)|p} del prezzo. Nel tuo conto la crescita valeva solo {V-v0|e2}.",
- altra="P-fila(u,r,0,1200)")
+ prova=("Le due parti devono rifare il prezzo.",[("insieme",r"@v0|n2@+@ris|n2@=@P|n0@","€")]),trucco="Utile diviso quello che chiedono i soci: è il prezzo di chi sta fermo. Il resto è una promessa.",ind="Quanto varrebbe l'azione, con {u|e2} di utile all'anno e basta?",poi="È il {arr(w/P*100,0)|p} del prezzo. Nel tuo conto la crescita valeva solo {V-v0|e2}.",forma=[("con le lettere",r"\D{PVGO}=\A{P_0}-\dfrac{\B{u_1}}{\C{r}}")],legenda=lettere("P_0","u_1","r","PVGO"),
+ altra="P-fila(u,r,0)")
 def onda_mercato(): stampo('onda-mercato',3,"La crescita che il mercato si aspetta",6,None,[veste("Per te un'azione vale {V|e2}. In Borsa costa {P|e0}. Tieni fermi il dividendo dell'anno prossimo, {D|e2}, e quello che chiedono i soci, {r|il}. Allora cambia una cosa sola: la crescita.","Quale crescita all'anno c'è dentro il prezzo di {P|e0}?")],{},{},
  dict(ris="gm"),u='%',fm='p2',tol="0.05",
  passi=[("Quanto rende il dividendo, a quel prezzo","È il primo pezzo del guadagno di chi compra oggi.",r"@D|n2@\div@P|n0@=@y|p2@",""),("Il resto deve venire dalla crescita","I soci chiedono {r|il}. Quello che il dividendo non dà, lo deve dare la crescita.",r"@r|p@-@y|p2@=@ris|p2@","")],
  errori=[("y","Questo è il dividendo diviso il prezzo. La crescita è quello che manca per arrivare {r|al}."),("arr(r-u/P*100,2)","Hai usato l'utile. Ma chi compra incassa solo il dividendo: {D|e2}."),("arr(r-Z/P*100,2)","Hai usato l'ultimo dividendo, già pagato. Chi compra oggi riceve il prossimo: {D|e2}."),
   ("g","Questa è la crescita che l'azienda si paga da sola. Con quella il prezzo giusto è {V|e2}, non {P|e0}."),("arr(r+y,2)","Hai sommato. Il guadagno dei soci ha due pezzi: se sai il totale e uno dei due, l'altro si trova togliendo.")],
- prova=("Rimetti questa crescita nella formula: deve ridarti il prezzo di Borsa.",[("quello che chiedono, meno la crescita",r"@r|p@-@ris|p2@=@y|p2@",""),("il prezzo",r"@D|n2@\div@y|p2@=@P|n0@","€")]),trucco="Il guadagno ha due pezzi, dividendo e crescita. Sai il totale e ne conosci uno: l'altro è la differenza.",ind="Quanto rende il dividendo, se paghi {P|e0}? Il resto che chiedono i soci da dove viene?",poi="Tu avevi trovato {g|il}. Sembra poco di più, ma dura per sempre.",
+ prova=("Rimetti questa crescita nella formula: deve ridarti il prezzo di Borsa.",[("quello che chiedono, meno la crescita",r"@r|p@-@ris|p2@=@y|p2@",""),("il prezzo",r"@D|n2@\div@y|p2@=@P|n0@","€")]),trucco="Il guadagno ha due pezzi, dividendo e crescita. Sai il totale e ne conosci uno: l'altro è la differenza.",ind="Quanto rende il dividendo, se paghi {P|e0}? Il resto che chiedono i soci da dove viene?",poi="Tu avevi trovato {g|il}. Sembra poco di più, ma dura per sempre.",forma=[("con le lettere",r"\D{g}=\C{r}-\dfrac{\B{D_1}}{\A{P_0}}")],legenda=lettere("P_0","D_1","r","g"),
  altra="lineare(lambda c:P*(1+c/100)+D-P*(1+r/100))")
 caso(t="52 € per un'azione",x="Ondafredda fa frigoriferi per i negozi. In Borsa un'azione costa 52 €, e un amico ti chiede se è tanto. Hai solo questo foglio, e due numeri sono sotto una macchia. Cinque domande, una legata all'altra: ci vogliono 15 o 20 minuti. Puoi fermarti e riprendere quando vuoi.",
  foglio=dict(finto="Foglio inventato per questo esercizio",titolo="Ondafredda, frigoriferi",numero="52 €",sotto="il prezzo di un'azione in Borsa",
@@ -290,76 +294,76 @@ caso(t="52 € per un'azione",x="Ondafredda fa frigoriferi per i negozi. In Bors
    ["scheda facile","Come si ragiona","Cerca le prove, da tutte e due le parti. Il ROE sta salendo? Ci sono negozi nuovi da servire? I concorrenti quanto rendono? Se le prove ci sono, 52 € è un prezzo che si spiega. Se mancano, una parte del prezzo è solo speranza."],
    ["scheda trucco","Per ricordarlo","Non chiederti se il prezzo è alto. Chiediti che cosa deve succedere perché sia giusto. Poi decidi se ci credi."]]))
 
-leggi("Azioni e obbligazioni: caratteristiche e stime del valore","Massimo Mariani, Università di Bari. Appunti di finanza aziendale, capitolo 14.","La formula di Gordon, come si stimano crescita e rendimento, e il valore delle opportunità di crescita: scritti come in un corso italiano. Gratis.",
+leggi("Azioni e obbligazioni: caratteristiche e stime del valore","Massimo Mariani, Università di Bari. Diapositive di finanza aziendale, capitolo 14.","La formula di Gordon, come si stimano crescita e rendimento, e il valore delle opportunità di crescita: con i nomi che si usano in un corso italiano. Gratis.",
  "https://www.uniba.it/it/corsi/mec/m.-mariani-1/CAPITOLO14AZIONIOBBLIGAZIONI.pdf")
-leggi("Finance Theory I, lezione 7: Equities","Andrew Lo, MIT, autunno 2008. Appunti di 23 pagine, in inglese.","La stessa strada di questo capitolo: dividendi, crescita, utile che resta in azienda, PVGO. Nel sito del corso ci sono anche il video e gli esercizi con le soluzioni. Gratis.",
+leggi("Finance Theory I, lezione 7: Equities","Andrew Lo, MIT, autunno 2008. Sono 23 diapositive, in inglese.","La stessa strada di questo capitolo: dividendi, crescita, utile che resta in azienda, PVGO. Nel sito del corso ci sono anche il video della prima parte e gli esercizi con le soluzioni. Gratis.",
  "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/1aea40b063cad5a335e980ecf30d84b7_MIT15_401F08_lec07.pdf")
 
-# ------------------------------------------------------------------ la prova d'esame: tre compiti e due domande di teoria
+# ------------------------------------------------------------------ la prova d'esame: tre compiti e due domande di teoria. da: la lezione da rivedere, se la risposta è sbagliata
 GIOSTRE=tocca("La società di giostre","Una società di giostre, inventata, ha appena pagato {D|e2} di dividendo per azione. Il dividendo cresce {g|del} l'anno, per sempre. I soci chiedono {r|il} l'anno.",
  num=dict(D=(.8,4,.1),g=(2,5,.5),r=(7,12,.5),n=(3,7,1)),primo=dict(D=1.4,g=3,r=8,n=5),
- se=["r-g>=2.5","P>=15","P<=200","M==arr(D*(1+g/100)^(n+1)/(d/100),2)","S==arr(100*(1-(1+f/100)/(1+g/100)*d/(d+1)),2)","arr(E/P*100,2)==d","arr(H/(d/100),2)==M","arr(P*(1-S/100),2)==N","abs(P*(1+n*g/100)-M)>=max(0.1,0.8/d)","abs(P-N-S)>=0.5"],
+ se=["r-g>=2.5","P>=15","M<=200","M==arr(D*(1+g/100)^(n+1)/(d/100),2)","S==arr(100*(1-(1+f/100)/(1+g/100)*d/(d+1)),2)","arr(E/P*100,2)==d","arr(H/(d/100),2)==M","arr(P*(1-S/100),2)==N","abs(P*(1+n*g/100)-M)>=max(0.1,0.8/d)","abs(P-N-S)>=0.5"],
  base=dict(d="r-g",E="arr(D*(1+g/100),6)",P="arr(E/(d/100),2)",k="arr((1+g/100)^n,6)",M="arr(P*k,2)",H="arr(E*k,4)",f="g-1",F="arr(D*(1+f/100),6)",N="arr(F/((d+1)/100),2)",S="arr((P-N)/P*100,2)"),parti=[
   parte('giostre-oggi',"Il prezzo di oggi","Quanto vale oggi un'azione?",dict(ris="P"),
-   [("Il dividendo tra un anno","Il dividendo da {D|e2} è già uscito. Il prossimo è più alto {g|del}.",r"@D|n2@\times@1+g/100|x@=@E|x@","€"),("Il prezzo","Sotto va quello che chiedono i soci, meno la crescita.",[SOTTO,("il prezzo di oggi",r"@E|x@\div@d|p@=@ris|n2@","€")])],
+   [("Il dividendo tra un anno","Il dividendo da {D|e2} è già uscito. Il prossimo è più alto {g|del}.",r"@D|n2@\times@1+g/100|x@=@E|n4@","€"),("Il prezzo","Sotto va quello che chiedono i soci, meno la crescita.",[SOTTO,("il prezzo di oggi",r"@E|n4@\div@d|p@=@ris|n2@","€")])],
    [("arr(D/(d/100),2)","Hai messo sopra il dividendo già pagato. Chi compra oggi riceve il prossimo, che è già cresciuto."),("arr(E*(1+g/100)/(d/100),2)","Hai fatto crescere il dividendo due volte. Fino al prossimo passa un anno solo."),
     ("arr(E/(r/100),2)","Hai diviso per {r|il} intero. La crescita va tolta."),("arr(P+D,2)","Hai aggiunto il dividendo appena pagato. Quello è andato a chi aveva l'azione prima.")],
-   prova=("Il dividendo di domani sul prezzo di oggi, più la crescita, deve fare quello che chiedono i soci.",[("il dividendo, diviso il prezzo",r"@E|x@\div@ris|n2@=@d|p2@",""),("con la crescita",r"@d|p@+@g|p@=@r|p@","")]),trucco="Appena pagato vuol dire: fallo crescere di un anno.",
-   ind="Il dividendo da {D|e2} arriva a chi compra oggi?",tol="0.05",altra="fila(D*(1+g/100),r,g,1200)",esame="modello di Gordon con il dividendo corrente"),
+   prova=("Il dividendo di domani sul prezzo di oggi, più la crescita, deve fare quello che chiedono i soci.",[("il dividendo, diviso il prezzo",r"@E|n4@\div@ris|n2@=@d|p2@",""),("con la crescita",r"@d|p@+@g|p@=@r|p@","")]),trucco="Appena pagato vuol dire: fallo crescere di un anno.",
+   ind="Il dividendo da {D|e2} arriva a chi compra oggi?",tol="0.05",forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_0}\,(1+\D{g})}{\C{r}-\D{g}}")],legenda=lettere("P_0","D_0","r","g"),altra="fila(D*(1+g/100),r,g)",da=3,esame="modello di Gordon con il dividendo corrente"),
   parte('giostre-dopo',"Il prezzo tra qualche anno","Quale sarà il prezzo tra {n} anni, subito dopo il dividendo di quell'anno?",dict(ris="M"),
    [("Anche il prezzo cresce come il dividendo","Tra {n} anni la fila dei dividendi è la stessa, ma ogni pezzo è più alto. Tutto è cresciuto {n} volte {g|del}.",[("{n} aumenti",r"@1+g/100|x@^{@n|n0@}=@k|n6@",""),("il prezzo tra {n} anni",r"@P|n2@\times@k|n6@=@ris|n2@","€")])],
    [("arr(P*(1+r/100)^n,2)","Hai fatto crescere il prezzo {r|del} l'anno. Una parte di quel guadagno esce con i dividendi: il prezzo sale solo {g|del}."),("arr(P*(1+g/100)^(n+1),2)","Hai contato un aumento di troppo. Il prezzo di oggi guarda già il dividendo dell'anno prossimo: fino all'anno {n} gli aumenti sono {n}."),
     ("arr(P*(1+g/100)^(n-1),2)","Hai contato un aumento in meno. Da oggi a quel giorno passano {n} anni."),("arr(P*(1+n*g/100),2)","Hai sommato {n} volte {g|il}. Ogni aumento si calcola sul prezzo dell'anno prima: si moltiplica.")],
-   prova=("Con il dividendo dell'anno {n+1}, il primo che riceve chi compra allora, deve tornare.",[("il dividendo dell'anno {n+1}",r"@E|x@\times@k|n6@=@H|n4@","€"),("il prezzo, un anno prima",r"@H|n4@\div@d|p@=@M|n2@","€")]),trucco="Crescita costante: prezzo, utile e dividendo salgono tutti allo stesso passo.",
-   ind="Se il dividendo cresce sempre allo stesso modo, che cosa fa il prezzo?",tol="max(0.05,arr(0.5/d,2))",altra="(fila(D*(1+g/100),r,g,1200)-fila(D*(1+g/100),r,g,n))*(1+r/100)**n",esame="prezzo atteso all'anno n"),
-  parte('giostre-meno',"Un punto di crescita in meno","Se la crescita fosse di un punto più bassa, cioè {f|il}, di quanto scenderebbe il prezzo di oggi?",dict(ris="S"),
-   [("Il prezzo con la crescita più bassa","Cambiano due cose. Il prossimo dividendo è un po' più piccolo, e sotto la divisione c'è un punto in più.",[("il dividendo tra un anno",r"@D|n2@\times@1+f/100|x@=@F|x@","€"),("quello che chiedono, meno la crescita",r"@r|p@-@f|p@=@d+1|p@",""),("il prezzo",r"@F|x@\div@d+1|p@=@N|n2@","€")]),
+   prova=("Con il dividendo dell'anno {n+1}, il primo che riceve chi compra allora, deve tornare.",[("il dividendo dell'anno {n+1}",r"@E|n4@\times@k|n6@=@H|n4@","€"),("il prezzo, un anno prima",r"@H|n4@\div@d|p@=@M|n2@","€")]),trucco="Crescita costante: prezzo, utile e dividendo salgono tutti allo stesso passo.",
+   ind="Se il dividendo cresce sempre allo stesso modo, che cosa fa il prezzo?",tol="max(0.05,arr(0.5/d,2))",forma=[("con le lettere",r"\A{P_n}=\B{P_0}\,(1+\D{g})^{\C{n}}")],legenda=lettere(("P_n","il prezzo tra n anni, dopo il dividendo"),"P_0","n","g"),altra="(fila(D*(1+g/100),r,g)-fila(D*(1+g/100),r,g,n))*(1+r/100)**n",da=3,esame="prezzo atteso all'anno n"),
+  parte('giostre-meno',"Un punto di crescita in meno","Se la crescita fosse di un punto più bassa, cioè {f|il}, di quanto scenderebbe il prezzo di oggi, in percentuale?",dict(ris="S"),
+   [("Il prezzo con la crescita più bassa","Cambiano due cose. Il prossimo dividendo è un po' più piccolo, e sotto la divisione c'è un punto in più.",[("il dividendo tra un anno",r"@D|n2@\times@1+f/100|x@=@F|n4@","€"),("quello che chiedono, meno la crescita",r"@r|p@-@f|p@=@d+1|p@",""),("il prezzo",r"@F|n4@\div@d+1|p@=@N|n2@","€")]),
     ("Di quanto scende, sul prezzo di prima","La differenza si divide per il prezzo da cui sei partito.",[("la differenza",r"@P|n2@-@N|n2@=@P-N|n2@","€"),("in percentuale",r"@P-N|n2@\div@P|n2@=@ris|p2@","")])],
    [("arr(100*(1-d/(d+1)),2)","Hai cambiato solo la divisione. Con meno crescita è più basso anche il prossimo dividendo."),("arr((P/N-1)*100,2)","Hai diviso la differenza per il prezzo nuovo. Un calo si misura sul prezzo di partenza."),
     ("arr(100*N/P,2)","Questa è la parte di prezzo che resta. La domanda chiede quella che va via."),("arr(P-N,2)","Questi sono gli euro. La domanda chiede la percentuale."),("1","Il prezzo non scende di un punto. Il punto sta sotto la divisione, dove i numeri sono piccoli: per questo pesa tanto.")],
    prova=("Togli questa percentuale dal prezzo di partenza: devi trovare quello nuovo.",[("il prezzo nuovo",r"@P|n2@\times(100\%-@ris|p2@)=@N|n2@","€")]),trucco="Più è piccola la differenza tra quello che chiedono e la crescita, più un punto pesa.",
-   ind="Rifai il prezzo da capo con la crescita nuova. Quali numeri cambiano?",u='%',fm='p2',tol="0.1",altra="100*(1-fila(D*(1+(g-1)/100),r,g-1,1200)/fila(D*(1+g/100),r,g,1200))",esame="sensibilità del prezzo alla crescita")])
+   ind="Rifai il prezzo da capo con la crescita nuova. Quali numeri cambiano?",u='%',fm='p2',tol="0.1",forma=[("il prezzo con la crescita nuova",r"\A{P'}=\dfrac{\B{D_0}\,(1+\D{g'})}{\C{r}-\D{g'}}"),("quanto scende",r"\dfrac{\E{P_0}-\A{P'}}{\E{P_0}}")],legenda=lettere(("P'","il prezzo con la crescita nuova"),"D_0","r",("g'","la crescita nuova, un punto più bassa"),"P_0"),altra="100*(1-fila(D*(1+(g-1)/100),r,g-1)/fila(D*(1+g/100),r,g))",da=6,esame="sensibilità del prezzo alla crescita")])
 SERRATURE=tocca("La società di serrature","Una società di serrature, inventata, farà tra un anno {u|e2} di utile per azione. Ne dà ai soci {k|il} e reinveste il resto. Il patrimonio rende {R|il} l'anno, anche quello nuovo: è il ROE. I soci chiedono {r|il} l'anno. Va avanti così per sempre.",
- num=dict(u=(1,8,.1),k=[40,45,55,60,65,70],R=(10,20,1),r=(7,12,.5)),primo=dict(u=3,k=60,R=15,r=9),
- se=["R>=r+2","g>=2","d>=2.5","P<=200","D*100==u*k","w==arr(D/(d/100)-u/(r/100),2)","arr(D/P*100,2)==d","abs(v-w)>=0.5","abs(100*w/P-w)>=0.5"],
+ num=dict(u=(1,8,.1),k=[40,45,55,60,65,70],R=(10,20,1),r=(7,12,.5)),primo=dict(u=3.5,k=40,R=12,r=10),
+ se=["R>=r+2","g>=2","d>=2.5","P<=200","D*100==u*k","abs(R*k/100-r)>=0.5","w==arr(D/(d/100)-u/(r/100),2)","arr(D/P*100,2)==d","abs(v-w)>=0.5","abs(100*w/P-w)>=0.5"],
  base=dict(b="100-k",g="arr(R*b/100,2)",d="arr(r-g,2)",D="arr(u*k/100,2)",P="arr(D/(d/100),2)",v="arr(u/(r/100),2)",w="arr(P-v,2)",Q="arr(D*(1+g/100),4)"),parti=[
-  parte('serrature-cresce',"La crescita","Di quanto cresce l'utile, ogni anno?",dict(ris="g"),
+  parte('serrature-cresce',"La crescita","Di quanto cresce l'utile ogni anno, in percentuale?",dict(ris="g"),
    [("La parte di utile che resta","Quella che non va ai soci.",r"100\%-@k|p@=@b|p@",""),("Quanto rende","I soldi nuovi rendono come i vecchi, {R|il}.",r"@R|p@\times@b|p@=@ris|p2@","")],
    [("arr(R*k/100,2)","Hai usato la parte che va ai soci. A far crescere l'utile è quella che resta: {b|il}."),("arr(r*b/100,2)","Hai usato quello che chiedono i soci. Conta quello che il patrimonio rende davvero: {R|il}."),("R","Questo è il ROE intero. Vale per chi tiene tutto l'utile.")],
-   prova=("Parti da 100 € di patrimonio: l'utile è {R|e0}. Quanto patrimonio c'è l'anno dopo?",[("resta dentro",r"@R|n2@\times@b|p@=@ris|n2@","€"),("l'anno dopo",r"100+@ris|n2@=@100+ris|n2@","€")]),trucco="Quanto rende, per quanto resta.",ind="Quale parte dell'utile non va ai soci?",u='%',fm='p2',tol="0.05",
-   altra="100*((80+80*R/100*(1-k/100))/80-1)",esame="crescita sostenibile, sustainable growth rate"),
+   prova=("Parti da 100 € di patrimonio: l'utile è {R|e0}. Quanto patrimonio c'è l'anno dopo?",[("resta dentro",r"@R|n2@\times@b|p@=@ris|n2@","€"),("l'anno dopo",r"100+@ris|n2@=@100+ris|n2@","€")]),trucco="Quanto rende, per quanto resta.",ind="Quale parte dell'utile non va ai soci?",u='%',fm='p2',tol="0.05",forma=[("con le lettere",r"\A{g}=\B{ROE}\cdot\C{b}")],legenda=lettere(("g","di quanto cresce l'utile ogni anno"),"ROE","b"),
+   altra="100*((80+80*R/100*(1-k/100))/80-1)",da=4,esame="crescita sostenibile, sustainable growth rate"),
   parte('serrature-prezzo',"Il prezzo di oggi","Quanto vale oggi un'azione?",dict(ris="P"),
    [("Il dividendo tra un anno","Ai soci va {k|il} dell'utile atteso.",r"@u|n2@\times@k|p@=@D|n2@","€"),("Il prezzo","Sotto va quello che chiedono i soci, meno la crescita.",[("quello che chiedono, meno la crescita",r"@r|p@-@g|p2@=@d|p2@",""),("il prezzo di oggi",r"@D|n2@\div@d|p2@=@ris|n2@","€")])],
    [("arr(u/(d/100),2)","Hai messo sopra tutto l'utile. Ma ai soci ne arriva {k|il}: il resto serve per crescere."),("arr(Q/(d/100),2)","Hai fatto crescere il dividendo di un anno. Ma viene dall'utile dell'anno prossimo: è già quello giusto."),
     ("arr(D/(r/100),2)","Hai diviso per {r|il} intero. La crescita va tolta."),("v","Questo è il valore di una società che dà via tutto l'utile e non cresce mai. È quello che serve nella prossima domanda.")],
-   prova=("Dividendo e crescita, insieme, devono fare quello che chiedono i soci.",[("il dividendo, diviso il prezzo",r"@D|n2@\div@ris|n2@=@d|p2@",""),("con la crescita",r"@d|p2@+@g|p2@=@r|p@","")]),trucco="Sopra quello che arriva ai soci, non tutto l'utile.",ind="Prima il dividendo, poi la formula.",tol="max(0.05,arr(0.5/d,2))",
-   altra="fila(u*k/100,r,100*((80+80*R/100*(1-k/100))/80-1),1200)",esame="modello di Gordon con crescita da ROE e parte tenuta"),
+   prova=("Dividendo e crescita, insieme, devono fare quello che chiedono i soci.",[("il dividendo, diviso il prezzo",r"@D|n2@\div@ris|n2@=@d|p2@",""),("con la crescita",r"@d|p2@+@g|p2@=@r|p@","")]),trucco="Sopra quello che arriva ai soci, non tutto l'utile.",ind="Prima il dividendo, poi la formula.",tol="max(0.05,arr(0.5/d,2))",forma=[("con le lettere",r"\A{P_0}=\dfrac{(1-\E{b})\,\B{u_1}}{\C{r}-\D{ROE}\cdot\E{b}}")],legenda=lettere("P_0","u_1","r","ROE","b"),
+   altra="fila(u*k/100,r,100*((80+80*R/100*(1-k/100))/80-1))",da=4,esame="modello di Gordon con crescita da ROE e parte tenuta"),
   parte('serrature-crescere',"Quanto vale la crescita","Quanti euro di quel prezzo vengono dalla crescita?",dict(ris="w"),
    [("Il valore senza crescita","Se la società desse ai soci tutto l'utile, resterebbe ferma a {u|e2} per sempre.",r"@u|n2@\div@r|p@=@v|n2@","€"),("La differenza","Il prezzo che hai trovato, meno quello di chi sta fermo.",r"@P|n2@-@v|n2@=@ris|n2@","€")],
    [("arr(P-D/(r/100),2)","Hai usato il dividendo. Ma una società ferma può dare ai soci tutto l'utile: {u|e2}."),("v","Questo è il valore senza crescita. La domanda chiede quello che c'è in più."),("arr(100*w/P,2)","Questa è la parte in percentuale. La domanda la chiede in euro.")],
-   prova=("Le due parti devono rifare il prezzo.",[("insieme",r"@v|n2@+@ris|n2@=@P|n2@","€")]),trucco="Se il ROE supera quello che chiedono i soci, questa differenza è positiva.",ind="Quanto varrebbe, con lo stesso utile ogni anno?",tol="max(0.05,arr(0.5/d,2))",
-   altra="fila(u*k/100,r,100*((80+80*R/100*(1-k/100))/80-1),1200)-fila(u,r,0,1200)",esame="valore attuale delle opportunità di crescita, PVGO")])
+   prova=("Le due parti devono rifare il prezzo.",[("insieme",r"@v|n2@+@ris|n2@=@P|n2@","€")]),trucco="Se il ROE supera quello che chiedono i soci, questa differenza è positiva.",ind="Quanto varrebbe, con lo stesso utile ogni anno?",tol="max(0.05,arr(0.5/d,2))",forma=[("con le lettere",r"\D{PVGO}=\A{P_0}-\dfrac{\B{u_1}}{\C{r}}")],legenda=lettere("P_0","u_1","r","PVGO"),
+   altra="fila(u*k/100,r,100*((80+80*R/100*(1-k/100))/80-1))-fila(u,r,0)",da=5,esame="valore attuale delle opportunità di crescita, PVGO")])
 BATTERIE=tocca("La società di batterie","Una società di batterie, inventata, pagherà {D|e2} per azione tra un anno e {E|e2} tra due anni. Dal terzo anno il dividendo cresce {g|del} l'anno, per sempre. I soci chiedono {r|il} l'anno.",
  num=dict(D=(.4,2,.1),E=(.6,3,.1),g=(2,5,.5),r=(8,12,.5)),primo=dict(D=1.2,E=1.7,g=5,r=10),
  se=["E/D>=1.2","E/D<=1.9","r-g>=2.5","P>=8","P==arr(D/q+E/q^2*(1+(1+g/100)/(d/100)),2)","S==arr(100*(1+g/100)/(d/100)*E/q^2/(D/q+E/q^2*(1+(1+g/100)/(d/100))),2)","arr(F/V*100,2)==d","arr(Y1*q-E,2)==V","arr(100*(A+T)/P,2)==arr(100-S,2)"],
  base=dict(d="r-g",q="1+r/100",F="arr(E*(1+g/100),6)",V="arr(F/(d/100),2)",A="arr(D/q,4)",B="arr((E+V)/q^2,4)",P="arr(A+B,2)",W="arr(V/q^2,4)",S="arr(W/P*100,2)",Y1="arr(P*q-D,4)",T="arr(E/q^2,4)"),parti=[
   parte('batterie-dopo',"Il valore tra due anni","Quanto varrà un'azione tra due anni, subito dopo il secondo dividendo?",dict(ris="V"),
-   [("Il terzo dividendo","È il primo della crescita regolare: quello prima, più alto {g|del}.",r"@E|n2@\times@1+g/100|x@=@F|x@","€"),("Il valore, un anno prima","Sopra va il terzo dividendo, quindi il risultato è il valore tra due anni.",[SOTTO,("il valore tra due anni",r"@F|x@\div@d|p@=@ris|n2@","€")])],
+   [("Il terzo dividendo","È il primo della crescita regolare: quello prima, più alto {g|del}.",r"@E|n2@\times@1+g/100|x@=@F|n4@","€"),("Il valore, un anno prima","Sopra va il terzo dividendo, quindi il risultato è il valore tra due anni.",[SOTTO,("il valore tra due anni",r"@F|n4@\div@d|p@=@ris|n2@","€")])],
    [("arr(E/(d/100),2)","Hai messo sopra il secondo dividendo. Ma tra due anni è già stato pagato: chi compra allora parte dal terzo."),("arr(F*(1+g/100)/(d/100),2)","Hai fatto crescere il dividendo due volte. Dal secondo al terzo passa un anno solo."),("arr(F/(r/100),2)","Hai diviso per {r|il} intero. La crescita va tolta.")],
-   prova=("Chi compra quel giorno guadagna il dividendo dopo, più la crescita.",[("il dividendo, diviso il prezzo",r"@F|x@\div@ris|n2@=@d|p2@",""),("con la crescita",r"@d|p@+@g|p@=@r|p@","")]),trucco="Dopo il secondo dividendo, il primo che conta è il terzo.",ind="Quale dividendo riceve per primo chi compra tra due anni?",tol="max(0.03,arr(0.5/d,2))",
-   altra="(fila(E,r,g,1200,2)-E/(1+r/100)**2)*(1+r/100)**2",esame="valore terminale, terminal value"),
+   prova=("Chi compra quel giorno guadagna il dividendo dopo, più la crescita.",[("il dividendo, diviso il prezzo",r"@F|n4@\div@ris|n2@=@d|p2@",""),("con la crescita",r"@d|p@+@g|p@=@r|p@","")]),trucco="Dopo il secondo dividendo, il primo che conta è il terzo.",ind="Quale dividendo riceve per primo chi compra tra due anni?",tol="max(0.03,arr(0.5/d,2))",forma=[("con le lettere",r"\A{P_2}=\dfrac{\B{D_2}\,(1+\D{g})}{\C{r}-\D{g}}")],legenda=lettere(("P_2","il prezzo tra due anni, dopo il secondo dividendo"),("D_2","il secondo dividendo"),"r",("g","la crescita dal terzo anno in poi")),
+   altra="(fila(E,r,g,da=2)-E/(1+r/100)**2)*(1+r/100)**2",da=3,esame="valore terminale, terminal value"),
   parte('batterie-oggi',"Il prezzo di oggi","Quanto vale oggi un'azione?",dict(ris="P"),
    [("Tutto riportato a oggi","Il secondo dividendo e il valore di quel giorno hanno la stessa data: si sommano prima.",[("il primo dividendo",r"@D|n2@\div@q|x@=@A|n4@","€"),("il secondo, con tutto quello che viene dopo",r"(@E|n2@+@V|n2@)\div@q|x@^{2}=@B|n4@","€")]),("La somma","Sono visti da oggi tutti e due.",r"@A|n4@+@B|n4@=@ris|n2@","€")],
    [("arr(B,2)","Hai dimenticato il dividendo del primo anno."),("arr(A+E/q^2+V,2)","Hai aggiunto il valore di allora senza riportarlo a oggi. È lontano due anni: si divide due volte."),("arr(A+E/q^2+V/q^3,2)","Hai diviso tre volte il valore trovato con la formula. Ma quello è già il valore tra due anni: due divisioni."),
     ("arr(D/(d/100),2)","Hai usato la formula dal primo dividendo. Ma tra il primo e il secondo la crescita è diversa: la formula si usa solo da quando è regolare.")],
-   prova=("Vivi i due anni: la cifra cresce {r|del}, e ogni volta incassi un dividendo. Alla fine resta il valore di allora.",[("dopo il primo anno",r"@ris|n2@\times@q|x@-@D|n2@=@Y1|n4@","€"),("dopo il secondo",r"@Y1|n4@\times@q|x@-@E|n2@=@V|n2@","€")]),trucco="Conta a mano finché la crescita cambia, poi una divisione sola.",ind="Che cosa incassi tra un anno? E tra due, se poi vendi?",tol="max(0.03,arr(0.5/d,2))",
-   altra="D/(1+r/100)+fila(E,r,g,1200,2)",esame="modello a due stadi, two-stage dividend discount model"),
-  parte('batterie-parte',"Quanto arriva dopo","Quale parte del prezzo di oggi viene dai dividendi dopo il secondo?",dict(ris="S"),
+   prova=("Vivi i due anni: la cifra cresce {r|del}, e ogni volta incassi un dividendo. Alla fine resta il valore di allora.",[("dopo il primo anno",r"@ris|n2@\times@q|x@-@D|n2@=@Y1|n4@","€"),("dopo il secondo",r"@Y1|n4@\times@q|x@-@E|n2@=@V|n2@","€")]),trucco="Conta a mano finché la crescita cambia, poi una divisione sola.",ind="Che cosa incassi tra un anno? E tra due, se poi vendi?",tol="max(0.03,arr(0.5/d,2))",forma=[("con le lettere",r"\A{P_0}=\dfrac{\B{D_1}}{1+\C{r}}+\dfrac{\B{D_2}+\D{P_2}}{(1+\C{r})^{2}}")],legenda=lettere("P_0",(r"D_1,\ D_2","i primi due dividendi"),"r",("P_2","il prezzo tra due anni, dopo il secondo dividendo")),
+   altra="D/(1+r/100)+fila(E,r,g,da=2)",da=1,esame="modello a due stadi, two-stage dividend discount model"),
+  parte('batterie-parte',"Quanto arriva dopo","Quale parte del prezzo di oggi viene dai dividendi dopo il secondo, in percentuale?",dict(ris="S"),
    [("I dividendi dopo il secondo, visti da oggi","Tra due anni valgono {V|e2}. Si riportano a oggi con due divisioni.",r"@V|n2@\div@q|x@^{2}=@W|n4@","€"),("La parte sul prezzo","Dividi per il prezzo che hai appena trovato.",r"@W|n4@\div@P|n2@=@ris|p2@","")],
    [("arr(100*V/P,2)","Hai diviso il valore tra due anni per il prezzo di oggi. Sono due date diverse: prima si riporta tutto a oggi."),("arr(100-S,2)","Questa è la parte dei primi due dividendi. La domanda chiede il resto."),("arr(100*B/P,2)","Hai contato anche il secondo dividendo. La domanda parte da quello dopo.")],
-   prova=("I primi due dividendi, visti da oggi, devono fare la parte che manca a 100.",[("il primo",r"@D|n2@\div@q|x@=@A|n4@","€"),("il secondo",r"@E|n2@\div@q|x@^{2}=@T|n4@","€"),("la loro parte sul prezzo",r"(@A|n4@+@T|n4@)\div@P|n2@=@100-S|p2@","")]),trucco="Quasi tutto il prezzo sta negli anni lontani. Per questo la crescita di lungo periodo pesa così tanto.",ind="Porta prima quel valore a oggi.",u='%',fm='p2',tol="0.1",
-   altra="100*fila(E*(1+g/100),r,g,1200,3)/(D/(1+r/100)+fila(E,r,g,1200,2))",esame="peso del valore terminale sul prezzo")])
-appello("Quanto vale un'azione","Come un compito vero: tre esercizi e due domande di teoria, in 40 minuti. Servono carta, penna e calcolatrice. Scrivi i risultati con due cifre dopo la virgola. Nei passaggi tieni tutte quelle della calcolatrice.",[GIOSTRE,SERRATURE,BATTERIE],[
+   prova=("I primi due dividendi, visti da oggi, devono fare la parte che manca a 100.",[("il primo",r"@D|n2@\div@q|x@=@A|n4@","€"),("il secondo",r"@E|n2@\div@q|x@^{2}=@T|n4@","€"),("la loro parte sul prezzo",r"(@A|n4@+@T|n4@)\div@P|n2@=@100-S|p2@","")]),trucco="Quasi tutto il prezzo sta negli anni lontani. Per questo la crescita di lungo periodo pesa così tanto.",ind="Porta prima quel valore a oggi.",u='%',fm='p2',tol="0.1",forma=[("con le lettere",r"\dfrac{\B{P_2}}{(1+\C{r})^{2}}\div\A{P_0}")],legenda=lettere("P_0",("P_2","il prezzo tra due anni, dopo il secondo dividendo"),"r"),
+   altra="100*fila(E*(1+g/100),r,g,da=3)/(D/(1+r/100)+fila(E,r,g,da=2))",da=2,esame="peso del valore terminale sul prezzo")])
+appello("Quanto vale un'azione","È fatto come un compito vero: tre aziende da valutare e due domande di teoria. Tieni vicino carta e penna. Scrivi i risultati con due cifre dopo la virgola. Nei passaggi, invece, tieni tutte quelle della calcolatrice.",[GIOSTRE,SERRATURE,BATTERIE],[
  chiede("Dimostri che il prezzo di un'azione è la somma dei dividendi futuri, portati a oggi. Quale condizione serve?",[
    ("Chi tiene l'azione un anno incassa il dividendo e il prezzo di vendita: P₀ = (D₁ + P₁) ÷ (1 + r)",18),
    ("Chi compra tra un anno fa lo stesso conto: P₁ = (D₂ + P₂) ÷ (1 + r). Quindi si può sostituire",18),
@@ -369,7 +373,7 @@ appello("Quanto vale un'azione","Come un compito vero: tre esercizi e due domand
    ("Se la condizione salta resta una bolla: una parte di prezzo che cresce di r l'anno, e che nessun dividendo sostiene",30)],
   "Parto da chi compra oggi e vende tra un anno. Incassa D₁ e P₁, e chiede r. Quindi P₀ = (D₁ + P₁) ÷ (1 + r).\nMa P₁ è il prezzo che paga chi compra tra un anno, e lui fa lo stesso conto: P₁ = (D₂ + P₂) ÷ (1 + r). Lo metto al posto di P₁. Poi faccio lo stesso con P₂, e così via.\nDopo n passi ho la somma dei primi n dividendi scontati, più Pₙ ÷ (1 + r)ⁿ.\nFaccio crescere n. Se il prezzo cresce meno di r, l'ultimo pezzo va a zero, e resta solo la somma di tutti i dividendi scontati. È questa la condizione.\nIl risultato non dipende da quanto tengo l'azione. Anche chi la tiene un anno solo conta tutti i dividendi dopo: stanno dentro il prezzo a cui la rivende.",
   incalza=("Nella dimostrazione ha usato la crescita costante?","No. Vale per qualsiasi fila di dividendi: fermi, che saltano un anno, che calano. La crescita costante serve solo dopo, per passare dalla somma alla formula di Gordon."),
-  traccia="parti da chi compra oggi e rivende tra un anno."),
+  traccia="parti da chi compra oggi e rivende tra un anno.",da=1),
  chiede("Un'azienda decide di trattenere più utili per crescere di più. Il prezzo della sua azione sale sempre? Spieghi perché.",[
    ("La crescita viene dagli utili che restano in azienda: g = ROE × b, dove b è la parte tenuta",18),
    ("Trattenere di più alza la crescita, ma abbassa il prossimo dividendo",18),
@@ -380,4 +384,4 @@ appello("Quanto vale un'azione","Come un compito vero: tre esercizi e due domand
    ("Chi non ha progetti che rendono più di r fa meglio a dare gli utili ai soci",30)],
   "No, non sempre. La crescita è il ROE per la parte di utile tenuta. Se l'azienda trattiene di più, la crescita sale ma il prossimo dividendo scende. Sono due effetti contrari.\nChi vince dipende da un confronto: quanto rendono i soldi trattenuti e quanto chiedono i soci, r.\nFaccio un esempio. L'utile atteso è 3 € per azione e i soci chiedono il 10%. Se l'azienda distribuisce tutto, l'azione vale 30 €. Adesso trattiene il 40% dell'utile, e il dividendo scende a 1,80 €. Se quei soldi rendono il 15%, la crescita è il 6%: 1,80 diviso 4% fa 45 €. Se rendono il 5%, la crescita è il 2%: 1,80 diviso 8% fa 22,50 €. Se rendono il 10%, la crescita è il 4%: 1,80 diviso 6% fa ancora 30 €.\nQuindi crescere crea valore solo quando i progetti nuovi rendono più di quello che chiedono i soci. Se rendono meno, l'azienda diventa più grande e l'azione vale meno.",
   incalza=("E se l'azienda cresce vendendo azioni nuove, invece di trattenere utili?","Il confronto è lo stesso. I soldi nuovi creano valore solo se rendono più di r. Cambia da dove arrivano, non quanto devono rendere."),
-  traccia="parti da dove viene la crescita, poi confronta ROE e r.")],minuti=40)
+  traccia="parti da dove viene la crescita, poi confronta ROE e r.",da=4)],minuti=40)
