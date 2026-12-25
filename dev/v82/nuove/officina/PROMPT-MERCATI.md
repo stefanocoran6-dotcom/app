@@ -156,7 +156,7 @@ Oltre alle cinque voci di `AUTORI.md`, per ogni lezione rispondi sì a tutte:
 
 ## 8. Gli errori che tornano
 
-Li hanno trovati, uno per uno, i lettori «da zero» sui capitoli dei Fondi e delle Azioni già scritti con questo prompt. Controlla questi per primi: sono quelli che chi scrive non vede.
+Li hanno trovati, uno per uno, i lettori «da zero» e i professori sui capitoli dei Fondi e delle Azioni già scritti con questo prompt. Controlla questi per primi: sono quelli che chi scrive non vede.
 
 | Che cosa succede | Com'era | Com'è adesso |
 |---|---|---|
@@ -181,5 +181,9 @@ Li hanno trovati, uno per uno, i lettori «da zero» sui capitoli dei Fondi e de
 | **La spiegazione non torna alla domanda d'inizio** | finisce parlando del settore | l'ultimo passo la ripete: «il settore vende il 20% in più, tu guadagni il 30% in meno» |
 | **Una potenza scritta e basta** | 1,072 con un 20 piccolo | «si moltiplica per 1,072 venti volte», e in piccolo le prime due |
 | **Un numero troppo piccolo per dire qualcosa** | lo 0,00125% dell'azienda | «una azione ogni 80.000» |
+| **Una regola detta senza eccezioni** | «chi è in Borsa non può creare azioni a voto plurimo» | «di regola non può», con l'eccezione che conta e la fonte. Prima di scrivere sempre, mai, tutti, solo, chiediti chi potrebbe smentirti |
+| **Un nome messo sulla grandezza sbagliata** | «30 milioni prima di interessi e tasse», ma erano anche prima degli ammortamenti | si dice che cosa è già stato tolto e che cosa no: ammortamenti, interessi, tasse, inflazione, dividendi |
+| **Una data o un paese che manca** | «Buffett scrive nel 2007», «sul dividendo estero restano 62,90 €» | la lettera è sul 2007 e uscì nel 2008; il conto vale con una banca italiana |
+| **La morale del gioco promette una strada sola** | «si vince costruendo poco e con il campo coperto», ma si vince anche senza | prova tutte le strade del gioco, poi scrivi la frase finale che resta vera in tutte |
 
 Tre cose sulla forma: le etichette degli oggetti in apertura stanno sotto le 14 lettere, altrimenti gli oggetti si rimpiccioliscono; in apertura niente figura se il testo è già di quattro righe, perché la domanda la copre; una lezione può arrivare a 1.450 parole se ogni passo serve: non si toglie un passaggio per stare più corti.
