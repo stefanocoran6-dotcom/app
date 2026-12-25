@@ -27,6 +27,7 @@ for l in LEZ:
             if v[1]: z['x']=scrivi.T(v[1])
             if v[2]: z['ob']=scrivi.T(v[2])
             if v[3]: z['obc']=v[3]
+    if 'parti' in m and not m.get('meta'): guaio(l,f"l'esercizio ha {len(m['parti'])} prove ma in cima manca la frase grande che dice che cosa si fa in tutto: aggiungi nel file del capitolo consegna('{s}',\"…\"), con un verbo (compila, trova, scegli) e senza punto finale")
     if s in RIGHE: m['secchi']=RIGHE[s][0]; m['scene']=[[scrivi.T(RIGHE[s][1][r[0]]),*r[1:]] for r in m['scene']]
 # le risposte cambiano posto, sempre allo stesso modo
 def sparge(l,q,n):
@@ -99,8 +100,8 @@ for l in LEZ:
     if (l['corso'],l['cap']) in FINITI:
         f=next((p for p in l['passi'] if p['k']=='formula'),None)
         if f and not f.get('esame'): guaio(l,"mancano i nomi d'esame")
+    l['minuti']=7 if diversa else 3+round(strada(l)/180)  # 180 parole al minuto, più tre minuti per giocare e per i tasti (misurato): è quello che promette la strada
     if (l['corso'],l['cap']) in SPIEGATI:
-        l['minuti']=7 if diversa else 3+round(strada(l)/180)  # 180 parole al minuto, più tre minuti per giocare e per i tasti (misurato): è quello che promette il palazzo
         for q in (p['q'] for p in l['passi'] if p['k']=='stima'):
             if not q.strip().endswith('?'): guaio(l,f"la domanda d'inizio non finisce con il punto interrogativo: «{q[-60:]}»")
         for d in (p for p in l['passi'] if p['k']=='disegno'):

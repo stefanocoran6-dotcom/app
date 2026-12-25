@@ -260,6 +260,8 @@ function verifica(){
    const attuale=v.filter(e=>e.x.n===n+1);
    const iniziato=n>0&&attuale.length>1;
    completa(iniziato?[...finiti,attuale[0]]:finiti);
+   // chi ha cominciato un capitolo ha anche il segnalibro: l'app lo mette quando apre la lezione (segna91). Conta quando le lezioni dopo sono tutte nuove
+   if(iniziato)s2set(s=>({cammino91:{...s.cammino91,posizioni:{[r.id]:attuale[0].id}}}));
    const s=s2get(),q=quartiere95(c,corso94(c,s).p,s);
    assert.equal(q.righe.length,tot,c.code);
    assert.equal(q.costruiti,n,c.code);

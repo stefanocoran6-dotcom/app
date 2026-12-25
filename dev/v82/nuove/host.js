@@ -11,12 +11,12 @@ function ordina100(x,righe){
  const nuove=P.lez.filter(l=>l.c===x.n),usate=new Set(),fuori=[];
  for(const n of nuove){
   const base0=!n.da.length&&(fuori.findLast(r=>r.screen==='lezione')||righe.find(r=>r.screen==='lezione'));
-  if(base0){fuori.push({...base0,id:'nuova:'+n.id,key:'nuova:'+n.id,titolo:n.t,obiettivo:'5 min',min:5,nuova:{...n,chiavi:[],ls:[]}});continue}
+  if(base0){fuori.push({...base0,id:'nuova:'+n.id,key:'nuova:'+n.id,titolo:n.t,obiettivo:n.m+' min',min:n.m,nuova:{...n,chiavi:[],ls:[]}});continue}
   const da=n.da.map(titolo100),vecchie=righe.filter(r=>r.screen==='lezione'&&da.includes(titolo100(r.titolo)));
   if(!vecchie.length){console.error('Lezione nuova senza origine',n.t);return righe}
   vecchie.forEach(r=>usate.add(r));
   const chiavi=vecchie.map(r=>r.key),base=vecchie[0];
-  fuori.push({...base,tipo:base.tipo,titolo:n.t,obiettivo:'5 min',min:5,nuova:{...n,chiavi,ls:vecchie.map(r=>r.l)}});
+  fuori.push({...base,tipo:base.tipo,titolo:n.t,obiettivo:n.m+' min',min:n.m,nuova:{...n,chiavi,ls:vecchie.map(r=>r.l)}});
   for(const r of righe)if(r.screen!=='lezione'&&chiavi.includes(r.key)&&!codaTipi100.test(r.id)&&!usate.has(r)){usate.add(r);fuori.push(r)}
  }
  return fuori.concat(righe.filter(r=>!usate.has(r)));

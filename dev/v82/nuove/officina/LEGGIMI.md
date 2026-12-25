@@ -84,7 +84,7 @@ Prima di darlo a qualcuno:
 - scelta: `scelte=dict(opz=[[nome,descrizione,esito,1 o 0]],difendi=d3(…))`
 - abbinamento: `coppie=[[a,b,perché]]`; disegno: `disegna=dict(x,veri,noti,min,max,step,u,vicino)`; stime: `stime=[dict(q,min,max,step,giusto,vicino,unita,dopo)]`
 - lancio: `lancia=dict(nomi=[…],esito="quale colonna, da 0",vale="quanto vale u",quanti=[1,10,100],forti=[colonne arancioni],val=[…con n, s, f0, f1…],ok="n>=200",attesi=[quante volte in media])`; con `vero`, `mezzo`, `x` e `attesi` = i centri, al posto delle colonne ci sono gli intervalli. Il caso è `caso()` (da 0 a 1) o `gauss()`
-- prova finale: `parti=[…giochi con x, meta e fatto, oppure d3]`
+- prova finale: `parti=[…giochi con x, meta e fatto, oppure d3]`. Anche un esercizio a pezzi ha la sua `meta` in cima: dice in una riga che cosa si fa in tutto («Compra un ETF: compila l'ordine, poi trova l'errore»). Senza, il controllo si ferma
 
 Conti nei giochi: `+ - * / ^`, confronti (`==` per l'uguale), `& |`, `se(c,a,b)`, `min max abs giu su arr ln exp rad N rata residuo va`. Formati: `e0 e2 %0 %1 n0 n1`, con `+` davanti per il segno.
 

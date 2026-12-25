@@ -37,8 +37,9 @@ for k in BASI:
 P={}
 for c in out:
     if not all('scena' in l for x in c['cap'] for l in x['lez']): continue
+    M={(x['n'],l['i']):l['m'] for x in c['cap'] for l in x['lez']}  # i minuti veri: li scrive la strada
     P[c['k']]={'area':C[c['k']]['area'],'cap':{str(x['n']):{k:x[k] for k in('q','storia','sai')} for x in c['cap']},
-        'lez':[{'id':l['id'],'c':l['c'],'i':l['i'],'t':l['t'],'p':l['p'],'s':l['s'],'da':l['d']} for l in L if l['k']==c['k']]}
+        'lez':[{'id':l['id'],'c':l['c'],'i':l['i'],'t':l['t'],'p':l['p'],'s':l['s'],'da':l['d'],'m':M[l['c'],l['i']]} for l in L if l['k']==c['k']]}
 json.dump(P,open(QUI+'programma.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 for c in out:
     for x in c['cap']:
