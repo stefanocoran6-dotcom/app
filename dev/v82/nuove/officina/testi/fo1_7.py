@@ -8,7 +8,6 @@ KIDUNO=("Documento con le informazioni chiave (KID) di un fondo europeo 2×, 16 
 MINUS=("Banca d'Italia, Economia per tutti: minusvalenze, quando le perdite riducono le imposte","https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/minusvalenze-quando-le-perdite-sugli-investimenti-riducono-le-imposte/")
 TUF39=("Testo unico della finanza, articolo 39-novies: il rimborso nei fondi chiusi","https://brocardi.it/testo-unico-intermediazione-finanziaria/parte-ii/titolo-iii/capo-ii/sezione-iii/art39novies.html")
 PALAZZI=("Banca d'Italia, «Focus sull'industria dei fondi immobiliari retail», 2017","https://www.bancaditalia.it/media/approfondimenti/2017/fondi-immobiliari-retail/index.html")
-QEF59=("Banca d'Italia, Questioni di Economia e Finanza n. 59, 2009: lo sconto dei fondi immobiliari quotati","https://www.bancaditalia.it/pubblicazioni/qef/2009-0059/QEF_59.pdf")
 
 # ------------------------------------------------------------------ 1. il doppio di un giorno
 ck(100*1.25*.8,100); ck(100*1.5*.6,90); ck(100*1.1*1.1,121); ck(100*1.2*1.2,144)
@@ -45,7 +44,7 @@ L('Fo1',7,1,
     (r"(1+Lu)(1-Lu)=1-L^2u^2","lo stesso per il fondo. Con L uguale a 2 gli manca quattro volte tanto, non due"),
     (r"\ln(1+Lr)\approx Lr-\tfrac12\,L^2r^2","tanti giorni si moltiplicano. Con i logaritmi, il tasto ln, i prodotti diventano somme. Per movimenti piccoli vale questa approssimazione"),
     (r"\dfrac{V}{C}\approx\Big(\dfrac{I_1}{I_0}\Big)^{L}\,e^{-\frac{L^2-L}{2}\,\sigma^2T}","sommi tutti i giorni. \\(I_0\\) e \\(I_1\\) sono la Borsa all'inizio e alla fine. Il primo pezzo premia chi va sempre dalla stessa parte. Il secondo toglie quello che costa oscillare")],
-   "Con L uguale a 2, la frazione nell'esponente fa 1. Mettiamo un'oscillazione del 20% in un anno, normale per le azioni, e la Borsa ferma, a +10% o a +30%.\n#la frazione|(2^2 − 2) ÷ 2|1\n#quello che lascia l'oscillazione|e^(−0,20^2)|0,9608\n#se la Borsa è ferma|0,9608 − 1|−3,92%\n#se fa +10%|1,10^2 × 0,9608 − 1|16,26%\n#il doppio sarebbe|10% × 2|20%\n#se fa +30%|1,30^2 × 0,9608 − 1|62,38%\n#il doppio sarebbe|30% × 2|60%\nCon una salita piccola perde l'oscillazione, con una grande vince la strada dritta.",
+   "Con L uguale a 2, la frazione nell'esponente fa 1. Mettiamo un'oscillazione del 20% in un anno, normale per le azioni, e la Borsa ferma, a +10% o a +30%.\n#la frazione|(2^2 − 2) ÷ 2|1\n#quello che lascia l'oscillazione|e^(−0,20^2)|0,96079\n#se la Borsa è ferma|0,96079 − 1|−3,92%\n#se fa +10%|1,10^2 × 0,96079 − 1|16,26%\n#il doppio sarebbe|10% × 2|20%\n#se fa +30%|1,30^2 × 0,96079 − 1|62,37%\n#il doppio sarebbe|30% × 2|60%\nCon una salita piccola perde l'oscillazione, con una grande vince la strada dritta.",
    "Se la Borsa salisse ogni giorno della stessa misura, \\(\\sigma\\) sarebbe zero. Resterebbe solo il primo pezzo, e con +10% il fondo farebbe 1,10 × 1,10 − 1 = 21%: più del doppio."),
   quandono("Che cosa cambia nei prodotti veri","Il conto della lezione è pulito. Nei prodotti veri ci sono altre voci.",
    [("Il prestito costa","Mettiamo interessi del 3% l'anno sui 100 € presi a prestito, e un costo annuo dello 0,6% sui tuoi 100.\n#gli interessi|100 × 3%|3 €\n#il costo del fondo|100 × 0,6%|0,60 €\n#in un anno|3 + 0,60|3,60 €\nLi paghi anche se la Borsa sta ferma."),
@@ -61,7 +60,7 @@ L('Fo1',7,1,
  adesso="Il doppio vale un giorno alla volta, non per un mese intero.",scena=[['montagneRusse','+25%, poi −20%'],['megafono','fai il doppio!',1]],serve="Ba2.2.1",
  vero="Nell'app della tua banca cerca i fondi con «2×», «leveraged» o «daily» nel nome. Apri il KID, il foglio con rischi e costi, e leggi per quanto tempo consiglia di tenerli. Non serve comprare niente: serve a riconoscerli.",
  fonti=[ZERO,KIDUNO,TETTO,MINUS])
-ck(fondo2([-.1,-.1]),64); ck(fondo2([.25,-.2],-1),90); ck(1.1**2*math.exp(-.04)-1,.1626,.00005); ck(1.3**2*math.exp(-.04)-1,.6238,.0001)
+ck(fondo2([-.1,-.1]),64); ck(fondo2([.25,-.2],-1),90); ck(1.1**2*math.exp(-.04)-1,.1626,.00005); ck(1.3**2*math.exp(-.04)-1,.6237,.0001)
 
 # ------------------------------------------------------------------ 2. lo sconto
 ck(90*.8,72); ck(18/90,.2); ck(90*.9,81); ck(60*.8,48); ck(60*.9,54); ck((40-34)/40,.15); ck(.9*(.8/.9)-1,-.2); ck((1/.9)**.2-1,.0213,.00005); ck(1-.98**5,.0961,.00005); ck(1.2**(1/3)-1,.0627,.00005)
@@ -100,7 +99,7 @@ L('Fo1',7,2,
   quandono("Uno sconto può essere il prezzo giusto","Prima di chiamarlo affare, chiediti da dove viene.",
    [("Il fondo costa tanto ogni anno","Mettiamo un costo del 2% l'anno, e cinque anni alla fine.\n#ogni anno resta|1 − 2%|0,98\n#dopo cinque anni resta|0,98^5|0,9039\n#se ne va in costi|1 − 0,9039|9,61%\nUno sconto del 10% copre appena i costi che pagherai."),
     ("Il valore è una stima","I palazzi non hanno un prezzo ogni giorno. Il valore lo calcola un esperto, ogni tanto. Se il fondo deve vendere in fretta, può incassare di meno."),
-    ("La fine è vicina e c'è una data","Mettiamo che i palazzi siano già venduti, e i soldi già in cassa. Allora lo sconto ha un motivo per chiudersi: la data. La Banca d'Italia ha studiato i fondi di palazzi italiani in Borsa tra il 2003 e il 2008. Lo sconto tendeva a ridursi verso la fine."),
+    ("La fine è vicina e c'è una data","Mettiamo che i palazzi siano già venduti, e i soldi già in cassa. Allora lo sconto ha un motivo per chiudersi: la data. Senza una data può durare anni: nel 2017 la Banca d'Italia scriveva che nei fondi di palazzi italiani in Borsa la distanza tra prezzo e valore era grande, e non si chiudeva."),
     ("Il fondo è un ETF","Alcune banche possono portare quote al fondo e avere in cambio le azioni che ci sono dentro. Se la quota costa meno, ci guadagnano, e comprando la riavvicinano al valore. Per questo di solito la differenza è piccola. In un fondo chiuso questa porta non c'è.")],
    "Il contrario dello sconto si chiama **premio**. Mettiamo che tu paghi 105 € quello che ne vale 100. Qui premio non vuol dire regalo. Vuol dire che paghi di più."),
   spiega(("Che cos'è lo sconto di un fondo?",["quanto il prezzo in Borsa sta sotto il valore di una quota","in percentuale del valore"]),
@@ -110,7 +109,7 @@ L('Fo1',7,2,
     "Il valore è sceso, ma lo sconto era più grande.\n#paghi|200 − 200 × 25%|150 €\n#guadagni|180 − 150|30 €\n#in tutto|30 ÷ 150|20%\n#ogni anno|1,20^(1 ÷ 3) − 1|6,27%"))],
  adesso="Prima di comprare a sconto chiedo: come esco, e quando?",scena=[['condominio','vale 100 €'],['targhetta','lo paghi 90 €',1]],serve="Fo1.1.1",
  vero="La prossima volta che leggi «a sconto», cerca tre cose: di che giorno è il valore, quante quote si scambiano ogni giorno, quando finisce il fondo. Se ne manca una, non sai ancora se è un affare.",
- fonti=[PALAZZI,QEF59,TUF39,MINUS])
+ fonti=[PALAZZI,TUF39,MINUS])
 
 racconto('Fo1',7,"Al pronto intervento arrivano i prodotti che sembravano semplici. Rally, vestito da pompiere, ne ha comprati due: uno promette il doppio, l'altro è in saldo. Suona la sirena per tutti e due.",
  ["dire quanto puoi perdere con un prodotto 2×","capire perché due giorni non fanno il doppio","leggere uno sconto e chiederti come uscirai"])

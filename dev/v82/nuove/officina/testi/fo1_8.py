@@ -12,16 +12,17 @@ TUF39=("Testo unico della finanza, articolo 39-novies: il rimborso nei fondi chi
 ck(3*2*12,72); ck(6/94,.0638,.00005); ck(2/300,.0067,.00005); ck((1200-8)*.7,834.4)
 def costo(k,f,m,i): return f/k+m*i*(k-1)/2      # al mese: la commissione divisa per i mesi, più l'attesa
 ck(min(range(1,13),key=lambda k:costo(k,2,100,.05/12)),3); ck(min(range(1,13),key=lambda k:costo(k,2,250,.004)),2); ck(math.sqrt(4/(100*.05/12)),3.098,.001)
-ck(sum(range(12))*100*.05/12,27.5); ck(sum(range(6))*200*.06/12,15); ck(30*16+90,570)
+ck(sum(range(12))*100*.05/12,27.5); ck(sum(range(6))*200*.06/12,15); ck(30*16+90,570); ck(5*4+100*.05/12*3*4,25); ck(5+27.5,32.5); assert min((4*12,'4'),(32.5,'dic'),(12,'mese'),(25,'trim'))[1]=='mese'
 ck(10*10+10*20,300); ck(300/20,15); ck(300/(150/10+150/20),13.33)
 L('Fo1',8,1,
  stima("Nora mette da parte 100 € al mese. Ogni mese vorrebbe comprare tre **fondi**, cioè tre casse comuni che comprano pezzi di tante aziende. Ogni volta che compra un fondo, la banca prende 2 €.","In un anno, quanto paga alla banca?",0,144,6,72,6,"€",
   "72 €: tre acquisti al mese, per dodici mesi. Ogni 100 € che mette, 6 se ne vanno prima di cominciare.",esito="Paga"),
  guarda(fig('colonne',x=["3 al mese","1 al mese","1 ogni 3 mesi"],s=[["","c",[72,0,0]],["","g",[0,24,0]],["","m",[0,0,8]]],et='e0',max=84,lab="Quanto paga Nora alla banca in un anno con tre piani diversi: 72, 24 e 8 euro"),None,None),
- fai('scelta',"Nora cambia banca: adesso ogni acquisto costa 4 €. Mette sempre 100 € al mese. Mettiamo che i soldi nel fondo rendano il 5% l'anno, e fermi sul conto niente.","Scegli il piano di Nora","-",
-  scelte=dict(opz=[["Quattro fondi, ogni mese","25 € per ciascuno, dodici mesi l'anno","Ogni mese paga quattro volte.\n#ogni mese|4 × 4|16 €\n#ogni 100 € che mette|16 ÷ 100|16%\n#in un anno|16 × 12|192 €",0],
-    ["Un fondo mondiale, ogni tre mesi","300 € alla volta, quattro volte l'anno","Paga poco, e i soldi aspettano poco.\n#ogni volta|4 ÷ 300|1,3%\n#in un anno|4 × 4|16 €",1],
-    ["Un fondo mondiale, a dicembre","1.200 € in una volta sola","Paga 4 € soltanto, ma i soldi restano fermi per mesi. I 100 € di gennaio aspettano 11 mesi, quelli di febbraio 10, e così via.\n#i mesi di attesa, in tutto|11 × 12 ÷ 2|66\n#100 € in un mese renderebbero|100 × 5% ÷ 12|0,4167 €\n#non guadagna|0,4167 × 66|27,50 €",0]],
+ fai('scelta',"Nora cambia banca. Qui l'acquisto automatico di ogni mese costa 1 € per fondo. Un ordine fatto a mano costa 5 €. Mette sempre 100 € al mese. Mettiamo che i soldi nel fondo rendano il 5% l'anno, e fermi sul conto niente.","Scegli il piano che a Nora costa meno, contando la banca e l'attesa","-",
+  scelte=dict(opz=[["Quattro fondi, ogni mese","Automatico, 25 € per ciascuno","Un euro sembra poco, ma lo paga quattro volte al mese.\n#ogni mese|4 × 1|4 €\n#in un anno|4 × 12|48 €",0],
+    ["Un fondo mondiale, a dicembre","A mano, 1.200 € in una volta sola","Alla banca dà solo 5 €, meno di tutti. Ma i soldi di gennaio restano fermi undici mesi, quelli di febbraio dieci, e così via. L'attesa le costa più degli ordini.",0],
+    ["Un fondo mondiale, ogni mese","Automatico, 100 € alla volta","Paga poco, e nessun euro resta fermo.\n#ogni volta|1 ÷ 100|1%\n#in un anno|1 × 12|12 €",1],
+    ["Un fondo mondiale, ogni tre mesi","A mano, 300 € alla volta","Con la banca di prima andava bene. Qui quattro ordini a mano costano più di dodici automatici.\n#gli ordini|5 × 4|20 €",0]],
    difendi=d3("Ivo, un amico di Nora, protesta: «Un fondo solo? Se va male perdi tutto. Prendine tre». Che cosa gli risponde Nora?",
     [("Quel fondo ha già dentro più di mille aziende",1),("Un fondo mondiale non scende mai","Scende eccome. In un anno brutto può perdere un terzo, o anche di più."),("Con tre fondi perderei un terzo","Se i tre fondi hanno le stesse aziende, scendono insieme. Tre pezzi della stessa cosa perdono come un pezzo solo.")],
     "Il fondo può scendere, anche tanto. Ma per perdere tutto dovrebbero sparire più di mille aziende insieme. Se invece fallisce la società che lo gestisce, le azioni non sono sue: sono tenute a parte, in una banca."))),
@@ -30,7 +31,7 @@ L('Fo1',8,1,
  nome("Commissione fissa","-",
   [("tre fondi al mese",r"\A{6\%}=\dfrac{\B{3}\times\C{2}}{\D{100}}"),("un fondo ogni tre mesi",r"\A{0{,}7\%}=\dfrac{\B{1}\times\C{2}}{\D{300}}"),("con le lettere",r"\A{p}=\dfrac{\B{n}\times\C{f}}{\D{M}}")],
   [("p","la parte che se ne va prima di investire"),("n","quanti ordini fai ogni volta"),("f","la commissione di un ordine: 2 €"),("M","quanto metti ogni volta")],"Con tre fondi ogni mese paghi 72 € l'anno. Con uno, ogni tre mesi, 8.",
-  esame=[("commissione di negoziazione: quello che paghi per ogni ordine","trading commission, brokerage fee"),("piano di accumulo: la stessa cifra, a date fisse","regular savings plan"),("prezzo medio di carico: quanto ti è costata in media una quota","average cost per share"),("frequenza ottima dei versamenti: ogni quanto comprare","optimal contribution frequency")],
+  esame=[("commissione di negoziazione: quello che paghi per ogni ordine","trading commission, brokerage fee"),("piano di accumulo: la stessa cifra, a date fisse","regular savings plan"),("prezzo medio di carico: quanto ti è costata in media una quota","average purchase price"),("frequenza ottima dei versamenti: ogni quanto comprare","optimal contribution frequency")],
   regole=dict(anno=2026,x=["In un confronto dell'estate 2026, comprare un fondo in Borsa costava da 0 a circa 4 € per ordine. Alcune banche online non fanno pagare gli acquisti automatici di ogni mese. Guarda il prezzo della tua: può cambiare.",
     "Se vendi un fondo di azioni in guadagno, paghi il 26% di quanto è salito il fondo."],fonti=[CONFRONTO,MINUS])),
  piana=d3("Metti 60 € in un fondo. La banca prende 3 € per l'acquisto. Che parte dei tuoi soldi se ne va?",[("Il 5%",1),("Il 3%","-"),("Il 20%","-")],"-","-"),

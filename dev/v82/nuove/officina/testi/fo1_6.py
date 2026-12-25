@@ -25,7 +25,7 @@ L('Fo1',6,1,
   [("E","quanti dei tuoi euro sono in quella azienda"),(r"V_1\,p_1","i soldi nel primo fondo, per il peso dell'azienda lì dentro"),(r"V_2\,p_2","lo stesso conto per il secondo fondo")],conto="Sono",
   esame=[("sovrapposizione: la parte di due fondi che sta nelle stesse aziende","overlap"),("peso: la parte dei soldi che sta in un'azienda","weight"),("prime dieci posizioni: le dieci cose in cui il fondo ha messo più soldi","top 10 holdings"),("concentrazione: tanti soldi in poche aziende","concentration")]),
  piana=d3("Metti 200 €: metà in un fondo, metà in un altro. La stessa azienda pesa il 5% nel primo e il 15% nel secondo. Quanti euro sono in lei?",[("20 €",1),("40 €","-"),("10 €","-")],"-","-"),
- tosta=d3("Nora ha 250 azioni di Velonda, un'azienda inventata che fa bici, a 12 € l'una. Per dividere i soldi compra anche 2.000 € di un fondo. Ma il 5% di quel fondo è in Velonda. Quanta parte dei suoi soldi dipende da Velonda?",
+ tosta=d3("Nora ha 250 azioni di Velonda, un'azienda inventata che fa bici, a 12 € l'una. Per dividere i soldi compra anche 2.000 € di un fondo. Ma il 5% di quel fondo è in Velonda. Quanta parte dei soldi che ha investito dipende da Velonda?",
   [("Il 62%",1),("Il 60%","-"),("Il 65%","-")],"-","-"),
  fondo=[perche("Quanta parte del rischio viene da una sola azienda?",["w è il **peso** di Ottavino: la parte dei tuoi soldi che sta lì. Il resto pesa 1 meno w","\\(\\sigma_A\\) è quanto oscilla Ottavino in un anno, \\(\\sigma_R\\) quanto oscilla tutto il resto","\\(\\rho\\) è la **correlazione**: quanto si muovono insieme, da −1 a 1"],
    [(r"r_P=w\,r_A+(1-w)\,r_R","il rendimento di tutto è la media dei due, con i loro pesi"),
@@ -39,7 +39,7 @@ L('Fo1',6,1,
     ("Una scommessa nascosta","Il fondo mondo mette il 4% in Ottavino, tu sei al 12%. È come aver detto: Ottavino andrà meglio delle altre.\n#in più del mondo|12 − 4|8 punti\nSi chiama **posizione attiva**: ce l'hai anche se non l'hai decisa."),
     ("Nomi diversi, stesso destino","Due aziende diverse possono avere lo stesso cliente, o lo stesso mestiere. Allora scendono insieme. Oltre ai nomi, somma i settori e i Paesi."),
     ("Vuoi tenerli tutti e due","Cambia le parti. Con 75 € nel fondo mondo e 25 nell'altro:\n#in Ottavino|75 × 4% + 25 × 20%|8 €\nScende da 12 a 8, e il secondo fondo lo tieni.")],
-   "La legge europea mette un tetto a ogni fondo. In una sola azienda può mettere al massimo il 10% dei soldi. Se copia un indice, cioè un elenco già fatto, il 20%, e in casi particolari un po' di più. Ma il tetto vale fondo per fondo: nessuno controlla la somma dei tuoi."),
+   "La legge europea mette un tetto a ogni fondo. In una sola azienda può mettere al massimo il 10% dei soldi. Se copia un indice, cioè un elenco già fatto, si arriva al 20%. In casi eccezionali, e per una sola azienda, a poco più di un terzo. Ma il tetto vale fondo per fondo: nessuno controlla la somma dei tuoi."),
   spiega(("Che cos'è la sovrapposizione?",["la parte di due fondi che sta nelle stesse aziende","si vede confrontando gli elenchi, non i nomi dei fondi"]),
    ("Perché due fondi possono dividere meno di uno?",["il secondo può mettere più soldi in un'azienda che hai già","quello che conta è quanti euro finiscono in ogni azienda"]),
    ("Quando il secondo fondo aiuta davvero?",["quando compra aziende che il primo non ha","quando quelle aziende non scendono insieme alle altre"]),
@@ -93,4 +93,4 @@ L('Fo1',6,2,
  fonti=[VENTISEI,MINUS])
 
 racconto('Fo1',6,"Stasera all'orchestra ci sono dieci violini e un solo flauto. Rally vuole più musica, e assume altri due violini. Il suono è più forte. Ma se i violini sbagliano, sbagliano quasi tutti.",
- ["trovare la stessa azienda dentro due fondi, e contare i tuoi euro","capire se un secondo fondo divide davvero i soldi","rimettere a posto le parti senza vendere e senza tasse"])
+ ["trovare la stessa azienda dentro due fondi, e contare i tuoi euro","capire se un secondo fondo divide davvero i soldi","rimettere a posto le parti senza vendere, e senza pagare tasse adesso"])

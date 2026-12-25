@@ -71,7 +71,7 @@ L('Fo1',5,2,
  guarda(SCALA,None,None),
  fai('documento',"","","Un numero, una perdita, una spesa, una data. In tre pagine c'è quasi tutto quello che ti serve per dire sì o no.",
   parti=[
-   dict(x="Il fondo Olmo è inventato, le righe sono come quelle vere. Le cifre in euro partono da 10.000 € investiti.",meta="Trova le quattro righe che ti dicono: quanto si muove, quanto puoi perdere, quanto paghi, per quanto tenerlo",fatto="Il caso peggiore è una perdita di 7.100 €. Se non la reggeresti, fermati qui.\n#la perdita|10.000 − 2.900|7.100 €",
+   dict(x="Il fondo Olmo è inventato, le righe sono come quelle vere. Le cifre in euro partono da 10.000 € investiti.",meta="Trova le quattro righe che ti dicono: quanto si muove, quanto puoi perdere, quanto paghi, per quanto tenerlo",fatto="Nel peggiore dei quattro casi perdi 7.100 €. Non è un limite: può andare anche peggio.\n#la perdita|10.000 − 2.900|7.100 €",
     indizi=dict(titolo="Informazioni chiave · Fondo Olmo",righe=[
      ["Pag. 1 · Chi lo gestisce","Olmo Fondi",0,"Dice chi decide. Non dice quanto rischi."],
      ["Pag. 1 · Indicatore di rischio","5 su 7",1,"Il prezzo si muove, di solito, tra il 20 e il 30% l'anno."],
@@ -92,7 +92,7 @@ L('Fo1',5,2,
   fig=fig('tabella',tit="I sette gradini",righe=[["Rischio","Oscilla in un anno"],["1","meno dello 0,5%"],["2","da 0,5 a 5%"],["3","da 5 a 12%"],["4","da 12 a 20%"],["5","da 20 a 30%"],["6","da 30 a 80%"],["7","80% e oltre"]]),
   esame=[("indicatore sintetico di rischio, ISR: il numero da 1 a 7","summary risk indicator, SRI"),("volatilità: quanto oscilla il prezzo in un anno","volatility"),("documento contenente le informazioni chiave","key information document, KID"),("periodo di detenzione raccomandato: per quanto tenerlo","recommended holding period")],
   regole=dict(anno=2026,x=["Il documento con le informazioni chiave c'è per i fondi, gli ETF, i certificati, i derivati e le polizze di investimento. Ha al massimo tre pagine, con le stesse domande nello stesso ordine. Per i fondi venduti ai risparmiatori vale dal 1° gennaio 2023: prima ce n'era un altro.",
-    "Te lo devono dare prima che tu compri. Gli scenari sono calcolati su 10.000 € e sono stime, non promesse.",
+    "Te lo devono dare prima che tu compri. Gli scenari di solito partono da 10.000 €. Sono stime, non promesse.",
     "Il 12 novembre 2026 il Parlamento europeo ha approvato un testo che cambia questo documento. Manca ancora il sì dei governi: per ora vale quello di oggi."],fonti=[CONSOB,D2261,RTS,VOTO])),
  piana=d3("Nel documento dei fondi il rischio 2 arriva a un'oscillazione del 5% l'anno, il 3 al 12%, il 4 al 20%. Un fondo oscilla dell'8%. Che numero ha?",[("3",1),("2","-"),("4","-")],"-","-"),
  tosta=d3("Due fondi hanno tutti e due rischio 4. Il primo oscilla del 12% l'anno, il secondo di quasi il 20%. In un anno brutto la perdita può arrivare al doppio dell'oscillazione. Metti 5.000 €. Di quanto può essere diversa la perdita?",
@@ -103,14 +103,14 @@ L('Fo1',5,2,
     (r"x=-1{,}96\,\sigma\sqrt T-\dfrac{\sigma^2T}{2}","metti quel numero nella prima riga. x è l'esponente: dice quanto resta nell'anno brutto. Nel regolamento si chiama **valore a rischio**, in inglese «value at risk»"),
     (r"\sigma=\dfrac{\sqrt{3{,}842-2x}-1{,}96}{\sqrt T}","giri la formula: è un'equazione di secondo grado in \\(\\sigma\\), e 3,842 è 1,96 al quadrato. Il regolamento parte da x, misurato sui prezzi veri, trova \\(\\sigma\\) e guarda su che gradino cade")],
    "Prova con 1,96, il numero della seconda riga. Il fondo di Nora oscilla del 15%, lo tiene un anno, con 10.000 €.\n#l'esponente|−1,96 × 0,15 − 0,15^2 ÷ 2|−0,30525\n#quello che resta|10.000 × e^(−0,30525)|7.369 €\n#la perdita|10.000 − 7.369|2.631 €\nIn un anno su quaranta, circa, perde ancora di più. Nella lezione erano 3.000 €: due volte il 15%, un conto a mente. Adesso torna indietro, dall'esponente al gradino.\n#1,96 al quadrato|1,96^2|3,842\n#dentro la radice|3,842 + 2 × 0,30525|4,4525\n#l'oscillazione|4,4525^(1 ÷ 2) − 1,96|15%\nQuindi rischio 4.",
-   "Se \\(\\sigma\\) è zero la perdita è zero, e il gradino è 1. Nei mercati veri i crolli capitano più spesso di quanto dice la curva a campana. Per questo il regolamento corregge il conto con i prezzi visti davvero."),
+   "Se \\(\\sigma\\) è zero la perdita è zero, e il gradino è 1. Il conto a mente, il doppio dell'oscillazione, va bene solo per numeri piccoli. Prova con il 60%.\n#il doppio|60% × 2|120%\nMa più di tutto non si perde: la formula dà il 74%.\n#la perdita|1 − e^(−1,96 × 0,60 − 0,60^2 ÷ 2)|74%\nNei mercati veri i crolli capitano più spesso di quanto dice la curva a campana. Per questo il regolamento corregge il conto con i prezzi visti davvero."),
   quandono("Che cosa il numero non dice","Dice soprattutto quanto oscilla il prezzo. Il resto va cercato altrove nel documento.",
    [("Il documento è in un'altra moneta","Se il fondo ti paga in dollari, il rischio di cambio non è dentro il numero. Il documento lo scrive in una frase a parte."),
     ("Esci prima del periodo consigliato","Il numero vale se lo tieni per gli anni scritti lì. Se vendi prima puoi perdere di più, e i costi di ingresso si dividono su meno anni. Mettiamo 200 € per entrare.\n#se lo tieni cinque anni|200 ÷ 5|40 € l'anno\n#se lo tieni uno|200 ÷ 1|200 € l'anno"),
     ("Vendere è difficile","Un fondo che compra case può sembrare calmo solo perché il suo prezzo si aggiorna di rado. E può farti aspettare mesi per ridarti i soldi."),
     ("Gli ultimi anni sono stati tranquilli","Il conto guarda i prezzi del passato. Dopo un periodo calmo il numero può essere basso, e salire proprio dopo un crollo."),
     ("Chi ti deve pagare può non farlo","Per un certificato o una polizza conta anche la salute di chi l'ha emessa. Se è debole, il numero finale sale anche quando il prezzo si muove poco.")],
-   "I quattro scenari di pagina 2 hanno origini diverse. Sfavorevole, moderato e favorevole vengono dagli ultimi dieci anni del fondo, o di uno che gli somiglia: il periodo peggiore, quello a metà e il migliore. Lo stress immagina mercati ancora più agitati. Domani può andare peggio di tutti e quattro."),
+   "I quattro scenari di pagina 2 hanno origini diverse. Sfavorevole, moderato e favorevole vengono da almeno dieci anni di prezzi, del fondo o di un indice che gli somiglia: il periodo peggiore, quello a metà e il migliore. Lo stress immagina mercati ancora più agitati. Domani può andare peggio di tutti e quattro."),
   spiega(("Che cosa dice il numero da 1 a 7?",["quanto oscilla di solito il prezzo, se tieni il fondo per gli anni consigliati","ogni gradino ha un minimo e un massimo"]),
    ("Perché 4 non è il doppio di 2?",["i gradini non sono alti uguali","il 2 arriva al 5%, il 4 al 20%"]),
    ("Quando il numero ti inganna?",["quando ti servono i soldi prima","quando il passato è stato più calmo del futuro"]),
@@ -120,7 +120,7 @@ L('Fo1',5,2,
  fonti=[RTS,D2261,CONSOB,VOTO,("Il documento di un fondo vero depositato a Borsa Italiana, per vedere com'è fatto","https://www.borsaitaliana.it/CAETF/2025-98121-KID-9526c6e1-ea9f-45ac-8a4d-68daa059f739.pdf"),("BNL, un documento che spiega da dove vengono gli scenari","https://bnl.it/content/dam/rsc/kid-priips/FR0013425931_KID.pdf")])
 
 # ------------------------------------------------------------------ 3. sette righe di una scheda
-ck(10000*1.059**10,17740.24); ck(10000*1.0575**10,17490.56); ck(10000*(1.059**10-1.0575**10),249.68); ck(249*.74,184.26); ck(20000*(.0382-.0370),24); ck(5000*.0031,15.5); ck(10*.0015*1.06**9*10000,253.42); ck(1.3*.75,.975); ck(1.1*1.02,1.122)
+ck(10000*1.059**10,17740.24); ck(10000*1.0575**10,17490.56); ck(10000*(1.059**10-1.0575**10),249.68); ck(249.68*.74,184.76); ck(20000*(.0382-.0370),24); ck(5000*.0031,15.5); ck(10*.0015*1.06**9*10000,253.42); ck(1.3*.75,.975); ck(1.1*1.02,1.122)
 L('Fo1',5,3,
  stima("Due fondi copiano lo stesso elenco di aziende, e quell'elenco sale del 6% ogni anno. Il primo fondo resta indietro di 0,10 punti l'anno, cioè fa 5,90%. Il secondo di 0,25 punti: fa 5,75%. Metti 10.000 € in ciascuno.","Dopo dieci anni, quanti euro in più ha il primo?",0,1000,10,250,60,"€",
   "Circa 250 €. Le aziende dentro sono le stesse. Cambia solo quanto bene il fondo copia l'elenco.",esito="Ne ha"),
@@ -165,4 +165,4 @@ ck(8000*5*.003*1.05**4,145.86); ck(8000*(1.048**5-1.045**5),143.93)
 
 consegna('Fo1-5-2',"Trova le righe che contano, poi metti ogni fondo sul suo gradino")
 racconto('Fo1',5,"Nella sala delle etichette ogni cassetto è un fondo, e i cassetti sono centinaia. Rally li cerca con la lente. Legge solo il nome, la moneta e il numero più grande, e pensa di sapere tutto.",
- ["capire se dentro un fondo comprato in euro c'è un'altra moneta","leggere il numero di rischio da 1 a 7 e sapere quanto puoi perdere","scegliere tra due fondi che copiano lo stesso elenco"])
+ ["capire se dentro un fondo comprato in euro c'è un'altra moneta","leggere il numero di rischio da 1 a 7 e tradurlo in euro","scegliere tra due fondi che copiano lo stesso elenco"])
