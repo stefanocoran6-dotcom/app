@@ -1,0 +1,144 @@
+{
+ "a1": {
+  "fai": [
+   [
+    "Nu1",
+    0,
+    {
+     "tetti": []
+    }
+   ]
+  ],
+  "qui": [
+   "Nu1",
+   10
+  ],
+  "prima": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>e.shadowRoot).map(e=>e.shadowRoot).at(-1),g=r.querySelector('.giro');g.scrollTo({left:g.scrollWidth,behavior:'instant'})})()",
+  "dopoPrima": 1500,
+  "gira": [
+   [
+    1.0,
+    ""
+   ]
+  ]
+ },
+ "a2": {
+  "fai": [
+   [
+    "Nu1",
+    18,
+    {
+     "tetti": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ]
+  ],
+  "qui": [
+   "Nu1",
+   10
+  ],
+  "prima": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>e.shadowRoot).map(e=>e.shadowRoot).at(-1),g=r.querySelector('.giro');g.scrollTo({left:g.scrollWidth,behavior:'instant'})})()",
+  "dopoPrima": 1500,
+  "gira": [
+   [
+    1.9,
+    "window.__strada.cresci(10,0)"
+   ]
+  ]
+ },
+ "a3": {
+  "fai": [
+   [
+    "Nu1",
+    99,
+    {
+     "tetti": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  ],
+  "qui": [
+   "Nu1",
+   10
+  ],
+  "prima": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>e.shadowRoot).map(e=>e.shadowRoot).at(-1),g=r.querySelector('.giro');g.scrollTo({left:g.scrollWidth,behavior:'instant'})})()",
+  "dopoPrima": 1500,
+  "gira": [
+   [
+    2.6,
+    "window.__strada.cresci(10,.5)"
+   ],
+   [
+    0.4,
+    "dito([200,486,200,260])"
+   ]
+  ]
+ },
+ "a4": {
+  "fai": [
+   [
+    "Nu1",
+    99,
+    {
+     "tetti": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  ],
+  "qui": [
+   "Nu1",
+   10
+  ],
+  "prima": "(()=>{const r=[...document.querySelectorAll('*')].filter(e=>e.shadowRoot).map(e=>e.shadowRoot).at(-1),g=r.querySelector('.giro');g.scrollTo({left:g.scrollWidth,behavior:'instant'})})()",
+  "dopoPrima": 1500,
+  "gira": [
+   [
+    9.7,
+    "radice().querySelector('.adesso.prova')?.click()"
+   ]
+  ]
+ },
+ "simboli": {
+  "pagina": "/simboli.html",
+  "gira": [
+   [
+    9.5,
+    "window.via()"
+   ]
+  ]
+ },
+ "parata": {
+  "pagina": "/parata.html",
+  "gira": [
+   [
+    5.2,
+    "window.via()"
+   ]
+  ]
+ }
+}

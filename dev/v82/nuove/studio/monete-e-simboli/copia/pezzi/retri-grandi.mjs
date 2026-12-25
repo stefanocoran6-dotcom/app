@@ -1,0 +1,4 @@
+// Il retro di alcune monete, in grande.  node retri-grandi.mjs id,id out.png
+import {createRequire} from 'node:module';import fs from 'node:fs';import {pathToFileURL} from 'node:url';import {monetaSvg,BOX,fresco} from '../../zecca/zecca.mjs';import {rovDi} from './monete-genera.mjs';
+const {chromium}=createRequire('/')('playwright'),[,,ids,out]=process.argv,Q=new URL('../',import.meta.url).pathname,M={};for(const f of JSON.parse(fs.readFileSync(Q+'schede.json','utf8')).MONETE){const m=await import(pathToFileURL(f).href);for(const x of m.M?Object.values(m.M):[m.default])M[x.id]=x}
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:1500,height:400}});await p.setContent('<body style="margin:0;display:flex;flex-wrap:wrap;background:#d6c6ff">'+ids.split(',').map(k=>fresco(monetaSvg({...rovDi(M[k]),stato:'FDC',stelle:[]},{box:M[k].box??BOX})).replace('<svg','<svg width="300"')).join(''));await p.screenshot({path:out,fullPage:true});await b.close();

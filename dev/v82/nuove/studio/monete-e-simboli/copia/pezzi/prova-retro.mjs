@@ -1,0 +1,4 @@
+// Tutte le monete: davanti, di taglio, dietro, nell'anello.  node pezzi/prova-retro.mjs [id,id[!solo retro]] out.png
+import {createRequire} from 'node:module';import {serve} from '../../harness/kit.mjs';import fs from 'node:fs';
+const {chromium}=createRequire('/')('playwright'),Q=new URL('../',import.meta.url).pathname,s=await serve(Q+'sito'),b=await chromium.launch(),[,,ids='',out='foto/retro.png']=process.argv,p=await b.newPage({viewport:{width:1500,height:900}});p.on('pageerror',e=>console.log('ERR',e.message));
+fs.copyFileSync(Q+'pezzi/pagina-retro.html',Q+'sito/retro.html');await p.goto(`http://127.0.0.1:${s.port}/retro.html#${ids}`);await p.waitForFunction(()=>window.pronta,null,{timeout:9000});await p.waitForTimeout(300);await (await p.$('#g')).screenshot({path:Q+out});await b.close();s.close();

@@ -1,0 +1,5 @@
+// Alcuni simboli interi, in grande.  node simboli-grandi.mjs id,id out.png [largo]
+import {createRequire} from 'node:module';import fs from 'node:fs';import {pathToFileURL} from 'node:url';import {fresco,terra,gesso} from '../../../../sito/mano.js';
+const {chromium}=createRequire('/')('playwright'),[,,ids,out,L=700]=process.argv,Q=new URL('../',import.meta.url).pathname,S={};for(const f of JSON.parse(fs.readFileSync(Q+'strade.json','utf8')).FILE)Object.assign(S,(await import(pathToFileURL(f).href)).S);
+const n=ids.split(','),b=await chromium.launch(),p=await b.newPage({viewport:{width:2*L,height:400}});
+await p.setContent('<body style="margin:0;display:flex;flex-wrap:wrap;background:#fff">'+n.flatMap((k,i)=>{const m=S[k](),t=['#ffcfae','#96e9cb','#ffe08a','#a5d8ff'][i%4],v=d=>`<svg viewBox="${m.box.join(' ')}" width="${L}" height="${L*.82}" style="background:${t}">${terra(...m.terra)}${fresco(d)}</svg>`;return[v(m.d),v(gesso(m.d))]}).join(''));await p.screenshot({path:out,fullPage:true});await b.close();

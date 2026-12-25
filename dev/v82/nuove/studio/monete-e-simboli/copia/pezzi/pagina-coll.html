@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>@font-face{font-family:Bricolage;src:url(lezioni/bricolage.woff2);font-weight:200 800}*{box-sizing:border-box;margin:0}body{height:100vh;position:relative;overflow:hidden}/*CSS*/</style><div id=o style="position:absolute;inset:0"></div>
+<script type=module>
+const [{collezione},{MONETE:M,ANELLI:A},{rally},{ico},{CASSETTI,CONTA}]=await Promise.all(['collezione.js','monete.js','mondi.js','strada.js','cassetti.js'].map(f=>import('./lezioni/'+f)));
+const a=location.hash.slice(1).split('-');window.C=collezione(document.getElementById('o'),{M,A,rally:k=>rally(k,'zecchiere',78),ico,conta:CONTA,cassetti:CASSETTI(M),apri:a[1]?[a[0],+a[1],!!a[2]]:null});window.pronta=1;
+</script>

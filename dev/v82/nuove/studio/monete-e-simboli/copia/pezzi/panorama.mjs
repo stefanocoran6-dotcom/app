@@ -1,0 +1,47 @@
+// La città intera con i simboli veri: un fermo immagine o i fotogrammi del filmato.
+//   node panorama.mjs fermo OUT.png quanti[,meta]     quanti simboli sono già a colori (4,.55 = quattro finiti e il quinto a metà)
+//   node panorama.mjs film CARTELLA [secondi]      node panorama.mjs gradini CARTELLA   (una veduta per ogni strada finita, da 0 a 16)
+import fs from 'node:fs';import {createRequire} from 'node:module';import {pathToFileURL} from 'node:url';
+import {R,moneta,tinta,fresco,gesso,colle,p,tr,g,vol,el,rr,dentro,ell,cespuglio,albero,cipresso,ciuffo,fiore,foglia,nube,mesci,inPiccolo} from '../../../../sito/mano.js';
+import {P as P1} from '../../../../sito/palazzi1.js';import {P as P2} from '../../../../sito/palazzi2.js';import {P as P3} from '../../../../sito/palazzi3.js';import {TINTE} from '../../../../sito/citta.js';
+const {chromium}=createRequire('/')('playwright'),QUI=new URL('../',import.meta.url).pathname,APP=new URL('../../../../sito/',import.meta.url).pathname,[,,modo='fermo',OUT,arg='4,.55']=process.argv;
+const S={},P={...P1,...P2,...P3};for(const f of JSON.parse(fs.readFileSync(QUI+'strade.json','utf8')).FILE)Object.assign(S,(await import(pathToFileURL(f).href)).S);
+export const W=1080,H=1924,ORDINE=['rocca','londra','pisa','borsa','sangiorgio','canale','dojima','fortknox','urbino','eiffel','rialto','inghilterra','bretton','monument','saturno','bocca'];
+/* ---- la strada: sale a serpentina e passa davanti a tutti, nell'ordine dei corsi. x, y, larghezza ---- */
+const VIA=[[-120,1930,118],[60,1896,112],[300,1874,104],[560,1868,98],[830,1868,94],[1010,1818,86],[1064,1700,78],[1040,1560,70],[930,1470,66],[740,1444,64],[540,1440,63],[310,1442,61],[120,1428,58],[20,1346,53],[34,1220,49],[150,1122,46],[330,1096,45],[540,1092,44],[740,1096,42],[930,1082,40],[1046,1018,37],[1050,920,34],[930,836,32],[740,814,31],[500,812,30],[260,812,29],[96,798,28],[18,738,25],[70,664,23],[220,622,22],[420,612,21],[640,612,20],[850,612,19],[1010,600,17],[1140,570,14]];
+const denso=(()=>{const O=[],n=VIA.length;for(let i=0;i<n-1;i++){const a=VIA[Math.max(0,i-1)],b=VIA[i],c=VIA[i+1],e=VIA[Math.min(n-1,i+2)];for(let j=0;j<24;j++){const t=j/24,q=k=>.5*((2*b[k])+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-e[k])*t*t+(-a[k]+3*b[k]-3*c[k]+e[k])*t**3);O.push([q(0),q(1),b[2]+(c[2]-b[2])*t])}}return O})();
+const nastro=(m,giu=0)=>{const A=[],B=[];denso.forEach(([x,y,w],i)=>{const a=denso[Math.max(0,i-1)],b=denso[Math.min(denso.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,r=w/2*m;A.push([x+nx*r,y+ny*r*.56+giu*w]);B.push([x-nx*r,y-ny*r*.56+giu*w])});return'M'+[...A,...B.reverse()].map(v=>v.map(q=>q.toFixed(1)).join(' ')).join('L')+'Z'};
+const strada=q=>{const[L,O,Z]=tinta(mesci('#FFE9C2','#E3F3F4',q)),M=denso.filter((_,i)=>i%9===4);return p(nastro(1.06,.07),mesci('#4FA867','#A9D9CF',q),.55)+p(nastro(1.02,.045),O)+p(nastro(1),L)+M.map(([x,y,w],i)=>{const a=denso[denso.indexOf(M[i])+2]??[x+1,y],r=Math.atan2(a[1]-y,a[0]-x)*180/Math.PI;return`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(w*.13).toFixed(1)}" ry="${(w*.045).toFixed(1)}" fill="${Z}" transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')};
+/* ---- le file, dalla più lontana alla più vicina. q = foschia ---- */
+const V=q=>tinta(mesci('#74CE7E','#BFE8EE',q));
+const RIGHE=[
+ {y:586,k:.52,q:.46,c:548,chi:[['bretton',142],['monument',404],['saturno',640],['bocca',906]],dietro:[['cupola',288,574,.3,'lavanda'],['castello',522,576,.3,'pesca'],['ruota',780,576,.32,'rosa'],['mulino',1042,578,.3,'sole']],alberi:[['c',28,572,48],['a',344,578,46],['c',474,570,42],['c',738,572,46],['a',822,578,42]]},
+ {y:782,k:.64,q:.32,c:736,chi:[['inghilterra',154],['rialto',436],['eiffel',694],['urbino',938]],dietro:[['casa',300,768,.36,'rosa'],['torre',574,768,.4,'menta'],['mercato',820,772,.34,'cielo']],alberi:[['c',20,758,60],['c',334,760,52],['a',604,772,54],['c',846,760,56],['a',1054,770,58]]},
+ {y:1056,k:.8,q:.18,c:996,chi:[['canale',184],['dojima',545],['fortknox',900]],dietro:[['stazione',364,1036,.42,'sole'],['faro',738,1032,.46,'cielo']],alberi:[['a',26,1026,74],['c',320,1022,66],['c',716,1020,68],['a',1064,1026,76]]},
+ {y:1398,k:.96,q:.07,c:1326,chi:[['sangiorgio',178],['borsa',560],['pisa',920]],dietro:[['bottega',356,1366,.5,'lavanda'],['serra',770,1364,.5,'pesca'],['casa',1042,1364,.46,'sole']],alberi:[['c',20,1360,88],['a',312,1362,84],['c',806,1356,88],['a',1000,1366,78]]},
+ {y:1818,k:1.2,q:0,c:1722,chi:[['rocca',268],['londra',808]],dietro:[['mulino',540,1776,.66,'rosa']],alberi:[['a',14,1774,120],['c',488,1764,108],['a',1064,1776,128]]}];
+const pianta=([t,x,y,h],q)=>(t==='a'?albero:cipresso)(x,y,h,V(q));
+const fila=(r,i)=>{const c=r.c,C=[[-60,c+10],[W*.16,c-14],[W*.38,c+10],[W*.6,c-10],[W*.82,c+12],[W+60,c-12]],n=v=>v.replace(/Z$/,'Z'),sotto=RIGHE[i+1]?RIGHE[i+1].c+60:H+80;
+  return colle(C,V(r.q),sotto,14+i*2,strada(r.q))+r.alberi.map(a=>pianta(a,r.q)).join('')+[[.24,.30],[.47,.52],[.7,.36],[.93,.5]].map(([a,b],j)=>ciuffo(W*a,r.y+44+b*30,.55+i*.2,V(r.q*.9))).join('')+(i>1?[[.1,'#FF7F68'],[.36,'#FFCF3F'],[.66,'#FF9DC0'],[.88,'#FFCF3F']].map(([a,k],j)=>tr(`M${W*a} ${r.y+78+j%2*14}v${8+i*2}`,V(r.q)[1],1+i*.7)+fiore(W*a,r.y+78+j%2*14,mesci(k,'#ffffff',r.q*.5),2.6+i*1.3)).join(''):'')};
+const cielo=()=>`<rect x="-200" y="-200" width="${W+400}" height="1200" fill="#A9DAFF"/>`+
+  p('M-200 372Q120 326 360 372T860 372T1300 362V900H-200Z','#C4E7FF',.85)+
+'';
+const monti=()=>// monti lontani con la neve
+  [[150,330,190,230],[392,384,150,190],[966,356,190,220],[706,402,150,170]].map(([x,y,a,h])=>{const d=`M${x-a} ${y+h}L${x-14} ${y+10}Q${x} ${y-6} ${x+14} ${y+10}L${x+a} ${y+h}Z`;return vol(d,['#A9BDEB','#8AA0DA','#D3DFFB'],{luce:[-a*.34,10]})+dentro(d,p(`M${x-a} ${y-20}H${x+a}V${y+h*.24}l-${a*.3} -${h*.1}l-${a*.24} ${h*.12}l-${a*.22} -${h*.13}l-${a*.24} ${h*.12}l-${a*.3} -${h*.12}Z`,'#F4F8FF'))}).join('');
+const lontana=()=>colle([[-60,520],[200,488],[460,522],[760,482],[1140,514]],['#A8DCCB','#86C7B5','#CDEFE3'],900,12);
+const sole=()=>p(R(12,i=>{const a=i*Math.PI/6,k=(r,b)=>`${(820+Math.cos(a+b)*r).toFixed(1)} ${(388+Math.sin(a+b)*r).toFixed(1)}`;return`M${k(82,0)}L${k(130,.1)}L${k(130,-.1)}Z`}),'#FFF3C4',.7)+p(el(820,388,94),'#FFF3C4',.6)+vol(el(820,388,68),['#FFDE72','#F4B63E','#FFF2BE'],{luce:[8,8],lampo:[797,358,16,9,-30]});
+const fumi=()=>[[-34,322,.66],[486,352,.46],[930,252,.5]].map(([x,y,s])=>vol(nube(x,y,s),['#FFFFFF','#D9ECFB','#FFFFFF'],{luce:[4*s,12*s]})).join('');
+const davanti=()=>cespuglio(20,1936,52,'verde')+cespuglio(1058,1940,58,'verde')+[[92,1900,'#FF7F68'],[136,1916,'#FFCF3F'],[968,1904,'#FF9DC0'],[930,1922,'#FFCF3F']].map(([x,y,k])=>tr(`M${x} ${y}v34`,V(0)[1],5)+fiore(x,y,k,12)).join('')+ciuffo(196,1932,1.7,'verde')+ciuffo(872,1934,1.8,'verde');
+const due=(d,box)=>({c:fresco(d),g:fresco(gesso(d)),box}),tin=n=>{const q=TINTE[n];return{muro:tinta(q.A),tetto:tinta(q.R),altro:tinta(q.c),oro:tinta(q.o)}};
+const D={W,H,cielo:due(cielo(),[-120,-60,W+240,1000]),monti:due(monti(),[-120,280,W+240,400]),lontana:due(lontana(),[-120,440,W+240,400]),nuvole:due(fumi(),[-120,-60,W+240,1000]),sole:due(sole(),[640,200,360,360]),davanti:due(davanti(),[-120,1780,W+240,220]),righe:RIGHE.map((r,i)=>({y:r.y,c:r.c,n:r.chi.length,terra:due(fila(r,i),[-120,r.c-140,W+240,(RIGHE[i+1]?.c??H)-r.c+240]),
+  dietro:r.dietro.map(([k,x,y,s,t])=>{const m=inPiccolo(()=>P[k](tin(t))),v=r.chi.map(([n,X])=>[Math.abs(X-x),n]).sort((a,b)=>a[0]-b[0])[0][1];return{x,y,s,di:v,...due(m.d+(m.insegna?moneta(m.insegna[0],m.insegna[1],m.insegna[2]*.74):''),[m.box[0]-8,m.box[1]-8,m.box[2]+16,m.box[3]+16]),terra:m.terra}}),
+  chi:r.chi.map(([n,x])=>{const m=S[n]();return{n,x,y:r.y,s:r.k,...due(m.d,[m.box[0]-10,m.box[1]-10,m.box[2]+20,m.box[3]+20]),terra:m.terra}})})),
+ ordine:ORDINE,via:denso,rally:Object.fromEntries(['calmo','festeggia','indica','saluta'].map(k=>[k,fs.readFileSync(APP+`rally/${k}.svg`,'utf8')])),font:fs.readFileSync(APP+'bricolage.woff2').toString('base64')};
+const b=await chromium.launch(),pg=await b.newPage({viewport:{width:600,height:600},deviceScaleFactor:1});pg.on('pageerror',e=>console.log('ERR',e.message));pg.on('console',m=>console.log(m.text()));
+await pg.setContent('<canvas id="t"></canvas>');await pg.addScriptTag({path:QUI+'pezzi/panorama-pagina.js'});
+const scala=modo==='fermo'?+(process.env.SCALA??1.667):modo==='gradini'?900/W:804/W;await pg.evaluate(([D,s,r])=>window.prepara(D,s,r),[D,scala,modo==='fermo'?scala:1.5]);
+const salva=async(f,tipo='image/jpeg',q=.94)=>fs.writeFileSync(f,Buffer.from((await pg.evaluate(([t,q])=>document.getElementById('t').toDataURL(t,q),[tipo,q])).split(',')[1],'base64'));
+if(modo==='fermo'){const[n,m=0]=arg.split(',').map(Number);await pg.evaluate(([n,m])=>window.fermo(n,m),[n,m]);await salva(OUT,'image/png');console.log(OUT)}
+else if(modo==='gradini'){fs.mkdirSync(OUT,{recursive:true});for(let n=0;n<=16;n++){await pg.evaluate(n=>window.gradino(n),n);await salva(`${OUT}/${String(n).padStart(2,'0')}.jpg`,'image/jpeg',.84)}console.log('17 vedute')}
+else{fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});const sec=+(process.argv[4]??8),N=Math.round(sec*30),da=+(process.env.DA??0),a=+(process.env.A??N),passo=+(process.env.PASSO??1);let k=0;for(let i=da;i<a;i+=passo){await pg.evaluate(t=>window.scena(t),i/30);await salva(`${OUT}/${String(k++).padStart(5,'0')}.jpg`)}console.log(k,'fotogrammi')}
+await b.close();

@@ -1,0 +1,42 @@
+.zc{position:absolute;inset:0;z-index:30;overflow:hidden;background:var(--zt);color:#121b2f;font:600 17px/1.4 Bricolage,"Avenir Next",system-ui,sans-serif;text-align:center}
+.zc-notte{position:absolute;inset:0;background:var(--zn);opacity:0;transition:opacity .7s}
+.zc.vola .zc-notte{opacity:1}
+.zc-raggi{position:absolute;left:50%;top:41.5%;width:200vmax;height:200vmax;margin:-100vmax;opacity:0;transition:opacity .8s .3s;background:repeating-conic-gradient(#ffffff17 0 11deg,#fff0 11deg 22deg);border-radius:50%;animation:zgira 60s linear infinite}
+.zc.vola .zc-raggi{opacity:1}
+@keyframes zgira{to{transform:rotate(360deg)}}
+.zc-pav{position:absolute;inset:auto 0 0;height:15%;background:#00000014;transition:opacity .5s}
+.zc.vola .zc-pav{opacity:0}
+.zc-su{position:absolute;inset:0 20px auto;top:calc(max(12px,env(safe-area-inset-top,0px)) + 26px);z-index:3;transition:color .5s}
+.zc-su small{display:block;font-size:15px;font-weight:720;opacity:.86}
+.zc-su .poi{display:none}.zc.scritta .zc-su .poi{display:block;animation:zpoi .4s cubic-bezier(.2,1.4,.4,1)}.zc.scritta .zc-su .prima{display:none}
+@keyframes zpoi{from{transform:scale(.7);opacity:0}}
+.zc-su b{display:block;font-size:30px;line-height:1.06;font-weight:800;letter-spacing:-.03em;margin-top:3px;text-wrap:balance}
+.zc.vola .zc-su{color:#fff}
+.zc-scena{position:absolute;inset:0;transition:translate .6s cubic-bezier(.5,0,.8,.4),opacity .4s .2s}
+.zc.vola .zc-scena{translate:0 46%;opacity:0}
+.zc-torchio{position:absolute;left:50%;bottom:9%;width:min(94%,400px);max-height:66%;transform:translateX(-54%);overflow:visible}
+.zc-rally{position:absolute;right:2%;bottom:7.5%;z-index:2}
+.zc-rally .rally{position:relative;display:block;height:132px!important;width:128px!important}
+.zc-rally img{position:absolute;inset:0;width:100%;height:100%}
+.zc.colpo .zc-rally{animation:zsalta .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes zsalta{35%{transform:translateY(-34px) rotate(4deg)}}
+.zc-lampo{position:absolute;left:46%;top:var(--colpo,72%);width:40px;height:40px;margin:-20px;border-radius:50%;background:#fff;transform:scale(0);opacity:0}
+.zc.colpo .zc-lampo{animation:zlampo .42s ease-out}
+@keyframes zlampo{0%{transform:scale(.4);opacity:1}45%{opacity:.8}100%{transform:scale(13);opacity:0}}
+.zc-tum{position:absolute;left:46%;top:calc(var(--colpo,72%) - 190px);z-index:6;font-size:78px;line-height:1.1;font-weight:800;letter-spacing:-.04em;color:#fff;transform:translate(-50%,0) rotate(-9deg) scale(0);text-shadow:4px 4px 0 #db5341,-1px -1px 0 #db5341,1px -1px 0 #db5341,-1px 1px 0 #db5341}
+.zc.colpo .zc-tum{animation:ztum .8s cubic-bezier(.2,1.5,.4,1)}
+@keyframes ztum{0%{transform:translate(-50%,40px) rotate(-9deg) scale(.2);opacity:1}30%,74%{transform:translate(-50%,0) rotate(-9deg) scale(1);opacity:1}100%{transform:translate(-50%,-14px) rotate(-9deg) scale(.3);opacity:0}}
+.zc-tum::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:300px;height:230px;transform:translate(-50%,-50%);background:#ffda48;clip-path:polygon(54.6% 4.2%,61.4% 18.0%,77.5% 8.3%,75.0% 26.9%,90.3% 27.8%,82.8% 41.2%,100.0% 49.0%,83.2% 57.4%,91.2% 70.5%,75.9% 72.0%,79.3% 90.5%,62.7% 81.5%,56.5% 95.5%,46.6% 83.8%,33.2% 97.1%,31.3% 78.4%,16.2% 81.2%,20.2% 66.4%,1.7% 63.0%,16.0% 50.7%,5.1% 39.9%,19.6% 34.8%,11.9% 17.6%,30.1% 22.4%,32.8% 7.3%,45.2% 16.3%)}
+.zc-schegge{position:absolute;left:46%;top:var(--colpo,72%);z-index:3}
+.zc-schegge i{position:absolute;width:var(--g);height:var(--g);margin:calc(var(--g)/-2);border-radius:30%;background:var(--k);opacity:0}
+.zc.colpo .zc-schegge i{animation:zscheggia .8s cubic-bezier(.1,.7,.4,1) forwards}
+@keyframes zscheggia{0%{transform:none;opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.3);opacity:0}}
+.zc-moneta{position:absolute;left:50%;top:50%;width:min(86vw,360px);aspect-ratio:1;transform:translate(-50%,-50%) scale(0);z-index:5}
+.zc-moneta svg{width:100%;height:100%;display:block;overflow:visible;filter:none}
+.zc-testo{position:absolute;inset:auto 24px 19%;color:#fff;opacity:0;transform:translateY(22px);z-index:5}
+.zc-testo b{display:block;font-size:31px;line-height:1.05;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.zc-testo span{display:block;margin-top:7px;font-size:17.500px;font-weight:640;opacity:.9}
+.zc.scritta .zc-testo{opacity:1;transform:none;transition:.45s cubic-bezier(.2,.9,.3,1.2)}
+.zc-tasti{position:absolute;inset:auto 20px calc(34px + env(safe-area-inset-bottom,0px));opacity:0;transform:translateY(30px);z-index:6}
+.zc.scritta .zc-tasti{opacity:1;transform:none;transition:.45s .5s cubic-bezier(.2,.9,.3,1.1)}
+.zc .cta{width:100%;border:0;font:800 18px Bricolage,"Avenir Next",system-ui,sans-serif!important;display:flex;min-height:56px;border-radius:16px;background:#ffda48;color:#121b2f;align-items:center;justify-content:center;cursor:pointer}

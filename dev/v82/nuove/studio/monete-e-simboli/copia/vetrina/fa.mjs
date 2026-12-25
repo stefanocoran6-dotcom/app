@@ -1,0 +1,16 @@
+// Costruisce la pagina da toccare: un file solo, con disegni, zecca e testi.  node fa.mjs
+import fs from 'node:fs';import {pathToFileURL} from 'node:url';import {dati,TORCHIO,ANELLI} from '../pezzi/monete-genera.mjs';import {fresco,gesso,terra} from '../../../../sito/mano.js';
+const Q=new URL('./',import.meta.url).pathname,V=new URL('../../../../sito/',import.meta.url).pathname,J=JSON.parse(fs.readFileSync(Q+'vetrina.json','utf8')),{MONETE:F,SCHEDE}=JSON.parse(fs.readFileSync(Q+'../schede.json','utf8')),{FILE}=JSON.parse(fs.readFileSync(Q+'../strade.json','utf8')),leggi=f=>fs.readFileSync(Q+f,'utf8');
+const tutte={},M={};for(const f of F){const m=await import(pathToFileURL(f).href);for(const x of m.M?Object.values(m.M):[m.default])tutte[x.id]=x}
+for(const k of J.monete){const d=dati(tutte[k],SCHEDE[k]);M[k]={nome:d.nome,corto:SCHEDE[k].corto,riga:d.riga,storia:d.storia,insegna:SCHEDE[k].insegna,vera:d.vera,strada:SCHEDE[k].strada,tinta:d.tinta??'#d6c6ff',scala:d.scala,fdc:d.fdc,giro:d.giro}}
+const D={};for(const f of FILE)Object.assign(D,(await import(pathToFileURL(f).href)).S);
+let U=0;const unici=s=>{const n='z'+(++U)+'_';return s.replace(/\bid="([^"]+)"/g,(_,a)=>`id="${n}${a}"`).replace(/url\(#([^)]+)\)/g,(_,a)=>`url(#${n}${a})`)};
+const S=J.simboli.map(s=>{const m=D[s.id]();return{nome:s.nome,riga:s.riga,storia:s.storia,tinta:s.tinta,box:m.box,terra:terra(...m.terra),bianco:unici(fresco(gesso(m.d))),colore:unici(fresco(m.d))}});
+// Rally zecchiere, con le immagini dentro
+fs.writeFileSync(Q+'costumi.mjs',fs.readFileSync(Q+'../sito/lezioni/costumi1.js','utf8').replace(/from\s*'\.\/([a-z0-9]+)\.js'/g,(_,a)=>`from '${Q}../sito/lezioni/${a}.js'`));
+const {C}=await import(Q+'costumi.mjs'),{rally}=await import(Q+'../sito/lezioni/mondi.js').catch(()=>({})),R={};
+for(const k of ['indica','festeggia']){const h=rally(k,'zecchiere',132);R[k]=h.replace(/src="[^"]*rally\/([a-z]+)\.svg"/,(_,a)=>'src="data:image/svg+xml;base64,'+fs.readFileSync(V+'rally/'+a+'.svg').toString('base64')+'"')}
+const scena=fs.readFileSync(Q+'../pezzi/scena.js','utf8').replace(/^export /gm,''),js=leggi('pagina.js').replace('/*MONETE*/',()=>JSON.stringify(M)).replace('/*TORCHIO*/',()=>JSON.stringify(TORCHIO)).replace('/*SIMBOLI*/',()=>JSON.stringify(S)).replace('/*RALLY*/',()=>JSON.stringify(R)).replace('/*ANELLI*/',()=>JSON.stringify(ANELLI)).replace('/*SCENA*/',()=>scena).replace(/<\/script/gi,'<\\/script');
+const css=leggi('stile.css').replace('/*FONT*/',()=>`@font-face{font-family:Bricolage;src:url(data:font/woff2;base64,${fs.readFileSync(V+'bricolage.woff2').toString('base64')}) format("woff2");font-weight:200 800;font-display:swap}`)+fs.readFileSync(Q+'../pezzi/scena.css','utf8');
+const html=leggi('modello.html').replace('/*CSS*/',()=>css).replace('<!--SIMBOLI-TESTO-->',()=>J.testoSimboli).replace('<!--MONETE-TESTO-->',()=>J.testoMonete).replace('<!--TESTI-->',()=>leggi('testi.html').replace('/*DATA*/',J.data??J.monete.at(-1)).replace('<!--DIRITTI-->',()=>J.diritti??'').replace('<!--STORIE-->',()=>J.storie??'')).replace('/*JS*/',()=>js);
+fs.mkdirSync(Q+'esce',{recursive:true});fs.writeFileSync(Q+'esce/index.html',html);console.log('pagina',(html.length/1048576).toFixed(2)+'MB','monete',Object.entries(M).map(([k,m])=>k+' '+((m.fdc.length+m.giro.length)/1024).toFixed(0)+'KB').join(' '),'data:',(html.match(/data:/g)||[]).length);

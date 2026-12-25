@@ -1,0 +1,17 @@
+// In fondo alla strada: il foglio del simbolo vero, e da qui si conia la moneta.
+import {zecca} from './scena.js';import {MONETE,TORCHIO} from './monete.js';
+const img=s=>'data:image/svg+xml,'+encodeURIComponent(s);
+TORCHIO.y0=z=>{const s=z.querySelector('.zc-torchio').getBoundingClientRect();return s.top+s.height*(305+34)/464-z.getBoundingClientRect().top};
+export function apriZecca(radice,{M,tinta,su,rally,fine}){const o=document.createElement('div');o.className='zc-ospite';o.style.cssText='position:absolute;inset:0;z-index:40';radice.append(o);
+  const z=zecca(o,{M,T:TORCHIO,tinta,su,rally:k=>rally(k,'zecchiere',132),fine:()=>{z.chiudi();o.remove();fine?.()}}),s=o.querySelector('.zc-torchio').getBoundingClientRect(),q=o.getBoundingClientRect();o.querySelector('.zc').style.setProperty('--colpo',(s.top-q.top+s.height*(300+34)/464)+'px');return z}
+// quanti pezzi di colore ha già il simbolo: uno spicchio per posto. La moneta qui non si nomina: non è un'esca, arriva quando è tutto a colori
+const spicchi=(n,tot)=>{const p=(g,r)=>{const a=(g-90)*Math.PI/180;return(48+Math.cos(a)*r).toFixed(1)+' '+(48+Math.sin(a)*r).toFixed(1)},P=360/tot,v=Math.min(5,P*.16);
+  return`<svg viewBox="0 0 96 96" width="80" height="80" aria-hidden="true">${Array.from({length:tot},(_,i)=>{const a=i*P+v,b=(i+1)*P-v,g=b-a>180?1:0;return`<path d="M${p(a,42)}A42 42 0 ${g} 1 ${p(b,42)}L${p(b,27)}A27 27 0 ${g} 0 ${p(a,27)}Z" fill="${i<n?['#FF7E67','#FFDA48','#5AD3A8','#5B9BF0','#A98BEF'][i%5]:'#fff'}" stroke="#121b2f" stroke-width="2.4" stroke-linejoin="round"/>`}).join('')}<text x="48" y="57.500" text-anchor="middle" font-size="27" font-weight="800" fill="#121b2f">${n}</text></svg>`};
+export function foglioSimbolo(s,{h,raw,ico,c,w,S,cap,finito,vai,tocca,rally}){
+  const v=c.vero,fatti=cap.filter(finito).length,manca=cap.length-fatti,primo=cap.find(x=>!finito(x)),M=MONETE[v.moneta];
+  const quadro=manca?h('span',{class:'quadro conio attesa'},raw(spicchi(fatti,cap.length))):h('span',{class:'quadro conio'},M?raw(`<img alt="" src="${img(M.fdc)}">`,'ogg grande'):'');
+  const carta=manca?h('button',{type:'button',class:'adesso',onclick:()=>vai(primo.n)},quadro,h('span',{class:'testo'},h('small',{},`${fatti} posti su ${cap.length} a colori`),h('b',{},!fatti?'Finisci un posto e prende il primo colore':manca===1?'Ancora un posto ed è tutto a colori':'Ogni posto finito, un altro pezzo di colore')),h('span',{class:'cta'},'Vai al prossimo posto',raw(ico('va',21,3))))
+    :h('button',{type:'button',class:'adesso prova',onclick:e=>apriZecca(s.getRootNode().querySelector('.st'),{M,tinta:w.css['--tinta'],su:v.numero??'La zecca',rally})},quadro,h('span',{class:'testo'},h('small',{},'Tutta la strada è a colori'),h('b',{},'La tua moneta è pronta')),h('span',{class:'cta'},'Conia la moneta',raw(ico('va',21,3))));
+  s.replaceChildren(h('div',{class:'testa',onclick:e=>tocca(e)},h('p',{class:'luogo'},v.dove),h('h1',{},v.nome)),h('div',{class:'foglio'},h('div',{class:'dentro'},carta,
+    h('div',{class:'sai storia'},h('h2',{},'Perché è in fondo a questa strada'),...v.storia.map(t=>h('p',{},t))),
+    h('h2',{},'Un pezzo di colore per ogni posto'),h('ol',{class:'righe'},cap.map((x,i)=>h('li',{class:finito(x)?'fatta':x===primo?'ora':''},h('button',{type:'button',class:'riga',onclick:()=>vai(x.n)},h('span',{class:'stato'},finito(x)?raw(ico('ok',18,3.2)):String(i+1)),h('span',{class:'testo'},h('b',{},x.q)),h('span',{class:'stato va'},raw(ico('dx',18,3))))))))))}

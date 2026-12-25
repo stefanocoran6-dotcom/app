@@ -1,0 +1,4 @@
+/* il simbolo in fondo alla strada */
+.quadro.conio{background:var(--tinta)}.quadro.conio img{width:88px;height:88px;display:block}.quadro.conio.attesa{background:#eef2f8}
+.sai.storia{display:grid;gap:8px}.sai.storia h2{margin:0}.sai.storia p{font-size:16.500px;line-height:1.42;font-weight:620;text-wrap:pretty}
+.posto.vero{margin-left:var(--dx,0px)}

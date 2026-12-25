@@ -1,0 +1,10 @@
+copia/sito/
+copia/fotogrammi/
+copia/vetrina/esce/
+copia/vetrina/costumi.mjs
+copia/vetrina/vetrina.json
+copia/schede.json
+copia/strade.json
+simboli/testi.json
+**/foto/
+__pycache__/

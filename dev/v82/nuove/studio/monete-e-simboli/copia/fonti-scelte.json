@@ -1,0 +1,164 @@
+{
+ "monete": {
+  "leone": [
+   "British Museum",
+   "https://www.britishmuseum.org/collection/object/C_RPK-p146C-1-Sam"
+  ],
+  "giunone": [
+   "British Museum",
+   "https://www.britishmuseum.org/collection/object/C_R-8936"
+  ],
+  "gettone": [
+   "Sky TG24",
+   "https://tg24.sky.it/economia/2023/12/05/gettoni-telefonici-valore"
+  ],
+  "giano": [
+   "British Museum",
+   "https://www.britishmuseum.org/collection/object/C_1867-0212-74"
+  ],
+  "creso": [
+   "Museum of Fine Arts, Boston",
+   "https://collections.mfa.org/objects/1839"
+  ],
+  "tacca": [
+   "Science Museum",
+   "https://collection.sciencemuseumgroup.org.uk/objects/co59715/exchequer-tally-and-foil-english-1822-tally-stick"
+  ],
+  "cavaliere": [
+   "CoinWeek",
+   "https://coinweek.com/world-coins/world-gold-coins-2/world-coins-history-netherlands-gold-ducat-began/"
+  ],
+  "tulipano": [
+   "Smithsonian",
+   "https://www.smithsonianmag.com/history/there-never-was-real-tulip-fever-180964915/"
+  ],
+  "aquila": [
+   "PCGS CoinFacts",
+   "https://www.pcgs.com/coinfacts/coin/1933-20/9195"
+  ],
+  "bulla": [
+   "Università del Texas",
+   "https://sites.utexas.edu/dsb/tokens/from-accounting-to-writing/"
+  ],
+  "civetta": [
+   "Museum of Fine Arts, Boston",
+   "https://collections.mfa.org/objects/4004"
+  ],
+  "miracoli": [
+   "Pinocchio, capitolo 12",
+   "https://it.wikisource.org/wiki/Le_avventure_di_Pinocchio_(1892)/Capitolo_12"
+  ],
+  "lastra": [
+   "Banca centrale svedese",
+   "https://www.riksbank.se/en-gb/about-the-riksbank/history/historical-timeline/1600-1699/the-worlds-largest-coin/"
+  ],
+  "bucato": [
+   "National Museum of Australia",
+   "https://www.nma.gov.au/explore/collection/highlights/holey-dollar"
+  ],
+  "rosa": [
+   "Museum of Fine Arts, Boston",
+   "https://collections.mfa.org/objects/1774"
+  ],
+  "vespasiano": [
+   "Wikipedia, che cita Svetonio",
+   "https://en.wikipedia.org/wiki/Pecunia_non_olet"
+  ],
+  "idi": [
+   "Ashmolean Museum",
+   "https://www.ashmolean.org/article/an-ides-of-march-coin"
+  ],
+  "koban": [
+   "Museo Edo-Tokyo",
+   "https://www.edohakuarchives.jp/detail-4132.html"
+  ],
+  "papera": [
+   "Museo del Vicino Oriente antico, Harvard",
+   "https://hmane.harvard.edu/duck-weight"
+  ],
+  "pizza": [
+   "Guinness World Records",
+   "https://guinnessworldrecords.com/world-records/696240-first-commercial-bitcoin-transaction"
+  ],
+  "rai": [
+   "Furness, «The Island of Stone Money», 1910",
+   "https://www.gutenberg.org/ebooks/72830"
+  ],
+  "carta": [
+   "Museo della Banca del Canada",
+   "https://www.bankofcanadamuseum.ca/2018/12/a-good-deal/"
+  ]
+ },
+ "simboli": {
+  "rocca": [
+   "Guinness World Records",
+   "https://www.guinnessworldrecords.com/world-records/775711-oldest-continuously-operating-bank"
+  ],
+  "londra": [
+   "Historic Royal Palaces",
+   "https://www.hrp.org.uk/tower-of-london/history-and-stories/the-towers-mint/",
+   "Università di Oxford, «Newton and the Mint»",
+   "https://newtonandthemint.history.ox.ac.uk/administration/inside-the-tower"
+  ],
+  "pisa": [
+   "Università di St Andrews",
+   "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/"
+  ],
+  "borsa": [
+   "Beurs van Berlage",
+   "https://beursvanberlage.com/about-the-beurs/beurs-van-berlage-history/"
+  ],
+  "sangiorgio": [
+   "FAI",
+   "https://www.fondoambiente.it/luoghi/palazzo-san-giorgio/"
+  ],
+  "canale": [
+   "Beursgeschiedenis",
+   "https://www.beursgeschiedenis.nl/en/moment/the-worlds-first-investment-fund/"
+  ],
+  "dojima": [
+   "Borsa del Giappone",
+   "https://www.jpx.co.jp/dojima/en/index.html"
+  ],
+  "fortknox": [
+   "Zecca degli Stati Uniti",
+   "https://www.usmint.gov/about/tours-and-locations/fort-knox"
+  ],
+  "urbino": [
+   "ICAEW",
+   "https://www.icaew.com/library/library-collection/historical-accounting-literature/pacioli"
+  ],
+  "eiffel": [
+   "Sito della Torre Eiffel",
+   "https://www.toureiffel.paris/en/news/history-and-culture/who-owns-tower",
+   "Société Générale",
+   "https://www.societegenerale.com/en/news/all-news/how-societe-generale-participated-construction-dame-de-fer"
+  ],
+  "rialto": [
+   "Folger Shakespeare Library",
+   "https://www.folger.edu/explore/shakespeares-works/the-merchant-of-venice/read/1/1/"
+  ],
+  "inghilterra": [
+   "Bank of England",
+   "https://www.bankofengland.co.uk/about/history"
+  ],
+  "bretton": [
+   "Federal Reserve History",
+   "https://www.federalreservehistory.org/essays/bretton-woods-created"
+  ],
+  "monument": [
+   "London Museum",
+   "https://www.londonmuseum.org.uk/blog/how-the-great-fire-of-london-created-insurance/",
+   "Vigili del fuoco di Londra",
+   "https://www.london-fire.gov.uk/museum/london-fire-brigade-history-and-stories/early-insurance-brigades/"
+  ],
+  "saturno": [
+   "Treccani",
+   "https://www.treccani.it/vocabolario/erario1/"
+  ],
+  "bocca": [
+   "Turismo Roma",
+   "https://www.turismoroma.it/en/places/mouth-truth"
+  ]
+ }
+}

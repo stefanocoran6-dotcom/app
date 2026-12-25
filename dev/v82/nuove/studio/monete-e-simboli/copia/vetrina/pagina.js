@@ -1,0 +1,32 @@
+const M=/*MONETE*/,T=/*TORCHIO*/,S=/*SIMBOLI*/,R=/*RALLY*/,A=/*ANELLI*/;
+/*SCENA*/
+const $=i=>document.getElementById(i),img=s=>'data:image/svg+xml,'+encodeURIComponent(s),ids=Object.keys(M),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// la moneta grande in alto
+let ora=0,gioco;const mostra=i=>{ora=(i+ids.length)%ids.length;const m=M[ids[ora]];gioco?.chiudi();$('grande').replaceWith($('grande').cloneNode(false));$('grande').innerHTML=m.giro;$('nome').textContent=m.nome;$('riga').textContent=m.riga;gioco=giocosa($('grande'));if(!fermo)gioco.volta?.(),setTimeout(()=>gioco.volta(),900)};
+mostra(0);$('altra').onclick=()=>mostra(ora+1);
+// la zecca a tutto schermo
+T.y0=z=>{const s=z.querySelector('.zc-torchio').getBoundingClientRect();return s.top+s.height*339/464-z.getBoundingClientRect().top};
+const conia=i=>{const o=$('ospite'),m=M[ids[i]];o.hidden=false;o.innerHTML='<div class="palco"></div>';document.body.style.overflow='hidden';const p=o.firstChild,z=zecca(p,{M:m,T,tinta:m.tinta,rally:k=>R[k]??R.indica,tasto:'Mettila nella collezione',fine:()=>{z.chiudi();o.hidden=true;o.innerHTML='';document.body.style.overflow='';mostra(i)}}),s=p.querySelector('.zc-torchio').getBoundingClientRect(),q=p.getBoundingClientRect();p.querySelector('.zc').style.setProperty('--colpo',(s.top-q.top+s.height*334/464)+'px')};
+$('conia').onclick=()=>conia((ora+1)%ids.length);
+// la città: una veduta per ogni strada finita, una sfuma nell'altra
+{const v=n=>'citta/'+String(n).padStart(2,'0')+'.jpg',r=$('strade'),su=$('sopra'),giu=$('sotto');let ora=-1,viste=0;const muovi=()=>{const n=+r.value;if(n===ora)return;const prima=ora;ora=n;$('fatte').textContent=n+' di 16';$('ultimo').textContent=!n?'Tutta da colorare':n>15?'La città è tutta a colori':S[n-1].nome;r.style.setProperty('--q',n/16*100+'%');r.setAttribute('aria-valuetext',n+(n===1?' strada finita':' strade finite'));
+  const i=new Image();i.onload=()=>{if(ora!==n)return;if(prima>=0)giu.src=su.src;su.style.transition='none';su.style.opacity=prima<0||fermo?1:0;su.src=i.src;su.decode?.().catch(()=>0).then(()=>{if(ora===n){su.offsetWidth;su.style.transition='';su.style.opacity=1}})};i.src=v(n)};
+  r.oninput=muovi;muovi();addEventListener('load',()=>{const altra=()=>{if(viste>16)return;const i=new Image();i.onload=i.onerror=altra;i.src=v(viste++)};setTimeout(altra,600)})}
+// i simboli che si colorano: due immagini una sull'altra, quella a colori si scopre dal basso con un'onda
+const quadro=(s,d)=>img('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+s.box.join(' ')+'">'+d+'</svg>');
+$('giostra').innerHTML=S.map((s,i)=>`<article class="simbolo"><div class="quadro" style="background:${s.tinta}"><div class="due-img" style="aspect-ratio:${s.box[2]}/${s.box[3]};--prop:${(s.box[2]/s.box[3]).toFixed(3)}" role="img" aria-label="${s.nome}"><img alt="" decoding="async" data-src="${i}b"><img alt="" decoding="async" class="col" data-src="${i}c"></div></div><div class="t"><h3>${s.nome}</h3><small>${s.riga}</small><p>${s.storia}</p></div></article>`).join('');
+const onda=y=>{const P=[];for(let i=0;i<=24;i++)P.push(`${(i/24*100).toFixed(1)}% ${(y+Math.sin(i/24*Math.PI*6)*1.6).toFixed(2)}%`);return`polygon(${P.join(',')},100% 104%,0% 104%)`};
+// ogni quadro si riempie solo quando sta per entrare nello schermo
+const carica=a=>{for(const e of a.querySelectorAll('img[data-src]')){const s=S[parseInt(e.dataset.src)];e.src=quadro(s,(e.dataset.src.endsWith('b')?s.terra+s.bianco:s.terra+s.colore));e.removeAttribute('data-src')}};
+const quadri=[...$('giostra').children],vista=new Set(),oss=new IntersectionObserver(L=>{for(const x of L){if(x.isIntersecting){vista.add(x.target);carica(x.target)}else vista.delete(x.target)}},{root:null,rootMargin:'900px 500px'});quadri.forEach(a=>oss.observe(a));
+let vivo=-1,corsa;const metti=(a,v)=>{a.querySelector('.col').style.clipPath=v>=1?'none':v<=0?'inset(100% 0 0 0)':onda(100-v*94-2)};
+const verso=q=>{cancelAnimationFrame(corsa);const da=vivo<0?q:vivo,t0=performance.now();const passo=t=>{const u=fermo?1:Math.min(1,(t-t0)/700),e=1-(1-u)**3;vivo=da+(q-da)*e;for(const a of u<1?vista:quadri)metti(a,vivo);if(u<1)corsa=requestAnimationFrame(passo)};corsa=requestAnimationFrame(passo)};
+const muovi=()=>{const n=+$('quanto').value;$('quanti').textContent=n===7?'7 su 7, è tutto a colori':n+' su 7';$('quanto').style.setProperty('--q',n/7*100+'%');verso(n/7)};$('quanto').oninput=muovi;muovi();
+const g=$('giostra'),passoG=()=>g.firstChild.offsetWidth+16,salta=d=>g.scrollBy({left:d*passoG(),behavior:fermo?'auto':'smooth'}),segna=()=>{$('quale').textContent=`${Math.min(S.length,Math.round(g.scrollLeft/passoG())+1)} di ${S.length}`};$('prima').onclick=()=>salta(-1);$('dopo').onclick=()=>salta(1);g.onscroll=segna;segna();g.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();salta(e.key==='ArrowRight'?1:-1)}};
+// il medagliere
+$('velluto').innerHTML=ids.map(k=>`<button type="button" class="posto" data-k="${k}"><i><img alt="" src="${img(M[k].fdc)}"></i><b>${M[k].corto??M[k].nome}</b><small>${M[k].strada??''}</small></button>`).join('');
+let gs;const apri=k=>{const m=M[k],o=$('scheda');o.hidden=false;document.body.style.overflow='hidden';o.innerHTML=`<div class="foglio" role="dialog" aria-modal="true" aria-label="${m.nome}"><button type="button" class="chiudi" aria-label="Chiudi">×</button><div class="cima" style="background:${m.tinta}"><div class="g">${m.giro}</div><p class="aiuto">Trascinala con il dito per girarla</p></div><div class="f"><h3>${m.nome}</h3><p class="r">${m.riga}</p><p class="s">${m.storia}</p>${m.insegna?`<p class="ins"><b>Che cosa insegna</b>${m.insegna}</p>`:''}${m.vera?`<dl>${m.vera.map(([a,b])=>`<div${b.length>34?' class="lungo"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:''}</div></div>`;gs=giocosa(o.querySelector('.g'));o.querySelector('.chiudi').focus()},
+ giu=()=>{gs?.chiudi();$('scheda').hidden=true;$('scheda').innerHTML='';document.body.style.overflow=''};
+$('velluto').onclick=e=>{const b=e.target.closest('.posto');if(b)apri(b.dataset.k)};$('scheda').onclick=e=>{if(e.target===$('scheda')||e.target.closest('.chiudi'))giu()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('scheda').hidden)giu()});
+// le figure della proposta
+for(const e of document.querySelectorAll('.fig')){const m=M[e.dataset.m];if(m)e.innerHTML='<img alt="" src="'+img(e.dataset.l?nellAnello(m.fdc,A[e.dataset.l],m.scala,m.perni):m.fdc)+'">';else if(e.dataset.s){const s=S[+e.dataset.s];e.innerHTML='<img alt="" src="'+quadro(s,s.colore)+'">'}}

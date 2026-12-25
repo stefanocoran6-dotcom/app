@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>@font-face{font-family:Bricolage;src:url(lezioni/bricolage.woff2);font-weight:200 800}*{box-sizing:border-box;margin:0}body{height:100vh;position:relative;overflow:hidden;background:#d6c6ff}.st{position:absolute;inset:0}/*CSS*/</style><div class="st"></div>
+<script type=module>
+const [{apriZecca},{MONETE:M},{rally}]=await Promise.all(['simbolo.js','monete.js','mondi.js'].map(f=>import('./lezioni/'+f)));await document.fonts.load('800 30px Bricolage');
+const a=location.hash.slice(1).split('-');window.via=()=>apriZecca(document.querySelector('.st'),{M:M[a[0]],tinta:'#'+(a[1]??'d6c6ff'),su:M[a[0]].numero??'La zecca',rally});window.pronta=1;
+</script>

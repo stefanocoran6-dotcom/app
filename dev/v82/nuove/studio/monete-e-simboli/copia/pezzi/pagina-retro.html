@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#d6c6ff;font:700 13px sans-serif}#g{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;padding:6px}#g>div{display:grid;grid-template-columns:90px repeat(5,1fr);align-items:center}#g span svg{width:118px;height:118px;display:block;overflow:visible}body.solo #g{grid-template-columns:repeat(4,1fr);gap:14px;width:1480px}body.solo #g>div{display:block}body.solo #g span svg{width:350px;height:350px}</style><div id=g></div>
+<script type=module>
+const [{gira,nellAnello},{MONETE:M,ANELLI:A}]=await Promise.all(['scena.js','monete.js'].map(f=>import('./lezioni/'+f)));
+let U=0;const un=s=>{const n='u'+(++U)+'_';return s.replace(/\bid="([^"]+)"/g,(_,a)=>`id="${n}${a}"`).replace(/url\(#([^)]+)\)/g,(_,a)=>`url(#${n}${a})`)};
+const [ids,solo]=location.hash.slice(1).split('!'),K=(ids??'').split(',').filter(Boolean),L=K.length?K:Object.keys(M),g=document.getElementById('g');if(solo)document.body.classList.add('solo');
+g.innerHTML=L.map(k=>`<div><b>${k}</b>`+(solo?[180]:[0,55,125,180]).map(a=>`<span data-a="${a}">${un(M[k].giro)}</span>`).join('')+(solo?'':`<span data-a="-14">${nellAnello(un(M[k].giro),A.oro,M[k].scala,M[k].perni)}</span>`)+'</div>').join('');
+document.querySelectorAll('#g span').forEach(e=>gira(e.querySelector('svg'),+e.dataset.a));window.pronta=1;
+</script>
