@@ -7,4 +7,10 @@ copia/schede.json
 copia/strade.json
 simboli/testi.json
 **/foto/
+lavoro/
+percorso/esce/
+percorso/strade/
+percorso/film/
+percorso/revisori/
+percorso/copertina.webp
 __pycache__/

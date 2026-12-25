@@ -1,0 +1,342 @@
+[
+ {
+  "nome": "Casa e mutuo",
+  "corto": "Casa e mutuo",
+  "parole": "comprare compro affitto prestito rata notaio",
+  "codici": "Ba1.5-6 Nu1.1-2 Ec1.4 Ob1.6 Al1.1 IT1.4",
+  "tappe": [
+   {
+    "id": "rocca",
+    "cap": [
+     5,
+     6
+    ],
+    "dice": "capitoli 5 e 6",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "pisa",
+    "cap": [
+     1,
+     2
+    ],
+    "dice": "capitoli 1 e 2",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "inghilterra",
+    "cap": [
+     4
+    ],
+    "dice": "capitolo 4",
+    "poi": [],
+    "perche": "capire chi muove la rata"
+   },
+   {
+    "id": "sangiorgio",
+    "cap": [
+     6
+    ],
+    "dice": "capitolo 6",
+    "poi": [],
+    "perche": "capire perché il tasso cambia con la durata"
+   },
+   {
+    "id": "fortknox",
+    "cap": [
+     1
+    ],
+    "dice": "capitolo 1",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "saturno",
+    "cap": [
+     4
+    ],
+    "dice": "capitolo 4",
+    "poi": [],
+    "perche": ""
+   }
+  ]
+ },
+ {
+  "nome": "Preparare la pensione",
+  "corto": "Pensione",
+  "parole": "fondo pensione vecchiaia",
+  "codici": "Ba2.5 Ba2.3 Nu1.2 Fo1.1-6 Po1.4-6 Sa1.2-3 IT1.3",
+  "tappe": [
+   {
+    "id": "londra",
+    "cap": [
+     3,
+     5
+    ],
+    "dice": "capitoli 3 e 5",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "pisa",
+    "cap": [
+     2
+    ],
+    "dice": "capitolo 2",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "canale",
+    "cap": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "dice": "capitoli da 1 a 6",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "rialto",
+    "cap": [
+     4,
+     5,
+     6
+    ],
+    "dice": "capitoli da 4 a 6",
+    "poi": [
+     "«Persone e istituzioni», capitoli 2 e 3"
+    ],
+    "perche": ""
+   },
+   {
+    "id": "saturno",
+    "cap": [
+     3
+    ],
+    "dice": "capitolo 3",
+    "poi": [],
+    "perche": ""
+   }
+  ]
+ },
+ {
+  "nome": "Il mio primo investimento",
+  "corto": "Primo investimento",
+  "parole": "investire iniziare cominciare",
+  "codici": "Ba1.1 Ba2.1-2 Fo1.1-7 Ob1.1-4 Az1.1 Po1.4-6 Ba2.3-4 Az1.6 IT1.1",
+  "tappe": [
+   {
+    "id": "rocca",
+    "cap": [
+     1
+    ],
+    "dice": "capitolo 1",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "londra",
+    "cap": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "dice": "capitoli da 1 a 4",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "canale",
+    "cap": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "dice": "capitoli da 1 a 7",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "sangiorgio",
+    "cap": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "dice": "capitoli da 1 a 4",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "borsa",
+    "cap": [
+     1,
+     6
+    ],
+    "dice": "capitoli 1 e 6",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "rialto",
+    "cap": [
+     4,
+     5,
+     6
+    ],
+    "dice": "capitoli da 4 a 6",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "saturno",
+    "cap": [
+     1
+    ],
+    "dice": "capitolo 1",
+    "poi": [],
+    "perche": ""
+   }
+  ]
+ },
+ {
+  "nome": "Capire le notizie",
+  "corto": "Notizie",
+  "parole": "giornale telegiornale news",
+  "codici": "Ba2.7-8 Ec1.1-5 Ob1.5-6 Ca1.1 Ca1.3 Az1.8 Ec1.8-9",
+  "tappe": [
+   {
+    "id": "londra",
+    "cap": [
+     7,
+     8
+    ],
+    "dice": "capitoli 7 e 8",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "inghilterra",
+    "cap": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     9
+    ],
+    "dice": "capitoli da 1 a 5, 8 e 9",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "sangiorgio",
+    "cap": [
+     5,
+     6
+    ],
+    "dice": "capitoli 5 e 6",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "bretton",
+    "cap": [
+     1,
+     3
+    ],
+    "dice": "capitoli 1 e 3",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "borsa",
+    "cap": [
+     8
+    ],
+    "dice": "capitolo 8",
+    "poi": [],
+    "perche": "capire che cosa misura un indice di Borsa"
+   }
+  ]
+ },
+ {
+  "nome": "Difendermi dall’inflazione",
+  "corto": "Inflazione",
+  "parole": "prezzi carovita aumenti",
+  "codici": "Ba1.1 Ec1.3-4 Ob1.4 Ob1.7 Al1.1-2 Az1.2 Po1.5",
+  "tappe": [
+   {
+    "id": "rocca",
+    "cap": [
+     1
+    ],
+    "dice": "capitolo 1",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "inghilterra",
+    "cap": [
+     3,
+     4
+    ],
+    "dice": "capitoli 3 e 4",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "sangiorgio",
+    "cap": [
+     4,
+     7
+    ],
+    "dice": "capitoli 4 e 7",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "fortknox",
+    "cap": [
+     1,
+     2
+    ],
+    "dice": "capitoli 1 e 2",
+    "poi": [],
+    "perche": ""
+   },
+   {
+    "id": "borsa",
+    "cap": [
+     2
+    ],
+    "dice": "capitolo 2",
+    "poi": [],
+    "perche": "capire che cosa resta a un’azienda quando i costi salgono"
+   },
+   {
+    "id": "rialto",
+    "cap": [
+     5
+    ],
+    "dice": "capitolo 5",
+    "poi": [],
+    "perche": ""
+   }
+  ]
+ }
+]

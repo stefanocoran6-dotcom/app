@@ -1,0 +1,6 @@
+// Foto della prova in un momento preciso.  node scatta.mjs USCITA.png '{regia}' "azioni js; separate" [largo] [alto] [scala] [attesa]
+import {createRequire} from 'node:module';const {chromium}=createRequire('/opt/node22/lib/node_modules/')('playwright');const Q=new URL('./',import.meta.url).pathname,[,,out,regia='{}',passi='',w='402',h='874',s='1',att='500']=process.argv;
+const b=await chromium.launch(),x=await b.newContext({viewport:{width:+w,height:+h},deviceScaleFactor:+s,hasTouch:true,isMobile:true}),p=await x.newPage(),E=[];p.on('pageerror',e=>E.push(e.message));p.on('console',m=>m.type()==='error'&&E.push(m.text()));
+await p.addInitScript(`window.__regia=${regia}`);await p.goto('file://'+Q+'esce/scalata.html');await p.waitForFunction(()=>window.__pronta,null,{timeout:15000}).catch(()=>E.push('non pronta'));await p.waitForTimeout(700);let n=0;
+for(const a of passi.split('|').map(x=>x.trim()).filter(Boolean)){if(/^\d+$/.test(a))await p.waitForTimeout(+a);else if(a==='foto')await p.screenshot({path:out.replace('.png','-'+(++n)+'.png')});else if(a[0]==='!')await p.evaluate(a.slice(1));else await p.locator(a).first().tap({timeout:6000}).catch(e=>E.push('tocco '+a+': '+e.message.split('\n')[0]))}
+await p.waitForTimeout(+att);await p.screenshot({path:out});if(E.length)console.log('ERRORI',[...new Set(E)].slice(0,6).join('\n'));await b.close();

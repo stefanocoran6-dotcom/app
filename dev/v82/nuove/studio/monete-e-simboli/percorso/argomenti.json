@@ -1,0 +1,2187 @@
+[
+ {
+  "id": "rocca",
+  "k": "Ba1",
+  "n": 1,
+  "cartello": "I miei soldi",
+  "materia": "Basi della finanza",
+  "t": "I miei soldi",
+  "domanda": "Perché a fine mese non resta mai niente?",
+  "sai": [
+   "Dove vanno i tuoi soldi, e come metterne via un po’",
+   "Quanto costa davvero un prestito o un mutuo",
+   "Come difenderti da imprevisti e truffe"
+  ],
+  "cap": 7,
+  "capitoli": [
+   "I soldi nel tempo",
+   "Entrate e uscite",
+   "Lo stipendio",
+   "La banca e i pagamenti",
+   "Debiti e prestiti",
+   "La casa",
+   "Proteggersi"
+  ],
+  "lez": [
+   [
+    "Quanti caffè compri tra vent’anni?",
+    "Distinguere unità di conto e mezzo di pagamento",
+    "Due sconti di fila: quanto paghi?",
+    "Perché il secondo anno guadagni di più?",
+    "Quale conto ti fa comprare di più?"
+   ],
+   [
+    "Guadagni il 10% in meno, risparmi zero",
+    "Separare la quota necessaria da quella facoltativa",
+    "Avanzi soldi ogni mese e il conto va sotto",
+    "Quanti mesi reggi senza stipendio?",
+    "Pagare tutto l’anno conviene davvero?"
+   ],
+   [
+    "Dove finiscono 100 € spesi dall’azienda?",
+    "Un aumento può farti perdere soldi?",
+    "Distinguere il prelievo medio da quello marginale",
+    "I soldi del TFR crescono o si consumano?",
+    "Più al mese, meno all’anno"
+   ],
+   [
+    "Quanto costa un conto gratis?",
+    "Il mistero dei 150 € spariti",
+    "Dieci secondi per sbagliare",
+    "Se la banca fallisce, che cosa perdi?",
+    "Distinguere i depositi tutelati dalle obbligazioni bancarie"
+   ],
+   [
+    "A metà mutuo, quanto devi ancora?",
+    "Tasso zero, costo vero",
+    "La rata che non finisce mai",
+    "Fisso o variabile: chi si prende il rischio?",
+    "36.000 € per averne 23.200",
+    "Riconoscere il costo di commissioni a rata"
+   ],
+   [
+    "L’affitto è davvero buttato?",
+    "Quanto mutuo reggi, non quanto te ne danno",
+    "Quanti soldi servono per arrivare al rogito?",
+    "Distinguere una cauzione recuperabile da un canone",
+    "Cambiare mutuo conviene se ne resta tanto"
+   ],
+   [
+    "Assicura quello che non puoi perdere",
+    "La franchigia che ti fa risparmiare",
+    "Ci cascano anche i più attenti",
+    "Dentro la polizza ci sono due cose",
+    "Hai ragione. E adesso?",
+    "Distinguere una richiesta di chiarimenti da un reclamo",
+    "Tre mesi con un solo stipendio"
+   ]
+  ],
+  "lezioni": 45,
+  "min": 5,
+  "prima": [],
+  "notte": "",
+  "nota": "",
+  "poi": [],
+  "luogo": "Rocca Salimbeni",
+  "dove": "Siena · la banca è del 1472",
+  "storia": [
+   "Nel 1472 Siena aprì un «monte» per prestare soldi a chi era povero, con un interesse minimo. È la banca più antica del mondo ancora aperta.",
+   "Il palazzo è medievale, la facciata è stata rifatta nell’Ottocento. E una banca, in fondo, fa ancora quello: raccoglie soldi e li presta."
+  ],
+  "tinta": "#ffe08a",
+  "costume": "bottegaio",
+  "moneta": "giunone"
+ },
+ {
+  "id": "londra",
+  "k": "Ba2",
+  "n": 2,
+  "cartello": "Prima di investire",
+  "materia": "Basi della finanza",
+  "t": "Prima di investire",
+  "domanda": "Ho qualche risparmio fermo: e adesso?",
+  "sai": [
+   "Che cosa sono azioni, obbligazioni e fondi",
+   "Quanto rischi, e quanto ti costa investire",
+   "Perché le notizie di economia toccano i tuoi soldi"
+  ],
+  "cap": 8,
+  "capitoli": [
+   "Gli strumenti",
+   "Rischio, tempo e costi",
+   "Investire passo passo",
+   "La testa dell’investitore",
+   "La pensione",
+   "Leggere un’azienda",
+   "L’economia intorno",
+   "Capire le notizie"
+  ],
+  "lez": [
+   [
+    "10 € o 100 €: quale azienda costa di più?",
+    "Distinguere il numero di azioni dalla quota posseduta",
+    "Prestare a Velonda o diventarne soci?",
+    "Un’azienda fallisce: quanto perde il tuo fondo?",
+    "Dove metti i soldi che ti servono a giugno?"
+   ],
+   [
+    "Quanto costa tornare in pari?",
+    "Due titoli rischiosi, messi insieme",
+    "Individuare la concentrazione dietro molti piccoli acquisti",
+    "Aspettare riduce il rischio?",
+    "L’1% l’anno sembra poco"
+   ],
+   [
+    "Tutto subito o un po’ alla volta?",
+    "Comprare un po’ al mese: a che prezzo?",
+    "Quanto ci mettono i soldi a raddoppiare?",
+    "Verificare il presupposto del raddoppio composto",
+    "Vendere quello che sale"
+   ],
+   [
+    "Croce perdi 100 €. Giochi?",
+    "La fila sbagliata è lunga",
+    "Il calo lo vedi, il rimbalzo no",
+    "Tra mille scimmie una sembra un genio",
+    "Riconoscere un costo anche senza commissioni esplicite"
+   ],
+   [
+    "Chi paga la tua pensione?",
+    "Tre anni in più valgono due volte",
+    "Individuare una carenza di liquidità durante l’anno",
+    "Versi 1.000 €: quanto ti costano davvero?",
+    "TFR: in azienda o nel fondo?"
+   ],
+   [
+    "Ha una fabbrica da dieci milioni. Quanto vale per i soci?",
+    "Distinguere un prestito da un aumento di patrimonio netto",
+    "Hai guadagnato 3.000 €. Dove sono?",
+    "L’azienda va benissimo: e chi l’ha comprata?"
+   ],
+   [
+    "Una riunione a Francoforte cambia la tua rata",
+    "L’albergo costa uguale, in dollari",
+    "La recessione comincia prima dell’annuncio",
+    "Datare il minimo ciclico con indicatori discordanti"
+   ],
+   [
+    "Smettono di cercare: che fa la disoccupazione?",
+    "Il deficit scende: e il debito?",
+    "Lo spread sale: quando lo paghi?",
+    "Verificare la comparabilità dei giudizi dopo notizie rilevanti",
+    "La Borsa ha «bruciato» 200 punti",
+    "Il prezzo dell’attesa"
+   ]
+  ],
+  "lezioni": 47,
+  "min": 5,
+  "prima": [
+   {
+    "k": "Ba1",
+    "t": "I miei soldi",
+    "cap": "capitolo 1"
+   }
+  ],
+  "notte": "",
+  "nota": "",
+  "poi": [],
+  "luogo": "La fortezza della Zecca",
+  "dove": "Londra · Newton ci arrivò nel 1696",
+  "storia": [
+   "La Zecca stava qui, fra le mura della fortezza. Isaac Newton controllava le monete e dava la caccia ai falsari.",
+   "Eppure nel 1720 anche lui comprò azioni che salivano troppo e, a quanto pare, perse tanti soldi. Se è successo a un genio può succedere a tutti: ecco perché si studia prima di investire."
+  ],
+  "tinta": "#a5d8ff",
+  "costume": "detective",
+  "moneta": "gettone"
+ },
+ {
+  "id": "pisa",
+  "k": "Nu1",
+  "n": 3,
+  "cartello": "Numeri",
+  "materia": "Numeri e statistica",
+  "t": "I conti che servono",
+  "domanda": "Meglio 100 euro oggi o 110 fra un anno?",
+  "sai": [
+   "Quanto vale oggi un euro che arriva domani",
+   "Quanto hai guadagnato, e con quanto rischio",
+   "Come capire se chi ha guadagnato è bravo o fortunato"
+  ],
+  "cap": 10,
+  "capitoli": [
+   "Quanto vale oggi un euro di domani?",
+   "Quanto vale una fila di pagamenti?",
+   "Quanto ho guadagnato davvero?",
+   "Come racconto mille numeri con tre?",
+   "Due cose si muovono insieme?",
+   "Quanto è probabile?",
+   "Che forma ha il caso?",
+   "Posso fidarmi di un campione?",
+   "È bravura o fortuna?",
+   "Una retta tra due variabili"
+  ],
+  "lez": [
+   [
+    "100 € oggi o 110 tra un anno?",
+    "Tasso annuo",
+    "Confrontare un premio differito con un’alternativa immediata",
+    "12% contato due volte fa 12,36%"
+   ],
+   [
+    "Versare a gennaio o a dicembre?",
+    "Identificare quali depositi fruttano interessi più a lungo",
+    "300 € per sempre costano 6.000",
+    "Dieci anni di affitto, pagati oggi",
+    "Da dove esce la rata",
+    "Vendi l’auto a rate",
+    "100.000 € da parte, 500 al mese",
+    "5,9 milioni di debito, 30 da pagare",
+    "Un po’ di più ogni anno",
+    "Due mutui, 6.322 € di interessi di differenza"
+   ],
+   [
+    "La media più alta vince sempre?",
+    "Il fondo fa +10%, tu guadagni 10 €",
+    "Separare un prelievo dal rendimento del fondo"
+   ],
+   [
+    "Lo stipendio medio che non prende nessuno",
+    "Due corrieri, la stessa media",
+    "Scegliere una misura degli scostamenti sotto obiettivo",
+    "Vince 95 volte su 100 e perde soldi",
+    "Descrivere come gli shock simmetrici modificano la distribuzione"
+   ],
+   [
+    "Quanto rischio sparisce mescolando?",
+    "I gelati non fanno vendere occhiali",
+    "Riconoscere la direzione incerta di un legame"
+   ],
+   [
+    "Suona l’allarme: quanto devi preoccuparti?",
+    "Separare la sensibilità dalla precisione delle segnalazioni",
+    "Quanto paghi per aprire la scatola?"
+   ],
+   [
+    "Tre gol su tre: talento o caso?",
+    "Valutare l’approssimazione normale per insolvenze rare",
+    "Il giorno che non doveva esistere",
+    "Parametrizzare una simulazione congiunta in recessione",
+    "Quando arriva una notizia",
+    "Quante volte devi rigiocare il caso?",
+    "Simulare uno shock storico dopo variazioni del portafoglio",
+    "Verificare la precisione delle simulazioni di eventi rari"
+   ],
+   [
+    "Quanti scontrini per sbagliare di meno?",
+    "Riconoscere misure ripetute della stessa osservazione",
+    "Che cosa vuol dire davvero 95%"
+   ],
+   [
+    "Un risultato «significativo» può essere falso",
+    "L’errore che costa di più",
+    "Interpretare risultati discordanti nei test su costi appaiati"
+   ],
+   [
+    "Tre bibite in più per ogni grado",
+    "Stimare la pendenza della retta dei costi",
+    "Spiega il 75% e prevede male",
+    "Il gestore guadagna e il cliente no"
+   ]
+  ],
+  "lezioni": 56,
+  "min": 5,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   }
+  ],
+  "notte": "Un risultato così bello può essere vero?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Nu2",
+    "t": "Modelli e dati",
+    "cap": 7,
+    "fine": "costruisci e smonti un modello statistico, e riconosci un risultato troppo bello per essere vero.",
+    "prima": [],
+    "capitoli": [
+     "Cosa spiega un rendimento?",
+     "Quando il modello mente",
+     "Sì o no?",
+     "Il passato dice qualcosa del futuro?",
+     "Le macchine imparano?",
+     "Dai dati grezzi a un segnale",
+     "E se provo la strategia sul passato?"
+    ]
+   }
+  ],
+  "luogo": "La Torre di Pisa",
+  "dove": "Pisa · iniziata nel 1173",
+  "storia": [
+   "Da Pisa veniva Leonardo, detto Fibonacci. Nel 1202 scrisse un libro che spiegava, anche ai mercanti, come fare i conti con le nove cifre e lo zero che usi ancora oggi.",
+   "Non le aveva inventate lui: arrivavano dall’India e dal mondo arabo. E i conigli sono suoi: con una coppia di conigli spiegò come cresce una cosa che si moltiplica."
+  ],
+  "tinta": "#c6ec9c",
+  "costume": "scienziato",
+  "moneta": "giano"
+ },
+ {
+  "id": "borsa",
+  "k": "Az1",
+  "n": 4,
+  "cartello": "Azioni",
+  "materia": "Azioni",
+  "t": "Dall’idea all’acquisto",
+  "domanda": "Compro un’azione: che cosa diventa mio?",
+  "sai": [
+   "Che cosa ti spetta da socio, e che cosa no",
+   "Come capire se un’azione costa tanto o poco",
+   "Come si compra, e come vedere se è andata bene"
+  ],
+  "cap": 10,
+  "capitoli": [
+   "Cos’è un pezzo di azienda?",
+   "Cosa fa e come guadagna?",
+   "In che campo gioca?",
+   "È più forte delle altre?",
+   "Costa tanto o poco?",
+   "Come la compro?",
+   "Cosa mi spetta da socio?",
+   "Come misuro com’è andata?",
+   "A leva e al ribasso: perché fa male",
+   "Posso battere il mercato?"
+  ],
+  "lez": [
+   [
+    "Che cosa compri quando compri un’azione",
+    "Identificare il destinatario del pagamento sul mercato secondario",
+    "Che cosa ti spetta, e che cosa no",
+    "Non tutte le azioni sono uguali",
+    "Che cosa compri",
+    "Come un’azienda arriva in Borsa",
+    "A chi vanno i tuoi soldi",
+    "Identificare i fondi raccolti dall’emittente al debutto",
+    "Le aziende che in Borsa non ci sono",
+    "Come nascono e dove si scambiano",
+    "Comprare un’azienda straniera",
+    "Quanto rendono, e quanto fanno male",
+    "Di chi è il porto?",
+    "Individuare chi riceve un dividendo societario indiretto",
+    "La catena di proprietà",
+    "Lontano da casa, e nel tempo"
+   ],
+   [
+    "Chi paga, e per che cosa",
+    "Vendere tanto, guadagnare poco",
+    "Misurare la redditività operativa per euro venduto",
+    "Chi paga, e quanto resta",
+    "Costi fissi, costi variabili",
+    "Il punto di pareggio",
+    "Quando la fabbrica copre i costi?",
+    "Una prima previsione",
+    "La gelateria cresce o apre più negozi?",
+    "Misurare la crescita ripetibile dei ricavi commerciali",
+    "Vendere di più, o di meno"
+   ],
+   [
+    "Cicliche e difensive",
+    "Valutare i limiti della classificazione settoriale per ricavi",
+    "Il settore che cresce",
+    "Il campo da gioco",
+    "Le cinque forze",
+    "Stimare la trasferibilità dei rincari ai clienti",
+    "Chi può entrare",
+    "Tre concorrenti, due mercati diversi",
+    "Chi vince, e chi può entrare"
+   ],
+   [
+    "Che cos’è un vantaggio",
+    "Costare meno, o valere di più",
+    "Verificare la difendibilità di un vantaggio nei tempi",
+    "Da dove viene la forza",
+    "Il vantaggio nei conti",
+    "Quanto dura un vantaggio",
+    "Collegare la durata del vantaggio ai rinnovi contrattuali",
+    "Più ricavi da meno clienti",
+    "Nei conti, e nel tempo"
+   ],
+   [
+    "Prezzo e valore non sono la stessa cosa",
+    "Di quale valore parliamo?",
+    "Valutare le azioni di un’impresa senza continuità operativa",
+    "Tre strade per stimare il valore",
+    "Prezzo e valore",
+    "La capitalizzazione",
+    "L’utile per azione, fino in fondo",
+    "Il P/E: il prezzo contro gli utili",
+    "Il P/B: il prezzo contro i conti",
+    "Il P/S: il prezzo contro le vendite",
+    "Il prezzo contro la cassa",
+    "Riconciliare gli indici di copertura dei dividendi",
+    "Il metodo dei simili",
+    "I multipli",
+    "Il valore d’impresa",
+    "Associare i flussi operativi alla corretta misura di valore",
+    "I multipli del valore d’impresa",
+    "Esercizi con dati nuovi",
+    "Scontare i dividendi",
+    "Un dividendo che cresce per sempre",
+    "Da dove viene la crescita, e il P/E giusto",
+    "Due fasi, azioni privilegiate, aziende senza dividendi",
+    "Stimare il valore finale durante l’avvio degli impianti",
+    "I soldi che arriveranno",
+    "Il metodo patrimoniale",
+    "Il caso: Velonda costa tanto o poco?",
+    "Utili in salita, prezzo in discesa",
+    "Distinguere utile complessivo e utile per azione",
+    "I pezzi, e il verdetto"
+   ],
+   [
+    "Chi c’è tra te e la Borsa",
+    "Due prezzi, non uno",
+    "A mercato o con limite",
+    "Stabilire l’urgenza degli ordini in base alla motivazione",
+    "La strada di un ordine",
+    "Lo stop non è un paracadute",
+    "Verificare la durata di uno stop di vendita",
+    "Come nasce il prezzo",
+    "Quanto costa comprare",
+    "Ordini, orari e costi",
+    "Un mercato fatto bene, e chi vigila",
+    "Dopo il clic",
+    "Quanto costa un ordine rimasto a metà?",
+    "Dove viene eseguito l’ordine azionario",
+    "Verificare la trasparenza di un ordine eseguito internamente",
+    "Le regole, e dopo il clic"
+   ],
+   [
+    "Il dividendo non è un regalo",
+    "Riconoscere il credito del socio dopo lo stacco",
+    "Il dividendo alto, e quello sicuro",
+    "Il dividendo",
+    "Il dividendo che non si vede",
+    "Più azioni, meno azioni",
+    "Distinguere gli effetti di raggruppamento, riacquisto e dividendo",
+    "Le altre strade",
+    "L’aumento di capitale: tre strade",
+    "La tua voce in assemblea",
+    "Quando il dividendo compra altre azioni",
+    "Individuare la liquidità rimasta dopo un reinvestimento",
+    "Quando ti chiedono di scegliere"
+   ],
+   [
+    "Il prezzo non è tutto",
+    "Come si pesa un indice",
+    "Rettificare un indice di prezzo dopo un frazionamento",
+    "Chi entra, chi esce",
+    "Che cosa misura un indice",
+    "Il confronto giusto",
+    "Un anno da socia",
+    "Quanto ha reso ogni euro?",
+    "Un bonifico può falsare il risultato?",
+    "Separare un prelievo da una perdita di gestione"
+   ],
+   [
+    "Lungo e corto",
+    "Spiegare perché la vendita allo scoperto espone ai rialzi",
+    "Il prestito dei titoli",
+    "Al ribasso",
+    "Comprare a margine",
+    "La leva nei due sensi",
+    "Quando scatta il reintegro?",
+    "L’indice recupera. E il fondo a leva?",
+    "Spiegare l’effetto del percorso sulla leva giornaliera",
+    "A leva"
+   ],
+   [
+    "Quanto sa il mercato",
+    "Chi batte il mercato",
+    "Riconciliare il rendimento netto del fondo azionario",
+    "Il mercato sa già?",
+    "Le anomalie",
+    "Gli errori che costano",
+    "E i grafici?",
+    "Individuare il dato che sposta una media mobile",
+    "Il torneo delle strategie fortunate",
+    "Regole, errori e grafici",
+    "Prova finale · Una rivale di Velonda in vendita"
+   ]
+  ],
+  "lezioni": 137,
+  "min": 11,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   }
+  ],
+  "notte": "Quanto vale davvero un’azienda?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Az2",
+    "t": "Quanto vale davvero",
+    "cap": 12,
+    "fine": "valuti un’azienda con tutti i metodi di un analista e difendi un intervallo di valore.",
+    "prima": [
+     "Bilanci",
+     "Numeri"
+    ],
+    "capitoli": [
+     "Che valore sto cercando?",
+     "Quanto vale una cosa che paga per sempre?",
+     "Da dove viene il tasso?",
+     "Come prevedo i numeri?",
+     "Dividendi che crescono a fasi",
+     "La cassa che l’azienda produce",
+     "Il valore finale, e quanto pesa un errore",
+     "Il confronto con le altre",
+     "Crea valore o lo distrugge?",
+     "E se guardo solo quello che possiede?",
+     "E se non è quotata?",
+     "Il caso finale"
+    ]
+   },
+   {
+    "k": "Az3",
+    "t": "Un portafoglio di azioni",
+    "cap": 5,
+    "fine": "sai costruire e difendere un portafoglio di azioni, passivo o attivo.",
+    "prima": [
+     "«Quanto vale davvero»",
+     "Portafoglio",
+     "«Com’è andata, e perché», in Portafoglio"
+    ],
+    "capitoli": [
+     "A cosa servono le azioni in un portafoglio?",
+     "Copio il mercato: come?",
+     "Provo a batterlo: con quale idea?",
+     "Come si costruisce un portafoglio attivo?",
+     "Il caso: tre mandati"
+    ]
+   }
+  ],
+  "luogo": "La Borsa di Amsterdam",
+  "dove": "Amsterdam · 1611",
+  "storia": [
+   "Qui, nel Seicento, si scambiavano le azioni della Compagnia delle Indie, le navi che portavano le spezie dall’Asia.",
+   "Tra i primi soci, nel 1602, c’era anche una domestica: ci mise 100 fiorini. Comprare un’azione vuol dire questo: diventare socio, anche in piccolo."
+  ],
+  "tinta": "#96e9cb",
+  "costume": "marinaio",
+  "moneta": "creso"
+ },
+ {
+  "id": "sangiorgio",
+  "k": "Ob1",
+  "n": 5,
+  "cartello": "Obbligazioni",
+  "materia": "Obbligazioni",
+  "t": "Prestare soldi",
+  "domanda": "Se presto mille euro, quanti me ne tornano?",
+  "sai": [
+   "Che cos’è un’obbligazione, e quanto ti rende",
+   "Perché il suo prezzo sale e scende nel tempo",
+   "Che cosa rischi se chi ti deve i soldi non paga"
+  ],
+  "cap": 10,
+  "capitoli": [
+   "Presto mille euro: cosa mi torna?",
+   "Perché oggi costa 96?",
+   "Quanto mi rende davvero?",
+   "E se i tassi salgono mentre ce l’ho?",
+   "E se non mi ripaga?",
+   "Perché due anni rendono meno di dieci?",
+   "Non tutte pagano allo stesso modo",
+   "Dove nasce e dove si scambia?",
+   "Cosa c’è dentro un titolo «impacchettato»?",
+   "Il caso: tre obbligazioni per Nora"
+  ],
+  "lez": [
+   [
+    "Il primo prestito a Velonda",
+    "Capitale tutto alla scadenza",
+    "Il 6% arriva tutto a giugno?",
+    "Tasso fisso",
+    "Promesse e divieti nel prestito obbligazionario",
+    "Obbligazioni societarie e bancarie"
+   ],
+   [
+    "Il prezzo sullo schermo",
+    "Il prezzo di una sola promessa",
+    "Senza cedola e STRIPS",
+    "Stimare il prezzo senza scambi recenti",
+    "Stimare il prezzo di un’obbligazione illiquida mediante comparabili",
+    "Il prezzo va al contrario"
+   ],
+   [
+    "La cedola inganna",
+    "Riconoscere il rendimento di un titolo senza cedole",
+    "Dove dorme la prima cedola?",
+    "Interessi pagati con altro debito"
+   ],
+   [
+    "Uno scatto dei tassi",
+    "Rialzo dei tassi",
+    "Quanto costa un punto base?",
+    "Isolare scadenza, cedola e rendimento",
+    "Confrontare la sensibilità percentuale dei prezzi per cedola",
+    "Misurare la curvatura con tre prezzi",
+    "Interpretare prezzi ottenuti con variazioni simmetriche del rendimento",
+    "Dalla duration alla variazione di prezzo",
+    "Correggere le stime lineari per obbligazioni con convessità positiva"
+   ],
+   [
+    "Il recupero",
+    "Senior con garanzia reale",
+    "Senior senza garanzia reale",
+    "Debito subordinato e Tier 2",
+    "Quante volte copre gli interessi?",
+    "Perché si allarga il premio di credito",
+    "Isolare l’effetto dell’illiquidità nelle oscillazioni degli spread",
+    "Può pagare e vuole pagare?",
+    "Titoli sovrani"
+   ],
+   [
+    "Il secondo anno nascosto",
+    "Disegna una cedola che valga 100",
+    "Cedole crescenti o decrescenti",
+    "Tre curve sulla stessa scadenza",
+    "Ordinare tassi alla pari, a pronti e impliciti"
+   ],
+   [
+    "La cedola che finisce presto",
+    "Richiamabile dall’emittente",
+    "Rendimento al richiamo e al peggio",
+    "Il diritto di richiamo",
+    "Tasso fermo, interessi in discesa",
+    "Ammortamento integrale",
+    "La stessa cedola oltre confine",
+    "Eurobond e obbligazioni estere",
+    "Obbligazioni in due valute",
+    "Il margine implicito nel prezzo",
+    "Tasso variabile",
+    "CCTeu",
+    "Quattro prestiti a confronto",
+    "Lo sconto cambia denominatore",
+    "Confrontare depositi e titoli quotati a sconto"
+   ],
+   [
+    "Una notte di liquidità",
+    "Compra e rivendi in un istante",
+    "Chi compra il debito delle imprese",
+    "Verificare l’ammissibilità di un titolo all’indice obbligazionario",
+    "Quando un titolo esce dall’indice",
+    "Determinare quando adeguare la replica alla scadenza residua",
+    "Finanziare sessanta giorni di attesa",
+    "Individuare coperture per un blocco della carta commerciale",
+    "Rifinanziare il debito durante una crisi",
+    "Investment grade e alto rendimento",
+    "Chi paga il debito del ponte",
+    "Enti locali e ricavi di progetto",
+    "Emittenti sovranazionali",
+    "Dall’asta del Tesoro alla rivendita",
+    "BTP Valore",
+    "BTP Futura"
+   ],
+   [
+    "Chi assorbe la prima perdita",
+    "Quando rientra l’euro medio?",
+    "Rimettere in circolo i fondi prestati",
+    "Collegare la cartolarizzazione dei prestiti al rischio sistemico",
+    "Chi incassa le rate dopo la cessione",
+    "Titoli su crediti cartolarizzati",
+    "Due vie per recuperare il credito",
+    "Obbligazione bancaria garantita",
+    "Dove finiscono le rate incassate",
+    "Spiegare la destinazione dei rimborsi nella fase rotativa",
+    "Chi assorbe le perdite sui prestiti",
+    "Titoli su prestiti alle imprese",
+    "Quale tranche riceve i rimborsi anticipati",
+    "Prevedere i ritardi nelle classi ipotecarie a rimborso sequenziale",
+    "Mutui simili con clausole diverse",
+    "Confrontare le possibilità di rivalsa dopo l’insolvenza ipotecaria",
+    "Lo stesso mutuo, due calendari di rimborso",
+    "Titoli su mutui ipotecari",
+    "Quando tornano i soldi dei mutui?",
+    "L’ultima rata del centro commerciale",
+    "Ammortamento parziale con maxi rata"
+   ],
+   [
+    "Tre prestiti per Nora",
+    "Il premio di Velonda è cambiato?",
+    "Verificare lo spread a scadenza sopra la pari",
+    "Prova finale · Una cedola da incassare a metà viaggio"
+   ]
+  ],
+  "lezioni": 105,
+  "min": 7,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   },
+   {
+    "k": "Nu1",
+    "t": "I conti che servono",
+    "cap": "capitoli 1 e 2"
+   }
+  ],
+  "notte": "Quanto vale un’obbligazione, e quanto rischio?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Ob2",
+    "t": "Quanto vale, quanto rischia",
+    "cap": 8,
+    "fine": "sai quanto vale un’obbligazione che può essere rimborsata prima, o che rischia di non essere ripagata.",
+    "prima": [
+     "Numeri"
+    ],
+    "capitoli": [
+     "Perché un solo tasso non basta più?",
+     "Un albero dei tassi senza arbitraggio",
+     "Quanto vale il diritto di rimborsare prima?",
+     "Tetti, pavimenti e convertibili",
+     "Da dove viene la forma della curva?",
+     "Quanto vale il rischio di non essere ripagati?",
+     "Comprare protezione contro un’insolvenza",
+     "Il caso: l’obbligazione richiamabile di Velonda"
+    ]
+   },
+   {
+    "k": "Ob3",
+    "t": "Un portafoglio di obbligazioni",
+    "cap": 6,
+    "fine": "gestisci tante obbligazioni insieme, per pagare una spesa futura o per seguire un indice.",
+    "prima": [
+     "«Quanto vale, quanto rischia»",
+     "Portafoglio",
+     "Derivati"
+    ],
+    "capitoli": [
+     "A cosa servono le obbligazioni in un portafoglio?",
+     "Ho impegni da pagare: come li copro?",
+     "Copiare un indice di obbligazioni",
+     "Scommettere sulla curva",
+     "Scommettere sul credito",
+     "Il caso: un mandato obbligazionario dall’inizio alla fine"
+    ]
+   }
+  ],
+  "luogo": "Palazzo San Giorgio",
+  "dove": "Genova · 1260",
+  "storia": [
+   "Nel 1407 Genova mise insieme i suoi debiti in una «casa» apposta: San Giorgio. Chi aveva prestato soldi alla città ne aveva una quota, e le quote si potevano vendere.",
+   "Nel Quattrocento la Casa si spostò in questo palazzo. Oggi si chiamano obbligazioni, ma l’idea è la stessa: tu presti, e ti pagano gli interessi."
+  ],
+  "tinta": "#ffcfae",
+  "costume": "marinaio",
+  "moneta": "tacca"
+ },
+ {
+  "id": "canale",
+  "k": "Fo1",
+  "n": 6,
+  "cartello": "Fondi ed ETF",
+  "materia": "Fondi ed ETF",
+  "t": "Comprare il mercato in un colpo",
+  "domanda": "Come compro cento aziende in una volta sola?",
+  "sai": [
+   "Che cos’è un ETF, e che cosa c’è dentro",
+   "Quanto costa un fondo, spese nascoste comprese",
+   "Come sceglierlo, e che cosa può andare storto"
+  ],
+  "cap": 8,
+  "capitoli": [
+   "Perché comprare tutto insieme?",
+   "Chi sceglie i titoli: una persona o un indice?",
+   "Che cos’è un ETF?",
+   "Quanto mi costa davvero?",
+   "Come lo scelgo?",
+   "Come li metto insieme?",
+   "Cosa può andare storto?",
+   "Il caso: il primo portafoglio di Nora"
+  ],
+  "lez": [
+   [
+    "Quante quote hai?",
+    "Valutare l’effetto dell’emissione sulle quote esistenti",
+    "Cento titoli e un solo guasto"
+   ],
+   [
+    "Il vantaggio che sparisce",
+    "Chi ha spostato i pesi dell’indice?",
+    "Spiegare quando un peso cambia senza compravendite"
+   ],
+   [
+    "Due prezzi per una quota",
+    "Valutare gli ostacoli all’arbitraggio su ETF obbligazionari",
+    "La quota scende, il conto si riempie"
+   ],
+   [
+    "Pagare ogni anno",
+    "Anni investiti",
+    "Il costo nascosto tra denaro e lettera",
+    "Distinguere il prezzo indicativo dal prezzo eseguibile"
+   ],
+   [
+    "La valuta sulla schermata",
+    "Prevedere l’effetto del cambio sui titoli esteri",
+    "Sale a New York, perde in euro?"
+   ],
+   [
+    "Due fondi, una posizione",
+    "Rimettere in equilibrio senza vendere",
+    "Riconoscere il limite di un versamento per riequilibrare",
+    "Ribilancia con un versamento"
+   ],
+   [
+    "La leva si azzera ogni sera",
+    "Identificare i rischi specifici della struttura di un ETF",
+    "Lo sconto che può sparire"
+   ],
+   [
+    "Il piano di Nora",
+    "Nora e il mistero del prezzo medio",
+    "Individuare il peso degli acquisti nel costo medio",
+    "Prova finale · Un ordine o dodici?"
+   ]
+  ],
+  "lezioni": 35,
+  "min": 8,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   }
+  ],
+  "notte": "Che cosa succede dentro un ETF?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Fo2",
+    "t": "Dentro la macchina",
+    "cap": 5,
+    "fine": "sai come funziona un ETF da dentro e come lo usa un gestore.",
+    "prima": [
+     "Azioni"
+    ],
+    "capitoli": [
+     "Chi crea le quote di un ETF?",
+     "Da dove nasce lo scarto dall’indice?",
+     "Quanto costa scambiarlo e tenerlo?",
+     "A cosa serve a un gestore?",
+     "Chi lavora nel risparmio gestito?"
+    ]
+   }
+  ],
+  "luogo": "Le case sul canale",
+  "dove": "Amsterdam · 1774",
+  "storia": [
+   "Nel 1774 un mercante di Amsterdam, Abraham van Ketwich, raccolse i soldi di tante persone per comprare tanti prestiti diversi in una volta sola. Il fondo si chiamava «L’unione fa la forza».",
+   "I titoli stavano in una cassa di ferro con tre serrature diverse. Quella appesa alla trave è lei."
+  ],
+  "tinta": "#a5d8ff",
+  "costume": "bottegaio",
+  "moneta": "cavaliere"
+ },
+ {
+  "id": "dojima",
+  "k": "De1",
+  "n": 7,
+  "cartello": "Derivati",
+  "materia": "Derivati",
+  "t": "A cosa servono",
+  "domanda": "Posso bloccare oggi il prezzo di domani?",
+  "sai": [
+   "Che cos’è un derivato: un patto di oggi sul prezzo di domani",
+   "Come ci si protegge da un prezzo che cambia",
+   "Quanto costa farlo, e perché"
+  ],
+  "cap": 9,
+  "capitoli": [
+   "Posso bloccare oggi il prezzo di domani?",
+   "E se l’altro non paga?",
+   "Voglio proteggermi ma tenermi il bello",
+   "Il mio debito è a tasso variabile: posso cambiarlo?",
+   "Qual è il prezzo giusto di un forward?",
+   "Qual è il prezzo giusto di un’opzione?",
+   "Assicurarsi contro un fallimento",
+   "Chi c’è dall’altra parte?",
+   "Il caso: Velonda copre alluminio, dollari e tasso"
+  ],
+  "lez": [
+   [
+    "Il prezzo bloccato",
+    "Quanto è costato davvero il caffè?",
+    "Bloccare un prezzo o conservare una scelta",
+    "Selezionare una copertura valutaria per un incasso condizionato"
+   ],
+   [
+    "Il conto di domani",
+    "La telefonata prima della raccolta",
+    "Margini sui futures",
+    "Il valore dei margini giornalieri",
+    "Ordinare future e forward con tassi correlati al sottostante"
+   ],
+   [
+    "Esercitare e perdere",
+    "Determinare il risultato del venditore di una put",
+    "Il pavimento sotto il prezzo"
+   ],
+   [
+    "Cambiare il debito",
+    "Quanto debito è ancora variabile?",
+    "Un unico tasso per più scadenze",
+    "Ricavare il tasso fisso di uno swap alla pari",
+    "Quanto coprire con lo swap?"
+   ],
+   [
+    "Comprare oggi e conservare",
+    "Verificare un arbitraggio azionario con costi di prestito",
+    "Il dividendo che cambia il prezzo a termine"
+   ],
+   [
+    "Due strade per lo stesso risultato",
+    "Quanta azione c’è in una call?",
+    "Distinguere le esigenze di ribilanciamento delle repliche azionarie"
+   ],
+   [
+    "Pagare prima della crisi",
+    "Verificare quando termina il pagamento dei premi",
+    "Quanto paga davvero il CDS?"
+   ],
+   [
+    "Il rischio cambia lato",
+    "Il grano del porto e quello del mulino",
+    "Chi garantisce il contratto derivato",
+    "Identificare l’esposizione creditizia dopo la compensazione centrale"
+   ],
+   [
+    "Tre rischi in fabbrica",
+    "Distinguere un incasso certo da un ordine revocabile",
+    "Velonda e la fattura in dollari",
+    "Prova finale · Alluminio, dollari e interessi"
+   ]
+  ],
+  "lezioni": 43,
+  "min": 8,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   },
+   {
+    "k": "Nu1",
+    "t": "I conti che servono",
+    "cap": "capitolo 1"
+   },
+   {
+    "k": "Az1",
+    "t": "Dall’idea all’acquisto"
+   }
+  ],
+  "notte": "Quale derivato mi protegge, e quanto deve costare?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "De2",
+    "t": "Quanto valgono",
+    "cap": 8,
+    "fine": "calcoli il prezzo di un’opzione e di uno swap (uno scambio di pagamenti), e sai ridurre il rischio.",
+    "prima": [
+     "Numeri"
+    ],
+    "capitoli": [
+     "L’albero a più passi",
+     "La formula più famosa",
+     "Come si muove il prezzo di un’opzione?",
+     "Che volatilità si aspetta il mercato?",
+     "Opzioni su future e su tassi",
+     "Un forward su qualunque cosa",
+     "Quanto vale uno swap oggi?",
+     "Il caso: prezzare e coprire una put su Velonda"
+    ]
+   },
+   {
+    "k": "De3",
+    "t": "Come si usano",
+    "cap": 7,
+    "fine": "sai quali derivati tolgono un rischio e quali servono a scommettere.",
+    "prima": [
+     "«Quanto valgono»",
+     "Portafoglio"
+    ],
+    "capitoli": [
+     "Costruire un profilo di guadagno",
+     "Scommettere sulla direzione o sulla calma",
+     "Cambiare il rischio di tasso senza vendere i titoli",
+     "Cambiare il rischio azionario",
+     "Gestire il rischio di cambio",
+     "Comprare e vendere volatilità",
+     "Il caso: tre clienti, tre coperture"
+    ]
+   }
+  ],
+  "luogo": "La Borsa del riso",
+  "dove": "Osaka · 1730",
+  "storia": [
+   "A Osaka, nel 1730, si vendeva già il riso dei mesi dopo, ma solo sulla carta: ci si accordava oggi sul prezzo di domani. Fu una delle prime Borse di questo tipo.",
+   "Il prezzo viaggiava lontano con le bandiere: dal tetto, poi da una vedetta all’altra. E a fine giornata chi non smetteva veniva mandato via a secchiate d’acqua."
+  ],
+  "tinta": "#ffcfae",
+  "costume": "cuoco",
+  "moneta": "tulipano"
+ },
+ {
+  "id": "fortknox",
+  "k": "Al1",
+  "n": 8,
+  "cartello": "Altri investimenti",
+  "materia": "Altri investimenti",
+  "t": "Oltre azioni e obbligazioni",
+  "domanda": "Case, grano, cripto: che cosa sto comprando?",
+  "sai": [
+   "Da dove arrivano i soldi che ti promettono",
+   "Come puoi investirci, e quanto ti costa",
+   "Quanti soldi puoi permetterti di bloccare"
+  ],
+  "cap": 9,
+  "capitoli": [
+   "Mattoni: conviene investire in immobili?",
+   "Oro, petrolio, grano",
+   "Strade, reti, energia",
+   "Aziende non quotate: comprarle o prestar loro soldi",
+   "Fondi speculativi: cosa fanno davvero?",
+   "Cripto e attività digitali",
+   "Come si entra, e quanto costa?",
+   "Come misuro una cosa che non ha un prezzo ogni giorno?",
+   "Il caso: quanto «altro» mettere"
+  ],
+  "lez": [
+   [
+    "Il canone che resta",
+    "Passare dal canone lordo al reddito operativo netto",
+    "Quanto affitto puoi davvero spendere?"
+   ],
+   [
+    "Rinnovare il contratto",
+    "Il raccolto di Ada e i due prezzi del grano",
+    "Quando conviene rinviare il taglio",
+    "Confrontare il valore del rinvio nei raccolti"
+   ],
+   [
+    "Il ponte a pedaggio",
+    "La centrale riesce a pagare la banca?",
+    "Finanziare il ponte",
+    "Come entrare nelle infrastrutture",
+    "Scegliere un veicolo infrastrutturale per un piccolo ente",
+    "Chi paga il ponte vuoto",
+    "Verificare la copertura pensionistica con tariffe idriche indicizzate",
+    "Una rata sotto il sole"
+   ],
+   [
+    "Una crescita a debito",
+    "Chi viene pagato per primo?",
+    "Quando le perizie arrivano in ritardo",
+    "Verificare la diversificazione con perizie private ritardate",
+    "Tre finanziamenti per una sola acquisizione",
+    "Confrontare cedola e partecipazione al rialzo azionario",
+    "Un prestito oppure due livelli",
+    "Individuare i vantaggi contrattuali del finanziamento unitranche",
+    "Il premio dopo le perdite",
+    "Valutare il premio di subordinazione al netto dei costi"
+   ],
+   [
+    "Un fondo quasi neutrale",
+    "Un fondo a saldo zero può perdere molto?",
+    "Un fondo o un mandato separato",
+    "Selezionare un mandato con vincoli individuali di custodia"
+   ],
+   [
+    "La parità promessa",
+    "Chi comprerà tutti i tuoi token?",
+    "Trasferire una fattura sul registro",
+    "Verificare i diritti di riscossione associati a un token",
+    "Chi può spostare i token",
+    "Attribuire la responsabilità di protezione delle chiavi private"
+   ],
+   [
+    "Il massimo precedente",
+    "Quanto del guadagno va al gestore?",
+    "Classificare un investimento dal suo reddito",
+    "Classificare l’esposizione economica di un fondo chiuso",
+    "Chi sceglie e controlla l’acquisizione",
+    "Scegliere una struttura di partecipazione a una singola acquisizione",
+    "Delegare oppure acquistare direttamente",
+    "Selezionare la partecipazione adatta al controllo operativo",
+    "Quanto rischio nascondono le perizie",
+    "Verificare i pesi strategici basati su perizie trimestrali",
+    "Chi governa il fondo privato",
+    "Definire le responsabilità del gestore dopo l’esternalizzazione contabile",
+    "Mettere alla prova il piano industriale",
+    "Tradurre i vincoli contrattuali in previsioni di cassa",
+    "Il prezzo che arriva al venditore",
+    "Confrontare il valore delle alternative di uscita"
+   ],
+   [
+    "Il tempo nel multiplo",
+    "Quanti soldi sono già tornati sul conto?",
+    "Confrontare fondi con uguali multipli e distribuzioni diverse"
+   ],
+   [
+    "L’impegno nascosto",
+    "Confrontare commissioni su capitale impegnato e investito",
+    "La quota che cresce senza acquisti",
+    "Prova finale · Il richiamo di capitale prima della retta"
+   ]
+  ],
+  "lezioni": 67,
+  "min": 7,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   },
+   {
+    "k": "Az1",
+    "t": "Dall’idea all’acquisto"
+   }
+  ],
+  "notte": "Quanto vale una casa, o una startup?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Al2",
+    "t": "Valutarli a fondo",
+    "cap": 6,
+    "fine": "valuti un immobile, una startup, un’acquisizione a debito e una strategia speculativa.",
+    "prima": [
+     "«Quanto vale davvero», in Azioni",
+     "Bilanci"
+    ],
+    "capitoli": [
+     "Quanto vale un immobile?",
+     "Quanto vale una società immobiliare quotata?",
+     "Quanto vale una startup, e un’acquisizione a debito?",
+     "Materie prime a fondo",
+     "Fondi speculativi a fondo",
+     "Il caso: un fondo compra Pedalta"
+    ]
+   }
+  ],
+  "luogo": "Fort Knox",
+  "dove": "Kentucky, Stati Uniti · 1936",
+  "storia": [
+   "Qui dentro ci sono circa 4.580 tonnellate d’oro. E nessuno, da solo, sa come si apre il caveau.",
+   "Quello che vedi sotto la collina ce lo siamo immaginato noi: dentro non si entra. L’oro è bello, ma non paga interessi: chi lo compra guadagna solo se il prezzo sale."
+  ],
+  "tinta": "#ffe08a",
+  "costume": "guardiano",
+  "moneta": "aquila"
+ },
+ {
+  "id": "urbino",
+  "k": "Bi1",
+  "n": 9,
+  "cartello": "Bilanci",
+  "materia": "Bilancio",
+  "t": "Leggere un bilancio",
+  "domanda": "Un’azienda dice che guadagna: è vero?",
+  "sai": [
+   "Quanto resta all’azienda, tolte tutte le spese",
+   "Perché si può guadagnare e restare senza soldi",
+   "Dove guardare quando i numeri non tornano"
+  ],
+  "cap": 10,
+  "capitoli": [
+   "Guadagna davvero?",
+   "Gli utili diventano cassa?",
+   "Cosa possiede, cosa deve?",
+   "Sta meglio o peggio delle altre?",
+   "Quanto vale il magazzino?",
+   "Quanto valgono impianti e marchi?",
+   "Tasse: quelle pagate e quelle a bilancio",
+   "Debiti, affitti e pensioni",
+   "Posso fidarmi di questi numeri?",
+   "Il caso: il bilancio di Velonda dalla prima all’ultima pagina"
+  ],
+  "lez": [
+   [
+    "La bici non è ancora partita",
+    "Classificare un anticipo ricevuto prima della consegna",
+    "Un prezzo, due promesse"
+   ],
+   [
+    "Il cliente paga fra tre mesi",
+    "Segui i soldi fino ai fornitori",
+    "Dove finiscono gli interessi nel rendiconto?",
+    "Confrontare flussi operativi con interessi classificati diversamente"
+   ],
+   [
+    "La fabbrica a credito",
+    "La macchina nei tre prospetti",
+    "Che cosa resta del prezzo pagato",
+    "Verificare la realizzazione delle sinergie dopo un’acquisizione",
+    "Un’obbligazione in tre categorie contabili",
+    "Classificare obbligazioni identiche con diverse finalità di gestione",
+    "Due magazzini di dimensioni diverse",
+    "Uniformare stati patrimoniali di imprese di dimensioni diverse"
+   ],
+   [
+    "Un ROE spettacolare",
+    "Chi merita il primato sul ROE?",
+    "Spiegare il divario tra margini e incassi rallentati"
+   ],
+   [
+    "I telai rincarano",
+    "Due metodi, lo stesso incasso",
+    "FIFO, LIFO e costo medio",
+    "Il magazzino dopo una svalutazione",
+    "Separare gli effetti contabili delle rimanenze dalla ripresa commerciale"
+   ],
+   [
+    "Il costo della pressa",
+    "La pressa dopo la svalutazione",
+    "Seguire un brevetto nelle note",
+    "Verificare il rinnovo degli impianti a valore netto invariato"
+   ],
+   [
+    "Le imposte rinviate",
+    "Quando il vantaggio fiscale si inverte",
+    "Tre aliquote per un solo esercizio",
+    "Spiegare gli scarti tra aliquote fiscali contabili e monetarie",
+    "Una deduzione che arriverà più tardi",
+    "Valutare la persistenza dei benefici fiscali nel margine previsto"
+   ],
+   [
+    "Il debito sotto la pari",
+    "Scomponi il canone dell’officina",
+    "Rate del debito e premi in azioni",
+    "Verificare il fabbisogno monetario per obbligazioni e premi"
+   ],
+   [
+    "Vendite sospette",
+    "Il cliente paga davvero in ritardo?",
+    "Bilancio preciso, utile difficile da ripetere",
+    "Classificare la gravità delle distorsioni informative di bilancio",
+    "Quanto durerà davvero il macchinario?",
+    "Confrontare nel tempo gli utili con ammortamenti diversi",
+    "Il premio che scatta a dicembre",
+    "Individuare controlli prioritari sugli accantonamenti discrezionali",
+    "Tre controlli sulla stessa vendita",
+    "Spiegare i limiti dei controlli sulla rappresentazione dei ricavi",
+    "Quanto rimane dell’utile rettificato",
+    "Quanto resta di 100 € di vendite?"
+   ],
+   [
+    "I tre prospetti di Velonda",
+    "Dividendo oggi, prestito domani",
+    "Dal bilancio alla decisione sul fido",
+    "Organizzare una valutazione del credito ripetibile e aggiornabile",
+    "Quando il bilancio viene corretto",
+    "Riconciliare utili divergenti tra presentazione e bilancio depositato",
+    "Quando la ricerca diventa un’attività",
+    "Distinguere nuovi impegni dagli effetti contabili dei leasing",
+    "Prova finale · Vendite record, conto in rosso?"
+   ]
+  ],
+  "lezioni": 58,
+  "min": 6,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   }
+  ],
+  "notte": "Come leggo i conti di un gruppo complicato?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Bi2",
+    "t": "Bilancio a fondo",
+    "cap": 7,
+    "fine": "rendi confrontabili i conti di un gruppo complicato, e costruisci un modello con guadagni, patrimonio e cassa.",
+    "prima": [],
+    "capitoli": [
+     "Quando un’azienda ne possiede un’altra",
+     "Quanto costano davvero i dipendenti?",
+     "Un gruppo, molte valute",
+     "Leggere una banca e un’assicurazione",
+     "Scoprire i trucchi",
+     "Rimettere a posto i numeri",
+     "Il caso: due aziende che sembrano uguali e non lo sono"
+    ]
+   }
+  ],
+  "luogo": "Il Palazzo Ducale",
+  "dove": "Urbino · Quattrocento",
+  "storia": [
+   "Nel 1494 Luca Pacioli stampò per primo il metodo dei conti che le aziende usano ancora oggi. Lo dedicò al duca di questo palazzo.",
+   "Si chiama partita doppia: ogni cosa si scrive due volte, e le due colonne devono pareggiare. Come le due torri."
+  ],
+  "tinta": "#d6c6ff",
+  "costume": "laureato",
+  "moneta": "bulla"
+ },
+ {
+  "id": "eiffel",
+  "k": "Fi1",
+  "n": 10,
+  "cartello": "Aziende",
+  "materia": "Finanza d’impresa",
+  "t": "Le decisioni di un’azienda",
+  "domanda": "Una fabbrica nuova: come si decide se conviene?",
+  "sai": [
+   "Quando un investimento conviene all’azienda",
+   "Se è meglio fare debiti o cercare soci",
+   "Quanta parte dei guadagni dare ai soci"
+  ],
+  "cap": 7,
+  "capitoli": [
+   "Conviene costruire lo stabilimento?",
+   "Con che soldi lo pago?",
+   "Quanto costa quel denaro?",
+   "E la cassa di tutti i giorni?",
+   "Quanto restituire ai soci?",
+   "Chi comanda, e per chi lavora?",
+   "Il caso: lo stabilimento delle bici elettriche"
+  ],
+  "lez": [
+   [
+    "Il progetto che sembra redditizio",
+    "Costo del capitale",
+    "La cassa nascosta nel progetto",
+    "Il diritto di aspettare gli ordini",
+    "Spiegare il valore della flessibilità nella scelta del combustibile"
+   ],
+   [
+    "Il beneficio del debito",
+    "La leva sotto stress",
+    "Leva, valore e rischio degli azionisti",
+    "Confrontare strutture finanziarie al variare della deducibilità degli interessi",
+    "Quanto debito vuole davvero l’impresa?",
+    "Riesaminare la leva obiettivo dopo un’acquisizione"
+   ],
+   [
+    "Il prezzo dei finanziamenti",
+    "Scegliere pesi coerenti con il costo corrente del capitale",
+    "Quanto pesano soci e creditori?"
+   ],
+   [
+    "Quanti giorni finanziare",
+    "Dieci giorni valgono sempre uguale?",
+    "Confrontare i cicli monetari di imprese stagionali"
+   ],
+   [
+    "L’utile per azione sale da solo",
+    "Il prezzo del riacquisto",
+    "Che cosa comunica un dividendo sospeso",
+    "Interpretare la sospensione del dividendo durante un’espansione",
+    "Dividendi e incentivi dei dirigenti",
+    "Collegare distribuzioni agli azionisti e conflitti di agenzia",
+    "Quanto resta del profitto distribuito",
+    "Riconoscere il regime fiscale di imputazione",
+    "Dividendo graduale o quota fissa",
+    "Confrontare politiche di dividendo dopo utili eccezionali",
+    "Riacquisti in crescita, dividendi in calo?",
+    "Misurare le distribuzioni complessive agli azionisti",
+    "Come ritirare azioni dal mercato",
+    "Scegliere una procedura di riacquisto delle azioni",
+    "Quanto patrimonio rimane per azione",
+    "Distinguere valore contabile ed economico dopo un riacquisto"
+   ],
+   [
+    "Chi controlla la decisione",
+    "Il preventivo del consigliere",
+    "Un’impresa, tre modi di finanziarla",
+    "Scegliere la forma societaria secondo la responsabilità patrimoniale",
+    "La fabbrica che cambia quartiere",
+    "Individuare i soggetti coinvolti dal trasferimento aziendale"
+   ],
+   [
+    "La fabbrica elettrica",
+    "Separare la spesa passata dal valore sacrificato oggi",
+    "Fabbrica grande, cassa sufficiente?",
+    "Il piano di Velonda",
+    "Prova finale · Quale impianto crea più valore?"
+   ]
+  ],
+  "lezioni": 44,
+  "min": 6,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   },
+   {
+    "k": "Nu1",
+    "t": "I conti che servono",
+    "cap": "capitoli 1 e 2"
+   }
+  ],
+  "notte": "Questa fusione conviene davvero?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Fi2",
+    "t": "Operazioni straordinarie",
+    "cap": 6,
+    "fine": "stimi il costo del capitale di un’azienda vera e giudichi una fusione o una ristrutturazione.",
+    "prima": [
+     "«Quanto vale davvero», in Azioni"
+    ],
+    "capitoli": [
+     "Quanto costa davvero il capitale?",
+     "Comprare un’altra azienda",
+     "Dividere, vendere, ristrutturare",
+     "Investimenti difficili",
+     "Proprietà, consiglio e sostenibilità nell’analisi",
+     "Il caso: Velonda compra Pedalta?"
+    ]
+   }
+  ],
+  "luogo": "La Torre Eiffel",
+  "dove": "Parigi · 1889",
+  "storia": [
+   "Nel preventivo la torre costava 6,5 milioni di franchi, e di fondi pubblici ce n’erano 1,5. Il resto lo trovò Eiffel, metà da tre banche, in cambio degli incassi per 20 anni.",
+   "È la domanda di ogni azienda: quanto costa, chi mette i soldi, in quanto tempo tornano indietro."
+  ],
+  "tinta": "#c8ebff",
+  "costume": "capocantiere",
+  "moneta": "civetta"
+ },
+ {
+  "id": "rialto",
+  "k": "Po1",
+  "n": 11,
+  "cartello": "Portafoglio",
+  "materia": "Costruire un portafoglio",
+  "t": "Dai titoli al portafoglio",
+  "domanda": "Perché non mettere tutto in una sola azienda?",
+  "sai": [
+   "Perché avere aziende diverse abbassa il rischio",
+   "Quanto rischio puoi e vuoi prendere",
+   "Come dividere i soldi, e tenerli in ordine"
+  ],
+  "cap": 7,
+  "capitoli": [
+   "Perché due titoli rischiano meno di uno?",
+   "Qual è la combinazione migliore?",
+   "Quanto dovrebbe rendere un titolo?",
+   "Quanto rischio posso e voglio prendere?",
+   "Come divido tra le classi?",
+   "Come lo tengo in ordine?",
+   "Il caso: il portafoglio di Nora"
+  ],
+  "lez": [
+   [
+    "Metà e metà",
+    "Correlazione",
+    "Quando due rischi si compensano",
+    "Confrontare i contributi alla varianza di fondi incorrelati"
+   ],
+   [
+    "Una scelta dominata",
+    "La pendenza che conta",
+    "Quale attività per quale scadenza",
+    "Abbinare titoli indicizzati a impegni con scadenze diverse",
+    "Rendimenti osservati negli stessi mesi",
+    "Correggere la covarianza tra serie ordinate separatamente"
+   ],
+   [
+    "Il beta di Nora",
+    "Il beta dai dati",
+    "Quando la retta passa per il mercato",
+    "Verificare i requisiti della retta del mercato dei capitali",
+    "Un titolo sopra la retta",
+    "Interpretare gli scostamenti dalla retta dei titoli"
+   ],
+   [
+    "Il rischio sopportabile",
+    "Quanto rischio regge il piano?",
+    "Verificare la compatibilità tra rendimento necessario e perdita sostenibile"
+   ],
+   [
+    "Cosa pesa davvero",
+    "Quanto rischio porta ciascun fondo",
+    "Dalla prima intervista alla revisione",
+    "Riesaminare il mandato dopo una donazione vincolata"
+   ],
+   [
+    "Usare i nuovi versamenti",
+    "Una soglia oppure una data?",
+    "Confrontare regole di riequilibrio in diverse fasi"
+   ],
+   [
+    "Un piano per due date",
+    "Un prelievo durante la crisi",
+    "Definire classi senza doppioni",
+    "Misurare la diversificazione tra indici azionari sovrapposti",
+    "Dai valori alle regole di portafoglio",
+    "Tradurre nel mandato gli obiettivi di azionariato attivo",
+    "Prova finale · Il rogito di Nora e il futuro"
+   ]
+  ],
+  "lezioni": 33,
+  "min": 6,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   },
+   {
+    "k": "Nu1",
+    "t": "I conti che servono",
+    "cap": "capitoli da 3 a 5"
+   }
+  ],
+  "notte": "Come si gestisce il patrimonio di una famiglia?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Mi1",
+    "t": "Com’è andata, e perché",
+    "cap": 7,
+    "fine": "giudichi un gestore: rendimento, rischio, da dove viene il risultato, bravura o fortuna.",
+    "prima": [
+     "Numeri"
+    ],
+    "capitoli": [
+     "Com’è andata davvero?",
+     "Ne è valsa la pena, per il rischio preso?",
+     "Da dove viene il risultato?",
+     "Cosa spiega i rendimenti?",
+     "Quanto vale un gestore attivo?",
+     "Bravura o fortuna? Come scelgo un gestore?",
+     "Il caso: due fondi con lo stesso rendimento"
+    ]
+   },
+   {
+    "k": "Po2",
+    "t": "L’allocazione di mestiere",
+    "cap": 6,
+    "fine": "dividi i soldi di una famiglia o di un fondo fra gli investimenti, con i limiti del mondo vero.",
+    "prima": [
+     "«Dall’economia ai rendimenti», in Economia",
+     "«Com’è andata, e perché»"
+    ],
+    "capitoli": [
+     "Da dove parto?",
+     "Ottimizzare, e i suoi difetti",
+     "Coprire impegni e obiettivi",
+     "I vincoli del mondo vero",
+     "Quanto «altro» metterci?",
+     "Il caso: un fondo pensione e una famiglia"
+    ]
+   },
+   {
+    "k": "Mi2",
+    "t": "Rischio e controllo",
+    "cap": 6,
+    "fine": "misuri e limiti il rischio di un portafoglio, e sai quanto costa muoverlo.",
+    "prima": [
+     "«Com’è andata, e perché»",
+     "Derivati"
+    ],
+    "capitoli": [
+     "Che cos’è il rischio, per chi gestisce?",
+     "Quanto posso perdere in un giorno brutto?",
+     "E in un giorno pessimo?",
+     "Mettere limiti",
+     "Quanto costa comprare e vendere?",
+     "Il caso: un anno nell’ufficio rischi"
+    ]
+   },
+   {
+    "k": "Sa1",
+    "t": "Persone e istituzioni",
+    "cap": 11,
+    "fine": "scrivi la politica d’investimento di una famiglia e di un’istituzione, e la difendi.",
+    "prima": [
+     "«L’allocazione di mestiere»"
+    ],
+    "capitoli": [
+     "Chi ho davanti?",
+     "Basteranno i soldi?",
+     "Quanto vale il lavoro di una vita?",
+     "Le tasse cambiano tutto",
+     "Troppo di una cosa sola",
+     "Passare il patrimonio",
+     "La testa del cliente, e la mia",
+     "Fondi pensione",
+     "Fondazioni, fondi di dotazione, fondi sovrani",
+     "Banche e assicurazioni",
+     "Il caso: una famiglia e una fondazione"
+    ]
+   }
+  ],
+  "luogo": "Il Ponte di Rialto",
+  "dove": "Venezia · 1591",
+  "storia": [
+   "Nel «Mercante di Venezia» di Shakespeare, Antonio non teme per i suoi affari: non ha messo tutto su una sola nave. È la diversificazione.",
+   "Poi però le cose gli vanno male lo stesso. Dividere abbassa il rischio, non lo cancella: è proprio quello che si impara in questa strada."
+  ],
+  "tinta": "#ffcfae",
+  "costume": "velista",
+  "moneta": "miracoli"
+ },
+ {
+  "id": "inghilterra",
+  "k": "Ec1",
+  "n": 12,
+  "cartello": "Economia",
+  "materia": "Economia per investire",
+  "t": "Come gira l’economia",
+  "domanda": "L’inflazione cala: perché la spesa costa di più?",
+  "sai": [
+   "Perché ci sono anni buoni e anni di crisi",
+   "Che cosa possono fare la banca centrale e lo Stato",
+   "Che cosa vuol dire una notizia per chi investe"
+  ],
+  "cap": 9,
+  "capitoli": [
+   "Il PIL è salito dello 0,1%: e quindi?",
+   "Perché l’economia va a onde?",
+   "Perché i prezzi salgono?",
+   "Cosa può fare la banca centrale?",
+   "Cosa può fare lo Stato?",
+   "Chi decide il prezzo di una cosa?",
+   "Quanta concorrenza c’è?",
+   "Perché i paesi commerciano, e litigano?",
+   "Il caso: leggere un anno di notizie"
+  ],
+  "lez": [
+   [
+    "La bici contata due volte",
+    "Evitare duplicazioni nel calcolo del PIL",
+    "Una bici, tre conti"
+   ],
+   [
+    "Il magazzino anticipa la frenata",
+    "Il mistero delle scorte",
+    "Quando la garanzia perde valore",
+    "Interpretare la divergenza tra produzione e credito"
+   ],
+   [
+    "I prezzi rallentano",
+    "Inflazione nel secondo anno",
+    "Due famiglie, lo stesso listino",
+    "Separare la variazione dei prezzi dal cambio di abitudini"
+   ],
+   [
+    "Dalla banca centrale alla rata",
+    "Quando cambia davvero la rata",
+    "Difendere il cambio con prezzi in calo",
+    "Identificare i vincoli monetari con cambio fisso",
+    "Cantieri pubblici e mutui più cari",
+    "Valutare lo stimolo fiscale con tassi in aumento"
+   ],
+   [
+    "Un deficit più piccolo",
+    "Il saldo che stabilizza il debito",
+    "Chi sostiene la domanda di credito?",
+    "Confrontare i tempi di attuazione degli stimoli economici",
+    "Un milione per sostenere i consumi",
+    "Individuare misure di sostegno accessibili alle famiglie incapienti",
+    "Il disavanzo aumenta durante i tagli",
+    "Distinguere la manovra discrezionale dagli effetti della recessione"
+   ],
+   [
+    "Il rincaro conveniente",
+    "Il prezzo è davvero il colpevole?",
+    "Individuare il difetto di un confronto fra negozi"
+   ],
+   [
+    "Quanti concorrenti contano",
+    "Conviene aprire la fabbrica domani?",
+    "Quanta libertà ha il venditore",
+    "Classificare un mercato con offerta differenziata e libero ingresso",
+    "Il prezzo del pane speciale",
+    "Valutare un aumento della produzione a prezzo unico",
+    "Due traghetti sulla stessa rotta",
+    "Stimare il margine dopo uno sconto imitabile"
+   ],
+   [
+    "Il costo di fare tutto",
+    "Chi paga il trasporto?",
+    "Alleati al porto, rivali in fabbrica",
+    "Classificare le relazioni tra paesi lungo una filiera",
+    "Due fornitori con lo stesso collo di bottiglia",
+    "Misurare la regionalizzazione degli acquisti esteri",
+    "Tre problemi al ministero del commercio",
+    "Individuare l’istituzione competente per controversie tariffarie multilaterali",
+    "Dal voto alla consegna mancata",
+    "Distinguere le fasi del rischio geopolitico lungo una rotta",
+    "Chi sostiene il costo delle sanzioni?",
+    "Tracciare gli effetti indiretti dei limiti alle esportazioni",
+    "Quanto pesa la chiusura dello stretto?",
+    "Confrontare l’esposizione dei margini al deprezzamento valutario",
+    "Chi incassa la rendita commerciale",
+    "Identificare i beneficiari della rendita da contingentamento",
+    "Dal dazio comune al lavoro all’estero",
+    "Classificare il grado di integrazione economica tra Stati"
+   ],
+   [
+    "Una notizia, tre effetti",
+    "Interpretare la sorpresa di una decisione monetaria",
+    "Due annunci nello stesso pomeriggio",
+    "Prova finale · Tre riunioni, tre fotografie del ciclo"
+   ]
+  ],
+  "lezioni": 58,
+  "min": 6,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   }
+  ],
+  "notte": "Se l’economia cambia, che cosa succede agli investimenti?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Ec2",
+    "t": "Dall’economia ai rendimenti",
+    "cap": 6,
+    "fine": "passi da uno scenario economico al rendimento atteso di ogni classe di investimento.",
+    "prima": [
+     "Numeri"
+    ],
+    "capitoli": [
+     "Perché alcuni paesi crescono e altri no?",
+     "Regole: a cosa servono e quanto costano",
+     "Come si costruisce una previsione?",
+     "Dal ciclo ai mercati",
+     "Che rendimento aspettarsi da ogni classe?",
+     "Il caso: le ipotesi di mercato per i prossimi dieci anni"
+    ]
+   }
+  ],
+  "luogo": "La Banca d’Inghilterra",
+  "dove": "Londra · 1694",
+  "storia": [
+   "Nel 1694 più di 1.200 persone prestarono soldi al re per la guerra: così nacque la Banca d’Inghilterra.",
+   "Oggi è una banca centrale: con il suo tasso guida quanto costa il denaro nel Regno Unito. Il muro senza finestre è proprio il suo."
+  ],
+  "tinta": "#d3ecfb",
+  "costume": "impiegato",
+  "moneta": "lastra"
+ },
+ {
+  "id": "bretton",
+  "k": "Ca1",
+  "n": 13,
+  "cartello": "Cambi",
+  "materia": "Cambi e banche centrali",
+  "t": "Come funziona un cambio",
+  "domanda": "Quanto vale un euro in dollari?",
+  "sai": [
+   "Come si legge il prezzo di una moneta straniera",
+   "Se una moneta debole aiuta un Paese",
+   "Che cosa succede ai tuoi investimenti all’estero"
+  ],
+  "cap": 5,
+  "capitoli": [
+   "Quanto vale un euro in dollari?",
+   "Chi scambia valute, e come?",
+   "Cosa decide una banca centrale sul cambio?",
+   "Un cambio debole aiuta?",
+   "Cosa succede al mio investimento all’estero?"
+  ],
+  "lez": [
+   [
+    "Girare la quotazione",
+    "Determinare il cambio reale con inflazione divergente",
+    "Lo yen e la bicicletta"
+   ],
+   [
+    "Il lato giusto dello sportello",
+    "Leggere i punti a termine",
+    "Quando lo Stato limita i capitali",
+    "Selezionare misure per frenare gli afflussi esteri temporanei"
+   ],
+   [
+    "Difendere la parità",
+    "Riconoscere il vincolo delle riserve in valuta estera",
+    "Le due riserve della banca"
+   ],
+   [
+    "Le importazioni rincarano",
+    "Quando la bilancia disegna una J",
+    "Prevedere gli effetti di un intervento valutario non sterilizzato"
+   ],
+   [
+    "Due rendimenti nella stessa azione",
+    "Valutare l’effetto della copertura valutaria sulla diversificazione",
+    "Quando la copertura è troppo grande",
+    "Prova finale · Il cambio migliore passa da Londra?"
+   ]
+  ],
+  "lezioni": 17,
+  "min": 6,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   },
+   {
+    "k": "Ec1",
+    "t": "Come gira l’economia",
+    "cap": "capitolo 4"
+   }
+  ],
+  "notte": "Come riconosco una moneta in crisi?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "Ca2",
+    "t": "Cosa muove un cambio",
+    "cap": 6,
+    "fine": "sai come si fissa oggi il cambio di domani, che cosa lo muove negli anni e come si riconosce una crisi.",
+    "prima": [
+     "Derivati"
+    ],
+    "capitoli": [
+     "Da dove viene il cambio a termine?",
+     "Le parità funzionano?",
+     "Guadagnare sulla differenza dei tassi",
+     "Cosa muove un cambio nel lungo periodo?",
+     "Controlli, interventi, crisi",
+     "Il caso: Velonda vende in dollari"
+    ]
+   }
+  ],
+  "luogo": "L’albergo di Bretton Woods",
+  "dove": "New Hampshire, Stati Uniti · 1944",
+  "storia": [
+   "Nel luglio del 1944 i delegati di 44 Paesi si chiusero in questo albergo di montagna e decisero le regole dei cambi fra le monete.",
+   "Quelle regole crollarono fra il 1971 e il 1973. Oggi il cambio fra euro e dollaro si muove ogni giorno: qui impari a leggerlo."
+  ],
+  "tinta": "#ffc4d6",
+  "costume": "cassiere",
+  "moneta": "bucato"
+ },
+ {
+  "id": "monument",
+  "k": "As1",
+  "n": 14,
+  "cartello": "Assicurazioni",
+  "materia": "Assicurazioni",
+  "t": "Passare un rischio a un altro",
+  "domanda": "Perché pagare per un guaio che forse non arriva?",
+  "sai": [
+   "Che cosa c’è scritto in una polizza",
+   "Come nasce il prezzo che paghi",
+   "Che cosa conviene assicurare, e che cosa no"
+  ],
+  "cap": 9,
+  "capitoli": [
+   "Perché pagare per un guaio che forse non arriva?",
+   "Cosa c’è scritto in una polizza?",
+   "Come nasce il prezzo di una polizza?",
+   "Perché la compagnia vuole sapere tutto di me?",
+   "Casa, auto, danni agli altri",
+   "Proteggere chi resta, o risparmiare?",
+   "Salute, infortuni, non autosufficienza",
+   "È successo: e adesso chi paga?",
+   "Il caso: cosa assicura Nora, e cosa no"
+  ],
+  "lez": [
+   [
+    "Un guaio raro e costoso",
+    "Confrontare il costo medio con il danno effettivo",
+    "Mille case sullo stesso argine"
+   ],
+   [
+    "La parte a tuo carico",
+    "Quale clausola si applica prima?",
+    "Individuare quando applicare il limite di indennizzo",
+    "Il limite vale sul danno o sul rimborso?"
+   ],
+   [
+    "Il prezzo prima delle spese",
+    "Sinistri su 2.000 polizze",
+    "Le spese che crescono col premio",
+    "Riconoscere la base di calcolo delle commissioni"
+   ],
+   [
+    "Chi compra per primo",
+    "Cambiano le persone o le abitudini?",
+    "Separare gli effetti della copertura dalle differenze iniziali"
+   ],
+   [
+    "La casa assicurata a metà",
+    "Identificare il valore soggetto alla clausola proporzionale",
+    "Il costo di ricostruire oggi"
+   ],
+   [
+    "Protezione per vent’anni",
+    "Tre uscite dalla stessa polizza",
+    "Distinguere sospensione dei premi e riscatto totale"
+   ],
+   [
+    "Quando inizia la copertura",
+    "Individuare la data rilevante per la carenza",
+    "Quando scatta la rendita di assistenza"
+   ],
+   [
+    "Il preventivo non è la liquidazione",
+    "Il documento che cambia la perizia",
+    "Collegare la prova al motivo del diniego"
+   ],
+   [
+    "La riserva di Nora",
+    "Distinguere l’anticipo della riparazione dalla franchigia",
+    "Due danni nello stesso mese",
+    "Prova finale · Tre danni, due polizze"
+   ]
+  ],
+  "lezioni": 30,
+  "min": 6,
+  "prima": [
+   {
+    "k": "Ba1",
+    "t": "I miei soldi"
+   }
+  ],
+  "notte": "La compagnia avrà i soldi per pagare tutti?",
+  "nota": "",
+  "poi": [
+   {
+    "k": "As2",
+    "t": "Dentro una compagnia",
+    "cap": 9,
+    "fine": "leggi i conti di una compagnia, capisci come guadagna e sai dire se quello che ha messo da parte basta.",
+    "prima": [
+     "Bilanci",
+     "Obbligazioni"
+    ],
+    "capitoli": [
+     "Come guadagna chi incassa prima e paga dopo?",
+     "I premi bastano a pagare i sinistri?",
+     "Quanto mettere da parte per i sinistri di domani?",
+     "Una promessa a quarant’anni: quanto vale oggi?",
+     "Dove investe una compagnia, e perché?",
+     "E se il guaio è troppo grosso per una sola?",
+     "Come si legge il bilancio di una compagnia?",
+     "Quanto vale una compagnia?",
+     "Il caso: due compagnie a confronto"
+    ]
+   },
+   {
+    "k": "As3",
+    "t": "Restare solvibili",
+    "cap": 9,
+    "fine": "sai quanto capitale deve avere una compagnia, cosa lo fa salire e scendere e come si tiene sotto controllo.",
+    "prima": [
+     "«Dentro una compagnia»",
+     "«Com’è andata, e perché», in Portafoglio"
+    ],
+    "capitoli": [
+     "Quanto capitale serve per reggere un anno nero?",
+     "Quanto valgono gli impegni, ai prezzi di oggi?",
+     "Quali rischi contano, e quanto?",
+     "Formula uguale per tutti o modello fatto in casa?",
+     "Con quale capitale si copre il requisito?",
+     "Cosa fa muovere l’indice di solvibilità?",
+     "Chi controlla, e cosa si racconta fuori?",
+     "Solvibile non vuol dire liquida: e la cassa?",
+     "Il caso: un anno nel comitato rischi"
+    ]
+   }
+  ],
+  "luogo": "The Monument",
+  "dove": "Londra · 1677",
+  "storia": [
+   "Questa colonna ricorda il grande incendio di Londra del 1666. Nel 1680 nacque la prima compagnia inglese di assicurazione contro il fuoco.",
+   "Aveva i suoi pompieri: erano barcaioli del Tamigi. L’idea è pagare poco in tanti, per non perdere tutto da soli."
+  ],
+  "tinta": "#c6ec9c",
+  "costume": "pompiere",
+  "moneta": "rosa"
+ },
+ {
+  "id": "saturno",
+  "k": "IT1",
+  "n": 15,
+  "cartello": "Tasse",
+  "materia": "Investire in Italia",
+  "t": "Tasse, strumenti e tutele",
+  "domanda": "Se investo e guadagno, quanto mi resta in tasca?",
+  "sai": [
+   "Quante tasse paghi sui tuoi investimenti",
+   "Come farti una pensione di scorta",
+   "A chi ti rivolgi se la banca sbaglia"
+  ],
+  "cap": 6,
+  "capitoli": [
+   "Quante tasse pago su quello che guadagno?",
+   "Quali strumenti esistono solo qui?",
+   "Come mi costruisco una pensione di scorta?",
+   "Cosa cambia se compro casa?",
+   "Chi mi tutela, e a chi mi rivolgo?",
+   "Come passo i soldi a chi viene dopo?"
+  ],
+  "lez": [
+   [
+    "Il guadagno che rimane",
+    "BTP ordinario",
+    "Indicizzate all’inflazione",
+    "Due cassetti per le imposte",
+    "Distinguere perdite realizzate e ribassi in portafoglio"
+   ],
+   [
+    "Un BOT senza cedola",
+    "BOT",
+    "Il rischio del secondo BOT",
+    "BTP Italia",
+    "BTP€i",
+    "BTP Italia o BTP€i?"
+   ],
+   [
+    "Il TFR nel fondo",
+    "Ricostruire la provenienza dei versamenti al fondo",
+    "Il fondo e la busta paga"
+   ],
+   [
+    "La base dell’imposta",
+    "Quanto portare al rogito",
+    "Riconoscere le spese già trattenute sul mutuo"
+   ],
+   [
+    "A chi porti il reclamo?",
+    "Classificare la contestazione in base al servizio",
+    "Due reclami alla stessa banca"
+   ],
+   [
+    "Il patrimonio da ricostruire",
+    "Eredità, due prospetti diversi",
+    "Verificare la fattibilità dei conguagli tra eredi",
+    "Prova finale · Due contestazioni allo stesso sportello"
+   ]
+  ],
+  "lezioni": 24,
+  "min": 6,
+  "prima": [
+   {
+    "k": "Ba2",
+    "t": "Prima di investire"
+   }
+  ],
+  "notte": "",
+  "nota": "",
+  "poi": [],
+  "luogo": "Il Tempio di Saturno",
+  "dove": "Roma · Foro Romano",
+  "storia": [
+   "Qui i Romani tenevano il tesoro dello Stato, l’«aerarium». Da quella parola viene «erario»: le casse dove vanno le tue tasse.",
+   "Il punto esatto non si sa: forse era nel basamento, come lo vedi qui. L’oca con l’elmo, invece, è un’idea nostra."
+  ],
+  "tinta": "#a5d8ff",
+  "costume": "guardiano",
+  "moneta": "vespasiano"
+ },
+ {
+  "id": "bocca",
+  "k": "Et1",
+  "n": 16,
+  "cartello": "Etica",
+  "materia": "Etica e regole",
+  "t": "Decisioni e responsabilità",
+  "domanda": "Chi gestisce i soldi degli altri, a chi risponde?",
+  "sai": [
+   "Come riconoscere un conflitto d’interessi",
+   "Che cosa può e non può fare chi ti consiglia",
+   "Quando i numeri veri ingannano"
+  ],
+  "cap": 8,
+  "capitoli": [
+   "A chi rispondo delle mie scelte?",
+   "Quando un’informazione cambia le regole",
+   "Chi viene prima fra i clienti?",
+   "Cambiare lavoro e accettare compensi",
+   "Dalle prove alla raccomandazione",
+   "Conflitti, qualifiche e fiducia",
+   "Quali risultati posso mostrare?",
+   "Il comitato sotto pressione"
+  ],
+  "lez": [
+   [
+    "La legge permette, tu che fai?",
+    "Un viaggio e una firma",
+    "Come verificare la competenza professionale",
+    "Verificare la credibilità degli impegni di un albo",
+    "Dal reclamo alla decisione disciplinare",
+    "Individuare l’organo competente per l’udienza disciplinare CFA",
+    "Dai principi ai doveri professionali",
+    "Collocare le regole sulla qualifica nella disciplina CFA"
+   ],
+   [
+    "Il mosaico e la tessera vietata",
+    "Volumi veri o domanda inventata?",
+    "Classificare la diffusione di notizie false senza effetti"
+   ],
+   [
+    "Chi ha bisogno di quei soldi?",
+    "Valutare la presentazione commerciale di un singolo mandato",
+    "Quando i titoli non bastano"
+   ],
+   [
+    "Il portafoglio che cambia ufficio",
+    "Un premio fuori contratto",
+    "Individuare gli incentivi residui alla vendita inadeguata"
+   ],
+   [
+    "Tre fonti o una soltanto?",
+    "Il confine tra fatto e previsione",
+    "Chi valuta le prove disciplinari",
+    "Identificare la fase di un procedimento disciplinare CFA"
+   ],
+   [
+    "Chi beneficia del consiglio?",
+    "Cosa puoi scrivere nel profilo?",
+    "Ricostruire i doveri da un episodio",
+    "Distinguere i presidi per ordini personali e documentazione"
+   ],
+   [
+    "Il fondo sparito dalla brochure",
+    "Interpretare la dichiarazione di conformità GIPS",
+    "Un euro, quanto ha reso?"
+   ],
+   [
+    "Il controllo che arriva in tempo",
+    "Il comitato prima dell’apertura",
+    "Rispondere a una contestazione professionale",
+    "Valutare le prove documentali nell’udienza disciplinare CFA",
+    "Sei responsabilità davanti allo stesso ordine",
+    "Valutare il ritardo nelle rettifiche dei rendiconti",
+    "Prova finale · La notizia arrivata prima del mercato"
+   ]
+  ],
+  "lezioni": 35,
+  "min": 6,
+  "prima": [
+   {
+    "k": "Ba1",
+    "t": "I miei soldi",
+    "cap": "capitolo 1"
+   }
+  ],
+  "notte": "",
+  "nota": "È pensato per chi lavora nella finanza.",
+  "poi": [],
+  "luogo": "La Bocca della Verità",
+  "dove": "Roma · epoca romana",
+  "storia": [
+   "Qui vicino c’era l’altare dove i mercanti romani giuravano sui loro affari. E la leggenda dice che la maschera morde la mano ai bugiardi.",
+   "Chi lavora con i soldi degli altri deve dire la verità anche quando non gli conviene. È tutta la strada in una frase."
+  ],
+  "tinta": "#96e9cb",
+  "costume": "detective",
+  "moneta": "idi"
+ }
+]

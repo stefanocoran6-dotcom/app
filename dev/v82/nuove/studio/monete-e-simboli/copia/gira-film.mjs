@@ -19,5 +19,5 @@ const OROLOGIO=()=>{if(window.__orologio)return;const W=window,rAF=W.requestAnim
 const SESS=new WeakMap();
 export async function riprendi(p,{via,secondi,dir,fps=30,da=0,w=402,h=716,scala=2}){fs.mkdirSync(dir,{recursive:true});if(!SESS.has(p))SESS.set(p,await p.context().newCDPSession(p));const c=SESS.get(p),N=Math.round(secondi*fps);
   await p.evaluate(OROLOGIO);await p.evaluate(()=>window.__orologio.accendi());if(via){await p.evaluate(via);await p.evaluate(()=>window.__orologio.guarda())}
-  for(let i=0;i<N;i++){await p.evaluate(dt=>window.__orologio.passo(dt),1000/fps);const f=await c.send('Page.captureScreenshot',{format:'jpeg',quality:93,optimizeForSpeed:true,clip:{x:0,y:0,width:w,height:h,scale:scala}});fs.writeFileSync(`${dir}/${String(i+da).padStart(5,'0')}.jpg`,Buffer.from(f.data,'base64'))}
+  for(let i=0;i<N;i++){await p.evaluate(async dt=>{window.__orologio.passo(dt);for(let i=0;i<24;i++)await null;window.__orologio.guarda()},1000/fps);const f=await c.send('Page.captureScreenshot',{format:'jpeg',quality:93,optimizeForSpeed:true,clip:{x:0,y:0,width:w,height:h,scale:scala}});fs.writeFileSync(`${dir}/${String(i+da).padStart(5,'0')}.jpg`,Buffer.from(f.data,'base64'))}
   return N}

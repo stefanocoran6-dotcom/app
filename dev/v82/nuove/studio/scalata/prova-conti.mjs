@@ -1,0 +1,9 @@
+// Le regole tornano? I valori di controllo del documento, gli esempi, e 200.000 partite per caso.  node prova-conti.mjs
+import {createRequire} from 'node:module';const G=createRequire(import.meta.url)('./gioco.cjs');let guai=0;const ok=(n,a,b)=>{const v=JSON.stringify(a)===JSON.stringify(b);if(!v)guai++;console.log(v?'  ok ':'  NO ',n,JSON.stringify(a),v?'':'atteso '+JSON.stringify(b))};
+for(const[n,v]of[[9,235795],[16,844897],[17,1013876],[18,1216651],[26,9924597],[27,12901976]])ok(n+' giuste',G.pieno(n),v);
+{const c=G.conto(100000,30,false);ok('30%',[c.su,c.giu],[130000,70000])}{const c=G.conto(100000,40,true);ok('40% con leva',[c.su,c.giu,c.debito,c.costo,c.scoperto],[216000,0,80000,4000,true])}
+{const g=G.giocatore('io');G.compra(g,'call');ok('premio call',[g.cap,g.pagato],[90000,10000]);for(const n of[6,7,8])G.risolvi(g,n,{quota:10,ok:true});G.chiudi(g,G.giocatore('x'));ok('call 3 su 3',[g.incasso,g.finale],[30000,90000*1.1**3+30000|0].map(Math.round))}
+{const g=G.giocatore('io');G.compra(g,'put');for(const n of[6,7,8])G.risolvi(g,n,{quota:10,ok:false});G.chiudi(g,G.giocatore('x'));ok('put, tre errori al 10%: paga solo quello che hai perso',g.incasso,95000-g.cap)}
+{const g=G.giocatore('io');const m=G.risolvi(g,0,{quota:100,ok:false});ok('zero, prestito',[g.cap,m.prestito],[10000,true]);const k=G.risolvi(g,1,{quota:100,ok:false});ok('secondo zero',[g.fuori,k.fuori],[true,true])}
+const M=200000,med=a=>a.sort((x,y)=>x-y)[a.length>>1];for(const[q,v]of[[10,129000],[25,161000],[40,163000],[60,107000]]){const R=[];for(let i=0;i<M/4;i++){const g=G.giocatore('x');for(let n=0;n<9;n++)G.risolvi(g,n,{quota:q,ok:Math.random()<.7});R.push(g.cap)}const m=med(R);if(Math.abs(m/v-1)>.02)guai++;console.log('  mediana investendo sempre il',q+'%',m,'atteso circa',v)}
+console.log('guai',guai);

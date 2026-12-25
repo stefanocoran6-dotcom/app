@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Centcraft: la città è il percorso</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div class="tavolo">
+<aside class="nota"><h2>La città è il percorso</h2><p>Tocca un simbolo bianco: Rally ci corre davanti ed esce l'argomento.</p><p>Con le due frecce passi a quello prima o a quello dopo.</p><p>In alto, «Scegli un obiettivo»: le tappe si numerano da sole.</p><p>Con la luna fai notte: lì ci sono i corsi avanzati.</p><p>«Coloralo» fa vedere che cosa succede quando un argomento è finito.</p></aside>
+<main class="tel" id="tel">
+  <img class="copertina" id="copertina" src="COPERTINA" alt="La città con i sedici simboli dell'economia. I primi due sono a colori, il terzo è a metà, gli altri sono bianchi.">
+  <canvas id="tela" aria-hidden="true"></canvas>
+  <canvas class="lampo" id="lampo" aria-hidden="true" hidden></canvas>
+  <button class="astro" id="astro" type="button" tabindex="-1" aria-hidden="true"></button>
+  <div class="posti" id="posti" role="group" aria-label="I sedici argomenti della città"></div>
+  <header class="testata" id="testata">
+    <button class="tasto" id="indietro" type="button"></button>
+    <button class="dove" id="dove" type="button"><span class="tacche" id="tacche" aria-hidden="true"></span><span class="conta"><span id="conta"></span><span class="giu" id="giu"></span></span></button>
+    <button class="tasto" id="luna" type="button"></button>
+    <button class="tasto" id="cerca" type="button" aria-label="Cerca un argomento"></button>
+  </header>
+  <div class="titolo" id="titolo"><p id="sopratitolo">La tua città</p><h1 id="domanda">Che cosa vuoi imparare?</h1></div>
+  <p class="fumetto" id="fumetto" hidden></p>
+  <button class="riprendi" id="riprendi" type="button"></button>
+  <!--BARRA-->
+  <section class="foglio" id="foglio" role="dialog" aria-labelledby="nome" tabindex="-1" inert></section>
+  <div class="frecce" id="frecce"><button class="freccia" id="prima" type="button"></button><button class="freccia" id="dopo" type="button"></button></div>
+  <section class="elenco" id="elenco" role="dialog" aria-label="Tutti gli argomenti" tabindex="-1" inert></section>
+  <div class="strada" id="strada" inert><img id="foto" alt=""><button class="mappa" id="mappa" type="button" aria-label="Torna alla città"></button></div>
+  <p class="avviso" id="avviso" role="status"></p>
+  <p class="annuncio" id="annuncio" role="status"></p>
+</main>
+</div>
+<noscript><p class="senza">Questa è una prova da toccare: aprila in un browser, per esempio Safari o Chrome.</p></noscript>
+<script>/*JS*/</script>
+</body>
+</html>

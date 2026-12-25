@@ -1,0 +1,7 @@
+:where(.o-app) *, :where(.o-app) ::before, :where(.o-app) ::after { box-sizing: border-box; }
+:where(.o-app) button { font: inherit; color: inherit; background: none; border: 0px; padding: 0px; margin: 0px; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; touch-action: manipulation; border-radius: 0px; }
+.o-tabs { position: absolute; left: 16px; right: 16px; bottom: max(16px,calc(env(safe-area-inset-bottom) - 10px)); height: 64px; padding: 6px; display: flex; gap: 2px; background: rgb(26, 26, 26); border-radius: 24px; z-index: 6; }
+.o-tab { flex: 1 1 0px; min-width: 0px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 18px; font-size: 11px; line-height: 14px; font-weight: 700; color: rgb(255, 255, 255); text-align: center; }
+.o-tab.on { font-weight: 800; color: rgb(26, 26, 26); }
+.o-main .o-tabs { background: var(--ink82); box-shadow: rgba(15, 23, 36, 0.133) 0px 6px 21px; left: 12px; right: 12px; bottom: max(12px,env(safe-area-inset-bottom)); }
+.o-main .o-tab.on, .o-main .o-rtab.on { color: var(--ink82); }

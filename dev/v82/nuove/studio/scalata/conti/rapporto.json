@@ -1,0 +1,247 @@
+{
+ "controlli": [
+  {
+   "affermazione": "a) 9 giuste 235.795; 16 giuste 844.897; 17 giuste 1.013.876; 18 giuste 1.216.651",
+   "torna": true,
+   "mio": "235.795; 844.897; 1.013.876; 1.216.651. Uguali con ogni tipo di arrotondamento all'euro più vicino."
+  },
+  {
+   "affermazione": "a) 26 giuste 9.924.596; 27 giuste 12.901.975",
+   "torna": false,
+   "mio": "9.924.597 e 12.901.976 con l'arrotondamento normale (mezzo euro in su), e anche con Math.round di JavaScript, che ho provato. Alla 26ª si calcola 7.634.305 x 1,3 = 9.924.596,5, cioè mezzo euro esatto. I numeri dati escono solo con l'arrotondamento «al pari» di Python: la differenza è di 1 € in entrambi i casi."
+  },
+  {
+   "affermazione": "b) Con il 70% di giuste la call è quasi in pari (+0,3% in media)",
+   "torna": true,
+   "mio": "+0,3% del capitale prima della 7. Paga nel 34,3% delle partite e va in pari al 69,3% di giuste."
+  },
+  {
+   "affermazione": "b) Con il 70% di giuste la put sull'altro costa in media l'1,4%",
+   "torna": true,
+   "mio": "-1,4%. Il 70% deve essere quello dell'altro, non di chi compra. Paga nel 21,6% delle partite e va in pari se l'altro è al 64,5%."
+  },
+  {
+   "affermazione": "c) 10% sempre: capitale tipico circa 129.000",
+   "torna": true,
+   "mio": "129.147 (mediana, cioè 6 giuste su 9)."
+  },
+  {
+   "affermazione": "c) 25% sempre: circa 161.000",
+   "torna": true,
+   "mio": "160.933. Il numero è giusto, ma con gli scatti di 10 il 25% non si può scegliere. Le quote vicine ammesse danno 152.882 (20%) e 165.560 (30%, la più alta di tutte)."
+  },
+  {
+   "affermazione": "c) 40% sempre: circa 163.000; 60% sempre: circa 107.000",
+   "torna": true,
+   "mio": "162.638 e 107.374."
+  },
+  {
+   "affermazione": "c) 100% sempre: zero nel 96% delle partite, senza prestito",
+   "torna": true,
+   "mio": "96,0%."
+  },
+  {
+   "affermazione": "Esempio della leva: 100.000 € e 40% investito, giusta 216.000 €, sbagliata zero",
+   "torna": true,
+   "mio": "216.000 € e zero. Se sbagli il conto farebbe -24.000 €, che le regole cancellano."
+  }
+ ],
+ "leva": "QUOTE. Fino al 30% la leva non ha mai senso. Al 10, 20 e 30% fa +29/-31, +58/-62 e +87/-93, mentre investire il triplo senza leva fa ±30, ±60 e ±90: è peggio di 1, 2 e 3 punti sia se indovini sia se sbagli.\nUn errore porta a zero sopra il 32,3%, quindi dal 40% in su con gli scatti di 10 (al 30% resta il 7%). Dal 40% in poi la perdita è sempre la stessa, cambia solo il guadagno: +116% al 40%, +290% al 100%, contro +100% di chi investe tutto senza leva. Quindi l'unica quota sensata con la leva è il 100%: fra 40 e 90% si corre lo stesso rischio per guadagnare meno.\n\nIN MEDIA conviene, e troppo. Investendo il 100% con la leva il guadagno medio è +114,5% / +173,0% / +231,5% al 55 / 70 / 85% di giuste, contro +10 / +40 / +70% senza leva. Va in pari già al 25,6% di giuste, quasi tirando a caso fra quattro risposte, perché il debito sotto zero viene cancellato.\nLa partita tipica però peggiora. Al 70%, con 40% sempre più la leva al 100% alla 4 e alla 7, la media sale da 380.000 a circa 2,1 milioni, la mediana scende da 163.000 a 140.000 € e si va a zero almeno una volta nel 51% delle partite. Contro un pari livello che investe sempre il 40%, la leva al 100% una volta sola (alla 7) fa vincere il 58,1%; usata due volte (4 e 7) il 49,3%.\n\nA CHI CONVIENE: a chi è dietro. Due giocatori al 70% che giocano al meglio, inizio dell'ultimo blocco, leva disponibile per entrambi:\n- con metà del capitale dell'altro si passa dal 30,4% di vittorie (senza leva) al 33,3%;\n- con un quarto dal 16,8% al 20,7%;\n- con un decimo dall'1,0% al 7,5%;\n- chi ha il quadruplo scende dall'83,2% al 79,3%.\nAll'ultima domanda chi ha un terzo dell'altro passa da 0% a 21%, e chi ha il triplo scende da 100% a 79%. Fra giocatori più deboli pesa di più: con metà capitale, al 55% di giuste si va da 26,7% a 34,0%, all'85% da 25,9% a 27,0%.\nContro i Rally, un giocatore al 70% che gioca al meglio usa la leva quasi solo quando è dietro: 0,7 volte a partita contro 0,01 da avanti (Sveglio), 1,3 contro 0,05 (Spericolato).\n\nQUANTO PESA. È lo strumento più forte del gioco. Al 70% di giuste, giocando al meglio, togliere la leva fa scendere le vittorie da 94,2 a 91,1% (Prudente), da 77,2 a 67,6% (Sveglio), da 44,6 a 35,5% (Spericolato).",
+ "opzioni": "VALORE MEDIO, in % del capitale prima della 7, al 55 / 70 / 85% di giuste:\n- call su di te: -5,0 / +0,3 / +8,4;\n- put sull'altro (conta la percentuale dell'altro): +2,7 / -1,4 / -4,0;\n- put su di te: gli stessi valori della put sull'altro se investi almeno il 20% a ogni domanda. Il tetto si sente solo investendo il 10%, dove vale +0,8 / -2,3 / -4,3.\n\nSBAGLIARE APPOSTA CON LA PUT SU DI TE: non fa guadagnare. Ho provato tutte le 4.000 combinazioni di quote e leva. Con tre errori voluti si ritrova al massimo il 95,0% del capitale (investendo il 10%), cioè si perde esattamente il premio; con la leva al massimo l'83,1%. Tutto con la leva alla 7, errore, poi due errori voluti al 10%: da 100.000 a 28.100 €. Permettere alla strategia migliore di sbagliare apposta sposta le vittorie di 0,2 punti al massimo.\nResta però un incentivo storto alla domanda 9. Dopo due errori al 40%, investendo il 10%, chi risponde giusto chiude al 52,6% del capitale e chi sbaglia al 60,8%. Succede in 579 combinazioni di quote ed esiti su 3.610 (16,0%).\n\nPUT SULL'ALTRO CONTRO I RALLY: contro Prudente conviene (+2,7% in media, paga nel 42,5% delle partite); contro Sveglio costa l'1,4%; contro Spericolato il 4,0%. Sulle vittorie conta poco: per chi è al 70% e investe sempre il 40% vale +0,8 punti contro Prudente, -0,5 contro Sveglio, -0,2 contro Spericolato.\n\nQUANTO CONTANO LE OPZIONI: pochissimo. Averle aggiunge al massimo 0,8 punti alla strategia migliore, che non compra mai la call. A chi è al 70% e investe sempre il 40% la call toglie 2,2 punti contro Prudente e 1,3 contro Sveglio: paga quando stai già vincendo e costa il 10% quando sei in difficoltà.",
+ "rally": [
+  {
+   "chi": "Prudente contro giocatore al 60%",
+   "strategia": "investe sempre il 40%, niente leva né opzioni",
+   "vince": "il giocatore vince il 48,4%",
+   "mediana": "Rally 106.189 €; giocatore 69.703 €"
+  },
+  {
+   "chi": "Prudente contro giocatore al 70%",
+   "strategia": "investe sempre il 40%, niente leva né opzioni",
+   "vince": "il giocatore vince il 71,5%",
+   "mediana": "Rally 106.189 €; giocatore 162.639 €"
+  },
+  {
+   "chi": "Prudente contro giocatore all'80%",
+   "strategia": "investe sempre il 40%, niente leva né opzioni",
+   "vince": "il giocatore vince l'89,7%",
+   "mediana": "Rally 106.189 €; giocatore 379.490 €"
+  },
+  {
+   "chi": "Prudente contro giocatore al 60%",
+   "strategia": "migliore trovata",
+   "vince": "il giocatore vince l'85,8%",
+   "mediana": "Rally 106.189 €; giocatore 160.123 €"
+  },
+  {
+   "chi": "Prudente contro giocatore al 70%",
+   "strategia": "migliore trovata: 30% alla prima; se avanti 10-20%; se dietro in media 35-75%, a volte tutto con la leva; put su di sé in due partite su tre",
+   "vince": "il giocatore vince il 94,2%",
+   "mediana": "Rally 106.189 €; giocatore 203.093 €"
+  },
+  {
+   "chi": "Prudente contro giocatore all'80%",
+   "strategia": "migliore trovata",
+   "vince": "il giocatore vince il 98,7%",
+   "mediana": "Rally 106.189 €; giocatore 260.546 €"
+  },
+  {
+   "chi": "Sveglio contro giocatore al 60%",
+   "strategia": "investe sempre il 40%, niente leva né opzioni",
+   "vince": "il giocatore vince il 47,7%",
+   "mediana": "Rally 95.263 €; giocatore 69.703 €"
+  },
+  {
+   "chi": "Sveglio contro giocatore al 70%",
+   "strategia": "investe sempre il 40%, niente leva né opzioni",
+   "vince": "il giocatore vince il 57,0%",
+   "mediana": "Rally 96.785 €; giocatore 162.639 €"
+  },
+  {
+   "chi": "Sveglio contro giocatore all'80%",
+   "strategia": "investe sempre il 40%, niente leva né opzioni",
+   "vince": "il giocatore vince il 66,9%",
+   "mediana": "Rally 95.262 €; giocatore 379.490 €"
+  },
+  {
+   "chi": "Sveglio contro giocatore al 60%",
+   "strategia": "migliore trovata",
+   "vince": "il giocatore vince il 66,3%",
+   "mediana": "Rally 110.030 €; giocatore 121.438 €"
+  },
+  {
+   "chi": "Sveglio contro giocatore al 70%",
+   "strategia": "migliore trovata: 40% alla prima; se avanti scende da 40 a 20%; se dietro in media 40-70%, spesso tutto con la leva all'ultima domanda del blocco; put su di sé in metà delle partite",
+   "vince": "il giocatore vince il 77,2%",
+   "mediana": "Rally 102.588 €; giocatore 287.521 €"
+  },
+  {
+   "chi": "Sveglio contro giocatore all'80%",
+   "strategia": "migliore trovata",
+   "vince": "il giocatore vince l'88,5%",
+   "mediana": "Rally 82.960 €; giocatore 667.082 €"
+  },
+  {
+   "chi": "Spericolato contro giocatore al 60%",
+   "strategia": "investe sempre il 40%, niente leva né opzioni",
+   "vince": "il giocatore vince il 23,7%",
+   "mediana": "Rally 3.501.038 €; giocatore 69.703 €"
+  },
+  {
+   "chi": "Spericolato contro giocatore al 70%",
+   "strategia": "investe sempre il 40%, niente leva né opzioni",
+   "vince": "il giocatore vince il 28,7%",
+   "mediana": "Rally 3.501.038 €; giocatore 162.639 €"
+  },
+  {
+   "chi": "Spericolato contro giocatore all'80%",
+   "strategia": "investe sempre il 40%, niente leva né opzioni",
+   "vince": "il giocatore vince il 34,3%",
+   "mediana": "Rally 3.501.038 €; giocatore 379.490 €"
+  },
+  {
+   "chi": "Spericolato contro giocatore al 60%",
+   "strategia": "migliore trovata",
+   "vince": "il giocatore vince il 34,5%",
+   "mediana": "Rally 3.177.578 €; giocatore 36.612 €"
+  },
+  {
+   "chi": "Spericolato contro giocatore al 70%",
+   "strategia": "migliore trovata: circa 50% nelle prime tre; se dietro tutto con la leva, di solito alla 4 o alla 5; se avanti 15-45%",
+   "vince": "il giocatore vince il 44,6%",
+   "mediana": "Rally 3.323.942 €; giocatore 175.646 €"
+  },
+  {
+   "chi": "Spericolato contro giocatore all'80%",
+   "strategia": "migliore trovata",
+   "vince": "il giocatore vince il 59,1%",
+   "mediana": "Rally 3.371.472 €; giocatore 747.778 €"
+  },
+  {
+   "chi": "Spericolato da solo (conto esatto su tutti i percorsi)",
+   "strategia": "investe 60, 70 o 80% a caso, leva alla 4 e alla 7, call prima della 7",
+   "vince": "va a zero almeno una volta nel 27,8% delle partite; eliminato al secondo zero nel 2,3%; risultato finale a zero o sotto nel 7,0%; sotto i 100.000 € nel 22,7%",
+   "mediana": "3.501.038 €"
+  },
+  {
+   "chi": "Sveglio se le domande facili sono davvero più facili (15 punti in più, le difficili 15 in meno, per entrambi)",
+   "strategia": "giocatore al 60 / 70 / 80% che investe sempre il 40%",
+   "vince": "il giocatore vince il 32,0 / 42,7 / 56,7%",
+   "mediana": "Rally circa 360.000-370.000 €"
+  },
+  {
+   "chi": "I tre Rally sono in ordine di difficoltà?",
+   "strategia": "Sì per chi è al 70-80% e investe il 40%, e sempre con la strategia migliore. No per chi è al 60%: investendo il 40% Prudente e Sveglio sono quasi pari, e dal 50% in su Prudente diventa più difficile di Sveglio.",
+   "vince": "giocatore al 60% contro Prudente / Sveglio: 48,4 / 47,7% investendo il 40%; 43,1 / 44,0% investendo il 50%; 36,2 / 39,7% investendo il 60%",
+   "mediana": "Il salto vero è Spericolato, che non è affatto spericolato: con l'85% di giuste la quota che rende di più nella partita tipica è l'80% (2.203.992 €), quindi il suo 60-80% è quasi ideale. Chi investe sempre il 40% lo batte circa quanto spesso lui va a zero."
+  }
+ ],
+ "buchi": [
+  {
+   "titolo": "Con la leva c'è una sola scelta sensata: tutto",
+   "prova": "Fino al 30% è sempre peggio che investire il triplo senza leva; dal 40% in su un errore azzera comunque, quindi conviene solo il 100% (x3,9 oppure zero), in pari già al 25,6% di giuste. Con un tetto al 40% diventa x2,16 oppure zero, in pari al 46,3%. Un giocatore al 70% che gioca al meglio scende da 44,6 a 36,2% contro Spericolato, e la rimonta all'ultima domanda con un terzo del capitale torna da 21% a 0%.",
+   "rimedio": "Con la leva si investe al massimo il 40%."
+  },
+  {
+   "titolo": "Eliminati tutti e due alla stessa domanda",
+   "prova": "Per le regole perdono entrambi e non vince nessuno. Fra due giocatori al 70% succede nello 0,8% delle partite se usano la leva al 100% alla 4 e alla 7, nell'8,6% se investono sempre tutto; nel 15,6% se sono al 55% e investono sempre tutto.",
+   "rimedio": "Se siete eliminati alla stessa domanda vince chi ha risposto in meno tempo."
+  },
+  {
+   "titolo": "Zero alla nona domanda",
+   "prova": "Il prestito arriva quando non c'è più niente da giocare: +10.000 e subito -10.000, risultato zero. Il primo zero cade proprio alla 9 nel 3,6% delle partite contro Sveglio investendo sempre il 40%, e nell'11,6% con la strategia migliore.",
+   "rimedio": "Dopo la domanda 9 niente prestito: chi arriva a zero per la prima volta chiude a zero."
+  },
+  {
+   "titolo": "Il risultato può diventare negativo",
+   "prova": "Le regole dicono che il capitale non scende sotto zero, ma tolto il prestito il risultato ci va: 8.100 - 10.000 = -1.900 €, che perde contro chi è a zero. Capita a Spericolato nel 4,7% delle partite, e nel 18,6% delle partite fra due giocatori al 70% che usano la leva al 100% alla 4 e alla 7.",
+   "rimedio": "Il prestito si toglie prima del confronto e il risultato può essere negativo: vince il numero più alto."
+  },
+  {
+   "titolo": "Parità decisa dall'arrotondamento",
+   "prova": "Due giocatori al 70% che investono sempre il 40% finiscono con lo stesso numero di giuste nel 20,4% delle partite. Solo nell'8,2% il capitale è identico e decide il tempo; nel 12,2% vince uno dei due per 1-3 €, nati dall'arrotondamento.",
+   "rimedio": "Meno di 10 € di differenza vale come parità."
+  },
+  {
+   "titolo": "Eliminato con l'opzione ancora in tasca",
+   "prova": "Al secondo zero la partita è persa, ma la put si paga dopo la 9: le due regole si contraddicono. Fra due al 70% che investono sempre tutto e comprano la put su di sé succede nel 13,9% delle partite. La put avrebbe pagato in media 291.696 € e nell'1,4% avrebbe cambiato il vincitore.",
+   "rimedio": "Al secondo zero l'opzione decade e non paga."
+  },
+  {
+   "titolo": "Opzione e prestito",
+   "prova": "Comprata con il capitale appena prestato non regala nulla: su 10.000 € la call costa 1.000 e paga al massimo 3.000. A Spericolato capita nel 15% delle partite. Se invece lo zero arriva dopo l'acquisto, la put paga ancora sul vecchio capitale: da 100.000 €, tutto perso alla 7, si chiude a 28.100 € invece che a -1.900 € (con gli stessi due errori al 10% dopo).",
+   "rimedio": "Premio e pagamenti si calcolano sempre sul capitale in mano prima della 7, prestito compreso."
+  },
+  {
+   "titolo": "«Quello che hai perso nel blocco» non è definito",
+   "prova": "Investendo sempre il 10% con tre errori la put riporta al 95,0% del capitale se il premio è escluso, al 99,3% se è incluso. Con due errori e poi una giusta: 95,0% contando la perdita netta, 99,6% sommando solo le perdite.",
+   "rimedio": "Perdita = capitale dopo il premio meno capitale dopo la 9, senza contare il prestito."
+  },
+  {
+   "titolo": "Con la put su di te a volte conviene sbagliare la nona",
+   "prova": "Dopo due errori al 40%, investendo il 10%: giusta 52,6% del capitale, sbagliata 60,8%. Succede in 579 combinazioni su 3.610 (16,0%), perché il pagamento salta da 15 a 30%. Con il rimedio i casi diventano 0 e, investendo il 40%, il valore medio è +5,6 / +0,3 / -3,5% al 55 / 70 / 85% di giuste.",
+   "rimedio": "La put su di te rimborsa metà della perdita del blocco, al massimo il 30%."
+  },
+  {
+   "titolo": "Quasi a zero può essere peggio che a zero",
+   "prova": "Prima della 5, contro Prudente con 200.000 €, un giocatore al 70% rimasto con 3.000 € vince il 13,8%; chi è a zero con il prestito il 23,8%. Qualcuno resta fra 1 e 9.999 € senza prestito nel 9,0% delle partite contro Sveglio, perché un errore con la leva al 30% lascia il 7%. In più il 10% di 4 € si arrotonda a 0 €.",
+   "rimedio": "Chi scende sotto i 10.000 € può riportarsi a 10.000 una volta sola e alla fine restituisce solo quanto ha ricevuto."
+  },
+  {
+   "titolo": "La partita può finire molto prima della nona domanda",
+   "prova": "Fra due giocatori al 70% che investono sempre tutto, con la leva alla 4 e alla 7, l'82,4% delle partite si chiude prima della 7 e il 93,5% prima della 9. Con 40% e leva al 100% alla 4 e alla 7 si chiude prima della 9 il 17,2%.",
+   "rimedio": "Chi è eliminato continua a rispondere fino alla 9, ma senza soldi."
+  },
+  {
+   "titolo": "Per chi è al 60% Prudente non è più facile di Sveglio",
+   "prova": "Investendo sempre il 40% si vince il 48,4% contro Prudente e il 47,7% contro Sveglio. La leva indebolisce Sveglio: lo porta a zero nel 20,3% delle partite, e senza leva lo si batterebbe solo nel 31,0%. Con il rimedio contro Sveglio si vince il 30,2 / 47,8 / 67,2% (giocatore al 60 / 70 / 80%), sempre fra Prudente (48,4 / 71,5 / 89,7%) e Spericolato (23,7 / 28,7 / 34,3%).",
+   "rimedio": "Quando usa la leva, Sveglio investe il 10-20% invece del 30-40%."
+  },
+  {
+   "titolo": "L'esempio con il 25% non si può giocare",
+   "prova": "Le quote vanno a scatti di 10. Al 70% di giuste il capitale tipico è 152.882 € con il 20% e 165.560 € con il 30%.",
+   "rimedio": "Nell'esempio sostituire il 25% con il 30% (circa 166.000 €)."
+  }
+ ],
+ "script": "Programmi scritti da zero:\n- /tmp/claude-0/s/197548540600/scratchpad/scalata/conti/regole_base.py (conti esatti su scalata, opzioni, leva; solo libreria standard)\n- /tmp/claude-0/s/197548540600/scratchpad/scalata/conti/partite.py (simulatore con le regole in euro interi e ricerca della strategia migliore)\n- /tmp/claude-0/s/197548540600/scratchpad/scalata/conti/analisi.py (leva fra due giocatori pari, effetto delle opzioni, quote fisse)\n- /tmp/claude-0/s/197548540600/scratchpad/scalata/conti/buchi.py (tutti i percorsi dei Rally, casi non previsti, prova a forza bruta)\n- /tmp/claude-0/s/197548540600/scratchpad/scalata/conti/buchi_lib.py (varianti di Sveglio)\n- /tmp/claude-0/s/197548540600/scratchpad/scalata/conti/extra.py (come gioca la strategia migliore, Rally ritoccati)\n- /tmp/claude-0/s/197548540600/scratchpad/scalata/conti/verifica_finale.py (ultime verifiche esatte)\nSi lanciano con /tmp/claude-0/s/197548540600/scratchpad/venv/bin/python; ogni prova è durata meno di 60 secondi.\n\nIPOTESI MIE dove le regole non dicono:\n- Le risposte dei due giocatori sono indipendenti e la percentuale di giuste è uguale su tutte le domande.\n- Prudente investe 10 o 20% a caso.\n- Sveglio investe il 30% se è avanti o pari, il 40% se è dietro, e usa la leva sull'unica domanda facile di ogni blocco (blocchi 2 e 3). Se invece da dietro investe 50-60%, chi investe sempre il 40% vince il 47,2 / 54,8 / 62,8%.\n- Spericolato investe 60, 70 o 80% a caso e usa la leva alla 4 e alla 7.\n- La parità vale mezza vittoria e il secondo zero chiude subito la partita.\n\nPRECISIONE:\n- Con il 40% fisso i risultati contro i Rally sono esatti, calcolati su tutti i percorsi (tranne la riga con le domande facili più facili, simulata).\n- La «migliore trovata» conosce le abitudini di Rally e vede i due capitali; viene da 200.000 partite simulate per caso, con errore di circa 0,2 punti. È un minimo garantito: una strategia ancora migliore può esistere, ma rifacendo il conto al 70% con una griglia fine il doppio le vittorie non cambiano (94,1 / 77,2 / 44,7%).\n- La prova a forza bruta sulle ultime 3 domande differisce dal valore teorico della ricerca di 0,1-1,4 punti; le percentuali di vittoria riportate vengono dalle partite simulate, non da quel valore."
+}

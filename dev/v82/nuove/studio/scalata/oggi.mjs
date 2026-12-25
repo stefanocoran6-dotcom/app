@@ -1,0 +1,12 @@
+import {serve,open} from '../harness/kit.mjs';
+const s=await serve('/home/user/app/sfide/sito'),B='http://127.0.0.1:'+s.port,D='/tmp/claude-0/s/197548540600/scratchpad/scalata/oggi/';
+const o=await open(B,{w:402,h:874,dpr:1.5,state:{}}),p=o.page;await p.waitForFunction(()=>window.__nav,null,{timeout:20000});await p.waitForTimeout(800);
+const foto=n=>p.screenshot({path:D+n+'.png'});
+await p.evaluate(()=>window.__nav.go('sfide'));await p.waitForTimeout(900);await foto('0-sfide');
+await p.evaluate(()=>window.__nav.go('pratica',{mode:'a_scalata'}));await p.waitForTimeout(1100);await foto('1-regole');
+await p.getByText('Comincia la scalata').first().click();await p.waitForTimeout(1200);await foto('2-domanda');
+const giusta=async()=>{const n=await p.evaluate(()=>{const L=[...document.querySelectorAll('.o-opt,[class*=opt]')].filter(e=>e.tagName==='BUTTON');return L.length});return n};
+console.log('risposte',await giusta());
+await p.locator('button:has(.o-letter), button.o-opt').first().click().catch(()=>{});await p.waitForTimeout(300);await foto('3-scelta');
+await p.getByRole('button',{name:'Sali'}).click().catch(e=>console.log(e.message.split('\n')[0]));await p.waitForTimeout(1300);await foto('4-esito');
+console.log(o.errors.slice(0,3));await o.browser.close();s.close();process.exit(0);

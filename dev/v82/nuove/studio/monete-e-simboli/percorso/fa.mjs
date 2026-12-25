@@ -1,0 +1,24 @@
+// Costruisce la prova del percorso: un file solo, senza richieste a internet.  node fa.mjs  → esce/percorso.html
+import fs from 'node:fs';import {pathToFileURL} from 'node:url';import {D,V} from '../copia/pezzi/panorama-dati.mjs';import {dati} from '../copia/pezzi/monete-genera.mjs';import {gesso} from '../../../sito/mano.js';
+const Q=new URL('./',import.meta.url).pathname,V82=new URL('../../../sito/',import.meta.url).pathname,leggi=f=>fs.readFileSync(Q+f,'utf8'),A=JSON.parse(leggi('argomenti.json')),mesci=(a,b,q)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-q)+parseInt(b.slice(i,i+2),16)*q).toString(16).padStart(2,'0')).join(''),senza=s=>s.replace(/\b(id="|url\(#|href="#)[^")]+/g,'$1');
+/* ---- il mondo: solo i colori. Il bianco lo calcola il browser con questa tavola ---- */
+const carta={},pulito=o=>{const{g,...r}=o;(o.c.match(/#[0-9a-f]{6}\b/gi)??[]).forEach(k=>carta[k.toLowerCase()]=gesso(k));const b=o.c.replace(/#[0-9a-f]{6}\b/gi,k=>carta[k.toLowerCase()]);if(senza(b)!==senza(g))throw Error('il bianco calcolato non è quello disegnato: '+(o.n??o.di??'terra'));return r};
+// le colline finivano 60 punti oltre i lati, e sugli schermi bassi si vedeva il taglio: qui si allungano, e la strada fa tutta la sua curva
+const LARGO=300,allarga=o=>{const f=s=>{let n=0;const r=s.replace(/M-60 ([\d.]+)C/g,(_,y)=>(n++,`M${-60-LARGO} ${y}H-60C`)).replace(/1140 ([\d.]+)V([\d.]+)H-60Z/g,(_,y,g)=>(n++,`1140 ${y}H${1140+LARGO}V${g}H${-60-LARGO}Z`));if(n!==6)throw Error('collina diversa dal previsto: '+n);return r};return{...o,c:f(o.c),g:f(o.g),box:[30-60-LARGO,o.box[1],1200+2*LARGO-60,o.box[3]]}};
+const M={W:D.W,H:D.H,verde:V(0)[0],lilla:gesso(V(0)[0]),via:D.via.map(([x,y])=>[+x.toFixed(1),+y.toFixed(1)]),righe:D.righe.map((r,i)=>({y:r.y,c:r.c,k:[V([.46,.32,.18,.07,0][i])[0],mesci(gesso(V([.46,.32,.18,.07,0][i])[0]),'#867ac4',.25)],terra:pulito(allarga(r.terra)),dietro:r.dietro.map(pulito),chi:r.chi.map(pulito)}))};
+for(const k of['cielo','monti','lontana','nuvole','sole','davanti'])M[k]=pulito(k==='lontana'?allarga(D[k]):D[k]);
+/* ---- Rally con gli abiti di ogni corso ---- */
+const {rally}=await import(V82+'mondi.js'),pose=Object.fromEntries(['calmo','indica','festeggia','saluta'].map(k=>[k,fs.readFileSync(V82+`rally/${k}.svg`,'utf8')])),abiti={};
+for(const a of A)if(!abiti[a.costume])abiti[a.costume]=Object.fromEntries(['indica','festeggia'].map(P=>{const I=[...rally(P,a.costume,100).matchAll(/src="([^"]*)"/g)].map(x=>x[1]);return[P,decodeURIComponent(I[1].replace(/^data:image\/svg\+xml,/,''))]}));
+/* ---- le monete ---- */
+const {MONETE:F,SCHEDE}=JSON.parse(fs.readFileSync(Q+'../copia/schede.json','utf8')),tutte={},monete={};for(const f of F){const m=await import(pathToFileURL(f).href);for(const x of m.M?Object.values(m.M):[m.default])tutte[x.id]=x}
+for(const a of A){if(!tutte[a.moneta])throw Error('manca la moneta '+a.moneta);monete[a.id]={svg:dati(tutte[a.moneta],SCHEDE[a.moneta]).fdc,nome:SCHEDE[a.moneta].corto??SCHEDE[a.moneta].nome,perche:a.moneta==='tacca'?'Si facevano le tacche su un bastoncino e poi lo si spaccava: metà a chi prestava, metà a chi doveva.':SCHEDE[a.moneta].insegna}}
+/* ---- le strade di oggi, in foto ---- */
+const b64=f=>fs.readFileSync(Q+f).toString('base64'),strade=Object.fromEntries(fs.readdirSync(Q+'strade').filter(f=>f.endsWith('.webp')).sort().map(f=>[f.slice(0,-5),'data:image/webp;base64,'+b64('strade/'+f)]));for(const a of A)if(!strade[a.id])throw Error('manca la strada '+a.id);
+const barra=JSON.parse(leggi('barra.json')).html.replace(/<svg xmlns="[^"]*"/g,'<svg');
+const mette=(s,o)=>Object.entries(o).reduce((s,[k,v])=>{if(!s.includes(k))throw Error('manca il posto '+k);return s.replace(k,()=>v)},s),J=x=>JSON.stringify(x);
+const js=mette(leggi('percorso.js'),{'/*SCENA*/':leggi('scena.js'),'/*NOTTE*/':leggi('notte/notte.mjs').replace(/\bexport (?=const|function)/g,'')+'\nreturn{notte,paesaggio,cielo,luna,monti,nuvole,lampione}','/*ARGOMENTI*/[]':J(A),'/*OBIETTIVI*/[]':leggi('obiettivi.json'),'/*MONDO*/{}':J(M),'/*CARTA*/{}':J(carta),'/*POSE*/{}':J(pose),'/*ABITI*/{}':J(abiti),'/*MONETE*/{}':J(monete),'/*STRADE*/{}':J(strade)}).replace(/<\/script/gi,'<\\/script');
+const copertina=fs.existsSync(Q+'copertina.webp')?'data:image/webp;base64,'+b64('copertina.webp'):'data:,';
+const html=mette(leggi('modello.html'),{'/*CSS*/':`@font-face{font-family:Bricolage;src:url(data:font/woff2;base64,${D.font}) format("woff2");font-weight:200 800;font-display:block}`+leggi('percorso.css'),'<!--BARRA-->':barra,'COPERTINA':copertina,'/*JS*/':js});
+fs.mkdirSync(Q+'esce',{recursive:true});fs.writeFileSync(Q+'esce/percorso.html',html);
+const kb=x=>(J(x).length/1024).toFixed(0)+'KB';console.log('percorso.html',(html.length/1048576).toFixed(2)+'MB','| mondo',kb(M),'tavola del bianco',Object.keys(carta).length,'abiti',kb(abiti),'monete',kb(monete),'strade',kb(strade));
