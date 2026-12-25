@@ -8,7 +8,7 @@ def gioca(g,les,foto=None,sbaglia=False,pulito=True,limite=60):
     base='http://127.0.0.1:%d/index.html'%PORTA
     if pulito: g.goto(base); g.evaluate("localStorage.clear()")
     g.goto(base+'#corsi'); g.wait_for_timeout(120); g.goto(base+'#prova-'+les); g.wait_for_selector('.lz .lz-f .cta,.lz .tessera',timeout=8000)
-    g.evaluate("async l=>{const[k,c,i]=l.split('-');const K=k[0].toUpperCase()+k.slice(1);const D=await(await fetch('testi/'+K+'.json')).json();const N=[];const v=o=>{if(o&&typeof o==='object'){if(typeof o.num==='number')N.push(o.num);Object.values(o).forEach(v)}};const les=D.find(x=>x.cap==c&&x.i==i);v(les);window.__num=N;window.__patto=les.passi.find(p=>p.k==='patto')}",les)
+    g.evaluate("async l=>{const[k,c,i]=l.split('-');const K=k[0].toUpperCase()+k.slice(1);const D=await(await fetch('testi/'+K+'.json')).json();const N=[];const v=o=>{if(o&&typeof o==='object'){if(typeof o.num==='number')N.push(o.num);Object.values(o).forEach(v)}};const les=D.find(x=>x.cap==c&&x.i==i);v(les);window.__num=N;window.__patto=les.passi.find(p=>p.k==='patto');window.__n=window.__k=window.__j=window.__m=0;window.__tv={};const t=les.passi.find(p=>p.k==='tocca');if(t){const{esercizio}=await import('./stampi.js');window.__tocca=t.parti.map(x=>{const E=esercizio(x,0);return{ris:E.ris,no:E.errori[0]?.v}})}}",les)
     visti=[]; k=0
     while k<limite:
         k+=1; g.wait_for_timeout(60)
@@ -19,6 +19,13 @@ def gioca(g,les,foto=None,sbaglia=False,pulito=True,limite=60):
           for(const e of A('.lz .katex-error'))console.error('KATEX '+e.textContent);
           const cta=f.querySelector('.cta'),stato=c.className+' | '+(cta?cta.textContent:'')+' | '+f.className;
           if(c.classList.contains('fine'))return'fine';
+          for(const k of A('.lz-c .tessera .katex-html,.lz-c .dm .katex-html,.lz-c .tesi-f .katex-html,.lz-c .ip-f .katex-html')){const B=[...k.querySelectorAll(':scope>.base')].map(b=>b.getBoundingClientRect()).filter(r=>r.width),v=k.closest('.tessera,.dm,.tesi-f,.ip-f').getBoundingClientRect();if(B.length&&Math.max(...B.map(r=>r.right))-v.right>3)console.error('TAGLIATA '+Math.round(Math.max(...B.map(r=>r.right))-v.right)+' px: '+(k.closest('.katex').querySelector('annotation')?.textContent??'').slice(0,80))}
+          // il compito rifatto con altri numeri non finisce mai: un giro basta
+          if(cta&&/^Rifallo con altri numeri/.test(cta.textContent)){[...f.querySelectorAll('.quieti button')].find(b=>/Vai avanti/.test(b.textContent)).click();return'vado avanti'}
+          // il numero si scrive con la tastiera; chi sbaglia scrive prima un errore vero
+          if(f.querySelector('.tast')&&cta?.disabled){const k=Math.max(0,'abcdefgh'.indexOf((/Domanda (\w) /.exec(c.querySelector('.cartello')?.textContent??'')??[])[1]??'a')),R=window.__tocca[k],n=window.__tv[k]=(window.__tv[k]??0)+1,v=sb&&n===1&&R.no!=null?R.no:R.ris;for(const x of String(+v.toFixed(6)))document.dispatchEvent(new KeyboardEvent('keydown',{key:x,bubbles:true}));return'scrivo '+k}
+          // l'orale: prima si spunta quello che si è detto, poi si legge la risposta
+          const sp=A('.lz-c .scala input:not(:checked)');if(sp.length&&cta&&/^Leggi una risposta/.test(cta.textContent)&&(!sb||!A('.lz-c .scala input:checked').length)){sp[0].click();return'spunto'}
           const L=window.__l;
           if(cta&&!cta.disabled&&!/Controlla|Conferma/.test(cta.textContent)){cta.click();return stato}
           // stima
@@ -29,11 +36,11 @@ def gioca(g,les,foto=None,sbaglia=False,pulito=True,limite=60):
           // la trattativa: chi sbaglia prima fa perdere la pazienza a Marco, poi arriva al suo limite
           const pt=c.querySelector('[data-patto]');if(pt){const P=window.__patto,L=P.limiti[+pt.dataset.patto],n=window.__m=(window.__m||0)+1,ok=!sb||n>P.pazienza+2,leva=(k,v)=>{const x=c.querySelector(`input[aria-label="${P.leve[k].nome}"]`);x.value=v;x.dispatchEvent(new Event('input',{bubbles:true}))},tasto=(k,v)=>{const B=[...c.querySelectorAll(`[aria-label="${P.leve[k].nome}"] button`)][P.leve[k].opz.indexOf(v)];B.disabled||B.click()};
             if(ok){leva('a',L.a);leva('r',L.r);tasto('n',L.n);tasto('q',L.q)}else{leva('r',P.leve.r.min+P.leve.r.step*n*3);tasto('n',P.leve.n.opz[n%4]);tasto('q',P.leve.q.opz[n%3])}return'tratto'}
-          const lev=c.querySelector('.leva input[type=range]');const sg=A('.lz-c .segmenti button');
+          const lev=c.querySelector('.leva input[type=range]');const sg=A('.lz-c .segmenti:not(.lettere-n) button');
           if(lev||sg.length){const R=A('.lz-c .leva input[type=range]');const n=window.__k=(window.__k||0)+1;for(const x of R){const p=(n%41)/40;x.value=+x.min+Math.round(p*(x.max-x.min)/x.step)*x.step;x.dispatchEvent(new Event('input',{bubbles:true}))}if(sg.length)sg[Math.floor(n/ (R.length?41:1))%sg.length].click();return'leva'}
           const la=A('.lz-c .lanci button');if(la.length){la.at(-1).click();return'lancio'}
           const ns=A('.lz-c input.scrivi:not(:disabled)');if(ns.length){const x=ns.at(-1);window.__j=(window.__j||0)+1;x.value=String(window.__num[window.__j%window.__num.length]).replace('.',',');x.dispatchEvent(new Event('input',{bubbles:true}));const bt=x.parentElement.querySelector('button')||x.closest('div').querySelector('button');bt&&bt.click();return'scrivo'}
-          const b=A('.lz-c .scene button:not(:disabled),.lz-c .tessera:not(:disabled),.lz-c .chips button:not(:disabled),.lz-c .indizi button:not(:disabled),.lz-c .piccolo');
+          const b=A('.lz-c .scene button:not(:disabled),.lz-c .tessera:not(:disabled),.lz-c .chips button:not(:disabled),.lz-c .indizi button:not(:disabled),.lz-c .ip:not(:disabled),.lz-c .busta:not(.via):not(.aperta),.lz-c .piccolo');
           if(b.length){window.__r=((window.__r||12345)*48271)%2147483647;b[window.__r%b.length].click();return'gioco '+b.length}
           return'fermo '+stato}""",sbaglia)
         visti.append(s)

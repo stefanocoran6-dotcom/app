@@ -128,17 +128,18 @@ def scrivi(q,n,u,r=None,ok=None,no=None,tol=None): return _p(q=q,num=n,u=u,r=r,o
 # ---- figure
 def barre(r,**k): return dict(t='barre',r=r,**k)
 def fig(t,**k): return dict(t=t,**k)
+def leggi(p):
+    "un passo pronto per il motore: i testi passano da T, le formule restano come sono. Le schermate di ateneo.py sono già pronte"
+    if p.get('_uni'): return {k:v for k,v in p.items() if k!='_uni'}
+    q={}
+    for k,v in p.items():
+        if p.get('k')=='formula' and k=='righe': q[k]=[[T(a),t] for a,t in v]
+        elif p.get('k')=='formula' and k=='simboli': q[k]=[[s,T(a)] for s,a in v]
+        elif p.get('k')=='perche' and k=='passaggi': q[k]=[[t,T(a)] for t,a in v]
+        elif p.get('k')=='formula' and k=='libri': q[k]=[v[0],T(v[1])]
+        elif k=='fila' and p.get('tex'): q[k]=[[v_[0],T(v_[1])] for v_ in v]
+        elif k=='es': q[k]={a:(b if a=='tex' else T(b)) for a,b in v.items()}
+        else: q[k]=giu(v) if k not in('k','att') else v
+    return q
 def L(corso,cap,i,*passi,piana,tosta,fondo,adesso,scena,vero=None,serve=None,fonti=(),storia=None,diversa=None,domanda=None,invito=None):
-    TEX=('righe','simboli','passaggi')
-    def leggi(p):
-        q={}
-        for k,v in p.items():
-            if p.get('k')=='formula' and k=='righe': q[k]=[[T(a),t] for a,t in v]
-            elif p.get('k')=='formula' and k=='simboli': q[k]=[[s,T(a)] for s,a in v]
-            elif p.get('k')=='perche' and k=='passaggi': q[k]=[[t,T(a)] for t,a in v]
-            elif p.get('k')=='formula' and k=='libri': q[k]=[v[0],T(v[1])]
-            elif k=='fila' and p.get('tex'): q[k]=[[v_[0],T(v_[1])] for v_ in v]
-            elif k=='es': q[k]={a:(b if a=='tex' else T(b)) for a,b in v.items()}
-            else: q[k]=giu(v) if k not in('k','att') else v
-        return q
     LEZ.append(dict(corso=corso,cap=cap,i=i,adesso=T(adesso),scena=giu(scena),passi=[leggi(p) for p in passi],piana=leggi(piana),tosta=leggi(tosta),fondo=[leggi(p) for p in fondo],**_p(vero=T(vero) if vero else None,serve=serve,storia=T(storia) if storia else None,diversa=T(diversa) if diversa else None,domanda=leggi(domanda) if domanda else None,invito=T(invito) if invito else None),fonti=[[T(a),b] for a,b in fonti]))

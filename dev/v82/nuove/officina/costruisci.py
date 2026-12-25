@@ -14,8 +14,8 @@ for f in sorted(glob.glob(f'{Q}/testi/*.py')):
 LEZ=scrivi.LEZ
 # le spiegazioni, un passo alla volta (spiega.py e la cartella chiare/)
 import spiega; spiega.carica(); SPIEGATE={f"{l['corso']}-{l['cap']}-{l['i']}" for l in LEZ if spiega.applica(l,scrivi.T)}
-# ogni riga di conto si rifà da capo
-guai+=scrivi.controlla_righe()
+# ogni riga di conto si rifà da capo, e così ogni riga delle dimostrazioni (ateneo.py)
+guai+=scrivi.controlla_righe(); guai+=getattr(sys.modules.get('ateneo'),'GUAI',[])
 # le consegne degli esercizi e il racconto d'ingresso stanno nel file del capitolo: consegna(), secchi_di(), racconto()
 C,RIGHE=scrivi.CONSEGNE,scrivi.SECCHI
 for l in LEZ:
@@ -40,6 +40,8 @@ def sparge(l,q,n):
     c=POSTI[l['corso'],l['cap']]; i=next((j for j,x in enumerate(o) if x[1]),0)
     if c[i]-min(c)>1: k=r.choice([j for j in range(3) if c[j]==min(c)]); o[i],o[k]=o[k],o[i]; i=k
     c[i]+=1
+# le lezioni universitarie hanno più cose da leggere: le frasi restano corte, i passi possono essere un po' più lunghi
+UNI=dict(frase=32,passo=48,parole=2600,gulp=60)
 LIM=dict(stima=dict(x=260,q=130,dopo=230),disegno=dict(x=290,altro=270),mani=dict(x=260,meta=120,fatto=250),domanda=dict(q=290,indizio=130,giusto=260),formula=dict(x=280,ritorno=170))
 VIETATE=r'\bCFA\b|\bFRM\b|\bCAIA\b|learning outcome|\bcandidat[oi] all|semplicemente|ovviamente|banalmente|in altre parole|ricorda che|è importante|scopri(amo)? insieme|in conclusione|non solo .{3,40} ma anche|—|\bfondamentale\b|\bcruciale\b|andiamo a vedere|vediamo insieme|Bravo!|Ottimo!'
 def testi(x,p=''):
@@ -75,6 +77,11 @@ for l in LEZ:
     kk=[p['k'] for p in l['passi']]; diversa=l.get('diversa')
     if diversa:
         if not (l.get('domanda') and l.get('invito','').endswith('?')): guaio(l,'la stanza diversa deve avere una domanda per i ripassi e un invito che finisce con ?')
+    elif l.get('uni'):
+        if kk[0]!='stima' or kk[-1]!='formula' or 'disegno' not in kk: guaio(l,f'una lezione universitaria comincia con la domanda, ha la spiegazione da zero e finisce con il formulario: {kk}')
+        if not {'dimostra','svolto','limiti'}&set(kk): guaio(l,'manca quello che si spiega all’esame: una dimostrazione, un compito svolto o «dove si rompe»')
+        if not {'tocca','orale'}&set(kk): guaio(l,'manca quello che fa chi studia: il compito o l’orale')
+        if not 5<=len(kk)<=9: guaio(l,f'{len(kk)} schermate: da cinque a nove')
     else:
         if kk[-1]!='formula' or 'mani' not in kk or 'domanda' not in kk or 'disegno' not in kk: guaio(l,f'passi: {kk}')
         if [p['k'] for p in l['fondo']]!=['perche','quandono','spiega']: guaio(l,'attico incompleto')
@@ -85,7 +92,7 @@ for l in LEZ:
         for k in (z.get('leva') or {}).get('comandi',[z.get('leva') or {}]):
             if str(k.get('u','')).startswith('%') and k.get('max',0)>1.5: guaio(l,f"cursore «{k['nome']}»: {k['u']} con numeri fino a {k['max']}")
     n=0
-    for q in [p for p in l['passi'] if p['k']=='domanda']+([l['domanda']] if l.get('domanda') else [])+[l['piana'],l['tosta']]+([m['scelte']['difendi']] if m.get('scelte',{}).get('difendi') else [])+[z for z in m.get('parti',[]) if z.get('opz')]:
+    for q in [p for p in l['passi'] if p['k']=='domanda']+([l['domanda']] if l.get('domanda') else [])+[l[x] for x in('piana','tosta') if l.get(x)]+([m['scelte']['difendi']] if m.get('scelte',{}).get('difendi') else [])+[z for z in m.get('parti',[]) if z.get('opz')]:
         sparge(l,q,n); n+=1
         g=max(len(o[0]) for o in q['opz'] if o[1]); s=max(len(o[0]) for o in q['opz'] if not o[1])
         if g>s*1.45 and g>28: avviso(l,f"la risposta giusta è la più lunga ({g} contro {s}): «{q['q'][:45]}»")
@@ -101,25 +108,28 @@ for l in LEZ:
         if dove.startswith(('.passi','.piana')) and 'righe' not in dove and 'simboli' not in dove:
             tutto+=parole(t)
             for fr in re.split(r'(?<=[.?!:])\s',frasi(t)):
-                if parole(fr)>27: avviso(l,f"frase di {parole(fr)} parole in {dove}: «{fr[:60]}…»")
-    if tutto>1300: avviso(l,f'{tutto} parole prima dell’attico: sopra le 1.300 chi legge si stanca. Dividi i passi che ripetono, non togliere conti')
+                if parole(fr)>(UNI['frase'] if l.get('uni') else 27): avviso(l,f"frase di {parole(fr)} parole in {dove}: «{fr[:60]}…»")
+    if tutto>(UNI['parole'] if l.get('uni') else 1300): avviso(l,f'{tutto} parole prima dell’attico: sopra le 1.300 chi legge si stanca. Dividi i passi che ripetono, non togliere conti')
     if (l['corso'],l['cap']) in FINITI:
         f=next((p for p in l['passi'] if p['k']=='formula'),None)
         if f and not f.get('esame'): guaio(l,"mancano i nomi d'esame")
-    l['minuti']=7 if diversa else 3+round(strada(l)/180)  # 180 parole al minuto, più tre minuti per giocare e per i tasti (misurato): è quello che promette la strada
+    # all'università si legge più piano, ogni riga di una dimostrazione si rifà, un conto scritto prende un paio di minuti, l'orale tre
+    if l.get('uni'): l['minuti']=3+round(strada(l)/170+sum(.4*len(p['passaggi']) if p['k']=='dimostra' else 2*len(p['parti']) if p['k']=='tocca' else 3 if p['k']=='orale' else 0 for p in l['passi']))
+    else: l['minuti']=7 if diversa else 3+round(strada(l)/180)  # 180 parole al minuto, più tre minuti per giocare e per i tasti (misurato): è quello che promette la strada
     if (l['corso'],l['cap']) in SPIEGATI:
         for q in (p['q'] for p in l['passi'] if p['k']=='stima'):
             if not q.strip().endswith('?'): guaio(l,f"la domanda d'inizio non finisce con il punto interrogativo: «{q[-60:]}»")
         for d in (p for p in l['passi'] if p['k']=='disegno'):
             for t in d['passi']:
                 if t[0] in('Di che cosa parliamo','Il conto','La differenza','Perché succede'): guaio(l,f'titoletto che non dice il contenuto: «{t[0]}»')
-                if parole(t[1])>35: guaio(l,f'passo di {parole(t[1])} parole, oltre al conto (al massimo 35): «{t[0]}»')
+                mx=UNI['passo'] if l.get('uni') else 35
+                if parole(t[1])>mx: guaio(l,f'passo di {parole(t[1])} parole, oltre al conto (al massimo {mx}): «{t[0]}»')
         for dove,n in orfani.lezione(l).items():
             if n: guaio(l,f"numeri senza il conto che li fa nascere in «{dove}»: {', '.join(n)}")
-        for q in [next((p for p in l['passi'] if p['k']=='domanda'),None) or l.get('domanda'),l['piana'],l['tosta']]:
+        for q in [next((p for p in l['passi'] if p['k']=='domanda'),None) or l.get('domanda'),*(l[x] for x in('piana','tosta') if l.get(x))]:
             if not q.get('passi'): guaio(l,f"domanda senza i passaggi della soluzione: «{q['q'][:50]}»")
         g=gulpease.lezione(l); GULP.append((g,l))
-        if g<70: avviso(l,f'indice Gulpease {g:.0f}: sotto 70')
+        if g<(UNI['gulp'] if l.get('uni') else 70): avviso(l,f"indice Gulpease {g:.0f}: sotto {UNI['gulp'] if l.get('uni') else 70}")
     if len(l.get('vero') or '')<20: avviso(l,'manca «portala fuori»')
     if len(l.get('adesso',''))>95: avviso(l,'«adesso» troppo lungo')
     # il cursore dell'apertura resta incollato in basso, così si risponde sempre: su un telefono la domanda copre la figura che ha sopra

@@ -716,3 +716,60 @@
 .raggi i{position:absolute;left:50%;bottom:-300px;width:860px;height:860px;margin-left:-430px;border-radius:50%;background:repeating-conic-gradient(#fff6c4 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent 82%);mask:radial-gradient(closest-side,#000 25%,transparent 82%);opacity:.75;animation:gira 60s linear infinite}
 .lz.notte .raggi i{opacity:.28}
 .lungo *,.lungo *::before,.lungo *::after{animation:none!important}
+/* ---- il livello università (ateneo.js) ---- */
+/* le ipotesi: carte da toccare. Quella che salta si apre e dice che cosa succede */
+.ips{display:grid;gap:10px}
+.lz .ip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;width:100%;padding:12px 14px 13px 12px;border:2.200px solid var(--nero);border-radius:18px;background:#fff;color:#121b2f!important;box-shadow:0 4px 0 var(--nero);text-align:start;line-height:1.34;font-weight:570;font-size:16.500px;opacity:1}
+.lz .ip:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--nero)}.lz .ip:disabled{cursor:default}
+.ip>i{display:grid;place-items:center;min-width:38px;height:32px;padding:0 7px;border-radius:10px;border:2.200px solid var(--nero);background:#d9caff;font-style:normal;font-weight:800;font-size:15.500px;line-height:1}
+.ip>span>*{display:block}.ip>span>b{font-size:17px;line-height:1.22;margin-bottom:2px}.ip-f{margin-top:4px;font-size:17px}
+.ip .salta{margin-top:9px;padding:8px 11px 9px;border-radius:12px;background:#ffe3da;font-size:15.500px;line-height:1.36;animation:arriva .3s cubic-bezier(.2,.9,.3,1.2)}.ip .salta b{font-weight:800}.ip .salta[hidden]{display:none}
+.ip.si{background:#85eabe}.ip.vista>i{background:#85eabe}
+.caso-t{background:#fff;color:#121b2f;border:2.200px solid var(--nero);border-radius:17px;padding:9px 14px 11px}.caso-t small{display:block;font-size:13.500px;font-weight:700;color:#4b5670}.lz-f .caso-t p{margin-top:1px;font-size:16.500px;font-weight:640;line-height:1.34}
+.lz-f .caso-q{margin:0;font-weight:780;text-align:center}
+.lz-f.caso-i{box-shadow:0 -10px 24px #18365414}
+/* la dimostrazione: il foglio a quadretti del compito, con il margine. Ogni riga dice quale regola la permette */
+.protocollo{position:relative;margin-inline:-6px;padding:0 0 12px;border:2.400px solid var(--nero);border-radius:20px;box-shadow:0 5px 0 var(--nero);color:#121b2f;overflow:hidden;background:#fff linear-gradient(#dfe8fb 1px,transparent 1px) 0 0/22px 22px;background-image:linear-gradient(#e2eafb 1px,transparent 1px),linear-gradient(90deg,#e2eafb 1px,transparent 1px);background-size:22px 22px}
+.tesi{padding:10px 16px 12px;background:#ffe584;border-bottom:2.400px solid var(--nero);text-align:center}
+.tesi small{display:block;font-size:13.500px;font-weight:760;color:#5b4a10}.tesi-f{font-size:21px;padding:2px 0 3px;overflow-x:auto;overflow-y:hidden}.tesi>p{font-size:15.500px;font-weight:600;line-height:1.34;text-wrap:balance}
+.vale-r{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:5px 7px;margin-top:8px!important}.vale-r li{padding:2px 10px 3px;border-radius:99px;background:#d9caff;border:1.800px solid var(--nero);font-size:14px;font-weight:720;line-height:1.35}
+.dimo{list-style:none;counter-reset:r;display:grid}
+.dimo li{counter-increment:r;position:relative;padding:11px 14px 11px 52px;border-top:1.500px solid #cdd9f3}.dimo li:first-child{border-top:0}
+.dimo li::before{content:counter(r);position:absolute;left:0;top:0;bottom:0;width:38px;padding-top:15px;text-align:center;font-size:14.500px;font-weight:800;color:#5a67a0;border-right:2px solid #ff9aa8}
+.dm{position:relative;font-size:19px;padding:3px 0 5px;min-height:34px}.dm .katex-html>.base{margin-block:.2em}.dm-r+.dm-r{margin-top:7px}.dm>div:not(.copre){overflow-x:auto;overflow-y:hidden;padding-block:3px}
+.protocollo[data-modo=l] .num,.protocollo[data-modo=n] .let{display:none}.protocollo[data-modo=n] .num{color:#1d4fa3}
+.dimo li>p{font-size:15.500px;line-height:1.4;font-weight:560;color:#2c3557}
+.regola{display:inline-block;padding:0 9px 1px;margin-right:3px;border-radius:8px;background:#e7ebf5;color:#121b2f;font-size:14px;font-weight:760!important;line-height:1.5}
+.regola.ip-r{background:#d9caff}.regola.de{background:#ffe584}.regola.li{background:#ffd2bf}.regola.dv{background:#bff3dc}.regola.so{background:#badcff}
+.matita{position:absolute;left:0;top:50%;width:26px;height:26px;margin:-22px 0 0 -2px;pointer-events:none;background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"%3E%3Cpath d="M2 24l3-9L18 2l6 6L11 21z" fill="%23F6A730"/%3E%3Cpath d="M5 15l6 6-9 3z" fill="%23FFDDBB"/%3E%3Cpath d="M2 24l1.500-4.500L6.500 22.500z" fill="%2326292f"/%3E%3Cpath d="M18 2l6 6-3 3-6-6z" fill="%23FF7F68"/%3E%3C/svg%3E') center/contain no-repeat}
+.cvd{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px 2px}.cvd .chi{flex:none}
+.cvd>p{display:grid;justify-items:center;padding:5px 17px 8px;border:3px solid #2c9d75;border-radius:14px;color:#1f7d5c;transform:rotate(-7deg);background:#ffffffb8;line-height:1.1}.cvd b{font-size:27px;letter-spacing:.02em}.cvd small{font-size:13px;font-weight:700}
+.lz .copre{position:absolute;inset:0;border:2px dashed #7d8ab8;border-radius:12px;background:repeating-linear-gradient(135deg,#eef1fb 0 9px,#e2e7f7 9px 18px);color:#3a4678!important;font-weight:740;font-size:15px;padding:0 8px}
+.lettere-n{padding:0!important}.lettere-n button{min-height:42px!important;font-size:15.500px!important}
+/* il testo di un compito e la sua soluzione */
+.compito{position:relative;background:#fff;color:#121b2f;border:2.400px solid var(--nero);border-radius:18px;box-shadow:0 5px 0 var(--nero);padding:11px 16px 14px;line-height:1.4;font-size:16.500px;font-weight:580}
+.compito>small{display:block;font-size:13.500px;font-weight:740;color:#4b5670;margin-bottom:3px}
+.compito dl{margin:9px 0 0!important;border:2px solid #cfd7e4;border-radius:12px;overflow:hidden}.compito dl div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 12px;border-top:1.500px solid #dfe5ec;line-height:1.28;font-size:16px}.compito dl div:first-child{border-top:0}.compito dd{font-weight:800;white-space:nowrap}
+.compito ol{list-style:none;counter-reset:d;display:grid;gap:6px;margin-top:11px!important}.compito ol li{counter-increment:d;position:relative;padding-left:27px;font-weight:680;line-height:1.32}.compito ol li::before{content:counter(d,lower-alpha) ".";position:absolute;left:4px;font-weight:800}
+.compito ol li.ora{background:#fff0b8;border-radius:9px;box-shadow:-5px 0 0 3px #fff0b8,5px 0 0 3px #fff0b8}
+.lz-f .compito{box-shadow:none;border-width:2px;font-size:15.500px}.lz-f .compito p{margin-top:0;font-size:15.500px}
+.risposta-c>h2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;font-size:18.500px}.risposta-c>h2 i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;border:2.200px solid var(--nero);background:var(--ora);color:#121b2f;font-style:normal;font-size:17px;line-height:1}
+/* dove si rompe: chi l'ha controllata, quando, che cosa ha trovato */
+.prove-t{font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.015em;margin-top:5px!important}
+.prove{list-style:none;display:grid;gap:11px}
+.prove li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 14px 13px 12px;background:#fff;color:#121b2f;border:2.200px solid var(--nero);border-radius:18px;line-height:1.38;font-size:16px;font-weight:570}
+.prove .anno{align-self:start;padding:5px 9px 6px;border-radius:11px;border:2.200px solid var(--nero);background:#ffda48;font-size:16px;line-height:1}
+.prove li>div>b{display:block;font-size:16.500px;line-height:1.25;margin-bottom:2px}.prove .segue{margin-top:6px;padding-top:6px;border-top:1.600px dashed #b9c3d6;font-weight:680}.prove .fonti{margin-top:5px}
+/* l'orale: le buste da pescare, la domanda, la scala dei voti */
+.orale-t{padding-bottom:42px!important}.orale-t .dice>h1{font-size:19.500px!important;line-height:1.22!important}
+.buste{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px 4px 8px}
+.lz .busta{position:relative;aspect-ratio:4/5;border:2.400px solid var(--nero);border-radius:16px;background:var(--ora);box-shadow:0 6px 0 var(--nero);color:#121b2f!important;transform:rotate(calc((var(--q) - 1)*4deg)) translateY(calc((var(--q) - 1)*(var(--q) - 1)*5px));transition:transform .42s cubic-bezier(.3,1.5,.5,1),opacity .3s;animation:arriva .4s cubic-bezier(.2,.9,.3,1.3) calc(var(--q)*.09s) backwards}
+.busta::before{content:"";position:absolute;inset:8px;border:2px solid #ffffffb0;border-radius:10px}.busta span{font-size:52px;font-weight:800;line-height:1}
+.busta.via{opacity:.25;transform:translateY(24px) scale(.9)}.busta.aperta{transform:translateY(-10px) scale(1.12) rotateY(180deg)}
+.lz .traccia{padding:10px 14px 11px!important;border:2px dashed #8a94a8;border-radius:15px;background:#ffffffc4;color:#121b2f;font-size:16px;line-height:1.38;font-weight:570}
+.voto-o{display:flex;align-items:center;gap:15px;padding:10px 16px;border:2.400px solid var(--nero);border-radius:20px;box-shadow:0 5px 0 var(--nero);background:#fff;color:#121b2f;font-weight:720;line-height:1.25;transition:background-color .25s}
+.voto-n{min-width:74px;font-size:42px;line-height:1;letter-spacing:-.03em;text-align:center}.voto-o[data-v=si]{background:#85eabe}.voto-o[data-v=top]{background:#ffda48}
+.lz .scala{border:2.200px solid var(--nero);border-radius:18px;padding:6px 14px 10px;background:#fff}.scala legend{padding:2px 11px 3px;margin-left:-3px;border:2.200px solid var(--nero);border-radius:99px;font-size:14.500px;font-weight:800;background:#bff3dc;color:#121b2f;line-height:1.35}.scala.v27 legend{background:#badcff}.scala.v30 legend{background:#ffda48}
+.da30>p{line-height:1.45}.da30>p+p,.da30>.scheda{margin-top:9px}.da30 .scheda p:first-of-type{font-weight:720}
+@media(max-width:360px){.dimo li{padding-left:42px;padding-right:10px}.dimo li::before{width:31px}.dm{font-size:17px}.voto-n{min-width:62px;font-size:36px}}
+@media(prefers-reduced-motion:reduce){.lz .busta{animation:none;transition:none}}

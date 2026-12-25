@@ -7,6 +7,7 @@ import {oggetto,brillante} from './oggetti.js';
 import {K,INCHIOSTRO,veste,blocco,palla,tubo,piano,nodo,freccia,filo,SAGOME} from './materia.js';
 import {patto} from './patto.js';
 import {palestra} from './palestra.js';
+import {ateneo} from './ateneo.js';
 
 /* ---------- figure: sempre su fondo bianco, con i colori dell'app ---------- */
 const esc=t=>String(t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
@@ -151,7 +152,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const testo=t=>{t=String(t??'');return/(^|\n)#/.test(t)?gruppi(t).map(g=>g[0]==='#'?conti(g):h('span',{class:'frase'},parla(g))):parla(t)};
   const aParole=t=>String(t??'').replace(/^#\+?([^|\n]*)(?:\|([^|\n]*))?(?:\|(.*))?$/gm,(_,a,c,v)=>[a,[c,v].filter(Boolean).join(' = ')].filter(Boolean).join(': '));
   // una formula che va a capo per poco si stringe fino a stare su una riga; se non basta resta grande e va a capo
-  const adatta=c=>{stringi(c);document.fonts?.ready?.then(()=>c.isConnected&&stringi(c))},stringi=c=>{for(const k of c.querySelectorAll('.forme .katex-html,.fila .katex-html,.tessera .katex-html,.forma .katex-html,.stretti .katex-html,.conti .katex-html')){const e=k.closest('.katex').parentElement,v=k.closest('dd,li,.tessera,div,.calcolo');if(!v||!k.offsetParent)continue;let q=1;e.style.fontSize='';
+  const adatta=c=>{stringi(c);document.fonts?.ready?.then(()=>c.isConnected&&stringi(c))},stringi=c=>{for(const k of c.querySelectorAll('.dm .katex-html,.tesi-f .katex-html,.ip-f .katex-html,.forme .katex-html,.fila .katex-html,.tessera .katex-html,.forma .katex-html,.stretti .katex-html,.conti .katex-html')){const e=k.closest('.katex').parentElement,v=k.closest('dd,li,.tessera,div,.calcolo');if(!v||!k.offsetParent)continue;let q=1;e.style.fontSize='';
     const B=()=>[...k.children].filter(b=>b.classList.contains('base')).map(b=>b.getBoundingClientRect()),rotta=()=>B().some((r,i,a)=>i&&r.left<a[i-1].right-5),fuori=()=>Math.max(0,...B().map(r=>r.right))>v.getBoundingClientRect().right-4;
     const largo=fuori();while(q>(innerWidth<385?.5:.68)&&(rotta()||fuori())){q-=.04;e.style.fontSize=q.toFixed(2)+'em'}if(rotta()&&!largo)e.style.fontSize=''}};
   const righe=t=>gruppi(t).map(testo);
@@ -194,7 +195,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   /* Chiedi a Rally: la chat dell'app, che conosce la pagina che hai davanti e la tua risposta */
   const parole=o=>typeof o==='string'?[o]:typeof o==='number'?[String(o)]:Array.isArray(o)?o.flatMap(parole):o&&typeof o==='object'?Object.entries(o).flatMap(([k,v])=>/^(k|t|m|id|att|calc|ok|fig|ob|obc|stato|mostra|cade|min|max|step|da|u|vicino|scena|cartello|stanza|chi)$/.test(k)?[]:parole(v)):[];
   let davanti=null,ultima=null; // la pagina aperta, e l'ultima risposta data
-  const NOMI={patto:'La trattativa',esercizio:'L’esercizio',palestra:'La palestra',caso:'Il caso',stima:'Indovina',disegno:'La spiegazione',mani:'L’esercizio',domanda:'La domanda',formula:'La parola e la formula',perche:'Perché è vero',quandono:'Quando non vale',spiega:'Spiegalo tu'};
+  const NOMI={patto:'La trattativa',esercizio:'L’esercizio',palestra:'La palestra',caso:'Il caso',stima:'Indovina',disegno:'La spiegazione',mani:'L’esercizio',domanda:'La domanda',formula:'La parola e la formula',perche:'Perché è vero',quandono:'Quando non vale',spiega:'Spiegalo tu',ipotesi:'Le ipotesi',dimostra:'La dimostrazione',svolto:'Il compito svolto',tocca:'Il compito',limiti:'Dove si rompe',orale:'L’orale'};
   const chiediRally=()=>{const p=davanti;if(!info.chiedi)return;const fatta=ultima&&ultima.p===p?ultima:null,domanda=p?.opz&&p.q,nome=domanda?p.q:p?.titolo||p?.meta||p?.nome||p?.q||info.titolo;
     const senza=!p?.risolto&&!fatta?.giusta&&!fatti.has(p)&&(domanda||p?.perRally||p?.k==='mani'||p?.k==='stima'),S=l.passi.find(x=>x.k==='stima'),D=l.passi.find(x=>x.k==='disegno');
     info.chiedi({passo:(p?.k??'q')+semeDi(nome),nome:`${NOMI[p?.k]??'Una domanda in più'}: ${nome}`,
@@ -207,9 +208,9 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const rallyRisponde=()=>info.chiedi&&['Chiedi a Rally',chiediRally];
   const chiedi=info.chiedi&&!info.prova&&h('button',{type:'button',class:'lz-t lz-q','aria-label':'Chiedi a Rally',onclick:chiediRally},raw(ico('chat',20,2.4)),h('span',{},'Chiedi'));
   const nomePasso=h('b',{class:'lz-n',role:'status'}),barra=h('header',{class:'lz-b'},chiudi,h('div',{class:'lz-m'+(l.diversa?' sola':'')},h('div',{class:'lz-p','aria-hidden':'true'},palle),nomePasso),penna,chiedi);
-  // ogni schermata dice a che punto sei e che cosa ti chiede: cinque verbi, sempre gli stessi
-  const VERBI={stima:'Indovina',disegno:'Capisci',mani:'Prova tu',domanda:'Rispondi',formula:'Ricorda',perche:'Perché è vero',quandono:'Quando non vale',spiega:'Spiegalo tu'};
-  const chiama=(classe,p)=>{const i=l.passi.findIndex(x=>x.k===p?.k);const g=l.fondo.indexOf(p);tutta.classList.toggle('giu',g>=0);if(l.diversa)return;nomePasso.textContent=info.prova?(passi.includes(p)?`Domanda ${passi.indexOf(p)+1} di ${l.passi.length}`:''):i>=0?`${i+1} di ${l.passi.length} · ${VERBI[p.k]}`:g>=0?`${g+1} di ${l.fondo.length} · ${VERBI[p.k]}`:({fondo:'Domanda difficile',usa:'Una più corta'})[classe]??''};
+  // ogni schermata dice a che punto sei e che cosa ti chiede: sempre gli stessi verbi. Gli ultimi sei sono del livello università
+  const VERBI={stima:'Indovina',disegno:'Capisci',mani:'Prova tu',domanda:'Rispondi',formula:'Ricorda',perche:'Perché è vero',quandono:'Quando non vale',spiega:'Spiegalo tu',ipotesi:'Supponi',dimostra:'Dimostra',svolto:'Guarda',tocca:'Svolgi',limiti:'Critica',orale:'Esponi'};
+  const chiama=(classe,p)=>{const v=l.passi.indexOf(p?.passo??p),i=v<0?l.passi.findIndex(x=>x.k===p?.k):v,g=l.fondo.indexOf(p);tutta.classList.toggle('giu',g>=0);if(l.diversa)return;nomePasso.textContent=info.prova?(passi.includes(p)?`Domanda ${passi.indexOf(p)+1} di ${l.passi.length}`:''):i>=0?`${i+1} di ${l.passi.length} · ${VERBI[p.k]}`:g>=0?`${g+1} di ${l.fondo.length} · ${VERBI[p.k]}`:({fondo:'Domanda difficile',usa:'Una più corta'})[classe]??''};
   let corpo=h('div',{class:'lz-c'});const piede=h('footer',{class:'lz-f'}),velo=h('div',{class:'velo','aria-hidden':'true'},Array.from({length:8},()=>h('i',{})));
   /* se sotto il bordo c'è altro da leggere si vede: una sfumatura e una freccia, che spariscono in fondo */
   const sotto=h('button',{type:'button',class:'ancora',tabindex:'-1','aria-hidden':'true',hidden:true,onclick:()=>corpo.scrollBy({top:corpo.clientHeight*.7,behavior:calma?'auto':'smooth'})});sotto.innerHTML=ico('va',20,3);
@@ -217,7 +218,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   // il segnale aspetta che la pagina sia ferma: mentre scorre da sola non deve lampeggiare
   const guarda=()=>{clearTimeout(fermo);if(!altro())sotto.hidden=true;else if(sotto.hidden)fermo=setTimeout(()=>{sotto.hidden=!altro()},260)},occhio=new ResizeObserver(guarda);
   const tutta=h('div',{class:'lz',style:Object.entries(W.css).map(([k,v])=>`${k}:${v}`).join(';'),'data-mondo':W.id,'data-targa':W.targa??''},barra,corpo,sotto,piede,velo);if(W.notte)tutta.classList.add('notte');new ResizeObserver(()=>tutta.style.setProperty('--mezzo',tutta.clientWidth/2+'px')).observe(tutta);if(info.apertura){tutta.classList.add('apertura');barra.inert=true}
-  const adesso=p=>palle.forEach((b,i)=>{b.classList.toggle('ora',passi[i]===p);b.classList.toggle('si',fatti.has(passi[i])&&passi[i]!==p)});
+  const adesso=x=>{const p=x.passo??x;palle.forEach((b,i)=>{b.classList.toggle('ora',passi[i]===p);b.classList.toggle('si',fatti.has(passi[i])&&passi[i]!==p)})};
   const accendi=p=>{const q=passi.find(x=>x===p)??passi.find(x=>x.k===p.k);if(q)fatti.add(q)};
   // la lezione vale dal momento in cui arrivi al nome: chi poi scende a fondo ed esce a metà non la perde
   let registrata;const registra=fondo=>registrata=segna({s:st.s,fondo,detto:st.scommessa})??registrata??{},esiti=[];
@@ -478,7 +479,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
         // le regole italiane stanno a parte, con l'anno in cui valgono
         p.regole&&h('div',{class:'regole'},h('b',{},`In Italia, nel ${p.regole.anno}`),p.regole.x.map(t=>h('p',{},testo(t))),fonti(p.regole.fonti)),
         p.esame&&!p.regole&&fonti(l.fonti))],
-        ()=>cta('Fine lezione',()=>fine(false),{altre:[]}).after?.(h('button',{type:'button',class:'afondo',onclick:attico},h('b',{},'Vuoi capire perché?'),h('small',{},'Livello universitario'))))},
+        ()=>cta('Fine lezione',()=>fine(false),{altre:[]}).after?.(l.fondo.length?h('button',{type:'button',class:'afondo',onclick:attico},h('b',{},'Vuoi capire perché?'),h('small',{},'La dimostrazione, passo per passo')):''))},
     perche(p){const V=p.passaggi,ok=h('ol',{class:'fila'}),resto=h('div',{class:'pila'});let k=0;const poni=()=>{const[t,x]=V[k++];ok.append(h('li',{},h('div',{},mat(t,'')),h('p',{},testo(x))))};
       // la prova con i numeri sta nella pagina, riga per riga; quelle a parole restano nel foglio
       const conNumeri=/(^|\n)#/.test(p.prova??''),chiuso=()=>{if(conNumeri)mostraPassi(h('section',{class:'svolto'},h('h2',{},'La prova, con i numeri'),righe(p.prova).map(z=>h('div',{},z))),ok.closest('.pagina'));foglio('viola','Dimostrato.',[!conNumeri&&p.prova&&[h('b',{},'Controllo. '),...testo(p.prova)],p.limite&&[h('b',{},'Caso limite. '),...testo(p.limite)],p.anche&&testo(p.anche)],'Continua',()=>{accendi(p);oltre()})};
@@ -501,7 +502,9 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   // in una stanza diversa la barra in alto conta quello che serve lì, per esempio la pazienza di chi compra
   const testata=(pieni,t)=>{barra.querySelector('.lz-p').replaceChildren(...(pieni??[]).map(si=>h('i',{class:typeof si==='string'?si:si?'ora':'spenta'})));barra.querySelector('.lz-m').classList.toggle('conta',!!pieni);nomePasso.textContent=t??l.diversa};
   const segnaScelta=(t,ok=true)=>{ultima={p:davanti,detto:t,giusta:ok}};
-  Object.assign(FA,{patto:patto({h,raw,testo,schermo,cta,foglio,esito,pagina,cornice,scena,corsa,segui,st,info,testata,accendi,calma,finisci:()=>fine(false),rigioca:q=>FA.patto(q),segnaScelta}),...palestra({h,raw,testo,mat,schermo,cta,metti,quieti,foglio,pagina,cornice,segui,st,info,testata,quesito,rallyRisponde,ico,fonti,segnaScelta,adatta,esci})});
+  Object.assign(FA,{patto:patto({h,raw,testo,schermo,cta,foglio,esito,pagina,cornice,scena,corsa,segui,st,info,testata,accendi,calma,finisci:()=>fine(false),rigioca:q=>FA.patto(q),segnaScelta}),});
+  const P=palestra({h,raw,testo,mat,schermo,cta,metti,quieti,foglio,pagina,cornice,segui,st,info,testata,quesito,rallyRisponde,ico,fonti,segnaScelta,adatta,esci});
+  Object.assign(FA,{palestra:P.palestra,caso:P.caso},ateneo({h,raw,testo,mat,schermo,cta,metti,quieti,foglio,pagina,cornice,cielo,dice,righe,segui,st,info,l,W,rally,rallyRisponde,fonti,accendi,oltre,adatta,mescola,seme,calma,stelle,segnaScelta,mostraPassi,numero:P.numero,spiegata:P.spiegata,piede,dove:()=>corpo}));
   const attico=()=>{if(!registrata&&info.da!=='fondo')registra(false);coda=[...l.fondo];if(l.tosta&&!st.tosta)return FA.tosta(l.tosta,null,'attico');oltre()};
   // la scena di fuori: il posto del capitolo com'è nella strada, con l'edificio colorato fin dove sei arrivato
   const fuori=(classe,quota,posa,costume,sopra,raggi)=>h('div',{class:'apre fuori-e '+classe},cielo(),raggi&&raw('<i></i>','raggi'),sopra,h('div',{class:'posto-e'},raw(dipinto(W.edificio,quota,{alto:200,titolo:W.nome}),'casa-e'),raw(rally(posa,costume,120),'chi')));

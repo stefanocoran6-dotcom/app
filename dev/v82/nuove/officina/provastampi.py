@@ -1,10 +1,11 @@
-"""Prova ogni stampo su migliaia di varianti. uso: provastampi.py [quante=5000] [stampo]
+"""Prova ogni stampo su migliaia di varianti. uso: provastampi.py [quante=5000] [stampo] [capitolo, per esempio az2_2]
+Con il capitolo prova la sua palestra, il suo caso, il suo appello e i compiti dentro le sue lezioni.
 Gli esercizi li crea il motore vero (sito/stampi.js, con node). Qui ogni risposta si rifà da capo per un'altra strada: mese per mese, senza formule.
 Poi si controllano le righe della soluzione, chi arrotonda a ogni passaggio, le risposte sbagliate e i testi."""
-import json,math,os,re,subprocess,sys,collections
+import json,math,os,re,subprocess,sys,collections,tempfile
 QUI=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,QUI)
 SITO=os.path.normpath(os.path.join(os.path.dirname(os.path.realpath(__file__)),'..','sito'))
-N=int(sys.argv[1]) if len(sys.argv)>1 else 5000; SOLO=sys.argv[2] if len(sys.argv)>2 else ''
+N=int(sys.argv[1]) if len(sys.argv)>1 else 5000; SOLO=sys.argv[2] if len(sys.argv)>2 else ''; CAPIT=sys.argv[3] if len(sys.argv)>3 else ''; TM=tempfile.mkdtemp()
 NODE="""import {readFileSync,createWriteStream} from 'node:fs';import {esercizio,giudica} from 'SITO/stampi.js';import {calcola} from 'SITO/conti.js';
 const S=JSON.parse(readFileSync(process.argv[2],'utf8')),N=+process.argv[3],o=createWriteStream(process.argv[4]);
 for(const s of S)for(let k=0;k<N;k++){const E=esercizio(s,k);if(!k)E.primi=(s.se??[]).filter(e=>!calcola(e,E.num));E.g=[giudica(E,E.ris).ok,...E.errori.map(e=>{const g=giudica(E,+e.v.toFixed(2));return g.ok?'giusto':g.x===e.x?'':'altro'})];o.write(JSON.stringify(E)+'\\n')}o.end();"""
@@ -24,6 +25,11 @@ def oggi(i,P):
     for x in reversed(P): V=(V+x)/(1+i)
     return V
 def giu(x): return math.floor(x)
+def fila(D,r,g,n=4000,da=1):
+    "i pagamenti che crescono del g% l'anno, portati a oggi uno per uno con il tasso r%: il primo, D, arriva tra «da» anni. 4.000 anni bastano per dire «per sempre»"
+    V=0.0;s=(1+r/100)**-(da-1)
+    for _ in range(round(n)): s/=1+r/100; V+=D*s; D*=1+g/100
+    return V
 def strada(id,c):
     g=lambda k:c[k]
     if id=='tre-gennaio':
@@ -62,6 +68,8 @@ def strada(id,c):
         D=c['D'];i=c['j']/1200
         while D*(1+i)>=c['R']: D=D*(1+i)-c['R']
         return D*(1+i)
+    import stampi
+    if id in stampi.ALTRE: return eval(stampi.ALTRE[id],{**c,'math':math,'lineare':lineare,'resta':resta,'cresce':cresce,'oggi':oggi,'fila':fila})
     raise KeyError(id)
 CIFRE={'e0':0,'e2':2,'p2':2,'n0':0}
 # ---- chi fa i conti a mano: centesimi a ogni passaggio, quattro cifre nei fattori
@@ -94,6 +102,7 @@ def conto(t):
         a=chiusa(s,m.end()-1); b=chiusa(s,a+1); s=s[:m.start()]+'(('+s[m.end():a]+')/('+s[a+2:b]+'))'+s[b+1:]
     while '^{' in s: i=s.index('^{'); j=chiusa(s,i+1); s=s[:i]+'**('+s[i+2:j]+')'+s[j+1:]
     s=re.sub(r'\\ln\\left\(|\\ln\(',r'log(',s).replace('\\left','').replace('\\right',''); s=re.sub(r'\\ln\s*([\d.]+)',r'log(\1)',s)
+    s=re.sub(r'(\d+(?:\.\d+)?)\\%',r'(\1/100)',s)   # 2 ÷ 5% è 2 diviso 0,05
     s=s.replace('\\times','*').replace('\\div','/').replace('\\%','/100').replace('\\,','')
     assert not re.search(r'[\\{}a-km-z]',s.replace('log','')),('non leggo',t,s); return eval(s,{'log':math.log})
 def riga(t):
@@ -119,11 +128,21 @@ def caso_nu1_2(c):
 CASI={'nu1_2':(caso_nu1_2,[.01,.05,.05,.05,.01])}
 def costruisci():
     import stampi
-    return {f[:-3]:json.loads(json.dumps(stampi.costruisci(os.path.join(QUI,'palestra',f)))) for f in sorted(os.listdir(os.path.join(QUI,'palestra'))) if f[0]!='_' and f.endswith('.py')}
+    return {f[:-3]:json.loads(json.dumps(stampi.costruisci(os.path.join(QUI,'palestra',f)))) for f in sorted(os.listdir(os.path.join(QUI,'palestra'))) if f[0]!='_' and f.endswith('.py') and CAPIT in('',f[:-3])}
+def compiti():
+    "gli esercizi che stanno fuori dalla palestra: quelli delle lezioni universitarie (tocca)"
+    import scrivi,ateneo; R=[]
+    for f in sorted(os.listdir(os.path.join(QUI,'testi'))):
+        if not f.endswith('.py') or CAPIT not in('',f[:-3]): continue
+        t=open(os.path.join(QUI,'testi',f),encoding='utf-8').read()
+        if 'from ateneo import' not in t: continue
+        prima=len(scrivi.LEZ); exec(compile(t,f,'exec'),{'__name__':'testi'}); R+=[p for l in scrivi.LEZ[prima:] for s in l['passi'] if s['k']=='tocca' for p in s['parti']]
+    return json.loads(json.dumps(R))
 if __name__=='__main__':
-    CAP=costruisci(); S=[s for d in CAP.values() for s in d['stampi'] if SOLO in s['id']]; json.dump(S,open('/tmp/_st.json','w'),ensure_ascii=False); open('/tmp/_st.mjs','w').write(NODE.replace('SITO',SITO)); subprocess.run(['node','/tmp/_st.mjs','/tmp/_st.json',str(N),'/tmp/_st.jsonl'],check=True)
+    CAP=costruisci(); S=[s for d in CAP.values() for s in d['stampi']+[p for e in d.get('appello',{}).get('esercizi',[]) for p in e['parti']] if SOLO in s['id']]+[s for s in compiti() if SOLO in s['id']]; json.dump(S,open(TM+'/st.json','w'),ensure_ascii=False); open(TM+'/st.mjs','w').write(NODE.replace('SITO',SITO)); subprocess.run(['node',TM+'/st.mjs',TM+'/st.json',str(N),TM+'/st.jsonl'],check=True)
+    doppi=[k for k,n in collections.Counter(s['id'] for s in S).items() if n>1]; assert not doppi,('due esercizi con lo stesso nome',doppi)
     C=collections.defaultdict(collections.Counter); diversi=collections.defaultdict(set); scarto=collections.defaultdict(float); guai=[]; amano=collections.Counter(); righe=0; veste=collections.defaultdict(collections.Counter); gap=collections.defaultdict(lambda:9e9)
-    for r in open('/tmp/_st.jsonl',encoding='utf-8'):
+    for r in open(TM+'/st.jsonl',encoding='utf-8'):
         E=json.loads(r); id=E['id']; c=E['num']; C[id]['n']+=1; diversi[id].add((E['veste'],E['x'],E['q'])); veste[id][E['veste']]+=1
         def no(*a): guai.append((id,E['seme'],*a))
         v=strada(id,c); d=abs(v-E['ris']); scarto[id]=max(scarto[id],d)
@@ -158,14 +177,14 @@ if __name__=='__main__':
     print(righe,'righe di conto rifatte,',len(guai),'guai')
     # si leggono bene? sopra 70 anche qui
     import gulpease; testi=collections.defaultdict(list)
-    for r in open('/tmp/_st.jsonl',encoding='utf-8'):
+    for r in open(TM+'/st.jsonl',encoding='utf-8'):
         E=json.loads(r)
         if E['seme']<6: testi[E['id']]+=[E['x'],E['q'],E['prova'],E['trucco'],E.get('ind') or '']+[p[1] for p in E['passi']]+[o['x'] for o in E['errori']]
     G={k:gulpease.misura(v) for k,v in testi.items()}; print('Gulpease:',' '.join(f'{k}={v:.0f}' for k,v in G.items())); guai+=[(k,0,'Gulpease sotto 70',round(v)) for k,v in G.items() if v<70]
     # i casi lunghi: numeri fissi, stesse due strade
     for k,d in CAP.items():
         if SOLO: continue
-        json.dump(d['caso']['domande'],open('/tmp/_st.json','w'),ensure_ascii=False); subprocess.run(['node','/tmp/_st.mjs','/tmp/_st.json','1','/tmp/_ca.jsonl'],check=True); E=[json.loads(r) for r in open('/tmp/_ca.jsonl',encoding='utf-8')]; f,tol=CASI[k]; v=f(E[0]['num'])
+        json.dump(d['caso']['domande'],open(TM+'/st.json','w'),ensure_ascii=False); subprocess.run(['node',TM+'/st.mjs',TM+'/st.json','1',TM+'/ca.jsonl'],check=True); E=[json.loads(r) for r in open(TM+'/ca.jsonl',encoding='utf-8')]; f,tol=CASI.get(k,(lambda c:[strada(e['id'],e['num']) for e in E],[e['tol'] for e in E])); v=f(E[0]['num'])
         for e,x,t in zip(E,v,tol):
             if abs(x-e['ris'])>t: guai.append((k,'caso',e['id'],'due strade, due numeri',x,e['ris']))
             for p in e['passi']+[['','',e.get('provaF') or []]]:

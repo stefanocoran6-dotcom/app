@@ -15,17 +15,18 @@ def misura(testi):
             if len(w)<4: continue
             fr+=1; pa+=len(w); le+=sum(len(x) for x in w)
     return 89+(300*fr-10*le)/pa if pa else 100
-SALTA={'calc','ok','k','att','t','corso','serve','fonti','url','scena','righe','simboli','esame','libri','fig','tex','passaggi','ris','lettere'}
+# le lezioni universitarie: si leggono anche le frasi delle dimostrazioni, ma non le formule e gli stampi del compito
+SALTA={'tesi','num','scegli','parti','prove','calc','ok','k','att','t','corso','serve','fonti','url','scena','righe','simboli','esame','libri','fig','tex','passaggi','ris','lettere'}
 def raccogli(o,chiave=''):
     if isinstance(o,str): yield o
     elif isinstance(o,list):
         for x in o: yield from raccogli(x,chiave)
     elif isinstance(o,dict):
         for k,x in o.items():
-            if k not in SALTA: yield from raccogli(x,k)
+            if k not in SALTA or k=='passaggi' and x and isinstance(x[0],dict): yield from raccogli(x,k)
 def lezione(l):
     """la parte che leggono tutti: i passi, la domanda corta e quella difficile (non «A fondo»)"""
-    T=[x for x in raccogli([l['passi'],l.get('piana'),l.get('tosta'),l.get('domanda')]) if len(x.split())>3]
+    T=[x for x in raccogli([p for p in l['passi']]+[l.get('piana'),l.get('tosta'),l.get('domanda')]) if len(x.split())>3]
     return misura(T)
 if __name__=='__main__':
     import sys,json

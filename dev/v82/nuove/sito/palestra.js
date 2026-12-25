@@ -114,4 +114,4 @@ export const palestra=T=>{const{h,raw,testo,mat,schermo,cta,metti,quieti,foglio,
     const fine=()=>{testata(null,'Il caso');const L=C.fine;schermo('nome',{k:'caso',titolo:C.t,risolto:true},[cornice(),pagina(h('h1',{},L.titolo),h('dl',{class:'casi'},L.righe.map(([a,b])=>h('div',{},h('dt',{},a),h('dd',{},r(b))))),L.schede.map(([s,t,x])=>scheda(s,t,x)),volantino(9))],()=>cta('Torna al palazzo',esci,{altre:[['Rifallo da capo',()=>{salva({n:0,aiuti:0});domanda(0)}],rallyRisponde()]}))};
     if(st.tutto){copertina();D.forEach((_,k)=>soluzione(k));return fine()}copertina()};
 
-  return{palestra:allenamento,caso}};
+  return{palestra:allenamento,caso,numero,spiegata}};
