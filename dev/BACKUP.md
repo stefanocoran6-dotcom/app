@@ -10,6 +10,8 @@ La città dei monumenti (Torre Eiffel, Pisa, Rialto…), il corso «Fondi ed ETF
 
 La mappa con cinque città e le Basi davanti ha preso il posto dei sedici monumenti la sera del 25 dicembre 2026. L'ultima versione online con i sedici monumenti è il commit `6c6c92f`; i suoi sorgenti sono in `dev/v82/nuove/studio/monumenti-prima/`.
 
+Il corso «Azioni» riscritto (50 lezioni) è arrivato dopo la mappa nuova. L'ultima versione online senza di lui è il commit `03f8dd9`.
+
 ## Per tornare indietro
 
 Basta chiedere a Claude «torna alla versione del backup d712589». A mano: un commit nuovo su `main` con i file di quella versione, senza cancellare la storia.
