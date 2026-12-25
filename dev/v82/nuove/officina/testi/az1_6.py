@@ -198,7 +198,7 @@ assert [q4(p,B4,S4) for p in(12,12.5,13,13.5)]==[200,200,500,200]; assert max((q
 BG=[(100,9),(200,8.6),(300,8.3),(400,8.1)]; SG=[(150,8),(250,8.2),(200,8.3),(300,8.8)]
 assert [q4(8+i/10,BG,SG) for i in range(11)]==[150,150,400,600,300,300,300,100,100,100,100]
 BD=[(100,5),(300,4.8)]; SD=[(200,4.6),(200,4.8)]; assert [q4(p,BD,SD) for p in(4.6,4.8,5)]==[200,400,100]
-consegna('Az1-6-4',"Sposta il prezzo fino a quello che fa passare di mano più azioni","Ieri sera l'azione era a 9 €, poi è uscita una brutta notizia. Comprano: 100 azioni fino a 9 €, 200 fino a 8,60, 300 fino a 8,30, 400 fino a 8,10. Vendono: 150 da 8 € in su, 250 da 8,20, 200 da 8,30, 300 da 8,80.")
+consegna('Az1-6-4',"Sposta il prezzo fino a quello che fa passare di mano più azioni","Ieri sera l'azione era a 9 €, poi è uscita una brutta notizia. Comprano: 100 azioni fino a 9 €, 200 fino a 8,60, 300 fino a 8,30, 400 fino a 8,10. Vendono: 150 da 8 € in su, 250 da 8,20, 200 da 8,30, 300 da 8,80.","almeno 600 azioni che passano di mano")
 L('Az1',6,4,
  stima("Ieri sera Velonda ha chiuso a 12 €. Di notte esce una buona notizia. Prima delle 9 chi vuole comprare scrive: 200 azioni fino a 14 €, 300 fino a 13, 400 fino a 12,50. Chi vuole vendere: 200 da 12 € in su, 300 da 13, 400 da 13,50.","A quanto riparte, alle 9?",11,14,.5,13,0,"€",
   "Riparte da 13 €: è il prezzo che fa passare di mano più azioni. Da 12,50 non è mai passato.",esito="Riparte da"),

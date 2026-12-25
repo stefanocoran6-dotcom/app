@@ -1377,6 +1377,729 @@
    }
   ]
  },
+ "Az1": {
+  "area": "mercati",
+  "cap": {
+   "1": {
+    "q": "Cos’è un pezzo di azienda?",
+    "storia": "In pasticceria c’è una torta tagliata in fette uguali. Anche un’azienda si può dividere così: chi compra una fetta ne diventa padrone, in piccola parte. Nora ne ha comprata una, e Rally le chiede che cosa ha in mano davvero.",
+    "sai": [
+     "dire che cosa ti spetta con un’azione, e che cosa puoi solo sperare",
+     "scoprire chi comanda, e a chi vanno i tuoi soldi",
+     "capire perché una sola azione è più rischiosa di tante insieme"
+    ]
+   },
+   "2": {
+    "q": "Cosa fa e come guadagna?",
+    "storia": "Siamo nell’officina delle bici. Un cliente ha appena pagato 3.000 €, e Rally guarda la cassa come se fosse tutta sua. Nora prende una matita, gira lo scontrino e comincia a togliere, una riga per volta.",
+    "sai": [
+     "leggere i conti di un’azienda, dalle vendite all’utile",
+     "capire da dove arriva davvero il guadagno",
+     "prevedere che cosa succede se le vendite scendono"
+    ]
+   },
+   "3": {
+    "q": "In che campo gioca?",
+    "storia": "Rally fa l’arbitro in un campo in salita. La squadra che gioca in discesa segna di più, anche se non è la più forte. Alle aziende succede lo stesso. Il loro campo è il settore, cioè il gruppo di aziende che fanno lo stesso mestiere.",
+    "sai": [
+     "capire chi soffre di più in una crisi, e perché",
+     "scoprire dove finisce la crescita di un settore",
+     "trovare chi si prende i soldi dei clienti"
+    ]
+   },
+   "4": {
+    "q": "È più forte delle altre?",
+    "storia": "Rally è il re di un castello, e tutti vogliono entrare. Un muro alto non basta: conta quanto costa scavalcarlo, e per quanti anni resta in piedi. Con le aziende si fanno le stesse domande.",
+    "sai": [
+     "capire perché il prodotto migliore può perdere",
+     "leggere quanto rende un’azienda ai soci, senza farti ingannare dai debiti",
+     "stimare quanto dura il vantaggio di un’azienda"
+    ]
+   },
+   "5": {
+    "q": "Costa tanto o poco?",
+    "storia": "Rally ha una bilancia per l’oro, ma sul piatto mette una bici usata, poi un’azienda intera. Il prezzo lo legge subito. Quanto vale, invece, lo deve stimare: e la bilancia non lo fa al posto suo.",
+    "sai": [
+     "distinguere il prezzo di un’azione da quanto vale",
+     "scegliere il metro giusto per ogni azienda, e capire quando inganna",
+     "stimare quanto vale, e dire a quale crescita crede chi la compra"
+    ]
+   },
+   "6": {
+    "q": "Come la compro?",
+    "storia": "Hai deciso: vuoi 250 azioni di Velonda, l’azienda di bici di questo corso. Apri l’app della banca e il dito è già sul tasto «Compra». Tra quel tasto e le azioni tue c’è una sala intera di gente che chiede, offre e aspetta.",
+    "sai": [
+     "Leggi i due prezzi di un’azione e sai quale ti tocca",
+     "Scegli l’ordine giusto, e sai che cosa non ti promette",
+     "Riconosci una notizia che non puoi usare"
+    ]
+   },
+   "7": {
+    "q": "Cosa mi spetta da socio?",
+    "storia": "Nora ha 250 azioni di Velonda, l’azienda di bici inventata per questo corso. Le ha pagate 12 € l’una. Una mattina trova 83,25 € sul conto, e il prezzo dell’azione è sceso. Poi cominciano ad arrivare le lettere: ognuna chiede una scelta.",
+    "sai": [
+     "Leggi un dividendo e sai che cosa ti resta in tasca",
+     "Davanti a una lettera ai soci calcoli ogni strada, anche quella di non fare niente",
+     "Sai quando il tuo voto pesa, e quando un’offerta ti può portare via le azioni"
+    ]
+   },
+   "8": {
+    "q": "Come misuro com’è andata?",
+    "storia": "Siamo sulla torre dei cronometristi. Rally ha appena finito il giro, guarda il suo tempo e alza le braccia. Nessuno gli ha ancora detto il tempo degli altri.",
+    "sai": [
+     "leggere un indice, con e senza i dividendi",
+     "dire se è andata bene, con il paragone giusto",
+     "capire quanto resta dopo le tasse, e dove finiscono le perdite"
+    ]
+   },
+   "9": {
+    "q": "A leva e al ribasso: perché fa male",
+    "storia": "Siamo alle montagne russe. Rally ha pagato un biglietto e ne ha fatti altri tre a credito. Il vagoncino è in cima, e adesso scende.",
+    "sai": [
+     "dire quanto può perdere chi scommette al ribasso",
+     "trovare il prezzo a cui la banca ti chiama",
+     "spiegare perché il doppio di ogni giorno non è il doppio di un anno"
+    ]
+   },
+   "10": {
+    "q": "Posso battere il mercato?",
+    "storia": "Sei arrivato all’osservatorio. Da quassù Rally guarda i prezzi muoversi, e gli viene un’idea: scegliere meglio di tutti gli altri. Prima di provarci, conviene vedere com’è andata a chi ci ha già provato.",
+    "sai": [
+     "capire perché una notizia letta oggi è già nel prezzo",
+     "distinguere la bravura dalla fortuna, con i numeri",
+     "guardare un’azienda in vendita e dire il prezzo massimo"
+    ]
+   }
+  },
+  "lez": [
+   {
+    "id": "az-1-01",
+    "c": 1,
+    "i": 1,
+    "t": "Sei socio: che cosa ti spetta davvero?",
+    "p": "Se l’azienda guadagna, il dividendo mi spetta.",
+    "s": "Velonda guadagna 15 milioni e può distribuirne zero. Decide l’assemblea, non tu.",
+    "da": [
+     "Che cosa compri quando compri un’azione",
+     "Che cosa ti spetta, e che cosa no"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-1-03",
+    "c": 1,
+    "i": 2,
+    "t": "Chi ha più azioni comanda?",
+    "p": "Un’azione, un voto: chi mette di più comanda.",
+    "s": "Con dieci voti per azione, il 14% del capitale fa il 62% dei voti.",
+    "da": [
+     "Non tutte le azioni sono uguali"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-1-04",
+    "c": 1,
+    "i": 3,
+    "t": "A chi vanno i tuoi 3.000 €?",
+    "p": "Comprando azioni finanzio l’azienda.",
+    "s": "250 azioni a 12 €: 3.000 € vanno a un altro investitore, zero a Velonda. Dodici anni fa Velonda incassò 40 milioni, vendendo 5 milioni di azioni nuove a 8 €; altri 24 milioni andarono alla famiglia, che vendette 3 milioni delle sue.",
+    "da": [
+     "Come un’azienda arriva in Borsa",
+     "A chi vanno i tuoi soldi"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-1-06",
+    "c": 1,
+    "i": 4,
+    "t": "Di chi è il porto?",
+    "p": "Ho metà di una società che ha metà del porto: ho metà porto.",
+    "s": "Ne hai un quarto, e se la società trattiene gli utili incassi zero.",
+    "da": [
+     "Le aziende che in Borsa non ci sono",
+     "Di chi è il porto?"
+    ],
+    "m": 8
+   },
+   {
+    "id": "az-1-07",
+    "c": 1,
+    "i": 5,
+    "t": "Un’azione in dollari sale. E i tuoi euro?",
+    "p": "Se compro in euro il cambio non mi riguarda.",
+    "s": "+5% in dollari con il dollaro a −8%: in euro hai perso il 3,4%.",
+    "da": [
+     "Comprare un’azienda straniera"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-1-08",
+    "c": 1,
+    "i": 6,
+    "t": "Prendi un’azione a caso e aspetta vent’anni",
+    "p": "Nel lungo periodo basta aspettare.",
+    "s": "Con forti oscillazioni la media può quintuplicare mentre l’azione tipica resta ferma: pochi titoli fanno quasi tutto.",
+    "da": [
+     "Quanto rendono, e quanto fanno male"
+    ],
+    "m": 8
+   },
+   {
+    "id": "nuova-Az1-2-su-100-di-vendite-quanti-vanno-ai-soci",
+    "c": 2,
+    "i": 1,
+    "t": "Su 100 € di vendite, quanti vanno ai soci?",
+    "p": "Vende per 300 milioni: i soci sono ricchissimi.",
+    "s": "Velonda vende per 300 milioni. Toglie 180 di costi variabili, 90 di costi fissi, 6 di ammortamenti, 4 di interessi e 5 di imposte: ai soci ne restano 15. Di ogni 100 € di vendite, ne restano 5.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "az-2-01",
+    "c": 2,
+    "i": 2,
+    "t": "Bici o ricambi: chi porta il guadagno?",
+    "p": "Un’azienda di bici guadagna vendendo bici.",
+    "s": "60 milioni di ricambi su 300 di ricavi possono dare il doppio dell’utile delle bici.",
+    "da": [
+     "Chi paga, e per che cosa"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-2-02",
+    "c": 2,
+    "i": 3,
+    "t": "Vendite +18%: stai crescendo davvero?",
+    "p": "Se il fatturato sale, l’azienda va meglio.",
+    "s": "+90 mila in totale, ma i negozi nuovi ne portano 110: quelli vecchi ne perdono 20.",
+    "da": [
+     "Vendere tanto, guadagnare poco",
+     "La gelateria cresce o apre più negozi?"
+    ],
+    "m": 8
+   },
+   {
+    "id": "az-2-03",
+    "c": 2,
+    "i": 4,
+    "t": "Vendite −10%: e quello che resta?",
+    "p": "Se le vendite calano del 10%, cala del 10% anche l’utile.",
+    "s": "Velonda vende per 300, con 180 di costi variabili e 90 di costi fissi: restano 30, prima di ammortamenti, interessi e tasse. Se le vendite calano del 10%, a 270, i costi variabili scendono a 162 ma i fissi restano 90: ne restano 18, cioè il 40% in meno.",
+    "da": [
+     "Costi fissi, costi variabili",
+     "Il punto di pareggio"
+    ],
+    "m": 8
+   },
+   {
+    "id": "az-2-05",
+    "c": 2,
+    "i": 5,
+    "t": "Una previsione che sa di poter sbagliare",
+    "p": "Prevedere vuol dire indovinare un numero.",
+    "s": "Tre scenari da 10, 15 e 22 milioni, con pesi 25%, 50% e 25%, fanno 2,5 + 7,5 + 5,5 = 15,5: il numero conta meno della forchetta.",
+    "da": [
+     "Una prima previsione"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-3-01",
+    "c": 3,
+    "i": 1,
+    "t": "Chi cade di più in una crisi?",
+    "p": "In una crisi le azioni scendono tutte allo stesso modo.",
+    "s": "Nel 2008 l’indice americano perde circa il 38%. Chi vende cibo e detersivi molto meno.",
+    "da": [
+     "Cicliche e difensive"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-3-02",
+    "c": 3,
+    "i": 2,
+    "t": "Il settore cresce: ci guadagnano i soci?",
+    "p": "Se il settore cresce, chi ci investe guadagna.",
+    "s": "La gente chiedeva 100 pezzi, adesso ne chiede 120. Quattro aziende vedono la stessa crescita e ne aggiungono 10 ciascuna: se ne possono fare 140. Per vendere i 20 di troppo il prezzo scende per tutti.",
+    "da": [
+     "Il settore che cresce",
+     "Chi può entrare"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-3-03",
+    "c": 3,
+    "i": 3,
+    "t": "Piace a tutti: e chi ci guadagna?",
+    "p": "Se il prodotto piace, l’azienda guadagna.",
+    "s": "Nel 2026 le compagnie aeree tengono in media 4,30 dollari a passeggero: 1,80 ogni 100 di vendite (stima IATA, 8 dicembre 2026). I clienti ci sono, ma il potere è di chi vende aerei, carburante e aeroporti.",
+    "da": [
+     "Le cinque forze",
+     "Tre concorrenti, due mercati diversi"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-4-01",
+    "c": 4,
+    "i": 1,
+    "t": "Vince chi ha il prodotto migliore?",
+    "p": "Vince chi ha il prodotto migliore.",
+    "s": "Una bici bellissima: il cliente pagherebbe fino a 900 €, e farla ne costa 700. Una più semplice: il cliente arriva a 700, e farla ne costa 400. La distanza è 200 contro 300: è più forte la seconda.",
+    "da": [
+     "Che cos’è un vantaggio",
+     "Costare meno, o valere di più"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-4-03",
+    "c": 4,
+    "i": 2,
+    "t": "Rende il 17,5% ai soci: è bravura?",
+    "p": "Chi guadagna di più sui soldi dei soci è più bravo.",
+    "s": "Stesse attività, stesso risultato di 10: 10% senza debiti, 17,5% con 60 di debiti al 5%.",
+    "da": [
+     "Il vantaggio nei conti"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-4-04",
+    "c": 4,
+    "i": 3,
+    "t": "Quanto dura un vantaggio?",
+    "p": "Chi domina oggi dominerà domani.",
+    "s": "Chi perde un cliente su dieci ogni anno ne ha 59 su 100 dopo cinque anni.",
+    "da": [
+     "Quanto dura un vantaggio",
+     "Più ricavi da meno clienti"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-5-01",
+    "c": 5,
+    "i": 1,
+    "t": "È sceso del 25%: è un affare?",
+    "p": "Se il prezzo scende, l’azienda vale meno, oppure è un’occasione.",
+    "s": "Il prezzo da solo non lo dice. E chi vuole tutta l’azienda può pagare 15 € un’azione che ne costa 12.",
+    "da": [
+     "Prezzo e valore non sono la stessa cosa",
+     "Di quale valore parliamo?"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-5-04",
+    "c": 5,
+    "i": 2,
+    "t": "L’utile raddoppia e il prezzo non si muove",
+    "p": "Se l’utile raddoppia, raddoppia anche il prezzo.",
+    "s": "1 € di utile pagato 20 volte fa 20 €. Se l’utile sale a 2 € e lo pagano 10 volte, fa ancora 20.",
+    "da": [
+     "La capitalizzazione",
+     "Utili in salita, prezzo in discesa"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-5-05",
+    "c": 5,
+    "i": 3,
+    "t": "+10% di utile: e la tua parte?",
+    "p": "Se sale l’utile dell’azienda, sale anche il mio.",
+    "s": "+10% di utile diviso su +20% di azioni: ogni azione ne prende l’8,3% in meno.",
+    "da": [
+     "L’utile per azione, fino in fondo"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-5-06",
+    "c": 5,
+    "i": 4,
+    "t": "10 volte gli utili o 20: quale costa meno?",
+    "p": "P/E basso vuol dire che costa poco.",
+    "s": "Due azioni guadagnano 1 € a testa. Una costa 10 € e resta ferma, l’altra costa 20 € e cresce del 20% l’anno. Dopo quattro anni la seconda guadagna 2,07 €: i 20 € pagati sono 9,6 volte quell’utile, meno delle 10 della prima.",
+    "da": [
+     "Il P/E: il prezzo contro gli utili",
+     "Da dove viene la crescita, e il P/E giusto"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-5-07",
+    "c": 5,
+    "i": 5,
+    "t": "Con che metro misuri un’azienda in perdita?",
+    "p": "Il P/E va bene per ogni azienda.",
+    "s": "Una banca, una giovane azienda in perdita e un’acciaieria chiedono tre metri diversi.",
+    "da": [
+     "Il P/B: il prezzo contro i conti",
+     "Il P/S: il prezzo contro le vendite",
+     "Il prezzo contro la cassa"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-5-10",
+    "c": 5,
+    "i": 6,
+    "t": "Compri tutta Velonda: quanto ti costa?",
+    "p": "Due aziende con lo stesso P/E costano uguale.",
+    "s": "Azioni per 240 milioni e debiti finanziari per 80 fanno 320. Ma nella cassa dell’azienda ci sono 20 milioni, che diventano di chi compra: il conto vero è 300.",
+    "da": [
+     "Il metodo dei simili",
+     "Il valore d’impresa",
+     "I multipli del valore d’impresa"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-5-13",
+    "c": 5,
+    "i": 7,
+    "t": "Quanto paghi 1 € che cresce per sempre?",
+    "p": "Un dividendo piccolo vale poco.",
+    "s": "1 € fisso vale 10 € se chiedi il 10%. Se cresce del 4% ne vale 16,67, se cresce del 5% ne vale 20.",
+    "da": [
+     "Scontare i dividendi",
+     "Un dividendo che cresce per sempre"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-5-03",
+    "c": 5,
+    "i": 8,
+    "t": "Tre stime diverse: chi ha sbagliato?",
+    "p": "Se due stime non coincidono, una è sbagliata.",
+    "s": "9, 12 e 15 € possono essere tutte oneste: partono da domande diverse.",
+    "da": [
+     "Tre strade per stimare il valore",
+     "Due fasi, azioni privilegiate, aziende senza dividendi",
+     "Il metodo patrimoniale"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-5-18",
+    "c": 5,
+    "i": 9,
+    "t": "Velonda costa tanto o poco?",
+    "p": "Basta guardare un numero.",
+    "s": "Tre concorrenti, dieci domande, un solo prezzo da difendere.",
+    "da": [
+     "Il caso: Velonda costa tanto o poco?"
+    ],
+    "m": 11
+   },
+   {
+    "id": "az-6-01",
+    "c": 6,
+    "i": 1,
+    "t": "Da chi stai comprando?",
+    "p": "Me la vende la mia banca.",
+    "s": "Te la vende uno sconosciuto. Diventa tua davvero solo dopo il regolamento, e il dividendo guarda quella data.",
+    "da": [
+     "Chi c’è tra te e la Borsa",
+     "Dopo il clic"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-6-02",
+    "c": 6,
+    "i": 2,
+    "t": "Compri e rivendi subito: quanto resta?",
+    "p": "Con commissioni zero comprare non costa niente.",
+    "s": "Compri 250 azioni a 12,02 € e le rivendi a 11,98: 10 € persi in un secondo.",
+    "da": [
+     "Due prezzi, non uno",
+     "Quanto costa comprare"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-6-03",
+    "c": 6,
+    "i": 3,
+    "t": "Hai messo uno stop a 10 €. Dormi tranquillo?",
+    "p": "Con uno stop a 10 € non perdo più di 2 € per azione.",
+    "s": "Notizia nella notte, apertura a 8 €: su 250 azioni perdi 1.000 €, non 500.",
+    "da": [
+     "A mercato o con limite",
+     "Lo stop non è un paracadute"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-6-05",
+    "c": 6,
+    "i": 4,
+    "t": "La notizia esce di notte: a quanto apre?",
+    "p": "Il prezzo riparte da dove si era fermato.",
+    "s": "L’asta di apertura sceglie il prezzo che fa scambiare più azioni.",
+    "da": [
+     "Come nasce il prezzo"
+    ],
+    "m": 9
+   },
+   {
+    "id": "mercati-Az1-6",
+    "c": 6,
+    "i": 5,
+    "t": "L’ordine rimasto a metà",
+    "p": "Se non compro, non mi costa niente.",
+    "s": "Volevi 1.000 azioni a 10 €, ne prendi 600 e il prezzo va a 11: le 400 mancate ti costano 400 €.",
+    "da": [
+     "Quanto costa un ordine rimasto a metà?",
+     "Dove viene eseguito l’ordine azionario"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-6-07",
+    "c": 6,
+    "i": 6,
+    "t": "La voce sentita a cena",
+    "p": "In Borsa vince chi sa le cose prima.",
+    "s": "«Ci comprano tra una settimana, al 30% in più»: usarla è un reato, anche se te l’ha detta un amico.",
+    "da": [
+     "Un mercato fatto bene, e chi vigila"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-7-01",
+    "c": 7,
+    "i": 1,
+    "t": "Arriva il dividendo: sei più ricco?",
+    "p": "Il dividendo è un guadagno in più.",
+    "s": "L’azione da 12 € stacca 0,45 e apre intorno a 11,55. Prima delle tasse hai la stessa ricchezza in due pezzi. Dopo il 26%, dei 112,50 € di Nora ne arrivano 83,25.",
+    "da": [
+     "Il dividendo non è un regalo",
+     "Quando il dividendo compra altre azioni"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-7-02",
+    "c": 7,
+    "i": 2,
+    "t": "Rende il 7% l’anno: lo compri?",
+    "p": "Più rende il dividendo, migliore è l’affare.",
+    "s": "0,30 € su un’azione da 4,20 fanno il 7,1%: spesso il rendimento sale perché il prezzo è già sceso.",
+    "da": [
+     "Il dividendo alto, e quello sicuro"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-7-03",
+    "c": 7,
+    "i": 3,
+    "t": "L’azienda ricompra le sue azioni: a chi conviene?",
+    "p": "Se ricompra, a me non viene niente.",
+    "s": "9 milioni a 12 € ritirano 750.000 azioni: la tua fetta cresce senza che tu faccia nulla.",
+    "da": [
+     "Il dividendo che non si vede"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-7-04",
+    "c": 7,
+    "i": 4,
+    "t": "Arriva una lettera: compri, vendi o ignori?",
+    "p": "Davanti a un aumento di capitale posso ignorare la lettera.",
+    "s": "Una nuova ogni cinque a 9 €: il prezzo teorico scende da 12 a 11,50. Chi lascia scadere il diritto perde 50 centesimi per azione.",
+    "da": [
+     "Più azioni, meno azioni",
+     "L’aumento di capitale: tre strade"
+    ],
+    "m": 11
+   },
+   {
+    "id": "az-7-06",
+    "c": 7,
+    "i": 5,
+    "t": "Quanti consiglieri elegge il 40%?",
+    "p": "Con poche azioni il mio voto non conta.",
+    "s": "Con il voto cumulativo il 40% elegge almeno 3 consiglieri su 9. Con la maggioranza semplice, nessuno.",
+    "da": [
+     "La tua voce in assemblea"
+    ],
+    "m": 11
+   },
+   {
+    "id": "nuova-Az1-7-ti-offrono-15-per-azione-puoi-dire-di-no",
+    "c": 7,
+    "i": 6,
+    "t": "Ti offrono 15 € per azione: puoi dire di no?",
+    "p": "Se non accetto, mi tengo le mie azioni come prima.",
+    "s": "L’azione è a 12 € e l’offerta è a 15, il 25% in più: per 250 azioni sono 3.750 € invece di 3.000. Ma se chi compra arriva al 90%, cioè a 18 milioni di azioni su 20, può comprare anche le tue allo stesso prezzo, e l’azione esce dalla Borsa.",
+    "da": [],
+    "m": 11
+   },
+   {
+    "id": "az-8-01",
+    "c": 8,
+    "i": 1,
+    "t": "L’indice è fermo da 25 anni. E i tuoi soldi?",
+    "p": "Se l’indice è fermo, nessuno ha guadagnato.",
+    "s": "Un indice di soli prezzi ignora i dividendi: il 4% l’anno per 25 anni fa 2,67 volte.",
+    "da": [
+     "Il prezzo non è tutto",
+     "Come si pesa un indice"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-8-03",
+    "c": 8,
+    "i": 2,
+    "t": "L’indice cambia squadra",
+    "p": "Un indice è sempre lo stesso gruppo di aziende.",
+    "s": "Chi entra ha già corso, chi esce è già caduto: la lista di oggi racconta un passato troppo bello.",
+    "da": [
+     "Chi entra, chi esce"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-8-04",
+    "c": 8,
+    "i": 3,
+    "t": "Ha reso il 22%. È andata bene?",
+    "p": "Conta quanto ho guadagnato.",
+    "s": "Se il mercato ha fatto il 34% è andata male. E un versamento può far sembrare guadagno un −2%.",
+    "da": [
+     "Il confronto giusto",
+     "Un anno da socia",
+     "Un bonifico può falsare il risultato?"
+    ],
+    "m": 10
+   },
+   {
+    "id": "nuova-Az1-8-1-000-e-1-000-sei-pari",
+    "c": 8,
+    "i": 4,
+    "t": "+1.000 e −1.000: sei pari?",
+    "p": "Ho guadagnato 1.000 e perso 1.000: non devo niente.",
+    "s": "Con la banca che paga le tasse per te, se vendi prima l’azione in guadagno paghi subito 1.000 × 26% = 260 €. Quando poi vendi quella in perdita, i 260 € non tornano: ti resta una perdita di 1.000 € da usare entro quattro anni. Nell’ordine contrario paghi zero.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "az-9-01",
+    "c": 9,
+    "i": 1,
+    "t": "Se scommetti al ribasso, quanto puoi perdere?",
+    "p": "Al massimo quello che ho messo.",
+    "s": "Vendi 1.000 azioni a 4,20 €. Se salgono a 10 perdi 5.800 €, più i dividendi che devi a chi te le ha prestate.",
+    "da": [
+     "Lungo e corto",
+     "Il prestito dei titoli"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-9-03",
+    "c": 9,
+    "i": 2,
+    "t": "La telefonata che ti costringe a vendere",
+    "p": "Se scende aspetto che risalga.",
+    "s": "12.000 € di azioni, metà a prestito: a 8 € il broker chiama e, se non versi, vende lui.",
+    "da": [
+     "Comprare a margine",
+     "La leva nei due sensi"
+    ],
+    "m": 11
+   },
+   {
+    "id": "mercati-Az1-9",
+    "c": 9,
+    "i": 3,
+    "t": "+10% e −10%: dove finisce la leva doppia?",
+    "p": "Con la leva doppia guadagno il doppio.",
+    "s": "+10% e −10%: l’indice è a 99, il fondo a leva doppia a 96.",
+    "da": [
+     "L’indice recupera. E il fondo a leva?"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-10-01",
+    "c": 10,
+    "i": 1,
+    "t": "Leggi la notizia: fai in tempo a comprare?",
+    "p": "Se leggo per primo, faccio in tempo.",
+    "s": "Dopo un disastro spaziale del 1986 il mercato individuò l’azienda responsabile in giornata. La commissione d’inchiesta ci mise mesi.",
+    "da": [
+     "Quanto sa il mercato"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-10-02",
+    "c": 10,
+    "i": 2,
+    "t": "Il torneo dei fortunati",
+    "p": "I professionisti battono il mercato.",
+    "s": "Mille gestori tirano a sorte. Dopo cinque anni circa 31 hanno vinto ogni volta (1.000 ÷ 2⁵ = 31,25). Sembrano campioni, ma nessuno di loro è bravo.",
+    "da": [
+     "Chi batte il mercato",
+     "Il torneo delle strategie fortunate"
+    ],
+    "m": 9
+   },
+   {
+    "id": "az-10-03",
+    "c": 10,
+    "i": 3,
+    "t": "97 regole che funzionavano",
+    "p": "Se una regola ha battuto il mercato per decenni, continuerà.",
+    "s": "Dopo la pubblicazione il vantaggio medio di 97 regole si è più che dimezzato.",
+    "da": [
+     "Le anomalie",
+     "E i grafici?"
+    ],
+    "m": 10
+   },
+   {
+    "id": "az-10-04",
+    "c": 10,
+    "i": 4,
+    "t": "Muovere tanto o stare fermi?",
+    "p": "Chi perde in Borsa sa troppo poco.",
+    "s": "Su 66.465 famiglie, le più attive resero molto meno del mercato. A costare furono i troppi scambi.",
+    "da": [
+     "Gli errori che costano"
+    ],
+    "m": 11
+   },
+   {
+    "id": "finale-Az1",
+    "c": 10,
+    "i": 5,
+    "t": "Una rivale di Velonda in vendita",
+    "p": "Basta applicare il multiplo dell’altra.",
+    "s": "Due aziende simili e un multiplo da correggere prima di usarlo.",
+    "da": [
+     "Prova finale · Una rivale di Velonda in vendita"
+    ],
+    "m": 13
+   }
+  ]
+ },
  "Fo1": {
   "area": "mercati",
   "cap": {

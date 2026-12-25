@@ -166,7 +166,7 @@ L('Az1',9,3,
    ("Perché le scosse fanno perdere?",["dopo un calo i soldi sono meno","la stessa percentuale, su meno soldi, ridà meno"]),
    ("Quando fa il doppio esatto?",["in un giorno solo, prima dei costi"]),
    ("Un fondo fa ogni giorno il triplo di un indice. L'indice scende del 5%, poi sale del 5%. Avevi 100 €. Quanto hai?",r"100\times(1-15\%)\times(1+15\%)","97,75 €","Moltiplichi per tre ogni giorno, poi metti in fila i due giorni.\n#in un giorno il fondo si muove del|5% × 3|15%\n#dopo il primo|100 × (1 − 15%)|85 €\n#dopo il secondo|85 × (1 + 15%)|97,75 €"))],
- adesso="Il doppio di ogni giorno non è il doppio di un anno.",scena=[['freccia','−10%, +10%'],['molla','il doppio',1]],serve="Ba2.2.1",
+ adesso="Il doppio di ogni giorno non è il doppio di un anno.",scena=[['montagneRusse','−10%, +10%'],['molla','il doppio',1]],serve="Ba2.2.1",
  fonti=[("Deutsche Börse, i nuovi fondi a leva in Borsa: 2×, il massimo per un fondo europeo (in inglese)","https://live.deutsche-boerse.com/news/six-new-etfs"),("SEC e FINRA, i rischi dei fondi a leva per chi li tiene a lungo","https://www.sec.gov/files/investor/pubs/leveragedetfs-alert.htm")],
  vero="Cerca un fondo con «2x» o «daily» nel nome. Metti il suo grafico di un anno accanto a quello dell'indice che segue. Prendi la crescita dell'indice e raddoppiala: è il numero del fondo? Più l'indice è andato su e giù, più sono lontani.")
 
