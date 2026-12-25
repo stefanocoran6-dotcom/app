@@ -45,11 +45,12 @@ for l in _L:
     if (l['k'],l['c'],l['i']) in _F: l['w']=1
 json.dump(_L,open(f'{SITO}/lezioni.json','w',encoding='utf-8'),ensure_ascii=False)
 manca=[f"{l['i']} «{l['t']}»" for l in prog if l['i'] not in[x['i'] for x in LEZ]]
+solo_manca=bool(manca) and not male and len(LEZ)>0   # capitolo a metà: chi ne ha scritto un pezzo può comunque giocarlo e fotografarlo
 if manca: print('MANCANO le lezioni:',', '.join(manca)); male=1
 if CHE=='testo':
     sys.exit(subprocess.run([sys.executable,Q+'/controlli/testo.py',K,str(C)],env={**os.environ,'CENTCRAFT_SITO':SITO}).returncode or male)
 if CHE=='controlla': sys.exit(bool(male))
-if male and CHE!='foto': print('Prima si sistemano i guai qui sopra.'); sys.exit(1)
+if male and CHE!='foto' and not solo_manca: print('Prima si sistemano i guai qui sopra.'); sys.exit(1)
 if not LEZ: sys.exit(1)
 
 # ---- da qui serve il browser. Al massimo quattro banchi alla volta: gli altri aspettano il turno, così la macchina regge
