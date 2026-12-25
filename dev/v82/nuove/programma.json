@@ -77,7 +77,8 @@
     "da": [
      "A cosa servono i soldi",
      "L’inflazione"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "pratica-spesa",
@@ -89,7 +90,8 @@
     "da": [
      "Il pacco è più piccolo. E il prezzo?",
      "La trappola del secondo sconto"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-1-3",
@@ -101,7 +103,8 @@
     "da": [
      "L’interesse composto",
      "Interesse semplice"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-1-5",
@@ -112,7 +115,8 @@
     "s": "Al 5% con prezzi a +6% compri circa l’1% in meno. Al 2% con prezzi a +1% compri l’1% in più.",
     "da": [
      "Tasso reale"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-7-1",
@@ -124,7 +128,8 @@
     "da": [
      "Dove vanno i tuoi soldi",
      "Un budget in tre parti"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "pratica-scadenze",
@@ -135,7 +140,8 @@
     "s": "Avanzi 200 € al mese, ma a febbraio scade una polizza da 1.100 €: il conto passa da 500 a −400 €.",
     "da": [
      "Il mese in cui il conto va sotto"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-7-3",
@@ -147,7 +153,8 @@
     "da": [
      "Il fondo di emergenza",
      "Per quanto tempo bastano i risparmi?"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-7-4",
@@ -159,7 +166,8 @@
     "da": [
      "Un obiettivo, una cifra, una data",
      "Mensile o annuale?"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-12-1",
@@ -171,7 +179,8 @@
     "da": [
      "Dal lordo al netto",
      "I contributi: dove vanno"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-12-3",
@@ -183,7 +192,8 @@
     "da": [
      "L’IRPEF e gli scaglioni",
      "Detrazioni e deduzioni"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-12-5",
@@ -194,7 +204,8 @@
     "s": "Su 30.000 € di stipendio lordo matura 2.072 € l’anno. Cresce più dei prezzi solo finché l’inflazione resta sotto il 6%.",
     "da": [
      "Il TFR"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "pratica-stipendio",
@@ -205,7 +216,8 @@
     "s": "1.750 € per 13 mensilità fanno 22.750 €. 1.650 € per 14 ne fanno 23.100.",
     "da": [
      "Due offerte, una mensilità in più"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-11-1",
@@ -216,7 +228,8 @@
     "s": "5.000 € fermi un anno, con i prezzi a +2%, perdono 98 € di potere d’acquisto.",
     "da": [
      "Quanto ti costa il conto"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-11-2",
@@ -228,7 +241,8 @@
     "da": [
      "Debito, credito, prepagata",
      "Il mistero dei 150 € spariti"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-11-3",
@@ -240,7 +254,8 @@
     "da": [
      "Bonifici, IBAN e addebiti diretti",
      "Pagare online e con il telefono"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-11-4",
@@ -251,7 +266,8 @@
     "s": "Conto cointestato da 220.000 €: fuori garanzia restano 20.000. I titoli custoditi sono tuoi e non c’entrano.",
     "da": [
      "Se la banca fallisce"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-4-1",
@@ -262,7 +278,8 @@
     "s": "100.000 € al 4% per 20 anni: dopo dieci anni ne devi ancora 59.853.",
     "da": [
      "Come funziona un prestito"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-4-2",
@@ -274,7 +291,8 @@
     "da": [
      "TAN e TAEG",
      "Il telefono da 50 € al mese"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "basi-4-4",
@@ -286,7 +304,8 @@
     "da": [
      "Quando il debito lavora contro di te",
      "Compra ora, paga dopo"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-4-3",
@@ -297,7 +316,8 @@
     "s": "150.000 € in 25 anni: 711 € al mese al 3%, 877 al 5%. La differenza decide se reggi.",
     "da": [
      "Il mutuo: fisso o variabile"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "basi-4-5",
@@ -309,7 +329,8 @@
     "da": [
      "Comprare a rate",
      "La cessione del quinto"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-13-1",
@@ -320,7 +341,8 @@
     "s": "Su una casa da 200.000 € anche chi compra «butta» circa 733 € al mese tra interessi, manutenzione e rendimento perso.",
     "da": [
      "Affitto o acquisto"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-13-2",
@@ -332,7 +354,8 @@
     "da": [
      "Quanto mutuo ti puoi permettere",
      "L’anticipo e le garanzie"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-13-4",
@@ -344,7 +367,8 @@
     "da": [
      "I costi oltre il prezzo",
      "Le chiavi di casa e i soldi bloccati"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-13-5",
@@ -355,7 +379,8 @@
     "s": "100.000 € e 15 anni da pagare, dal 4% al 3%: 49 € in meno al mese. Negli ultimi anni il risparmio quasi sparisce.",
     "da": [
      "Cambiare mutuo"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "basi-8-1",
@@ -367,7 +392,8 @@
     "da": [
      "Come funziona un’assicurazione",
      "Che cosa assicurare davvero"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-8-2",
@@ -379,7 +405,8 @@
     "da": [
      "Franchigia e massimale",
      "La bici, la grandine e la polizza"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-8-4",
@@ -391,7 +418,8 @@
     "da": [
      "Riconoscere una truffa",
      "Phishing e furto d’identità"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-8-6",
@@ -402,7 +430,8 @@
     "s": "Su 1.000 € l’anno investiti per 20 anni al 4%, costi del 2% invece dello 0,3% tolgono circa 5.150 €.",
     "da": [
      "Polizze vita: protezione o investimento?"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-8-7",
@@ -413,7 +442,8 @@
     "s": "Reclamo scritto, risposta entro 60 giorni, poi un arbitro da 20 € che ti tornano se vinci.",
     "da": [
      "Reclami: a chi rivolgersi"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "finale-Ba1",
@@ -424,7 +454,8 @@
     "s": "I saldi sono 850, 100 e −150 €. Il rimborso di 400 € arriva dopo: 250 €, ma con qualche giorno sotto zero.",
     "da": [
      "Prova finale · Tre mesi con un solo stipendio"
-    ]
+    ],
+    "m": 9
    }
   ]
  },
@@ -515,7 +546,8 @@
     "da": [
      "Azioni",
      "Chi ha comprato la fetta più grande?"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-2-2",
@@ -526,7 +558,8 @@
     "s": "Se l’azienda vale 60 e deve 80, chi ha prestato recupera il 75% e i soci zero. Se vale 200, i soci hanno 120 e chi ha prestato sempre 80.",
     "da": [
      "Obbligazioni"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-2-4",
@@ -537,7 +570,8 @@
     "s": "Se uno fallisce perdi lo 0,2%. Se scende tutto il mercato del 30%, perdi il 30%.",
     "da": [
      "Fondi ed ETF"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-2-5",
@@ -548,7 +582,8 @@
     "s": "5.000 € al 2% per sei mesi diventano 5.050. Un −10% li porta a 4.500 proprio quando ti servono.",
     "da": [
      "Conti, depositi e liquidità"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-2-3",
@@ -559,7 +594,8 @@
     "s": "100 diventa 50, poi 75. Per tornare a 100 serve +100%.",
     "da": [
      "Rischio e rendimento"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-3-2",
@@ -570,7 +606,8 @@
     "s": "Due titoli che oscillano del 20% e si somigliano poco: insieme oscillano del 15,5%.",
     "da": [
      "Diversificare con i numeri"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-3-3",
@@ -581,7 +618,8 @@
     "s": "La probabilità di perdere scende dal 37% in un anno al 15% in dieci. Il brutto finale però peggiora: da −21% a −29%.",
     "da": [
      "L’orizzonte temporale"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "basi-3-4",
@@ -593,7 +631,8 @@
     "da": [
      "I costi",
      "Quanto pesa una commissione fissa?"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-9-1",
@@ -604,7 +643,8 @@
     "s": "12.000 € al 6%: tutti subito diventano 12.720 €. In dodici versamenti 12.387, perché metà dei soldi aspetta.",
     "da": [
      "Tutto subito o un po’ alla volta"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-9-2",
@@ -615,7 +655,8 @@
     "s": "Prezzi 10, 5 e 10 €: la media è 8,33, ma con 100 € al mese ogni quota ti costa 7,50.",
     "da": [
      "Comprare a prezzi diversi"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-9-3",
@@ -626,7 +667,8 @@
     "s": "Ne bastano 23 e mezzo. La stessa regola dice quando i prezzi dimezzano i soldi fermi.",
     "da": [
      "La regola del 72"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-9-4",
@@ -638,7 +680,8 @@
     "da": [
      "Dividere e riequilibrare",
      "Rimetti in equilibrio i due salvadanai"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-10-1",
@@ -650,7 +693,8 @@
     "da": [
      "Le perdite fanno più male",
      "Il prezzo che ti resta in testa"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-10-2",
@@ -661,7 +705,8 @@
     "s": "Con indizi giusti al 60%, dopo due scelte uguali conviene ignorare il proprio indizio. Così sbagliano tutti insieme.",
     "da": [
      "Tutti comprano, compro anche io"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-10-3",
@@ -672,7 +717,8 @@
     "s": "−20% e poi +30%: chi resta passa da 10.000 a 10.400 €. Chi esce dopo il calo resta a 8.000.",
     "da": [
      "Vendere nel momento peggiore"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-10-4",
@@ -683,7 +729,8 @@
     "s": "Su 1.024 persone che lanciano una moneta, in media una fa dieci teste di fila.",
     "da": [
      "Sentirsi più bravi del mercato"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-14-1",
@@ -694,7 +741,8 @@
     "s": "Li usa oggi per chi è in pensione. Con 1,5 lavoratori per pensionato e contributi al 33%, la pensione media è metà del salario medio.",
     "da": [
      "La pensione pubblica"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-14-2",
@@ -706,7 +754,8 @@
     "da": [
      "Come si calcola la pensione",
      "Il mese che manca alla pensione"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-14-3",
@@ -717,7 +766,8 @@
     "s": "Se la tua aliquota è il 33%, 1.000 € versati costano 670 €. Le tasse arrivano dopo, e più basse.",
     "da": [
      "I fondi pensione"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-14-4",
@@ -728,7 +778,8 @@
     "s": "Rinunciare a un contributo del datore dell’1,5% su 30.000 € vuol dire lasciare 450 € l’anno.",
     "da": [
      "TFR: in azienda o nel fondo?"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "basi-5-1",
@@ -739,7 +790,8 @@
     "s": "10 milioni di beni e 8 di debiti: ai soci restano 2. Se i beni perdono il 20%, non resta niente.",
     "da": [
      "Lo stato patrimoniale"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-5-2",
@@ -752,7 +804,8 @@
      "Il conto economico",
      "Utile non è cassa",
      "Il bar pieno e il conto vuoto"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "basi-5-4",
@@ -763,7 +816,8 @@
     "s": "Stessi utili, +10% l’anno per dieci anni, e alla fine tutte e due valgono 15 volte gli utili. Pagata 50 volte perde il 22%, pagata 12 guadagna il 224%.",
     "da": [
      "Prezzo e valore"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "basi-6-1",
@@ -774,7 +828,8 @@
     "s": "Decide quelli brevissimi. Un punto in più su un variabile da 150.000 € costa circa 80 € al mese, mentre il fisso si è già mosso prima.",
     "da": [
      "Banche centrali e tassi"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-6-2",
@@ -786,7 +841,8 @@
     "da": [
      "I cambi",
      "La vacanza costa di più a prezzo fermo"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-6-3",
@@ -797,7 +853,8 @@
     "s": "I dati escono settimane dopo la fine del trimestre e poi vengono corretti. Le scorte e gli ordini parlano prima.",
     "da": [
      "Il ciclo economico"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-15-1",
@@ -808,7 +865,8 @@
     "s": "100 persone, 10 cercano lavoro: 10%. Tre smettono di cercare e il tasso scende al 7,2%.",
     "da": [
      "PIL, inflazione, disoccupazione"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "basi-15-2",
@@ -819,7 +877,8 @@
     "s": "Da 70 a 60 miliardi di deficit: il debito cresce ancora di 60.",
     "da": [
      "Deficit e debito pubblico"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "basi-15-3",
@@ -830,7 +889,8 @@
     "s": "Su 3.000 miliardi di debito un punto in più costa circa 4 miliardi il primo anno e 30 a regime, man mano che i titoli si rinnovano.",
     "da": [
      "Spread e rating"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "basi-15-4",
@@ -842,7 +902,8 @@
     "da": [
      "Gli indici di Borsa",
      "Il titolo di giornale che inganna"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "finale-Ba2",
@@ -853,7 +914,8 @@
     "s": "Prova finale: un obiettivo, due strade e un anno di ritardo da mettere in conto.",
     "da": [
      "Prova finale · Il prezzo dell’attesa"
-    ]
+    ],
+    "m": 11
    }
   ]
  },
@@ -962,7 +1024,8 @@
     "da": [
      "Il prezzo dell’attesa",
      "Il premio del quiz lo vuoi adesso?"
-    ]
+    ],
+    "m": 7
    },
    {
     "id": "pratica-effettivo",
@@ -973,7 +1036,8 @@
     "s": "12,36% se pagato due volte l’anno, 12,68% ogni mese, 12,75% in ogni istante.",
     "da": [
      "Il secondo semestre rende di più?"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "studio-Nu1-2",
@@ -985,7 +1049,8 @@
     "da": [
      "Quando cade la prima rata?",
      "Il robot che deposita a mezzanotte"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "pratica-perpetua",
@@ -996,7 +1061,8 @@
     "s": "Al 5% vale 6.000 €. I primi trent’anni ne fanno già 4.612.",
     "da": [
      "La borsa di studio che dura per sempre"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "rendita-attuale",
@@ -1005,7 +1071,8 @@
     "t": "Dieci anni di affitto, pagati oggi",
     "p": "Dieci affitti da 1.200 € valgono 12.000 €.",
     "s": "Al 4% valgono 9.733 €. Il decimo, visto da oggi, ne vale 811.",
-    "da": []
+    "da": [],
+    "m": 8
    },
    {
     "id": "rendita-rata",
@@ -1014,7 +1081,8 @@
     "t": "Da dove esce la rata",
     "p": "Il 6% per quattro anni fa il 24% di interessi.",
     "s": "10.000 € al 6% in 48 rate: 234,85 € al mese e 1.273 € di interessi, non 2.400.",
-    "da": []
+    "da": [],
+    "m": 9
    },
    {
     "id": "rendita-patto",
@@ -1023,7 +1091,8 @@
     "t": "Vendi l’auto a rate",
     "p": "Se le rate fanno più del prezzo, è un affare.",
     "s": "48 rate da 200 € fanno 9.600 €. Se la prima arriva tra un anno, oggi ne valgono 8.061.",
-    "da": []
+    "da": [],
+    "m": 7
    },
    {
     "id": "rendita-durata",
@@ -1032,7 +1101,8 @@
     "t": "100.000 € da parte, 500 al mese",
     "p": "100.000 diviso 500 fa 200 mesi, e basta.",
     "s": "Al 3% durano 23 anni. Se ne prendi 250 al mese non finiscono mai.",
-    "da": []
+    "da": [],
+    "m": 8
    },
    {
     "id": "rendita-tasso",
@@ -1041,7 +1111,8 @@
     "t": "5,9 milioni di debito, 30 da pagare",
     "p": "Se restituisci cinque volte tanto, il tasso è altissimo.",
     "s": "I Mets pagano 29,8 milioni per un debito di 5,9: il tasso è l’8%.",
-    "da": []
+    "da": [],
+    "m": 8
    },
    {
     "id": "rendita-cresce",
@@ -1050,7 +1121,8 @@
     "t": "Un po’ di più ogni anno",
     "p": "Il 3% in più ogni anno non cambia quasi niente.",
     "s": "Al 5% per trent’anni: da 66.439 a 94.734 €.",
-    "da": []
+    "da": [],
+    "m": 10
    },
    {
     "id": "rendita-italiano",
@@ -1059,7 +1131,8 @@
     "t": "Due mutui, 6.322 € di interessi di differenza",
     "p": "Il mutuo con meno interessi in tutto costa meno.",
     "s": "120.000 € al 4%: con il piano italiano paghi 6.322 € di interessi in meno, e il prezzo è lo stesso.",
-    "da": []
+    "da": [],
+    "m": 9
    },
    {
     "id": "studio-Nu1-3",
@@ -1071,7 +1144,8 @@
     "da": [
      "Il rendimento che resta",
      "Chi vince la gara dei due anni?"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "pratica-flussi",
@@ -1082,7 +1156,8 @@
     "s": "Il fondo fa +10%, tu versi 900 € dopo la salita: hai guadagnato 10 € su mille, circa l’1,8%.",
     "da": [
      "Il giorno in cui hai versato di più"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "studio-Nu1-4",
@@ -1094,7 +1169,8 @@
     "da": [
      "Il valore tipico",
      "Il cantante che fa salire gli stipendi"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "pratica-dispersione",
@@ -1106,7 +1182,8 @@
     "da": [
      "Due corrieri, lo stesso tempo medio",
      "Dispersione totale e risultati sotto soglia"
-    ]
+    ],
+    "m": 9
    },
    {
     "id": "studio27-I-005.2",
@@ -1117,7 +1194,8 @@
     "s": "95 volte +1 €, 5 volte −25 €: in media perdi 30 centesimi a mano.",
     "da": [
      "Quanto contano gli esiti estremi"
-    ]
+    ],
+    "m": 8
    },
    {
     "id": "studio-Nu1-5",
@@ -1129,7 +1207,8 @@
     "da": [
      "Due titoli insieme",
      "Il duetto che riduce le oscillazioni"
-    ]
+    ],
+    "m": 11
    },
    {
     "id": "pratica-correlazione",
@@ -1140,7 +1219,8 @@
     "s": "L’estate spiega entrambe: tolta la temperatura, un legame di 0,81 diventa zero.",
     "da": [
      "Gelati, occhiali e una causa nascosta"
-    ]
+    ],
+    "m": 10
    },
    {
     "id": "studio-Nu1-6",
@@ -1152,7 +1232,8 @@
     "da": [
      "La notizia cambia le probabilità",
      "Il rilevatore di banconote false"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "pratica-atteso",
@@ -1163,7 +1244,8 @@
     "s": "60 € una volta su cinque valgono 12 € in media. Con i soldi dell’affitto in mano, la risposta cambia.",
     "da": [
      "Apri la scatola o scegli il premio sicuro?"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio-Nu1-7",
@@ -1176,7 +1258,8 @@
      "Scegliere una distribuzione",
      "La tripletta di Rally",
      "Contare insolvenze o misurare perdite"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "pratica-coda",
@@ -1188,7 +1271,8 @@
     "da": [
      "Il giorno fuori dalla campana",
      "Due rendimenti dopo la notizia"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio27-I-009.1",
@@ -1200,7 +1284,8 @@
     "da": [
      "Rigiocare ieri con le posizioni odierne",
      "Quante simulazioni bastano per una stima"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "studio-Nu1-8",
@@ -1212,7 +1297,8 @@
     "da": [
      "La precisione di un campione",
      "Quanti scontrini devi leggere?"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "pratica-intervallo",
@@ -1223,7 +1309,8 @@
     "s": "Vuol dire che il metodo sbaglia una volta su venti. Il tuo intervallo o ha preso il bersaglio o l’ha mancato.",
     "da": [
      "Il bersaglio invisibile"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "studio-Nu1-9",
@@ -1235,7 +1322,8 @@
     "da": [
      "Una prova contro il caso",
      "La moneta di Rally è truccata?"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "pratica-potenza",
@@ -1247,7 +1335,8 @@
     "da": [
      "Allarme in filiale",
      "Due test davanti a un valore estremo"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio-Nu1-10",
@@ -1259,7 +1348,8 @@
     "da": [
      "Leggere la retta",
      "Il chiosco sul lungomare"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "pratica-rquadro",
@@ -1270,7 +1360,8 @@
     "s": "Gli errori scendono da 100 a 25: R² = 75%. Ma due serie che salgono per conto loro arrivano vicino al 100%.",
     "da": [
      "Quanto spiega davvero la retta?"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "finale-Nu1",
@@ -1281,7 +1372,308 @@
     "s": "Sono veri tutti e due. Tocca a te spiegare a Nora perché.",
     "da": [
      "Prova finale · Il gestore guadagna e il cliente no?"
+    ],
+    "m": 6
+   }
+  ]
+ },
+ "Fo1": {
+  "area": "mercati",
+  "cap": {
+   "1": {
+    "q": "Perché comprare tutto insieme?",
+    "storia": "Siamo al mercato all’ingrosso, dove si compra a casse intere. Rally spinge un carrello e vuole un pezzo di ogni azienda. Prende la cassa con il prezzo più basso e l’etichetta più lunga, sicuro di aver scelto bene.",
+    "sai": [
+     "calcolare quanto vale una quota di un fondo",
+     "vedere quanto perdi se va male una sola azienda del fondo",
+     "dire che cosa resta tuo se fallisce la società che lo gestisce"
     ]
+   },
+   "2": {
+    "q": "Chi sceglie i titoli: una persona o un indice?",
+    "storia": "Nell’hangar ci sono due aerei. Uno ha un pilota ai comandi, l’altro vola con il pilota automatico. Rally sale sul primo, sicuro che una mano esperta arrivi più lontano. Poi gli danno il conto del viaggio.",
+    "sai": [
+     "togliere i costi e dire chi ha fatto meglio davvero",
+     "capire quando «ho battuto l’indice» non vuol dire niente",
+     "dire quando un fondo che copia deve comprare, e quando no"
+    ]
+   },
+   "3": {
+    "q": "Che cos’è un ETF?",
+    "storia": "Siamo nel granaio, dove i sacchi si comprano e si vendono al banco. Rally vuole un sacco misto, con un po’ di tutto. Sul cartello però i prezzi sono due, e lui è sicuro che uno sia sbagliato.",
+    "sai": [
+     "leggere i due prezzi di un ETF e compilare un ordine",
+     "capire se lo paghi più di quello che c’è dentro",
+     "sapere dove finiscono i dividendi, e quando paghi le tasse"
+    ]
+   },
+   "4": {
+    "q": "Quanto mi costa davvero?",
+    "storia": "Siamo nella casa del rubinetto, sotto la pioggia, vicino alla diga. Rally fa il meccanico e deve scoprire da dove perde l’acqua. Il tubo grosso è a posto: goccia da due rubinetti che nessuno guarda.",
+    "sai": [
+     "contare tutti i costi di un fondo, in euro",
+     "capire quando pesa la commissione e quando la percentuale",
+     "chiedere quanto va a chi ti dà il consiglio"
+    ]
+   },
+   "5": {
+    "q": "Come lo scelgo?",
+    "storia": "Nella sala delle etichette ogni cassetto è un fondo, e i cassetti sono centinaia. Rally li cerca con la lente. Legge solo il nome, la moneta e il numero più grande, e pensa di sapere tutto.",
+    "sai": [
+     "capire se dentro un fondo comprato in euro c’è un’altra moneta",
+     "leggere il numero di rischio da 1 a 7 e tradurlo in euro",
+     "scegliere tra due fondi che copiano lo stesso elenco"
+    ]
+   },
+   "6": {
+    "q": "Come li metto insieme?",
+    "storia": "Stasera all’orchestra ci sono dieci violini e un solo flauto. Rally vuole più musica, e assume altri due violini. Il suono è più forte. Ma se i violini sbagliano, sbagliano quasi tutti.",
+    "sai": [
+     "trovare la stessa azienda dentro due fondi, e contare i tuoi euro",
+     "capire se un secondo fondo divide davvero i soldi",
+     "rimettere a posto le parti senza vendere, e senza pagare tasse adesso"
+    ]
+   },
+   "7": {
+    "q": "Cosa può andare storto?",
+    "storia": "Al pronto intervento arrivano i prodotti che sembravano semplici. Rally, vestito da pompiere, ne ha comprati due: uno promette il doppio, l’altro è in saldo. Suona la sirena per tutti e due.",
+    "sai": [
+     "dire quanto puoi perdere con un prodotto 2×",
+     "capire perché due giorni non fanno il doppio",
+     "leggere uno sconto e chiederti come uscirai"
+    ]
+   },
+   "8": {
+    "q": "Il caso: il primo portafoglio di Nora",
+    "storia": "Dal balcone di Nora si vede tutto il quartiere. Rally dipinge la ringhiera, lei scrive il suo piano: 100 € al mese, un fondo, poche cose da pagare. Poi arriva una proposta mai vista.",
+    "sai": [
+     "costruire un piano da 100 € al mese",
+     "contare il costo totale di un fondo",
+     "leggere da solo una proposta mai vista"
+    ]
+   }
+  },
+  "lez": [
+   {
+    "id": "studio-Fo1-1",
+    "c": 1,
+    "i": 1,
+    "t": "Quota da 10 € o da 50: quale conviene?",
+    "p": "Meglio il fondo con la quota più bassa.",
+    "s": "105.000 € di titoli, 5.000 di debiti, 2.000 quote: 50 € l’una. Se le quote fossero 10.000 ne varrebbero 10, stessa cosa.",
+    "da": [
+     "Quante quote hai?"
+    ],
+    "m": 10
+   },
+   {
+    "id": "mercati-Fo1-1",
+    "c": 1,
+    "i": 2,
+    "t": "200 titoli o 40: chi rischia di più?",
+    "p": "Più titoli ha, meno rischia.",
+    "s": "Se uno pesa il 12% e perde un quarto, il fondo scende del 3%. Con 40 titoli e un peso del 3% scende dello 0,75%.",
+    "da": [
+     "Cento titoli e un solo guasto"
+    ],
+    "m": 11
+   },
+   {
+    "id": "nuova-Fo1-1-la-societa-del-fondo-fallisce-e-i-tuoi-1-000",
+    "c": 1,
+    "i": 3,
+    "t": "La società del fondo fallisce: e i tuoi 1.000 €?",
+    "p": "Se fallisce la società del fondo, perdo tutto.",
+    "s": "Il fondo ha 2.000 quote da 50 €, tu ne hai 20: 1.000 €. La società che lo gestisce fallisce con 3 milioni di debiti: ai suoi creditori vanno 0 € del fondo, e tu hai ancora 20 quote da 50 €. Se invece i titoli dentro scendono del 20%, hai 800 € e nessuno ti ridà gli altri 200.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "studio-Fo1-2",
+    "c": 2,
+    "i": 1,
+    "t": "+7% contro +6%: chi vince?",
+    "p": "Il gestore ha battuto l’indice.",
+    "s": "7 meno 1,5 di costi fa 5,5. L’altro fa 6 meno 0,2: vince di 0,3 punti ogni anno.",
+    "da": [
+     "Il vantaggio che sparisce"
+    ],
+    "m": 9
+   },
+   {
+    "id": "mercati-Fo1-2",
+    "c": 2,
+    "i": 2,
+    "t": "Un titolo raddoppia: il fondo deve comprarlo?",
+    "p": "Chi copia l’indice insegue i prezzi.",
+    "s": "Se un titolo raddoppia, il suo peso passa dal 10 al 18% da solo, senza un ordine.",
+    "da": [
+     "Chi ha spostato i pesi dell’indice?"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-Fo1-3-sullo-schermo-ci-sono-due-prezzi",
+    "c": 3,
+    "i": 1,
+    "t": "Sullo schermo ci sono due prezzi",
+    "p": "Il prezzo è uno solo: quello scritto in grande.",
+    "s": "40 quote di un ETF: compri a 25,02 € e paghi 1.000,80 €. Se rivendi subito a 24,98 incassi 999,20 €. Hai perso 1,60 €, lo 0,16%, senza che il mercato si muovesse. Con due commissioni da 2 € diventano 5,60 €.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "studio-Fo1-3",
+    "c": 3,
+    "i": 2,
+    "t": "Costa 101 €: e dentro quanto c’è?",
+    "p": "Lo pago quello che vale.",
+    "s": "Dentro ci sono 100 €, sullo schermo costa 101: se il punto in più sparisce, lo perdi tu.",
+    "da": [
+     "Due prezzi per una quota"
+    ],
+    "m": 9
+   },
+   {
+    "id": "mercati-Fo1-3",
+    "c": 3,
+    "i": 3,
+    "t": "La quota scende di 2 €: hai perso?",
+    "p": "Se la quota cala ho perso.",
+    "s": "Da 80 a 78 €, ma 2 € sono sul tuo conto.",
+    "da": [
+     "La quota scende, il conto si riempie"
+    ],
+    "m": 9
+   },
+   {
+    "id": "studio-Fo1-4",
+    "c": 4,
+    "i": 1,
+    "t": "Il costo scritto e quello pagato",
+    "p": "Il costo è la percentuale nel documento.",
+    "s": "0,20% l’anno, più 2 € su ogni versamento da 100: il primo anno te ne va oltre il 2%.",
+    "da": [
+     "Pagare ogni anno",
+     "Il costo nascosto tra denaro e lettera"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-Fo1-4-chi-paga-il-consiglio",
+    "c": 4,
+    "i": 2,
+    "t": "Chi paga il consiglio?",
+    "p": "Il consiglio della banca è gratis.",
+    "s": "Fondo all’1,8%, metà va a chi te lo vende: su 20.000 € sono 180 € l’anno.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "studio-Fo1-5",
+    "c": 5,
+    "i": 1,
+    "t": "+10% a New York: e a casa?",
+    "p": "Se lo compro in euro, il rischio è in euro.",
+    "s": "Azioni +10% e dollaro −10%: 1,10 × 0,90 fa 0,99. La valuta sullo schermo non conta, conta quella dentro.",
+    "da": [
+     "La valuta sulla schermata",
+     "Sale a New York, perde in euro?"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-Fo1-5-rischio-4-su-7-e-tanto-o-poco",
+    "c": 5,
+    "i": 2,
+    "t": "Rischio 4 su 7: è tanto o poco?",
+    "p": "4 su 7 è a metà della scala, quindi il doppio di 2.",
+    "s": "Il gradino 2 arriva a un’oscillazione del 5% l’anno, il 4 fino al 20%: quattro volte. Il fondo di Nora oscilla del 15%, quindi sta nel 4: in un anno su quaranta, circa, su 10.000 € ne perde più di 2.630 (stima senza guadagno medio: 10.000 × (1 − e^(−1,96 × 0,15 − 0,15² ÷ 2))).",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-Fo1-5-sette-etichette-e-un-solo-fondo-giusto",
+    "c": 5,
+    "i": 3,
+    "t": "Sette etichette e un solo fondo giusto",
+    "p": "Prendo quello che ha reso di più.",
+    "s": "Due fondi sullo stesso indice, che fa +6% l’anno. Uno resta indietro di 0,10 punti, l’altro di 0,25. Dopo 10 anni, da 10.000 €: 17.740 contro 17.491. Sono 250 € di differenza, con le stesse aziende dentro.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "studio-Fo1-6",
+    "c": 6,
+    "i": 1,
+    "t": "Compri un secondo fondo: rischi di meno?",
+    "p": "Con due fondi sono più diversificato.",
+    "s": "Metà e metà, ma la stessa azienda pesa il 4% nel fondo «mondo» e il 20% in quello «tecnologia»: in tutto il 12%. Con il secondo fondo dipendi da lei tre volte tanto.",
+    "da": [
+     "Due fondi, una posizione"
+    ],
+    "m": 9
+   },
+   {
+    "id": "mercati-Fo1-6",
+    "c": 6,
+    "i": 2,
+    "t": "700 di qua e 300 di là: devi vendere?",
+    "p": "Per riequilibrare bisogna vendere.",
+    "s": "700 e 300: versi 400 tutti sul secondo e sei di nuovo a metà.",
+    "da": [
+     "Rimettere in equilibrio senza vendere"
+    ],
+    "m": 9
+   },
+   {
+    "id": "studio-Fo1-7",
+    "c": 7,
+    "i": 1,
+    "t": "Promette il doppio: di che cosa?",
+    "p": "Con la leva doppia rendo il doppio.",
+    "s": "Puoi perdere tutto quello che hai messo. Numeri esagerati apposta, due giorni: l’indice fa +25% e poi −20%, e torna al punto di partenza (1,25 × 0,80 = 1). Il fondo a leva doppia fa +50% e −40%: hai perso il 10% (1,50 × 0,60 = 0,90). Con due giorni a +10%, invece, fa +44% contro +21%.",
+    "da": [
+     "La leva si azzera ogni sera"
+    ],
+    "m": 12
+   },
+   {
+    "id": "mercati-Fo1-7",
+    "c": 7,
+    "i": 2,
+    "t": "Vale 100 e te lo danno a 90. Perché?",
+    "p": "A sconto è un affare.",
+    "s": "Comprato a 90 con valore 100. Se il valore scende a 90 e lo sconto si allarga al 20%, vendi a 72.",
+    "da": [
+     "Lo sconto che può sparire"
+    ],
+    "m": 10
+   },
+   {
+    "id": "studio-Fo1-8",
+    "c": 8,
+    "i": 1,
+    "t": "100 € al mese: in quanti pezzi?",
+    "p": "Tre fondi sono meglio di uno.",
+    "s": "Tre ordini da 2 € si mangiano il 6% del versamento. Uno solo ogni tre mesi, lo 0,7%.",
+    "da": [
+     "Il piano di Nora",
+     "Nora e il mistero del prezzo medio"
+    ],
+    "m": 11
+   },
+   {
+    "id": "finale-Fo1",
+    "c": 8,
+    "i": 2,
+    "t": "Un ordine o dodici?",
+    "p": "Vince chi ha la percentuale più bassa.",
+    "s": "A: 3 € a ordine e 0,10% l’anno. B: niente a ordine e 0,35%. Con 12.000 € versati subito, il primo anno A costa 15 € e B 42. Con 1.000 € al mese A costa 42,50 e B 22,75: vince l’altro. Se però poi smetti di versare e tieni tutto, dopo un po’ B torna a costare di più.",
+    "da": [
+     "Prova finale · Un ordine o dodici?"
+    ],
+    "m": 11
    }
   ]
  },
@@ -1362,7 +1754,8 @@
     "s": "Mercato +2, settore −1: un fondo così esposto doveva fare 2,1%. Ne ha fatto 2,4: la bravura è 0,3.",
     "da": [
      "Il fondo ha battuto il mercato?"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio-Nu2-1",
@@ -1374,7 +1767,8 @@
     "da": [
      "A parità di condizioni",
      "Il torneo dei modelli"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio-Nu2-2",
@@ -1386,7 +1780,8 @@
     "da": [
      "Le impronte nei residui",
      "Le due colonne gemelle"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "pratica-ventaglio",
@@ -1398,7 +1793,8 @@
     "da": [
      "Le previsioni a ventaglio",
      "Errori che si ripetono nel tempo"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio27-II-002.2",
@@ -1409,7 +1805,8 @@
     "s": "Togliendole insieme l’errore sale da 100 a 120: F = 4,7, troppo per essere un caso.",
     "da": [
      "Due coefficienti alla prova insieme"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio-Nu2-3",
@@ -1421,7 +1818,8 @@
     "da": [
      "Dalle probabilità alle quote",
      "Il rischio raddoppia. Ma quale?"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "pratica-soglia",
@@ -1432,7 +1830,8 @@
     "s": "Se una frode persa costa 500 € e un controllo 20, conviene controllare già dal 4%.",
     "da": [
      "La fila dei controlli"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio27-II-004.1",
@@ -1444,7 +1843,8 @@
     "da": [
      "Il punto che sposta la retta",
      "Il settore che vale zero"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio-Nu2-4",
@@ -1456,7 +1856,8 @@
     "da": [
      "Il passato e la previsione",
      "Una coda di ordini che si sgonfia"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "pratica-stagionale",
@@ -1469,7 +1870,8 @@
      "La gelateria a dicembre",
      "Riportare la previsione in euro",
      "Crescita costante in unità o percentuale"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "studio27-II-005.3",
@@ -1483,7 +1885,8 @@
      "Prevedere le variazioni di un indice",
      "Una scossa lascia effetti permanenti",
      "Due prezzi seguono un equilibrio comune"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio27-II-005.13",
@@ -1494,7 +1897,8 @@
     "s": "Dopo un −3% il modello si aspetta 2 punti di oscillazione. In una settimana calma 0,8.",
     "da": [
      "La volatilità dopo una sorpresa"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio27-II-005.5",
@@ -1508,7 +1912,8 @@
      "Quale previsione sbaglia di meno",
      "La stessa relazione dopo una riforma",
      "Un modello per il prossimo rimborso"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio-Nu2-5",
@@ -1520,7 +1925,8 @@
     "da": [
      "Imparare senza memorizzare",
      "Il modello che ha copiato il registro"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "pratica-cluster",
@@ -1531,7 +1937,8 @@
     "s": "Gli stessi dodici clienti possono fare due gruppi se misuri in euro e tre se misuri in migliaia.",
     "da": [
      "Trova le tribù dei clienti"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio-Nu2-6",
@@ -1543,7 +1950,8 @@
     "da": [
      "Contare gli errori utili",
      "Un algoritmo preciso che si perde le frodi"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "pratica-futuro",
@@ -1555,7 +1963,8 @@
     "da": [
      "La colonna che conosce il futuro",
      "La notizia era già disponibile"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio27-II-007.1",
@@ -1568,7 +1977,8 @@
      "Dalla domanda alla verifica del modello",
      "Che cosa nasconde la media",
      "Quanto pesa una parola rara"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "studio-Nu2-7",
@@ -1580,7 +1990,8 @@
     "da": [
      "Una strategia troppo bella",
      "La strategia vincente fra cento tentativi"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "pratica-sopravvissuti",
@@ -1591,7 +2002,8 @@
     "s": "Quattro fanno +10%, il quinto −50% e chiude. Chi guarda i rimasti vede +10%, la media vera è −2%.",
     "da": [
      "Il campionato dei fondi scomparsi"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "studio27-II-042.2",
@@ -1603,7 +2015,8 @@
     "da": [
      "La prova che resta segreta",
      "Quanto dura il ritorno al massimo"
-    ]
+    ],
+    "m": 6
    },
    {
     "id": "studio27-II-042.5",
@@ -1616,7 +2029,8 @@
      "La crisi di ieri sul portafoglio odierno",
      "Scenari che mancano nell’archivio",
      "È il modello o il sorteggio"
-    ]
+    ],
+    "m": 5
    },
    {
     "id": "finale-Nu2",
@@ -1627,7 +2041,8 @@
     "s": "Compra alla chiusura del giorno dell’annuncio, ma l’annuncio esce dopo la chiusura.",
     "da": [
      "Prova finale · La strategia che legge il futuro"
-    ]
+    ],
+    "m": 7
    }
   ]
  }

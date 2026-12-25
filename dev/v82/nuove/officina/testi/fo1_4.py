@@ -73,7 +73,7 @@ L('Fo1',4,2,
  stima("In banca un consulente ti propone un fondo, cioè una cassa comune che investe i soldi di tanti. Dice: «Il mio consiglio è gratis». Il fondo costa l'1,8% l'anno. La metà di quel costo va alla banca. Tu ci metti 20.000 €. Mettiamo che restino sempre 20.000.","In dieci anni, quanti euro arrivano alla banca?",0,4000,50,1800,200,"€",
   "1.800 €, cioè 180 € ogni anno. Li paghi tu, dentro il costo del fondo. Nessuno ti manda una fattura, e così sembra gratis.",esito="Alla banca"),
  guarda(fig('barre',max=400,r=[["Il fondo ti prende",[[360,'g','360']],"360 €"],["Dove vanno i 360 €",[[180,'n','fondo'],[180,'c','banca']],"180 + 180"],["Se il consiglio lo paghi tu",[[40,'n',''],[200,'l','consulente']],"240 €"]],leg=[['g',"quello che paghi in un anno"],['n',"alla società del fondo"],['c',"alla banca che lo vende"],['l',"al consulente"]]),None,None),
- fai('indagine',"È il foglio che la banca manda una volta l'anno. Quest'anno hai messo 8.000 € in un fondo, comprato con il suo consiglio. Un **pagamento da terzi** è un pagamento che arriva da un altro: qui, dal fondo.","Quali sono i soldi andati alla banca? Trova tutte le righe","",
+ fai('indagine',"È il foglio che la banca manda una volta l'anno. Quest'anno hai messo 8.000 € in un fondo, comprato con il suo consiglio. Un **pagamento da terzi** è un pagamento che arriva da un altro: qui, dal fondo.","Trova tutte le righe con i soldi andati alla banca","",
   indizi=dict(titolo="I tuoi costi del 2026",righe=[
    ["Consulenza","0 €",0,"-"],
    ["Spese di ingresso","80 €",1,"-"],
