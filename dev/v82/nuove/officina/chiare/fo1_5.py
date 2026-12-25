@@ -72,7 +72,7 @@ S('Fo1-5-2',t="Perché il rischio 4 è quattro volte il 2",ft="Quanto oscilla un
 
 S('Fo1-5-3',t="Perché due copie uguali danno 250 € di differenza",ft="Due fondi inventati, lo stesso elenco",
  p=[("Cerchi «azioni del mondo», e ne trovi decine","Un **indice** è un elenco di aziende già fatto, con scritto quanto conta ognuna. Molti fondi, cioè casse comuni che comprano per tanti, copiano lo stesso.",None,None),
-    ("Prima riga: che cosa copia","Salvia e Timo copiano tutti e due le azioni di tutto il mondo. Allora si possono confrontare. Se uno copiasse solo l'America, no.",None,1),
+    ("Prima riga: che cosa copia","Salvia e Timo copiano tutti e due le azioni di tutto il mondo. Allora si possono confrontare.",None,1),
     ("Seconda riga: costano uguale","Il **costo annuo** è la parte che il fondo si tiene ogni anno. È già tolta dal prezzo. Mettiamo lo 0,20%.\n#su 100 €, tutti e due|100 × 0,20%|0,20 €",None,2),
     ("Terza riga: uno copia meglio","Mettiamo che l'elenco salga del 6%. Con 100 € dovresti averne 106. I fondi restano indietro: su 100 €, 0,10 punti sono 0,10 €.\n#l'elenco|100 + 6|106 €\n#Salvia|106 − 0,10|105,90 €\n#Timo|106 − 0,25|105,75 €",None,3),
     ("Si chiama scarto dall'indice","È di quanto il fondo resta indietro in un anno. Dentro ci sono costo, spese e tasse sui dividendi. Salvia recupera qualcosa prestando i suoi titoli ad altri, che pagano.",None,3),
@@ -80,7 +80,7 @@ S('Fo1-5-3',t="Perché due copie uguali danno 250 € di differenza",ft="Due fon
     ("In dieci anni sono quasi 250 €","Dieci anni vuol dire moltiplicare dieci volte: si scrive con un 10 piccolo in alto. Timo fa il 5,75%, quindi per 1,0575.\n#Salvia|10.000 × 1,059^10|17.740,24 €\n#Timo|10.000 × 1,0575^10|17.490,56 €\n#la differenza|17.740,24 − 17.490,56|249,68 €",None,8),
     ("Dopo le tasse sono circa 185 €","Mettiamo che tu venda, e paghi il 26% sul guadagno. Quei 249,68 € sono tutti guadagno in più.\n#le tasse|249,68 × 26%|64,92 €\n#in tasca|249,68 − 64,92|184,76 €",None,8),
     ("Copiare bene non ti protegge","Mettiamo che l'elenco perda il 20% in un anno. Scendono tutti e due, e in più ognuno ha il suo scarto.\n#Salvia|10.000 × (1 − 20% − 0,10%)|7.990 €\n#Timo|10.000 × (1 − 20% − 0,25%)|7.975 €",None,3),
-    ("Le altre quattro righe","Toglie l'effetto del dollaro? Tiene i dividendi, o te li versa? Compra le azioni, o fa un accordo con una banca? È grande? Se è piccolo può chiudere, e ti ridà il valore di quel giorno.",None,[4,5,6,7]),
+    ("Le altre quattro righe","Toglie l'effetto del dollaro? Tiene i dividendi, o te li versa? Compra le azioni, o si accorda con una banca? È grande? Se è piccolo può chiudere: ti ridà il valore di quel giorno.",None,[4,5,6,7]),
     ("Quanto ha reso l'anno scorso non è tra le sette","Quel numero dice quale elenco è salito, e l'anno è già passato. Tra due copie dello stesso elenco conta quanto restano indietro, meglio se in più anni.",None,[1,3]),
     ("Circa 250 € in più, con le stesse aziende","Sono 249,68. Costavano uguale, ma Salvia restava indietro di meno. Per questo dopo il costo si guarda lo scarto.",None,[3,8])],
  q="Prima guarda che cosa copia. Tra due che copiano lo stesso indice, scegli guardando di quanto restano indietro, non quanto hanno reso l'anno scorso.",

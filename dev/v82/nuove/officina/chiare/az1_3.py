@@ -1,6 +1,6 @@
 """Le spiegazioni del capitolo 3 di Az1. Ogni numero ha accanto il conto che lo fa nascere: «#che cos'è|il conto|il risultato».
 Le aziende dei conti in piccolo sono inventate. Il 2008, LONGi e le compagnie aeree sono fatti, con la data nel testo."""
-S('Az1-3-1',t="Perché i detersivi perdono 18 $ e tutte le altre 38",ft="Erano 100. Quanti ne restano dopo la crisi?",
+S('Az1-3-1',t="Perché i detersivi perdono 18 $, e la Borsa intera 38",ft="Erano 100. Quanti ne restano dopo la crisi?",
  p=[("In un anno difficile rimandi la bici, non il detersivo","Hai paura di perdere il lavoro. La bici nuova può aspettare, il bucato no. Così chi fa bici perde molti clienti, chi fa detersivi quasi nessuno.",None,None),
     ("In piccolo: due aziende che guadagnano uguale","Mettiamo che incassino 100 € l'una. Ne spendono 60 in materiali. Altri 30 € sono **spese fisse**, come affitto e stipendi: si pagano anche se vendi meno.\n#a ciascuna restano|100 − 60 − 30|10 €",None,None),
     ("I detersivi vendono il 2% in meno","Mettiamo che in crisi vendano il 2% in meno. I materiali scendono con le vendite: sono sempre 60 € ogni 100. Le spese fisse no.\n#incassa||98 €\n#paga i materiali|98 × 60%|58,80 €\n#resta|98 − 58,80 − 30|9,20 €\n#il guadagno cala del|(10 − 9,20) ÷ 10|8%",None,[1,2]),
@@ -45,7 +45,7 @@ S('Az1-3-2',t="Perché vendono di più e guadagnano meno",ft="Quattro aziende, u
     ("È successo davvero, nel 2024","Nel mondo, ogni 100 pannelli montati l'anno prima, se ne montano circa 133. LONGi, per esempio, uno dei produttori più grandi, perde 8,62 miliardi di yuan, la moneta cinese. L'anno prima guadagnava.",None,None),
     ("Il guadagno scende da 500 a 350 €","Vendono di più, ma su ogni pannello resta la metà.\n#su un pannello|90 − 80|10 €\n#su tutti e 35|35 × 10|350 €\n#in meno|(500 − 350) ÷ 500|30%\nI soci si dividono questo guadagno: il settore è cresciuto, la loro parte no.",None,[5,6])],
  q="La crescita arriva ai soci solo se qualcosa tiene fuori gli altri. Quando leggi «questo mercato crescerà», cerca chi sta aprendo fabbriche.",
- err="Far crescere il guadagno del 20%, come il settore. #in più, sembra|500 × 20%|100 €\n#in tutto, sembra|500 + 100|600 €\n#quello vero|35 × (90 − 80)|350 €\nIl prezzo non resta fermo, se tutti costruiscono.",
+ err="Far crescere il guadagno del 20%, come il settore.\n#in più, sembra|500 × 20%|100 €\n#in tutto, sembra|500 + 100|600 €\n#quello vero|35 × (90 − 80)|350 €\nIl prezzo non resta fermo, se tutti costruiscono.",
  tr="La domanda da fare non è «quanto cresce?», ma «chi altro lo ha letto?».",
  e="In una piazza un solo furgone vende panini. Ne vende 80 al giorno, e su ognuno tiene 3 €. La piazza si riempie: adesso si vendono 150 panini. Però i furgoni sono tre, e per avere clienti tengono 1,50 € a panino.\n#prima|80 × 3|240 € al giorno\n#panini a testa, adesso|150 ÷ 3|50\n#adesso|50 × 1,50|75 € al giorno\nI clienti sono quasi il doppio, e lui guadagna meno di un terzo.",
  fatto="Vince chi costruisce poco e trova qualcosa che gli altri non hanno: il campo coperto. Chi costruisce tanto fa scendere il prezzo anche a sé stesso.",

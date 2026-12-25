@@ -27,7 +27,7 @@ ck(240*.3+60*.8-90,30); ck(240*.8*.3+60*.8-90,15.6); ck(240*.8*.3+60*.8*.8-90,6)
 ck(300*.26,78)
 L('Az1',3,1,
  stima("In una crisi molti rimandano l'auto nuova, ma il detersivo lo comprano ancora. È il 2008. Chi mette 100 $ in **azioni**, cioè pezzi di aziende, di tutte le 500 più grandi d'America, a fine anno ne ritrova circa 62.","E chi li mette solo in quelle che vendono cibo e detersivi?",0,150,1,82,7,"$",
-  "Circa 82 $. Perde anche lui, ma meno della metà degli altri.",esito="Ne ritrova"),
+  "Circa 82 $. Perde anche lui, ma meno della metà di chi le ha comprate tutte.",esito="Ne ritrova"),
  guarda(barre([["Detersivi: vendite",[[98,'a'],[2,'n']],"98"],["Detersivi: guadagno",[[92,'m'],[8,'n']],"92"],["Bici: vendite",[[80,'a'],[20,'n']],"80"],["Bici: guadagno",[[20,'c'],[80,'n']],"20"],
    ["Azioni 2008: tutte le 500",[[62,'l'],[38,'n']],"62"],["Azioni 2008: cibo e detersivi",[[82,'g'],[18,'n']],"82"]],max=100,leg=[['n',"quello che si perde"]]),None,None),
  fai('abbina',"","","",coppie=[

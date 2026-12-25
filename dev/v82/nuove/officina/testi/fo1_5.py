@@ -66,8 +66,7 @@ gr=lambda *q:[SU[i]-GIU[i] if i+1 in q else 0 for i in range(7)]
 SCALA=fig('colonne',x=[str(i) for i in range(1,8)],s=[["","n",GIU],["","l",gr(1,3,5,6,7)],["","a",gr(2)],["","g",gr(4)]],et='p',leg=[['a',"rischio 2"],['g',"rischio 4"],['l',"gli altri"]],nota="La parte colorata è l'altezza vera di ogni gradino. Il 7 parte dall'80% e non ha un tetto: qui è tagliato a 100.",lab="I sette gradini del rischio: fino a 0,5, 5, 12, 20, 30, 80 per cento e oltre")
 L('Fo1',5,2,
  stima("Ogni fondo ha un documento ufficiale con un numero di rischio, da 1 a 7. Con il 2, in un anno il prezzo di solito si muove al massimo del 5%, in su o in giù.","E con il 4, fino a quanto si muove di solito?",0,60,1,20,3,"%",
-  "Fino al 20%: quattro volte tanto. I gradini di questa scala non sono alti uguali.",esito="Fino al",
-  fig=fig('foglio',titolo="Il documento",schermo=["Fondo Quercia","4 su 7","il suo rischio"],righe=[["Compra","azioni"],["Tienilo","5 anni"]])),
+  "Fino al 20%: quattro volte tanto. I gradini di questa scala non sono alti uguali.",esito="Fino al"),
  guarda(SCALA,None,None),
  fai('documento',"","","Un numero, una perdita, una spesa, una data. In tre pagine c'è quasi tutto quello che ti serve per dire sì o no.",
   parti=[
