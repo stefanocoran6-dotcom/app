@@ -183,7 +183,7 @@
 .esito{padding:13px 16px;border-radius:18px;background:#eef3fc;color:#121b2f;display:grid;gap:6px;font-size:16px;line-height:1.4}
 .esito.si{background:#d5f7e9}.esito.no{background:#ffe1e7}.esito.viola{background:#e9dfff}
 .numeri{display:flex;gap:10px}
-.numeri p{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;border:2.2px solid var(--nero);border-radius:17px;background:#fff;color:#121b2f;padding:8px 13px;font-size:15px;font-weight:700;line-height:1.2}
+.numeri p{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 8px;border:2.2px solid var(--nero);border-radius:17px;background:#fff;color:#121b2f;padding:8px 13px;font-size:15px;font-weight:700;line-height:1.2}
 .numeri b{font-size:clamp(19px,5.600vw,25px);letter-spacing:-.025em;line-height:1.15;overflow-wrap:anywhere}
 .numeri .si{background:#85eabe}
 .cartello{justify-self:start;padding:4px 13px;border-radius:99px;background:#fff;color:#121b2f;border:2.2px solid var(--nero);font-size:14.500px;font-weight:800;line-height:1.4}
