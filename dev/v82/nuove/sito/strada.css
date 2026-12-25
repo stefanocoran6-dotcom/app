@@ -70,7 +70,7 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .testa{position:relative;height:calc(var(--h) - 26px);padding:calc(var(--su) + 56px) max(20px,calc(var(--mezzo,50vw) - 280px)) 0}
 .testa h1{max-width:560px;text-shadow:0 0 14px var(--tinta),0 0 14px var(--tinta)}
 .notte .testa h1{text-shadow:0 2px 12px #120a30}
-.luogo{font-size:14.500px;line-height:1.2;font-weight:740;margin:0 0 3px;opacity:.86}
+.luogo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.500px;line-height:1.2;font-weight:740;margin:0 0 3px;opacity:.86}
 .freccia{position:absolute;z-index:4;top:calc(var(--h) - var(--pav) - 74px);width:44px;height:44px;display:none!important;place-items:center;border-radius:50%!important;background:#fffffff0!important;color:#191b21!important;transform:translate3d(0,var(--sy),0)}
 .freccia.sx{left:14px}.freccia.dx{right:14px}.freccia span{display:grid}
 @media (hover:hover) and (pointer:fine){.freccia:not([hidden]){display:grid!important}}

@@ -6,6 +6,8 @@ La nuova versione si sviluppa nel ramo `claude/trusting-franklin-dfnqr1` e parte
 
 I disegni in 3D di quella versione sono stati scartati e rifatti nello stile di Rally. Chi li rivolesse li trova, sorgenti compresi, nel commit `babe2ae`. L'ultima versione online con i disegni in 3D, notizie del 25 dicembre comprese, è il commit `d6e76da`: i disegni di Rally sono andati online il 25 dicembre 2026.
 
+La città dei monumenti (Torre Eiffel, Pisa, Rialto…), il corso «Fondi ed ETF» riscritto e la scritta «Capitolo 1 di 7» sono arrivati dopo, il 25 dicembre 2026. L'ultima versione online senza di loro è il commit `955ba24`. Per rimettere solo la città di prima, senza toccare il resto, basta che in `dev/v82/nuove/sito/apri.js` la funzione `citta` usi direttamente l'elenco delle strade (`inCitta`).
+
 ## Per tornare indietro
 
 Basta chiedere a Claude «torna alla versione del backup d712589». A mano: un commit nuovo su `main` con i file di quella versione, senza cancellare la storia.

@@ -1,0 +1,155 @@
+/* La città dei monumenti. Tutto vale solo dentro .mon */
+.mon,.mon *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+.mon button,.mon input{font:inherit;color:inherit;border:0;background:none;border-radius:0}
+.mon button{cursor:pointer;text-align:left;touch-action:manipulation}
+.mon ul,.mon ol{list-style:none}
+.mon [hidden]{display:none!important}
+.mon :focus-visible{outline:3px solid #2f7cf6;outline-offset:3px;border-radius:14px}
+.mon section:focus-visible{outline:0}
+.mon{--nero:#191b21;color:#121b2f;font:600 17px/1.4 Bricolage,"Avenir Next",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;--su:max(12px,calc(var(--sat,env(safe-area-inset-top,0px)) + 6px));--giu:max(12px,env(safe-area-inset-bottom,0px));--tinta:#96e9cb;--carta:#f4fbf8;position:absolute;inset:0;z-index:0;overflow:hidden;background:#a9daff;touch-action:none}
+.mon #tela,.mon .lampo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mon #tela{opacity:0}
+.mon.pronta #tela{opacity:1}
+.mon .lampo{z-index:1}
+.mon .astro{position:absolute;z-index:2;border-radius:50%}
+
+/* testata: la stessa della strada, un segmento per argomento */
+.mon .testata{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:8px;padding:var(--su) 14px 8px}
+.mon .tasto{flex:none;height:44px;min-width:44px;display:grid;place-items:center;border-radius:14px;background:#fffffff0;color:#191b21}
+.mon .dove{flex:1;display:grid;align-content:center;gap:4px;min-height:44px;padding:0 11px;border-radius:14px;background:#fffffff0;color:#191b21;text-align:left}
+.mon .dove.fermo{cursor:default}
+.mon .dove.fermo .giu{display:none}
+.mon .giu{flex:none;display:grid}
+.mon #luna.attesa svg{animation:attesa .9s linear infinite}
+@keyframes attesa{to{transform:rotate(360deg)}}
+.mon .tacche{display:flex;gap:2px}
+.mon .tacche i{position:relative;flex:1;height:8px;border:1.800px solid var(--nero);border-radius:9px;background:#fff;overflow:hidden;transition:flex .3s}
+.mon .tacche i.fatta{background:var(--nero)}
+.mon .tacche i.qui{background:#ffda48;flex:1.8}
+.mon .tacche u{position:absolute;inset:0 auto 0 0;background:var(--nero)}
+.mon .conta{display:flex;align-items:center;gap:4px;font-size:14.500px;line-height:1.15;font-weight:780}
+.mon .conta>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon .titolo{position:absolute;z-index:3;left:20px;right:20px;top:calc(var(--su) + 56px);pointer-events:none;transition:opacity .25s}
+.mon .titolo p{font-size:14.500px;line-height:1.2;font-weight:740;margin-bottom:3px;opacity:.86}
+.mon .titolo h1{font-size:29px;line-height:1.06;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.mon.stretto .titolo{display:none}
+
+/* i simboli da toccare: il disegno sta nella tela, qui c'è il posto per il dito */
+.mon .posti{position:absolute;inset:0;z-index:2}
+.mon .posto{position:absolute;left:0;top:0;border-radius:16px}
+.mon .posto:focus-visible{outline-offset:0}
+.mon .riprendi{position:absolute;z-index:4;left:12px;right:12px;bottom:calc(var(--giu) + 74px);height:62px;display:grid;grid-template-columns:44px 1fr 44px;gap:11px;align-items:center;padding:0 8px 0 9px;border:2.500px solid var(--nero);border-radius:21px;background:#fff;box-shadow:0 4px 0 var(--nero);transition:transform .28s cubic-bezier(.3,.9,.4,1),opacity .2s}
+.mon .riprendi:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nero)}
+.mon .riprendi small{display:block;font-size:13.500px;line-height:1.2;font-weight:680;color:#4b5670}
+.mon .riprendi b{display:block;font-size:17px;line-height:1.16;font-weight:800;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon .riprendi .faccia{width:44px;height:46px;overflow:hidden}
+.mon .riprendi .faccia svg{display:block;width:44px;height:auto}
+.mon .riprendi .va{width:44px;height:44px;border-radius:14px;background:#ffda48;display:grid;place-items:center}
+.mon.vicino .riprendi{transform:translateY(190px);opacity:0;pointer-events:none}
+.mon.vicino .titolo{opacity:0}
+.mon.vicino .posti{pointer-events:none}
+.mon .frecce{position:absolute;z-index:8;right:18px;top:calc(var(--meta,44%) - 24px);display:flex;gap:8px;transform:translateY(70vh);transition:transform .5s cubic-bezier(.22,.95,.32,1);visibility:hidden}
+.mon.vicino:not(.festeggia):not(.obiettivi) .frecce{transform:none;visibility:visible}
+.mon .freccia{width:46px;height:46px;display:grid;place-items:center;border:2.500px solid var(--nero);border-radius:15px;background:#fff;color:#121b2f;box-shadow:0 4px 0 var(--nero)}
+.mon .freccia:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nero)}
+.mon .freccia[disabled]{color:#b9bfd0}
+.mon .fumetto{position:absolute;z-index:4;max-width:290px;pointer-events:none;background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:18px 18px 4px 18px;padding:9px 13px;font-size:15.500px;line-height:1.3;font-weight:700;text-wrap:balance;animation:arriva .3s cubic-bezier(.2,.9,.3,1.200)}
+@keyframes arriva{from{opacity:0;transform:translateY(12px) scale(.96)}}
+
+/* il cartello: la tavoletta si stacca dalla città e si pianta sul foglio */
+.mon .cartello{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 17px 5px;border:2.500px solid var(--nero);border-radius:15px;background:#fff;box-shadow:0 4px 0 var(--nero);font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:#121b2f}
+.mon .cartello.ora{background:#ffda48}
+.mon .cartello.fatto{background:var(--tinta)}
+.mon .vola{position:absolute;z-index:9;left:0;top:0;transform-origin:50% 50%;pointer-events:none}
+.mon .foglio{position:absolute;z-index:7;left:0;right:0;bottom:0;top:var(--meta,44%);display:flex;flex-direction:column;background:var(--carta);border-radius:28px 28px 0 0;transform:translateY(calc(100% + 40px));transition:transform .5s cubic-bezier(.22,.95,.32,1),top .5s cubic-bezier(.22,.95,.32,1),background .3s}
+.mon .foglio.su{transform:none}
+.mon .foglio>.cartello{position:absolute;left:18px;top:-24px;z-index:2}
+.mon .foglio>.cartello.attende{visibility:hidden}
+.mon .corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:34px 20px 18px;touch-action:pan-y}
+.mon .corpo::-webkit-scrollbar{display:none}
+.mon .dati{font-size:14.500px;line-height:1.3;font-weight:680;color:#4b5670}
+.mon .corpo h2{font-size:26px;line-height:1.09;font-weight:800;letter-spacing:-.028em;text-wrap:balance;margin:3px 0 14px}
+.mon .corpo h3{font-size:16px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 9px}
+.mon .sai{display:grid;gap:9px}
+.mon .sai li{display:grid;grid-template-columns:22px 1fr;gap:9px;font-size:16.500px;line-height:1.3;font-weight:640;text-wrap:pretty}
+.mon .sai svg{margin-top:1px;color:#1f9465}
+.mon .altro{margin-top:22px;padding-top:18px;border-top:2.500px dotted #121b2f38}
+.mon .altro p{font-size:16px;line-height:1.42;font-weight:600;text-wrap:pretty}
+.mon .altro p+p{margin-top:9px}
+.mon .altro .dati{margin:-6px 0 9px}
+.mon .voci{display:grid;gap:8px}
+.mon .voce{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:100%;min-height:54px;padding:8px 12px 8px 15px;border-radius:17px;background:#fff;font-size:16px;line-height:1.2;font-weight:760}
+.mon .voce small{display:block;margin-top:2px;font-size:14px;line-height:1.25;font-weight:640;color:#4b5670}
+.mon .fare{flex:none;padding:11px 16px calc(var(--giu) + 2px);background:var(--carta);box-shadow:0 -14px 14px -4px var(--carta);position:relative}
+.mon .cta{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:8px 18px;border:2.500px solid var(--nero);border-radius:19px;background:#ffda48;box-shadow:0 4px 0 var(--nero);font-weight:800;font-size:19px;letter-spacing:-.01em;text-align:center;color:#121b2f}
+.mon .cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nero)}
+.mon .gioco{display:block;width:100%;min-height:44px;margin-top:7px;text-align:center;font-size:15px;font-weight:700;color:#4b5670;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+@media (max-height:719px){.mon .fare{display:grid;grid-template-columns:1fr auto;gap:10px}.mon .fare .gioco{width:auto;min-height:56px;margin:0;padding:0 14px;border:2.500px dashed #121b2f7a;border-radius:19px;text-decoration:none;font-size:15px}.mon .gioco span{display:none}.mon .gioco:not([data-citta]){text-transform:capitalize}.mon .fare .gioco[data-citta]{border-color:#0000;padding:0 6px;text-decoration:underline}}
+.mon .capi{display:flex;gap:4px;margin:0 0 15px}
+.mon .capi i{flex:1;height:11px;border:2.200px solid var(--nero);border-radius:9px;background:#fff}
+.mon .capi i.fatta{background:var(--nero)}
+.mon .capi i.qui{background:#ffda48}
+.mon .capi.grandi{margin:2px 0 14px}
+.mon .capi.grandi i{height:14px}
+.mon .piano{font-size:16.500px;line-height:1.4;font-weight:600;text-wrap:pretty}
+
+/* la riga dell'obiettivo */
+.mon .tappa{margin:-3px 0 16px;padding:10px 13px 11px;border-radius:16px;background:#ffe88a;font-size:15.500px;line-height:1.32;font-weight:620;text-wrap:pretty}
+.mon .tappa b{display:block;font-size:16.500px;font-weight:800;letter-spacing:-.01em}
+.mon .tappa.fuori{background:#121b2f14}
+.mon .dopo{margin:-5px 0 13px;font-size:15px;line-height:1.3;font-weight:680;color:#4b5670;text-wrap:pretty}
+.mon .dopo+.dopo{margin-top:-9px}
+.mon .lista.corta{padding:0 0 4px}
+
+/* i capitoli, chiusi finché non li chiedi */
+.mon summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin:-10px 0;cursor:pointer;list-style:none;touch-action:manipulation}
+.mon summary::-webkit-details-marker{display:none}
+.mon summary h3{margin:0!important}
+.mon summary svg{transition:transform .2s}
+.mon details[open] summary svg{transform:rotate(180deg)}
+.mon .lista{display:grid;gap:11px;padding-top:18px}
+.mon .lista li{display:grid;grid-template-columns:26px 1fr;gap:11px;align-items:start;font-size:16px;line-height:1.3;font-weight:640;text-wrap:pretty}
+.mon .lista i{display:grid;place-items:center;width:26px;height:26px;margin-top:-2px;border-radius:13px;background:#121b2f14;font-style:normal;font-size:14px;font-weight:800}
+.mon .lista .fatta i{background:#1f9465;color:#fff}
+.mon .lista .serve i{background:#ffda48}
+.mon .lista .serve span{font-weight:800}
+
+/* gli obiettivi */
+.mon .corpo.alto{padding-top:24px}
+.mon .corpo.alto .voci{padding-bottom:calc(var(--giu) + 6px)}
+.mon .scopo{min-height:62px;box-shadow:inset 0 0 0 2px #121b2f1c}
+.mon .scopo i{width:28px;height:28px;display:grid;place-items:center;border-radius:14px;box-shadow:inset 0 0 0 2px #121b2f3d}
+.mon .scopo i svg{width:17px;height:17px;opacity:0}
+.mon .scopo.on{background:#ffda48;box-shadow:inset 0 0 0 2.500px var(--nero)}
+.mon .scopo.on i{background:var(--nero);color:#fff;box-shadow:none}
+.mon .scopo.on i svg{opacity:1}
+.mon .scopo.on small{color:#3b3410}
+
+/* la notte */
+.mon .voce.buio{background:#28306f;color:#fff}
+.mon .voce.buio small{color:#cfd5ff}
+.mon .voce.buio svg{color:#ffda48}
+.mon .corso{align-items:start}
+.mon .corso svg{margin-top:2px}
+.mon .chiede{font-weight:740!important}
+.mon.muta .titolo{opacity:0;transition:none}
+.mon.notte .titolo{color:#fff7e3}
+.mon.notte .foglio{color:#fff}
+.mon.notte .dati,.mon.notte .voce small,.mon.notte .gioco{color:#ccd2ff}
+.mon.notte .voce{background:#3a4390}
+.mon.notte .altro{border-color:#ffffff45}
+.mon.notte .chiede{color:#ffe27e!important}
+.mon.notte .gioco:not([data-citta]){border-color:#ffffff80}
+.mon .cartello.spento{background:#4d57ad;color:#fff}
+.mon .cambia{animation:cambia .34s cubic-bezier(.2,.8,.3,1)}
+.mon .arriva .cambia{animation:cambia .3s .26s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cambia{from{opacity:0;transform:translateX(var(--da,26px))}}
+.mon .avviso{position:absolute;z-index:12;left:22px;right:22px;bottom:calc(var(--giu) + 82px);padding:12px 16px;border-radius:17px;background:#121b2f;color:#fff;font-size:15.500px;line-height:1.32;font-weight:660;text-align:center;text-wrap:balance;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s;pointer-events:none}
+.mon .avviso.su{opacity:1;transform:none}
+@media (max-width:350px){.mon .conta{font-size:12.500px;letter-spacing:-.02em}.mon .riprendi{grid-template-columns:36px 1fr 44px;gap:8px;padding-left:7px}.mon .riprendi .faccia,.mon .riprendi .faccia svg{width:36px}.mon .riprendi .faccia{height:38px}.mon .riprendi b{font-size:15px;letter-spacing:-.025em}.mon .dove{padding:0 8px}.mon .testata{gap:6px;padding-left:10px;padding-right:10px}}
+.mon .annuncio{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.mon,.mon *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (min-width:351px) and (max-width:374px){.mon .riprendi b{letter-spacing:-.03em}.mon .conta{font-size:13.500px;letter-spacing:-.02em}}
+@media (max-width:350px){.mon .conta{letter-spacing:-.04em}}
+/* sul computer la città resta alta e stretta, come un quadro appeso: la strada sale, non si allarga */
+@media (min-width:700px){.mon{left:50%;right:auto;top:18px;bottom:18px;width:min(calc(100% - 36px),calc((100vh - 36px)*.68));transform:translateX(-50%);border-radius:36px;box-shadow:0 0 0 3px #191b21}.mon .riprendi{bottom:18px}}

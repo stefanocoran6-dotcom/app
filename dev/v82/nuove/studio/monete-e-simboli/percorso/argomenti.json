@@ -807,51 +807,53 @@
   ],
   "lez": [
    [
-    "Quante quote hai?",
+    "Quota da 10 € o da 50: quale conviene?",
     "Valutare l’effetto dell’emissione sulle quote esistenti",
-    "Cento titoli e un solo guasto"
+    "200 titoli o 40: chi rischia di più?",
+    "La società del fondo fallisce: e i tuoi 1.000 €?"
    ],
    [
-    "Il vantaggio che sparisce",
-    "Chi ha spostato i pesi dell’indice?",
+    "+7% contro +6%: chi vince?",
+    "Un titolo raddoppia: il fondo deve comprarlo?",
     "Spiegare quando un peso cambia senza compravendite"
    ],
    [
-    "Due prezzi per una quota",
+    "Sullo schermo ci sono due prezzi",
+    "Costa 101 €: e dentro quanto c’è?",
     "Valutare gli ostacoli all’arbitraggio su ETF obbligazionari",
-    "La quota scende, il conto si riempie"
+    "La quota scende di 2 €: hai perso?"
    ],
    [
-    "Pagare ogni anno",
+    "Il costo scritto e quello pagato",
     "Anni investiti",
-    "Il costo nascosto tra denaro e lettera",
-    "Distinguere il prezzo indicativo dal prezzo eseguibile"
+    "Distinguere il prezzo indicativo dal prezzo eseguibile",
+    "Chi paga il consiglio?"
    ],
    [
-    "La valuta sulla schermata",
+    "+10% a New York: e a casa?",
     "Prevedere l’effetto del cambio sui titoli esteri",
-    "Sale a New York, perde in euro?"
+    "Rischio 4 su 7: è tanto o poco?",
+    "Sette etichette e un solo fondo giusto"
    ],
    [
-    "Due fondi, una posizione",
-    "Rimettere in equilibrio senza vendere",
+    "Compri un secondo fondo: rischi di meno?",
+    "700 di qua e 300 di là: devi vendere?",
     "Riconoscere il limite di un versamento per riequilibrare",
     "Ribilancia con un versamento"
    ],
    [
-    "La leva si azzera ogni sera",
+    "Promette il doppio: di che cosa?",
     "Identificare i rischi specifici della struttura di un ETF",
-    "Lo sconto che può sparire"
+    "Vale 100 e te lo danno a 90. Perché?"
    ],
    [
-    "Il piano di Nora",
-    "Nora e il mistero del prezzo medio",
+    "100 € al mese: in quanti pezzi?",
     "Individuare il peso degli acquisti nel costo medio",
-    "Prova finale · Un ordine o dodici?"
+    "Un ordine o dodici?"
    ]
   ],
-  "lezioni": 35,
-  "min": 8,
+  "lezioni": 37,
+  "min": 9,
   "prima": [
    {
     "k": "Ba2",

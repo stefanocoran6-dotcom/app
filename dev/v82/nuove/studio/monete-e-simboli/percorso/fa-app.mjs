@@ -1,0 +1,14 @@
+// Prepara i dati della città dei monumenti per l'app: solo colori, il bianco lo calcola il telefono.  node fa-app.mjs  → sito/monumenti.json
+// Gira dal banco di lavoro, dove ci sono copia/strade.json e lavoro/corsi.json; prima vanno rifatti argomenti.py e obiettivi.py
+import fs from 'node:fs';import {D,V} from '../copia/pezzi/panorama-dati.mjs';
+const Q=new URL('./',import.meta.url).pathname,V82=process.env.SITO100??'/home/user/app/dev/v82/nuove/sito/',{gesso}=await import(V82+'mano.js'),{rally}=await import(V82+'mondi.js');
+const leggi=f=>JSON.parse(fs.readFileSync(Q+f,'utf8')),A=leggi('argomenti.json'),O=leggi('obiettivi.json'),mesci=(a,b,q)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-q)+parseInt(b.slice(i,i+2),16)*q).toString(16).padStart(2,'0')).join(''),senza=s=>s.replace(/\b(id="|url\(#|href="#)[^")]+/g,'$1');
+const CARTA={},pulito=o=>{const{g,...r}=o;(o.c.match(/#[0-9a-f]{6}\b/gi)??[]).forEach(k=>CARTA[k.toLowerCase()]=gesso(k));const b=o.c.replace(/#[0-9a-f]{6}\b/gi,k=>CARTA[k.toLowerCase()]);if(senza(b)!==senza(g))throw Error('il bianco calcolato non è quello disegnato: '+(o.n??o.di??'terra'));return r};
+const LARGO=300,allarga=o=>{const f=s=>{let n=0;const r=s.replace(/M-60 ([\d.]+)C/g,(_,y)=>(n++,`M${-60-LARGO} ${y}H-60C`)).replace(/1140 ([\d.]+)V([\d.]+)H-60Z/g,(_,y,g)=>(n++,`1140 ${y}H${1140+LARGO}V${g}H${-60-LARGO}Z`));if(n!==6)throw Error('collina diversa dal previsto: '+n);return r};return{...o,c:f(o.c),g:f(o.g),box:[30-60-LARGO,o.box[1],1200+2*LARGO-60,o.box[3]]}};
+const q=[.46,.32,.18,.07,0],M={W:D.W,H:D.H,verde:V(0)[0],lilla:gesso(V(0)[0]),via:D.via.map(([x,y])=>[+x.toFixed(1),+y.toFixed(1)]),righe:D.righe.map((r,i)=>({y:r.y,c:r.c,k:[V(q[i])[0],mesci(gesso(V(q[i])[0]),'#867ac4',.25)],terra:pulito(allarga(r.terra)),dietro:r.dietro.map(pulito),chi:r.chi.map(pulito)}))};
+for(const k of['cielo','monti','lontana','nuvole','sole','davanti'])M[k]=pulito(k==='lontana'?allarga(D[k]):D[k]);
+const POSE=Object.fromEntries(['calmo','indica','festeggia'].map(k=>[k,fs.readFileSync(V82+`rally/${k}.svg`,'utf8')])),ABITI={};
+for(const a of A)ABITI[a.costume]??=Object.fromEntries(['indica','festeggia'].map(P=>{const I=[...rally(P,a.costume,100).matchAll(/src="([^"]*)"/g)].map(x=>x[1]);return[P,decodeURIComponent(I[1].replace(/^data:image\/svg\+xml,/,''))]}));
+// quello che l'app sa già (titoli dei capitoli, lezioni, minuti) arriva dall'app; le monete non ci sono
+const tieni=({id,k,n,cartello,domanda,sai,prima,notte,nota,poi,luogo,dove,storia,tinta,costume})=>({id,k,n,cartello,domanda,sai,prima,notte,nota,poi:poi.map(({k,fine,prima})=>({k,fine,prima})),luogo,dove,storia,tinta,costume});
+const out=JSON.stringify({A:A.map(tieni),O,M,CARTA,POSE,ABITI});fs.writeFileSync(V82+'monumenti.json',out);console.log((out.length/1024).toFixed(0)+' KB');

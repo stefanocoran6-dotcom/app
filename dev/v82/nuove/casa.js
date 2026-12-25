@@ -18,11 +18,12 @@ const prossima100=k=>corso94(mappa().corsi[k]).e;
 // Si va in una strada: diventa il tuo corso, a meno che non faccia già parte del tuo obiettivo
 // i capitoli ancora aperti l'ultima volta che si è vista la strada: servono a capire se uno è stato finito proprio adesso
 let aperti100=null;
-function vaiStrada100(nav,k,c){
+// tieni: chi ha scelto un obiettivo e dalla città entra in una strada che non ne fa parte, l'obiettivo lo conserva
+function vaiStrada100(nav,k,c,tieni){
  if(c)aperti100??=new Set();
  const C=mappa().corsi[k],r=attiva79(),e=prossima100(k);
  qui100(k,c||(e?.x.corso===C?e.x.n:1));
- if(r.caps.some(x=>x.corso===C))nav.tab('home');else fissa79(nav,rotta79(k));
+ if(r.caps.some(x=>x.corso===C)||tieni&&!r.course)nav.tab('home');else fissa79(nav,rotta79(k));
 }
 function Verso100({nav,code}){
  useEffect(()=>{vaiStrada100(nav,code)},[]);
@@ -42,11 +43,16 @@ function strada100(){
   meta:s.ripresa100?trova100('Ba1-1-1')?.id:null,serie:streakDays(),dopo:dopo&&{k:dopo.code,t:dopo.title},
   oggi:{minuti:todayMinutes(),meta:s.settings?.goalMin||10,fioche,ripasso:iniziato&&!ripassato,posta:s.stime95?.giorno!==dayKey()&&s.caffe95?.giorno!==dayKey()}};
 }
+// le lezioni di un capitolo come si vedono nella strada, e quante sono in tutto il corso (non cambiano mai mentre l'app è aperta)
+const lezioni100=(C,x)=>{const v=sezione91(x);return PROGRAMMA100[C.code]?v.filter(e=>e.nuova):v};
+const memoria100={},schede100=C=>memoria100[C.code]??=(()=>{const L=C.caps.flatMap(x=>lezioni100(C,x)),min=L.reduce((n,a)=>n+(a.min||a.l?.minutes||0),0);return {d:C.caps.map(x=>x.q),n:L.length,min:Math.max(1,Math.round(min/L.length))}})();
+// gli obiettivi che hanno le tappe nella città, con il nome che si legge nella scelta e quello del programma; gli altri si scelgono dalla pagina di sempre
+const META100=[['Casa e mutuo','Casa e mutuo'],['Preparare la pensione','La mia pensione'],['Il mio primo investimento','Il mio primo investimento'],['Capire le notizie','Capire le notizie'],['Difendermi dall’inflazione','Difendersi dall’inflazione']];
 /* tutta la città: quanto è colorato ogni posto di ogni corso */
 function citta100(){
- const s=s2get(),qui=dove100();
- return {qui,aree:mappa().cats.map(a=>({id:a.id,nome:a.nome,corsi:a.mat.flatMap(m=>m.corsi.map(C=>({k:C.code,t:C.title,m:m.nome,q:C.caps.map(x=>{
-  const v=sezione91(x),righe=PROGRAMMA100[C.code]?v.filter(e=>e.nuova):v,n=righe.filter(e=>statoPasso91(e,s)).length/righe.length;
+ const s=s2get(),qui=dove100(),r=attiva79(),meta=META100.find(m=>m[1]===r.title);
+ return {qui,scopo:meta?.[0]??null,altro:!r.course&&!meta?r.title:null,aree:mappa().cats.map(a=>({id:a.id,nome:a.nome,corsi:a.mat.flatMap(m=>m.corsi.map(C=>({k:C.code,t:C.title,m:m.nome,...schede100(C),q:C.caps.map(x=>{
+  const righe=lezioni100(C,x),n=righe.filter(e=>statoPasso91(e,s)).length/righe.length;
   return n<1?n*.92:PROGRAMMA100[C.code]&&!s.tetti100?.[C.code+'-'+x.n]?.92:1})})))}))};
 }
 // La ricerca di sempre. Una lezione che è stata riscritta si apre nella forma nuova
@@ -116,7 +122,10 @@ function Casa100({nav}){
  return html`<${Disegnata100} nav=${nav} tab="home" crea=${crea} altrimenti=${html`<${Learn82} nav=${nav}/>`}/>`;
 }
 function Citta100({nav}){
- const crea=(m,posto)=>m.citta(posto,{leggi:citta100,azioni:{indietro:nav.back,strada:(k,c)=>vaiStrada100(nav,k,c),cerca:q=>cerca100(nav,q),obiettivo:()=>nav.go('obiettivo79')}});
+ // la barra dei tasti si toglie quando si apre il foglio di un argomento; l'obiettivo si cambia restando qui
+ const barra=(posto,v)=>{const e=posto.closest('.casa100');e?.classList.toggle('senza100',!v);const b=e?.querySelector('.o-tabs');if(b)b.inert=!v};
+ const scopo=nome=>{const titolo=META100.find(m=>m[0]===nome)?.[1],r=nome?rotte79().find(x=>x.title===titolo):rotta79(dove100());if(r)fissa79({tab(){}},r)};
+ const crea=(m,posto)=>m.citta(posto,{leggi:citta100,azioni:{indietro:nav.back,barra:v=>barra(posto,v),scopo,visti:()=>s2get().visti100,segnaVisti:v=>s2set({visti100:v}),strada:(k,c)=>vaiStrada100(nav,k,c,true),cerca:q=>cerca100(nav,q),obiettivo:()=>nav.go('obiettivo79')}});
  return html`<${Disegnata100} nav=${nav} tab=${nav.tabOrigine||'home'} crea=${crea} altrimenti=${html`<${Esplora79} nav=${nav}/>`}/>`;
 }
 /* la prova del capitolo e il ripasso: solo domande */

@@ -43,3 +43,12 @@ node percorso/film.mjs && node percorso/monta-film.mjs film.mp4
 4. Assicurazioni e Tasse starebbero meglio al terzo e al quarto posto: servono presto a tutti, e qui sono in fondo alla strada.
 5. Dietro 13 simboli su 16 ci sono ancora quasi solo lezioni con i testi di prima.
 6. Permessi per i luoghi e confronto con le foto vere: vedi `../LEGGIMI.md`.
+
+## Nell'app, dal 25 dicembre 2026
+
+La città è entrata nell'app: `sito/monumenti.js` (la pagina), `monumenti-scena.js` (il motore del disegno), `monumenti-notte.js` (le luci), `monumenti.css`, `monumenti.json` (disegni e testi, li prepara `fa-app.mjs` dal banco di lavoro). Da allora si cambia lì, non in questa prova.
+
+- Il colore viene dai capitoli finiti davvero; titoli, lezioni e minuti li dà l'app (`citta100` in `casa.js`). `visti100` ricorda solo che cosa la città ha già mostrato, per far salire il colore nuovo davanti a chi studia.
+- La lente apre l'elenco delle 35 strade con la ricerca di sempre (`vie.js`), che è anche la riserva se i disegni non arrivano.
+- Le monete e le scorciatoie della prova non ci sono. Di notte la Torre Eiffel resta spenta.
+- Restano da fare: confronto dei luoghi con le foto, e i permessi prima di rendere l'app a pagamento.

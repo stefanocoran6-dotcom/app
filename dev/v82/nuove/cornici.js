@@ -21,7 +21,7 @@ const tema100=su=>{document.querySelector('meta[name=theme-color]')?.setAttribut
 function tingi100(){
  if(document.querySelector('.launch81,#boot.attende'))return;
  const e=davanti100();if(!e)return;const k=getComputedStyle(e.firstElementChild||e).backgroundColor,base=/^rgb\(/.test(k)?k:'#f4f6fa',orlo=document.querySelector('.orlo100');
- tema100(e.dataset.su||base);if(orlo){orlo.style.setProperty('--orlo',e.dataset.giu||base);orlo.classList.toggle('sfuma',!!e.querySelector('.o-tabs'))}
+ tema100(e.dataset.su||base);if(orlo){orlo.style.setProperty('--orlo',e.dataset.giu||base);orlo.classList.toggle('sfuma',!!e.querySelector('.o-tabs')&&!e.querySelector('.senza100'))}
 }
 function barraTelefono100(su,giu,ospite){
  const e=ospite?ospite.closest('.o-layer'):davanti100();

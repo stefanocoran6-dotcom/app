@@ -82,7 +82,7 @@ export function strada(ospite,{leggi,azioni}){
     fogli.forEach((s,j)=>{s.inert=j!==n;if(j!==n)s.scrollTop=0});alza()}
   function segna(){
     tacche.replaceChildren(...cap.map((c,j)=>h('i',{class:(finito(c)?'fatta':'')+(j===qui?' qui':'')},quota(c)>0&&!finito(c)&&(()=>{const e=h('u');e.style.width=quota(c)*100+'%';return e})())));
-    conta.textContent=`${cap[qui].n} di ${cap.length} · ${S.titolo}`;testata.querySelector('.dove').setAttribute('aria-label',`Capitolo ${cap[qui].n} di ${cap.length}, ${S.titolo}. Vedi tutti i capitoli`);
+    conta.textContent=`Capitolo ${cap[qui].n} di ${cap.length}`;testata.querySelector('.dove').setAttribute('aria-label',`Capitolo ${cap[qui].n} di ${cap.length}, ${S.titolo}. Vedi tutti i capitoli`);
     serie.replaceChildren(raw(ico('fiamma',21,2.3)),h('b',{},S.serie));serie.setAttribute('aria-label',S.serie===1?'1 giorno di fila':S.serie+' giorni di fila')}
 
   /* ---- il foglio: la prossima cosa da fare, poi tutto il capitolo ---- */
@@ -99,7 +99,7 @@ export function strada(ospite,{leggi,azioni}){
       :h('div',{class:'adesso finita'},h('span',{class:'quadro'},raw(rally('festeggia',null,84))),h('span',{class:'testo'},h('small',{},'Capitolo finito'),h('b',{},altri?'Questo posto è tuo. Andiamo al prossimo?':'Questa strada è tutta a colori!')),
         h('button',{type:'button',class:'cta',onclick:()=>altri?vai(indice(altri.n)):S.dopo?azioni.strada(S.dopo.k):azioni.citta()},altri?'Al prossimo posto':S.dopo?S.dopo.t:'Scegli un’altra strada',raw(ico('va',21,3))));
     const O=S.oggi,E=c.extra??{},P=Object.values(c.palestra??{}).filter(v=>v.s).length,Q=Math.min(E.domande??0,c.caso?.n??0),altre=c.altre??[];
-    s.replaceChildren(h('div',{class:'testa',onclick:e=>tocca(e)},h('p',{class:'luogo'},w.nome),h('h1',{},c.q)),
+    s.replaceChildren(h('div',{class:'testa',onclick:e=>tocca(e)},h('p',{class:'luogo'},`${S.titolo} · ${w.nome}`),h('h1',{},c.q)),
       h('div',{class:'foglio'},h('div',{class:'dentro'},carta,
         h('h2',{},'In questo capitolo'),h('ol',{class:'righe'},c.righe.map((r,i)=>riga(r,i,w,ora))),
         c.tetto==='no'&&h('div',{class:'riga chiusa'},raw(oggetto('bandiera',44),'ogg'),h('span',{class:'testo'},h('b',{},'La prova del capitolo'),h('small',{},'Si apre quando hai finito le lezioni')),h('span',{class:'stato'},'')),

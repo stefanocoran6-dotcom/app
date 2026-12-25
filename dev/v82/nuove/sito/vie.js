@@ -1,13 +1,13 @@
-// Tutta la città: ogni corso è una strada, ogni capitolo un edificio. Quello che hai studiato è a colori, il resto è ancora da colorare.
+// Tutte le strade in elenco, con la ricerca: si apre dalla lente della città. Ogni corso è una strada, ogni capitolo un edificio. Quello che hai studiato è a colori, il resto è ancora da colorare.
 import {mondo,ritratto,cartolina,rally,sagoma} from './mondi.js';
 import {QUARTIERI} from './mappa.js';
 import {h,raw,ico,aFette} from './strada.js';
 const DI={basi:'da qui si comincia',mercati:'dove si compra e si vende',aziende:'come si legge un’impresa',portafoglio:'mettere insieme i pezzi',economia:'tutto quello che sta intorno'};
 export function citta(ospite,{leggi,azioni}){
   const radice=ospite.shadowRoot;let S=leggi(),vivo=true;const tutti=()=>S.aree.flatMap(a=>a.corsi);
-  const campo=h('input',{type:'search',placeholder:'Cerca: mutuo, ETF, opzioni…','aria-label':'Cerca in tutta la città',enterkeyhint:'search',autocomplete:'off',oninput:()=>{clearTimeout(attesa);attesa=setTimeout(trova,140)}}),via=h('button',{type:'button',class:'via-x',hidden:true,'aria-label':'Cancella la ricerca',onclick:()=>{campo.value='';trova();campo.focus()}},'×');
+  const campo=h('input',{type:'search',placeholder:'Cerca: mutuo, ETF, opzioni…','aria-label':'Cerca fra tutte le strade e le lezioni',enterkeyhint:'search',autocomplete:'off',oninput:()=>{clearTimeout(attesa);attesa=setTimeout(trova,140)}}),via=h('button',{type:'button',class:'via-x',hidden:true,'aria-label':'Cancella la ricerca',onclick:()=>{campo.value='';trova();campo.focus()}},'×');
   const zone=h('nav',{class:'zone','aria-label':'Le zone della città'}),corpo=h('div',{class:'corpo'}),esito=h('div',{class:'corpo esito',hidden:true});
-  const pagina=h('div',{class:'vie'},h('header',{},h('div',{class:'riga-t'},h('button',{type:'button',class:'tasto','aria-label':'Indietro',onclick:()=>azioni.indietro()},raw(ico('sx',24,3))),h('h1',{},'La città')),h('label',{class:'campo'},raw(ico('lente',21,2.6)),campo,via),zone),corpo,esito);
+  const pagina=h('div',{class:'vie'},h('header',{},h('div',{class:'riga-t'},h('button',{type:'button',class:'tasto','aria-label':'Indietro',onclick:()=>azioni.indietro()},raw(ico('sx',24,3))),h('h1',{},'Tutte le strade')),h('label',{class:'campo'},raw(ico('lente',21,2.6)),campo,via),zone),corpo,esito);
   let attesa;radice.querySelector('.vie')?.remove();radice.append(pagina);azioni.tinta?.(getComputedStyle(pagina.querySelector('header')).backgroundColor,getComputedStyle(pagina).backgroundColor);
 
   // una strada vista di fianco si disegna quando sta per entrare nello schermo, a fette: prima il paesaggio, poi i palazzi. Si comincia da quelle che si vedono già,
