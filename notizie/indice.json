@@ -1,11 +1,29 @@
 {
  "v": 1,
- "aggiornato": "2026-12-24",
+ "aggiornato": "2026-12-25",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-25-tregua-dazi-usa-cina",
+   "data": "2026-12-25",
+   "cat": "Commercio",
+   "titolo": "Usa e Cina allungano di sei mesi la tregua sui dazi",
+   "nastro": "Usa-Cina, tregua sui dazi fino a luglio",
+   "numero": "6 mesi",
+   "min": 3
+  },
+  {
+   "id": "2026-12-25-borse-vigilia-natale",
+   "data": "2026-12-25",
+   "cat": "Borsa",
+   "titolo": "Wall Street sale alla vigilia di Natale, Milano riapre lunedì",
+   "nastro": "Wall Street +0,86% a Natale, Milano chiusa",
+   "numero": "+0,86%",
+   "min": 2
+  },
   {
    "id": "2026-12-24-carburanti-natale",
    "data": "2026-12-24",
