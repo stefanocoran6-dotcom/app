@@ -2,8 +2,13 @@
 uso: python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>"""
 import json,sys,os,re
 S=sys.argv[1].rstrip('/')+'/'; QUI=os.path.dirname(os.path.abspath(__file__))+'/'
-BASI=['Ba1','Ba2','Nu1','Nu2']
 L=json.load(open(S+'lezioni.json',encoding='utf-8')); C={c['k']:c for c in json.load(open(S+'corsi.json',encoding='utf-8'))}
+# Entra nell'app un corso intero o niente: solo quelli in cui ogni lezione del programma ha il suo testo.
+def intero(k):
+    f=S+f'testi/{k}.json'
+    if not os.path.exists(f): return False
+    fatte={(l['cap'],l['i']) for l in json.load(open(f,encoding='utf-8'))}; return all((l['c'],l['i']) in fatte for l in L if l['k']==k)
+BASI=[k for k in C if intero(k)]
 def nome(l):
     n=next((p for p in l['passi'] if p.get('k')=='formula'),None)
     if not n: return None

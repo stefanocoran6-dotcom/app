@@ -1,7 +1,7 @@
 // Lezioni nuove (prova): prendono il posto di quelle vecchie dentro il percorso del corso. Le attività che le seguono restano.
 // Ogni lezione nuova tiene l'identificativo della prima da cui nasce, così i segnalibri salvati valgono ancora.
 // I progressi si scrivono sulle chiavi delle lezioni da cui nascono: chi le aveva già finite non perde niente.
-// Una lezione che non nasce da nessuna di quelle vecchie (da: []) sta dopo quella prima di lei, e il suo progresso vive solo in nuove100:
+// Una lezione che non nasce da nessuna di quelle vecchie (da: []) sta al suo posto nel capitolo, anche il primo, e il suo progresso vive solo in nuove100:
 // niente chiavi inventate nelle figurine o in «basi».
 const PROGRAMMA100=__PROGRAMMA__;
 const codaTipi100=/^(grafico|calcoli|test):/;
@@ -10,7 +10,8 @@ function ordina100(x,righe){
  const P=PROGRAMMA100[x.corso.code];if(!P)return righe;
  const nuove=P.lez.filter(l=>l.c===x.n),usate=new Set(),fuori=[];
  for(const n of nuove){
-  if(!n.da.length&&fuori.length){const base=fuori.findLast(r=>r.screen==='lezione');fuori.push({...base,id:'nuova:'+n.id,key:'nuova:'+n.id,titolo:n.t,obiettivo:'5 min',min:5,nuova:{...n,chiavi:[],ls:[]}});continue}
+  const base0=!n.da.length&&(fuori.findLast(r=>r.screen==='lezione')||righe.find(r=>r.screen==='lezione'));
+  if(base0){fuori.push({...base0,id:'nuova:'+n.id,key:'nuova:'+n.id,titolo:n.t,obiettivo:'5 min',min:5,nuova:{...n,chiavi:[],ls:[]}});continue}
   const da=n.da.map(titolo100),vecchie=righe.filter(r=>r.screen==='lezione'&&da.includes(titolo100(r.titolo)));
   if(!vecchie.length){console.error('Lezione nuova senza origine',n.t);return righe}
   vecchie.forEach(r=>usate.add(r));

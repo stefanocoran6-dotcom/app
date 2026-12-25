@@ -6,7 +6,7 @@ Tutta l'app italiana ha un aspetto solo, quello delle lezioni: in alto la scena 
 - **La città** è la mappa: tutte le strade di tutti i corsi, più la ricerca.
 - **Allenati, News, AI Coach e Profilo** hanno ognuno il loro posto (la palestra, l'edicola, lo studio di Rally, casa mia) e usano gli stessi oggetti delle lezioni.
 
-Vale per tutti i 35 corsi. Quelli già riscritti stanno in `BASI` dentro `prepara.py`; negli altri le righe aprono le lezioni di prima, con la stessa cornice. L'isola e il palazzo di prima non finiscono più nel sito: i file (`isola/`, `sito/isola*`, `sito/palazzo.js`, `sito/palazzo.css`, `sito/quadro.js`, `test-isola.mjs`, `test-palazzo.mjs`) sono rimasti solo per poter tornare indietro. Attenzione ai nomi: `sito/palazzi.js` e `sito/palazzi.json` sono di adesso.
+Vale per tutti i 35 corsi. Quelli già riscritti sono i corsi interi di `sito/testi/`; negli altri le righe aprono le lezioni di prima, con la stessa cornice. L'isola e il palazzo di prima non finiscono più nel sito: i file (`isola/`, `sito/isola*`, `sito/palazzo.js`, `sito/palazzo.css`, `sito/quadro.js`, `test-isola.mjs`, `test-palazzo.mjs`) sono rimasti solo per poter tornare indietro. Attenzione ai nomi: `sito/palazzi.js` e `sito/palazzi.json` sono di adesso.
 
 ## I file
 
@@ -52,10 +52,14 @@ Oltre alle lezioni ha una lezione diversa (`diversa`), una storia vera (`storia`
 
 ## Aggiungere un corso
 
-1. I testi in `sito/testi/<corso>.json`.
-2. `python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>`.
-3. Il corso in `BASI` dentro `prepara.py`, il file dei testi in `guscio100` (`index.mjs`), e il numero di `CACHE` in `build.mjs`.
-4. I test. In `impara/test-percorsi.mjs` la firma si aggiorna solo dopo aver controllato che gli altri corsi siano rimasti uguali.
+Un corso entra nell'app tutto intero: quando ogni lezione del programma ha il suo testo. `monta.py` e `prepara.py` se ne accorgono da soli.
+
+1. `python3 officina/monta.py <banco nuovo>`, poi da `<banco nuovo>/officina`: `costruisci.py`. Scrive `sito/testi/<corso>.json`.
+2. `python3 prepara.py <banco nuovo>/sito`. Rifà `palazzi.json`, `strade.json` e `programma.json`.
+3. Il numero di `CACHE` in `../build.mjs`.
+4. I test. In `../impara/test-percorsi.mjs` la firma si aggiorna solo dopo aver controllato che gli altri corsi siano rimasti uguali.
+
+Una lezione con `d: []` nel programma non nasce da una di prima: sta al suo posto nel capitolo, anche il primo, e i suoi progressi vivono in `nuove100`.
 
 ## Le domande del ripasso e della prova
 
