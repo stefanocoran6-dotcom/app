@@ -3,6 +3,164 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-25-tregua-dazi-usa-cina",
+   "cat": "Commercio",
+   "nastro": "Usa-Cina, tregua sui dazi fino a luglio",
+   "titolo": "Usa e Cina allungano di sei mesi la tregua sui dazi",
+   "evid": "la tregua sui dazi",
+   "sommario": "Mercoledì 23 dicembre Washington ha annunciato che la pausa nella guerra commerciale con Pechino durerà fino al 10 luglio 2027. Resta aperto lo scontro sui chip, che riguarda anche l'Europa.",
+   "numero": "6 mesi",
+   "nota": "fino al 10 luglio 2027",
+   "didascalia": "Di quanto è stata allungata la tregua commerciale tra Stati Uniti e Cina, annunciata mercoledì 23 dicembre 2026",
+   "breve": [
+    "Mercoledì 23 dicembre il governo degli Stati Uniti ha annunciato che la tregua commerciale con la Cina, che scadeva il 10 gennaio 2027, durerà fino al 10 luglio 2027.",
+    "La tregua tiene bassi i dazi tra i due paesi e allenta i limiti della Cina alla vendita all'estero delle terre rare, metalli usati nell'elettronica.",
+    "Resta aperto il nodo dei chip: il Congresso americano ha approvato una legge che ne limita l'export verso la Cina, ma il presidente Trump non l'ha ancora firmata."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa è stato deciso",
+     "p": [
+      "Mercoledì 23 dicembre il segretario al Tesoro degli Stati Uniti, Scott Bessent, e il rappresentante per il Commercio, Jamieson Greer, hanno diffuso una dichiarazione comune: la tregua commerciale con la Cina viene allungata di sei mesi. Doveva finire il 10 gennaio 2027, ora durerà fino al 10 luglio 2027.",
+      "Il presidente Donald Trump ha confermato la decisione poche ore dopo, e così ha fatto il ministero del Commercio cinese."
+     ]
+    },
+    {
+     "h": "Che cos'è la tregua",
+     "p": [
+      "Un dazio è una tassa che uno Stato fa pagare sulle merci che arrivano dall'estero. Nel 2025 gli Stati Uniti avevano alzato i dazi sui prodotti cinesi fino al 145%, e la Cina aveva risposto anche limitando la vendita all'estero di materiali importanti per l'industria.",
+      "Nell'ottobre 2025, con un accordo raggiunto a Busan, in Corea del Sud, i due paesi hanno fatto una pausa: dazi più bassi da una parte, meno limiti alla vendita delle terre rare dall'altra. Le terre rare sono metalli usati per esempio nei motori elettrici e nell'elettronica. La proroga lascia queste regole come sono."
+     ]
+    },
+    {
+     "h": "Il nodo dei chip",
+     "p": [
+      "Nella stessa settimana il Congresso americano ha approvato una legge che limita di più la vendita alla Cina dei chip più avanzati per l'intelligenza artificiale e delle macchine che servono a produrli. Trump non l'ha ancora firmata, e la Cina ha minacciato contromisure che potrebbero mettere a rischio la tregua.",
+      "La legge riguarda anche l'Europa. Una parte permetterebbe agli Stati Uniti di estendere i loro divieti alle macchine per fare i chip prodotte dai paesi alleati, se questi non adottano limiti simili. La Commissione europea e il Consiglio europeo l'hanno criticata e chiedono di trattare prima che entri in vigore."
+     ]
+    },
+    {
+     "h": "La reazione dei mercati",
+     "p": [
+      "Giovedì 24 dicembre le Borse asiatiche hanno chiuso per lo più in rialzo, e anche **Wall Street** ha chiuso in crescita in una seduta più corta per la vigilia di Natale. La Borsa di Milano era chiusa per le feste."
+     ]
+    }
+   ],
+   "perche": "Stati Uniti e Cina sono le due economie più grandi del mondo. Quando alzano i dazi l'uno contro l'altro, ne risentono anche le aziende europee. La data da guardare ora è il 10 luglio 2027, insieme alla decisione di Trump sulla legge sui chip.",
+   "fonti": [
+    {
+     "nome": "Sky TG24",
+     "titolo": "L'annuncio della proroga di Bessent e Greer (23 dicembre)",
+     "url": "https://tg24.sky.it/mondo/2026/12/23/dazi-usa-cina-tregua-commerciale-luglio-2027"
+    },
+    {
+     "nome": "AGI",
+     "titolo": "La tregua fino al 10 luglio 2027 e le reazioni di Trump e Pechino (24 dicembre)",
+     "url": "https://www.agi.it/estero/news/2026-12-24/dazi-usa-cina-tregua-luglio-40607737/"
+    },
+    {
+     "nome": "Il Post",
+     "titolo": "Che cosa prevede la tregua e il nodo dei chip (24 dicembre)",
+     "url": "https://www.ilpost.it/2026/12/24/cina-stati-uniti-tregua-commerciale/"
+    },
+    {
+     "nome": "Euronews",
+     "titolo": "La proroga, l'accordo di Busan e le critiche europee alla legge sui chip (24 dicembre)",
+     "url": "https://it.euronews.com/2026/12/24/usa-e-cina-prorogano-la-tregua-commerciale-fino-a-luglio-2027-nonostante-le-tensioni-sui-c"
+    },
+    {
+     "nome": "Tgcom24",
+     "titolo": "La conferma di Trump a Mar-a-Lago (24 dicembre)",
+     "url": "https://www.tgcom24.mediaset.it/mondo/dazi-usa-cina-tregua-commerciale_120487341-202602k.shtml"
+    },
+    {
+     "nome": "Punto Informatico",
+     "titolo": "La legge americana sull'export di chip e la protesta dell'Ue (23 dicembre)",
+     "url": "https://www.punto-informatico.it/esportazione-chip-congresso-approva-tre-leggi-ue-protesta/"
+    }
+   ],
+   "data": "2026-12-25"
+  },
+  {
+   "id": "2026-12-25-borse-vigilia-natale",
+   "cat": "Borsa",
+   "nastro": "Wall Street +0,86% a Natale, Milano chiusa",
+   "titolo": "Wall Street sale alla vigilia di Natale, Milano riapre lunedì",
+   "evid": "Wall Street sale",
+   "sommario": "Giovedì 24 dicembre la Borsa di Milano era chiusa. A New York, in una seduta più corta del solito, il Dow Jones è salito dello 0,86%, spinto anche dalla tregua commerciale tra Stati Uniti e Cina.",
+   "numero": "+0,86%",
+   "nota": "Nasdaq +0,63%",
+   "didascalia": "La variazione del Dow Jones, uno dei principali indici della Borsa di New York, nella seduta di giovedì 24 dicembre 2026",
+   "breve": [
+    "Giovedì 24 dicembre le Borse di Milano e Francoforte sono rimaste chiuse, mentre Parigi e Londra hanno lavorato solo per poche ore.",
+    "Wall Street ha chiuso in anticipo, alle 19 italiane: il Dow Jones è salito dello 0,86%, lo S&P 500 dello 0,71% e il Nasdaq dello 0,63%.",
+    "Venerdì 25 dicembre le Borse sono chiuse; Milano, Francoforte, Parigi e New York riaprono lunedì 28 dicembre."
+   ],
+   "corpo": [
+    {
+     "h": "Una vigilia a mezzo servizio",
+     "p": [
+      "Giovedì 24 dicembre la Borsa di Milano non ha aperto, e nemmeno quella di Francoforte. Parigi ha lavorato con un orario ridotto e Londra ha chiuso a metà giornata. L'ultima seduta di Milano resta quella di mercoledì 23 dicembre, quando il FTSE MIB, l'**indice** delle 40 società più grandi della Borsa italiana, aveva chiuso a 51.192,94 punti, in rialzo dell'1,10%.",
+      "Anche Wall Street, la Borsa di New York, ha avuto una seduta più corta: ha chiuso alle 13 di New York, cioè alle 19 in Italia."
+     ]
+    },
+    {
+     "h": "I numeri di New York",
+     "p": [
+      "Il Dow Jones, che segue 30 grandi società americane, ha chiuso a 50.539,15 punti, con un rialzo dello 0,86%. Lo S&P 500, che ne segue 500, è salito dello 0,71% a circa 7.431 punti. Il Nasdaq, dove pesano molto le società tecnologiche, ha guadagnato lo 0,63% a 25.187,15 punti.",
+      "Nella settimana il Dow Jones è salito di quasi il 2%."
+     ]
+    },
+    {
+     "h": "Perché è salita",
+     "p": [
+      "Tra i motivi citati dalla stampa finanziaria c'è la decisione di Stati Uniti e Cina, annunciata mercoledì 23 dicembre, di allungare di sei mesi la loro tregua commerciale. Il **settore** che è salito di più è stato quello delle comunicazioni, con un rialzo dell'1,2%, grazie soprattutto a Meta e Alphabet, la società che controlla Google.",
+      "Come succede spesso nei giorni di festa, gli scambi sono stati pochi: molti operatori erano già in vacanza e sono state comprate e vendute molte meno **azioni** del solito."
+     ]
+    },
+    {
+     "h": "Quando si riapre",
+     "p": [
+      "Venerdì 25 dicembre tutte queste Borse sono chiuse. Milano, Francoforte, Parigi e New York riaprono lunedì 28 dicembre."
+     ]
+    }
+   ],
+   "perche": "Nei giorni in cui una Borsa è chiusa i prezzi delle azioni quotate lì non cambiano. Sapere quando i mercati sono aperti aiuta a leggere le notizie di fine anno, quando le sedute sono poche e con pochi scambi.",
+   "fonti": [
+    {
+     "nome": "El Tiempo Latino",
+     "titolo": "Le chiusure di Dow Jones, S&P 500 e Nasdaq del 24 dicembre",
+     "url": "https://eltiempolatino.com/2026/12/24/mercados/dow-jones-sube-433-puntos-hasta-50-539-en-nochebuena-s-p-500-0-71-y-nasdaq-0-63-avanzan-con-la-tregua-con-china"
+    },
+    {
+     "nome": "Business Upturn",
+     "titolo": "Wall Street in rialzo alla vigilia di Natale (24 dicembre)",
+     "url": "https://businessupturn.com/usa/money/us-markets/us-stocks-rise-on-christmas-eve-as-dow-crosses-50-500/"
+    },
+    {
+     "nome": "finanzen.net",
+     "titolo": "La chiusura di New York prima della pausa di Natale (24 dicembre)",
+     "url": "https://finanzen.net/nachricht/aktien/aktien-new-york-schluss-gewinne-vor-der-weihnachtspause-16132850"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Wall Street positiva in una seduta più breve (24 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/24/wall-street-positiva-in-una-seduta-piu-breve-87.html"
+    },
+    {
+     "nome": "Traderlink",
+     "titolo": "Il calendario delle Borse per le feste di Natale (23 dicembre)",
+     "url": "https://www.traderlink.it/notizie/news-traderlink/borse-il-calendario-delle-festivita-natalizie-milano-e-francoforte-chiuse-gia-il-24-dicembre-26357AXS49WSAZ2"
+    },
+    {
+     "nome": "Ad-hoc News",
+     "titolo": "Il Dow Jones chiude a 50.539,15 punti (24 dicembre)",
+     "url": "https://www.ad-hoc-news.de/boerse/news/marktberichte/dow-jones-closes-0-86-prozent-higher-at-50-539-15-on-christmas-eve/70700431"
+    }
+   ],
+   "data": "2026-12-25"
+  },
+  {
    "id": "2026-12-24-carburanti-natale",
    "cat": "Prezzi",
    "nastro": "Gasolio, quasi 50 cent più di un anno fa",
