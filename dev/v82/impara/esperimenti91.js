@@ -35,7 +35,7 @@ const esperimenti91=(()=>{
   fonte:os(11),
   casi:[
    prova('A rendimento richiesto invariato dell’8%, la crescita passa dal 2% al 5%. Quale prezzo dà il modello per il primo dividendo di 6 €?',
-    ['200 €','La differenza fra i tassi passa dal 6% al 3%. Dimezzando il divisore, il prezzo raddoppia.'],
+    ['200 €','La differenza fra i tassi passa dal 6% al 3%. Dimezzando il divisore, il prezzo raddoppia. Il modello qui tiene fermo il primo dividendo: nella realtà, per crescere di più, spesso se ne paga uno più basso.'],
     ['103 €','I tre punti in più agiscono su tutti i pagamenti futuri. Aggiungere il 3% al vecchio prezzo trascura questo effetto.'],
     ['210 €','I 6 € sono già il dividendo del primo anno. Moltiplicarli ancora per 1,05 anticipa la crescita di un anno.'],
     T`V_0=\frac{6}{0{,}08-0{,}05}=200\text{ €}`),

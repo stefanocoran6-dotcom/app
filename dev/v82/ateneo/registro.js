@@ -6,7 +6,7 @@ function nuova83(n,key,r,sym){
  const [a,exp]=ok.split('~~'),ans=(n*17+title.length)%3;
  const options=[b,c],note=[eb,ec];options.splice(ans,0,a);note.splice(ans,0,'');
  const flow=[{type:'page',t:title,x:base},{type:'page',t:'Come funziona',x:teoria},{type:'page',t:'Un caso svolto',x:esempio,deep:{t:'Dove si può sbagliare',x:errore}},{type:'ex',i:0}];
- if(n===546)flow.splice(3,0,{type:'page',t:'Scegli il tasso del progetto',x:'Prima fai una previsione. Prova a rendere il progetto sostenibile, poi togli il beneficio fiscale. Cambia la conclusione?',widget:'beta83'});
+ if(n===546)flow.splice(3,0,{type:'page',t:'Scegli il tasso del progetto',x:'Prima fai una previsione. Togli il beneficio fiscale: cambia la conclusione? Poi abbassa l’incasso a 107,75 € e riprova.',widget:'beta83'});
  return {key,title,sym,minutes:Math.max(5,Math.round(r.join('').length/700)+3),flow,ex:[{type:'mcq',q,options,note,ans,exp}],campus83:{n,previsione,base,teoria,esempio,errore}};
 }
 function ultimo83(code){
