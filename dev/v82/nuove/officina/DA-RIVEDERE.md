@@ -30,4 +30,15 @@ Le lezioni dicono come stanno le cose il 25 dicembre 2026.
 | Una volta l'anno | Fo1 1.2 | L'MSCI World: 1.248 aziende a fine ottobre 2026, le prime dieci pesano il 26,58%; l'S&P 500 che «somiglia a circa 50 aziende» |
 | Una volta l'anno | Fo1 8.1 | Comprare un fondo in Borsa costa da 0 a circa 4 € per ordine (un confronto solo, estate 2026) |
 
+## Azioni (Az1)
+
+Le lezioni dicono come stanno le cose il 25 dicembre 2026.
+
+| Quando | Lezione | Che cosa |
+|---|---|---|
+| Dopo il voto del Senato sulla legge di bilancio 2027 | Az1 6.2 | La tassa sugli acquisti di azioni italiane in Borsa: 0,20%, che dal 2027 può diventare 0,40% |
+| Appena si legge il testo in vigore su Normattiva | Az1 6.6 | Le pene per chi usa una notizia riservata (articolo 184 del TUF), dopo il decreto legislativo 128/2026. Per chi ce l'ha per lavoro, da 2 a 12 anni: Brocardi, aggiornato al 30 ottobre 2026. Per chi l'ha saputa da altri, da 1 anno e 6 mesi a 10 anni: solo fonti di prima del decreto |
+| Una volta l'anno | Az1 7.6 | Offerta obbligatoria sopra il 30%, acquisto forzato dal 90% |
+| Ogni gennaio | Az1 7.1 e 8.4 | Tasse su dividendi e guadagni: 26%; le perdite si usano entro quattro anni |
+
 Come si cambia una lezione: si corregge il file in `testi/` o `chiare/`, poi `costruisci.py Ba` (deve dire «guai 0»), poi si ricostruisce il sito.
