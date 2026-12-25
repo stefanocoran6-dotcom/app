@@ -636,6 +636,8 @@
 .piastra{animation:lampo 2.500s calc(var(--r)*.5s) steps(1) infinite}
 @keyframes lampo{0%,60%{opacity:1}61%,100%{opacity:.55}}
 
+.lz .lez-a{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:2px solid #c9d3e2;border-radius:14px;background:#fff;text-align:start;font:inherit;font-weight:660;line-height:1.25}
+.lez-a>b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--nero);background:#ffda48;font-size:15px}.sai li .lez-a div{padding:0;color:#121b2f}
 /* una lezione lunga: l'elenco delle pagine per riprendere da dove eri, e per rileggerne una */
 .lz-m{position:relative}
 .lz-i{position:absolute;inset:-9px -4px;background:none;border:0;border-radius:12px;cursor:pointer}

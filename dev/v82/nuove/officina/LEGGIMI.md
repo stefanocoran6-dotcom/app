@@ -72,6 +72,31 @@ Prima di darlo a qualcuno:
 5. `python3 controlli/alti.py nu1-2- 390 664` dice se ogni passo della spiegazione sta intero in una schermata (anche 360 640 e 756 1158, l'iPad). `python3 controlli/vedi_spiega.py nu1-2-1 390 664` fotografa la spiegazione intera e una domanda con i passaggi.
 6. `python3 controlli/testo.py Nu1 2 file.md` scrive il capitolo intero come testo. Su quello si fanno le tre riletture: chi parte da zero, il professore (un agente separato), chi si annoia.
 
+## Una lezione di livello università
+
+Il prompt per chi scrive è `UNIVERSITA.md`. Modello: `testi/az2_2.py` con `palestra/az2_2.py`. Gli attrezzi sono spiegati in cima a `ateneo.py`.
+
+- `U(corso, cap, i, *schermate, …)` al posto di `L(…)`. Le schermate nuove: `ipotesi`, `dimostra` (fatta di `riga`), `svolto`, `tocca` (fatto di `parte`), `limiti`, `orale` (fatto di `chiede`). In `chiare/` queste lezioni non hanno niente: la spiegazione da zero sta in `capisci(…)`, nel testo.
+- Ogni riga di una dimostrazione porta `vale=`: `costruisci.py` la calcola con almeno tre insiemi di numeri (`con=`). Se due pezzi che dovrebbero essere uguali non lo sono, è un «GUAIO». Vale anche per le righe sbagliate di `scegli=`: devono essere sbagliate davvero.
+- `palestra/…` ha in più `appello(titolo, x, esercizi, teoria, minuti=40)`: la prova d'esame. Tre `tocca` e due `chiede`. In `parte(…, da=3)` e `chiede(…, da=3)` si scrive la lezione da riguardare se la risposta è sbagliata.
+- Un nodo di `fig('schema')` può avere due righe: `"prima|seconda"`.
+
+Come si comportano sul telefono (`../sito/motore.js`, `../sito/appello.js`):
+
+- Una lezione lunga ricorda dove sei: si riprende dalla pagina lasciata. Toccando il nome del passo, in alto, si rileggono le pagine già fatte senza perdere il segno.
+- Nell'appello Rally non risponde, gli esiti arrivano dopo la consegna, e un errore si paga una volta sola: se una domanda parte da un numero sbagliato ma il ragionamento è giusto, i suoi punti ci sono tutti (`correggi` in `../sito/stampi.js`). Da 18 in su vale come prova del capitolo. Chi esce a metà ritrova il compito e il tempo che restava.
+
+Per lavorare su un capitolo:
+
+- `python3 capitolo.py Az2 2 esercizi`: palestra, caso, appello e compiti delle lezioni, 3.000 varianti l'uno. Ogni risposta è rifatta per un'altra strada (`altra=`). Gira in tre processi (`CENTCRAFT_FETTA=0/3`, `1/3`, `2/3`).
+- `CENTCRAFT_BOZZA=/una/cartella` fa leggere `testi/`, `chiare/` e `palestra/` da lì, quando ci sono: si prova una bozza senza toccare i file veri. `CENTCRAFT_BANCHI=/un'altra` dice dove montare i banchi.
+
+Quando è pronto:
+
+- `capitoli.txt`: una riga (`Az2 2`) e il capitolo entra nell'app da solo, anche se il resto del corso è ancora quello di prima.
+- `livelli.txt`: una riga (`Az2 2 < Az1 5`) lo collega al capitolo da zero che lo prepara. Sulla pagina dei due capitoli compare la scheda «Livello università», nei due sensi.
+- `mappe/esami/mappa-esami.md` dice che cosa chiedono gli esami, a che livello è ogni capitolo di oggi e in che ordine conviene lavorare.
+
 ## I giochi
 
 - leva: `leva=dict(nome,min,max,step,da,u,calc=dict(…),val=[[etichetta,conto,formato]],ok="condizione",a=punto d'arrivo,fig=…)`, oppure `comandi=[dict(id,nome,min,max,step,da)|dict(id,nome,opz=[[testo,valore]],da)]`
@@ -111,6 +136,7 @@ Qui l'officina sta dentro l'app. `python3 monta.py` prepara il banco di lavoro i
 - `testi/`: le lezioni, un file per capitolo.
 - `chiare/`: le spiegazioni passo per passo, un file per capitolo. Le applica `spiega.py`.
 - `AUTORI.md`: il prompt per chi scrive o riscrive un capitolo. Vale più di `PROMPT.md` dove i due non vanno d'accordo.
+- `UNIVERSITA.md`: che cosa serve in più per portare un capitolo al livello di un esame.
 - `capitolo.py`: il banco di un capitolo solo. Più autori lavorano insieme, ognuno sui due file del suo capitolo.
 - `scheda.py`: che cosa c'è da insegnare in un capitolo.
 - `vecchi.txt`: i capitoli scritti prima della regola «spiegato fino all'ultimo passaggio». Quando uno è rifatto si toglie la sua riga.

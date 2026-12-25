@@ -114,6 +114,7 @@ button.riga:active{background:#ffffff70!important}
 .oggi{display:grid;gap:10px}
 .riga.pezzo{background:#fff!important;color:#121b2f!important;border:2.200px solid var(--nero)!important;padding:9px 10px!important;--scritta:#121b2f;--scritta-piano:#4b5670}
 .riga.pezzo .ogg{background:#ffe98a}
+.riga.pezzo.uni{background:#e9e0ff!important}.riga.pezzo.uni .ogg{background:#fff}
 .sai{background:#ffffff8c;border-radius:20px;padding:15px 16px;margin-top:4px}
 .notte .sai{background:#ffffff1c}
 .sai h2{margin:0 0 9px}

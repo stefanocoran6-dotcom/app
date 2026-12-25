@@ -158,9 +158,9 @@ def svolto(titolo,testo,dati,domande,punti=(),da='Dal compito'):
     if len(domande)<2: guaio(dove,'una domanda sola: un compito ne ha almeno due, legate')
     if not punti: guaio(dove,'manca «dove si perdono i punti»')
     return dict(k='svolto',_uni=1,**_p(titolo=T(titolo),da=T(da),testo=T(testo),dati=[[T(a),T(b)] for a,b in dati],domande=[dict(q=T(q),passi=[[T(a),T(b)] for a,b in P]) for q,P in domande],punti=[[T(a),T(b)] for a,b in punti] or None))
-def parte(id,t,q,calc,passi,errori,prova,trucco,u='€',fm='e2',tol='0.02',ind=None,poi=None,esame=None,forma=(),legenda=(),altra=None):
-    "una domanda del compito da fare: come uno stampo della palestra, senza il testo e senza i numeri, che stanno in tocca(). altra: la risposta rifatta per un'altra strada, in Python: si può vivere il problema anno per anno con fila(D,r,g,n), resta, cresce, oggi, lineare (stanno in provastampi.py)"
-    return dict(id=id,t=t,q=q,calc=calc,passi=passi,errori=errori,prova=prova,trucco=trucco,u=u,fm=fm,tol=tol,ind=ind,poi=poi,esame=esame,forma=forma,legenda=legenda,altra=altra)
+def parte(id,t,q,calc,passi,errori,prova,trucco,u='€',fm='e2',tol='0.02',ind=None,poi=None,esame=None,forma=(),legenda=(),altra=None,da=''):
+    "da: nell'appello, il numero della lezione che lo spiega. Una domanda del compito da fare: come uno stampo della palestra, senza il testo e senza i numeri, che stanno in tocca(). altra: la risposta rifatta per un'altra strada, in Python: si può vivere il problema anno per anno con fila(D,r,g,n), resta, cresce, oggi, lineare (stanno in provastampi.py)"
+    return dict(id=id,t=t,q=q,calc=calc,passi=passi,errori=errori,prova=prova,trucco=trucco,u=u,fm=fm,tol=tol,ind=ind,poi=poi,esame=esame,forma=forma,legenda=legenda,altra=altra,da=da)
 def tocca(titolo,testo,num,primo,parti,base=None,se=(),fine=None):
     """il compito da fare: un testo, le domande a, b, c legate. I numeri sono gli stessi per tutte le domande e cambiano a ogni giro.
     num, primo, se: come negli stampi.  base: i conti che servono a più domande"""
@@ -170,8 +170,8 @@ def tocca(titolo,testo,num,primo,parti,base=None,se=(),fine=None):
             if len(p['errori'])<2: guaio(dove,f"la domanda «{p['t']}» riconosce meno di due errori")
             if p['altra']: ALTRE[p['id']]=p['altra']
             else: guaio(dove,f"la domanda «{p['t']}» non ha la risposta rifatta per un'altra strada (altra=…)")
-            z={k:v for k,v in p.items() if k not in('id','t','q','calc','altra')}
-            stampi.stampo(p['id'],3,p['t'],'',z.pop('esame'),[veste(testo,p['q'])],num,primo,{**(base or {}),**p['calc']},se=se,**z)
+            z={k:v for k,v in p.items() if k not in('id','t','q','calc','altra','da')}
+            stampi.stampo(p['id'],3,p['t'],p['da'],z.pop('esame'),[veste(testo,p['q'])],num,primo,{**(base or {}),**p['calc']},se=se,**z)
         D=stampi.DOVE
     finally: stampi.DOVE=prima
     return dict(k='tocca',_uni=1,**_p(titolo=T(titolo),parti=D,fine=T(fine) if fine else None))
@@ -181,13 +181,13 @@ def limiti(titolo,righe,prove=(),x=None,nota=None):
     for p in prove:
         if len(p)<5 or not str(p[4][1]).startswith('http'): guaio(f'limiti «{titolo[:40]}»',f'la prova del {p[0]} non ha la fonte')
     return dict(k='limiti',_uni=1,**_p(titolo=T(titolo),x=T(x) if x else None,righe=[[T(a),T(b)] for a,b in righe],prove=[[str(a),T(b),T(c),T(d) if d else None,[T(f[0]),f[1]]] for a,b,c,d,f in prove] or None,nota=T(nota) if nota else None))
-def chiede(q,punti,risposta,incalza=None,traccia=None):
+def chiede(q,punti,risposta,incalza=None,traccia=None,da=None):
     """una domanda d'orale. punti: (che cosa devi dire, 18 | 27 | 30).  risposta: come risponde chi prende 30, da leggere ad alta voce.
     incalza: (la domanda in più, la risposta).  traccia: da dove partire se ti blocchi"""
     dove=f'orale «{q[:40]}»'; n=[p[1] for p in punti]
     if set(n)-{18,27,30} or n.count(18)<2 or not n.count(27) or not n.count(30): guaio(dove,f'servono almeno due punti da 18, uno da 27 e uno da 30: ce ne sono {n}')
     if not incalza: guaio(dove,'manca la domanda in più')
-    return _p(q=T(q),punti=[[T(a),b] for a,b in punti],risposta=T(risposta),incalza=[T(z) for z in incalza] if incalza else None,traccia=T(traccia) if traccia else None)
+    return _p(q=T(q),punti=[[T(a),b] for a,b in punti],risposta=T(risposta),incalza=[T(z) for z in incalza] if incalza else None,traccia=T(traccia) if traccia else None,da=da)
 def orale(*domande,tempo=None): return dict(k='orale',_uni=1,**_p(domande=list(domande),tempo=tempo))
 
 # ---------- la lezione

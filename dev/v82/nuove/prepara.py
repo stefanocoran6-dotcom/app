@@ -5,6 +5,8 @@ S=sys.argv[1].rstrip('/')+'/'; QUI=os.path.dirname(os.path.abspath(__file__))+'/
 L=json.load(open(S+'lezioni.json',encoding='utf-8')); C={c['k']:c for c in json.load(open(S+'corsi.json',encoding='utf-8'))}
 # Entra nell'app un corso intero, in cui ogni lezione del programma ha il suo testo, oppure un capitolo solo, se è scritto in officina/capitoli.txt.
 SOLI={(r.split()[0],int(r.split()[1])) for r in open(QUI+'officina/capitoli.txt',encoding='utf-8') if r.strip() and r[0]!='#'}
+# i capitoli di livello università, e il capitolo da zero che li prepara (officina/livelli.txt)
+UNI={(a.split()[0],int(a.split()[1])):[b.split()[0],int(b.split()[1])] for a,b in (r.split('<') for r in open(QUI+'officina/livelli.txt',encoding='utf-8') if r.strip() and r[0]!='#')}
 def pronti(k):
     "i capitoli del corso che entrano nell'app: tutti, solo quelli di capitoli.txt, o nessuno"
     f=S+f'testi/{k}.json'
@@ -44,7 +46,7 @@ P={}
 for c in out:
     if not all('scena' in l for x in c['cap'] for l in x['lez']): continue
     M={(x['n'],l['i']):l['m'] for x in c['cap'] for l in x['lez']}  # i minuti veri: li scrive la strada
-    P[c['k']]={'area':C[c['k']]['area'],'cap':{str(x['n']):{k:x[k] for k in('q','storia','sai')} for x in c['cap']},
+    P[c['k']]={'area':C[c['k']]['area'],'cap':{str(x['n']):{**{k:x[k] for k in('q','storia','sai')},**({'uni':UNI[c['k'],x['n']]} if (c['k'],x['n']) in UNI else {})} for x in c['cap']},
         'lez':[{'id':l['id'],'c':l['c'],'i':l['i'],'t':l['t'],'p':l['p'],'s':l['s'],'da':l['d'],'m':M[l['c'],l['i']]} for l in L if l['k']==c['k'] and l['c'] in PRONTI[c['k']]]}
 json.dump(P,open(QUI+'programma.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 for c in out:

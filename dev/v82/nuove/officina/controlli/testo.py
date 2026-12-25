@@ -1,5 +1,5 @@
 """Un capitolo intero come testo, per le tre riletture: quello che legge chi studia, nell'ordine in cui lo legge. uso: testo.py Nu1 2 [file]
-Con la palestra e il caso lungo, se ci sono: ogni esercizio con i numeri della prima volta e poi con altri due."""
+Con la palestra, il caso lungo e l'appello, se ci sono: ogni esercizio con i numeri della prima volta e poi con altri due."""
 import json,os,re,subprocess,sys
 QUI=os.path.dirname(os.path.realpath(__file__)); SITO=os.environ.get('CENTCRAFT_SITO') or os.path.normpath(os.path.join(QUI,'..','..','sito')); K,C=sys.argv[1],int(sys.argv[2]); out=[]
 from orfani import piano
@@ -38,6 +38,29 @@ def gioco(m):
             P('Se non riesce:',b['no'])
         elif a=='disegna': P('Disegno:',dict(zip(b['x'],b['veri'])))
         elif a not in('secchi','titolo'): P(a+':',json.dumps(b,ensure_ascii=False)[:900])
+def esercizio(E,intero=True):
+    P(E['x'],'**'+E['q']+'**'); 
+    if E.get('opz'): P('Risposte:',' / '.join(o[0]+(' ✓' if o[1] else '') for o in E['opz']))
+    P(f"Risposta: {E['detto']} (tolleranza {E['tol']})")
+    if not intero: return
+    for i,p in enumerate(E['passi'],1): P(f"{i}. **{p[0]}.** {p[1]}"); [P('     ·',(p[3][j]+': ' if len(p)>3 and p[3] else '')+piano(f).replace('-',' − ').replace('=',' = ')) for j,f in enumerate(p[2])]
+    P('La prova:',E['prova']); [P('     ·',E['provaL'][j]+':',piano(f).replace('-',' − ').replace('=',' = ')) for j,f in enumerate(E.get('provaF') or [])]; P('Trucco:',E['trucco']); P('Indizio:',E.get('ind')); P('Errori riconosciuti:')
+    for o in E['errori']: P(f"  - se scrive {o['v']:.2f}: {o['x']}")
+    for a,t in E.get('forma') or []: P(f'- {a}: ${t}$')
+    P('Legenda:','; '.join(f'{a} = {b}' for a,b in E.get('legenda') or [])); P("All'università:",E.get('esame')); P('Quando è giusta:',E.get('poi'))
+    if E.get('nota'): P('Nella vita vera:',E['nota'][0],'('+E['nota'][1]+')')
+def numeri(parti,giri=(0,11,23)):
+    "le domande legate di un compito, con i numeri: la prima volta e poi altri due"
+    open('/tmp/_te2.mjs','w').write(f"import {{readFileSync}} from 'node:fs';import {{esercizio}} from '{SITO}/stampi.js';const D=JSON.parse(readFileSync(0,'utf8'));console.log(JSON.stringify(D.map(s=>{json.dumps(giri)}.map(n=>esercizio(s,n)))))")
+    return json.loads(subprocess.run(['node','/tmp/_te2.mjs'],input=json.dumps(parti),capture_output=True,text=True,check=True).stdout)
+def compito(parti):
+    for j,V in enumerate(numeri(parti)): P(f"\n**Domanda {'abcdef'[j]}: {V[0]['t']}**"); esercizio(V[0])
+    for z in(1,2):
+        P('\nAltri numeri:'); [esercizio(V[z],False) for V in numeri(parti)]
+def aperta(d):
+    P(f"\n- **{d['q']}**"); P('Da dove partire:',d.get('traccia'))
+    for a,n in d['punti']: P(f'  - per il {n}: {a}')
+    P('  Risposta da 30:',d['risposta']); d.get('incalza') and P('  Se incalza:',d['incalza'][0],'→',d['incalza'][1])
 L=[l for l in json.load(open(f'{SITO}/testi/{K}.json',encoding='utf-8')) if l['cap']==C]; 
 if os.path.exists(f'{SITO}/corsi.json'):
     PR={(l['c'],l['i']):l for l in json.load(open(f'{SITO}/lezioni.json',encoding='utf-8')) if l['k']==K}; CAP=next(x for c in json.load(open(f'{SITO}/corsi.json',encoding='utf-8')) if c['k']==K for x in c['cap'] if x['n']==C)
@@ -62,6 +85,26 @@ for l in L:
             P('Ritorno:',p.get('ritorno') or p.get('conto')); P("All'università:",'; '.join(f'{a} = {b}' for a,b in p.get('esame') or []))
             if p.get('libri'): P('Nei libri:',p['libri'][0],p['libri'][1])
             if p.get('regole'): P(f"In Italia, nel {p['regole']['anno']}:",' '.join(p['regole']['x']),'Fonti:','; '.join(a for a,_ in p['regole']['fonti']))
+        elif k=='ipotesi':
+            P('\n### Supponi:',p['titolo']); P(p.get('x'))
+            for i,r in enumerate(p['righe'],1): P(f"- H{i} {r[0]}: {r[1]}",f'${r[3]}$' if len(r)>3 else '','| se non è vera:',r[2])
+            for a,n,b in p['casi']: P(f'- gioco: «{a}» → salta H{n}: {b}')
+        elif k=='dimostra':
+            P('\n### Dimostra:',p['titolo']); P(p.get('x')); P(f"Tesi: ${p['tesi']['tex']}$",p['tesi']['dice']); P('Ipotesi usate:','; '.join(p.get('vale') or []))
+            for i,r in enumerate(p['passaggi'],1):
+                P(f"{i}. ",' ; '.join(f'${t}$' for t in ([r['tex']] if isinstance(r['tex'],str) else r['tex'])),f"[{r['regola']}]",r['x']); r.get('num') and P('   con i numeri:',' ; '.join(f'${t}$' for t in ([r['num']] if isinstance(r['num'],str) else r['num'])))
+                if r.get('scegli'): P('   qui sceglie:',r.get('chiede') or 'Quale riga viene adesso?'); [P(f"   ✗ ${o['tex']}$ → {o['x']}") for o in r['scegli']]
+            P('Verifica:'+capo(p['verifica'])) if p.get('verifica') else 0; P('Da portare all’esame:',p['ricorda'])
+        elif k=='svolto':
+            P('\n### Guarda, un compito svolto:',p['titolo'],f"({p.get('da')})"); P(p['testo']); [P(f'- {a}: {b}') for a,b in p['dati']]
+            for j,d in enumerate(p['domande']): P(f"\n**{'abcdef'[j]}) {d['q']}**"); svolta(d['passi'])
+            for a,b in p.get('punti') or []: P('Dove si perdono i punti:',a+'.',b)
+        elif k=='tocca': P('\n### Svolgi:',p['titolo']); compito(p['parti']); P('Alla fine:',p.get('fine'))
+        elif k=='limiti':
+            P('\n### Critica, dove si rompe:',p['titolo']); P(p.get('x')); [P(f'- {a} → {b}') for a,b in p['righe']]
+            for a,chi,che,segue,f in p.get('prove') or []: P(f'- {a}, {chi}: {che}',segue,f'[fonte: {f[0]}, {f[1]}]')
+            P(p.get('nota'))
+        elif k=='orale': P('\n### Esponi, l’orale'); [aperta(d) for d in p['domande']]
         elif k=='patto':
             P('\n### La trattativa\n',p['x']); P(p['chi']+':',p['apre']); P('Scelte:',p['firma'],'→',p['dopofirma'],'//',p['conta'],'→',p['dopoconta']); P(p.get('conto')); P('Consegna:',p['consegna'],'| prima offerta',p['offerta'],'| limiti nascosti',p['limiti'],'| pazienza',p['pazienza'])
             for a,b in p['dice'].items(): P(f'- {a}: «{b}»')
@@ -87,17 +130,6 @@ f=f'{SITO}/palestra/{K}-{C}.json'
 if os.path.exists(f):
     js="import {readFileSync} from 'node:fs';import {esercizio} from 'SITO/stampi.js';import {contesto,riempi} from 'SITO/conti.js';const D=JSON.parse(readFileSync(process.argv[2],'utf8')),C=D.caso,c=contesto(C.calc,C.base),r=t=>riempi(t,c);console.log(JSON.stringify({s:D.stampi.map(s=>[0,11,23].map(n=>esercizio(s,n))),c:{...C,foglio:{...C.foglio,righe:C.foglio.righe.map(([a,b])=>[a,r(b)]),piccolo:r(C.foglio.piccolo)},domande:C.domande.map(s=>esercizio(s,0)),fine:{...C.fine,righe:C.fine.righe.map(([a,b])=>[a,r(b)])}},l:D.leggi}))".replace('SITO',SITO)
     open('/tmp/_te.mjs','w').write(js); D=json.loads(subprocess.run(['node','/tmp/_te.mjs',f],capture_output=True,text=True,check=True).stdout)
-    def esercizio(E,intero=True):
-        P(E['x'],'**'+E['q']+'**'); 
-        if E.get('opz'): P('Risposte:',' / '.join(o[0]+(' ✓' if o[1] else '') for o in E['opz']))
-        P(f"Risposta: {E['detto']} (tolleranza {E['tol']})")
-        if not intero: return
-        for i,p in enumerate(E['passi'],1): P(f"{i}. **{p[0]}.** {p[1]}"); [P('     ·',(p[3][j]+': ' if len(p)>3 and p[3] else '')+piano(f).replace('-',' − ').replace('=',' = ')) for j,f in enumerate(p[2])]
-        P('La prova:',E['prova']); [P('     ·',E['provaL'][j]+':',piano(f).replace('-',' − ').replace('=',' = ')) for j,f in enumerate(E.get('provaF') or [])]; P('Trucco:',E['trucco']); P('Indizio:',E.get('ind')); P('Errori riconosciuti:')
-        for o in E['errori']: P(f"  - se scrive {o['v']:.2f}: {o['x']}")
-        for a,t in E.get('forma') or []: P(f'- {a}: ${t}$')
-        P('Legenda:','; '.join(f'{a} = {b}' for a,b in E.get('legenda') or [])); P("All'università:",E.get('esame')); P('Quando è giusta:',E.get('poi'))
-        if E.get('nota'): P('Nella vita vera:',E['nota'][0],'('+E['nota'][1]+')')
     P('\n\n# La palestra: dodici esercizi con i numeri che cambiano')
     for V in D['s']:
         P(f"\n## {['','Facile','Medio','Da esame'][V[0]['liv']]}: {V[0]['t']} (dalla lezione {V[0]['da']})\n"); esercizio(V[0])
@@ -105,6 +137,11 @@ if os.path.exists(f):
     c=D['c']; P(f"\n\n# Il caso lungo: {c['t']}\n\n{c['x']}\n\nIL FOGLIO ({c['foglio']['finto']}): {c['foglio']['titolo']} {c['foglio']['numero']} {c['foglio']['sotto']}"); [P('-',a+':',b) for a,b in c['foglio']['righe']]; P(c['foglio']['piccolo']); P('Le parole del foglio:','; '.join(f'{a}: {b}' for a,b in c['parole']))
     for i,E in enumerate(c['domande'],1): P(f"\n## Domanda {i}: {E['t']}\n"); esercizio(E)
     P('\n## Com’è finita:',c['fine']['titolo']); [P('-',a+':',b) for a,b in c['fine']['righe']]; [P(f'**{t}.** {x}') for _,t,x in c['fine']['schede']]
+    A=json.load(open(f,encoding='utf-8')).get('appello')
+    if A:
+        P(f"\n\n# L’appello: {A['titolo']} ({A['minuti']} minuti)\n\n{A['x']}")
+        for i,e in enumerate(A['esercizi'],1): P(f"\n## Esercizio {i}: {e['titolo']} ({24//len(A['esercizi'])} punti)"); compito(e['parti'])
+        P('\n## Teoria (3 punti l’una)'); [aperta(d) for d in A['teoria']]
     P('\n# Per continuare'); [P('-',t+'.',w,x,u) for t,w,x,u in D['l']]
 t='\n'.join(x for x in out if x.strip() or x=='')
 open(sys.argv[3],'w',encoding='utf-8').write(t) if len(sys.argv)>3 else print(t)

@@ -29,13 +29,16 @@ function Verso100({nav,code}){
  useEffect(()=>{vaiStrada100(nav,code)},[]);
  return html`<div class="o-scr" style="background:#fff"></div>`;
 }
+// il capitolo da zero e quello di livello università dello stesso argomento: ognuno porta all'altro
+const gemelli100=(k,n)=>{const da=PROGRAMMA100[k]?.cap[n]?.uni,su=Object.entries(PROGRAMMA100).flatMap(([a,P])=>Object.entries(P.cap).filter(([,c])=>c.uni?.[0]===k&&c.uni[1]===n).map(([b])=>[a,+b]))[0];
+ const dati=x=>{const C=x&&mappa().corsi[x[0]],c=C?.caps[x[1]-1];return c?{k:x[0],n:x[1],q:c.q,lezioni:lezioni100(C,c).length}:null};return {uni:dati(da),su:dati(su)}};
 /* che cosa c'è nella strada, letto dai progressi di sempre */
 function strada100(){
  const s=s2get(),k=dove100(),C=mappa().corsi[k],oggi=giorno100(Date.now()),e=corso94(C,s).e,dopo=e&&e.x.corso!==C?e.x.corso:null;
  const passo=a=>{const v=statoPasso91(a,s);return {id:a.id,t:a.titolo,tipo:a.tipo,min:a.screen==='lezione'?a.min||a.l.minutes:0,fatta:!!v,fioca:v===2||!!a.nuova&&fioca100(a,s,oggi),...(a.nuova?{i:a.nuova.i,meta:!!s.nuove100?.[a.nuova.id]?.a}:{})}};
  const cap=C.caps.map(x=>{
   const nuovo=nuovo100(k,x.n),tutte=sezione91(x),righe=tutte.filter(a=>!nuovo||a.nuova).map(passo),id=k+'-'+x.n;
-  return {n:x.n,q:x.q,nuovo,righe,...(nuovo?{altre:tutte.filter(a=>!a.nuova).map(passo),tetto:s.tetti100?.[id]?'fatto':righe.every(r=>r.fatta)?'pronto':'no',palestra:s.palestra100?.[id],caso:s.caso100?.[id],appello:s.appello100?.[id]}:{})};
+  return {n:x.n,q:x.q,nuovo,righe,...(nuovo?{...gemelli100(k,x.n),altre:tutte.filter(a=>!a.nuova).map(passo),tetto:s.tetti100?.[id]?'fatto':righe.every(r=>r.fatta)?'pronto':'no',palestra:s.palestra100?.[id],caso:s.caso100?.[id],appello:s.appello100?.[id]}:{})};
  });
  const fioche=Object.keys(PROGRAMMA100).flatMap(elenco100).filter(a=>fioca100(a,s,oggi)).map(sigla100),iniziato=s.basi.length>0||cap.some(x=>x.righe.some(r=>r.fatta));
  const ripassato=s.riaccese100===dayKey()||s.ripasso95===dayKey()||s.daily82?.[attiva79().title]?.date===dayKey();
@@ -118,7 +121,7 @@ function Casa100({nav}){
  },[]);
  const crea=(m,posto)=>m.strada(posto,{leggi:strada100,azioni:{
   entra:(k,id)=>{const e=sequenza91(rotta79(k)).find(a=>a.id===id);entra100(nav,e.x,e)},tetto:(k,c)=>{qui100(k,c);nav.go('prova100',{tipo:'tetto',k,c})},allena:(k,c,che)=>{qui100(k,c);nav.go('palestra100',{k,c,che})},
-  ripassa:fioche=>ripassa100(nav,fioche),posta:()=>nav.go('sfida95'),citta:()=>nav.go('catalogo'),strada:k=>vaiStrada100(nav,k),qui:qui100,scheda:(k,c)=>{const x=mappa().corsi[k].caps[c-1];nav.go('percorso',{course:x.corso.app.id,unit:x.u.id})}}});
+  ripassa:fioche=>ripassa100(nav,fioche),posta:()=>nav.go('sfida95'),citta:()=>nav.go('catalogo'),strada:(k,c)=>vaiStrada100(nav,k,c,!!c),qui:qui100,scheda:(k,c)=>{const x=mappa().corsi[k].caps[c-1];nav.go('percorso',{course:x.corso.app.id,unit:x.u.id})}}});
  return html`<${Disegnata100} nav=${nav} tab="home" crea=${crea} altrimenti=${html`<${Learn82} nav=${nav}/>`}/>`;
 }
 function Citta100({nav}){
@@ -162,7 +165,7 @@ function Palestra100({nav,k,c,che}){
    if(es){if((x.n||0)>(prima[es]?.n||0))addXp(prima[es]?.n?3:10)}else if((x.n||0)>(prima.n||0))addXp(10);
    s2set(q=>({[posto]:{...q[posto],[id]:es?{...q[posto]?.[id],[es]:x}:x}}))};
   const cap=PROGRAMMA100[k].cap[c].q;
-  carica100().then(m=>vivo&&ref.current&&m.allena(ref.current,{corso:k,area:PROGRAMMA100[k].area,capitolo:c,che,stato,segna,lezioni:elenco100(k).filter(e=>e.nuova.c===c).map(e=>({i:e.nuova.i,t:e.nuova.t})),chiedi:rally100(nav,`${che}_${k}${c}`,{caso:'Il caso',appello:'L’appello'}[che]||'Palestra',cap),esci:nav.back}))
+  carica100().then(m=>vivo&&ref.current&&m.allena(ref.current,{corso:k,area:PROGRAMMA100[k].area,capitolo:c,che,stato,segna,lezioni:elenco100(k).filter(e=>e.nuova.c===c).map(e=>({i:e.nuova.i,t:e.nuova.t,vai:()=>entra100(nav,e.x,e)})),chiedi:rally100(nav,`${che}_${k}${c}`,{caso:'Il caso',appello:'L’appello'}[che]||'Palestra',cap),esci:nav.back}))
    .catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[male>=0?male:0]);

@@ -103,8 +103,11 @@ export function strada(ospite,{leggi,azioni}){
     const O=S.oggi,E=c.extra??{},P=Object.values(c.palestra??{}).filter(v=>v.s).length,Q=Math.min(E.domande??0,c.caso?.n??0),altre=c.altre??[],voti=c.appello?.prove??[],V=Math.max(0,...voti.map(p=>p.v+(p.l??0)));
     s.replaceChildren(h('div',{class:'testa',onclick:e=>tocca(e)},h('p',{class:'luogo'},CITTA[S.area]?`${CITTA[S.area].split(' ')[0]} · ${S.titolo}`:S.titolo),h('h1',{},c.q)),
       h('div',{class:'foglio'},h('div',{class:'dentro'},carta,
+        c.uni&&h('button',{type:'button',class:'riga pezzo uni',onclick:()=>azioni.strada(c.uni.k,c.uni.n)},raw(oggetto('cappelloLaurea',44),'ogg'),h('span',{class:'testo'},h('b',{},'Livello università'),h('small',{},`Dimostrazioni, compiti d’esame e orale. Se parti da zero, prima fai «${c.uni.q}».`)),h('span',{class:'stato va'},raw(ico('va',18,3)))),
         h('h2',{},'In questo capitolo'),h('ol',{class:'righe'},c.righe.map((r,i)=>riga(r,i,w,ora))),
         c.tetto==='no'&&h('div',{class:'riga chiusa'},raw(oggetto('bandiera',44),'ogg'),h('span',{class:'testo'},h('b',{},'La prova del capitolo'),h('small',{},'Si apre quando hai finito le lezioni')),h('span',{class:'stato'},'')),
+        c.su&&h('h2',{},'Fino all’esame'),
+        c.su&&h('button',{type:'button',class:'riga pezzo uni',onclick:()=>azioni.strada(c.su.k,c.su.n)},raw(oggetto('cappelloLaurea',44),'ogg'),h('span',{class:'testo'},h('b',{},c.su.q),h('small',{},`Livello università · ${c.su.lezioni} lezioni, con l’appello`)),h('span',{class:'stato va'},raw(ico('va',18,3)))),
         h('section',{class:'oggi'},h('h2',{},'Oggi'),h('p',{},O.minuti>=O.meta?'Hai già studiato '+minuti(O.minuti)+': obiettivo raggiunto.':O.minuti?`${minuti(O.minuti)} su ${O.meta}.`:`Bastano ${minuti(O.meta)}.`,' ',S.serie>1?`Sono ${S.serie} giorni di fila.`:''),
           (O.fioche.length||O.ripasso)&&speciale('clessidra',O.fioche.length===1?'Una lezione da ripassare':O.fioche.length?`${O.fioche.length} lezioni da ripassare`:'Il ripasso di oggi','Poche domande, prima di dimenticare',()=>azioni.ripassa(O.fioche),'pezzo'),
           O.posta&&speciale('raccomandata','La domanda di oggi','Un minuto, a occhio',()=>azioni.posta(),'pezzo')),

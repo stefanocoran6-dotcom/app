@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const via=f=>new URL('../../../sfide/sito/'+f,import.meta.url),sito=f=>readFileSync(via(f),'utf8');
-const [{RESI,reso},{mondo,sagoma,luogo,dipinto,ritratto,cartolina,rally,livello},{TIPO}]=await Promise.all(['oggetti.js','mondi.js','strada.js'].map(f=>import(via('lezioni/'+f))));
+const [{RESI,reso},{mondo,sagoma,luogo,dipinto,ritratto,cartolina,rally,livello},{TIPO},{esercizio,correggi,puntiTeoria,votoFinale},{contesto}]=await Promise.all(['oggetti.js','mondi.js','strada.js','stampi.js','conti.js'].map(f=>import(via('lezioni/'+f))));
 const palazzi=JSON.parse(sito('lezioni/palazzi.json')),strade=JSON.parse(sito('lezioni/strade.json'));
 
 /* 1. ogni capitolo di ogni corso è un posto: un nome, un edificio che si colora, un paesaggio, un costume, e che cosa si impara */
@@ -38,8 +38,22 @@ assert.equal(Object.keys(strade).length,35);assert.equal(posti,269);
 for(const t of['allenati','news','coach','profilo']){const W=luogo(t);assert.ok(sagoma(W.edificio)&&W.nome,t);if(W.costume!=='-')vestito(W.costume,t);disegno(W.fondale(true),t)}
 for(const [t,o] of Object.entries(TIPO))assert.ok(RESI[o],`${t}: manca il disegno «${o}»`);
 
+/* il voto dell'appello: tutto giusto fa 30, in bianco fa zero, e chi sbaglia il primo numero ma poi ragiona bene perde solo i punti di quella domanda */
+const somma=R=>R.reduce((a,x)=>a+x.p,0),nomeRis=(p,E)=>({...p.calc,...p.vesti[E.veste].calc}).ris;
+function voto(A,id){
+ const PE=24/A.esercizi.length;let portati=0;
+ for(const e of A.esercizi)for(let seme=0;seme<40;seme++){
+  const F=e.parti.map(p=>esercizio(p,seme)),segna=V=>correggi(e.parti,F,V,PE),che=`${id} «${e.titolo}» ${seme}`;
+  assert.equal(somma(segna(F.map(E=>E.ris))),PE,che);assert.equal(somma(segna(F.map(()=>null))),0,che);
+  const storto=F[0].errori.find(o=>Math.abs(o.v-F[0].ris)>F[0].tol*6),primo=nomeRis(e.parti[0],F[0]);if(!storto||!/^\w+$/.test(primo))continue;
+  const V=[+storto.v.toFixed(2)];for(let k=1;k<F.length;k++){const C={...e.parti[k].calc,...e.parti[k].vesti[F[k].veste].calc},da={};e.parti.slice(0,k).forEach((p,j)=>{const n=nomeRis(p,F[j]);if(/^\w+$/.test(n)&&n in C)da[n]=V[j]});V.push(+contesto({...C,...da},F[k].num).ris.toFixed(2))}
+  if(!V.every(isFinite))continue; // con quel numero il conto dopo non si può fare: per esempio la crescita uguale a quello che si chiede
+  const R=segna(V);assert.equal(R[0].p,0,che);R.slice(1).forEach((x,k)=>assert.equal(x.p,x.max,`${che}: la domanda ${k+2} parte dal numero sbagliato, ma il conto è giusto`));if(R.some(x=>x.che==='trascinata'))portati++}
+ assert.ok(portati,id+': nessuna domanda parte dal risultato di un’altra');
+ for(const d of A.teoria)assert.equal(puntiTeoria(d.punti.length,d.punti.length),3);assert.deepEqual([17.4,17.5,30].map(votoFinale),[17,18,30]);
+}
 /* 2. le lezioni nuove: scena, frase, domanda, esercizio con un obiettivo, spiegazione a passi, abbastanza domande per la prova del capitolo */
-const pronti=palazzi.filter(c=>existsSync(via(`lezioni/testi/${c.k}.json`))),stanze=[],finiti=[],appelli=[],capitoli=pronti.flatMap(c=>c.cap.map(x=>c.k+'-'+x.n));
+const pronti=palazzi.filter(c=>existsSync(via(`lezioni/testi/${c.k}.json`))),stanze=[],finiti=[],appelli=[],esami=[],capitoli=pronti.flatMap(c=>c.cap.map(x=>c.k+'-'+x.n));
 for(const c of pronti){
  const T=JSON.parse(sito(`lezioni/testi/${c.k}.json`));
  for(const x of c.cap){
@@ -59,10 +73,11 @@ for(const c of pronti){
    const d=t.passi.find(p=>p.k==='disegno');assert.ok(d.passi?.length>1&&d.quindi&&d.titolo&&d.facile,id+' senza spiegazione a passi');
    for(const q of [t.tosta,t.piana,t.passi.find(p=>p.k==='domanda')])if(q){prove++;assert.equal(q.opz.filter(o=>o[1]).length,1,id)}
   }
+  if(T.some(t=>t.cap===x.n&&t.uni))esami.push(c.k+'-'+x.n);
   assert.ok(prove>=5,`La prova di ${c.k}-${x.n} ha solo ${prove} domande`);
   if(x.extra){const P=JSON.parse(sito(`lezioni/palestra/${c.k}-${x.n}.json`));assert.equal([1,2,3].map(n=>P.stampi.filter(s=>s.liv===n).length).join(),'4,4,4');assert.equal(P.caso.domande.length,5);
    assert.equal(x.extra.leggi.length,2);assert.ok(x.extra.leggi.every(l=>/^https:/.test(l[3])));const uni=T.some(t=>t.cap===x.n&&t.uni);assert.equal(T.filter(t=>t.cap===x.n&&t.diversa).length,uni?0:1);assert.ok(P.stampi.every(s=>x.lez.some(l=>l.i===s.da)));
-   if(x.extra.appello){const A=P.appello;assert.equal(A.titolo,x.extra.appello);assert.equal(24%A.esercizi.length,0);assert.equal(A.teoria.length,2);appelli.push(c.k+'-'+x.n)}else assert.ok(!uni,c.k+x.n+' senza appello');finiti.push(c.k+'-'+x.n)}
+   if(x.extra.appello){const A=P.appello;assert.equal(A.titolo,x.extra.appello);assert.equal(24%A.esercizi.length,0);assert.equal(A.teoria.length,2);voto(A,c.k+'-'+x.n);const da=[...A.esercizi.flatMap(e=>e.parti),...A.teoria].map(p=>p.da).filter(Boolean);assert.ok(da.every(n=>x.lez.some(l=>l.i===n)));appelli.push(c.k+'-'+x.n)}else assert.ok(!uni,c.k+x.n+' senza appello');finiti.push(c.k+'-'+x.n)}
  }
 }
 
@@ -76,7 +91,7 @@ const archivio=new Map(),raw={getItem:k=>archivio.get(k)??null,setItem:(k,v)=>ar
 const localStorage=vm.runInNewContext(sito('storage82.js').replaceAll('export const','const')+'\nlocalStorage',{window:{localStorage:raw}});
 const env={assert,console,localStorage,URL,setTimeout,clearTimeout,navigator:{language:'it-IT'},location:{hostname:'localhost',origin:'http://localhost',pathname:'/',hash:''},React:{useSyncExternalStore:(_,g)=>g(),createElement:(type,props,...kids)=>({type,props,kids})}};
 const codice=sito('ordine.js').replace(/^import .*? from '\.\/.*?';$/gm,'').replace(/^import\s+([^;]*?)\s+from '(react|lucide-react)';/gm,(_,d)=>{for(const i of d.match(/{([\s\S]+)}/)[1].split(','))env[i.trim().split(/\s+as\s+/).pop()]=()=>{};return ''}).replace(/^export function /gm,'function ');
-Object.assign(env,{useState:()=>[true,()=>{}],capitoli,stanze,finiti,appelli,posti,quanti:Object.fromEntries(Object.entries(strade).map(([k,C])=>[k,Object.keys(C.cap).length])),tipi:Object.keys(TIPO),pose:p=>existsSync(via(`lezioni/rally/${p}.svg`))});
+Object.assign(env,{useState:()=>[true,()=>{}],capitoli,stanze,finiti,appelli,esami,posti,quanti:Object.fromEntries(Object.entries(strade).map(([k,C])=>[k,Object.keys(C.cap).length])),tipi:Object.keys(TIPO),pose:p=>existsSync(via(`lezioni/rally/${p}.svg`))});
 env.ZONE_JSON=sito('lezioni/zone.json');
 vm.runInNewContext(codice+'\n('+verifica.toString()+')()',env,{filename:'ordine.js'});
 function verifica(){
@@ -90,6 +105,10 @@ function verifica(){
   for(const x of S.cap){assert.ok(x.righe.length,k+x.n);for(const r of [...x.righe,...(x.altre||[])]){assert.ok(r.t&&r.id,k+x.n);assert.ok(tipi.includes(r.tipo),`${k}-${x.n}: «${r.tipo}» non ha un disegno`);assert.ok(!r.fatta,r.id)}}
   assert.ok(S.prossima&&S.cap.some(x=>x.righe.some(r=>r.id===S.prossima)),k+' non dice da dove si comincia');
  }
+ // un capitolo di livello università e quello da zero che lo prepara portano l'uno all'altro (officina/livelli.txt)
+ assert.equal(Object.entries(PROGRAMMA100).flatMap(([k,P])=>Object.keys(P.cap).filter(n=>P.cap[n].uni).map(n=>k+'-'+n)).sort().join(),[...esami].sort().join(),'livelli.txt e i capitoli di livello università non coincidono');
+ for(const id of esami){const [k,n]=id.split('-'),da=PROGRAMMA100[k].cap[n].uni;vuoto();qui100(k,+n);riapri();const a=strada100().cap[n-1];assert.equal(a.uni.k+'-'+a.uni.n,da.join('-'));assert.ok(a.uni.q&&!a.su,id);
+  vaiStrada100(nav,a.uni.k,a.uni.n,true);riapri();const b=strada100();assert.equal(b.k+'-'+b.qui,da.join('-'));const c=b.cap[b.qui-1];assert.ok(c.nuovo&&!c.uni,id);assert.equal(c.su.k+'-'+c.su.n,id);assert.ok(c.su.q&&c.su.lezioni>3,id)}
  // le lezioni nuove corrispondono a un passo del corso, e nessuna si accende due volte
  const tutte=Object.keys(PROGRAMMA100).flatMap(elenco100);
  assert.equal(tutte.map(sigla100).sort().join(),[...stanze].sort().join());

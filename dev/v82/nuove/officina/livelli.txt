@@ -1,0 +1,3 @@
+# Livello università. A sinistra il capitolo che arriva fino all'esame, a destra quello da zero che lo prepara.
+# La pagina del capitolo li collega nei due sensi. Si scrive qui solo quando il capitolo ha dimostrazioni, compiti e orale (vedi UNIVERSITA.md).
+Az2 2 < Az1 5
