@@ -40,7 +40,7 @@ racconto('Az1',6,"Hai deciso: vuoi 250 azioni di Velonda, l'azienda di bici di q
 # ------------------------------------------------------------------ 1. dal tasto alla proprietà
 ck(100*12.02+100*12.05+50*12.10,3012); ck(3012/250,12.048); ck(3012+5,3017); ck(200*.4,80); ck(200*9,1800)
 ck(2.33*2*1.41,6.57); ck(10000*.0657,657); ck(2.33*2,4.66)
-consegna('Az1-6-1',"Metti in fila quello che succede dal tasto «Compra» alle azioni tue","Compri 40 azioni di un'azienda che fa scarpe. Ogni passaggio può cominciare solo quando quello prima è finito.")
+consegna('Az1-6-1',"Metti in fila quello che succede dal tasto «Compra» alle azioni tue","Compri 40 azioni di un'azienda che fa orologi. Ogni passaggio può cominciare solo quando quello prima è finito.")
 L('Az1',6,1,
  scommetti("È lunedì. Nell'app della banca cerchi Velonda, un'azienda inventata che fa bici. Vuoi 250 azioni, cioè 250 piccole parti dell'azienda: costano circa 12 € l'una. Tocchi «Compra», e l'ordine passa subito.","Chi te le vende, e quando diventano tue?",
   ["La mia banca, e sono mie subito","Uno sconosciuto, e sono mie mercoledì","Velonda, e sono mie subito"],1,"Uno sconosciuto, e sono tue mercoledì. La banca porta solo il tuo ordine. Soldi e azioni si scambiano due giorni lavorativi dopo.",esito="In realtà"),
@@ -89,7 +89,7 @@ L('Az1',6,1,
 # ------------------------------------------------------------------ 2. due app
 ck(250*12.02,3005); ck(250*11.98,2995); ck(250*.04+2*5,20); ck(250*(12.05-11.95),25); ck(50*.04+10,12); ck(50*.1,5)
 ck(250*13.48-3005-10,355); ck(355*.26,92.3); ck(355-92.3,262.7); ck(250*10.48-3005-10,-395); ck(2620*.002,5.24)
-ck(90*.04+8,11.6); ck(90*.2,18); ck(20*.02+4,4.4); ck(20*.1,2); ck(300*7.94,2382); ck(300*7.98,2394); ck(6000*.995**12,5649.74); ck(10/.06,166.67)
+ck(90*.04+8,11.6); ck(90*.2,18); ck(20*.02+4,4.4); ck(20*.1,2); ck(300*7.94,2382); ck(300*7.98,2394); ck(8000*.995**6,7762.98); ck(10/.06,166.67)
 SCHERMI=fig('foglio',titolo="La stessa azione, due app",righe=[["App con la commissione",None,'sez'],["Compri a","30,02 €"],["Vendi a","29,98 €"],["A ogni ordine","4 €"],["App «zero commissioni»",None,'sez'],["Compri a","30,10 €"],["Vendi a","29,90 €"],["A ogni ordine","0 €"]])
 consegna('Az1-6-2',"Riempi il conto delle due app e trova quella che costa meno","Vuoi 90 azioni della stessa azienda. Per confrontare le app fai finta di comprarle e di rivenderle subito.")
 L('Az1',6,2,
@@ -112,8 +112,8 @@ L('Az1',6,2,
     "Quando vendi e hai guadagnato, lo Stato prende il 26% del guadagno, tolte le commissioni. Se hai perso non paghi niente su quella vendita. L'imposta di bollo, invece, è lo 0,20% l'anno sul valore delle azioni, anche quando scendono.",
     "Farsi pagare da altri per mandare loro gli ordini dei clienti è vietato in tutta l'Unione europea. La Germania aveva una deroga: è finita il 30 giugno 2026."],fonti=[TOBIN,MANOVRA,MANOVRA2,VENTISEI,PAGATI])),
  piana=d3("Hai 300 azioni e le vuoi vendere subito. Sullo schermo leggi due prezzi: 7,94 € e 7,98 €. Non ci sono commissioni. Quanto incassi?",[("2.382 €",1),("2.394 €","-"),("2.388 €","-")],"-","-"),
- tosta=d3("Luca ha 6.000 € in azioni. Ogni mese vende tutto e compra altro. Tra forbice e commissioni, ogni giro gli costa lo 0,5% di quello che ha. Mettiamo che i prezzi non si muovano. Dopo un anno quanto gli manca?",
-  [("Circa 350 €",1),("30 €","-"),("3.000 €","-")],"-","-"),
+ tosta=d3("Ettore ha 8.000 € in azioni. Ogni due mesi vende tutto e compra altro. Tra forbice e commissioni, ogni giro gli costa lo 0,5% di quello che ha. Mettiamo che i prezzi non si muovano. Dopo un anno quanto gli manca?",
+  [("Circa 237 €",1),("40 €","-"),("4.000 €","-")],"-","-"),
  fondo=[perche("Da quante azioni conviene l'app che si fa pagare?",["le due app vendono la stessa azione, e tu compri e poi rivendi \\(N\\) azioni","la prima chiede \\(c\\) a ogni ordine e ha la forbice stretta, \\(f_1\\)","la seconda non chiede niente e ha la forbice larga, \\(f_2\\)"],
    [(r"K_1=2c+N f_1","quanto costa la prima: due ordini, più la sua forbice su ogni azione"),
     (r"K_2=N f_2","quanto costa la seconda: solo la forbice, ma più larga"),
@@ -307,7 +307,7 @@ L('Az1',6,6,
    ["Un'amica medico: «La nuova medicina non funziona. Lo diranno venerdì»",1,""],
    ["Un amico che compra le scarpe di un'azienda: «Secondo me è gestita male»",0,""],
    ["Chi pulisce gli uffici ha sentito il capo: «Firmiamo giovedì, ci comprano»",1,""]]),
- domanda("Hai 100 azioni di un'azienda di scarpe. Un'amica che lavora lì ti dice: «Lunedì diciamo che siamo in perdita». Nessun altro lo sa. Venerdì vendi tutto a 10 €. Lunedì il prezzo è 7 €. Che cosa hai fatto?",
+ domanda("Hai 100 azioni di un'azienda di biscotti. Un'amica che lavora lì ti dice: «Lunedì diciamo che siamo in perdita». Nessun altro lo sa. Venerdì vendi tutto a 10 €. Lunedì il prezzo è 7 €. Che cosa hai fatto?",
   [("Un reato: ho evitato di perdere 300 €",1),("Niente di male: non ho guadagnato niente","-"),("Niente di male: lì non ci lavoro","-")],"-","-"),
  nome("Informazione privilegiata","-",
   [("quello che guadagni tu",r"\A{+600}=400\times(6{,}50-5)"),("quello che perde chi ti ha venduto",r"\B{-600}=400\times(5-6{,}50)"),("insieme",r"\A{600}-\B{600}=\C{0}")],

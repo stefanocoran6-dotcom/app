@@ -29,15 +29,15 @@ racconto('Az1',7,"Nora ha 250 azioni di Velonda, l'azienda di bici inventata per
 # ------------------------------------------------------------------ 1. il dividendo
 ck(9/20,.45); ck(231/20,11.55); ck(250*11.55,2887.5); ck(250*.45,112.5); ck(112.5*.26,29.25); ck(2887.5+83.25,2970.75); ck(45*.74,33.3)
 ck(300*14,4200); ck(300*.5,150); ck(150*.26,39); ck(300*13.5+111,4161); ck(100*7.8+20*.74,794.8)
-consegna('Az1-7-1',"Segui 300 azioni prima e dopo il dividendo, fino all'ultimo euro","Teo ha 300 azioni di un'azienda che fa occhiali. Domani l'azienda versa ai soci 0,50 € per azione. Non arriva nessun'altra notizia.")
+consegna('Az1-7-1',"Segui 300 azioni prima e dopo il dividendo, fino all'ultimo euro","Rosa ha 300 azioni di un'azienda che fa occhiali. Domani l'azienda versa ai soci 0,50 € per azione. Non arriva nessun'altra notizia.")
 L('Az1',7,1,
  scommetti("Nora ha 250 azioni di Velonda, un'azienda inventata: ieri costavano 12 € l'una. Oggi l'azienda divide un po' di soldi tra i suoi soci. Sul conto di Nora arrivano 83,25 €. Non ci sono altre notizie.","Tra azioni e conto, Nora ha più soldi di ieri?",["Sì, ha 83,25 € in più","No, ne ha un po' meno","Ha esattamente gli stessi"],1,
   "Ne ha 29,25 in meno. I soldi sono usciti dall'azienda, quindi le azioni valgono meno. E su quello che arriva c'è una tassa."),
  guarda(fig('foglio',titolo="Nora, 250 azioni Velonda",righe=[["La sera prima",None,'sez'],["250 azioni a 12 €","3.000,00 €"],["La mattina dopo",None,'sez'],["250 azioni a 11,55 €","2.887,50 €"],["Dividendo","112,50 €"],["Tassa del 26%","−29,25 €",'meno'],["In tutto","2.970,75 €",'tot']]),None,None),
- fai('conto',"","","",titolo="Teo, 300 azioni",conto=[
+ fai('conto',"","","",titolo="Rosa, 300 azioni",conto=[
    scrivi("Stasera un'azione costa 14 €. Quanto valgono le sue 300?",4200,"€",r=["La sera prima","4.200 €"],ok="#le azioni|300 × 14|4.200 €",no="Moltiplica il prezzo di un'azione per quante ne ha."),
    passo("Domani l'azienda versa 0,50 € per azione. Senza altre notizie, a quanto apre?",[("13,50 €",1),("14 €","Dall'azienda sono usciti 0,50 € per azione. Chi la compra domani quei soldi non li trova più."),("14,50 €","Hai aggiunto il dividendo. Ma quei soldi escono dall'azienda, non ci entrano.\n#il tuo conto|14 + 0,50|14,50 €")],r=["Il prezzo dopo","13,50 €"],ok="#senza quei soldi|14 − 0,50|13,50 €"),
-   scrivi("Quanto gli tocca di dividendo, prima delle tasse?",150,"€",r=["Dividendo","150 €"],ok="#300 azioni|300 × 0,50|150 €",no="Ogni azione riceve 0,50 €, e lui ne ha 300."),
+   scrivi("Quanto le tocca di dividendo, prima delle tasse?",150,"€",r=["Dividendo","150 €"],ok="#300 azioni|300 × 0,50|150 €",no="Ogni azione riceve 0,50 €, e lei ne ha 300."),
    scrivi("La tassa è il 26% di tutto il dividendo. Quanti euro sono?",39,"€",r=["Tassa","−39 €",'meno'],ok="#la tassa|150 × 26%|39 €",no="26 € ogni 100. Quanto fa su 150?"),
    scrivi("Metti insieme le azioni di domani e i soldi che arrivano. Quanto ha in tutto?",4161,"€",r=["In tutto","4.161 €",'tot'],ok="#le azioni|300 × 13,50|4.050 €\n#sul conto|150 − 39|111 €\n#+in tutto|4.050 + 111|4.161 €",no="Le azioni adesso valgono 13,50 €. Poi aggiungi il dividendo, meno la tassa.")]),
  domanda("Hai 100 azioni, e stasera costano 8 € l'una. Domani l'azienda versa ai soci 0,20 € per azione, e lo Stato ne prende il 26%. Non arrivano altre notizie. Domani, tra azioni e soldi sul conto, quanto hai?",
@@ -70,7 +70,7 @@ L('Az1',7,1,
    ("Quando conviene ricomprare azioni con quei soldi?",["quando non ti servono, e quell'azienda la compreresti anche oggi","se la commissione è piccola rispetto alla cifra"]),
    ("Ada e Leo hanno la stessa azione. Ricevono 200 € a testa di dividendi, già senza tasse, e ricomprano. Ada paga 25 € per azione, Leo aspetta e paga 20. Quante azioni prende in più Leo?",r"\dfrac{200}{20}-\dfrac{200}{25}","2 azioni",
     "#Ada|200 ÷ 25|8 azioni\n#Leo|200 ÷ 20|10 azioni\nPiù il prezzo è basso, più azioni compra lo stesso dividendo. Ma se il prezzo è sceso, valgono meno anche tutte quelle che Leo aveva già."))],
- adesso="Davanti a un dividendo guardo anche il prezzo che scende e la tassa.",scena=[['salvadanaio','la cassa'],['sacco','a Nora',1]],serve="Az1.1.1",
+ adesso="Il dividendo non è un regalo: esce dal prezzo, e ci pago la tassa.",scena=[['salvadanaio','la cassa'],['sacco','a Nora',1]],serve="Az1.1.1",
  vero="Cerca un'azienda che conosci e il suo ultimo dividendo. Trova la data di stacco. Poi guarda sul grafico il prezzo della sera prima e quello di apertura: la differenza è vicina al dividendo? Se no, quella notte è arrivata un'altra notizia, o si è mossa tutta la Borsa.",
  fonti=[STACCO,VENTISEI,UNGIORNO])
 
@@ -125,11 +125,12 @@ L('Az1',7,2,
    ("Quando un dividendo è solido?",["l'utile e la cassa bastano, con margine","è bastato anche negli anni cattivi"]),
    ("Un'azienda ha incassato dal suo lavoro 90 milioni. Ne spende 50 per macchine nuove, e vuole versarne 32 ai soci. Quante volte i soldi rimasti coprono il dividendo?",r"\dfrac{90-50}{32}","1,25 volte",
     "Prima togli le macchine, poi dividi.\n#restano|90 − 50|40\n#coprono|40 ÷ 32|1,25\nPer ogni euro versato ce n'è 1,25: basta, ma con poco margine."))],
- adesso="Davanti a un rendimento alto chiedo: è sceso il prezzo? E l'utile basta?",scena=[['telefono','rende il 7,1%'],['bici','Nordciclo',1]],serve="Az1.7.1",
+ adesso="Rende tanto? Guardo se è sceso il prezzo, e se l'utile basta.",scena=[['telefono','rende il 7,1%'],['bici','Nordciclo',1]],serve="Az1.7.1",
  vero="Cerca «dividend yield» sulla pagina di tre azioni italiane. Prendi la più alta. Guarda il grafico degli ultimi due anni: il prezzo è salito o sceso? Poi cerca quanta parte dell'utile versa.",
  fonti=[STLA1,STLA4,STLA2,STLA3])
 
 # ------------------------------------------------------------------ 3. il riacquisto
+ck(40/20,2); ck(40*.05,2); ck((20-2)/(10-2),2.25); ck(20/8,2.5); ck(18/10,1.8); ck((8-2)/8,.75); ck(8/10,.8)
 ck(9/12,.75); ck(231/19.25,12); ck(15/19.25,.78,.001); ck(191/19.25,9.92,.003); ck(200/20,10)
 ck((10000-2600)/800,9.25); ck((10000-1600)/800,10.5); ck(300+50+0,350); ck((60-9)/9,5.67,.004); ck(50-40/8,45); ck(28.5/9,3.17,.004)
 consegna('Az1-7-3',"Rispondi alle tre offerte, e finisci con almeno 350 € in più","Hai 100 azioni di un'azienda che costruisce barche. Ne esistono 1.000. Hai fatto i conti: ognuna vale 10 €, tutte insieme 10.000. Per tre anni il direttore ne vuole ricomprare 200 e cancellarle, e tu parti ogni volta da qui. I soldi escono dalla cassa.")
@@ -161,8 +162,8 @@ L('Az1',7,3,
     "Può usare solo utili che potrebbe dividere e riserve disponibili, cioè soldi che non deve tenere da parte per legge.",
     "È un permesso, non un obbligo. L'azienda può ricomprarne meno, o nessuna."],fonti=[PROPRIE])),
  piana=d3("Un'azienda ha 50 milioni di azioni. Spende 40 milioni di euro per ricomprarne un po' a 8 € l'una, e le cancella. Quante azioni restano?",[("45 milioni",1),("10 milioni","-"),("42 milioni","-")],"-","-"),
- tosta=d3("L'anno scorso un'azienda ha guadagnato 30 milioni, con 10 milioni di azioni: 3 € per azione. Poi ne ha ricomprata e cancellata una su dieci. Quest'anno guadagna 28,5 milioni: 3,17 € per azione. Il direttore dice: «Siamo cresciuti». Ha ragione?",
-  [("No: l'azienda guadagna di meno",1),("Sì: 3,17 è più di 3","-"),("In parte: è cresciuta del 10%","-")],"-","-"),
+ tosta=d3("Un'azienda guadagna 20 milioni l'anno, con 10 milioni di azioni. La banca le presta 40 milioni al 5% l'anno. Li usa tutti per ricomprare azioni, a 20 € l'una, e le cancella. Senza contare le tasse, quanto guadagno tocca adesso a ogni azione?",
+  [("2,25 €",1),("2,50 €","-"),("1,80 €","-")],"-","-"),
  fondo=[perche("Quando chi resta non guadagna e non perde?",["l'azienda vale \\(V\\), e ha \\(N\\) azioni: ognuna vale \\(v=V/N\\)","spende \\(S\\) per ricomprare al prezzo \\(p\\), e cancella quelle azioni","non ci sono tasse né commissioni"],
    [(r"n=\dfrac{S}{p}","quante azioni spariscono"),
     (r"v'=\dfrac{V-S}{N-S/p}","meno soldi in cassa, meno azioni"),
@@ -181,7 +182,7 @@ L('Az1',7,3,
    ("Quando conviene a chi resta?",["quando il prezzo pagato è più basso del valore","e quando l'azienda non aveva un uso migliore per quei soldi"]),
    ("Un'azienda guadagna 24 milioni e ha 12 milioni di azioni: 2 € per azione. Ne ricompra 2 milioni e l'utile non cambia. Quanto diventa l'utile per azione?",r"\dfrac{24}{12-2}","2,40 €",
     "#azioni rimaste, in milioni|12 − 2|10\n#per azione|24 ÷ 10|2,40 €\nIl 20% in più per azione, e l'azienda vende le stesse cose di prima."))],
- adesso="Davanti a un riacquisto confronto il prezzo pagato con quanto vale l'azione.",scena=[['offerte','ricompra'],['torta','meno fette',1]],serve="Az1.7.1",
+ adesso="Se resto socio, guardo che l'azienda non paghi troppo le sue azioni.",scena=[['offerte','ricompra'],['torta','meno fette',1]],serve="Az1.7.1",
  vero="Cerca il nome di una grande azienda italiana con «acquisto di azioni proprie». Trova quante ne può comprare, entro quando e a quale prezzo massimo. Poi cerca se le cancella o se le dà ai dipendenti.",
  fonti=[PROPRIE,SPX])
 
@@ -237,14 +238,14 @@ L('Az1',7,4,
    ("Quando non mettere altri soldi?",["quando ti servono per altro, o dovresti chiederli in prestito","quando l'azienda li usa solo per coprire perdite, e oggi non la compreresti"]),
    ("Hai 20 azioni da 90 €. L'azienda le divide: tre al posto di ognuna. Quanto dovrebbe costare ognuna, e quanto hai in tutto?",r"60\times\dfrac{90}{3}","1.800 €",
     "#azioni|20 × 3|60\n#ognuna|90 ÷ 3|30 €\n#in tutto|60 × 30|1.800 €\nSono gli stessi 1.800 € di prima: 20 × 90."))],
- adesso="Davanti a una lettera ai soci calcolo il diritto, e non lo lascio scadere.",scena=[['raccomandata','da Velonda'],['sveglia','sta scadendo',1]],serve="Az1.7.1",
+ adesso="Quel diritto vale soldi: o lo uso, o lo vendo, prima che scada.",scena=[['raccomandata','da Velonda'],['sveglia','sta scadendo',1]],serve="Az1.7.1",
  vero="Cerca «aumento di capitale in opzione» nelle notizie di Borsa. Trova tre dati: quante azioni nuove ogni quante vecchie, a quale prezzo, e fino a quando si scambiano i diritti. Poi rifai il conto del prezzo dopo.",
  fonti=[OPZIONE,UNIPOL,UNIPOL2])
 
 # ------------------------------------------------------------------ 5. il voto
 ck(12/20,.6); ck(8*9,72); ck(12*9,108); ck(108/7,15.43,.002); ck(108/6,18); ck(72/9,8); ck(3*.4,1.2)
 ck(30*5,150); ck(350/5,70); ck(40*5/2,100); ck(300/4,75); ck(26*3,78); ck(74*3/3,74); ck(1000*2/8,250)
-consegna('Az1-7-5',"Conquista almeno 4 posti in tutto, votando quattro volte con regole diverse","Un'azienda di traghetti ha 100 azioni, e un consiglio di 5 persone. Tu hai 30 azioni. Gli altri 70 votano sempre insieme, contro di te, e dividono i voti nel modo migliore per loro.")
+consegna('Az1-7-5',"Conquista almeno 4 posti in tutto, votando quattro volte con regole diverse","Un'azienda che fa tende ha 100 azioni, e un consiglio di 5 persone. Tu hai 30 azioni. Gli altri 70 votano sempre insieme, contro di te, e dividono i voti nel modo migliore per loro.")
 L('Az1',7,5,
  stima("Velonda è un'azienda inventata. La famiglia Rinaldi ha il 60% delle azioni, tutti gli altri soci insieme il 40%. Devono scegliere 9 consiglieri, le persone che controllano chi dirige. Si vota un posto alla volta: ogni azione è un voto, e vince il più votato.","Quanti dei 9 posti vincono gli altri soci?",0,9,1,0,0,"posti",
   "Nessuno. A ogni voto è 60 contro 40, nove volte di fila. Con un'altra regola, le stesse azioni ne vincono almeno 3.",esito="Ne vincono"),
@@ -297,7 +298,7 @@ L('Az1',7,5,
    ("Quando il tuo voto pesa davvero?",["quando lo unisci a quello di altri soci","quando la regola non dà tutto al primo"]),
    ("Si votano 4 consiglieri con il voto cumulativo. Che parte delle azioni ti serve superare per averne 3 di sicuro?",r"\dfrac{3}{4+1}","60%",
     "#la soglia|3 ÷ (4 + 1)|60%\nCon più del 60% ne hai 3 su 4. Il quarto lo può vincere un gruppo più piccolo."))],
- adesso="Davanti a un'elezione chiedo prima la regola, poi conto le azioni.",scena=[['poltrona','9 posti'],['urna','60 contro 40',1]],serve="Az1.1.2",
+ adesso="Quanto pesa il mio voto lo decide la regola, non solo le azioni.",scena=[['poltrona','9 posti'],['urna','60 contro 40',1]],serve="Az1.1.2",
  vero="Sul sito di una grande azienda italiana cerca «nomina del consiglio di amministrazione». Trova quante liste c'erano, chi le ha presentate e quanti posti ha preso la seconda.",
  fonti=[LISTE,NUOVE,NUOVE2,CORRELATE])
 

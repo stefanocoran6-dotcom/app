@@ -52,7 +52,7 @@ L('Az1',9,1,
    ("Perché la perdita non ha un massimo?",["un prezzo può salire quanto vuole","il debito è in azioni, quindi cresce con il prezzo"]),
    ("Quando perdi anche se il prezzo sta fermo?",["di solito sempre: l'affitto delle azioni si paga lo stesso","ancora di più se l'azienda versa un dividendo: lo devi tu"]),
    ("Vendi allo scoperto 40 azioni a 25 €. L'azienda paga 0,50 € per azione, poi le ricompri a 31 €. Quanto perdi, senza contare l'affitto?",r"40\times(31-25)+40\times0{,}50","260 €","Prima il prezzo, poi i dividendi che devi a chi ti ha prestato le azioni.\n#il prezzo|40 × (31 − 25)|240 €\n#i dividendi|40 × 0,50|20 €\n#in tutto|240 + 20|260 €"))],
- adesso="Davanti a una scommessa al ribasso chiedo: se sale, chi mi ferma?",scena=[['bici','in prestito'],['contratto','la devo ridare',1]],serve="Az1.1.1",
+ adesso="Un prezzo può salire senza fine: al ribasso la perdita non ha un tetto.",scena=[['bici','in prestito'],['contratto','la devo ridare',1]],serve="Az1.1.1",
  fonti=[CONSOB,PNC,UE27,VWH,VWI,WIRE],
  vero="Apri il sito della Consob e cerca «posizioni nette corte». C'è un elenco pubblico: chi scommette contro un'azienda italiana, e per quanta parte. Ci sono solo le scommesse dallo 0,5% in su. Cerca un'azienda che conosci: se non c'è, nessuno arriva a quella soglia.")
 
@@ -166,7 +166,7 @@ L('Az1',9,3,
    ("Perché le scosse fanno perdere?",["dopo un calo i soldi sono meno","la stessa percentuale, su meno soldi, ridà meno"]),
    ("Quando fa il doppio esatto?",["in un giorno solo, prima dei costi"]),
    ("Un fondo fa ogni giorno il triplo di un indice. L'indice scende del 5%, poi sale del 5%. Avevi 100 €. Quanto hai?",r"100\times(1-15\%)\times(1+15\%)","97,75 €","Moltiplichi per tre ogni giorno, poi metti in fila i due giorni.\n#in un giorno il fondo si muove del|5% × 3|15%\n#dopo il primo|100 × (1 − 15%)|85 €\n#dopo il secondo|85 × (1 + 15%)|97,75 €"))],
- adesso="Davanti a «fa il doppio» chiedo: il doppio di un giorno, o di un anno?",scena=[['freccia','−10%, +10%'],['molla','il doppio',1]],serve="Ba2.2.1",
+ adesso="Il doppio di ogni giorno non è il doppio di un anno.",scena=[['freccia','−10%, +10%'],['molla','il doppio',1]],serve="Ba2.2.1",
  fonti=[("Deutsche Börse, i nuovi fondi a leva in Borsa: 2×, il massimo per un fondo europeo (in inglese)","https://live.deutsche-boerse.com/news/six-new-etfs"),("SEC e FINRA, i rischi dei fondi a leva per chi li tiene a lungo","https://www.sec.gov/files/investor/pubs/leveragedetfs-alert.htm")],
  vero="Cerca un fondo con «2x» o «daily» nel nome. Metti il suo grafico di un anno accanto a quello dell'indice che segue. Prendi la crescita dell'indice e raddoppiala: è il numero del fondo? Più l'indice è andato su e giù, più sono lontani.")
 
