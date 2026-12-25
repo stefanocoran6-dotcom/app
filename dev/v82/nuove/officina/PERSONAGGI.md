@@ -68,7 +68,7 @@ Azienda italiana, quotata. Fa **solo biciclette**, da città ed elettriche, e ve
 | Nora | 250 azioni: lo 0,00125% | Az1 1 |
 | Consiglio | 9 consiglieri; assemblea il 30 aprile | Az1 7.5 |
 | Ingresso in Borsa, 12 anni prima | 8 € per azione. Prima erano 15 milioni di azioni, tutte dei Rinaldi. Azioni nuove 5 milioni: 40 mln all'azienda. Azioni vendute dai Rinaldi 3 milioni: 24 mln alla famiglia | Az1 1.3 |
-| Chi compra e chi vende | si vende a 11,98 €, si compra a 12,02 €. A 12,02 ci sono solo 100 azioni, poi 12,05 e 12,10 | Az1 6.2 |
+| Chi compra e chi vende | si vende a 11,98 €, si compra a 12,02 €. A 12,02 ci sono solo 100 azioni, poi 12,05 e 12,10 (così nella 6-1; nella 6-2 è un altro momento della giornata, e a 12,02 ce ne sono 400) | Az1 6.2 |
 
 ### Conto economico, mln
 
