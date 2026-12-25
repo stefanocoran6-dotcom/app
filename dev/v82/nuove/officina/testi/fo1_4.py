@@ -62,7 +62,7 @@ L('Fo1',4,1,
    ("Quando pesano di più le commissioni?",["quando versi poco e spesso","quando compri e vendi tante volte"]),
    ("Versi 250 € ogni tre mesi in un fondo. La banca vuole 3 € a ordine. Il fondo in un anno si tiene 1,25 €. Quanto paghi in un anno?",r"4\times3+1{,}25","13,25 €",
     "In un anno i versamenti sono quattro.\n#gli ordini|4 × 3|12 €\n#in tutto|12 + 1,25|13,25 €\n#hai versato|4 × 250|1.000 €\n#in percentuale|13,25 ÷ 1.000|1,3%"))],
- adesso="Conto anche gli ordini, non solo la percentuale scritta.",scena=[['iceberg','scritto: 0,20%'],['registratoreCassa','e in banca?',1]],serve="Ba2.2.4",
+ adesso="Il documento dice il costo del fondo. La banca è a parte.",scena=[['iceberg','scritto: 0,20%'],['registratoreCassa','e in banca?',1]],serve="Ba2.2.4",
  vero="Apri l'app della tua banca e cerca «commissioni» o «costi». Quanto prende per un ordine su un ETF? Dividilo per quello che versi ogni volta. Per esempio, 3 ÷ 200 = 1,5%. Se è più alto del costo annuo del fondo, prova il conto con meno versamenti, più grandi.",
  fonti=[KID,DOCUMENTI,ESMA,WEW,MF,BOLLO])
 

@@ -56,7 +56,7 @@ L('Fo1',5,1,
    ("Quando la copertura non conviene?",["quando la moneta straniera sale","quando costa più del rischio che ti toglie"]),
    ("Un fondo senza copertura perde il 10% in dollari. Ogni dollaro vale il 15% di euro in più. Quanto rende in euro?",r"(1-0{,}10)(1+0{,}15)-1","3,5%","Le azioni scendono, e tu guadagni lo stesso.\n#quello che resta delle azioni|1 − 10%|0,90\n#un dollaro vale|1 + 15%|1,15\n#tutto insieme|0,90 × 1,15|1,035\n#il rendimento|1,035 − 1|3,5%"))],
  adesso="Non conta la moneta con cui pago. Conta quella che c'è dentro.",scena=[['aereo','+10% a New York'],['sportelloCambi','e in euro?',1]],serve="Ba2.7.2",
- vero="Hai un fondo? Nella sua scheda cerca la riga delle valute, e guarda quanto pesa il dollaro. Poi fai un conto. Se pesa il 65% e il dollaro perde il 10%, il fondo perde circa 65% × 10% = 6,5%, anche con le azioni ferme.",
+ vero="Apri la scheda di un fondo che compra azioni di tutto il mondo. Cerca la riga delle valute, e guarda quanto pesa il dollaro. Poi fai un conto. Se pesa il 65% e il dollaro perde il 10%, il fondo perde circa 65% × 10% = 6,5%, anche con le azioni ferme.",
  fonti=[BCE24,BCE25,SP25,KIP,FED,BCE17])
 
 # ------------------------------------------------------------------ 2. i sette gradini
@@ -157,7 +157,7 @@ L('Fo1',5,3,
    ("Perché guardarlo, se c'è già il costo annuo?",["il costo è solo una parte di quello che perdi","due fondi con lo stesso costo possono copiare in modo diverso"]),
    ("Quando il rendimento dell'anno scorso non aiuta a scegliere?",["quando i due fondi copiano elenchi diversi","quando è un anno solo"]),
    ("L'indice rende il 5% l'anno. Un fondo resta indietro di 0,20 punti, un altro di 0,50. Metti 8.000 € per cinque anni. Quanto vale la differenza, più o meno?",r"8.000\times5\times0{,}003\times1{,}05^4","146 €","Usi la formula veloce.\n#la distanza tra gli scarti|0,50% − 0,20%|0,30%\n#quattro anni di crescita|1,05^4|1,2155\n#la differenza|8.000 × 5 × 0,30% × 1,2155|146 €"))],
- adesso="Prima guardo che cosa copia. Poi quanto bene lo copia.",scena=[['targhetta','la scheda'],['fotocopiatrice','due copie uguali?',1]],serve="Fo1.2.1",
+ adesso="Due copie dello stesso elenco non rendono uguale: guardo lo scarto.",scena=[['targhetta','la scheda'],['fotocopiatrice','due copie uguali?',1]],serve="Fo1.2.1",
  vero="Cerca il sito della società di un fondo che copia un indice. Nella pagina «rendimenti» il fondo e il suo indice stanno uno sotto l'altro. Fai la differenza, un anno alla volta. Se l'indice fa 8,2 e il fondo 8,0, lo scarto è 8,2 − 8,0 = 0,2 punti.",
  fonti=[SCARTO,VENTISEI,ART52,PRESTITO,SEDE,SEDE2])
 ck(8000*5*.003*1.05**4,145.86); ck(8000*(1.048**5-1.045**5),143.93)

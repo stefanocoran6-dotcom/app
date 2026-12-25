@@ -15,7 +15,7 @@ S('Fo1-5-1',t="Perché con le azioni a +10% ti ritrovi 99 €",ft="100 € in az
     ("Trovi 99 €, con le azioni salite","Le azioni hanno aggiunto 10 €, il dollaro ne ha tolti 11. Ne avevi messi 100: hai perso 1 €, e il fondo si tiene anche i suoi costi.",None,3)],
  q="Quello che guadagni in euro dipende da due cose: quanto salgono le azioni nella loro moneta, e quanto vale quella moneta. Si moltiplicano, non si sommano.",
  err="Sommare le due percentuali.\n#sembra|10% − 10%|0%\n#il conto giusto|1,10 × 0,90 − 1|−1%\nCon numeri piccoli la differenza è poca. Prova con +50% e −50%: credi di essere in pari, e hai perso un quarto.\n#il conto giusto|1,50 × (1 − 50%) − 1|−25%",
- tr="Due domande, in fila. Quanto hanno fatto le aziende, nella loro moneta? Quanti euro vale adesso quella moneta? Poi moltiplica.",
+ tr="Le aziende si muovono nella loro moneta, e la moneta si muove in euro. Sono due passi: moltiplicali, non sommarli.",
  e="Metti 500 € in un fondo di azioni inglesi. In un anno le azioni salgono del 20% in sterline, la moneta inglese. Ogni sterlina però vale il 5% di euro in meno.\n#con la sterlina ferma|500 × 1,20|600 €\n#la sterlina toglie|600 × 5%|30 €\n#i tuoi euro|600 − 30|570 €\n#hai guadagnato|(570 − 500) ÷ 500|14%\nLe azioni hanno fatto il 20%, tu il 14. La moneta ti ha tolto quasi un terzo del guadagno.",
  fatto="Per cancellare un +25% basta un dollaro che scende del 20%. Nella scheda del fondo quel 20% non c'è scritto.",
  fp=[("Quanto deve valere un dollaro","Vuoi che 1.250 $ facciano 1.000 €. Dividi, per sapere quanti euro toccano a ogni dollaro.\n#un dollaro vale|1.000 ÷ 1.250|0,80 €\n#prima valeva||1 €\n#è sceso del|(1 − 0,80) ÷ 1|20%"),

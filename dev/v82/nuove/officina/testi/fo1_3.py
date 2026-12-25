@@ -76,7 +76,7 @@ L('Fo1',3,1,
  fonti=[ORARI,STRUTTURA,FORBICI,DUEGIORNI,("L. Glosten e P. Milgrom, «Bid, ask and transaction prices in a specialist market with heterogeneously informed traders», Journal of Financial Economics 14(1), 1985","https://doi.org/10.1016/0304-405X(85)90044-3")])
 
 # ------------------------------------------------------------------ 2. prezzo e valore
-ck(10*101,1010); ck(10*103-1010,20); ck(1.03/1.01-1,.0198,.0001); ck(1000*(1-.0508),949.2); ck(20*.3,6); ck(20*.03,.6); ck((40.6-40)/40,.015); ck(.1/20,.005); ck(.2/50,.004); ck(200*1.02,204); ck(2/82,.0244,.0001)
+ck(10*101,1010); ck(10*103-1010,20); ck(20-20*.26-2*2,10.8); ck(1.03/1.01-1,.0198,.0001); ck(1000*(1-.0508),949.2); ck(20*.3,6); ck(20*.03,.6); ck((40.6-40)/40,.015); ck(.1/20,.005); ck(.2/50,.004); ck(200*1.02,204); ck(2/82,.0244,.0001)
 L('Fo1',3,2,
  stima("Un ETF è un fondo che si compra in Borsa. Oggi, dentro ogni quota, cioè ogni pezzo del fondo, ci sono azioni per 100 €. In Borsa però la paghi 101 €. Ne compri 10. Dopo un mese le azioni dentro sono salite del 3%, e la quota si vende a quello che vale.","Quanti euro guadagni, senza contare le tasse e quello che chiede la banca?",0,60,1,20,2,"€",
   "20 €, e non 30. Dieci euro li avevi già spesi il primo giorno, pagando la quota più di quello che valeva.",esito="Guadagni"),
@@ -114,7 +114,7 @@ L('Fo1',3,2,
    ("Quando può diventare grande?",["quando le cose dentro non si scambiano","quando la loro Borsa è chiusa, o il fondo non crea più quote"]),
    ("Compri con un premio del 2%. Quando vendi, il prezzo è tornato uguale al valore. Le azioni dentro sono salite del 5%. Quanto hai reso?",r"\dfrac{1{,}05}{1{,}02}-1","2,9%",
     "Prova con una quota che vale 100 €.\n#paghi|100 × 1,02|102 €\n#vendi|100 × 1,05|105 €\n#guadagni|105 − 102|3 €\n#su quello che hai speso|3 ÷ 102|2,9%\nLe azioni hanno reso il 5%, tu meno di tre."))],
- adesso="Prima guardo quanto vale la quota, poi quanto me la fanno pagare.",scena=[['scatolone','dentro: 100 €'],['nastro','fuori: 101 €',1]],serve="Fo1.3.1",
+ adesso="Pago il prezzo, ma in mano ho il valore.",scena=[['regalo','dentro: 100 €'],['nastro','fuori: 101 €',1]],serve="Fo1.3.1",
  vero="Sul sito della società di un ETF trovi il valore della quota, scritto NAV, con la sua data. Confrontalo con il prezzo in Borsa a fine giornata, nella stessa data. Fai prezzo meno valore, diviso valore. Per esempio, 50,10 − 50 = 0,10 € e 0,10 ÷ 50 = 0,2%. Sopra zero è un premio, sotto zero uno sconto.",
  fonti=[MSCI20,BRI,ORARI,OBBLIGHI])
 
@@ -170,7 +170,7 @@ L('Fo1',3,3,
    ("Quando la quota che scende è una perdita vera?",["quando scende più dei soldi versati","quando non è stato versato niente"]),
    ("Una quota vale 25 €. Il fondo versa 0,50 €. Il giorno dopo la quota è a 24,20 €. Quanto hai perso davvero, prima delle tasse?",r"25-0{,}50-24{,}20","0,30 €",
     "Prima trova dove sarebbe arrivata la quota a prezzi fermi.\n#senza i soldi versati|25 − 0,50|24,50 €\n#invece vale|24,50 − 24,20|0,30 € in meno\nI soldi versati li hai sul conto. Gli altri 0,30 € li hai persi, perché i prezzi dentro sono scesi."))],
- adesso="Prima di dire «ho perso» guardo se i soldi sono sul conto.",scena=[['torta','da 80 a 78 €'],['salvadanaio','e i 2 €?',1]],serve="Fo1.1.1",
+ adesso="La quota è scesa? Guardo se i soldi sono arrivati sul conto.",scena=[['torta','da 80 a 78 €'],['bancomat','e i 2 €?',1]],serve="Fo1.1.1",
  vero="Hai un fondo o un ETF? Leggi il nome per intero: «Dist» o «Inc» vuol dire a distribuzione, «Acc» ad accumulo. Se è a distribuzione, cerca nei movimenti del conto l'ultimo versamento. Controlla quanto era e quanto hanno preso le tasse: per un fondo di azioni, 10 € prima delle tasse diventano 10 − 10 × 26% = 7,40 €.",
  fonti=[MINUS,VENTISEI,BOLLO])
 

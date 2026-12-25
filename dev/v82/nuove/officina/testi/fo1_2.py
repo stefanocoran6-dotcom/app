@@ -55,7 +55,7 @@ L('Fo1',2,1,
    ("Un fondo fa +8,5% prima dei costi, e costa l'1,9%. Metti 4.000 €. Quanto ti lascia dopo un anno?",r"4.000\times(0{,}085-0{,}019)","264 €",
     "Prima il guadagno, poi il costo.\n#guadagna|4.000 × 8,5%|340 €\n#costa|4.000 × 1,9%|76 €\n#ti lascia|340 − 76|264 €"))],
  adesso="Prima tolgo i costi, poi faccio la classifica.",scena=[['coppa','sceglie: +7%'],['specchio','copia: +6%',1]],serve="Ba2.2.4",
- vero="Hai un fondo? Nel documento con le informazioni chiave, il KID, cerca due cose: il costo di ogni anno e il nome dell'indice, se ce n'è uno. Poi chiedi a chi te l'ha venduto quanto hanno fatto tutti e due negli ultimi dieci anni, dopo i costi.",
+ vero="Cerca su internet un fondo «azioni internazionali», di una banca qualsiasi. Nel documento con le informazioni chiave, il KID, trova il costo di ogni anno. Nella scheda trova il nome dell'indice, se ce n'è uno. Poi confronta quanto hanno fatto tutti e due negli ultimi dieci anni: di solito il numero del fondo è già dopo i suoi costi.",
  fonti=[SPIVA,ESMAC,VENTISEI,SHARPE,PEDERSEN,SCOMMESSA])
 
 # ------------------------------------------------------------------ 2. un titolo raddoppia

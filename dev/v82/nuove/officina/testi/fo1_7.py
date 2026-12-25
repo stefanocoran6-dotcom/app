@@ -58,12 +58,12 @@ L('Fo1',7,1,
    ("La Borsa fa +10% e poi −10%. Quanto resta di 100 € in un fondo normale, in uno 2× e in un prodotto 3×?",r"100\times(1+0{,}10\,L)\times(1-0{,}10\,L)","99, 96 e 91 €",
     "Metti L uguale a 1, a 2 e a 3.\n#fondo normale|100 × (1 + 10%) × (1 − 10%)|99 €\n#2×|100 × (1 + 2 × 10%) × (1 − 2 × 10%)|96 €\n#3×|100 × (1 + 3 × 10%) × (1 − 3 × 10%)|91 €\nLe perdite sono 1, 4 e 9: crescono come L moltiplicato per sé stesso."))],
  adesso="Il doppio vale un giorno alla volta, non per un mese intero.",scena=[['montagneRusse','+25%, poi −20%'],['megafono','fai il doppio!',1]],serve="Ba2.2.1",
- vero="Nell'app della tua banca cerca i fondi con «2×», «leveraged» o «daily» nel nome. Apri il KID, il foglio con rischi e costi, e leggi per quanto tempo consiglia di tenerli. Non serve comprare niente: serve a riconoscerli.",
+ vero="Nell'app della tua banca cerca i fondi con «2×», «leveraged» o «daily» nel nome. Apri il KID, il documento con le informazioni chiave, e leggi per quanto tempo consiglia di tenerli. Non serve comprare niente: serve a riconoscerli.",
  fonti=[ZERO,KIDUNO,TETTO,MINUS])
 ck(fondo2([-.1,-.1]),64); ck(fondo2([.25,-.2],-1),90); ck(1.1**2*math.exp(-.04)-1,.1626,.00005); ck(1.3**2*math.exp(-.04)-1,.6237,.0001)
 
 # ------------------------------------------------------------------ 2. lo sconto
-ck(90*.8,72); ck(18/90,.2); ck(90*.9,81); ck(60*.8,48); ck(60*.9,54); ck((40-34)/40,.15); ck(.9*(.8/.9)-1,-.2); ck((1/.9)**.2-1,.0213,.00005); ck(1-.98**5,.0961,.00005); ck(1.2**(1/3)-1,.0627,.00005)
+ck(90*.8,72); ck(18/90,.2); ck(90*.9,81); ck(60*.8,48); ck(60*.9,54); ck((40-34)/40,.15); ck((60-50)/50/2,.1); ck((60-40)/40/10,.05); ck(1.2**.5-1,.0954,.0001); ck(1.5**.1-1,.0414,.0001); ck(.9*(.8/.9)-1,-.2); ck((1/.9)**.2-1,.0213,.00005); ck(1-.98**5,.0961,.00005); ck(1.2**(1/3)-1,.0627,.00005)
 L('Fo1',7,2,
  scommetti("Un fondo possiede palazzi. Una **quota**, cioè una sua fetta, vale 100 €. In Borsa te la vendono a 90, e tu compri. Dopo un anno ti servono i soldi. Adesso la quota vale 90 €, ma chi compra la vuole pagare il 20% in meno.","Quanto perdi su ogni quota?",
   ["Niente: vale i 90 € che ho pagato","9 €","18 €"],2,"18 €, perché ne incassi 72. Lo sconto che hai avuto comprando, adesso lo devi fare tu a chi compra. E si è allargato.",esito="Perdi"),
@@ -87,8 +87,8 @@ L('Fo1',7,2,
   regole=dict(anno=2026,x=["In un fondo chiuso italiano il rimborso arriva alla fine, nei modi scritti nelle sue regole. Se le quote sono in Borsa puoi venderle prima, al prezzo che trovi.",
     "La fine si può spostare. Nel 2017 in Italia c'erano 26 fondi di palazzi venduti ai risparmiatori. Sei avevano allungato la loro durata, con una regola speciale del 2014 e il voto di chi aveva le quote."],fonti=[TUF39,PALAZZI])),
  piana=d3("Una quota di un fondo vale 40 €. In Borsa costa 34 €. Di quanto è lo sconto, in percentuale del valore?",[("15%",1),("17,6%","-"),("6%","-")],"-","-"),
- tosta=d3("Un **ETF** è un fondo che si compra in Borsa come un'azione. Questo ha dentro aziende americane. Il suo valore, 100 €, è di ieri sera. Nella notte arriva una brutta notizia. Stamattina a Milano costa 94 €, e a New York la Borsa è ancora chiusa. Che sconto è?",
-  [("Forse nessuno: il valore è vecchio",1),("Il 6%: è un'occasione","-"),("Il 6%, ma domani si chiude da solo","-")],"-","-"),
+ tosta=d3("Due fondi chiusi hanno dentro palazzi. In tutti e due una quota vale 60 €. Quella del primo costa 50 €, e il fondo finisce tra 2 anni. Quella del secondo costa 40 €, e il fondo finisce tra 10 anni. Mettiamo che alla fine tutti e due ti diano 60 €, e non contiamo costi e tasse. Quale rende di più ogni anno?",
+  [("Il primo",1),("Il secondo: lo sconto è il doppio","-"),("Uguale: finiscono tutti e due a 60 €","-")],"-","-"),
  fondo=[perche("Quanto rende davvero uno sconto?",["compri con lo sconto \\(s_0\\) e dopo n anni vendi con lo sconto \\(s_1\\)","il valore di una quota passa da \\(V_0\\) a \\(V_1\\)","nel frattempo il fondo non ti paga niente. Costi e tasse non li contiamo"],
    [(r"P_0=V_0\,(1-s_0)\qquad P_1=V_1\,(1-s_1)","il prezzo è il valore meno lo sconto, all'inizio e alla fine"),
     (r"1+R=\dfrac{P_1}{P_0}=\dfrac{V_1}{V_0}\times\dfrac{1-s_1}{1-s_0}","dividi quello che incassi per quello che hai pagato. R è il guadagno in tutto. Il primo pezzo è il valore, il secondo è lo sconto"),
@@ -107,7 +107,7 @@ L('Fo1',7,2,
    ("Quando può diventare un guadagno?",["quando c'è una data vicina in cui il fondo restituisce i soldi","e quando nel frattempo il valore non scende troppo"]),
    ("Una quota vale 200 €, e la compri con lo sconto del 25%. Dopo tre anni il fondo finisce e ti dà 180 €. Quanto hai guadagnato ogni anno, prima delle tasse?",r"\Big(\dfrac{180}{150}\Big)^{1/3}-1","6,27%",
     "Il valore è sceso, ma lo sconto era più grande.\n#paghi|200 − 200 × 25%|150 €\n#guadagni|180 − 150|30 €\n#in tutto|30 ÷ 150|20%\n#ogni anno|1,20^(1 ÷ 3) − 1|6,27%"))],
- adesso="Prima di comprare a sconto chiedo: come esco, e quando?",scena=[['condominio','vale 100 €'],['targhetta','lo paghi 90 €',1]],serve="Fo1.1.1",
+ adesso="Uno sconto mi serve solo se so come esco, e quando.",scena=[['condominio','vale 100 €'],['porta','come esci?',1]],serve="Fo1.1.1",
  vero="La prossima volta che leggi «a sconto», cerca tre cose: di che giorno è il valore, quante quote si scambiano ogni giorno, quando finisce il fondo. Se ne manca una, non sai ancora se è un affare.",
  fonti=[PALAZZI,TUF39,MINUS])
 

@@ -160,7 +160,7 @@ L('Fo1',1,3,
    ("Una società fallisce con 900.000 € di debiti e 300.000 € suoi. Il fondo che gestiva vale 5.000.000 € e ha 200.000 quote. Tu ne hai 90. Quanto valgono, se i prezzi non cambiano?",r"\dfrac{5.000.000}{200.000}\times90","2.250 €",
     "I debiti della società non entrano nel conto.\n#una quota|5.000.000 ÷ 200.000|25 €\n#le tue|25 × 90|2.250 €"))],
  adesso="Chi sceglie i titoli non ne è il padrone.",scena=[['vasoRotto','la società fallisce'],['cassaforte','i tuoi 1.000 €',1]],serve="Ba2.1.2",
- vero="Hai un fondo? Apri il documento con le informazioni chiave, e scrivi su un foglio tre cose: chi decide, chi custodisce (la parola è «depositario») e quante quote hai. Sono i dati che servono se un giorno una di queste società va male.",
+ vero="Scegli un fondo qualsiasi sul sito di una banca, e apri il suo documento con le informazioni chiave. Trova due nomi: la società che decide, e chi custodisce (la parola è «depositario»). Se un giorno avrai quote tue, scrivi accanto anche quante sono. Ti serviranno se una di queste società va male.",
  fonti=[TUF36,UCITS24,CONSOB,FNG,FITD,UCITS18])
 
 racconto('Fo1',1,"Siamo al mercato all'ingrosso, dove si compra a casse intere. Rally spinge un carrello e vuole un pezzo di ogni azienda. Prende la cassa con il prezzo più basso e l'etichetta più lunga, sicuro di aver scelto bene.",

@@ -1,8 +1,7 @@
 """Fo1, capitolo 6, «Come li metto insieme?». L'orchestra.
-Che cosa invecchia: il peso delle prime dieci aziende dell'indice MSCI World (nella 1, al 30 ottobre 2026), il 26% sui guadagni (nella 2, ogni gennaio).
+Che cosa invecchia: il 26% sui guadagni (nella 2, ogni gennaio).
 Ottavino, Fagotto, Viola e le altre sono aziende inventate; Bolero e Valzer fondi inventati. Nora ha 250 azioni Velonda a 12 €: 3.000 €, come in tutta l'app."""
 from scrivi import *
-MSCI=("MSCI World, scheda dell'indice al 30 ottobre 2026: 1.248 aziende, le prime dieci pesano il 26,58%","https://www.msci.com/documents/10199/cad25553-6265-4a1b-9942-cb5be891015d")
 ART52=("Direttiva 2009/65/CE, articolo 52: quanto può mettere un fondo in una sola azienda (ESMA, Interactive Single Rulebook)","https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ucits/article-52")
 ART53=("Direttiva 2009/65/CE, articolo 53: il limite più alto per chi copia un indice","https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ucits/article-53")
 VENTISEI=("Agenzia delle Entrate, circolare 19/E del 27 giugno 2014: il 26% sui guadagni","https://def.finanze.it/DocTribFrontend/getContent.do?id=%7BB9F7D219-734D-4F78-A8DD-16614ECC4890%7D")
@@ -46,7 +45,7 @@ L('Fo1',6,1,
    ("Metti il 25% dei soldi in un fondo dove un'azienda pesa l'8%, e il 75% in uno dove pesa il 12%. Quanto pesa in tutto?",r"0{,}25\times0{,}08+0{,}75\times0{,}12","11%","Un pezzo per ogni fondo, poi la somma.\n#dal primo|25% × 8%|2%\n#dal secondo|75% × 12%|9%\n#in tutto|2% + 9%|11%"))],
  adesso="Due fondi non bastano. Conto quanti euro finiscono in ogni azienda.",scena=[['mondo','qui il 4%'],['chip','e qui il 20%',1]],serve="Ba2.2.2",
  vero="Hai due fondi? Apri le due schede e cerca «prime dieci posizioni». Segna i nomi che ci sono in tutte e due. Per ognuno fai: soldi nel fondo per peso. Con 900 € e un peso del 3% sono 900 × 3% = 27 €. Poi somma i due fondi.",
- fonti=[MSCI,ART52,ART53])
+ fonti=[ART52,ART53])
 
 # ------------------------------------------------------------------ 2. rimettere a posto con i soldi nuovi
 ck(700/1400,.5); ck(200*(700-300)/700*.26,29.71); ck(.4*9800-3020,900); ck(.4*7500-1800,1200); ck(500/2200,.227,.001); ck(2100/.7-2800,200); ck(.4*2700-930,150)
@@ -88,7 +87,7 @@ L('Fo1',6,2,
    ("Perché farlo con i soldi nuovi?",["non vendi, quindi non paghi adesso le tasse sul guadagno","paghi meno commissioni"]),
    ("Quando devi vendere lo stesso?",["quando quello che manca è molto più dei soldi nuovi","quando il rischio di oggi è troppo alto per te"]),
    ("Hai 2.400 €, e 930 sono in obbligazioni. Arrivano 300 €, e il piano vuole il 40% in obbligazioni. Quanti ne mandi lì?",r"0{,}40\times(2.400+300)-930","150 €","Il 40% si prende sul totale nuovo.\n#in tutto|2.400 + 300|2.700 €\n#in obbligazioni, secondo il piano|2.700 × 40%|1.080 €\n#ne mancano|1.080 − 930|150 €\nGli altri 150 € vanno in azioni."))],
- adesso="Prima di vendere, guardo dove mandare i soldi nuovi.",scena=[['bilancia','700 e 300'],['portafoglio','400 € nuovi',1]],serve="Ba2.3.4",
+ adesso="I soldi nuovi vanno dove manca: così non vendo.",scena=[['bilancia','700 e 300'],['portafoglio','400 € nuovi',1]],serve="Ba2.3.4",
  vero="Se versi ogni mese, controlla una volta l'anno quanto pesa ogni parte. Dividi i soldi di quella parte per il totale. Con 1.300 € in azioni su 2.000, fa 1.300 ÷ 2.000 = 65%. Se il piano diceva 60, il prossimo versamento va dall'altra parte.",
  fonti=[VENTISEI,MINUS])
 
