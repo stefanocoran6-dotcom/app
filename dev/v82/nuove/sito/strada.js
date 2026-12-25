@@ -4,6 +4,8 @@
 import {mondo,dipinto,ritratto,cartolina,sagoma,pronto,colora,rally,aria} from './mondi.js';
 import {oggetto} from './oggetti.js';
 import {QUARTIERI,MAPPA} from './mappa.js';
+// le cinque città della mappa: le aree dell'app con il nome che si legge
+export const CITTA={basi:'Basi',mercati:'Mercati',aziende:'Aziende',portafoglio:'Portafoglio',economia:'Economia e regole'};
 export const h=(tag,attr={},...figli)=>{const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attr)){if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}
   e.append(...figli.flat(3).filter(x=>x!=null&&x!==false));return e};
@@ -30,7 +32,7 @@ export function strada(ospite,{leggi,azioni}){
   via.append(fila,omino);
   const giro=h('div',{class:'giro',role:'group','aria-label':'I capitoli del corso, uno accanto all’altro',onscroll:()=>scorre()});
   const tacche=h('span',{class:'tacche','aria-hidden':'true'}),conta=h('b',{class:'conta'}),serie=h('button',{type:'button',class:'tasto fuoco',onclick:()=>oggi()});
-  const testata=h('header',{class:'testata'},h('button',{type:'button',class:'tasto','aria-label':'Tutte le materie: la mappa della città',onclick:()=>azioni.citta()},raw(ico('mappa',23,2.3))),
+  const testata=h('header',{class:'testata'},h('button',{type:'button',class:'tasto','aria-label':'La mappa: le Basi e le altre città',onclick:()=>azioni.citta()},raw(ico('mappa',23,2.3))),
     h('button',{type:'button',class:'dove',onclick:()=>elenco()},tacche,conta),serie);
   const prima=h('button',{type:'button',class:'freccia sx','aria-label':'Capitolo prima',onclick:()=>vai(qui-1)},raw(ico('sx',22,3))),dopo=h('button',{type:'button',class:'freccia dx','aria-label':'Capitolo dopo',onclick:()=>vai(qui+1)},raw(ico('dx',22,3)));
   const tutta=h('div',{class:'st'},cielo,via,giro,prima,dopo,testata,fumetto);
@@ -99,7 +101,7 @@ export function strada(ospite,{leggi,azioni}){
       :h('div',{class:'adesso finita'},h('span',{class:'quadro'},raw(rally('festeggia',null,84))),h('span',{class:'testo'},h('small',{},'Capitolo finito'),h('b',{},altri?'Questo posto è tuo. Andiamo al prossimo?':'Questa strada è tutta a colori!')),
         h('button',{type:'button',class:'cta',onclick:()=>altri?vai(indice(altri.n)):S.dopo?azioni.strada(S.dopo.k):azioni.citta()},altri?'Al prossimo posto':S.dopo?S.dopo.t:'Scegli un’altra strada',raw(ico('va',21,3))));
     const O=S.oggi,E=c.extra??{},P=Object.values(c.palestra??{}).filter(v=>v.s).length,Q=Math.min(E.domande??0,c.caso?.n??0),altre=c.altre??[];
-    s.replaceChildren(h('div',{class:'testa',onclick:e=>tocca(e)},h('p',{class:'luogo'},`${S.titolo} · ${w.nome}`),h('h1',{},c.q)),
+    s.replaceChildren(h('div',{class:'testa',onclick:e=>tocca(e)},h('p',{class:'luogo'},CITTA[S.area]?`${CITTA[S.area].split(' ')[0]} · ${S.titolo}`:S.titolo),h('h1',{},c.q)),
       h('div',{class:'foglio'},h('div',{class:'dentro'},carta,
         h('h2',{},'In questo capitolo'),h('ol',{class:'righe'},c.righe.map((r,i)=>riga(r,i,w,ora))),
         c.tetto==='no'&&h('div',{class:'riga chiusa'},raw(oggetto('bandiera',44),'ogg'),h('span',{class:'testo'},h('b',{},'La prova del capitolo'),h('small',{},'Si apre quando hai finito le lezioni')),h('span',{class:'stato'},'')),
@@ -114,7 +116,7 @@ export function strada(ospite,{leggi,azioni}){
         c.sai?.length?h('div',{class:'sai'},h('h2',{},'Alla fine sai'),h('ul',{},c.sai.map(x=>h('li',{},raw(ico('ok',18,3.2)),h('span',{},x))))):null,
         E.leggi?.length?h('details',{class:'sai'},h('summary',{},'Per continuare a leggere'),E.leggi.map(([t,dove,che,u])=>h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},h('b',{},t),h('span',{},che),h('small',{},dove)))):null,
         !S.nuovo&&h('button',{type:'button',class:'filo',onclick:()=>azioni.scheda(S.k,c.n)},'Programma del capitolo e altri casi'),
-        h('button',{type:'button',class:'cartolina',onclick:()=>azioni.citta()},cartoline(),h('span',{class:'testo'},h('b',{},'Tutta la città'),h('small',{},'35 strade, dai risparmi ai derivati')),h('span',{class:'stato va'},raw(ico('va',18,3)))))));
+        h('button',{type:'button',class:'cartolina',onclick:()=>azioni.citta()},cartoline(),h('span',{class:'testo'},h('b',{},'La mappa'),h('small',{},'Le Basi e le altre quattro città')),h('span',{class:'stato va'},raw(ico('va',18,3)))))));
     s.onscroll=()=>n===qui&&alza();proporziona(n)}
   function proporziona(n){
     const t=fogli[n]?.querySelector('h1');if(!t||!larga)return;const st=getComputedStyle(tutta),H=parseFloat(st.getPropertyValue('--h')),libero=H-parseFloat(st.getPropertyValue('--pav'))+8-(t.offsetTop+t.offsetHeight)-10;

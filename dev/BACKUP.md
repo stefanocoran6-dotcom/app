@@ -8,6 +8,8 @@ I disegni in 3D di quella versione sono stati scartati e rifatti nello stile di 
 
 La città dei monumenti (Torre Eiffel, Pisa, Rialto…), il corso «Fondi ed ETF» riscritto e la scritta «Capitolo 1 di 7» sono arrivati dopo, il 25 dicembre 2026. L'ultima versione online senza di loro è il commit `955ba24`. Per rimettere solo la città di prima, senza toccare il resto, basta che in `dev/v82/nuove/sito/apri.js` la funzione `citta` usi direttamente l'elenco delle strade (`inCitta`).
 
+La mappa con cinque città e le Basi davanti ha preso il posto dei sedici monumenti la sera del 25 dicembre 2026. L'ultima versione online con i sedici monumenti è il commit `6c6c92f`; i suoi sorgenti sono in `dev/v82/nuove/studio/monumenti-prima/`.
+
 ## Per tornare indietro
 
 Basta chiedere a Claude «torna alla versione del backup d712589». A mano: un commit nuovo su `main` con i file di quella versione, senza cancellare la storia.

@@ -1,8 +1,8 @@
 // Tutte le strade in elenco, con la ricerca: si apre dalla lente della città. Ogni corso è una strada, ogni capitolo un edificio. Quello che hai studiato è a colori, il resto è ancora da colorare.
 import {mondo,ritratto,cartolina,rally,sagoma} from './mondi.js';
 import {QUARTIERI} from './mappa.js';
-import {h,raw,ico,aFette} from './strada.js';
-const DI={basi:'da qui si comincia',mercati:'dove si compra e si vende',aziende:'come si legge un’impresa',portafoglio:'mettere insieme i pezzi',economia:'tutto quello che sta intorno'};
+import {h,raw,ico,aFette,CITTA as NOMI} from './strada.js';
+const DI={basi:'da qui si comincia',mercati:'dove si compra e si vende',aziende:'come si legge un’impresa',portafoglio:'come dividere i soldi che investi',economia:'il mondo intorno ai tuoi soldi'};
 export function citta(ospite,{leggi,azioni}){
   const radice=ospite.shadowRoot;let S=leggi(),vivo=true;const tutti=()=>S.aree.flatMap(a=>a.corsi);
   const campo=h('input',{type:'search',placeholder:'Cerca: mutuo, ETF, opzioni…','aria-label':'Cerca fra tutte le strade e le lezioni',enterkeyhint:'search',autocomplete:'off',oninput:()=>{clearTimeout(attesa);attesa=setTimeout(trova,140)}}),via=h('button',{type:'button',class:'via-x',hidden:true,'aria-label':'Cancella la ricerca',onclick:()=>{campo.value='';trova();campo.focus()}},'×');
@@ -23,8 +23,8 @@ export function citta(ospite,{leggi,azioni}){
   const scheda=c=>{const n=c.q.filter(q=>q>=1).length,p=c.q.some(q=>q>0),e=h('span',{class:'scena','data-k':c.k,'aria-hidden':'true'});e.style.background=mondo(c.k,1).css['--tinta'];occhio.observe(e);
     return h('button',{type:'button',class:'strada'+(c.k===S.qui?' qui':''),onclick:()=>azioni.strada(c.k)},e,h('span',{class:'nome'},h('span',{},h('small',{},QUARTIERI[c.k]),h('b',{},c.t)),h('em',{class:n===c.q.length?'si':p?'parte':''},n===c.q.length?'A colori':p?`${n} su ${c.q.length}`:`${c.q.length} posti`)))};
   function mostra(){
-    zone.replaceChildren(...S.aree.map((a,i)=>h('button',{type:'button',onclick:()=>{campo.value='';trova();const e=corpo.children[i];pagina.scrollTo({top:e.offsetTop-pagina.querySelector('header').offsetHeight-6,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}},a.nome.split(' ')[0])));
-    corpo.replaceChildren(...S.aree.map(a=>h('section',{},h('h2',{},a.nome),h('p',{},`${a.corsi.length} strade: ${DI[a.id]??''}`),h('div',{class:'elenco'},a.corsi.map(scheda)))),
+    zone.replaceChildren(...S.aree.map((a,i)=>h('button',{type:'button',onclick:()=>{campo.value='';trova();const e=corpo.children[i];pagina.scrollTo({top:e.offsetTop-pagina.querySelector('header').offsetHeight-6,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}},(NOMI[a.id]??a.nome).split(' ')[0])));
+    corpo.replaceChildren(...S.aree.map(a=>h('section',{},h('h2',{},NOMI[a.id]??a.nome),h('p',{},`${a.corsi.length} strade: ${DI[a.id]??''}`),h('div',{class:'elenco'},a.corsi.map(scheda)))),
       h('button',{type:'button',class:'filo',onclick:()=>azioni.obiettivo()},'Cambia il tuo obiettivo'))}
   function trova(){
     const q=campo.value.trim();via.hidden=!q;corpo.hidden=!!q;esito.hidden=!q;if(!q)return;

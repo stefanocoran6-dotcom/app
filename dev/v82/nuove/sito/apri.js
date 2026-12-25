@@ -70,13 +70,13 @@ export async function strada(ospite,{leggi,azioni}){
   // la lezione che stai per aprire si scarica mentre guardi la strada
   (self.requestIdleCallback??setTimeout)(()=>{pronte();if(P.some(c=>c.k===p.corso()))testiDi(p.corso()).catch(()=>{});for(const f of['motore.css','katex/katex.min.css'])fetch(u(f)).catch(()=>{})});
   return p}
-/* La città dei monumenti. Se i suoi disegni non arrivano, o il telefono non riesce a farli, c'è l'elenco delle strade */
+/* La mappa: cinque città, le Basi davanti. Se i suoi disegni non arrivano, o il telefono non riesce a farli, c'è l'elenco delle strade */
 export async function citta(ospite,cose){
-  // ha un suo guscio: i suoi stili e quelli della strada non si incontrano. Si attacca subito, color cielo, perché un foglio di stile si carica solo se è nella pagina
-  const azioni=conTinta(ospite,cose.azioni),radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'}),guscio=h('div',{style:'position:absolute;inset:0;z-index:0;background:#a9daff'}),dentro=guscio.attachShadow({mode:'open'});
+  // ha un suo guscio: i suoi stili e quelli della strada non si incontrano. Si attacca subito, color Basi, perché un foglio di stile si carica solo se è nella pagina
+  const azioni=conTinta(ospite,cose.azioni),radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'}),guscio=h('div',{style:'position:absolute;inset:0;z-index:0;background:#96e9cb'}),dentro=guscio.attachShadow({mode:'open'});
   const elenco=()=>{guscio.remove();return inCitta(ospite,{...cose,azioni})};let p,rotta=false;radice.append(guscio);
-  try{const[m,D]=await Promise.all([import('./monumenti.js'),datiDi('monumenti.json'),foglio(dentro,u('monumenti.css')),schermata(ospite)]);
-    p=m.monumenti(ospite,dentro,D,{...cose,azioni:{...azioni,guasta(){if(rotta)return;rotta=true;p?.chiudi();p=elenco()}}});ospite.citta100=()=>p}catch(e){console.error(e);await schermata(ospite);p=elenco()}
+  try{const[m,D]=await Promise.all([import('./zone.js'),datiDi('zone.json'),foglio(dentro,u('zone.css')),schermata(ospite)]);
+    p=m.zone(ospite,dentro,D,{...cose,azioni:{...azioni,guasta(){if(rotta)return;rotta=true;p?.chiudi();p=elenco()}}});ospite.citta100=()=>p}catch(e){console.error(e);await schermata(ospite);p=elenco()}
   return{aggiorna:()=>p.aggiorna(),ferma:()=>p.ferma?.(),chiudi:()=>p.chiudi()}}
 /* Solo domande, prese dalle lezioni già scritte. tipo «tetto»: tutto il capitolo; tipo «riaccendi»: una per stanza.
    stanze: [{k,c,i,t,giro}], giro cambia la domanda a ogni ritorno */

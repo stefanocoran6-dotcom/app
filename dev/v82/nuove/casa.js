@@ -125,7 +125,7 @@ function Citta100({nav}){
  // la barra dei tasti si toglie quando si apre il foglio di un argomento; l'obiettivo si cambia restando qui
  const barra=(posto,v)=>{const e=posto.closest('.casa100');e?.classList.toggle('senza100',!v);const b=e?.querySelector('.o-tabs');if(b)b.inert=!v};
  const scopo=nome=>{const titolo=META100.find(m=>m[0]===nome)?.[1],r=nome?rotte79().find(x=>x.title===titolo):rotta79(dove100());if(r)fissa79({tab(){}},r)};
- const crea=(m,posto)=>m.citta(posto,{leggi:citta100,azioni:{indietro:nav.back,barra:v=>barra(posto,v),scopo,visti:()=>s2get().visti100,segnaVisti:v=>s2set({visti100:v}),strada:(k,c)=>vaiStrada100(nav,k,c,true),cerca:q=>cerca100(nav,q),obiettivo:()=>nav.go('obiettivo79')}});
+ const crea=(m,posto)=>m.citta(posto,{leggi:citta100,azioni:{indietro:nav.back,barra:v=>barra(posto,v),scopo,visti:()=>s2get().mappa100,segnaVisti:v=>s2set({mappa100:v}),strada:(k,c)=>vaiStrada100(nav,k,c,true),cerca:q=>cerca100(nav,q),obiettivo:()=>nav.go('obiettivo79')}});
  return html`<${Disegnata100} nav=${nav} tab=${nav.tabOrigine||'home'} crea=${crea} altrimenti=${html`<${Esplora79} nav=${nav}/>`}/>`;
 }
 /* la prova del capitolo e il ripasso: solo domande */

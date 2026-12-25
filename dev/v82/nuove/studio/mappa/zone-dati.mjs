@@ -1,6 +1,6 @@
 // Fa zone.json: le cinque città, i loro argomenti e i disegni dei monumenti (gli stessi della città di prima).
 import fs from 'node:fs';
-const D=JSON.parse(fs.readFileSync('/home/user/app/dev/v82/nuove/sito/monumenti.json','utf8')),A=Object.fromEntries(D.A.map(a=>[a.k,a]));
+const D=JSON.parse(fs.readFileSync('/home/user/app/dev/v82/nuove/studio/monumenti-prima/monumenti.json','utf8')),A=Object.fromEntries(D.A.map(a=>[a.k,a]));
 // davanti e dietro: [corso, dove sta (0-1 della larghezza), quanto è grande rispetto alla sua fila]
 const Z=[
  {id:'basi',simbolo:'Ba1',scarto:72,nome:'Basi',sotto:'Da qui si comincia',tinta:'#96e9cb',davanti:[['Ba1',.195,.94],['Nu1',.835,1.22]],dietro:[['Ba2',.56,.98]]},

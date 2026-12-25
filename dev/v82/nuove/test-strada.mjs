@@ -73,7 +73,7 @@ const localStorage=vm.runInNewContext(sito('storage82.js').replaceAll('export co
 const env={assert,console,localStorage,URL,setTimeout,clearTimeout,navigator:{language:'it-IT'},location:{hostname:'localhost',origin:'http://localhost',pathname:'/',hash:''},React:{useSyncExternalStore:(_,g)=>g(),createElement:(type,props,...kids)=>({type,props,kids})}};
 const codice=sito('ordine.js').replace(/^import .*? from '\.\/.*?';$/gm,'').replace(/^import\s+([^;]*?)\s+from '(react|lucide-react)';/gm,(_,d)=>{for(const i of d.match(/{([\s\S]+)}/)[1].split(','))env[i.trim().split(/\s+as\s+/).pop()]=()=>{};return ''}).replace(/^export function /gm,'function ');
 Object.assign(env,{useState:()=>[true,()=>{}],pronti:pronti.map(c=>c.k),stanze,finiti,posti,quanti:Object.fromEntries(Object.entries(strade).map(([k,C])=>[k,Object.keys(C.cap).length])),tipi:Object.keys(TIPO),pose:p=>existsSync(via(`lezioni/rally/${p}.svg`))});
-env.MONUMENTI=sito('lezioni/monumenti.json');
+env.ZONE_JSON=sito('lezioni/zone.json');
 vm.runInNewContext(codice+'\n('+verifica.toString()+')()',env,{filename:'ordine.js'});
 function verifica(){
  K={flShuffle:a=>a,albumLoad:()=>({}),losProgress:[],flActLoad:()=>({}),flStudied:()=>false,albumLearn:()=>{},albumReview:()=>{},setStats:()=>{}};
@@ -93,11 +93,10 @@ function verifica(){
  const chiavi=tutte.flatMap(e=>e.nuova.chiavi);assert.equal(new Set(chiavi).size,chiavi.length,'Due lezioni si accendono con la stessa di prima');
  // il colore: niente all'inizio, un po' con ogni lezione, tutto solo con la prova superata
  const quota=(k,c)=>citta100().aree.flatMap(a=>a.corsi).find(x=>x.k===k).q[c-1],fai=es=>{for(const e of es){if(e.nuova.chiavi.length)s2set(q=>({basi:[...new Set([...(q.basi||[]),...e.nuova.chiavi])]}));annota100(e.nuova.id,{s:1,t:Date.now(),g:0});riapri()}};
- { // la città dei monumenti: ogni corso ha il suo posto, di giorno o di notte, e le tappe degli obiettivi sono quelle vere dell'app
-  const D=JSON.parse(MONUMENTI),corsi=citta100().aree.flatMap(a=>a.corsi),posti=D.A.flatMap(a=>[a.k,...a.poi.map(x=>x.k)]);assert.equal(D.A.length,16);assert.deepEqual([...posti].sort(),corsi.map(c=>c.k).sort());
-  assert.ok(corsi.every(c=>c.d.length===c.q.length&&c.n>0&&c.min>0));assert.deepEqual(D.O.map(o=>o.nome).sort(),META100.map(m=>m[0]).sort());
-  for(const o of D.O){const r=rotte79().find(r=>r.title===META100.find(m=>m[0]===o.nome)[1]);assert.ok(r,o.nome);const vere=new Set(r.caps.map(x=>x.corso.code+'-'+x.n).filter(x=>D.A.some(a=>x.startsWith(a.k+'-'))));
-   assert.deepEqual(o.tappe.flatMap(t=>t.cap.map(c=>D.A.find(a=>a.id===t.id).k+'-'+c)).sort(),[...vere].sort(),o.nome)}
+ { // la mappa: cinque città nell'ordine delle aree dell'app, le Basi per prime, e ogni corso sta in un posto solo della sua città
+  const D=JSON.parse(ZONE_JSON),aree=citta100().aree;assert.equal(D.Z.map(z=>z.id).join(),aree.map(a=>a.id).join());assert.equal(D.Z[0].nome,'Basi');assert.equal(D.Z.reduce((n,z)=>n+z.arg.length,0),16);
+  D.Z.forEach((z,i)=>assert.deepEqual(z.arg.flatMap(a=>[a.k,...a.poi.map(x=>x.k)]).sort().join(),aree[i].corsi.map(c=>c.k).sort().join(),z.nome));
+  assert.ok(aree.flatMap(a=>a.corsi).every(c=>c.d.length===c.q.length&&c.n>0&&c.min>0));
  }
  vuoto();assert.equal(citta100().aree.flatMap(a=>a.corsi).length,35);assert.ok(citta100().aree.flatMap(a=>a.corsi).every(c=>c.q.every(q=>q===0)));
  const cap1=elenco100('Ba1').filter(e=>e.nuova.c===1);let prima=0;
