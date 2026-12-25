@@ -4,6 +4,7 @@
   python3 capitolo.py Ob1 2 gioca [3]  e poi lo gioca sul telefono (bene e male, grande e piccolo): errori, scritte sovrapposte o tagliate, passi troppo alti
   python3 capitolo.py Ob1 2 foto 3     le foto della lezione 3: tutta la pagina in colonne, e le schermate come le vede chi studia
   python3 capitolo.py Ob1 2 testo      il capitolo come testo, nell'ordine in cui si legge (per le riletture)
+  python3 capitolo.py Ob1 2 parole     ogni parola tecnica accanto alla definizione comune di mappe/parole-mercati.md
   python3 capitolo.py Ob1 2 scheda     che cosa c'è da insegnare: da leggere prima di scrivere
 
 Il banco sta in /home/claude/banchi/<capitolo> (o in $CENTCRAFT_BANCHI) e si rifà ogni volta. Esce con 1 se c'è un guaio."""
@@ -47,8 +48,8 @@ json.dump(_L,open(f'{SITO}/lezioni.json','w',encoding='utf-8'),ensure_ascii=Fals
 manca=[f"{l['i']} «{l['t']}»" for l in prog if l['i'] not in[x['i'] for x in LEZ]]
 solo_manca=bool(manca) and not male and len(LEZ)>0   # capitolo a metà: chi ne ha scritto un pezzo può comunque giocarlo e fotografarlo
 if manca: print('MANCANO le lezioni:',', '.join(manca)); male=1
-if CHE=='testo':
-    sys.exit(subprocess.run([sys.executable,Q+'/controlli/testo.py',K,str(C)],env={**os.environ,'CENTCRAFT_SITO':SITO}).returncode or male)
+if CHE in('testo','parole'):
+    sys.exit(subprocess.run([sys.executable,Q+f'/controlli/{CHE}.py',K,str(C)],env={**os.environ,'CENTCRAFT_SITO':SITO}).returncode or male)
 if CHE=='controlla': sys.exit(bool(male))
 if male and CHE!='foto' and not solo_manca: print('Prima si sistemano i guai qui sopra.'); sys.exit(1)
 if not LEZ: sys.exit(1)
