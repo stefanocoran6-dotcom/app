@@ -116,6 +116,9 @@ for l in LEZ:
         if g<70: avviso(l,f'indice Gulpease {g:.0f}: sotto 70')
     if len(l.get('vero') or '')<20: avviso(l,'manca «portala fuori»')
     if len(l.get('adesso',''))>95: avviso(l,'«adesso» troppo lungo')
+    # il cursore dell'apertura resta incollato in basso, così si risponde sempre: su un telefono la domanda copre la figura che ha sopra
+    ap=next((p for p in l['passi'] if p['k']=='stima'),None)
+    if ap and ap.get('fig') and not ap.get('opz'): guaio(l,'figura in apertura insieme al cursore: su un telefono la domanda la copre. Toglila da lì: quello che serve per rispondere sta nel testo, la figura va nella spiegazione')
     for o in l.get('scena',[]):
         o=[o] if isinstance(o,str) else o
         if o[0] not in OGG: guaio(l,f'oggetto di scena sconosciuto: {o[0]}')

@@ -151,3 +151,27 @@ Oltre alle cinque voci di `AUTORI.md`, per ogni lezione rispondi sì a tutte:
 5. C'è il posto vero dove lo si incontra?
 6. Riesci a finire la frase «Adesso, davanti a …, so …»?
 7. Un amico che non sa niente, letti solo i passi, saprebbe **rispiegarlo** a un altro?
+
+---
+
+## 8. Gli errori che tornano
+
+Li hanno trovati, uno per uno, i lettori «da zero» sui capitoli dei Fondi già scritti con questo prompt. Controlla questi per primi: sono quelli che chi scrive non vede.
+
+| Che cosa succede | Com'era | Com'è adesso |
+|---|---|---|
+| **Un numero esce dal nulla** | «nel fondo ci sono 105.000 €», due righe dopo 100.000 | «il fondo compra altri 5.000 € di azioni, ancora da pagare», poi 100.000 + 5.000 |
+| **Una percentuale salta un passaggio** | 200 × 0,95 | prima quanto si perde: 200 × 5% = 10 €; poi quanto resta: 190 € |
+| **Un risultato resta lì** | «21,4% e 3,3%» | «di ogni 100 € guadagnati, il primo se ne tiene più di 21, il secondo poco più di 3» |
+| **Una divisione o una media senza il perché** | 11 × 12 ÷ 2 = 66 mesi | in media ogni versamento aspetta 11 ÷ 2 = 5,5 mesi; i versamenti sono 12 |
+| **Una parola usata prima di spiegarla**, soprattutto nella domanda d'inizio | commissioni, soci, punti, sottoscrivere | «quello che chiede la banca», «chi ha le loro azioni», «la distanza tra due percentuali» |
+| **Due fatti in un passo solo** | il fallimento della banca e due garanzie diverse, insieme | un passo per garanzia, con la sua cifra |
+| **Il conto non torna a chi lo rifà** | 9% ÷ 0,08% = 112 | 112,5. Se arrotondi, scrivi «circa», e il numero arrotondato è quello che poi si usa |
+| **Un colore senza nome** | la parte arancione della barra | ogni colore ha la sua voce nella legenda, e ogni pezzo il suo numero |
+| **L'esempio in più ripete la lezione** | stessi risultati, 10, 2,60 e 7,40 € | altri numeri, altra situazione, conto svolto fino in fondo. Lo stesso vale per «A fondo» e per «Portala fuori» |
+| **Il trucco per ricordare parla d'altro** | la pizza, il taxi | il gesto da fare davvero: «dividi la commissione per quanto metti» |
+| **La consegna non dice quando hai vinto** | «Scegli il piano di Nora» | «Scegli il piano che a Nora costa meno, contando la banca e l'attesa» |
+| **Manca chi paga anche quando va male** | si vede il costo solo nell'anno buono | «il fondo toglie i costi anche quando scende» |
+| **Il finale si ferma prima della tasca** | 20 € di guadagno | tolto il 26% restano 14,80 €, e la commissione è ancora da togliere |
+
+Tre cose sulla forma: le etichette degli oggetti in apertura stanno sotto le 14 lettere, altrimenti gli oggetti si rimpiccioliscono; in apertura niente figura se il testo è già di quattro righe, perché la domanda la copre; una lezione può arrivare a 1.450 parole se ogni passo serve: non si toglie un passaggio per stare più corti.

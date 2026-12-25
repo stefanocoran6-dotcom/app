@@ -417,11 +417,13 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const fonti=F=>F?.length?h('p',{class:'fonti'},F.length>1?'Fonti: ':'Fonte: ',F.map(([t,u],j)=>[j?'; ':'',h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},t)]).flat()):null;
   /* gli oggetti sul palco crescono finché c'è posto: la domanda e i tasti restano sempre in vista */
   const cresce=c=>{const P=c.querySelector('.palco');if(!P?.querySelector('.reso')||st.tutto)return;const molti=P.children.length>3,metti=(a,r,w)=>{P.style.setProperty('--a',a);P.style.setProperty('--ra',r);P.classList.toggle('fitto',w)};
-    const ci=()=>[...P.children].reduce((s,x)=>s+Math.max(x.scrollWidth,x.offsetWidth),0)+(P.children.length-1)*(parseFloat(getComputedStyle(P).columnGap)||0)<=P.clientWidth+12;
+    const chi=P.querySelector(':scope>.chi'),ci=suo=>[...P.children].reduce((s,x)=>s+(x===chi&&suo?suo:Math.max(x.scrollWidth,x.offsetWidth)),0)+(P.children.length-1)*(parseFloat(getComputedStyle(P).columnGap)||0)<=P.clientWidth+12;
     const prova=()=>{if(!c.isConnected)return;P.style.paddingTop='';metti(74,1,false);const u=c.lastElementChild,libero=()=>c.clientHeight-(u.getBoundingClientRect().bottom-c.getBoundingClientRect().top+c.scrollTop),A=Math.round(Math.max(80,Math.min(molti?112:140,74+libero()*.72))); // se la pagina scorre comunque, il palco non si rimpicciolisce più di così
       // le etichette stanno su una riga; se la fila è troppo larga si stringe prima Rally, poi un po' gli oggetti, poi vanno a capo le etichette
       const prove=[];for(const[da,a,r,w]of[[A,Math.max(70,A*.86),1,false],[A,Math.max(70,A*.8),.78,false],[A,Math.max(66,A*.72),1,true],[A,46,.78,true]])for(let x=da;x>=a;x-=3)prove.push([x,r,w]);
-      for(const p of prove){metti(...p);if(ci())break}
+      const giro=suo=>{for(const p of prove){metti(...p);if(ci(suo*p[0]*p[1]/84))return p[0]}return 0};
+      // Rally si stringe con «zoom», e offsetWidth non lo vede: se con le etichette lunghe gli oggetti diventano minuscoli, si rifà il conto con la sua larghezza vera
+      if(giro(0)<66&&chi){metti(84,1,false);giro(chi.offsetWidth)}
       const r=libero();if(r>26)P.style.paddingTop=Math.min(46,Math.round((r-20)*.55))+'px'};prova();document.fonts?.ready?.then(prova);for(const i of P.querySelectorAll('img'))if(!i.complete)i.addEventListener('load',prova,{once:true})};
   const FA={
     stima(p){
