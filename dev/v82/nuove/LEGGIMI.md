@@ -54,7 +54,7 @@ Oltre alle lezioni ha una lezione diversa (`diversa`), una storia vera (`storia`
 
 Un corso entra nell'app tutto intero: quando ogni lezione del programma ha il suo testo. `monta.py` e `prepara.py` se ne accorgono da soli.
 
-1. `python3 officina/monta.py <banco nuovo>`, poi da `<banco nuovo>/officina`: `costruisci.py`. Scrive `sito/testi/<corso>.json`.
+1. `python3 officina/monta.py <banco nuovo>`, poi il comando che stampa alla fine: `CENTCRAFT_CORSI=… python3 costruisci.py`. Scrive `sito/testi/<corso>.json` e lascia stare i corsi a metà.
 2. `python3 prepara.py <banco nuovo>/sito`. Rifà `palazzi.json`, `strade.json` e `programma.json`.
 3. Il numero di `CACHE` in `../build.mjs`.
 4. I test. In `../impara/test-percorsi.mjs` la firma si aggiorna solo dopo aver controllato che gli altri corsi siano rimasti uguali.

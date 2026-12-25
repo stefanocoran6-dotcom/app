@@ -11,8 +11,10 @@ for f in sorted(os.listdir(Q)):
 for f in sorted(os.listdir(A)):
     if f.endswith(('.js','.css','.woff2')) or f in('rally','resi','palestra'): lega(os.path.join(A,f),'sito/'+f)
 for f in('index.html','lezioni.json','corsi.json','fili.json','prova.js','scritte.json'): lega(os.path.join(B,f),'sito/'+f)
-# un corso è intero quando ogni capitolo del programma ha i suoi due file, o la sola lezione per i capitoli di vecchi.txt
-corsi=json.load(open(os.path.join(B,'corsi.json'),encoding='utf-8')); interi=[c['k'] for c in corsi if all(os.path.exists(os.path.join(Q,'testi',f"{c['k'].lower()}_{x['n']}.py")) for x in c['cap'])]
+# un corso è intero quando ogni capitolo del programma ha i suoi due file, o il solo testo per i capitoli di vecchi.txt
+VECCHI={tuple(r.split()) for r in open(os.path.join(Q,'vecchi.txt'),encoding='utf-8') if r.strip() and r[0]!='#'}
+def finito(k,n): return all(os.path.exists(os.path.join(Q,d,f"{k.lower()}_{n}.py")) for d in(('testi',) if (k,str(n)) in VECCHI else('testi','chiare')))
+corsi=json.load(open(os.path.join(B,'corsi.json'),encoding='utf-8')); interi=[c['k'] for c in corsi if all(finito(c['k'],x['n']) for x in c['cap'])]
 for k in interi:
     f=os.path.join(A,'testi',k+'.json')
     if not os.path.exists(f): open(f,'w').write('[]\n')
@@ -20,4 +22,4 @@ for k in interi:
 lega(os.path.join(B,'testi','De2.json'),'sito/testi/De2.json')
 lega(os.path.join(A,'katex','katex.min.js'),'sito/katex/katex.min.js')
 for f in('katex.min.css','fonts'): lega(os.path.join(B,'katex',f),'sito/katex/'+f)
-print('pronto:',D,'· corsi interi:',' '.join(interi))
+open(os.path.join(D,'interi.txt'),'w').write(','.join(interi)); print('pronto:',D,'· corsi interi:',','.join(interi),'\npoi, da',D+'/officina:  CENTCRAFT_CORSI='+','.join(interi),'python3 costruisci.py')

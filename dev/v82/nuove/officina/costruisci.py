@@ -6,7 +6,9 @@ prog=json.load(open(f'{SITO}/lezioni.json')); PR={(l['k'],l['c'],l['i']):l for l
 OGG=set(re.findall(r'"(\w+)":\[',open(f'{SITO}/resi.js',encoding='utf-8').read())); guai=[]; avvisi=[]
 def guaio(l,t): guai.append(f"{l['corso']}.{l['cap']}.{l['i']}: {t}")
 def avviso(l,t): avvisi.append(f"{l['corso']}.{l['cap']}.{l['i']}: {t}")
+CORSI=[k.lower() for k in os.environ.get('CENTCRAFT_CORSI','').split(',') if k]  # se c'è, legge solo questi corsi: gli altri possono essere a metà
 for f in sorted(glob.glob(f'{Q}/testi/*.py')):
+    if CORSI and os.path.basename(f).split('_')[0] not in CORSI: continue
     try: runpy.run_path(f)
     except Exception as e: guai.append(f"{os.path.basename(f)}: {type(e).__name__}: {e}")
 LEZ=scrivi.LEZ
