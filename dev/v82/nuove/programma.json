@@ -1323,7 +1323,7 @@
      "Una prova contro il caso",
      "La moneta di Rally è truccata?"
     ],
-    "m": 6
+    "m": 7
    },
    {
     "id": "pratica-potenza",
@@ -1336,7 +1336,7 @@
      "Allarme in filiale",
      "Due test davanti a un valore estremo"
     ],
-    "m": 6
+    "m": 8
    },
    {
     "id": "studio-Nu1-10",
@@ -1593,7 +1593,7 @@
      "Costi fissi, costi variabili",
      "Il punto di pareggio"
     ],
-    "m": 8
+    "m": 9
    },
    {
     "id": "az-2-05",
@@ -2478,7 +2478,7 @@
     "da": [
      "Il fondo ha battuto il mercato?"
     ],
-    "m": 6
+    "m": 7
    },
    {
     "id": "studio-Nu2-1",
@@ -2491,7 +2491,7 @@
      "A parità di condizioni",
      "Il torneo dei modelli"
     ],
-    "m": 6
+    "m": 8
    },
    {
     "id": "studio-Nu2-2",
@@ -2766,6 +2766,86 @@
      "Prova finale · La strategia che legge il futuro"
     ],
     "m": 7
+   }
+  ]
+ },
+ "Az2": {
+  "area": "mercati",
+  "cap": {
+   "2": {
+    "q": "Quanto vale una cosa che paga per sempre?",
+    "storia": "Qui non ci sono prodotti né fabbriche: solo una fila di pagamenti che non finisce. Rally ti chiede quanto la pagheresti. Per rispondere bene serve una dimostrazione, e qualche compito da fare a mano.",
+    "sai": [
+     "Dimostri la formula di Gordon e dici quando non vale",
+     "Risolvi un compito d’esame con dividendi, crescita e rendimento richiesto",
+     "Ricavi dal prezzo di mercato quale crescita si aspetta chi compra"
+    ]
+   }
+  },
+  "lez": [
+   {
+    "id": "u-az2-2-1",
+    "c": 2,
+    "i": 1,
+    "t": "Compri per rivendere: e i dividendi?",
+    "p": "Compro per rivendere: dei dividendi non m’importa.",
+    "s": "Chi ricompra guarda i dividendi che verranno dopo. In fondo il prezzo è fatto solo di quelli.",
+    "da": [],
+    "m": 27
+   },
+   {
+    "id": "u-az2-2-2",
+    "c": 2,
+    "i": 2,
+    "t": "Infiniti dividendi, una sola divisione",
+    "p": "Una fila di pagamenti che non finisce vale una cifra infinita.",
+    "s": "Se il dividendo cresce meno di quanto chiedi, la fila vale 0,48 ÷ (9% − 5%) = 12 €.",
+    "da": [
+     "Una rendita che cresce"
+    ],
+    "m": 27
+   },
+   {
+    "id": "u-az2-2-3",
+    "c": 2,
+    "i": 3,
+    "t": "Ha appena pagato 1,20 €: quanto vale?",
+    "p": "Nella formula metto il dividendo che ha appena pagato.",
+    "s": "Ci va quello che arriva tra un anno. Se il primo arriva dopo, il valore va riportato a oggi.",
+    "da": [],
+    "m": 21
+   },
+   {
+    "id": "u-az2-2-4",
+    "c": 2,
+    "i": 4,
+    "t": "Se si tiene più utili, vale di più?",
+    "p": "Un’azienda che cresce di più vale sempre di più.",
+    "s": "Crescere costa dividendi. Il valore sale solo se i soldi trattenuti rendono più di quanto chiedono i soci.",
+    "da": [],
+    "m": 27
+   },
+   {
+    "id": "u-az2-2-5",
+    "c": 2,
+    "i": 5,
+    "t": "Quanto del prezzo è una promessa?",
+    "p": "Il prezzo dice quanto guadagna l’azienda oggi.",
+    "s": "Senza crescere Velonda varrebbe 8,67 €. Gli altri 3,33 sono progetti ancora da fare.",
+    "da": [],
+    "m": 30
+   },
+   {
+    "id": "u-az2-2-6",
+    "c": 2,
+    "i": 6,
+    "t": "Un punto in meno, e perdi un quinto",
+    "p": "Se il modello dice 12 €, vale 12 €.",
+    "s": "Con un punto di crescita in meno sono 9,60 €. Per questo si usa anche al contrario: dal prezzo alle attese.",
+    "da": [
+     "Leggi il rendimento dentro il prezzo"
+    ],
+    "m": 28
    }
   ]
  }

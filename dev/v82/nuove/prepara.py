@@ -3,12 +3,18 @@ uso: python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>"""
 import json,sys,os,re
 S=sys.argv[1].rstrip('/')+'/'; QUI=os.path.dirname(os.path.abspath(__file__))+'/'
 L=json.load(open(S+'lezioni.json',encoding='utf-8')); C={c['k']:c for c in json.load(open(S+'corsi.json',encoding='utf-8'))}
-# Entra nell'app un corso intero o niente: solo quelli in cui ogni lezione del programma ha il suo testo.
-def intero(k):
+# Entra nell'app un corso intero, in cui ogni lezione del programma ha il suo testo, oppure un capitolo solo, se è scritto in officina/capitoli.txt.
+SOLI={(r.split()[0],int(r.split()[1])) for r in open(QUI+'officina/capitoli.txt',encoding='utf-8') if r.strip() and r[0]!='#'}
+def pronti(k):
+    "i capitoli del corso che entrano nell'app: tutti, solo quelli di capitoli.txt, o nessuno"
     f=S+f'testi/{k}.json'
-    if not os.path.exists(f): return False
-    fatte={(l['cap'],l['i']) for l in json.load(open(f,encoding='utf-8'))}; return all((l['c'],l['i']) in fatte for l in L if l['k']==k)
-BASI=[k for k in C if intero(k)]
+    if not os.path.exists(f): return []
+    fatte={(l['cap'],l['i']) for l in json.load(open(f,encoding='utf-8'))}; pieni=[x['n'] for x in C[k]['cap'] if all((l['c'],l['i']) in fatte for l in L if l['k']==k and l['c']==x['n'])]
+    if len(pieni)==len(C[k]['cap']): return pieni
+    for n in sorted(n for q,n in SOLI if q==k):
+        if n not in pieni: sys.exit(f'capitoli.txt: {k} {n} non è finito')
+    return [n for n in pieni if (k,n) in SOLI]
+PRONTI={k:pronti(k) for k in C}; BASI=[k for k in C if PRONTI[k]]
 def nome(l):
     n=next((p for p in l['passi'] if p.get('k')=='formula'),None)
     if not n: return None
@@ -18,7 +24,7 @@ out=[]
 for k in BASI:
     f=S+f'testi/{k}.json'; T={(l['cap'],l['i']):l for l in json.load(open(f,encoding='utf-8'))} if os.path.exists(f) else {}
     c=C[k]; caps=[]
-    for x in c['cap']:
+    for x in [x for x in c['cap'] if x['n'] in PRONTI[k]]:
         lez=[]
         for l in [l for l in L if l['k']==k and l['c']==x['n']]:
             t=T.get((l['c'],l['i'])); v={'i':l['i'],'t':l['t'],'p':l['p'],'da':l['d']}
@@ -31,7 +37,7 @@ for k in BASI:
         # la palestra, il caso lungo e le letture: ci sono solo nei capitoli finiti
         g=QUI+f"sito/palestra/{k}-{x['n']}.json"
         if os.path.exists(g):
-            d=json.load(open(g,encoding='utf-8')); caps[-1]['extra']={'stampi':len(d['stampi']),'caso':d['caso']['t'],'domande':len(d['caso']['domande']),'leggi':d['leggi']}
+            d=json.load(open(g,encoding='utf-8')); caps[-1]['extra']={'stampi':len(d['stampi']),'caso':d['caso']['t'],'domande':len(d['caso']['domande']),'leggi':d['leggi'],**({'appello':d['appello']['titolo']} if 'appello' in d else {})}
     out.append({'k':k,'t':c['t'],'cap':caps})
 # il programma: titoli, idea di partenza e lezioni di origine, solo per i corsi già scritti
 P={}
@@ -39,7 +45,7 @@ for c in out:
     if not all('scena' in l for x in c['cap'] for l in x['lez']): continue
     M={(x['n'],l['i']):l['m'] for x in c['cap'] for l in x['lez']}  # i minuti veri: li scrive la strada
     P[c['k']]={'area':C[c['k']]['area'],'cap':{str(x['n']):{k:x[k] for k in('q','storia','sai')} for x in c['cap']},
-        'lez':[{'id':l['id'],'c':l['c'],'i':l['i'],'t':l['t'],'p':l['p'],'s':l['s'],'da':l['d'],'m':M[l['c'],l['i']]} for l in L if l['k']==c['k']]}
+        'lez':[{'id':l['id'],'c':l['c'],'i':l['i'],'t':l['t'],'p':l['p'],'s':l['s'],'da':l['d'],'m':M[l['c'],l['i']]} for l in L if l['k']==c['k'] and l['c'] in PRONTI[c['k']]]}
 json.dump(P,open(QUI+'programma.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 for c in out:
     for x in c['cap']:

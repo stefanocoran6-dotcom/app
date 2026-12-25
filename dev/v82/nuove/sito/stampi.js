@@ -38,3 +38,20 @@ export function giudica(E,valori){
   if(meglio)return{ok:false,x:meglio.x};
   const vicino=V.some(v=>Math.abs(v-E.ris)<=Math.max(E.tol*4,Math.abs(E.ris)*.006));
   return{ok:false,vicino,x:vicino?'Ci sei quasi. La strada è giusta: di solito mancano cifre dopo la virgola. Nei passaggi tienine almeno sei.':null}}
+
+/* ---- l'appello: i punti e il voto. 24 punti agli esercizi, 6 alla teoria, si passa con 18 */
+/* i punti di un esercizio divisi fra le sue domande: numeri interi, e quello che avanza va alle ultime, che sono le più lunghe */
+export const quote=(tot,n)=>Array.from({length:n},(_,i)=>Math.floor(tot/n)+(i>=n-tot%n?1:0));
+/* corregge un esercizio a più domande. parti: gli stampi; F: gli esercizi già fatti, tutti con lo stesso seme; V: le risposte, null se in bianco.
+   L'errore si paga una volta sola: se la domanda b parte da un numero sbagliato nella a ma il conto è giusto, vale tutti i suoi punti */
+export function correggi(parti,F,V,tot){
+  const Q=quote(tot,F.length),sbagliati={};
+  return F.map((E,k)=>{const v=V[k],max=Q[k];if(v==null)return{max,p:0,che:'bianco'};
+    const g=giudica(E,v);if(g.ok)return{max,p:max,che:'giusta'};
+    const C={...parti[k].calc,...parti[k].vesti[E.veste].calc},nome=C.ris,usa=Object.entries(sbagliati).filter(([n])=>n in C&&n!==nome);let da=false;
+    if(usa.length)try{const o=contesto({...C,...Object.fromEntries(usa)},E.num);da=isFinite(o.ris)&&Math.abs(v-o.ris)<=calcola(parti[k].tol,o)+1e-9}catch{/* con quel numero il conto non si può fare */}
+    if(/^[a-zA-Z_]\w*$/.test(nome))sbagliati[nome]=v;
+    return da?{max,p:max,che:'trascinata'}:g.vicino?{max,p:max/2,che:'vicina',x:g.x}:{max,p:0,che:'sbagliata',x:g.x}})}
+/* una domanda di teoria vale 3 punti: conta quante delle cose da dire ci sono, a mezzi punti */
+export const puntiTeoria=(dette,tutte)=>Math.round(6*dette/tutte)/2;
+export const votoFinale=p=>Math.min(30,Math.floor(p+.5));

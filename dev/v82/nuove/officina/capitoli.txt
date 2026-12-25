@@ -1,0 +1,3 @@
+# Un corso entra nell'app quando è tutto riscritto. I capitoli scritti qui sotto entrano da soli, prima del resto del loro corso:
+# gli altri capitoli restano com'erano. Quando il corso è finito, la sua riga si toglie.
+Az2 2

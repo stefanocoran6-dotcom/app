@@ -96,11 +96,11 @@ export function strada(ospite,{leggi,azioni}){
     const s=fogli[n];if(s.dataset.pieno&&!ancora)return;s.dataset.pieno=1;const c=cap[n],w=W(n);veste(s,w);
     const ora=c.righe.find(r=>r.id===S.prossima&&!r.fatta)??c.righe.find(r=>!r.fatta),tot=c.righe.length,k=ora?c.righe.indexOf(ora)+1:0,pronta=c.tetto==='pronto',altri=cap.slice(n+1).concat(cap.slice(0,n)).find(x=>!finito(x));
     const carta=ora?h('button',{type:'button',class:'adesso',onclick:()=>azioni.entra(S.k,ora.id)},h('span',{class:'quadro'},raw(figura(ora,w,78),'ogg grande')),
-        h('span',{class:'testo'},h('small',{},[ora.tipo&&ora.tipo!=='Lezione'?ora.tipo:`${S.nuovo?'Lezione ':''}${k} di ${tot}`,ora.min&&minuti(ora.min)].filter(Boolean).join(' · ')),h('b',{},ora.t)),h('span',{class:'cta'},fatte(c)||S.meta===ora.id?'Continua':'Comincia',raw(ico('va',21,3))))
+        h('span',{class:'testo'},h('small',{},[ora.tipo&&ora.tipo!=='Lezione'?ora.tipo:`${c.nuovo?'Lezione ':''}${k} di ${tot}`,ora.meta?'sei a metà':ora.min&&minuti(ora.min)].filter(Boolean).join(' · ')),h('b',{},ora.t)),h('span',{class:'cta'},ora.meta?'Riprendi':fatte(c)||S.meta===ora.id?'Continua':'Comincia',raw(ico('va',21,3))))
       :pronta?h('button',{type:'button',class:'adesso prova',onclick:()=>azioni.tetto(S.k,c.n)},h('span',{class:'quadro'},raw(oggetto('bandiera',78),'ogg grande')),h('span',{class:'testo'},h('small',{},'La prova del capitolo'),h('b',{},'Cinque domande per inaugurare questo posto')),h('span',{class:'cta'},'Inaugura',raw(ico('va',21,3))))
       :h('div',{class:'adesso finita'},h('span',{class:'quadro'},raw(rally('festeggia',null,84))),h('span',{class:'testo'},h('small',{},'Capitolo finito'),h('b',{},altri?'Questo posto è tuo. Andiamo al prossimo?':'Questa strada è tutta a colori!')),
         h('button',{type:'button',class:'cta',onclick:()=>altri?vai(indice(altri.n)):S.dopo?azioni.strada(S.dopo.k):azioni.citta()},altri?'Al prossimo posto':S.dopo?S.dopo.t:'Scegli un’altra strada',raw(ico('va',21,3))));
-    const O=S.oggi,E=c.extra??{},P=Object.values(c.palestra??{}).filter(v=>v.s).length,Q=Math.min(E.domande??0,c.caso?.n??0),altre=c.altre??[];
+    const O=S.oggi,E=c.extra??{},P=Object.values(c.palestra??{}).filter(v=>v.s).length,Q=Math.min(E.domande??0,c.caso?.n??0),altre=c.altre??[],voti=c.appello?.prove??[],V=Math.max(0,...voti.map(p=>p.v+(p.l??0)));
     s.replaceChildren(h('div',{class:'testa',onclick:e=>tocca(e)},h('p',{class:'luogo'},CITTA[S.area]?`${CITTA[S.area].split(' ')[0]} · ${S.titolo}`:S.titolo),h('h1',{},c.q)),
       h('div',{class:'foglio'},h('div',{class:'dentro'},carta,
         h('h2',{},'In questo capitolo'),h('ol',{class:'righe'},c.righe.map((r,i)=>riga(r,i,w,ora))),
@@ -108,14 +108,15 @@ export function strada(ospite,{leggi,azioni}){
         h('section',{class:'oggi'},h('h2',{},'Oggi'),h('p',{},O.minuti>=O.meta?'Hai già studiato '+minuti(O.minuti)+': obiettivo raggiunto.':O.minuti?`${minuti(O.minuti)} su ${O.meta}.`:`Bastano ${minuti(O.meta)}.`,' ',S.serie>1?`Sono ${S.serie} giorni di fila.`:''),
           (O.fioche.length||O.ripasso)&&speciale('clessidra',O.fioche.length===1?'Una lezione da ripassare':O.fioche.length?`${O.fioche.length} lezioni da ripassare`:'Il ripasso di oggi','Poche domande, prima di dimenticare',()=>azioni.ripassa(O.fioche),'pezzo'),
           O.posta&&speciale('raccomandata','La domanda di oggi','Un minuto, a occhio',()=>azioni.posta(),'pezzo')),
-        (altre.length||c.extra)&&h('h2',{},'Per allenarti ancora'),
+        (altre.length||c.extra)&&h('h2',{},E.appello?'Prepara l’esame':'Per allenarti ancora'),
         (altre.length||c.extra)&&h('div',{class:'righe'},
           E.stampi&&speciale('cronometro','La palestra',P?`${P} esercizi su ${E.stampi} fatti da solo`:`${E.stampi} esercizi con numeri sempre nuovi`,()=>azioni.allena(S.k,c.n,'palestra')),
           E.caso&&speciale('contratto',E.caso,Q===E.domande?'Il caso: finito':Q?`Il caso: ${Q} domande su ${E.domande}`:'Il caso: un foglio vero da smontare',()=>azioni.allena(S.k,c.n,'caso')),
+          E.appello&&speciale('pagella','L’appello',c.appello?.corso?'Hai un compito a metà':V>30?'Il tuo voto: 30 e lode':V>=18?`Il tuo voto: ${V}`:V?`Per passare serve 18, l’ultima volta ${voti.at(-1).v}`:'Un compito vero, con il voto in trentesimi',()=>azioni.allena(S.k,c.n,'appello')),
           altre.map((r,i)=>riga(r,i,w))),
         c.sai?.length?h('div',{class:'sai'},h('h2',{},'Alla fine sai'),h('ul',{},c.sai.map(x=>h('li',{},raw(ico('ok',18,3.2)),h('span',{},x))))):null,
         E.leggi?.length?h('details',{class:'sai'},h('summary',{},'Per continuare a leggere'),E.leggi.map(([t,dove,che,u])=>h('a',{href:u,target:'_blank',rel:'noopener noreferrer'},h('b',{},t),h('span',{},che),h('small',{},dove)))):null,
-        !S.nuovo&&h('button',{type:'button',class:'filo',onclick:()=>azioni.scheda(S.k,c.n)},'Programma del capitolo e altri casi'),
+        !c.nuovo&&h('button',{type:'button',class:'filo',onclick:()=>azioni.scheda(S.k,c.n)},'Programma del capitolo e altri casi'),
         h('button',{type:'button',class:'cartolina',onclick:()=>azioni.citta()},cartoline(),h('span',{class:'testo'},h('b',{},'La mappa'),h('small',{},'Le Basi e le altre quattro città')),h('span',{class:'stato va'},raw(ico('va',18,3)))))));
     s.onscroll=()=>n===qui&&alza();proporziona(n)}
   function proporziona(n){

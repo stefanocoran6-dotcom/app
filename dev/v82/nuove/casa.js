@@ -31,20 +31,20 @@ function Verso100({nav,code}){
 }
 /* che cosa c'è nella strada, letto dai progressi di sempre */
 function strada100(){
- const s=s2get(),k=dove100(),C=mappa().corsi[k],nuovo=!!PROGRAMMA100[k],oggi=giorno100(Date.now()),e=corso94(C,s).e,dopo=e&&e.x.corso!==C?e.x.corso:null;
- const passo=a=>{const v=statoPasso91(a,s);return {id:a.id,t:a.titolo,tipo:a.tipo,min:a.screen==='lezione'?a.min||a.l.minutes:0,fatta:!!v,fioca:v===2||!!a.nuova&&fioca100(a,s,oggi),...(a.nuova?{i:a.nuova.i}:{})}};
+ const s=s2get(),k=dove100(),C=mappa().corsi[k],oggi=giorno100(Date.now()),e=corso94(C,s).e,dopo=e&&e.x.corso!==C?e.x.corso:null;
+ const passo=a=>{const v=statoPasso91(a,s);return {id:a.id,t:a.titolo,tipo:a.tipo,min:a.screen==='lezione'?a.min||a.l.minutes:0,fatta:!!v,fioca:v===2||!!a.nuova&&fioca100(a,s,oggi),...(a.nuova?{i:a.nuova.i,meta:!!s.nuove100?.[a.nuova.id]?.a}:{})}};
  const cap=C.caps.map(x=>{
-  const tutte=sezione91(x),righe=tutte.filter(a=>!nuovo||a.nuova).map(passo),id=k+'-'+x.n;
-  return {n:x.n,q:x.q,righe,...(nuovo?{altre:tutte.filter(a=>!a.nuova).map(passo),tetto:s.tetti100?.[id]?'fatto':righe.every(r=>r.fatta)?'pronto':'no',palestra:s.palestra100?.[id],caso:s.caso100?.[id]}:{})};
+  const nuovo=nuovo100(k,x.n),tutte=sezione91(x),righe=tutte.filter(a=>!nuovo||a.nuova).map(passo),id=k+'-'+x.n;
+  return {n:x.n,q:x.q,nuovo,righe,...(nuovo?{altre:tutte.filter(a=>!a.nuova).map(passo),tetto:s.tetti100?.[id]?'fatto':righe.every(r=>r.fatta)?'pronto':'no',palestra:s.palestra100?.[id],caso:s.caso100?.[id],appello:s.appello100?.[id]}:{})};
  });
  const fioche=Object.keys(PROGRAMMA100).flatMap(elenco100).filter(a=>fioca100(a,s,oggi)).map(sigla100),iniziato=s.basi.length>0||cap.some(x=>x.righe.some(r=>r.fatta));
  const ripassato=s.riaccese100===dayKey()||s.ripasso95===dayKey()||s.daily82?.[attiva79().title]?.date===dayKey();
- return {k,area:C.mat.cat,titolo:C.title,materia:C.mat.nome,nuovo,cap,qui:s.qui100?.k===k&&C.caps[s.qui100.c-1]?s.qui100.c:e?.x.corso===C?e.x.n:1,prossima:e?.x.corso===C?e.id:null,
+ return {k,area:C.mat.cat,titolo:C.title,materia:C.mat.nome,cap,qui:s.qui100?.k===k&&C.caps[s.qui100.c-1]?s.qui100.c:e?.x.corso===C?e.x.n:1,prossima:e?.x.corso===C?e.id:null,
   meta:s.ripresa100?trova100('Ba1-1-1')?.id:null,serie:streakDays(),dopo:dopo&&{k:dopo.code,t:dopo.title},
   oggi:{minuti:todayMinutes(),meta:s.settings?.goalMin||10,fioche,ripasso:iniziato&&!ripassato,posta:s.stime95?.giorno!==dayKey()&&s.caffe95?.giorno!==dayKey()}};
 }
 // le lezioni di un capitolo come si vedono nella strada, e quante sono in tutto il corso (non cambiano mai mentre l'app è aperta)
-const lezioni100=(C,x)=>{const v=sezione91(x);return PROGRAMMA100[C.code]?v.filter(e=>e.nuova):v};
+const lezioni100=(C,x)=>{const v=sezione91(x);return nuovo100(C.code,x.n)?v.filter(e=>e.nuova):v};
 const memoria100={},schede100=C=>memoria100[C.code]??=(()=>{const L=C.caps.flatMap(x=>lezioni100(C,x)),min=L.reduce((n,a)=>n+(a.min||a.l?.minutes||0),0);return {d:C.caps.map(x=>x.q),n:L.length,min:Math.max(1,Math.round(min/L.length))}})();
 // gli obiettivi che hanno le tappe nella città, con il nome che si legge nella scelta e quello del programma; gli altri si scelgono dalla pagina di sempre
 const META100=[['Casa e mutuo','Casa e mutuo'],['Preparare la pensione','La mia pensione'],['Il mio primo investimento','Il mio primo investimento'],['Capire le notizie','Capire le notizie'],['Difendermi dall’inflazione','Difendersi dall’inflazione']];
@@ -53,7 +53,7 @@ function citta100(){
  const s=s2get(),qui=dove100(),r=attiva79(),meta=META100.find(m=>m[1]===r.title);
  return {qui,scopo:meta?.[0]??null,altro:!r.course&&!meta?r.title:null,aree:mappa().cats.map(a=>({id:a.id,nome:a.nome,corsi:a.mat.flatMap(m=>m.corsi.map(C=>({k:C.code,t:C.title,m:m.nome,...schede100(C),q:C.caps.map(x=>{
   const righe=lezioni100(C,x),n=righe.filter(e=>statoPasso91(e,s)).length/righe.length;
-  return n<1?n*.92:PROGRAMMA100[C.code]&&!s.tetti100?.[C.code+'-'+x.n]?.92:1})})))}))};
+  return n<1?n*.92:nuovo100(C.code,x.n)&&!s.tetti100?.[C.code+'-'+x.n]?.92:1})})))}))};
 }
 // La ricerca di sempre. Una lezione che è stata riscritta si apre nella forma nuova
 function cerca100(nav,q){
@@ -61,7 +61,7 @@ function cerca100(nav,q){
  const visti=new Set(),lezioni=[];
  for(const h of cerca78(q)){
   if(lezioni.length>=40)break;
-  const e=!h.programma&&!h.att&&PROGRAMMA100[h.x.corso.code]?sezione91(h.x).find(a=>a.nuova?.ls.includes(h.l)):h.att,id=e?e.id:h.programma?'c'+h.x.corso.code+h.x.n:h.l.key;
+  const e=!h.programma&&!h.att&&nuovo100(h.x.corso.code,h.x.n)?sezione91(h.x).find(a=>a.nuova?.ls.includes(h.l)):h.att,id=e?e.id:h.programma?'c'+h.x.corso.code+h.x.n:h.l.key;
   if(visti.has(id))continue;visti.add(id);
   lezioni.push({k:h.x.corso.code,c:h.x.n,t:e?e.titolo:h.programma?h.x.q:h.l.title,s:(h.programma?'Capitolo':e&&e.screen!=='lezione'?e.tipo:'Lezione')+' · '+h.x.corso.title,
    apri:()=>h.programma?vaiStrada100(nav,h.x.corso.code,h.x.n):entra100(nav,h.x,e||sezione91(h.x).find(a=>a.l===h.l&&a.screen==='lezione'))});
@@ -110,7 +110,7 @@ function Casa100({nav}){
  useEffect(()=>{
   const invitato=()=>{const i=invito100();if(!i)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}entra(i.id,{amico:i.amico})};
   // chi riapre l'app, o ha appena finito un capitolo, riparte dal primo posto ancora da finire. Chi torna apposta su un capitolo finito ci resta
-  const k=dove100(),q=s2get().qui100,C=mappa().corsi[k],x=q&&C.caps[q.c-1],e=prossima100(k),fatto=y=>!!(PROGRAMMA100[k]?s2get().tetti100?.[k+'-'+y.n]:capFatto(y));
+  const k=dove100(),q=s2get().qui100,C=mappa().corsi[k],x=q&&C.caps[q.c-1],e=prossima100(k),fatto=y=>!!(nuovo100(k,y.n)?s2get().tetti100?.[k+'-'+y.n]:capFatto(y));
   if(x&&e&&e.x!==x&&e.x.corso===C&&fatto(x)&&!fatto(e.x)&&(!aperti100||aperti100.has(k+'-'+x.n)))qui100(k,e.x.n);
   aperti100=new Set(C.caps.filter(y=>!fatto(y)).map(y=>k+'-'+y.n));
   if(subitoDentro100){subitoDentro100=false;entra('Ba1-1-1')}
@@ -128,6 +128,10 @@ function Citta100({nav}){
  const crea=(m,posto)=>m.citta(posto,{leggi:citta100,azioni:{indietro:nav.back,barra:v=>barra(posto,v),scopo,visti:()=>s2get().mappa100,segnaVisti:v=>s2set({mappa100:v}),strada:(k,c)=>vaiStrada100(nav,k,c,true),cerca:q=>cerca100(nav,q),obiettivo:()=>nav.go('obiettivo79')}});
  return html`<${Disegnata100} nav=${nav} tab=${nav.tabOrigine||'home'} crea=${crea} altrimenti=${html`<${Esplora79} nav=${nav}/>`}/>`;
 }
+/* un capitolo superato, con la prova o con l'appello: anche le lezioni non ancora aperte valgono come sapute */
+const passato100=(k,c)=>{const oggi=Date.now();
+ for(const e of elenco100(k).filter(e=>e.nuova.c===c&&!fatta100(e))){s2set(q=>({basi:[...new Set([...q.basi,...e.nuova.chiavi])]}));e.nuova.chiavi.forEach(a=>K.albumLearn(a));if(!s2get().nuove100?.[e.nuova.id]?.t)annota100(e.nuova.id,{t:oggi,g:1})}
+ s2set(q=>({tetti100:{...q.tetti100,[k+'-'+c]:q.tetti100?.[k+'-'+c]||oggi}}))};
 /* la prova del capitolo e il ripasso: solo domande */
 function Prova100({nav,tipo,k,c,ids}){
  const ref=useRef(null),[male,riprova]=useState(0);
@@ -138,11 +142,7 @@ function Prova100({nav,tipo,k,c,ids}){
    const s=s2get();
    for(const[id,sbagli]of esiti){const e=trova100(id),q=s.nuove100?.[e.nuova.id]||{};if(!fatta100(e)&&!(tipo==='tetto'&&passa))continue;
     annota100(e.nuova.id,{t:oggi,g:sbagli?0:Math.min(5,(q.g||0)+1),r:(q.r||0)+1});e.nuova.chiavi.forEach(a=>K.albumReview(a,!sbagli))}
-   if(tipo==='tetto'&&passa){
-    const buie=es.filter(e=>!fatta100(e));
-    for(const e of buie){s2set(q=>({basi:[...new Set([...q.basi,...e.nuova.chiavi])]}));e.nuova.chiavi.forEach(a=>K.albumLearn(a));if(!s2get().nuove100?.[e.nuova.id]?.t)annota100(e.nuova.id,{t:oggi,g:1})}
-    s2set(q=>({tetti100:{...q.tetti100,[k+'-'+c]:q.tetti100?.[k+'-'+c]||oggi}}));
-   }
+   if(tipo==='tetto'&&passa)passato100(k,c);
    addXp(tipo==='tetto'?(passa?50:5):esiti.length*3);s2set({ripasso95:dayKey(),...(tipo==='riaccendi'?{riaccese100:dayKey()}:{})});
   };
   carica100().then(m=>vivo&&ref.current&&m.interroga(ref.current,{tipo,corso:tipo==='tetto'?k:stanze[0].k,capitolo:tipo==='tetto'?c:stanze[0].c,stanze,soglia:4,seme:giorno100(oggi),segna,chiedi:rally100(nav,'prova_'+(k||'')+(c||''),tipo==='tetto'?'Test del capitolo':'Ripasso',tipo==='tetto'?PROGRAMMA100[k].cap[c].q:''),esci:nav.back,dopo:{vai:nav.back}}))
@@ -152,16 +152,17 @@ function Prova100({nav,tipo,k,c,ids}){
  if(male<0)return html`<${Page79} nav=${nav} title="Le domande non si sono caricate"><p class="copy79">Controlla la connessione e riprova.</p><button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button><//>`;
  const prima=ids?.length&&trova100(ids[0]);return html`<div ref=${ref} style=${attesa100(k||prima?.x?.corso.code,c||prima?.nuova?.c)}></div>`;
 }
-/* la palestra e il caso lungo di un capitolo. Qui si salvano solo gli esiti: gli esercizi li fa il motore, con numeri sempre nuovi */
+/* la palestra, il caso lungo e l'appello di un capitolo. Qui si salvano solo gli esiti: gli esercizi li fa il motore, con numeri sempre nuovi */
 function Palestra100({nav,k,c,che}){
  const ref=useRef(null),[male,riprova]=useState(0);
  useEffect(()=>{
-  let vivo=true;const id=k+'-'+c,posto=che==='caso'?'caso100':'palestra100',stato=s2get()[posto]?.[id]||{};
+  let vivo=true;const id=k+'-'+c,posto={caso:'caso100',appello:'appello100'}[che]||'palestra100',stato=s2get()[posto]?.[id]||{};
   const segna=(es,x)=>{const prima=s2get()[posto]?.[id]||{};
+   if(che==='appello'){const voto=y=>Math.max(0,...(y.prove||[]).map(p=>p.v)),a=voto(prima),b=voto(x);if(b>=18&&a<18){addXp(80);passato100(k,c)}else if(b>a)addXp(10);return s2set(q=>({appello100:{...q.appello100,[id]:x}}))}
    if(es){if((x.n||0)>(prima[es]?.n||0))addXp(prima[es]?.n?3:10)}else if((x.n||0)>(prima.n||0))addXp(10);
    s2set(q=>({[posto]:{...q[posto],[id]:es?{...q[posto]?.[id],[es]:x}:x}}))};
   const cap=PROGRAMMA100[k].cap[c].q;
-  carica100().then(m=>vivo&&ref.current&&m.allena(ref.current,{corso:k,area:PROGRAMMA100[k].area,capitolo:c,che,stato,segna,chiedi:rally100(nav,`${che}_${k}${c}`,che==='caso'?'Il caso':'Palestra',cap),esci:nav.back}))
+  carica100().then(m=>vivo&&ref.current&&m.allena(ref.current,{corso:k,area:PROGRAMMA100[k].area,capitolo:c,che,stato,segna,lezioni:elenco100(k).filter(e=>e.nuova.c===c).map(e=>({i:e.nuova.i,t:e.nuova.t})),chiedi:rally100(nav,`${che}_${k}${c}`,{caso:'Il caso',appello:'L’appello'}[che]||'Palestra',cap),esci:nav.back}))
    .catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[male>=0?male:0]);

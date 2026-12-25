@@ -24,9 +24,11 @@ def monta():
     for f in sorted(os.listdir(Q)):
         if f not in('banco','__pycache__','testi','chiare','palestra','controlli'): lega(os.path.join(Q,f),'officina/'+f)
     lega(os.path.join(Q,'controlli'),'officina/controlli')
+    # CENTCRAFT_BOZZA=cartella: prova una bozza (testi/…, chiare/…, palestra/…) senza toccare i file veri, che altri possono stare leggendo
+    Z=os.environ.get('CENTCRAFT_BOZZA'); vero=lambda d: next((f for f in(Z and f'{Z}/{d}/{NOME}.py',f'{Q}/{d}/{NOME}.py') if f and os.path.exists(f)),None)
     for d in('testi','chiare','palestra'):
-        if os.path.exists(f'{Q}/{d}/{NOME}.py'): lega(f'{Q}/{d}/{NOME}.py',f'officina/{d}/{NOME}.py')
-    if not os.path.exists(f'{Q}/testi/{NOME}.py'): sys.exit(f'Manca testi/{NOME}.py')
+        if vero(d): lega(vero(d),f'officina/{d}/{NOME}.py')
+    if not vero('testi'): sys.exit(f'Manca testi/{NOME}.py')
     if os.path.exists(f'{Q}/prime7.json'): lega(f'{Q}/prime7.json','officina/prime7.json')
     # tutto quello che il motore delle lezioni può chiedere: moduli, stili, disegni di Rally e degli oggetti
     for f in sorted(os.listdir(A)):
@@ -49,7 +51,10 @@ json.dump(_L,open(f'{SITO}/lezioni.json','w',encoding='utf-8'),ensure_ascii=Fals
 manca=[f"{l['i']} «{l['t']}»" for l in prog if l['i'] not in[x['i'] for x in LEZ]]
 solo_manca=bool(manca) and not male and len(LEZ)>0   # capitolo a metà: chi ne ha scritto un pezzo può comunque giocarlo e fotografarlo
 if manca: print('MANCANO le lezioni:',', '.join(manca)); male=1
-if CHE=='esercizi': sys.exit(subprocess.run([sys.executable,Q+'/provastampi.py','3000','',NOME]).returncode or bool(male and not solo_manca))
+if CHE=='esercizi':
+    G=[subprocess.Popen([sys.executable,Q+'/provastampi.py','3000','',NOME],env={**os.environ,'CENTCRAFT_FETTA':f'{i}/3'},stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True) for i in range(3)]
+    for g in G: print(g.communicate()[0].strip())
+    sys.exit(max(g.returncode for g in G) or bool(male and not solo_manca))
 if CHE in('testo','parole'):
     sys.exit(subprocess.run([sys.executable,Q+f'/controlli/{CHE}.py',K,str(C)],env={**os.environ,'CENTCRAFT_SITO':SITO}).returncode or male)
 if CHE=='controlla': sys.exit(bool(male))

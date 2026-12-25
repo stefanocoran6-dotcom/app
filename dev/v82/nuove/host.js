@@ -3,12 +3,13 @@
 // I progressi si scrivono sulle chiavi delle lezioni da cui nascono: chi le aveva già finite non perde niente.
 // Una lezione che non nasce da nessuna di quelle vecchie (da: []) sta al suo posto nel capitolo, anche il primo, e il suo progresso vive solo in nuove100:
 // niente chiavi inventate nelle figurine o in «basi».
-const PROGRAMMA100=__PROGRAMMA__;
+// Un corso può avere solo qualche capitolo nuovo: gli altri restano com'erano finché non sono riscritti.
+const PROGRAMMA100=__PROGRAMMA__,nuovo100=(k,n)=>!!PROGRAMMA100[k]?.cap[n];
 const codaTipi100=/^(grafico|calcoli|test):/;
 const titolo100=t=>t.replace(/\u00a0/g,' ').replace(/[’']/g,"'").trim().toLowerCase();
 function ordina100(x,righe){
- const P=PROGRAMMA100[x.corso.code];if(!P)return righe;
- const nuove=P.lez.filter(l=>l.c===x.n),usate=new Set(),fuori=[];
+ if(!nuovo100(x.corso.code,x.n))return righe;
+ const P=PROGRAMMA100[x.corso.code],nuove=P.lez.filter(l=>l.c===x.n),usate=new Set(),fuori=[];
  for(const n of nuove){
   const base0=!n.da.length&&(fuori.findLast(r=>r.screen==='lezione')||righe.find(r=>r.screen==='lezione'));
   if(base0){fuori.push({...base0,id:'nuova:'+n.id,key:'nuova:'+n.id,titolo:n.t,obiettivo:n.m+' min',min:n.m,nuova:{...n,chiavi:[],ls:[]}});continue}
@@ -49,7 +50,7 @@ function Nuova100({nav,rid,id,casa,da,amico}){
    if(fondo)registra({f:1});if(detto)registra({d:detto});if(da==='fondo'){addXp(10);return}
    if(contata){addXp(5);return {fatte:sorelle.filter(fatta100).length,tot:sorelle.length}}contata=true;
    const prima=!fatta100(e);
-   registra({s:voto,t:Date.now(),g:prima?0:s2get().nuove100?.[n.id]?.g||0});if(s.ripresa100)s2set({ripresa100:null});
+   registra({s:voto,t:Date.now(),g:prima?0:s2get().nuove100?.[n.id]?.g||0,a:null});if(s.ripresa100)s2set({ripresa100:null});
    if(prima){s2set(q=>({basi:[...new Set([...q.basi,...n.chiavi])]}));n.chiavi.forEach(k=>K.albumLearn(k))}
    else n.chiavi.forEach(k=>K.albumReview(k,voto>=0));
    addXp(prima?20:5);s2set({lezione95:dayKey()});
@@ -63,7 +64,7 @@ function Nuova100({nav,rid,id,casa,da,amico}){
   carica100().then(m=>vivo&&ref.current&&m.apri(ref.current,{corso:e.x.corso.code,area:P.area,capitolo:n.c,numero:n.i,
    livello:media>=1.5?1:media<=-1?-1:0,segna,esci:()=>nav.back(),dopo,
    appunto:{testo:s.nuove100?.[n.id]?.x||'',salva:x=>registra({x})},
-   info:{id:n.id,titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
+   info:{id:n.id,avanzo:s.nuove100?.[n.id]?.a,tieni:a=>registra({a}),titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
   })).then(()=>sipario100(true)).catch(er=>{console.error(er);sipario100(true);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[id,male>=0?male:0]);

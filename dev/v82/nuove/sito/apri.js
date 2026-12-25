@@ -53,19 +53,19 @@ export const arrivati=(radice,ms=1500)=>{const U=new Set();radice.querySelectorA
 /* Gli oggetti delle lezioni per le altre schermate. oggettoDi: il primo della scena di quella lezione, o l'insegna del capitolo */
 export {oggetto} from './oggetti.js';
 export const oggettoDi=async(k,c,i,j=0)=>{const s=i&&(await datiDi('palazzi.json')).find(x=>x.k===k)?.cap.find(y=>y.n===c)?.lez.find(y=>y.i===i)?.scena;return s?(s[j]??s[0])[0]:mondo(k,c).insegna??'libro'};
-/* La palestra e il caso lungo di un capitolo. che: 'palestra' o 'caso'. segna(id, stato) salva: id è l'esercizio, vuoto per il caso */
+/* La palestra, il caso lungo e l'appello di un capitolo. che: 'palestra', 'caso' o 'appello'. segna(id, stato) salva: id è l'esercizio, vuoto per gli altri due */
 const palestre={},palestraDi=k=>palestre[k]??=fetch(u(`palestra/${k}.json`)).then(r=>r.ok?r.json():Promise.reject(Error(k))).catch(e=>{delete palestre[k];throw e});
-export async function allena(ospite,{corso,area,capitolo,che,stato,segna,seme,apri,chiedi,esci}){
-  const[P,{box}]=await Promise.all([palestraDi(`${corso}-${capitolo}`),prepara(ospite,[])]),caso=che==='caso';
-  suona(ospite,{box,l:{passi:[caso?{k:'caso',...P.caso}:{k:'palestra',stampi:P.stampi}],fondo:[],scena:[],diversa:caso?'Il caso':'Palestra'},mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),dopo:null,esci,segna:()=>({}),
-    info:{id:`${che}-${corso}${capitolo}`,titolo:caso?P.caso.t:'La palestra',cap:capitolo,chiedi,palestra:{stato,segna,seme,apri}}})}
+export async function allena(ospite,{corso,area,capitolo,che,lezioni,stato,segna,seme,apri,chiedi,esci}){
+  const[P,{box}]=await Promise.all([palestraDi(`${corso}-${capitolo}`),prepara(ospite,[])]),[passo,nome,titolo]={caso:[{k:'caso',...P.caso},'Il caso',P.caso.t],appello:[{k:'appello',...P.appello},'L’appello',P.appello?.titolo],palestra:[{k:'palestra',stampi:P.stampi},'Palestra','La palestra']}[che];
+  suona(ospite,{box,l:{passi:[passo],fondo:[],scena:[],diversa:nome},mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),dopo:null,esci,segna:()=>({}),
+    info:{id:`${che}-${corso}${capitolo}`,titolo,cap:capitolo,chiedi,lezioni,palestra:{stato,segna,seme,apri}}})}
 /* La strada e la città. L'app manda i progressi, qui si aggiungono i disegni e le frasi di ogni lezione già scritta */
 const dati={},datiDi=f=>dati[f]??=fetch(u(f)).then(r=>r.ok?r.json():Promise.reject(Error(f))).catch(e=>{delete dati[f];throw e});
 async function schermata(ospite){const radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'});lettere();await Promise.all([foglio(radice,u('aria.css')),foglio(radice,u('strada.css')),carattere.load().catch(()=>{})])}
 export async function strada(ospite,{leggi,azioni}){
   const[P,V]=await Promise.all([datiDi('palazzi.json'),datiDi('strade.json'),schermata(ospite)]);
   const ricche=()=>{const D=leggi(),p=P.find(c=>c.k===D.k),v=V[D.k];
-    return{...D,cap:D.cap.map(c=>{const x=p?.cap.find(y=>y.n===c.n);return{...v?.cap[c.n],...c,extra:D.nuovo?x?.extra:null,righe:c.righe.map(r=>{const l=r.i&&x?.lez.find(y=>y.i===r.i);return l?.scena?{...r,o:l.scena.map(s=>s[0]),adesso:l.adesso}:r})}})}};
+    return{...D,cap:D.cap.map(c=>{const x=p?.cap.find(y=>y.n===c.n);return{...v?.cap[c.n],...c,extra:c.nuovo?x?.extra:null,righe:c.righe.map(r=>{const l=r.i&&x?.lez.find(y=>y.i===r.i);return l?.scena?{...r,o:l.scena.map(s=>s[0]),adesso:l.adesso}:r})}})}};
   const p=inStrada(ospite,{leggi:ricche,azioni:conTinta(ospite,azioni)});
   // la lezione che stai per aprire si scarica mentre guardi la strada
   (self.requestIdleCallback??setTimeout)(()=>{pronte();if(P.some(c=>c.k===p.corso()))testiDi(p.corso()).catch(()=>{});for(const f of['motore.css','katex/katex.min.css'])fetch(u(f)).catch(()=>{})});

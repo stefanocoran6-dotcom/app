@@ -39,7 +39,7 @@ for(const t of['allenati','news','coach','profilo']){const W=luogo(t);assert.ok(
 for(const [t,o] of Object.entries(TIPO))assert.ok(RESI[o],`${t}: manca il disegno «${o}»`);
 
 /* 2. le lezioni nuove: scena, frase, domanda, esercizio con un obiettivo, spiegazione a passi, abbastanza domande per la prova del capitolo */
-const pronti=palazzi.filter(c=>existsSync(via(`lezioni/testi/${c.k}.json`))),stanze=[],finiti=[];
+const pronti=palazzi.filter(c=>existsSync(via(`lezioni/testi/${c.k}.json`))),stanze=[],finiti=[],appelli=[],capitoli=pronti.flatMap(c=>c.cap.map(x=>c.k+'-'+x.n));
 for(const c of pronti){
  const T=JSON.parse(sito(`lezioni/testi/${c.k}.json`));
  for(const x of c.cap){
@@ -50,6 +50,9 @@ for(const c of pronti){
    assert.ok(t,id);assert.ok(l.scena.length>1&&l.scena.every(([o])=>RESI[o]),id);
    assert.ok(l.adesso&&l.adesso.length<=95,id+' '+l.adesso?.length);assert.ok(l.dom?.trim().endsWith('?'),id+' '+l.dom);assert.ok(l.p,id);
    if(t.diversa){assert.ok(t.passi.length===1&&t.domanda&&t.invito.endsWith('?')&&!l.sotto,id);for(const q of[t.tosta,t.piana,t.domanda]){prove++;assert.equal(q.opz.filter(o=>o[1]).length,1,id)}continue}
+   if(t.uni){ // livello università: almeno una fra dimostrazione, compito svolto e limiti; almeno un compito o un orale da fare; le due domande stanno fuori dal percorso
+    const K=t.passi.map(p=>p.k);assert.ok(K[0]==='stima'&&K.at(-1)==='formula',id);assert.ok(['dimostra','svolto','limiti'].some(k=>K.includes(k))&&['tocca','orale'].some(k=>K.includes(k)),id+' '+K);
+    const d=t.passi.find(p=>p.k==='disegno');assert.ok(d.passi?.length>1&&d.quindi&&d.titolo,id+' senza spiegazione a passi');for(const q of[t.domanda,t.tosta]){prove++;assert.equal(q.opz.filter(o=>o[1]).length,1,id)}continue}
    assert.ok(t.fondo.some(p=>p.k==='perche'),id);
    const m=t.passi.find(p=>p.k==='mani');assert.ok(m.meta,id);assert.doesNotMatch(m.meta,/^(Quant|Qual|Come |Dove )/,id+' '+m.meta);
    if(m.leva||m.lancia)assert.ok(m.ob,id+' senza obiettivo');
@@ -58,7 +61,8 @@ for(const c of pronti){
   }
   assert.ok(prove>=5,`La prova di ${c.k}-${x.n} ha solo ${prove} domande`);
   if(x.extra){const P=JSON.parse(sito(`lezioni/palestra/${c.k}-${x.n}.json`));assert.equal([1,2,3].map(n=>P.stampi.filter(s=>s.liv===n).length).join(),'4,4,4');assert.equal(P.caso.domande.length,5);
-   assert.equal(x.extra.leggi.length,2);assert.ok(x.extra.leggi.every(l=>/^https:/.test(l[3])));assert.equal(T.filter(t=>t.cap===x.n&&t.diversa).length,1);assert.ok(P.stampi.every(s=>x.lez.some(l=>l.i===s.da)));finiti.push(c.k+'-'+x.n)}
+   assert.equal(x.extra.leggi.length,2);assert.ok(x.extra.leggi.every(l=>/^https:/.test(l[3])));const uni=T.some(t=>t.cap===x.n&&t.uni);assert.equal(T.filter(t=>t.cap===x.n&&t.diversa).length,uni?0:1);assert.ok(P.stampi.every(s=>x.lez.some(l=>l.i===s.da)));
+   if(x.extra.appello){const A=P.appello;assert.equal(A.titolo,x.extra.appello);assert.equal(24%A.esercizi.length,0);assert.equal(A.teoria.length,2);appelli.push(c.k+'-'+x.n)}else assert.ok(!uni,c.k+x.n+' senza appello');finiti.push(c.k+'-'+x.n)}
  }
 }
 
@@ -72,7 +76,7 @@ const archivio=new Map(),raw={getItem:k=>archivio.get(k)??null,setItem:(k,v)=>ar
 const localStorage=vm.runInNewContext(sito('storage82.js').replaceAll('export const','const')+'\nlocalStorage',{window:{localStorage:raw}});
 const env={assert,console,localStorage,URL,setTimeout,clearTimeout,navigator:{language:'it-IT'},location:{hostname:'localhost',origin:'http://localhost',pathname:'/',hash:''},React:{useSyncExternalStore:(_,g)=>g(),createElement:(type,props,...kids)=>({type,props,kids})}};
 const codice=sito('ordine.js').replace(/^import .*? from '\.\/.*?';$/gm,'').replace(/^import\s+([^;]*?)\s+from '(react|lucide-react)';/gm,(_,d)=>{for(const i of d.match(/{([\s\S]+)}/)[1].split(','))env[i.trim().split(/\s+as\s+/).pop()]=()=>{};return ''}).replace(/^export function /gm,'function ');
-Object.assign(env,{useState:()=>[true,()=>{}],pronti:pronti.map(c=>c.k),stanze,finiti,posti,quanti:Object.fromEntries(Object.entries(strade).map(([k,C])=>[k,Object.keys(C.cap).length])),tipi:Object.keys(TIPO),pose:p=>existsSync(via(`lezioni/rally/${p}.svg`))});
+Object.assign(env,{useState:()=>[true,()=>{}],capitoli,stanze,finiti,appelli,posti,quanti:Object.fromEntries(Object.entries(strade).map(([k,C])=>[k,Object.keys(C.cap).length])),tipi:Object.keys(TIPO),pose:p=>existsSync(via(`lezioni/rally/${p}.svg`))});
 env.ZONE_JSON=sito('lezioni/zone.json');
 vm.runInNewContext(codice+'\n('+verifica.toString()+')()',env,{filename:'ordine.js'});
 function verifica(){
@@ -82,7 +86,7 @@ function verifica(){
  // ogni corso ha la sua strada: un posto per capitolo, e ogni attività ha un disegno
  for(const k of Object.keys(mappa().corsi)){
   vuoto();qui100(k,1);riapri();const S=strada100();
-  assert.equal(S.k,k);assert.equal(S.cap.length,quanti[k],k);assert.equal(S.nuovo,pronti.includes(k),k);
+  assert.equal(S.k,k);assert.equal(S.cap.length,quanti[k],k);for(const x of S.cap)assert.equal(x.nuovo,capitoli.includes(k+'-'+x.n),k+x.n);
   for(const x of S.cap){assert.ok(x.righe.length,k+x.n);for(const r of [...x.righe,...(x.altre||[])]){assert.ok(r.t&&r.id,k+x.n);assert.ok(tipi.includes(r.tipo),`${k}-${x.n}: «${r.tipo}» non ha un disegno`);assert.ok(!r.fatta,r.id)}}
   assert.ok(S.prossima&&S.cap.some(x=>x.righe.some(r=>r.id===S.prossima)),k+' non dice da dove si comincia');
  }
@@ -128,5 +132,5 @@ function verifica(){
  // chi risponde alla prima domanda entra senza moduli, e trova la lezione da cui è partito
  vuoto();s2set({caffe95:{stima:80,bloccata:true}});subito100();riapri();
  assert.equal(attiva79().id,'Ba1');assert.equal(JSON.stringify(s2get().qui100),'{"k":"Ba1","c":1}');assert.ok(s2get().ripresa100.startsWith('80'));assert.equal(strada100().meta,trova100('Ba1-1-1').id);
- console.log(`OK · Città: ${posti} posti in 35 strade, ${stanze.length} lezioni nuove (${pronti.join(', ')}). Capitoli con palestra: ${finiti.join(', ')||'nessuno'}. Colore, ripasso, ricerca, link e primo ingresso.`);
+ console.log(`OK · Città: ${posti} posti in 35 strade, ${stanze.length} lezioni nuove in ${capitoli.length} capitoli. Con la palestra: ${finiti.join(', ')||'nessuno'}. Con l’appello: ${appelli.join(', ')||'nessuno'}. Colore, ripasso, ricerca, link e primo ingresso.`);
 }

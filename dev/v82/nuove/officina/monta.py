@@ -15,6 +15,9 @@ for f in('index.html','lezioni.json','corsi.json','fili.json','prova.js','scritt
 VECCHI={tuple(r.split()) for r in open(os.path.join(Q,'vecchi.txt'),encoding='utf-8') if r.strip() and r[0]!='#'}
 def finito(k,n): return all(os.path.exists(os.path.join(Q,d,f"{k.lower()}_{n}.py")) for d in(('testi',) if (k,str(n)) in VECCHI else('testi','chiare')))
 corsi=json.load(open(os.path.join(B,'corsi.json'),encoding='utf-8')); interi=[c['k'] for c in corsi if all(finito(c['k'],x['n']) for x in c['cap'])]
+# e i corsi che hanno almeno un capitolo pronto da solo (capitoli.txt)
+SOLI=[tuple(r.split()) for r in open(os.path.join(Q,'capitoli.txt'),encoding='utf-8') if r.strip() and r[0]!='#']
+interi+=sorted({k for k,n in SOLI if k not in interi})
 for k in interi:
     f=os.path.join(A,'testi',k+'.json')
     if not os.path.exists(f): open(f,'w').write('[]\n')

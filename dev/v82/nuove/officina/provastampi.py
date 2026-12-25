@@ -4,6 +4,12 @@ Gli esercizi li crea il motore vero (sito/stampi.js, con node). Qui ogni rispost
 Poi si controllano le righe della soluzione, chi arrotonda a ogni passaggio, le risposte sbagliate e i testi."""
 import json,math,os,re,subprocess,sys,collections,tempfile
 QUI=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,QUI)
+# CENTCRAFT_BOZZA=cartella: una bozza (testi/…, palestra/…) prende il posto dei file veri, come in capitolo.py
+BOZZA=os.environ.get('CENTCRAFT_BOZZA')
+# CENTCRAFT_FETTA=0/3: un esercizio ogni tre, a partire dal primo. Così capitolo.py ne prova tre gruppi insieme
+PARTE,DI=map(int,os.environ.get('CENTCRAFT_FETTA','0/1').split('/'))
+def dove(d,f): b=os.path.join(BOZZA or '',d,f); return b if BOZZA and os.path.exists(b) else os.path.join(QUI,d,f)
+def elenco(d): return sorted({*os.listdir(os.path.join(QUI,d)),*(os.listdir(os.path.join(BOZZA,d)) if BOZZA and os.path.isdir(os.path.join(BOZZA,d)) else [])})
 SITO=os.path.normpath(os.path.join(os.path.dirname(os.path.realpath(__file__)),'..','sito'))
 N=int(sys.argv[1]) if len(sys.argv)>1 else 5000; SOLO=sys.argv[2] if len(sys.argv)>2 else ''; CAPIT=sys.argv[3] if len(sys.argv)>3 else ''; TM=tempfile.mkdtemp()
 NODE="""import {readFileSync,createWriteStream} from 'node:fs';import {esercizio,giudica} from 'SITO/stampi.js';import {calcola} from 'SITO/conti.js';
@@ -27,9 +33,12 @@ def oggi(i,P):
 def giu(x): return math.floor(x)
 def fila(D,r,g,n=4000,da=1):
     "i pagamenti che crescono del g% l'anno, portati a oggi uno per uno con il tasso r%: il primo, D, arriva tra «da» anni. 4.000 anni bastano per dire «per sempre»"
-    V=0.0;s=(1+r/100)**-(da-1)
-    for _ in range(round(n)): s/=1+r/100; V+=D*s; D*=1+g/100
-    return V
+    # a blocchi che raddoppiano (1 anno, poi 2, 4, 8…): sono sempre tutte le somme, senza la formula della somma infinita, ma dodici passi invece di quattromila
+    q=(1+g/100)/(1+r/100); blocco=1.0; posto=1.0; S=0.0; n=round(n)
+    while n:
+        if n&1: S+=posto*blocco; posto*=q
+        blocco*=1+q; q*=q; n>>=1
+    return D*S/(1+r/100)**da
 def strada(id,c):
     g=lambda k:c[k]
     if id=='tre-gennaio':
@@ -71,7 +80,7 @@ def strada(id,c):
     import stampi
     if id in stampi.ALTRE: return eval(stampi.ALTRE[id],{**c,'math':math,'lineare':lineare,'resta':resta,'cresce':cresce,'oggi':oggi,'fila':fila})
     raise KeyError(id)
-CIFRE={'e0':0,'e2':2,'p2':2,'n0':0}
+CIFRE={'e0':0,'e2':2,'p0':0,'p1':1,'p2':2,'n0':0,'n1':1,'n2':2}
 # ---- chi fa i conti a mano: centesimi a ogni passaggio, quattro cifre nei fattori
 def va(i,n): return (1-(1+i)**-n)/i
 def mano(id,c):
@@ -128,19 +137,18 @@ def caso_nu1_2(c):
 CASI={'nu1_2':(caso_nu1_2,[.01,.05,.05,.05,.01])}
 def costruisci():
     import stampi
-    return {f[:-3]:json.loads(json.dumps(stampi.costruisci(os.path.join(QUI,'palestra',f)))) for f in sorted(os.listdir(os.path.join(QUI,'palestra'))) if f[0]!='_' and f.endswith('.py') and CAPIT in('',f[:-3])}
+    return {f[:-3]:json.loads(json.dumps(stampi.costruisci(dove('palestra',f)))) for f in elenco('palestra') if f[0]!='_' and f.endswith('.py') and CAPIT in('',f[:-3])}
 def compiti():
     "gli esercizi che stanno fuori dalla palestra: quelli delle lezioni universitarie (tocca)"
     import scrivi,ateneo; R=[]
-    for f in sorted(os.listdir(os.path.join(QUI,'testi'))):
+    for f in elenco('testi'):
         if not f.endswith('.py') or CAPIT not in('',f[:-3]): continue
-        t=open(os.path.join(QUI,'testi',f),encoding='utf-8').read()
+        t=open(dove('testi',f),encoding='utf-8').read()
         if 'from ateneo import' not in t: continue
         prima=len(scrivi.LEZ); exec(compile(t,f,'exec'),{'__name__':'testi'}); R+=[p for l in scrivi.LEZ[prima:] for s in l['passi'] if s['k']=='tocca' for p in s['parti']]
     return json.loads(json.dumps(R))
 if __name__=='__main__':
-    CAP=costruisci(); S=[s for d in CAP.values() for s in d['stampi']+[p for e in d.get('appello',{}).get('esercizi',[]) for p in e['parti']] if SOLO in s['id']]+[s for s in compiti() if SOLO in s['id']]; json.dump(S,open(TM+'/st.json','w'),ensure_ascii=False); open(TM+'/st.mjs','w').write(NODE.replace('SITO',SITO)); subprocess.run(['node',TM+'/st.mjs',TM+'/st.json',str(N),TM+'/st.jsonl'],check=True)
-    doppi=[k for k,n in collections.Counter(s['id'] for s in S).items() if n>1]; assert not doppi,('due esercizi con lo stesso nome',doppi)
+    CAP=costruisci(); S=[s for d in CAP.values() for s in d['stampi']+[p for e in d.get('appello',{}).get('esercizi',[]) for p in e['parti']] if SOLO in s['id']]+[s for s in compiti() if SOLO in s['id']]; doppi=[k for k,n in collections.Counter(s['id'] for s in S).items() if n>1]; assert not doppi,('due esercizi con lo stesso nome',doppi); S=S[PARTE::DI]; json.dump(S,open(TM+'/st.json','w'),ensure_ascii=False); open(TM+'/st.mjs','w').write(NODE.replace('SITO',SITO)); subprocess.run(['node',TM+'/st.mjs',TM+'/st.json',str(N),TM+'/st.jsonl'],check=True)
     C=collections.defaultdict(collections.Counter); diversi=collections.defaultdict(set); scarto=collections.defaultdict(float); guai=[]; amano=collections.Counter(); righe=0; veste=collections.defaultdict(collections.Counter); gap=collections.defaultdict(lambda:9e9)
     for r in open(TM+'/st.jsonl',encoding='utf-8'):
         E=json.loads(r); id=E['id']; c=E['num']; C[id]['n']+=1; diversi[id].add((E['veste'],E['x'],E['q'])); veste[id][E['veste']]+=1
@@ -183,7 +191,7 @@ if __name__=='__main__':
     G={k:gulpease.misura(v) for k,v in testi.items()}; print('Gulpease:',' '.join(f'{k}={v:.0f}' for k,v in G.items())); guai+=[(k,0,'Gulpease sotto 70',round(v)) for k,v in G.items() if v<70]
     # i casi lunghi: numeri fissi, stesse due strade
     for k,d in CAP.items():
-        if SOLO: continue
+        if SOLO or PARTE: continue
         json.dump(d['caso']['domande'],open(TM+'/st.json','w'),ensure_ascii=False); subprocess.run(['node',TM+'/st.mjs',TM+'/st.json','1',TM+'/ca.jsonl'],check=True); E=[json.loads(r) for r in open(TM+'/ca.jsonl',encoding='utf-8')]; f,tol=CASI.get(k,(lambda c:[strada(e['id'],e['num']) for e in E],[e['tol'] for e in E])); v=f(E[0]['num'])
         for e,x,t in zip(E,v,tol):
             if abs(x-e['ris'])>t: guai.append((k,'caso',e['id'],'due strade, due numeri',x,e['ris']))

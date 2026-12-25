@@ -173,7 +173,7 @@ for f in sorted(glob.glob(f'{Q}/palestra/*_*.py')):
     k,n=os.path.basename(f)[:-3].split('_'); d=stampi.costruisci(f); open(f"{SITO}/palestra/{k.capitalize()}-{n}.json",'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
     for dove,t in testi({a:b for a,b in d.items()}):
         if dove.endswith(('.conto','.fm','.id','.tol','.u')): continue
-        z=re.search(VIETATE,t,re.I)
-        if z: guai.append(f"palestra {k}.{n}: parola vietata in {dove}: «{z[0]}»")
+        z=re.search(VIETATE,re.sub('fondamentale','',t) if dove.endswith('.esame') else t,re.I) # «P/E fondamentale» è il nome vero di quel multiplo
+        if z: guai.append(f"palestra {k}.{n}: parola vietata in {dove}: «{z[0]}»"); print('GUAIO',guai[-1],'…'+t[max(0,z.start()-40):z.end()+40]+'…')
 if GULP: print('Gulpease dei capitoli spiegati:',' '.join(f"{l['cap']}.{l['i']}={g:.0f}" for g,l in GULP))
 print(f"{len(visti)} lezioni scritte, risposte giuste per posto {dict(sorted(conta.items()))}, guai {len(guai)}, avvisi {len(avvisi)}"); sys.exit(bool(guai))

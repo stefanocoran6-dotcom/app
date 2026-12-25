@@ -497,7 +497,7 @@
 .eserc b{display:block;font-size:16.500px;line-height:1.24;font-weight:760}
 .eserc small{display:block;font-size:14px;line-height:1.25;font-weight:600;color:#4b5670;margin-top:1px}
 .numero-e .dati{font-size:17px;line-height:1.4}
-.numero-e .dom{margin-top:2px}
+.numero-e .dom{margin-top:2px;scroll-margin-bottom:12px}
 .lz-f.tasti{gap:7px;border-top:2px solid #dfe5ec;padding-top:9px;max-height:none}
 .tast{display:grid;gap:7px}
 .tas-c{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:4px 14px;border-radius:15px;border:2.200px solid var(--nero);background:#fff;color:#121b2f;text-align:end}
@@ -534,7 +534,7 @@
 .v-a>b{font-size:15.500px;font-weight:800}
 .v-a div{display:flex;justify-content:space-between;gap:12px;font-size:15.500px;line-height:1.3;padding-top:4px}
 .v-a dd{font-weight:780;white-space:nowrap}
-.v-d .casi dd{font-weight:560}.v-d .casi dt b{font-weight:800}.v-d>.v-d{margin-top:6px}
+.v-d .casi dd,.limiti-e .casi dd{font-weight:560}.v-d .casi dt b,.limiti-e .casi dt b{font-weight:800}.v-d>.v-d{margin-top:6px}
 .v-d>summary{min-height:44px;display:flex;align-items:center;font-weight:760;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
 /* spiegalo a Rally */
@@ -635,6 +635,19 @@
 @keyframes sventola{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
 .piastra{animation:lampo 2.500s calc(var(--r)*.5s) steps(1) infinite}
 @keyframes lampo{0%,60%{opacity:1}61%,100%{opacity:.55}}
+
+/* una lezione lunga: l'elenco delle pagine per riprendere da dove eri, e per rileggerne una */
+.lz-m{position:relative}
+.lz-i{position:absolute;inset:-9px -4px;background:none;border:0;border-radius:12px;cursor:pointer}
+.lz-i:focus-visible{outline:3px solid var(--cta);outline-offset:1px}
+.rileggibile .lz-n::after{content:'';display:inline-block;width:6px;height:6px;margin:0 3px 3px 8px;border:solid currentColor;border-width:0 2.200px 2.200px 0;transform:rotate(45deg)}
+.pagine-l{list-style:none;display:grid;gap:8px;text-align:start}
+.pagine-l li>*{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;align-items:center;padding:10px 13px;border:2.200px solid #c9d3e2;border-radius:17px;background:#fff;color:#121b2f;text-align:start;font:inherit}
+.pagine-l li.ora>*{border-color:var(--nero);background:#ffeda6}.pagine-l li>button{border-color:var(--nero);cursor:pointer;box-shadow:0 3px 0 var(--nero)}.pagine-l li>button:active{transform:translateY(3px);box-shadow:none}
+.pagine-l i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2.200px solid var(--nero);font-style:normal;font-size:15px;font-weight:800;background:#fff}
+.pagine-l li.si i,.pagine-l li>button i{background:#85eabe}.pagine-l i svg{display:block}
+.pagine-l small{display:block;font-size:14px;font-weight:640;color:#4b5670}.pagine-l span b{display:block;font-size:16.500px;font-weight:760;line-height:1.22}
+.lz.rileggi{z-index:70;animation:arriva .26s both}.rileggi .lz-b{z-index:4}
 
 /* leggere tutto di fila, per correggere */
 .lungo-v{overflow-y:auto;display:block}
@@ -769,7 +782,41 @@
 .lz .traccia{padding:10px 14px 11px!important;border:2px dashed #8a94a8;border-radius:15px;background:#ffffffc4;color:#121b2f;font-size:16px;line-height:1.38;font-weight:570}
 .voto-o{display:flex;align-items:center;gap:15px;padding:10px 16px;border:2.400px solid var(--nero);border-radius:20px;box-shadow:0 5px 0 var(--nero);background:#fff;color:#121b2f;font-weight:720;line-height:1.25;transition:background-color .25s}
 .voto-n{min-width:74px;font-size:42px;line-height:1;letter-spacing:-.03em;text-align:center}.voto-o[data-v=si]{background:#85eabe}.voto-o[data-v=top]{background:#ffda48}
-.lz .scala{border:2.200px solid var(--nero);border-radius:18px;padding:6px 14px 10px;background:#fff}.scala legend{padding:2px 11px 3px;margin-left:-3px;border:2.200px solid var(--nero);border-radius:99px;font-size:14.500px;font-weight:800;background:#bff3dc;color:#121b2f;line-height:1.35}.scala.v27 legend{background:#badcff}.scala.v30 legend{background:#ffda48}
+.lz .scala{border:2.200px solid var(--nero);border-radius:18px;padding:6px 14px 10px;background:#fff}.scala legend{padding:2px 11px 3px;margin-left:-3px;border:2.200px solid var(--nero);border-radius:99px;font-size:14.500px;font-weight:800;background:#bff3dc;color:#121b2f;line-height:1.35}.scala label+label{margin-top:7px;padding-top:7px;border-top:1.500px solid #e6ebf3}.scala.v27 legend{background:#badcff}.scala.v30 legend{background:#ffda48}
 .da30>p{line-height:1.45}.da30>p+p,.da30>.scheda{margin-top:9px}.da30 .scheda p:first-of-type{font-weight:720}
 @media(max-width:360px){.dimo li{padding-left:42px;padding-right:10px}.dimo li::before{width:31px}.dm{font-size:17px}.voto-n{min-width:62px;font-size:36px}}
 @media(prefers-reduced-motion:reduce){.lz .busta{animation:none;transition:none}}
+
+/* l'appello: l'orologio nella barra, il foglio, il voto sul libretto. Durante il compito Rally non aiuta */
+.in-esame .lz-q{display:none!important}
+.lz.scorso[data-passo=fine] .lz-b{background:var(--foglio);border-bottom:2px solid #dfe5ec}.lz.notte.scorso[data-passo=fine] .lz-b{border-color:#3d3a88}
+.orologio-a{flex:none;display:flex;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:0 12px 0 10px;border:0;border-radius:14px;background:#fffffff0;color:#191b21!important;font-size:16.500px;font-weight:790;font-variant-numeric:tabular-nums}
+.orologio-a>div,.orologio-a svg{display:block}.orologio-a b:empty{display:none}.orologio-a.poco{background:#ffda48}
+.copertina-a .casi dt{font-weight:790;font-size:17px}.copertina-a .casi dd{font-weight:560;font-size:16px}
+.lz .con-tempo{align-items:flex-start;padding:11px 14px 12px;border:2.200px solid var(--nero);border-radius:16px;background:#fff;color:#121b2f;font-size:16px;line-height:1.35}
+.con-tempo b{display:block;font-weight:780}
+.voti-a{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.voti-a b{font-size:16px}.voti-a div{display:flex;flex-wrap:wrap;gap:7px}
+.voti-a span{min-width:42px;padding:4px 8px 5px;border:2.200px solid var(--nero);border-radius:11px;background:#85eabe;color:#121b2f;font-weight:800;font-size:16.500px;line-height:1.1;text-align:center}.voti-a .no{background:#ffd9e0}.voti-a .top{background:#ffda48}
+.foglio-a .eserc i,.corretto-a i{font-style:normal;font-size:14px;font-weight:800;line-height:1}
+.foglio-a .eserc i.si,.corretto-a i.si{background:#85eabe}.eserc i.no{background:#ffb9c6}
+.giusta-a{background:#d5f7e7}
+.lz .risposta-a{resize:none;min-height:min(190px,26vh);line-height:1.42;font-weight:570;color:#121b2f}
+.scritta-a{padding:10px 15px 12px;border:2px dashed #8a94a8;border-radius:16px;background:#fff;color:#121b2f;line-height:1.42}.scritta-a>b{font-size:15.500px}.scritta-a p{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:560}
+/* il voto: un timbro sulla scena e una pagina di libretto */
+.sopra-t{position:static!important;max-width:none!important}
+.timbro-a{position:absolute;right:max(16px,calc(var(--mezzo,50vw) - 250px));top:calc(var(--su) + 52px);display:grid;place-content:center;justify-items:center;width:98px;height:98px;border-radius:50%;border:5px double #0f7a56;background:#f2fff9f2;color:#0f7a56;transform:rotate(-10deg);z-index:2}
+.timbro-a b{font-size:44px;font-weight:800;letter-spacing:-.045em;line-height:.9}.timbro-a small{font-size:13.500px;font-weight:800;line-height:1.1}
+.timbro-a.no{color:#a8324a;border-color:#a8324a;background:#fff5f7f2}
+.libretto,.corretto-a{text-align:start}
+.libretto{position:relative;background:#fff;color:#121b2f;border:2.400px solid var(--nero);border-radius:8px 20px 20px 8px;box-shadow:0 5px 0 var(--nero);padding:10px 16px 13px 28px}
+.libretto::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:6px 0 0 6px;background:var(--cta);border-right:2.200px solid var(--nero)}
+.lib-t{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:680;color:#4b5670}
+.lib-e{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0 9px;border-bottom:2px solid var(--nero)}
+.lib-e span b{display:block;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.012em}.lib-e span small{display:block;margin-top:2px;font-size:14.500px;line-height:1.3;font-weight:600;color:#4b5670}
+.lib-v{flex:none;font-size:39px;font-weight:800;letter-spacing:-.04em;line-height:1}.lib-v.no{max-width:7.5em;font-size:14px;letter-spacing:0;line-height:1.2;font-weight:680;color:#5d6880;text-align:end}
+.libretto dl{margin-top:4px!important}.libretto dl div{padding:7px 0 3px}
+.libretto dt{font-size:15.500px;font-weight:680;line-height:1.25}
+.libretto dd{display:flex;align-items:center;gap:10px;margin-top:3px!important;font-size:15px;font-weight:780;white-space:nowrap}
+.libretto dd i{flex:1;height:11px;border:2px solid var(--nero);border-radius:99px;background:linear-gradient(90deg,#85eabe var(--q),#fff 0)}
+.libretto dd span{min-width:62px;text-align:end}
+@media(max-width:360px){.timbro-a{width:86px;height:86px}.timbro-a b{font-size:38px}.orologio-a{padding:0 9px 0 7px;font-size:15.500px}}

@@ -18,7 +18,7 @@ export const palestra=T=>{const{h,raw,testo,mat,schermo,cta,metti,quieti,foglio,
       f.push(({'*':' × ','/':' ÷ ','+':' + ','-':i&&!/[(*/^+-]/.test(s[i-1])?' − ':'−'})[c]??c);i++}return f};
 
   /* la tastiera: fa i conti, ricorda i risultati, e il numero che mostra è la risposta */
-  const tastiera=({cambia,manda,aperta=false,unita=''})=>{let s='',finito=false,tieni=[];
+  const tastiera=({cambia,manda,aperta=false,unita='',inizio=null})=>{let s=inizio==null?'':cifre(inizio),finito=inizio!=null,tieni=[];
     const sopra=h('span',{class:'tas-s'}),sotto=h('b',{class:'tas-v'}),fatti=h('div',{class:'tas-r'}),tasti=h('div',{class:'tas-t'}),campo=h('button',{type:'button',class:'tas-c','aria-label':'La tua risposta',onclick:()=>apri(!e.classList.contains('su'))},h('span',{class:'tas-d'},sopra,sotto),h('i',{'aria-hidden':'true'}));
     const valore=()=>s?valuta(s):null;
     const scrivi=()=>{const v=valore(),solo=/^-?[\d.]*$/.test(s);sopra.replaceChildren(...(s&&!solo?bella(s):[]));sotto.replaceChildren(...(!s?[h('small',{},aperta?'0':'Tocca e scrivi il numero')]:solo?[(s[0]==='-'?'−':'')+punti(s.replace('-',''))+(v!=null?unita:'')]:v==null?['…']:[punti(cifre(v)).replace('-','−')]));sopra.scrollLeft=9999;
@@ -33,7 +33,8 @@ export const palestra=T=>{const{h,raw,testo,mat,schermo,cta,metti,quieti,foglio,
       finito=false;scrivi()};
     const K=[['7'],['8'],['9'],['/','÷'],['('],['<','⌫','Cancella una cifra'],['4'],['5'],['6'],['*','×'],[')'],['C','C','Cancella tutto'],['1'],['2'],['3'],['-','−'],['^',null,'Alla potenza'],['ln(','ln','Logaritmo naturale'],['0'],['.',','],['%'],['+'],['=','=','Uguale']];
     for(const[t,et,nome]of K){const b=h('button',{type:'button',class:/[\d.]/.test(t)?'n':t==='='?'u':'','aria-label':nome??(et||t),onclick:()=>batti(t)});if(t==='^')b.append('x',h('sup',{},'y'));else b.append(et??t);tasti.append(b)}
-    const apri=su=>{aperta=su;e.classList.toggle('su',su);campo.setAttribute('aria-expanded',String(su));tasti.hidden=!su;scrivi()};
+    // aperta, la tastiera copre mezza pagina: la domanda si sposta subito sopra, così la leggi mentre fai i conti
+    const apri=su=>{aperta=su;e.classList.toggle('su',su);campo.setAttribute('aria-expanded',String(su));tasti.hidden=!su;scrivi();if(su&&e.isConnected)e.closest('.lz')?.querySelector('.numero-e .dom')?.scrollIntoView({block:'end'})};
     const e=h('div',{class:'tast'},fatti,campo,tasti);
     // chi è al computer usa la tastiera vera
     const fisica=ev=>{if(!e.isConnected)return document.removeEventListener('keydown',fisica);if(ev.ctrlKey||ev.metaKey||ev.altKey||/^(textarea|input)$/i.test(ev.composedPath()[0]?.tagName??''))return;
@@ -114,4 +115,4 @@ export const palestra=T=>{const{h,raw,testo,mat,schermo,cta,metti,quieti,foglio,
     const fine=()=>{testata(null,'Il caso');const L=C.fine;schermo('nome',{k:'caso',titolo:C.t,risolto:true},[cornice(),pagina(h('h1',{},L.titolo),h('dl',{class:'casi'},L.righe.map(([a,b])=>h('div',{},h('dt',{},a),h('dd',{},r(b))))),L.schede.map(([s,t,x])=>scheda(s,t,x)),volantino(9))],()=>cta('Torna al palazzo',esci,{altre:[['Rifallo da capo',()=>{salva({n:0,aiuti:0});domanda(0)}],rallyRisponde()]}))};
     if(st.tutto){copertina();D.forEach((_,k)=>soluzione(k));return fine()}copertina()};
 
-  return{palestra:allenamento,caso,numero,spiegata}};
+  return{palestra:allenamento,caso,numero,spiegata,tastiera}};

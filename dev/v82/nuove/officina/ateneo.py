@@ -89,7 +89,7 @@ def controlla_tex(t,dove):
 # ---------- la dimostrazione
 MATE={k:v for k,v in SCR.AMB.items() if k not in('E','P','N')}; MATE.update(all=all,any=any,abs=abs,pow=pow,Phi=SCR.Phi)
 def _prova(e,c,dove):
-    try: return eval(e,{'__builtins__':{},**MATE},dict(c)) if not re.search(r'\bfor\b',e) else eval(e,{'__builtins__':{},**MATE,**c})
+    try: return eval(e,{'__builtins__':{},**MATE},dict(c)) if not re.search(r'\b(?:for|lambda)\b',e) else eval(e,{'__builtins__':{},**MATE,**c})
     except Exception as x: guaio(dove,f'non riesco a calcolare «{e}»: {type(x).__name__} {x}')
 def riga(tex,regola,x,num=None,scegli=None,vale=None,chiede=None):
     """una riga della dimostrazione.

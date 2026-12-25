@@ -31,6 +31,7 @@ function verifica(){
  // Quadro del 24 dicembre: rispetto al 22 ci sono in più solo le sette stanze «nuova:» di Nu1-2 (togliendole la firma torna quella di prima, c8b9de56…).
  // Rispetto al 17 cambiano solo Ba1, Ba2 e Nu1, con le lezioni nuove (dev/v82/nuove). Include l'ordine dei passi in ciascun
  // capitolo, i riferimenti dei segnalibri e tutti gli abbinamenti caso-lezione.
+ // Quadro del 25 dicembre: rispetto alla firma ed94a8c0… (1794 passi) cambia solo Az2-2, che ha quattro stanze «nuova:» in più; le due lezioni di prima tengono il loro identificativo.
  const corsi=Object.keys(mappa().corsi).sort();
  const traccia=corsi.map(k=>[k,mappa().corsi[k].caps.map(x=>[
   x.n,x.u.id,unitLessons(x.u).map(l=>l.key),
@@ -38,11 +39,11 @@ function verifica(){
  ])]);
  const casi=tutte84.map(x=>[x.id,x.k]).sort();
  const impronta=sha(JSON.stringify({traccia,casi}));
- assert.equal(impronta,'ed94a8c0a97982eb721d1cf0ba2bf5b5709f904cc20e114d5abe830ca75a1f29',
+ assert.equal(impronta,'80dcbc780130485028abc584d8aebb10ab2874f969b39323eaf15f531c0eb9f9',
   'Identificativi o sequenza modificati. Verificare la compatibilità dei salvataggi prima di aggiornare la firma.');
  const all=sequenza91(rotta79('all'));
- assert.equal(new Set(all.map(e=>e.id)).size,1794);
- assert.equal(all.length,1794);
+ assert.equal(new Set(all.map(e=>e.id)).size,1798);
+ assert.equal(all.length,1798);
  assert.equal(corsi.length,35);
  assert.equal(typeof Partenza93,'function');
  assert.equal(Object.keys(aperture93).length,45);
@@ -165,5 +166,5 @@ function verifica(){
  const fine=piano91(prima);
  assert.equal(fine.prossimo,undefined);
  moneta(prima,fine);
- console.log('OK · 35 corsi, 10 richiami, 1.794 passi e 1.434 casi. Segnalibri, risultati e ripresa conservati.');
+ console.log('OK · 35 corsi, 10 richiami, 1.798 passi e 1.434 casi. Segnalibri, risultati e ripresa conservati.');
 }
