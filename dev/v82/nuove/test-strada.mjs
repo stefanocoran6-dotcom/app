@@ -25,7 +25,7 @@ for(const [k,C] of Object.entries(strade)){
   const id=k+'-'+(i+1),W=mondo(k,i+1);posti++;
   assert.ok(sagoma(W.edificio),id+' senza edificio');assert.ok(W.css['--tinta']&&W.css['--foglio']&&W.css['--cta'],id+' senza colori');disegno(W.fondale(true),id);disegno(W.fondale(),id);vestito(W.costume,id);
   assert.ok(W.nome&&!nomi.has(W.nome),id+' stesso nome di un altro posto: '+W.nome);nomi.add(W.nome);
-  assert.ok(x.f?.trim(),id+' senza la domanda da cui parte');assert.ok(!x.sai||x.sai.length===3,id+' «Alla fine sai» ha tre righe');
+  assert.ok(x.f?.trim(),id+' senza la domanda da cui parte');assert.ok(!x.sai||x.sai.length===3,id+' «Alla fine sai» ha tre righe');for(const r of x.sai??[])assert.match(r,/^\p{Ll}/u,id+': «Alla fine sai» continua la frase, senza maiuscola: '+r);
   // il colore sale con la quota: sotto c'è il palazzo di gesso, sopra lo stesso a colori con il pennello che lo scopre. Sulla facciata, l'oggetto del capitolo
   const alti=[0,.25,.5,1].map(q=>livello(W.edificio,q));assert.ok(alti.every((y,j)=>!j||y<alti[j-1]),id+' il colore non sale');
   if(W.insegna)assert.ok(reso(W.insegna),id+' manca l’insegna '+W.insegna);

@@ -26,7 +26,7 @@ export const appello=T=>{const{h,raw,testo,schermo,cta,metti,quieti,pagina,corni
     /* ---- l'orologio: si tocca per nasconderlo, perché a qualcuno mette ansia. Se esci si ferma */
     const cifre=h('b',{}),ora=h('button',{type:'button',class:'orologio-a',onclick:()=>{nascosto=!nascosto;batti()}},raw('<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><circle cx="12" cy="13.500" r="8"/><path d="M12 9.500v4l2.500 1.500M9.500 2.500h5"/></svg>'),cifre);
     const resta=()=>Math.max(0,C.resta-(da?(Date.now()-da)/1000:0));
-    const batti=()=>{if(!ora.isConnected||!C)return clearInterval(timer);const r=resta();cifre.textContent=C.oltre?'fuori tempo':nascosto?'':orario(r);ora.classList.toggle('poco',r<=300);ora.setAttribute('aria-label',C.oltre?'Tempo finito':`Restano ${Math.ceil(r/60)} minuti. Tocca per ${nascosto?'vedere':'nascondere'} l’orologio`);
+    const batti=()=>{if(!ora.isConnected||!C)return clearInterval(timer);const r=resta();cifre.textContent=C.oltre?'0:00':nascosto?'':orario(r);ora.classList.toggle('poco',r<=300);ora.setAttribute('aria-label',C.oltre?'Tempo finito':`Restano ${Math.ceil(r/60)} minuti. Tocca per ${nascosto?'vedere':'nascondere'} l’orologio`);
       if(!r&&!C.oltre){C.oltre=true;segnaCorso();batti();chiede('Il tempo è finito.','All’esame consegneresti adesso. Se vuoi finisci con calma: il voto resta, la lode no.','Consegna',()=>chiudi(),torna=>[['Finisco con calma',torna]])}};
     const segnaCorso=()=>{if(C.tempo){C.resta=resta();if(da)da=Date.now()}salva({corso:C})};
     const dentro=si=>{barra.parentElement?.classList.toggle('in-esame',si);if(si&&C.tempo){da=Date.now();barra.append(ora);clearInterval(timer);timer=setInterval(batti,500);batti()}else{ora.remove();clearInterval(timer);da=0}};
@@ -35,7 +35,7 @@ export const appello=T=>{const{h,raw,testo,schermo,cta,metti,quieti,pagina,corni
 
     /* ---- la copertina */
     const copertina=()=>{testata(null,'L’appello');const c=stato.corso,conTempo=h('input',{type:'checkbox',checked:true}),voti=stato.prove;
-      const palco=[['cronometro',`${A.minuti} minuti`],['calcolatrice','24 punti'],['pagella','18 per passare']].map(([o,t],i)=>h('figure',{style:'--q:'+i},raw(brillante(o,76,i)),h('figcaption',{},t)));
+      const palco=[['cronometro',`${A.minuti} minuti`],['calcolatrice','30 punti'],['pagella','18 per passare']].map(([o,t],i)=>h('figure',{style:'--q:'+i},raw(brillante(o,76,i)),h('figcaption',{},t)));
       const comincia=()=>{C={seme:info.palestra.seme?.('appello')??(voti.length||c?1+Math.floor(Math.random()*999983):0),r:{},x:{},f:{},s:{},tempo:conTempo.checked,resta:A.minuti*60,oltre:false,da:Date.now()};F=fogli(C);dentro(true);segnaCorso();domanda(0)};
       const riprendi=()=>{C=structuredClone(c);F=fogli(C);dentro(true);indice()};
       schermo('inizio copertina-a',pr(A.titolo,{risolto:true}),[h('div',{class:'apre'},cielo(),h('h1',{},A.titolo),h('div',{class:'palco'},palco)),

@@ -47,6 +47,8 @@
 .lz p>.conti:first-child{margin-top:4px}
 /* dentro un passo la tabella parte dal bordo: sul telefono serve tutta la larghezza */
 .lz .passetti .conti{margin-left:-38px}
+/* se il passo comincia con la tabella, le lascia il posto sotto il numero */
+.lz .passetti li>b+p>.conti:first-child{margin-top:10px}
 .svolto{margin-top:20px}.svolto>h2{font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.015em;margin-bottom:9px}
 .fig-t{display:block;font-size:15.500px;line-height:1.25;margin:0 0 7px}
 .lz .lz-f .conti{background:#fffdf4}

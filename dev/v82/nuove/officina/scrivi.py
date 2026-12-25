@@ -14,6 +14,8 @@ def secchi_di(l,nomi,frasi): SECCHI[l]=(nomi,frasi)
 def racconto(corso,cap,testo,sai):
     "l'ingresso del capitolo: due o tre frasi, e le tre cose che si sanno fare all'uscita"
     assert len(sai)==3,(corso,cap,'servono tre cose'); RACCONTI[corso,cap]=(testo,list(sai))
+    # la pagina dice «Alla fine sai»: ogni riga continua la frase, quasi sempre con un verbo all'infinito
+    for x in sai: assert x[:1].islower(),(corso,cap,'«Alla fine sai …»: la riga continua la frase, senza maiuscola',x)
 def E(x,d=None):
     x=round(x+0.0,10); d=(0 if abs(x-round(x))<.005 else 2) if d is None else d
     return N_(x,d)+' €'

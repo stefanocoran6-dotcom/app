@@ -726,4 +726,4 @@ U('Az2',2,6,
  fonti=FONTI6)
 
 racconto('Az2',2,"Qui non ci sono prodotti né fabbriche: solo una fila di pagamenti che non finisce. Rally ti chiede quanto la pagheresti. Per rispondere bene serve una dimostrazione, e qualche compito da fare a mano.",
- ["Dimostri la formula di Gordon e dici quando non vale","Risolvi un compito d'esame con dividendi, crescita e rendimento richiesto","Ricavi dal prezzo di mercato quale crescita si aspetta chi compra"])
+ ["dimostrare la formula di Gordon e dire quando non vale","risolvere un compito d'esame con dividendi, crescita e rendimento richiesto","ricavare dal prezzo di mercato la crescita che si aspetta chi compra"])

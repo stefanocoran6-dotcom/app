@@ -24,7 +24,7 @@ RIFORMA2=("Euroconference Legal, le novità del decreto legislativo 47/2026","ht
 RECORDATI=("Teleborsa, 13 novembre 2026: l'offerta su Recordati","https://www.borsaitaliana.it/borsa/notizie/teleborsa/finanza/opa-recordati-l-offerente-sale-al-919-squeezeout-a-53-euro-e-delisting-dal-24-novembre-221_2026-11-13_TLB.html")
 
 racconto('Az1',7,"Nora ha 250 azioni di Velonda, l'azienda di bici inventata per questo corso. Le ha pagate 12 € l'una. Una mattina trova 83,25 € sul conto, e il prezzo dell'azione è sceso. Poi cominciano ad arrivare le lettere: ognuna chiede una scelta.",
- ["Leggi un dividendo e sai che cosa ti resta in tasca","Davanti a una lettera ai soci calcoli ogni strada, anche quella di non fare niente","Sai quando il tuo voto pesa, e quando un'offerta ti può portare via le azioni"])
+ ["leggere un dividendo, e dire che cosa ti resta in tasca","fare il conto di ogni strada davanti a una lettera ai soci, anche quella di non fare niente","dire quando il tuo voto pesa, e quando un'offerta ti può portare via le azioni"])
 
 # ------------------------------------------------------------------ 1. il dividendo
 ck(9/20,.45); ck(231/20,11.55); ck(250*11.55,2887.5); ck(250*.45,112.5); ck(112.5*.26,29.25); ck(2887.5+83.25,2970.75); ck(45*.74,33.3)

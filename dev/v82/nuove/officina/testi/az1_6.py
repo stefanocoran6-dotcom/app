@@ -35,7 +35,7 @@ MAR=("Regolamento (UE) 596/2014 sugli abusi di mercato","https://eur-lex.europa.
 MONDO=("Bhattacharya e Daouk, «The World Price of Insider Trading», Journal of Finance, 2002","https://econpapers.repec.org/RePEc:bla:jfinan:v:57:y:2002:i:1:p:75-108")
 
 racconto('Az1',6,"Hai deciso: vuoi 250 azioni di Velonda, l'azienda di bici di questo corso. Apri l'app della banca e il dito è già sul tasto «Compra». Tra quel tasto e le azioni tue c'è una sala intera di gente che chiede, offre e aspetta.",
- ["Leggi i due prezzi di un'azione e sai quale ti tocca","Scegli l'ordine giusto, e sai che cosa non ti promette","Riconosci una notizia che non puoi usare"])
+ ["leggere i due prezzi di un'azione, e dire quale ti tocca","scegliere l'ordine giusto, e dire che cosa non ti promette","riconoscere una notizia che non puoi usare"])
 
 # ------------------------------------------------------------------ 1. dal tasto alla proprietà
 ck(100*12.02+100*12.05+50*12.10,3012); ck(3012/250,12.048); ck(3012+5,3017); ck(200*.4,80); ck(200*9,1800)

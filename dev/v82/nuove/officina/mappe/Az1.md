@@ -125,7 +125,7 @@ Lo stesso tema torna in più corsi. Qui il taglio di ognuno, così chi studia no
 | ricavi ricorrenti | recurring revenue | Vendite che tornano da sole ogni anno. | i ricambi delle bici | 2-2 |
 | crescita a parità di negozi | like-for-like growth | Quanto crescono le vendite dei negozi che c'erano già l'anno prima. | −20 mila, mentre il totale fa +90 | 2-3 |
 | leva operativa | operating leverage | Quante volte il risultato si muove più delle vendite, perché i costi fissi restano fermi. | 4: −10% diventa −40% | 2-4 |
-| pareggio dell'azienda | break-even point | Le vendite che bastano a coprire tutti i costi, senza guadagno né perdita. | 90 ÷ 40% = 225 | 2-4 |
+| pareggio dell'azienda | break-even point | Le vendite che bastano a coprire tutti i costi, senza guadagno né perdita. | (90 + 6 + 4) ÷ 40% = 250 | 2-4 |
 | scenario | scenario | Un futuro possibile, con la sua probabilità. | 25%, 50%, 25% | 2-5 |
 | ciclica e difensiva | cyclical, defensive | Un'azienda ciclica vende molto meno quando l'economia va male, una difensiva quasi uguale. | bici nuova e detersivo | 3-1 |
 | barriera all'ingresso | barrier to entry | Quello che impedisce a un nuovo concorrente di entrare in un mercato. |  | 3-2 |

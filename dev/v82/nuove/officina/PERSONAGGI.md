@@ -43,7 +43,7 @@ Tutti inventati. Alla prima comparsa in ogni capitolo di' che Velonda è inventa
 | −12 | entra in Borsa a 8 € (Az1 1.3) | | |
 | −1 | | | 35 anni: Ba2, primo piano |
 | **0** | azione 12 €, utile 15 mln (**Az1 1–7 e 9**, Ob1 1) | Pedalta 45 €, Nordciclo 4,20 € | 36 anni: compra 250 azioni |
-| **1** | azione 12,10 €, utile 15,75 mln (**Az1 8**) | Nordciclo −15%, utile 12 mln | 37 anni: +3,0% |
+| **1** | azione 12,10 €, utile 15,75 mln, un po' più dei 15,6 previsti (**Az1 8**) | Nordciclo −15%, utile 12 mln | 37 anni: +3,0% |
 | 2 (S) | guarda Pedalta e non la compra (Az2 1.1) | Pedalta vale 80, dopo la bici da corsa andata male | |
 | 3 (S) | | | 39 anni: 40.000 €, casa tra quattro anni (Ba2 2) |
 | 4 (S) | | un fondo compra Pedalta a 120 (Al2 6) | |
@@ -119,17 +119,19 @@ I debiti in tutto sono 130 nell'anno 0. Fabbriche nell'anno 5: 160 + 60 − 14 =
 
 | Che cosa | Numero | Dove |
 |---|---|---|
-| P/E 16 · P/B 2 · P/S 0,8 · P/CF 12 | 240 diviso 15, 120, 300, 20. Per azione: patrimonio 6 €, ricavi 15 €, cassa 1 € | Az1 5 |
+| P/E 16 · P/B 2 · P/S 0,8 · P/CF 12 | 240 diviso 15, 120, 300, 20: sono i numeri dell'**ultimo anno**. Per azione: patrimonio 6 €, ricavi 15 €, cassa 1 € | Az1 5 |
+| **Previsti per l'anno prossimo** | utile 15,6 mln, **0,78 €** per azione (+4%); ROE 15,6 ÷ 120 = **13%**; dividendo 0,48 €, il 61,5% dell'utile; tenuto il 38,5%. P/E atteso 12 ÷ 0,78 = **15,4** | Az1 5.4–5.8, Az2 2 |
 | Valore con i debiti | 240 + 80 = **320**; tolta la cassa, **300** | Az1 5.6 |
 | EV/EBITDA 10 · EV/risultato operativo 12,5 | 300 diviso 30 e 24 | Az1 5.6 |
 | ROE 12,5% | 15 ÷ 120, oppure 5% × 1,2 × 2,08 (margine, rotazione, leva) | Az1 4.2 |
 | Interessi coperti | 6 volte = 24 ÷ 4 | Az1 4 |
-| Leva operativa **come nel programma** | senza ammortamenti: 120 ÷ 30 = **4**; pareggio 90 ÷ 40% = **225** di ricavi. Ricavi −10%: da 30 a 18, −40% | Az1 2.3 |
-| Leva con gli ammortamenti | 120 ÷ 24 = 5; pareggio 96 ÷ 40% = 240. È quella delle lezioni di prima | |
+| Leva operativa **come nel programma** | senza ammortamenti: 120 ÷ 30 = **4**. Ricavi −10%: da 30 a 18, −40% | Az1 2.4 |
+| Leva con gli ammortamenti | 120 ÷ 24 = 5 | |
+| **Pareggio dell'azienda** | (90 + 6 + 4) ÷ 40% = **250** di ricavi: copre anche macchine e banca. Il pareggio operativo è 96 ÷ 40% = 240. A 225 = 90 ÷ 40% si coprono solo fabbrica e persone, e l'azienda perde 10 | Az1 2.4 |
 | Dividendo | 9 mln, **0,45 €**, il 60% dell'utile, rende il 3,75%. Dopo l'imposta del 26% Nora incassa 83,25 € | Az1 7.1 |
 | Prossimi dividendi annunciati | 0,48 €, 0,51 €, 0,54 € | Az1 5 |
 | Rendimento chiesto da Nora | 9% (3% sicuro + 6 per il rischio) | Az1 5 |
-| Crescita | 5% l'anno: tiene il 40% dell'utile e lo fa rendere il 12,5% | Az1 5.4 |
+| Crescita | 5% l'anno: tiene il 38,5% dell'utile previsto (6 su 15,6 mln) e lo fa rendere il 13% | Az1 5.4, Az2 2.4 |
 | Valore dai dividendi | 0,48 ÷ (9% − 5%) = **12 €**. Con crescita 4% fa 9,60 €, con 6% fa 16 € | Az1 5.7 |
 | Valore dal confronto con le rivali | P/E medio 15: 11,25 €. EV/EBITDA medio 9,67: 11,50 €. P/CF medio 12,5: 12,50 € | Az1 5.5, 5.9 |
 | Tre stime oneste | **9** €: i pezzi, 310 − 130 di debiti = 180. **12** €: i dividendi. **15** €: chi compra tutto (S per chi dice che cosa) | Az1 5.8 |
@@ -331,7 +333,7 @@ Prima di usare un nome nuovo cercalo qui. In una lezione puoi ridare un altro ru
 | Dove stava | Che cosa diceva | Che cosa vale |
 |---|---|---|
 | vecchio Az1 | Nora ha 29 anni | 35 in Ba2, 36 in Az1 |
-| vecchio Az1 2 | leva 5, pareggio a 240 | in Az1 2.3 leva 4, pareggio a 225 |
+| vecchio Az1 2 | leva 5, pareggio a 240 | in Az1 2.4 leva 4, pareggio a 250 (240 è quello operativo) |
 | vecchio Az1 2 | scenari 12, 30, 42 di risultato operativo | utile 10, 15, 22: in media 15,5 |
 | vecchio Az1 6 | apertura a 8,50 €, −875 € | 8 €, −1.000 € |
 | vecchio Az1 8 | mercato +28% | +34%, con i dividendi |
