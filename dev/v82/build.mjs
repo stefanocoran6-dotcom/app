@@ -1,5 +1,6 @@
 import {integra95} from './render/index.mjs';
 import {integra100,integraApp100,sigla100,copia100,guscio100} from './nuove/index.mjs';
+import {USCITA82,aggiorna82} from './nuove/uscita.mjs';
 import {integraAppSfida95} from './render/sfida.mjs';
 import {integra91} from "./impara/index.mjs";
 import {integra86} from './ateneo/margini/index.mjs';
@@ -109,7 +110,7 @@ export function build82(site){
  cpSync(new URL('./rally/',import.meta.url),join(site,'rally'),{recursive:true});
  for(const f of ['sigla.mp3','favicon.svg','icon-180.png','icon-192.png','icon-512.png','icon-512-maskable.png'])cpSync(join(base,f),join(site,f));
  put('sigla.js',sigla100(centerSplash(read('v81/sigla.js'),src('wordmark.svg'),swap,range)));
- const page=swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'");
+ const page=aggiorna82(swap(read('v81/index.html'),"'/v81/sw.js'","'/sw.js'"),swap);
  const manifest=JSON.parse(read('v81/manifest.webmanifest'));
  delete manifest.orientation;
  put('manifest.webmanifest',JSON.stringify(manifest,null,2));
@@ -127,7 +128,7 @@ export function build82(site){
  put('ordine_en.js',rettifica(en,'en'));
  put('ordine_fr.js',rettifica(french(en),'fr'));
  let sw=read('v81/sw.js').replaceAll('centcraft-81-','centcraft-82-').replaceAll('./storage81.js','./storage82.js').replaceAll('caches.match(','localMatch(');
- sw=swap(sw,"const CACHE = 'centcraft-82-a';","const CACHE = 'centcraft-82-citta107a';");
+ sw=swap(sw,"const CACHE = 'centcraft-82-a';",`const CACHE = '${USCITA82.copia}';`);
  sw=swap(sw,'const SHELL = [','const localMatch=q=>caches.open(CACHE).then(c=>c.match(q));\nconst SHELL = ["./ordine_fr.js","./rally/calmo.svg",'+extra.map(f=>JSON.stringify('./'+f)).concat(guscio100.map(f=>JSON.stringify(f))).join(',')+',');
  sw=swap(sw,'const u = new URL(e.request.url);',"const u = new URL(e.request.url);\n  if(u.origin===self.location.origin && /^\\/v(?:80|81)\\//.test(u.pathname))return;");
  put('sw.js',sw);

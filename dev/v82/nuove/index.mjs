@@ -1,6 +1,7 @@
 import {readFileSync,readdirSync,cpSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
+import {USCITA82} from './uscita.mjs';
 const qui=f=>new URL(f,import.meta.url);
 // Le lezioni nuove entrano nella sequenza di Impara. Solo nella versione italiana.
 export function integra100(s){
@@ -30,9 +31,11 @@ export function integra100(s){
  uno('function Room({ color, tab,',"function Room(p){return LANG==='it'?html`<${Room100} ...${p}/>`:html`<${Stanza} ...${p}/>`}\nfunction Stanza({ color, tab,");
  uno('const tabRef = useRef(tab); tabRef.current = tab;','const tabRef = useRef(tab); tabRef.current = tab;tabOra100=tab;');
  // a ogni cambio di schermata le barre del telefono prendono il colore di quella davanti
- uno('  const top = stack.length - 1;\n  const tabScreen',"  const top = stack.length - 1;\n  useEffect(()=>{if(LANG==='it')tingi100()});\n  const tabScreen");
+ uno('  const top = stack.length - 1;\n  const tabScreen',"  const top = stack.length - 1;\n  useEffect(()=>{window.fermi100=!stack.length;if(LANG==='it')tingi100()});\n  const tabScreen");
  uno('    <${TermHost}/>\n    ${dopo && html`','    ${LANG===\'it\'&&html`<i class="orlo100" aria-hidden="true"></i>`}\n    <${TermHost}/>\n    ${dopo && html`');
  uno('    <${GameTop82} nav=${nav} g=${g} gOk=${gOk} gFatta=${gFatta} gioca=${gioca} a=${a} fila=${fila}/>','    ${GameTop82({nav,g,gOk,gFatta,gioca,a,fila})}');
+ // in fondo al Profilo si legge di quando è la versione che hai sul telefono
+ uno("'Tutte le materie':'The map'} click=${()=>nav.go('catalogo')}/>\n <//>`;","'Tutte le materie':'The map'} click=${()=>nav.go('catalogo')}/>\n  ${it82&&html`<p class=\"versione100\">Versione del "+USCITA82.data+"</p>`}\n <//>`;");
  // gli oggetti in 3D delle lezioni anche nelle altre schermate: righe, schede, notizie, figurine
  uno('function Row82({icon,color=',"function Row82(p){return LANG==='it'?html`<${Riga100} ...${p}/>`:html`<${Riga82} ...${p}/>`}\nfunction Riga82({icon,color=");
  const tegola=n=>"  ${LANG==='it'&&html`<${Tegola100} n=${"+n+"}/>`}";

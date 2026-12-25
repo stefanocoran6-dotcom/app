@@ -90,3 +90,5 @@
 .scheda100 .feature82>.notizia100{position:absolute;right:12px;top:10px;width:42%;height:112px}
 /* una figurina che manca: si vede solo la sagoma */
 .sagoma100 :is(svg,.reso){filter:brightness(0);opacity:.16}
+/* di quando è la versione sul telefono: in fondo al Profilo */
+.o-app .scheda100 .box82 .versione100{margin:20px 0 2px;text-align:center;font-size:14px;line-height:1.3;font-weight:620;color:#4b5670}
