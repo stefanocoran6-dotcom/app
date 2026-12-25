@@ -169,6 +169,7 @@ Li hanno trovati, uno per uno, i lettori «da zero» sui capitoli dei Fondi e de
 | **Il conto non torna a chi lo rifà** | 9% ÷ 0,08% = 112 | 112,5. Se arrotondi, scrivi «circa», e il numero arrotondato è quello che poi si usa |
 | **Un colore senza nome** | la parte arancione della barra | ogni colore ha la sua voce nella legenda, e ogni pezzo il suo numero |
 | **L'esempio in più ripete la lezione** | stessi risultati, 10, 2,60 e 7,40 € | altri numeri, altra situazione, conto svolto fino in fondo. Lo stesso vale per «A fondo» e per «Portala fuori» |
+| **Gli stessi numeri dappertutto** | gioco, domanda, prova corta e ultimo conto danno tutti 5% | quattro risultati diversi: chi ha capito il primo deve rifare il conto, non ricordarselo. Prima di consegnare mettili in fila e confrontali |
 | **Il trucco per ricordare parla d'altro** | la pizza, il taxi | il gesto da fare davvero: «dividi la commissione per quanto metti» |
 | **La consegna non dice quando hai vinto** | «Scegli il piano di Nora» | «Scegli il piano che a Nora costa meno, contando la banca e l'attesa» |
 | **Manca chi paga anche quando va male** | si vede il costo solo nell'anno buono | «il fondo toglie i costi anche quando scende» |
