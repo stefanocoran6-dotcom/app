@@ -98,7 +98,7 @@ L('Az1',2,2,
    ("Perché su un ricambio resta di più?",["costa poco da fare","chi ha già la bici ha bisogno proprio di quel pezzo"]),
    ("Quando non bastano?",["quando un altro fa lo stesso pezzo a meno","quando le riparazioni le paga l'azienda, in garanzia"]),
    ("Una palestra spende 90 € per trovare un cliente. Lui le lascia 25 € al mese e resta otto mesi. Quanto ci guadagna la palestra?",r"8\times 25-90","110 €","Prima quello che lascia, poi quello che è costato.\n#in otto mesi|8 × 25|200 €\n#guadagna|200 − 90|110 €"))],
- adesso="Davanti a un'azienda so chiedere: i clienti pagano una volta o tornano ogni anno?",scena=[['bici','una volta'],['calendario','dieci anni'],['cassettaAttrezzi','i ricambi',1]],serve="Az1.2.1",
+ adesso="Un cliente che torna ogni anno può valere più di una grande vendita.",scena=[['bici','una volta'],['calendario','dieci anni'],['cassettaAttrezzi','i ricambi',1]],serve="Az1.2.1",
  vero="Prendi una cosa che hai in casa e che ti fa ricomprare qualcosa: una stampante, un rasoio, la macchina del caffè. Somma quanto spendi in un anno di ricambi.",fonti=[VANMOOF,VANMOOF2,IFRS8])
 
 # ------------------------------------------------------------------ 3. a parità di negozi
@@ -177,7 +177,7 @@ L('Az1',2,4,
    ("Perché amplifica?",["quando vendi meno, i costi fissi non scendono con te","quando vendi di più, non salgono"]),
    ("Quando è pericolosa?",["quando sei vicino al pareggio: basta poco per andare in perdita"]),
    ("Un'azienda vende per 50 milioni. I costi variabili sono il 40% e i costi fissi 24 milioni. Se le vendite salgono del 10%, di quanto sale quello che resta?",r"\dfrac{50\times60\%}{50\times60\%-24}\times10\%","50%","In milioni.\n#tolti i costi variabili|50 × 60%|30\n#resta|30 − 24|6\n#la leva|30 ÷ 6|5\n#quello che resta sale del|10% × 5|50%"))],
- adesso="Davanti a un calo delle vendite so chiedere: quali costi scendono, e quali no?",scena=[['altalena','in bilico'],['fabbrichetta','costa uguale',1]],serve="Az1.2.1",
+ adesso="Se le vendite calano, conto prima i costi che restano fermi.",scena=[['altalena','in bilico'],['fabbrichetta','costa uguale',1]],serve="Az1.2.1",
  vero="Prendi il bar o il negozio dove vai più spesso. Scrivi tre costi che paga anche in un giorno senza clienti, e tre che paga solo se vende.",fonti=[])
 
 # ------------------------------------------------------------------ 5. tre futuri
@@ -219,7 +219,7 @@ L('Az1',2,5,
    ("Perché farne tre?",["uno solo non dice di quanto puoi sbagliare","il futuro brutto ti fa preparare qualcosa prima"]),
    ("Quando tre futuri non bastano?",["quando può succedere una cosa mai vista, come un incendio o una legge nuova"]),
    ("In 20 casi su 100 un'azienda perde 5 milioni, in 50 ne guadagna 6, in 30 ne guadagna 12. Quanto fa in media?",r"20\%\times(-5)+50\%\times6+30\%\times12","5,6 milioni","Ogni risultato per i suoi casi, in milioni. La perdita va con il meno.\n#il futuro brutto|20% × (−5)|−1\n#quello normale|50% × 6|3\n#quello buono|30% × 12|3,6\n#+in media|somma|5,6"))],
- adesso="Davanti a una previsione so chiedere: di quanto può sbagliare, e che cosa la cambia?",scena=[['sferaCristallo','15,5'],['bivio','tre futuri',1]],serve="Az1.2.4",
+ adesso="Un numero solo non mi basta: voglio anche l'anno brutto e quello buono.",scena=[['sferaCristallo','15,5'],['bivio','tre futuri',1]],serve="Az1.2.4",
  vero="Prova con una spesa tua, come la prossima bolletta. Scrivi tre cifre e in quanti casi su 100 aspetti ognuna. Quando arriva la bolletta, rileggi.",fonti=[MISCAL])
 
 racconto('Az1',2,"Siamo nell'officina delle bici. Un cliente ha appena pagato 3.000 €, e Rally guarda la cassa come se fosse tutta sua. Nora prende una matita, gira lo scontrino e comincia a togliere, una riga per volta.",

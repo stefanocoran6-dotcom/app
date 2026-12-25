@@ -82,7 +82,7 @@ L('Az1',4,2,
 
 # ------------------------------------------------------------------ 3. quanto dura
 ck(100*.9**5,59.05); ck(100*.9**3,72.9); ck(100*.9**4,65.61); ck(100*.95**5,77.38); ck(59+7+7+8+9+10,100); ck(100*.8**5,32.77); ck(100*.95**10,59.87); ck(100*.9**12,28.24)
-ck(200*.8,160); ck(200*.9,180); ck(20*300-4000,2000); ck(200*.81-200*.64,34); ck(1000000+300000-1050000,250000); ck((1000-120-50+250)/1000,1.08); ck(300*.64,192); ck(400*.75**2,225); ck(400*.95**2,361); ck(10+20/2**3,12.5)
+ck(200*.8,160); ck(200*.9,180); ck(20*300-4000,2000); ck(200*.81-200*.64,34); ck(1000000+300000-1050000,250000); ck((1000-120-50+250)/1000,1.08); ck(300*.64,192); ck(400*.75**2,225); ck(400*.95**2,361); ck(10+20/2**3,12.5); ck(1/.25*45,180); ck(1/.125*45,360)
 L('Az1',4,3,
  stima("Una palestra ha 100 iscritti. Ogni anno se ne va 1 su 10 di quelli rimasti, e non si iscrive nessuno di nuovo.","Quanti ne restano dopo 5 anni?",0,100,1,59,5,"iscritti",
   "Circa 59. Ogni anno se ne va 1 su 10, ma di un gruppo sempre più piccolo.",esito="Ne restano"),
@@ -107,7 +107,7 @@ L('Az1',4,3,
   [("108 €",1),("88 €","-"),("125 €","-")],"-","-"),
  fondo=[perche("Quanto vale un cliente che resta?",["ogni anno se ne va una parte a dei clienti rimasti, sempre la stessa","ogni cliente lascia m euro di guadagno l'anno, dall'anno in cui arriva","si contano gli euro di oggi e quelli di domani come uguali"],
    [(r"N_n=N_0\,(1-a)^n","quelli che restano dopo n anni"),(r"1+(1-a)+(1-a)^2+\dots=\dfrac{1}{a}","sommando la parte che resta anno dopo anno: è la durata media di un cliente, in anni"),(r"W=\dfrac{m}{a}","quanto lascia in tutto un cliente: il guadagno di un anno per gli anni che resta"),(r"a\to\dfrac{a}{2}\ \Rightarrow\ W\to2W","se l'abbandono si dimezza, ogni cliente vale il doppio")],
-   "Prova con un cliente che lascia 60 € l'anno.\n#con l'abbandono al 10%, resta anni|1 ÷ 10%|10\n#in tutto lascia|10 × 60|600 €\n#con l'abbandono al 5%, resta anni|1 ÷ 5%|20\n#in tutto lascia|20 × 60|1.200 €",
+   "Prova con un cliente che lascia 45 € l'anno. Prima se ne va 1 cliente su 4, poi 1 su 8.\n#1 su 4 vuol dire|1 ÷ 4|25%\n#con l'abbandono al 25%, resta anni|1 ÷ 25%|4\n#in tutto lascia|4 × 45|180 €\n#1 su 8 vuol dire|1 ÷ 8|12,5%\n#con l'abbandono al 12,5%, resta anni|1 ÷ 12,5%|8\n#in tutto lascia|8 × 45|360 €",
    "Nella realtà i clienti nuovi se ne vanno più in fretta di quelli vecchi, quindi la parte a non è sempre la stessa. E un euro tra dieci anni vale meno di un euro di oggi."),
   quandono("Quando i clienti rimasti pagano di più","Contare le persone non basta. Conta anche quanto paga chi resta.",
    [("Pochi vanno via, e chi resta compra di più","l'azienda cresce anche senza clienti nuovi"),("Pochi vanno via, ma tutti riducono","i clienti ci sono, i soldi scendono"),("Un cliente solo fa quasi metà delle vendite","se se ne va lui, la media non serviva a niente"),("I clienti restano perché non possono andarsene","se una legge o un rivale apre la porta, escono tutti insieme")],
