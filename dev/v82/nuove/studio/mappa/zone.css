@@ -1,0 +1,133 @@
+/* La mappa delle cinque città. Tutto vale solo dentro .zn */
+.zn,.zn *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+.zn button{font:inherit;color:inherit;border:0;background:none;border-radius:0;cursor:pointer;text-align:left;touch-action:manipulation}
+.zn ul,.zn ol{list-style:none}
+.zn :focus-visible{outline:0}
+.zn.tasti :focus-visible{outline:3px solid #2f7cf6;outline-offset:2px;border-radius:14px}
+.zn.tasti section:focus-visible{outline:0}
+.zn{--nero:#191b21;--giu:max(12px,env(safe-area-inset-bottom,0px));--curva:cubic-bezier(.3,.85,.25,1);--molla:cubic-bezier(.3,1.32,.45,1);position:absolute;inset:0;z-index:0;overflow:hidden;padding-top:max(0px,calc(var(--sat,env(safe-area-inset-top,0px)) - 6px));padding-bottom:var(--giu);background:#96e9cb;color:#121b2f;font:600 17px/1.4 Bricolage,"Avenir Next",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;opacity:0}
+.zn.pronta{opacity:1}
+.zn .pila{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+.zn .pila::-webkit-scrollbar{display:none}
+.zn .alto{position:relative;overflow:hidden}
+
+/* una città: un foglio di carta colorata con il suo bordo */
+.zn .str{position:absolute;left:0;right:0;top:0;background:var(--t)}
+.zn .bordo{position:absolute;left:0;right:0;bottom:calc(100% - 3px);width:100%;height:30px;display:block;pointer-events:none}
+.zn .cornice{position:absolute;inset:0;overflow:hidden}
+.zn .vista{position:absolute;inset:0;pointer-events:none}
+.zn .terra{position:absolute;left:0;top:0;width:100%;aspect-ratio:1200/1560;opacity:0;pointer-events:none}
+.zn .terra .fondo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zn .terra .v{position:absolute;height:auto;display:block}
+.zn .cielo{position:absolute;inset:0;opacity:0;pointer-events:none}
+.zn .cielo img{position:absolute;display:block;height:auto}
+.zn .ap .nuvola{animation:scorre 44s ease-in-out infinite alternate;--q:34%}
+.zn .ap .galleggia{animation:galleggia var(--dura) ease-in-out infinite alternate}
+@keyframes scorre{to{transform:translateX(var(--q))}}
+@keyframes galleggia{from{transform:rotate(-2.200deg)}to{transform:translate(var(--q),3%) rotate(2.200deg)}}
+.zn .nome{position:absolute;inset:0 0 auto;z-index:3;display:block}
+.zn .nome h2{position:absolute;left:var(--tx);top:0;font-size:33px;line-height:1.1;font-weight:800;letter-spacing:-.03em;white-space:nowrap;transform-origin:0 0;transform:translate3d(0,var(--ty),0) scale(var(--ts))}
+.zn .nome span{position:absolute;left:calc(var(--tx) + 1px);top:0;font-size:15.500px;line-height:1.2;font-weight:720;white-space:nowrap;opacity:.8;transform-origin:0 0;transform:translate3d(0,calc(var(--ty) + var(--td)),0) scale(.94)}
+.zn .ap .nome span{opacity:.88;transform:translate3d(0,calc(var(--ty) + var(--td)),0)}
+.zn .nome.corto span{opacity:0}
+.zn .nome h2 i{display:none;margin-left:7px;font-style:normal}
+.zn .nome h2 svg{display:block}
+.zn .nome .fatta{vertical-align:-3px}
+.zn .nome .apre{vertical-align:-6px;opacity:.5}
+.zn .nome .sei{vertical-align:3px;margin-left:10px;padding:4px 12px 6px;border-radius:14px;background:#ffda48;box-shadow:0 3px 0 #a8740e8c;font-size:18.500px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.zn .str:not(.ap) .nome .apre,.zn .nome.piena .fatta,.zn .nome.qui .sei{display:inline-block}
+.zn .nome.piena .apre,.zn .nome.qui .apre{display:none!important}
+.zn .eroe .nome{opacity:0;visibility:hidden}
+
+/* i monumenti e i loro cartelli */
+.zn .mo{position:absolute;left:0;top:0;display:block;transform-origin:50% 100%;pointer-events:none}
+.zn .mo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zn .mo .om{position:absolute;border-radius:50%;background:#0000002b}
+.zn .mo.salta img{animation:salta .7s var(--molla)}
+@keyframes salta{0%{transform:scale(1.080,.86)}45%{transform:scale(.95,1.080) translateY(-5%)}100%{transform:none}}
+.zn .mo img{transform-origin:50% 100%}
+.zn .posti{position:absolute;inset:0;pointer-events:none}
+.zn .posto{position:absolute;opacity:0;transform:translateY(8px) scale(.9)}
+.zn .ap .posto{opacity:1;transform:none;pointer-events:auto}
+.zn .seg{position:absolute;bottom:3px;transform:translate(-50%,0);white-space:nowrap;padding:5px 10px 6px;border-radius:11px;background:#fff;box-shadow:0 2.500px 0 #00000024;font-size:14px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.zn .seg.ora{background:#ffda48;box-shadow:0 2.500px 0 #a8740e8c}
+.zn .seg svg{vertical-align:-2px;margin-right:4px}
+.zn .seg.ora svg:last-child{margin:0 -2px 0 5px}
+.zn .posto:active .seg{transform:translate(-50%,2px);box-shadow:none}
+.zn .omino{position:absolute;left:0;top:0;transform-origin:30% 100%;pointer-events:none;opacity:0}
+.zn .pedana{position:absolute;left:50%;top:calc(100% - 14px);width:104%;transform:translateX(-50%);display:block}
+.zn .rally{position:relative;display:block}
+.zn .rally img,.zn .rally svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zn .ap .rally,.zn .eroe .rally{animation:respira 3.400s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes respira{50%{transform:scale(1.012,.985)}}
+
+/* i movimenti: accesi solo quando la mappa è a posto */
+.zn.mossa .str{transition:transform .56s var(--curva)}
+.zn.mossa .terra{transition:transform .62s var(--curva),opacity .3s}
+.zn.mossa .cielo{transition:opacity .4s}
+.zn.mossa .mo{transition:transform .58s var(--molla),opacity .22s}
+.zn.mossa .nome h2,.zn.mossa .nome span{transition:transform .5s var(--curva),opacity .25s}
+.zn.mossa .posto{transition:opacity .16s,transform .16s}
+.zn.mossa .ap .posto{transition:opacity .2s,transform .34s var(--molla)}
+.zn.mossa .omino{transition:opacity .12s,transform .12s}
+.zn.mossa .ap .omino,.zn.mossa .eroe .omino{transition:opacity .16s,transform .46s var(--molla)}
+
+/* testata e foglio: gli stessi della strada */
+.zn .testata{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:max(12px,calc(var(--sat,env(safe-area-inset-top,0px)) + 6px)) 16px 0;pointer-events:none}
+.zn.scorsa:not(.vicino) .testata{background:#96e9cb;padding-bottom:7px}
+.zn.stretta .nome h2{font-size:29px}
+.zn.stretta .seg{font-size:12.800px;padding:5px 8px 6px}
+.zn .tasto{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#fffffff0;color:#191b21;pointer-events:auto;transition:opacity .2s}
+.zn .dove{flex:1;font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.zn.vicino #cerca{opacity:0}
+.zn .cartello{display:inline-flex;align-items:center;min-height:44px;padding:4px 17px 5px;border:2.500px solid var(--nero);border-radius:15px;background:#fff;box-shadow:0 4px 0 var(--nero);font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.zn .cartello.ora{background:#ffda48}
+.zn .cartello.fatto{background:var(--tinta)}
+.zn .foglio{position:absolute;z-index:15;left:0;right:0;bottom:0;top:var(--meta,40%);display:flex;flex-direction:column;background:var(--carta);border-radius:28px 28px 0 0;transform:translateY(calc(100% + 40px));transition:transform .5s cubic-bezier(.22,.95,.32,1)}
+.zn .foglio.su{transform:none}
+.zn .foglio>.cartello{position:absolute;left:18px;top:-24px;z-index:2}
+.zn .corpo{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:36px 20px 18px;touch-action:pan-y}
+.zn .corpo::-webkit-scrollbar{display:none}
+.zn .dati{font-size:14.500px;line-height:1.3;font-weight:680;color:#4b5670}
+.zn .corpo h2{font-size:26px;line-height:1.09;font-weight:800;letter-spacing:-.028em;text-wrap:balance;margin:0 0 6px}
+.zn .corpo h2+.dati{margin-bottom:15px}
+.zn .corpo h3{font-size:16px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 9px}
+.zn .sai{display:grid;gap:9px}
+.zn .sai li{display:grid;grid-template-columns:22px 1fr;gap:9px;font-size:16.500px;line-height:1.3;font-weight:640;text-wrap:pretty}
+.zn .sai svg{margin-top:1px;color:#1f9465}
+.zn .sai i{width:10px;height:10px;margin:7px 0 0 5px;border:2.500px solid var(--nero);border-radius:50%;background:var(--tinta)}
+.zn .altro{margin-top:22px;padding-top:18px;border-top:2.500px dotted #121b2f38}
+.zn .altro p{font-size:16px;line-height:1.42;font-weight:600;text-wrap:pretty}
+.zn .altro p+p{margin-top:9px}
+.zn .altro .dati{margin:-6px 0 9px}
+.zn .voci{display:grid;gap:8px}
+.zn .voce{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;width:100%;min-height:54px;padding:9px 12px 10px 15px;border-radius:17px;background:#fff;font-size:16px;line-height:1.2;font-weight:760}
+.zn .voce small{display:block;margin-top:3px;font-size:14px;line-height:1.3;font-weight:620;color:#4b5670;text-wrap:pretty}
+.zn .fare{flex:none;padding:11px 16px calc(var(--giu) + 2px);background:var(--carta);box-shadow:0 -14px 14px -4px var(--carta);position:relative}
+.zn .cta{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;min-height:56px;padding:8px 18px;border:2.500px solid var(--nero);border-radius:19px;background:#ffda48;box-shadow:0 4px 0 var(--nero);font-weight:800;font-size:19px;letter-spacing:-.01em;text-align:center}
+.zn .cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nero)}
+.zn .capi{display:flex;gap:4px;margin:0 0 15px}
+.zn .capi i{flex:1;height:11px;border:2.200px solid var(--nero);border-radius:9px;background:#fff}
+.zn .capi i.fatta{background:var(--nero)}
+.zn .capi i.qui{background:#ffda48}
+.zn .dopo{margin:-9px 0 15px;font-size:15px;line-height:1.3;font-weight:680;color:#4b5670;text-wrap:pretty}
+.zn summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin:-10px 0;cursor:pointer;list-style:none}
+.zn summary::-webkit-details-marker{display:none}
+.zn summary h3{margin:0!important}
+.zn summary svg{transition:transform .2s}
+.zn details[open] summary svg{transform:rotate(180deg)}
+.zn .lista{display:grid;gap:11px;padding-top:14px}
+.zn summary+.dati{margin-top:4px;font-size:14.500px;line-height:1.3;font-weight:680}
+.zn .lista li{display:grid;grid-template-columns:26px 1fr;gap:11px;align-items:start;font-size:16px;line-height:1.3;font-weight:640;text-wrap:pretty}
+.zn .lista i{display:grid;place-items:center;width:26px;height:26px;margin-top:-2px;border-radius:13px;background:#121b2f14;font-style:normal;font-size:14px;font-weight:800}
+.zn .lista .fatta i{background:#1f9465;color:#fff}
+.zn.entra .pila{transform:scale(1.250);opacity:.0;transition:transform .32s ease-in,opacity .3s ease-in}
+.zn .festa{position:absolute;z-index:12;width:0;height:0;pointer-events:none}
+.zn .festa i{position:absolute;left:-5px;top:-5px;width:10px;height:13px;border-radius:3px;background:var(--k);animation:vola 1.600s cubic-bezier(.15,.7,.4,1) both}
+@keyframes vola{0%{transform:scale(.3)}55%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 170px)) rotate(var(--g));opacity:0}}
+.zn .annuncio{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.zn,.zn *{animation:none!important;transition:none!important}}
+/* sul computer la mappa resta alta e stretta, come un quadro appeso */
+/* il telefono girato: resta stretta e si scorre */
+@media (orientation:landscape) and (max-height:559px){.zn{left:50%;right:auto;width:min(100%,430px);transform:translateX(-50%)}}
+@media (min-width:700px) and (min-height:560px){.zn{left:50%;right:auto;top:18px;bottom:18px;width:min(calc(100% - 36px),calc((100vh - 36px)*.62));transform:translateX(-50%);border-radius:36px;box-shadow:0 0 0 3px #191b21}}

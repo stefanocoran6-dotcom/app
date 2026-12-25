@@ -1,0 +1,6 @@
+// node foto.mjs FUORI.png "query" [W] [H] [dpr] ["query2" …]   più query = foto affiancate
+import {serve} from './server.mjs';import {createRequire} from 'node:module';import {execFileSync} from 'node:child_process';
+const {chromium}=createRequire('/')('playwright'),[,,fuori,W='393',H='760',dpr='1',...Q]=process.argv,s=await serve(),b=await chromium.launch(),F=[];
+await Promise.all(Q.map(async(q,i)=>{const c=await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:+dpr,hasTouch:true}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',q,e.message));p.on('console',m=>m.type()==='error'&&!/404/.test(m.text())&&console.log('CON',q,m.text()));
+  await p.goto(`http://127.0.0.1:${s.porta}/prova.html?${q}`);await p.waitForFunction(()=>window.pronto,null,{timeout:15000});const x=new URLSearchParams(q).get('fai');if(x)await p.evaluate(x);await p.waitForTimeout(+(new URLSearchParams(q).get('ms')??500));F[i]=`${fuori}.${i}.png`;await p.screenshot({path:F[i]});await c.close()}));
+await b.close();s.chiudi();F.length>1?execFileSync('montage',[...F,'-tile',`${Math.min(F.length,+(process.env.COL||4))}x`,'-geometry','+14+14','-background','#e7e1f6',fuori]):execFileSync('cp',[F[0],fuori]);execFileSync('rm',F);console.log(fuori);

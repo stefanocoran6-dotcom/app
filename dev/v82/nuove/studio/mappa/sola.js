@@ -1,0 +1,15 @@
+// La prova da toccare: la strada (in foto) e la mappa vera. Tutto in un file, non salva e non manda niente.
+import {zone} from './zone.js';
+const {DATI,LEGGI,STRADE,CSS,BARRA}=globalThis.CARICO,tel=document.getElementById('tel'),$=s=>tel.querySelector(s);
+let ora=LEGGI,visti=null,mappa=null,T;ora.qui='Ba1';for(const c of ora.aree.flatMap(a=>a.corsi))c.q=c.q.map(()=>0);
+const corsi=Object.fromEntries(ora.aree.flatMap(a=>a.corsi).map(c=>[c.k,c])),osp=document.createElement('div');osp.className='mappa';
+tel.innerHTML=`<div class="strada"><img alt="La strada: la pagina su cui si apre l’app"><button class="x" id="vai" aria-label="Apri la mappa"></button><div class="finta"><p>Solo in questa prova:</p><div><button id="uno">Finisci un capitolo</button><button id="tutto">Finisci l’argomento</button></div></div></div>`;
+tel.prepend(osp);tel.insertAdjacentHTML('beforeend',BARRA+'<p class="nota" role="status"></p>');
+const nota=t=>{const n=$('.nota');n.textContent=t;n.classList.add('su');clearTimeout(T);T=setTimeout(()=>n.classList.remove('su'),3200)};
+const strada=k=>{ora.qui=k;$('.strada img').src=STRADE[k];$('.strada').classList.add('su');osp.inert=true;$('.strada').inert=false;const c=corsi[k],n=c.q.filter(q=>q>=1).length;$('#uno').disabled=$('#tutto').disabled=n===c.q.length;$('.finta p').textContent=n===c.q.length?'Questo argomento è finito.':`Solo in questa prova${n?` (${n===1?"1 capitolo fatto":n+" capitoli fatti"} su ${c.q.length})`:"" }:`;$('.finta div').hidden=n===c.q.length};
+const apri=async()=>{if(!mappa){const om=osp.attachShadow({mode:'open'}),g=document.createElement('div');g.style.cssText='position:absolute;inset:0';om.append(g);const d=g.attachShadow({mode:'open'}),s=document.createElement('style');s.textContent=CSS;d.append(s);
+    mappa=zone(osp,d,DATI,{leggi:()=>structuredClone(ora),azioni:{indietro:()=>{mappa.ferma();strada(ora.qui)},barra:v=>tel.classList.toggle('giu',!v),visti:()=>visti,segnaVisti:v=>{visti=v},strada:k=>{mappa.ferma();tel.classList.remove('giu');strada(k)},cerca:()=>null,obiettivo(){},tinta(){},guasta(){nota('La mappa non si è aperta: ricarica la pagina.')}}});
+    for(let i=0;i<150&&!mappa.prova.pronta;i++)await new Promise(r=>setTimeout(r,20))}else mappa.aggiorna();$('.strada').classList.remove('su');$('.strada').inert=true;osp.inert=false};
+$('#vai').onclick=apri;const studia=n=>{const c=corsi[ora.qui];for(let i=0;i<c.q.length&&n>0;i++)if(c.q[i]<1){c.q[i]=1;n--}apri()};$('#uno').onclick=()=>studia(1);$('#tutto').onclick=()=>studia(99);
+$('.o-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b!==$('.o-tabs').firstElementChild)nota('In questa prova funziona solo la mappa: le altre pagine restano quelle di oggi.')});
+globalThis.cercaFinta=()=>nota('Qui si apre la ricerca di oggi, con tutte le 35 strade. In questa prova è ferma.');strada('Ba1');globalThis.PROVA={apri,strada,corsi,get mappa(){return mappa},get ora(){return ora}};document.fonts.load('800 20px Bricolage').then(()=>{globalThis.pronta=1});
