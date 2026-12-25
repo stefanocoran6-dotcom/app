@@ -6,14 +6,14 @@ from scrivi import *
 VENTISEI=("Agenzia delle Entrate, circolare 19/E del 27 giugno 2014: l'aliquota del 26%","https://agenziaentrate.gov.it/portale/documents/20143/298850/Circolare+n19E+del+27+giugno+2014_Cir19e+del+27+06+14.pdf/429c76f6-6236-4071-79ae-65af4aadd134")
 OPA26=("Teleborsa su Borsa Italiana, le offerte del 2026 e i loro premi, 21 dicembre 2026","https://www.borsaitaliana.it/borsa/notizie/teleborsa/finanza/piazza-affari-piu-ricca-e-piu-piccola-un-altro-anno-col-segno-piu-mentre-le-opa-svuotano-il-listino-79_2026-12-21_TLB.html?lang=it")
 CISCO=("Bloomberg, l'azione Cisco supera il record del 27 marzo 2000, 10 dicembre 2025 (in inglese)","https://www.bloomberg.com/news/articles/2025-12-10/cisco-shares-finally-top-dot-com-record-after-more-than-25-years")
-CISCO8=("Financial Times, ripreso da Webull: oltre 200 volte gli utili nel 2000, utile per azione cresciuto di otto volte (in inglese)","https://www.webull.com/news/15889916331344896")
+CISCO00=("Cisco, conti dell'anno chiuso a luglio 2000: utile per azione 0,36 dollari (in inglese)","https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2000/m08/cisco-systems-reports-fourth-quarter-earnings.html")
 CISCO25=("Cisco, conti dell'anno chiuso a luglio 2025: utile per azione 2,61 dollari (in inglese)","https://investor.cisco.com/news/news-details/2025/CISCO-REPORTS-FOURTH-QUARTER-AND-FISCAL-YEAR-2025-EARNINGS/default.aspx")
 IAS33=("IFRS Foundation, IAS 33: come si calcola e dove si scrive l'utile per azione (in inglese)","https://www.ifrs.org/issued-standards/list-of-standards/ias-33-earnings-per-share/")
 IFRS16=("IFRS Foundation, IFRS 16 Leases: in vigore dal 1° gennaio 2019","https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases.html")
 
 # ------------------------------------------------------------------ 1. il prezzo e il valore
 ck((400-300)/400,.25); ck((16-12)/16,.25); ck((15-12)/12,.25); ck(35*24,840); ck(15*6,90); ck(300*.74,222); ck((20-14)/20,.3); ck((26-20)/20,.3); ck(6/26,.23,.001); ck(40*.85,34)
-ck(9.6*50-8*50,80); ck((9.6-8)/8,.2); ck((200-130)/20,3.5)
+ck(9.6*50-8*50,80); ck((7-5)/5,.4); ck((7-5)*30,60); ck((9.6-8)/8,.2); ck((200-130)/20,3.5)
 L('Az1',5,1,
  scommetti("Al mercatino c'è una bici usata. Ieri costava 400 €, oggi 300: il 25% in meno. È la stessa bici.","È un affare?",
   ["Sì: costa un quarto in meno","No: se è scesa, ha qualcosa che non va","Non si può dire: manca un numero"],2,
@@ -31,7 +31,7 @@ L('Az1',5,1,
   [("Non è detto: chi compra tutto paga anche il comando",1),("Hai ragione: il prezzo vero era 26 €","-"),("No: è il gruppo che sbaglia, l'azione vale 20 €","-")],"-","-"),
  nome("Valore di un'azione e premio di controllo","-",[("quanto paghi in meno del valore",r"\D{4}=\B{16}-\A{12}"),("con le lettere",r"\D{M}=\B{V}-\A{P}"),("il premio di controllo",r"25\%=\dfrac{\C{15}-\A{12}}{\A{12}}"),("con le lettere",r"\pi=\dfrac{\C{O}-\A{P}}{\A{P}}")],
   [("P","il prezzo in Borsa: si legge"),("V","il valore: si stima"),("O","l'offerta di chi vuole tutta l'azienda"),("M","quanto paghi in meno del valore. Se è sotto zero, paghi di troppo"),("\\pi","il premio di controllo, in percentuale del prezzo di Borsa")],ritorno="Per la bici mancava V. Senza V, un prezzo più basso di ieri non dice se è un affare.",
-  esame=[("valore di un'azione: quanto valgono, secondo la tua stima, i soldi che l'azienda ti farà avere","intrinsic value"),("premio di controllo: quanto si paga in più del prezzo di Borsa per comandare","control premium"),("margine di sicurezza: quanto stai sotto la tua stima","margin of safety"),("prezzo obiettivo: la stima scritta da un analista","target price")]),
+  esame=[("valore di un'azione: quanto valgono, secondo la tua stima, i soldi che l'azienda ti farà avere","intrinsic value"),("premio di controllo: quanto si paga in più del prezzo di Borsa per comandare","control premium"),("margine di sicurezza: quanto stai sotto la tua stima","margin of safety"),("prezzo obiettivo: quanto un analista si aspetta che costi, di solito tra un anno","target price")]),
  piana=d3("Un'azione costava 50 €, e oggi ne costa 42. Hai letto le ultime notizie, e adesso stimi che ne valga 35. Se la compri oggi, com'è?",[("Cara: 7 € più della tua stima",1),("Economica: 8 € meno di prima","-"),("Economica: 15 € meno di prima","-")],"-","-"),
  tosta=d3("Stimi che un'azione valga 40 €. Sai però che le tue stime possono sbagliare del 15%, in più o in meno. Vuoi un prezzo che non sia troppo alto neanche se hai stimato troppo. Fino a quanto puoi pagare?",[("34 €",1),("40 €","-"),("46 €","-")],"-","-"),
  fondo=[perche("Quanto può offrire chi vuole tutta l'azienda?",["V è il valore di un'azione se l'azienda resta com'è, e qui è uguale al prezzo di Borsa P","N sono le azioni","S sono i risparmi che solo quel compratore può ottenere, sommati e contati in soldi di oggi. Si chiamano **sinergie**"],
@@ -43,16 +43,16 @@ L('Az1',5,1,
     ("Chiude e vende tutto","È il **valore di liquidazione**. Mettiamo che Velonda, vendendo in fretta, incassi 200 milioni, e abbia 130 di debiti, con 20 milioni di azioni.\n#ai soci|200 − 130|70 milioni\n#per azione|70 ÷ 20|3,50 €"),
     ("La compra un gruppo che ha già dei negozi","Per lui vale di più, perché può unire i magazzini e risparmiare. È il **valore di investimento**: vale solo per quel compratore."),
     ("Perde soldi ogni anno","Può valere più chiusa che aperta. Ma chi ha poche azioni non può decidere di chiuderla.")],
-   "Per esempio, nelle 29 offerte fatte in Italia nel 2026 si pagava in media il 25,4% in più, e a metà della fila il 16,6%. Le ha contate Teleborsa fino al 21 dicembre, rispetto al prezzo del giorno prima. Poche offerte molto alte tirano su la media."),
+   "Per esempio, nelle 29 offerte concluse o annunciate in Italia nel 2026 si pagava in media il 25,4% in più, e a metà della fila il 16,6%. Le ha contate Teleborsa fino al 21 dicembre, rispetto al prezzo del giorno prima. Poche offerte molto alte tirano su la media."),
   spiega(("Che cos'è il valore di un'azione?",["quanto valgono, secondo la tua stima, i soldi che l'azienda ti farà avere","non è scritto da nessuna parte"]),
    ("Perché un prezzo più basso non è uno sconto?",["il prezzo di ieri non è il valore","se il valore è sceso di più, oggi costa cara"]),
    ("Quando qualcuno paga più della Borsa?",["quando compra anche il comando","e solo lui può ottenere certi risparmi"]),
-   ("Un'azienda ha 30 milioni di azioni, a 5 € l'una. Un gruppo offre 6,50 €. Quanto è il premio, e quanto costa in tutto?",r"\dfrac{6{,}50-5}{5}\qquad(6{,}50-5)\times30","30%, 45 milioni","Il premio si misura sul prezzo di Borsa.\n#in più, per azione|6,50 − 5|1,50 €\n#il premio|1,50 ÷ 5|30%\n#in tutto|1,50 × 30|45 milioni"))],
+   ("Un'azienda ha 30 milioni di azioni, a 5 € l'una. Un gruppo offre 7 €. Quant'è il premio, in percentuale, e quanti milioni paga in più in tutto?",r"\dfrac{7-5}{5}\qquad(7-5)\times30","40%, 60 milioni","Il premio si misura sul prezzo di Borsa.\n#in più, per azione|7 − 5|2 €\n#il premio|2 ÷ 5|40%\n#in più, in tutto|2 × 30|60 milioni"))],
  adesso="Un prezzo sceso non è uno sconto. Prima chiedo: quanto vale?",scena=[['banchetto','ieri 400 €'],['bici','oggi 300 €',1]],serve="Ba2.1.1",
  vero="Prendi una cosa che hai comprato in sconto. Il cartellino diceva quanto costava prima. Tu quanto l'hai usata, e quanto la pagheresti oggi? Quel numero è il valore per te: confrontalo con quello che hai speso.",fonti=[VENTISEI,OPA26])
 
 # ------------------------------------------------------------------ 2. prezzo = utile per azione × quante volte lo paghi
-ck(1*20,20); ck(2*10,20); ck(15/20,.75); ck(12/.75,16); ck(.75*1.2*10,9); ck(80.25/2.61,30.7,.05); ck(24/8,3); ck(36/3,12); ck(30/8*8,30); ck((30-36)/36,-.1667,.0001); ck(6*20/(4*25),1.2)
+ck(1*20,20); ck(2*10,20); ck(15/20,.75); ck(12/.75,16); ck(.75*1.2*10,9); ck(80.25/2.61,30.7,.05); ck(80.06/.36,222,.5); ck(2.61/.36,7.25); ck(7.25*30.75/222.4,80.25/80.06,.003); ck(24/8,3); ck(36/3,12); ck(30/8*8,30); ck((30-36)/36,-.1667,.0001); ck(6*20/(4*25),1.2)
 ck(6/3*14,28); ck(52/4,13); ck(13/10,1.3); ck(1.12*.95,1.064); ck(math.log(1.12),.1133,.0001); ck(math.log(.95),-.0513,.0001); ck(48/40*11,13.2)
 L('Az1',5,2,
  stima("Un'azienda è divisa in tante parti uguali, le azioni. Un anno fa guadagnava 1 € per azione, e un'azione costava 20 €: chi comprava pagava 20 volte quel guadagno. Oggi l'azienda guadagna 2 € per azione. Il prezzo è ancora 20 €.","Quante volte il guadagno paga chi compra oggi?",0,40,1,10,1,"volte",
@@ -87,7 +87,7 @@ L('Az1',5,2,
    ("Quando il conto non si può fare?",["quando l'azienda perde soldi","quando l'utile è quasi zero"]),
    ("Un'azienda guadagna 48 milioni e ha 40 milioni di azioni. La pagano 11 volte gli utili. Quanto costa un'azione?",r"\dfrac{48}{40}\times11","13,20 €","Prima l'utile di un'azione, poi le volte.\n#utile per azione|48 ÷ 40|1,20 €\n#il prezzo|1,20 × 11|13,20 €"))],
  adesso="Il prezzo ha due pezzi: quanto guadagna, e quante volte lo pagano.",scena=[['pila','utile × 2'],['ancora','prezzo fermo',1]],serve="Ba2.6.3",
- vero="Cerca un'azione che conosci su un sito di finanza. Trova il P/E e l'utile per azione, spesso scritto EPS. Moltiplicali: deve uscire il prezzo, o quasi. Se è molto diverso, il P/E usa l'utile di un altro anno.",fonti=[CISCO,CISCO8,CISCO25])
+ vero="Cerca un'azione che conosci su un sito di finanza. Trova il P/E e l'utile per azione, spesso scritto EPS. Moltiplicali: deve uscire il prezzo, o quasi. Se è molto diverso, il P/E usa l'utile di un altro anno.",fonti=[CISCO,CISCO00,CISCO25])
 
 # ------------------------------------------------------------------ 3. più azioni, fetta più piccola
 ck(100/10,10); ck(110/12,9.17,.004); ck(110/120,.917,.0004); ck(1-110/120,.083,.0004); ck(15*110/120,13.75); ck(50/25*100,200); ck(54/30*100,180); ck(54/25*100,216); ck(12/6,2)
@@ -125,17 +125,17 @@ L('Az1',5,3,
 
 # ------------------------------------------------------------------ 4. dieci volte o venti: conta quanto cresce
 ck(1.2**4,2.0736,1e-6); ck(20/1.2,16.7,.04); ck(20/1.44,13.9,.02); ck(20/1.728,11.6,.03); ck(20/2.0736,9.6,.05); ck(20.736-20,.74,.005); ck(4*.74,2.96); ck((20-14.4)/20,.28)
-ck(18/1.09**5,11.7,.01); ck(18/1.08**5,12.25,.01); ck(12*1.15**3,18.25,.01); ck(12*1.15**2,15.87,.01); ck(30/2,15); ck(24/3,8); ck(2*1.25**2*12,37.5); ck(37.5/45-1,-.1667,.0001); ck(.125*.4,.05); ck((126*.125-15)/15,.05)
+ck(18/1.09**5,11.7,.01); ck(18/1.08**5,12.25,.01); ck(12*1.15**3,18.25,.01); ck(12*1.15**2,15.87,.01); ck(30/2,15); ck(24/3,8); ck(42/(2.5*1.2),14); ck(2*1.25**2*12,37.5); ck(37.5/45-1,-.1667,.0001); ck(.125*.4,.05); ck((126*.125-15)/15,.05)
 L('Az1',5,4,
- scommetti("Due aziende inventate guadagnano 1 € per azione, cioè per ogni parte in cui sono divise. Nella prima un'azione costa 10 €, e il guadagno resta fermo. Nella seconda costa 20 €, e il guadagno cresce del 20% l'anno.","Tra quattro anni, quale prezzo sarà più basso, rispetto al guadagno di un anno?",
-  ["I 10 € della prima","I 20 € della seconda","Saranno uguali"],1,
-  "I 20 € della seconda: 9,6 volte. Quelli della prima restano 10 volte. Ma solo se la crescita dura.",esito="Il più basso sarà"),
+ scommetti("Due aziende inventate guadagnano 1 € per azione, cioè per ogni parte. Un'azione della prima costa 10 €, una della seconda 20. Nella prima il guadagno è fermo, nella seconda cresce del 20% l'anno.","Rispetto al guadagno che faranno tra quattro anni, quale prezzo è più basso?",
+  ["I 10 € della prima","I 20 € della seconda","Sono uguali"],1,
+  "I 20 € della seconda: 9,6 volte. Quelli della prima restano 10 volte. Ma solo se la crescita dura.",esito="Il più basso è"),
  guarda(fig('tabella',righe=[["Quando","Utile","20 € sono","10 € sono"],["oggi","1 €","20","10"],["1 anno","1,20 €","16,7","10"],["2 anni","1,44 €","13,9","10"],["3 anni","1,73 €","11,6","10"],["4 anni","2,07 €","9,6","10"]]),None,None),
  fai('leva',"","","",parti=[
-  dict(x="",meta="",fatto="Con il 9% ci vogliono quasi cinque anni. Con meno crescita ce ne vogliono di più, e in cinque anni può succedere di tutto.",
+  dict(x="",meta="",fatto="Il 9% basta, l'8% non ancora. E in cinque anni può succedere di tutto.\n#con il 9%|18 ÷ 1,09^5|11,7 volte\n#con l'8%|18 ÷ 1,08^5|12,3 volte",
    leva=dict(comandi=[dict(id='g',nome="Crescita ogni anno",min=0,max=25,step=1,da=2,u='+p')],calc=dict(e="(1+g/100)^5",v="18/(1+g/100)^5"),val=[["Utile tra 5 anni","e","e2"],["I tuoi 18 € sono, in volte","v","n1"]],ok="v<=12&g<=9",a=dict(g=9),
     fig=fig('linee',x=[0,5],y=[4,20],s=[["","n",[[0,12],[5,12]]],["","m","18/(1+g/100)^x"]],punti=[[5,1,"{y|n1}"]],xl=[[0,"oggi"],[5,"tra 5 anni"]],leg=[['m',"quante volte l'utile sono i tuoi 18 €"],['n',"l'altra azione: sempre 12 volte"]],lab="Quante volte l'utile sono 18 euro, anno per anno, contro le 12 volte dell'altra azione")))
-  ,dict(x="",meta="",fatto="Chi paga 18 volte ha già pagato quasi tre anni di crescita. Se si ferma prima, la perdita è sua.",
+  ,dict(x="",meta="",fatto="Chi paga 18 volte ha già pagato quasi tre anni di crescita. Se si ferma prima, la perdita è sua.\n#dopo due anni|12 × 1,15 × 1,15|15,87 €\n#dopo tre anni|12 × 1,15 × 1,15 × 1,15|18,25 €",
    leva=dict(comandi=[dict(id='k',nome="Anni di crescita",min=0,max=6,step=1,da=1,u='n0')],calc=dict(p="12*1.15^k",g="12*1.15^k-18"),val=[["Adesso l'azione costa","p","e2"],["Guadagni o perdi","g","+e2"]],ok="p>=18&k<=3",a=dict(k=3),
     fig=barre([["L'hai pagata",[[18,'n']],"18 €"],["Adesso costa",[["min(p,18)",'m'],["max(0,p-18)",'a'],["max(0,18-p)",'c']],"{p|e2}"]],max=28,leg=[['m',"quello che ti resta"],['c',"quello che perdi"],['a',"quello che guadagni"]])))]),
  domanda("Un'acciaieria guadagna 5 € per azione: è l'anno migliore della sua storia. L'azione costa 30 €. Chi la studia prevede che l'anno prossimo guadagnerà 2 €. Un amico dice: «Costa solo 6 volte l'utile, è regalata». Che cosa gli rispondi?",
@@ -148,7 +148,7 @@ L('Az1',5,4,
  fondo=[perche("Da dove viene la crescita?",["U è l'utile di un anno, B il **patrimonio netto**: quello che resta ai soci, tolti i debiti","b è la **quota trattenuta**: la parte dell'utile che resta in azienda. Il resto va ai soci","il **ROE** è U diviso B. Resta uguale, anche sui soldi nuovi","l'azienda non crea azioni, e i debiti crescono al passo del patrimonio"],
    [(r"\Delta B=b\,U","l'azienda tiene b dell'utile, e i soldi dei soci crescono di quella cifra"),(r"\Delta U=ROE\times b\,U","i soldi nuovi rendono come quelli vecchi: l'anno dopo c'è questo utile in più"),(r"g=\dfrac{\Delta U}{U}=ROE\times b","dividi per l'utile di partenza: è la crescita che l'azienda si paga da sola"),(r"b=1-d","d è la **quota distribuita**, cioè la parte che va in dividendi. Se distribuisci tutto, b è zero e non cresci")],
    "Prova con Velonda, azienda inventata. Mettiamo un utile di 15 milioni e un patrimonio di 120, con il 60% dell'utile versato ai soci.\n#il ROE|15 ÷ 120|12,5%\n#trattiene|15 × (1 − 60%)|6 milioni\n#rendono|6 × 12,5%|0,75 milioni\n#la crescita|0,75 ÷ 15|5%\n#con la formula|12,5% × 40%|5%",
-   "Chi cresce di più deve trovare altri soldi: debiti nuovi o azioni nuove. Oppure deve far rendere di più quelli che ha, ma il ROE non può salire per sempre."),
+   "Chi vuole crescere di più può dare meno dividendi. Se non basta, deve trovare altri soldi: debiti nuovi o azioni nuove. Oppure deve far rendere di più quelli che ha, ma il ROE non può salire per sempre."),
   quandono("Quando un P/E basso inganna","Il P/E ha due numeri, e quello sotto può essere strano. Prima di fidarti, guarda che utile è.",
    [("L'anno migliore di una ciclica","Una **ciclica** vende molto meno quando l'economia va male. Nell'anno buono l'utile è gonfio, e il P/E sembra basso proprio quando sta per scendere."),
     ("Un guadagno che non si ripete","Un'azione costa 36 € e guadagna 9 €, ma 5 vengono da un terreno venduto.\n#come lo leggi|36 ÷ 9|4 volte\n#senza il terreno|36 ÷ (9 − 5)|9 volte"),
@@ -159,7 +159,7 @@ L('Az1',5,4,
   spiega(("Che cos'è il P/E atteso?",["il prezzo di oggi diviso l'utile previsto per l'anno prossimo"]),
    ("Perché 20 volte può costare meno di 10?",["se l'utile cresce, lo stesso prezzo pesa ogni anno di meno"]),
    ("Quando un P/E basso è una trappola?",["quando l'utile sta per scendere","quando dentro c'è un guadagno che non torna"]),
-   ("Un'azione costa 33 €. L'utile è 2 € e cresce del 10% l'anno. Quante volte paghi l'utile previsto tra un anno?",r"\dfrac{33}{2\times1{,}10}","15 volte","Prima l'utile dell'anno prossimo, poi la divisione.\n#l'utile previsto|2 × 1,10|2,20 €\n#quante volte|33 ÷ 2,20|15"))],
+   ("Un'azione costa 42 €. L'utile è 2,50 €, e si prevede che cresca del 20%. Quante volte paghi l'utile previsto tra un anno?",r"\dfrac{42}{2{,}50\times1{,}20}","14 volte","Prima l'utile dell'anno prossimo, poi la divisione.\n#l'utile previsto|2,50 × 1,20|3 €\n#quante volte|42 ÷ 3|14"))],
  adesso="Costa poco o tanto? Prima guardo quanto cresce, e per quanti anni.",scena=[['lumaca','sempre 1 €'],['razzo','+20% l\'anno',1]],serve="Az1.5.2",
  vero="Cerca un'azione su un sito di finanza e trova due numeri: il P/E e il P/E atteso, spesso chiamato «forward P/E». Se il secondo è più basso, chi studia l'azienda prevede un utile in crescita.")
 
@@ -167,7 +167,7 @@ L('Az1',5,4,
 ck(60/40,1.5); ck(60/-4,-15); ck(60/-1,-60); ck(300/20,15); ck(12/15,.8); ck(120/20,6); ck(12/6,2); ck(60/(40*.1),15); ck(12/4,3); ck(500-460,40); ck(36/40,.9); ck(36/(40-10),1.2); ck((25+15+5-10+10)/5,9); ck(90/9,10); ck(90/25,3.6)
 ck(100/(50*.2),10); ck(50/(50*.02),50); ck(42/30,1.4); ck(30/42,.71,.005); ck(90/15,6); ck(6/30,.2); ck(16*.125,2); ck(16*.05,.8); ck(20*.2,4); ck(20*.075,1.5); ck(240/20,12); ck(48/16,3); ck(48/120,.4)
 L('Az1',5,5,
- scommetti("Una giovane azienda inventata affitta bici elettriche. Comprarla tutta costa 60 milioni di euro. Quest'anno ha perso 4 milioni: non c'è un guadagno da guardare.","Per capire se 60 milioni sono tanti, con che cosa li confronti?",
+ scommetti("Una giovane azienda inventata affitta bici elettriche. Tutte le sue **azioni**, cioè le sue parti, costano 60 milioni di euro. Quest'anno ha perso 4 milioni.","Per capire se 60 milioni sono tanti, con che cosa li confronti?",
   ["Con i soldi che ha perso","Con le sue vendite di un anno","Con quanto costava un anno fa"],1,
   "Con le vendite: quelle ci sono anche quando l'azienda perde. Da sole, però, non bastano.",esito="Li confronti"),
  guarda(fig('foglio',titolo="Velonda",schermo=["20 milioni di azioni","12 €","il prezzo di un'azione"],righe=[["Utile per azione","0,75 €"],["Prezzo ÷ utile, P/E","16",'tot'],["Vendite per azione","15 €"],["Prezzo ÷ vendite, P/S","0,8",'tot'],["Patrimonio per azione","6 €"],["Prezzo ÷ patrimonio, P/B","2",'tot']]),None,None),
@@ -177,16 +177,16 @@ L('Az1',5,5,
   ["Un'acciaieria, un anno ricca e uno in perdita","L'utile medio di tanti anni","Un anno solo inganna: quello ricco la fa sembrare economica, quello brutto non dà un numero."],
   ["Supermercati, quasi lo stesso utile ogni anno","L'utile di quest'anno","Se l'utile è regolare, il P/E funziona bene."],
   ["Un'azienda che chiude e vende i suoi palazzi","Quanto resta, venduto tutto e pagati i debiti","Non guadagnerà più niente. Contano solo i soldi che restano ai soci alla fine."]]),
- domanda("Due aziende vendono per 50 milioni l'anno. Alfa fa programmi per computer: di ogni 100 € che incassa, ne guadagna 20. Beta vende cibo, e ne guadagna 2. Comprare tutta Alfa costa 100 milioni, tutta Beta 50. Quale paghi meno volte il suo guadagno?",
+ domanda("Due aziende vendono per 50 milioni l'anno. Alfa fa programmi per computer: di ogni 100 € che incassa, ne guadagna 20. Beta vende cibo, e ne guadagna 2. Tutte le azioni di Alfa costano 100 milioni, quelle di Beta 50. Quale delle due costa meno volte il suo guadagno?",
   [("Alfa: 10 volte",1),("Beta: una volta sola","-"),("Uguale: vendono lo stesso","-")],"-","-"),
  nome("P/S e P/B","-",[("prezzo e vendite, Velonda",r"\D{0{,}8}=\dfrac{\A{12}}{\B{15}}"),("con le lettere",r"\D{P/S}=\dfrac{\A{P}}{\B{s}}"),("prezzo e patrimonio, Velonda",r"\D{2}=\dfrac{\A{12}}{\C{6}}"),("con le lettere",r"\D{P/B}=\dfrac{\A{P}}{\C{b}}")],
   [("P","il prezzo di un'azione"),("s","i ricavi per azione: le vendite di un anno, divise per il numero di azioni"),("b","il patrimonio netto per azione: quello che resta ai soci, diviso per il numero di azioni")],ritorno="Per l'azienda in perdita usi le vendite: 60 ÷ 40 = 1,50 € per ogni euro venduto.",
   esame=[("prezzo su patrimonio netto","price-to-book ratio, P/B"),("prezzo su ricavi","price-to-sales ratio, P/S"),("prezzo su cassa","price-to-cash-flow ratio, P/CF"),("patrimonio netto per azione","book value per share")]),
  piana=d3("Tolti i debiti, ai soci di un'azienda resta un patrimonio di 30 € per azione. Un'azione costa 42 €. Quante volte paghi il patrimonio?",[("1,4 volte",1),("12 volte","-"),("0,71 volte","-")],"-","-"),
- tosta=d3("Una giovane azienda in perdita costa 90 milioni e vende per 30 milioni l'anno. Tu pagheresti al massimo 15 volte l'utile. Se le vendite restano queste, quanto dovrà guadagnare di ogni 100 € venduti?",[("20 €",1),("6 €","-"),("33 €","-")],"-","-"),
+ tosta=d3("Una giovane azienda è in perdita. Le sue azioni costano in tutto 90 milioni, e vende per 30 milioni l'anno. Tu pagheresti al massimo 15 volte l'utile. Se le vendite restano queste, quanto dovrà guadagnare di ogni 100 € venduti?",[("20 €",1),("6 €","-"),("33 €","-")],"-","-"),
  fondo=[perche("Perché un'azienda ha un P/B alto e un'altra basso?",["P è il prezzo di un'azione, u l'utile, b il patrimonio netto, s i ricavi: tutti per azione","il **ROE** è u diviso b: quanto rendono i soldi dei soci","il margine m è u diviso s: quanto resta di ogni euro venduto","l'utile è sopra zero"],
    [(r"\dfrac{P}{b}=\dfrac{P}{u}\times\dfrac{u}{b}","moltiplichi e dividi per u: il risultato non cambia"),(r"P/B=P/E\times ROE","chi fa rendere di più i soldi dei soci ha un P/B più alto, a parità di P/E"),(r"\dfrac{P}{s}=\dfrac{P}{u}\times\dfrac{u}{s}","lo stesso trucco, con le vendite al posto del patrimonio"),(r"P/S=P/E\times m","chi tiene di più di ogni euro venduto ha un P/S più alto")],
-   "Pedalta e Nordciclo sono inventate come Velonda, e fanno bici. Mettiamo che i soldi dei soci rendano il 12,5% a Velonda, il 20% a Pedalta e il 7% a Nordciclo.\n#Velonda, P/B|16 × 12,5%|2\n#Pedalta, P/B|20 × 20%|4\n#Nordciclo, P/B|10 × 7%|0,7\nAdesso il margine. Mettiamo 5% per Velonda, 7,5% per Pedalta, 4% per Nordciclo.\n#Velonda, P/S|16 × 5%|0,8\n#Pedalta, P/S|20 × 7,5%|1,5\n#Nordciclo, P/S|10 × 4%|0,4\nPedalta costa di più su tutti i metri, ma guadagna di più su ogni euro.",
+   "Pedalta e Nordciclo sono inventate come Velonda, e fanno bici. Mettiamo che i P/E siano 16 per Velonda, 20 per Pedalta e 10 per Nordciclo. Mettiamo poi che i soldi dei soci rendano il 12,5% a Velonda, il 20% a Pedalta e il 7% a Nordciclo.\n#Velonda, P/B|16 × 12,5%|2\n#Pedalta, P/B|20 × 20%|4\n#Nordciclo, P/B|10 × 7%|0,7\nAdesso il margine. Mettiamo 5% per Velonda, 7,5% per Pedalta, 4% per Nordciclo.\n#Velonda, P/S|16 × 5%|0,8\n#Pedalta, P/S|20 × 7,5%|1,5\n#Nordciclo, P/S|10 × 4%|0,4\nPedalta costa di più su tutti i metri, ma guadagna di più su ogni euro.",
    "Un P/B alto con un ROE basso è il caso da guardare meglio: paghi tanto un patrimonio che rende poco. Un ROE può però essere alto solo per i tanti debiti."),
   quandono("Quando ogni metro aiuta, e quando inganna","Nessun metro basta da solo. Ognuno nasconde qualcosa.",
    [("P/B, il patrimonio","Aiuta con banche e assicurazioni. Inganna con chi vive di idee: un marchio costruito in casa di solito non è scritto nel patrimonio."),
@@ -197,13 +197,13 @@ L('Az1',5,5,
   spiega(("Che cosa dicono P/S e P/B?",["P/S: quanto paghi ogni euro di vendite","P/B: quanto paghi ogni euro di patrimonio"]),
    ("Perché il P/E non va bene per chi perde?",["l'utile è sotto zero","un numero di volte negativo non si può confrontare"]),
    ("Quando un P/S basso inganna?",["quando di ogni euro venduto non resta quasi niente"]),
-   ("Un'azienda costa 48 milioni. Vende per 120 e ha un patrimonio di 16. Quanto fanno P/S e P/B?",r"\dfrac{48}{120}\qquad\dfrac{48}{16}","0,4 e 3","Il prezzo sta sempre sopra. Sotto cambia che cosa guardi.\n#P/S|48 ÷ 120|0,4\n#P/B|48 ÷ 16|3"))],
+   ("Tutte le azioni di un'azienda costano 48 milioni. Vende per 120 e ha un patrimonio di 16. Quanto fanno P/S e P/B?",r"\dfrac{48}{120}\qquad\dfrac{48}{16}","0,4 e 3","Il prezzo sta sempre sopra. Sotto cambia che cosa guardi.\n#P/S|48 ÷ 120|0,4\n#P/B|48 ÷ 16|3"))],
  adesso="Prima guardo che azienda è. Poi scelgo il metro.",scena=[['bici','perde soldi'],['metro','quale uso?',1]],serve="Az1.5.2",
  vero="Cerca una banca e un'azienda di tecnologia su un sito di finanza. Per tutte e due leggi P/E, P/B e P/S. Quale numero è più diverso, e perché? Se il P/E manca, di solito l'azienda ha perso soldi.")
 
 # ------------------------------------------------------------------ 6. tutta l'azienda: azioni, più debiti, meno cassa
 ck(20*12+80-20,300); ck(300/30,10); ck(210+200-30,380); ck(380/47.5,8); ck((16-10)/10,.6); ck((10-8)/8,.25); ck((210-(380*.8-170))/210,.362,.0001); ck(90+30+16-10,126); ck(126/18,7); ck(90/18,5)
-ck((60+70-10)/15,8); ck(60/10,6); ck(60/5,12); ck(65+25-5,85); ck((450-120+30)/20,18); ck((300+250-30)/40,13); ck((24-200*.05)*.75,10.5); ck(300-200+20,120); ck(120/10.5,11.43,.005); ck((9.67*30-60)/20,11.5,.006); ck(170/15,11.33,.004); ck((150+60-30)/20,9)
+ck((60+70-10)/15,8); ck(60/10,6); ck(60/5,12); ck(65+25-5,85); ck((450-120+30)/20,18); ck((300+250-30)/40,13); ck((24-200*.05)*.75,10.5); ck(300-200+20,120); ck(120/10.5,11.43,.005); ck((9.67*30-60)/20,11.5,.006); ck(170/15,11.33,.004); ck((160+75-15)/20,11)
 L('Az1',5,6,
  stima("Vuoi comprare tutta Velonda, azienda inventata che fa bici. Tutte le sue parti, le **azioni**, costano insieme 240 milioni di euro. Velonda deve 80 milioni alle banche, e ha 20 milioni in cassa.","Quanti milioni ti costa davvero?",200,400,10,300,5,"milioni",
   "300 milioni. Paghi le azioni e ti prendi i debiti. Però anche i soldi in cassa diventano tuoi.",esito="Ti costa"),
@@ -222,7 +222,7 @@ L('Az1',5,6,
    scrivi("Le azioni costano 90 milioni, e in cassa ce ne sono 10. Quanto costa tutta l'azienda?",126,"milioni",r=["Tutta l'azienda","126 milioni",'tot'],ok="#in milioni|90 + 46 − 10|126",no="Parti dalle azioni. Aggiungi i 46 milioni di debiti, poi togli la cassa."),
    scrivi("Prima di ammortamenti, interessi e tasse guadagna 18 milioni l'anno: è l'EBITDA. Quante volte lo paghi?",7,"volte",r=["Quante volte l'EBITDA","7"],ok="#quante volte|126 ÷ 18|7",no="Quante volte ci stanno 18 milioni in 126?"),
    passo("Una rivale ha azioni per 90 milioni e lo stesso EBITDA, 18 milioni. Non ha debiti e non ha cassa. Quale paghi di meno?",[("La rivale: 5 volte l'EBITDA",1),("Uguale: le azioni costano lo stesso","Le azioni sì. Ma con Biscotti Alba ti prendi anche i debiti."),("Biscotti Alba: ha soldi in cassa","Ha 10 milioni in cassa, ma ne deve 46.\n#in più, da coprire|46 − 10|36")],ok="La rivale costa solo le sue azioni.\n#quante volte|90 ÷ 18|5")])]),
- domanda("Salto e Scatto hanno palestre. Le azioni costano 60 milioni, 12 volte l'utile, per tutte e due. Prima di ammortamenti, interessi e tasse Salto guadagna 10 milioni, senza debiti né cassa. Scatto 15, ma ha 70 milioni di debiti e 10 in cassa. Con i debiti, chi costa meno volte quel guadagno?",
+ domanda("Salto e Scatto hanno palestre. Le azioni di ognuna costano 60 milioni, 12 volte l'utile. Prima di ammortamenti, interessi e tasse Salto guadagna 10 milioni, e non ha debiti né cassa. Scatto 15, con 70 di debiti e 10 in cassa. Contando debiti e cassa, quale costa meno volte quel guadagno?",
   [("Salto: 6 volte",1),("Scatto: 4 volte","-"),("Uguale: 12 volte tutte e due","-")],"-","-"),
  nome("Valore d'impresa","-",[("tutta Velonda, in milioni",r"\A{300}=\B{240}+\C{80}-\D{20}"),("con le lettere",r"\A{EV}=\B{E}+\C{D}-\D{C}"),("quante volte l'EBITDA",r"\E{10}=\dfrac{\A{300}}{30}"),("con le lettere",r"\E{m}=\dfrac{\A{EV}}{EBITDA}")],
   [("EV","il valore d'impresa, dall'inglese «enterprise value»"),("E","quanto costano tutte le azioni"),("D","i debiti finanziari: quelli su cui si pagano interessi"),("C","i soldi in cassa"),("m","quante volte paghi l'EBITDA, il guadagno prima di ammortamenti, interessi e tasse")],conto="Ti costa",
@@ -234,7 +234,7 @@ L('Az1',5,6,
    "Prova con Velonda. Mettiamo che l'attività valga sempre 300 milioni, con un risultato operativo di 24, interessi al 5% e tasse al 25%. Velonda prende altri 120 milioni in prestito e li dà ai soci. I debiti salgono da 80 a 200, la cassa resta 20.\n#le azioni valgono|300 − 200 + 20|120\n#gli interessi|200 × 5%|10\n#l'utile|(24 − 10) × (1 − 25%)|10,5\n#il P/E|120 ÷ 10,5|11,4\n#il valore d'impresa sull'EBITDA|(120 + 200 − 20) ÷ 30|10\nIl P/E scende da 16 a 11,4, e l'azienda fa le stesse bici.",
    "È un modello. Nella realtà gli interessi fanno pagare meno tasse, e questo alza un po' il valore. Troppi debiti però lo abbassano, perché l'azienda può fallire. Quindi anche V si muove, ma molto meno del P/E."),
   quandono("Come si sceglie con chi confrontarla, senza barare","Il numero di volte serve solo se lo metti accanto a quello di aziende simili. E le simili le scegli tu.",
-   [("Scegli solo la rivale che ti fa comodo","Mettiamo che Pedalta, altra azienda inventata di bici, costi 11,33 volte l'EBITDA, e Nordciclo 8. Velonda ne ha 30 milioni, e 60 di debiti tolta la cassa.\n#solo con Pedalta|(11,33 × 30 − 60) ÷ 20|14 €\n#solo con Nordciclo|(8 × 30 − 60) ÷ 20|9 €\nPrima si scrive la lista, poi si guardano i numeri."),
+   [("Scegli solo la rivale che ti fa comodo","Mettiamo che Pedalta, altra azienda inventata di bici, costi 11,33 volte l'EBITDA, e Nordciclo 8. Velonda ne ha 30 milioni, e 60 di debiti tolta la cassa.\n#solo con Pedalta, circa|(11,33 × 30 − 60) ÷ 20|14 €\n#solo con Nordciclo|(8 × 30 − 60) ÷ 20|9 €\nPrima si scrive la lista, poi si guardano i numeri."),
     ("Una delle simili ha un numero strano","Prova con cinque aziende a 7, 8, 9, 10 e 41 volte.\n#la media|(7 + 8 + 9 + 10 + 41) ÷ 5|15\nNessuna delle prime quattro ci somiglia. Meglio la **mediana**, il numero che sta a metà della fila: 9."),
     ("Le macchine si consumano in fretta","L'EBITDA non toglie gli ammortamenti. Chi deve rifare gli impianti ogni tre anni sembra economico, e non lo è. Allora si divide per il risultato operativo.\n#Velonda|300 ÷ 24|12,5"),
     ("Ci sono altri che vengono prima di te","Alcune aziende hanno azioni privilegiate, pagate prima delle altre, o soci esterni in una società che controllano. Anche quelle parti si aggiungono. Prova con 500 di azioni, 150 di debiti, 30 di privilegiate, 20 dei soci esterni e 50 in cassa.\n#in milioni|500 + 150 + 30 + 20 − 50|650"),
@@ -244,15 +244,15 @@ L('Az1',5,6,
   spiega(("Che cos'è il valore d'impresa?",["quanto costano le azioni, più i debiti finanziari, meno i soldi in cassa"]),
    ("Perché si toglie la cassa?",["chi compra l'azienda si prende anche quei soldi","può usarli subito per ridare una parte dei debiti"]),
    ("Quando il P/E inganna?",["quando confronti due aziende con debiti molto diversi"]),
-   ("Le azioni di un'azienda costano 150 milioni, i debiti finanziari sono 60, la cassa 30, l'EBITDA 20. Quante volte paghi l'EBITDA?",r"\dfrac{150+60-30}{20}","9 volte","Prima quanto costa tutta, poi la divisione.\n#tutta l'azienda|150 + 60 − 30|180\n#quante volte|180 ÷ 20|9"))],
+   ("Le azioni di un'azienda costano 160 milioni, i debiti finanziari sono 75, la cassa 15, l'EBITDA 20. Quante volte paghi l'EBITDA?",r"\dfrac{160+75-15}{20}","11 volte","Prima quanto costa tutta, poi la divisione.\n#tutta l'azienda|160 + 75 − 15|220\n#quante volte|220 ÷ 20|11"))],
  adesso="Azioni, più prestiti, meno cassa: così so quanto costa tutta.",scena=[['fabbrichetta','azioni: 240'],['banca','debiti: 80'],['cassaforte','cassa: 20',1]],serve="Az1.5.4",
- vero="Cerca un'azienda che conosci su un sito di finanza. Trova la capitalizzazione e il «valore d'impresa», spesso scritto «Enterprise Value». Se il secondo è molto più alto, l'azienda ha più debiti che soldi in cassa. Se è più basso, è il contrario.",fonti=[IFRS16])
+ vero="Cerca un'azienda che conosci su un sito di finanza. Trova la capitalizzazione e il «valore d'impresa», spesso scritto «Enterprise Value». Se il secondo è più alto, di solito l'azienda ha più debiti che soldi in cassa. Se è più basso, è il contrario.",fonti=[IFRS16])
 
 # ------------------------------------------------------------------ 7. un euro domani, un euro ogni anno, un euro che cresce
 ck(1/1.1,.91); ck(1/1.21,.83); ck(1/1.331,.75); ck(1/1.1**10,.39); ck(1/.1,10); ck(1/(.10-.05),20); ck(1/(.10-.04),16.67); ck(.48/(.09-.05),12); ck(.48/(.09-.04),9.6); ck(.48/.09,5.33); ck((20-16.67)/20,.167,.0006)
 ck(sum(1.05**(k-1)/1.10**k for k in range(1,1500)),20); ck(sum(.48*1.05**(k-1)/1.09**k for k in range(1,1500)),12)   # la seconda strada: sommando gli anni uno per uno
 ck(2/(.08-.04),50); ck(2/(.08-.055),80); ck(2/(.08-.045),57.14); ck(2/.08,25); ck(2/(.08-.005),26.67); ck(2/(.08-.06),100); ck(2.4/(.08-.02),40); ck(2.4/.08,30); ck(2.4/.10,24); ck(4.9/.07,70); ck(4.9*7,34.3); ck(4.9/1.07,4.58); ck(.07-1/25,.03); ck(1500/.06,25000); ck(1500/.08,18750); ck(2/.10,20); ck(1/.04,25)
-ck(.48/1.09,.4404,.0001); ck(1.05/1.09,.9633,.0001); ck(.6*15/.6,15); ck(.60/(.09-.05),15); ck(.60/(.09-.03),10); ck(1.05**100,131.5,.01); ck(1.02**100,7.24,.01); ck(.45*1.05/.04,11.81); ck(2.7/.09,30); ck(.48/.05,9.6); ck(.48/.06,8)
+ck(.48/1.09,.4404,.0001); ck(1.05/1.09,.9633,.0001); ck(.6*15/.6,15); ck(.60/(.09-.05),15); ck(.60/(.09-.03),10); ck(1.05**100,131.5,.01); ck(1.03**100,19.22,.01); ck(1.05/.04,26.25); ck(2.7/.09,30); ck(.48/.05,9.6); ck(.48/.06,8)
 L('Az1',5,7,
  stima("Immagina un foglio che ti paga 1 € tra un anno. Poi ti paga ogni anno, per sempre, e ogni volta il 5% in più. Tu, con altri investimenti rischiosi uguali, puoi guadagnare il 10% l'anno.","Quanti euro lo paghi al massimo, oggi?",0,50,1,20,2,"€",
   "20 €. Se ti pagasse sempre 1 €, senza crescere, ne varrebbe 10. La crescita raddoppia il prezzo.",esito="Vale"),
@@ -277,8 +277,8 @@ L('Az1',5,7,
    "Se g arriva a r, i pezzi non si rimpiccioliscono più e la somma non finisce. E d, r, g non sono indipendenti: per crescere di più, di solito l'azienda deve tenersi più utile, e allora d scende."),
   quandono("Quando questo conto inganna","È comodo perché ha solo tre numeri. Due però sono previsioni, e uno è una previsione per sempre.",
    [("L'azienda cresce più di quanto chiedi","Prova con Pedalta, che è piccola e inventata: cresce del 15%, e Nora chiede l'11%.\n#quello che resta|11% − 15%|−4%\nUn prezzo negativo non esiste. Nessuno cresce del 15% per sempre: i primi anni si fanno uno per uno."),
-    ("Il 5% per sempre è tanto","Mettiamo che i prezzi e l'economia crescano insieme del 2% l'anno. In cento anni si moltiplica cento volte.\n#l'azienda, al 5%|1,05^100|131,5\n#tutto il resto, al 2%|1,02^100|7,2\nPrima o poi l'azienda sarebbe più grande del suo Paese. Con il 3%, Velonda varrebbe molto meno.\n#con il 3%|0,48 ÷ (9% − 3%)|8 €"),
-    ("Usi il dividendo sbagliato","Sopra va quello che arriva **tra un anno**. Mettiamo che l'ultimo pagato fosse 0,45 €: prima lo fai crescere.\n#tra un anno|0,45 × (1 + 5%)|0,4725 €\n#vale|0,4725 ÷ (9% − 5%)|11,81 €"),
+    ("Il 5% per sempre è tanto","Mettiamo che i prezzi salgano del 2% l'anno e l'economia dell'1%: in tutto circa il 3%. In cento anni si moltiplica cento volte.\n#l'azienda, al 5%|1,05^100|131,5\n#tutto il resto, al 3%|1,03^100|19,2\nPrima o poi l'azienda sarebbe più grande del suo Paese. Con il 3%, Velonda varrebbe molto meno.\n#con il 3%|0,48 ÷ (9% − 3%)|8 €"),
+    ("Usi il dividendo sbagliato","Sopra va quello che arriva **tra un anno**. Mettiamo un'altra azienda, che ha appena pagato 1 €. Prima lo fai crescere.\n#tra un anno|1 × (1 + 5%)|1,05 €\n#vale|1,05 ÷ (9% − 5%)|26,25 €\n#con il dividendo vecchio|1 ÷ (9% − 5%)|25 €"),
     ("I titoli di Stato rendono di più","Allora anche da un'azione chiedi di più. Mettiamo il 10% al posto del 9.\n#vale|0,48 ÷ (10% − 5%)|9,60 €\nL'azienda è la stessa, e l'azione vale il 20% in meno."),
     ("L'azienda non paga dividendi","Non vuol dire che vale zero. Si guarda quanto potrebbe pagare: lo fa la prossima lezione, in «A fondo».")],
    "Chi lo usa sul serio prova più crescite e più rendimenti, e scrive tra quali due prezzi sta il valore. Una cifra con due decimali sembra precisa, ma non lo è."),
@@ -287,14 +287,14 @@ L('Az1',5,7,
    ("Quando il conto non si può fare?",["quando la crescita è uguale o più alta di quello che chiedi","quando i pagamenti non crescono in modo regolare"]),
    ("Un'azione paga 2,70 € tra un anno, poi cresce del 2% l'anno. Chiedi l'11%. Quanto vale?",r"\dfrac{2{,}70}{11\%-2\%}","30 €","Prima la sottrazione, poi la divisione.\n#puoi prendere|11% − 2%|9%\n#vale|2,70 ÷ 9%|30 €"))],
  adesso="Tolgo la crescita da quello che chiedo, poi divido il primo euro.",scena=[['clessidra','tra un anno'],['pianta','+5% ogni anno',1]],serve="Az1.5.1",
- vero="Prendi una cosa che paghi ogni anno, per esempio un abbonamento. Dividi la spesa di un anno per il 5%: è quanto dovresti avere da parte, al 5% l'anno, perché si pagasse da sola per sempre. Quanto ti fa?")
+ vero="Prendi una cosa che paghi ogni anno, per esempio un abbonamento. Dividi la spesa di un anno per il 5%: è quanto dovresti avere da parte, al 5% l'anno, perché si pagasse da sola per sempre, se il prezzo non sale e senza contare le tasse. Quanto ti fa?")
 
 # ------------------------------------------------------------------ 8. nove, dodici, quindici: tre domande
 ck(5000/.10,50000); ck(2000/.10,20000); ck(150+30+110+20,310); ck((310-130)/20,9); ck(6/.10,60); ck(60/20,3); ck(310/20,15.5); ck((9+12+15)/3,12); ck((9+12+18)/3,13); ck(.8/(.09-.05),20); ck(.8/(.09-.04),16); ck((20+13)/2,16.5)
 ck((6+10+20)/3,12); ck((90-35)/5,11); ck(90/5,18); ck((90+35)/5,25); ck(.10-1.5/25,.04); ck(.10-1.5/30,.05); ck(600/.04,15000); ck((12-4)/(9-4),1.6); ck(100-40,60); ck(1.3/.065,20); ck(8/.08/4,25)
 ck(.48/1.09+.51/1.09**2+(.54+.567/.04)/1.09**3,12.23)
 L('Az1',5,8,
- scommetti("Tre persone stimano quanto vale un'**azione** di Velonda, cioè una delle parti uguali dell'azienda. Velonda è inventata, e fa bici. Hanno letto gli stessi conti. La prima dice 9 €, la seconda 12, la terza 15.","Chi ha sbagliato?",
+ scommetti("Tre persone stimano quanto vale un'**azione**, cioè una delle parti uguali, di Velonda, azienda inventata di bici. Hanno letto gli stessi conti. La prima dice 9 €, la seconda 12, la terza 15.","Chi ha sbagliato?",
   ["Almeno due su tre","Chi è più lontano dal prezzo di Borsa","Può darsi nessuno"],2,
   "Può darsi nessuno. Ognuna può aver risposto a una domanda diversa. Adesso vediamo quali.",esito="Ha sbagliato"),
  guarda(fig('colonne',x=["vendo i pezzi","la tengo","la voglio tutta"],s=[["","l",[9,0,0]],["","a",[0,12,12]],["","g",[0,0,3]]],et='e0',max=17,leg=[['l',"le cose di Velonda, meno i debiti"],['a',"i soldi che darà negli anni"],['g',"i risparmi di chi compra tutto"]],lab="Quanto vale un'azione: 9 euro se vendi i pezzi, 12 se la tieni, 15 per chi vuole tutta l'azienda"),None,None),
@@ -324,10 +324,10 @@ L('Az1',5,8,
    "Prova con un'azienda che ha un ROE del 12% e cresce del 4%, mentre i soci chiedono il 9%.\n#sopra|12% − 4%|8%\n#sotto|9% − 4%|5%\n#il P/B giusto|8 ÷ 5|1,6\nOgni euro di patrimonio può valere 1,60 €. Se il ROE scendesse al 7%:\n#il P/B giusto|(7 − 4) ÷ (9 − 4)|0,6\nUn P/B sotto 1, qui, è il prezzo giusto di soldi che rendono poco.",
    "Vale se ROE, crescita e rendimento richiesto restano fermi per sempre. Se il ROE è alto solo per un anno fortunato, il P/B giusto è molto più basso."),
   quandono("Altre strade, per altre aziende","La domanda «quanto mi darà, se la tengo?» si fa in modi diversi, secondo l'azienda.",
-   [("Prima corre, poi rallenta","Si fanno **due fasi**: i primi anni uno per uno, poi un valore finale. Mettiamo che Velonda paghi 0,48, 0,51 e 0,54 €, e poi cresca del 5%.\n#il quarto dividendo|0,54 × 1,05|0,567 €\n#il valore tra tre anni|0,567 ÷ (9% − 5%)|14,175 €\nAdesso porti tutto a oggi.\n#il primo|0,48 ÷ 1,09|0,440 €\n#il secondo|0,51 ÷ 1,09^2|0,429 €\n#il terzo|0,54 ÷ 1,09^3|0,417 €\n#il valore finale|14,175 ÷ 1,09^3|10,946 €\n#+in tutto|somma|12,23 €\nQuasi tutto viene da quello che succede dopo il terzo anno."),
-    ("Non paga dividendi","Si guarda quanto **potrebbe** pagare. Mettiamo 8 milioni l'anno che crescono del 2%, 4 milioni di azioni, e che tu chieda il 10%.\n#tutta l'azienda|8 ÷ (10% − 2%)|100\n#per azione|100 ÷ 4|25 €"),
+   [("Prima corre, poi rallenta","Si fanno **due fasi**: i primi anni uno per uno, poi un valore finale. Mettiamo che Velonda paghi 0,48, 0,51 e 0,54 €, e poi cresca del 5%.\n#il quarto dividendo|0,54 × 1,05|0,567 €\n#il valore tra tre anni|0,567 ÷ (9% − 5%)|14,175 €\nAdesso porti tutto a oggi.\n#il primo|0,48 ÷ 1,09|0,440 €\n#il secondo|0,51 ÷ 1,09^2|0,429 €\n#il terzo|0,54 ÷ 1,09^3|0,417 €\n#il valore finale|14,175 ÷ 1,09^3|10,946 €\n#+in tutto|somma|12,23 €\n#la parte del valore finale|10,946 ÷ 12,23|89,5%\nQuasi tutto viene da quello che succede dopo il terzo anno."),
+    ("Non paga dividendi","Si guarda quanto **potrebbe** pagare. Mettiamo 8 milioni l'anno che crescono del 2%, 4 milioni di azioni, e che tu chieda il 10%.\n#tutta l'azienda, in milioni|8 ÷ (10% − 2%)|100\n#per azione|100 ÷ 4|25 €"),
     ("Un'azione privilegiata","Prende il dividendo prima delle altre, di solito fisso. È un pagamento che resta uguale ogni anno. Mettiamo 1,30 € e un rendimento chiesto del 6,5%.\n#vale|1,30 ÷ 6,5%|20 €"),
-    ("Una società che ha solo palazzi","Qui i pezzi raccontano quasi tutto. Mettiamo palazzi per 100 milioni e debiti per 40.\n#ai soci|100 − 40|60"),
+    ("Una società che ha solo palazzi","Qui i pezzi raccontano quasi tutto. Mettiamo palazzi per 100 milioni e debiti per 40.\n#ai soci, in milioni|100 − 40|60"),
     ("Il confronto con aziende simili","Risponde a un'altra domanda ancora: quanto le paga la gente, oggi? È veloce. Ma se tutto il settore costa troppo, anche la stima esce troppo alta.")],
    "Chi lo fa di mestiere usa almeno due strade. Se le stime sono lontane non fa la media: cerca quale ipotesi le separa."),
   spiega(("Che cos'è il valore patrimoniale?",["quanto valgono oggi le cose di un'azienda, meno i suoi debiti"]),
@@ -340,19 +340,19 @@ L('Az1',5,8,
 # ------------------------------------------------------------------ 9. il caso intero
 ck(15/20,.75); ck(12/.75,16); ck(.75*15,11.25); ck((11.33+8)/2,9.67); ck((9.67*30-80+20)/20,11.5); ck(.48/.03,16); ck(250*12,3000); ck(250*.48,120); ck(270*.74,199.8); ck((12-8)*250,1000)
 ck(15/10,1.5); ck(21/1.5,14); ck(1.5*12,18); ck(210+50-20,240); ck(240/40,6); ck(210/42,5); ck(.68/(.08-.04),17); ck(.68/(.08-.05),22.67); ck(.75*14,10.5)
-ck(45/2.25,20); ck(2.25*1.15**4,3.94,.006); ck(45/3.94,11.4,.03); ck(12-.48/1.09,11.56); ck(26-21,5); ck((18+20+22)/3,20); ck(4000*8,32000); ck(4000/.12,33333,1); ck(40000-33333,6667); ck(.48/(.09-.051),12.31); ck(.48/14,.0343,.0001); ck(33/3,11); ck(.09-.6/15,.05)
+ck(45/2.25,20); ck(2.25*1.15**4,3.94,.006); ck(45/3.94,11.4,.03); ck(12-.48/1.09,11.56); ck(26-21,5); ck((18+20+22)/3,20); ck(4000*8,32000); ck(4000/.12,33333,1); ck(40000-33333,6667); ck(.48/(.09-.051),12.31); ck(.48/14,.0343,.0001); ck(33/3,11); ck(.08-.9/15,.02)
 CAFFE=fig('foglio',titolo="Caffè Lume",schermo=["un'azione costa","21 €","in Borsa"],righe=[["Azioni","10 milioni"],["Utile di un anno","15 milioni"],["EBITDA","40 milioni"],["Debiti con le banche","50 milioni"],["Cassa","20 milioni"],["Dividendo tra un anno","0,68 €"],["Crescita prevista","4% l'anno"]])
 L('Az1',5,9,
  scommetti("Velonda, azienda inventata, fa bici. Un'**azione**, cioè una delle sue parti uguali, costa 12 €: 16 volte quello che guadagna in un anno. Due rivali costano 20 e 10 volte il loro guadagno: in media 15.","Velonda costa troppo?",
   ["Sì: 16 è più di 15","No: 16 è meno di 20","Dipende da quanto crescerà"],2,
   "Dipende da quanto crescerà. A 12 € stai già pagando una crescita del 5% l'anno, per sempre.",esito="Costa troppo?"),
- guarda(barre([["Il prezzo in Borsa",[[12,'g']],"12 €"],["A pezzi, meno i debiti",[[9,'l']],"9 €"],["Pagata come le rivali",[[11.5,'a']],"circa 11,50 €"],["Dividendi che crescono del 4%",[[9.6,'a']],"9,60 €"],["Dividendi che crescono del 5%",[[12,'a']],"12 €"],["Dividendi che crescono del 6%",[[16,'a']],"16 €"],["Per chi la vuole tutta",[[15,'l']],"15 €"]],max=16,leg=[['g',"quanto costa"],['a',"quanto vale, se la tieni"],['l',"le altre due domande"]]),None,None),
+ guarda(barre([["Il prezzo in Borsa",[[12,'g']],"12 €"],["A pezzi, meno i debiti",[[9,'l']],"9 €"],["Pagata come le rivali",[[11.5,'c']],"circa 11,50 €"],["Dividendi che crescono del 4%",[[9.6,'a']],"9,60 €"],["Dividendi che crescono del 5%",[[12,'a']],"12 €"],["Dividendi che crescono del 6%",[[16,'a']],"16 €"],["Per chi la vuole tutta",[[15,'l']],"15 €"]],max=16,leg=[['g',"quanto costa"],['c',"il confronto con le rivali"],['a',"quanto vale, se la tieni"],['l',"a pezzi, o per chi la vuole tutta"]]),None,None),
  fai('prova',"","","",fig=CAFFE,parti=[
   dict(x="",meta="",fatto="Pagata come le rivali costerebbe 18 €. In Borsa costa 21.",titolo="Caffè Lume e le rivali",conto=[
    scrivi("Guadagna 15 milioni, e ha 10 milioni di azioni. Quanto utile tocca a ogni azione?",1.5,"€",r=["Utile per azione","1,50 €"],ok="#utile per azione|15 ÷ 10|1,50 €",no="Dividi l'utile di un anno per il numero di azioni.",tol=.006),
    scrivi("L'azione costa 21 €. Quante volte l'utile?",14,"volte",r=["P/E","14"],ok="#quante volte|21 ÷ 1,50|14",no="Quante volte ci sta 1,50 € in 21?"),
    scrivi("Le rivali costano in media 12 volte l'utile. Quanto costerebbe un'azione di Caffè Lume, a 12 volte?",18,"€",r=["Come le rivali","18 €",'tot'],ok="#a 12 volte|1,50 × 12|18 €",no="Moltiplica l'utile per azione per le volte delle rivali.",tol=.006)]),
-  dict(x="",meta="",fatto="Le rivali costano in media 5 volte l'EBITDA. Anche contando i debiti, Caffè Lume costa un po' più delle altre.",titolo="Tutta l'azienda, debiti compresi",conto=[
+  dict(x="",meta="",fatto="Caffè Lume costa 6 volte l'EBITDA, le rivali 5. Anche contando i debiti, costa un po' più delle altre.",titolo="Tutta l'azienda, debiti compresi",conto=[
    scrivi("Le azioni sono 10 milioni, a 21 € l'una: 210 milioni. Aggiungi 50 di debiti, togli 20 di cassa. Quanti milioni fa?",240,"milioni",r=["Valore d'impresa","240 milioni"],ok="#in milioni|210 + 50 − 20|240",no="Parti da 210, somma i debiti, poi togli la cassa."),
    scrivi("L'EBITDA è 40 milioni. Quante volte lo paghi?",6,"volte",r=["Quante volte l'EBITDA","6"],ok="#quante volte|240 ÷ 40|6",no="Dividi 240 per 40.")]),
   dict(x="",meta="",fatto="Chi paga 21 € deve credere a una crescita più alta del 4%.",titolo="I dividendi, se la tieni",conto=[
@@ -381,7 +381,7 @@ L('Az1',5,9,
   spiega(("Che cosa vuol dire «costa tanto»?",["costa più di quanto stimi che ti darà","la stima dipende dalle tue ipotesi"]),
    ("Perché si usa più di una strada?",["ognuna ha un punto debole diverso","se danno numeri vicini, la stima è più solida"]),
    ("Quando una stima non basta?",["quando non sai dire a quale crescita crede","quando non hai scritto che cosa ti farebbe cambiare idea"]),
-   ("Un'azione costa 15 €. Il dividendo tra un anno è 0,60 €. Chiedi il 9%. A quale crescita sta credendo chi la compra?",r"9\%-\dfrac{0{,}60}{15}","5% l'anno","Prima quanto rende il dividendo, poi la sottrazione.\n#il dividendo sul prezzo|0,60 ÷ 15|4%\n#la crescita|9% − 4%|5%"))],
+   ("Un'azione costa 15 €. Il dividendo tra un anno è 0,90 €. Chi la compra vuole l'8% l'anno. A quale crescita sta credendo?",r"8\%-\dfrac{0{,}90}{15}","2% l'anno","Prima quanto rende il dividendo, poi la sottrazione.\n#il dividendo sul prezzo|0,90 ÷ 15|6%\n#la crescita|8% − 6%|2%"))],
  adesso="Non chiedo più «è cara?». Chiedo: a quale crescita devo credere?",scena=[['raccoglitori','i conti'],['bilancia','cara a 12 €?',1]],serve="Az1.5.7",
  vero="Scegli un'azienda quotata che conosci. Su un foglio scrivi quattro cose: il P/E suo e di due rivali, i debiti e la cassa, quanto cresce il dividendo, e un fatto che ti farebbe cambiare idea. Non serve comprare niente.",fonti=[VENTISEI])
 
@@ -389,7 +389,7 @@ racconto('Az1',5,"Rally ha una bilancia per l'oro, ma sul piatto mette una bici 
  ["distinguere il prezzo di un'azione da quanto vale","scegliere il metro giusto per ogni azienda, e capire quando inganna","stimare quanto vale, e dire a quale crescita crede chi la compra"])
 consegna('Az1-5-1',"Trova l'azione che oggi paghi meno di quanto vale","Tre azioni sono scese da 20 a 14 €, il 30% in meno. Prima del calo la tua stima era 20 € per tutte e tre. Leggi perché sono scese, e rifai la stima.")
 consegna('Az1-5-2',"Ricostruisci il prezzo di un'azione, quest'anno e il prossimo","Ti servono due pezzi: quanto guadagno tocca a ogni azione, e quante volte la gente lo paga. Hai finito quando sai che cosa ha mosso il prezzo.")
-consegna('Az1-5-3',"Dividi la torta: a ogni azione tocca di più o di meno?","La torta è l'utile, cioè quello che resta all'azienda dopo tutti i costi. Gli invitati sono le azioni. Per ogni caso di' che cosa succede alla fetta di una azione.")
+consegna('Az1-5-3',"Dividi la torta: a ogni azione tocca di più o di meno?","La torta è l'utile, cioè quello che resta all'azienda dopo tutti i costi. Gli invitati sono le azioni. Parti sempre da 1 € di utile per azione. Per ogni caso di' che cosa succede alla fetta di una azione.")
 consegna('Az1-5-4',"Scopri quanta crescita stai pagando, e che cosa perdi se si ferma")
 consegna(('Az1-5-4',0),"Trova la crescita più bassa che in cinque anni ti porta a 12 volte l'utile","Due azioni guadagnano 1 € l'anno. Una costa 12 €, e il suo utile resta fermo. L'altra costa 18 €, e il suo utile cresce.","Al massimo 12 volte, con meno crescita possibile")
 consegna(('Az1-5-4',1),"Trova quanti anni deve durare la crescita perché tu non perda","Hai pagato 18 € un'azione con 1 € di utile, che cresce del 15% l'anno. Quando si ferma, la gente la paga solo 12 volte l'utile.","Almeno 18 €, con meno anni possibile")
@@ -403,5 +403,5 @@ consegna(('Az1-5-7',1),"Abbassa la crescita finché hai perso almeno 20 €","Ha
 consegna('Az1-5-8',"Difendi la tua stima: cambiala solo se è sbagliato un numero","Vuoi tenere per anni 50 azioni di una società di traghetti, inventata. Dividendo tra un anno 0,80 €, crescita 5%, tu chiedi il 9%: 0,80 ÷ (9% − 5%) = 20 €. Altri due analisti ti criticano. Hai finito quando hai risposto a tutti.")
 consegna('Az1-5-9',"Studia Caffè Lume da solo, e scrivi se 21 € sono tanti")
 consegna(('Az1-5-9',0),"Trova quanto costerebbe, se la pagassero come le rivali","Caffè Lume è un'azienda inventata, mai vista prima. I dati sono tutti nella sua pagina.")
-consegna(('Az1-5-9',1),"Conta anche i debiti, poi confronta","Il valore d'impresa sono le azioni, più i debiti con le banche, meno la cassa. L'EBITDA è il guadagno prima di ammortamenti, interessi e tasse.")
+consegna(('Az1-5-9',1),"Conta anche i debiti, poi confronta","Il valore d'impresa sono le azioni, più i debiti con le banche, meno la cassa. L'EBITDA è il guadagno prima di ammortamenti, interessi e tasse. Le rivali costano in media 5 volte l'EBITDA.")
 consegna(('Az1-5-9',2),"Stima quanto vale per chi la tiene","Togli la crescita da quello che chiedi, poi dividi il primo dividendo. Tu vuoi guadagnare l'8% l'anno.")
