@@ -1,6 +1,6 @@
 """Fo1, capitolo 6, «Come li metto insieme?». L'orchestra.
 Che cosa invecchia: il peso delle prime dieci aziende dell'indice MSCI World (nella 1, al 30 ottobre 2026), il 26% sui guadagni (nella 2, ogni gennaio).
-Ottavino, Fagotto, Viola e le altre sono aziende inventate; Concerto, Quartetto, Bolero e Valzer fondi inventati. Nora ha 250 azioni Velonda a 12 €: 3.000 €, come in tutta l'app."""
+Ottavino, Fagotto, Viola e le altre sono aziende inventate; Bolero e Valzer fondi inventati. Nora ha 250 azioni Velonda a 12 €: 3.000 €, come in tutta l'app."""
 from scrivi import *
 MSCI=("MSCI World, scheda dell'indice al 30 ottobre 2026: 1.248 aziende, le prime dieci pesano il 26,58%","https://www.msci.com/documents/10199/cad25553-6265-4a1b-9942-cb5be891015d")
 ART52=("Direttiva 2009/65/CE, articolo 52: quanto può mettere un fondo in una sola azienda (ESMA, Interactive Single Rulebook)","https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ucits/article-52")
@@ -9,7 +9,7 @@ VENTISEI=("Agenzia delle Entrate, circolare 19/E del 27 giugno 2014: il 26% sui 
 MINUS=("Banca d'Italia, quando le perdite sugli investimenti riducono le imposte","https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/minusvalenze-quando-le-perdite-sugli-investimenti-riducono-le-imposte/")
 
 # ------------------------------------------------------------------ 1. la stessa azienda, due volte
-ck(50*.04+50*.20,12); ck(12/4,3); ck(80*.04+20*.20,7.2); ck(3000*.06+1000*.16,340); ck(.4*.05+.6*.1,.08); ck((3000+2000*.05)/5000,.62)
+ck(50*.04+50*.20,12); ck(12/4,3); ck(80*.04+20*.20,7.2); ck(3000*.06+1000*.16,340); ck(.25*.08+.75*.12,.11); ck((3000+2000*.05)/5000,.62)
 VP=(.12*.4)**2+2*.6*.12*.4*.88*.16+(.88*.16)**2; ck(VP,.03024,.00001); ck(((.12*.4)**2+.6*.12*.4*.88*.16)/VP,.21,.001)
 L('Fo1',6,1,
  stima("Hai un fondo che compra azioni, cioè pezzi di aziende, di tutto il mondo. Di ogni 100 € ne mette 4 in Ottavino, che fa programmi per computer. Ne aggiungi uno che compra solo tecnologia, e in Ottavino ne mette 20. Dividi i tuoi soldi a metà.","Adesso, di ogni 100 € tuoi, quanti sono in Ottavino?",0,40,1,12,1,"€",
@@ -17,7 +17,7 @@ L('Fo1',6,1,
  guarda(barre([["Solo il fondo mondo",[[4,'a'],[96,'n',"altre aziende"]],"4 €"],["Solo il fondo tecnologia",[[20,'l',"20"],[80,'n',"altre aziende"]],"20 €"],["Metà e metà",[[2,'a'],[10,'l'],[88,'n',"altre aziende"]],"12 €"],["80 € e 20 €",[[3.2,'a'],[4,'l'],[92.8,'n',"altre aziende"]],"7,20 €"]],max=100,leg=[['a',"in Ottavino, dal fondo mondo"],['l',"in Ottavino, dal fondo tecnologia"]]),None,None),
  fai('indagine',"Hai metà dei soldi nel fondo Bolero. Le sue aziende più grandi: Fagotto 5%, Viola 4%, Arpa 3%, Cembalo 2%. Stai per comprare anche il fondo Valzer. Un'azienda può avere due tipi di azioni, con un nome un po' diverso.","Tocca le aziende di Valzer che hai già dentro Bolero","",
   indizi=dict(titolo="Fondo Valzer · le aziende più grandi",righe=[
-   ["Fagotto","12%",1,"-"],["Timpano","9%",0,"-"],["Viola, azioni di classe C","8%",1,"-"],["Arpa","6%",1,"-"],["Violoncello","5%",0,"-"],["Cembalo","4%",1,"-"],["Organo","3%",0,"-"]])),
+   ["Fagotto","11%",1,"-"],["Timpano","9%",0,"-"],["Viola, azioni di classe C","8%",1,"-"],["Arpa","6%",1,"-"],["Violoncello","5%",0,"-"],["Cembalo","4%",1,"-"],["Organo","3%",0,"-"]])),
  domanda("Hai 3.000 € in un fondo dove una banca pesa il 6%, e 1.000 € in un altro dove la stessa banca pesa il 16%. Quanti dei tuoi euro sono in quella banca?",
   [("340 €",1),("440 €","-"),("880 €","-")],"-","-"),
  nome("Sovrapposizione","-",
@@ -43,15 +43,15 @@ L('Fo1',6,1,
   spiega(("Che cos'è la sovrapposizione?",["la parte di due fondi che sta nelle stesse aziende","si vede confrontando gli elenchi, non i nomi dei fondi"]),
    ("Perché due fondi possono dividere meno di uno?",["il secondo può mettere più soldi in un'azienda che hai già","quello che conta è quanti euro finiscono in ogni azienda"]),
    ("Quando il secondo fondo aiuta davvero?",["quando compra aziende che il primo non ha","quando quelle aziende non scendono insieme alle altre"]),
-   ("Metti il 40% dei soldi in un fondo dove un'azienda pesa il 5%, e il 60% in uno dove pesa il 10%. Quanto pesa in tutto?",r"0{,}40\times0{,}05+0{,}60\times0{,}10","8%","Un pezzo per ogni fondo, poi la somma.\n#dal primo|40% × 5%|2%\n#dal secondo|60% × 10%|6%\n#in tutto|2% + 6%|8%"))],
+   ("Metti il 25% dei soldi in un fondo dove un'azienda pesa l'8%, e il 75% in uno dove pesa il 12%. Quanto pesa in tutto?",r"0{,}25\times0{,}08+0{,}75\times0{,}12","11%","Un pezzo per ogni fondo, poi la somma.\n#dal primo|25% × 8%|2%\n#dal secondo|75% × 12%|9%\n#in tutto|2% + 9%|11%"))],
  adesso="Due fondi non bastano. Conto quanti euro finiscono in ogni azienda.",scena=[['mondo','qui il 4%'],['chip','e qui il 20%',1]],serve="Ba2.2.2",
- vero="Hai due fondi? Apri le due schede e cerca «prime dieci posizioni». Segna i nomi che ci sono in tutte e due. Per ognuno fai: soldi nel fondo per peso. Con 600 € e un peso del 5% sono 600 × 5% = 30 €. Poi somma i due fondi.",
+ vero="Hai due fondi? Apri le due schede e cerca «prime dieci posizioni». Segna i nomi che ci sono in tutte e due. Per ognuno fai: soldi nel fondo per peso. Con 900 € e un peso del 3% sono 900 × 3% = 27 €. Poi somma i due fondi.",
  fonti=[MSCI,ART52,ART53])
 
 # ------------------------------------------------------------------ 2. rimettere a posto con i soldi nuovi
-ck(700/1400,.5); ck(200*(700-300)/700*.26,29.71); ck(.4*9800-3020,900); ck(.4*7500-1800,1200); ck(500/2200,.227,.001); ck(4200/.6-6000,1000); ck(.4*2700-930,150)
+ck(700/1400,.5); ck(200*(700-300)/700*.26,29.71); ck(.4*9800-3020,900); ck(.4*7500-1800,1200); ck(500/2200,.227,.001); ck(2100/.7-2800,200); ck(.4*2700-930,150)
 L('Fo1',6,2,
- scommetti("Hai un piano: metà in azioni, cioè pezzi di aziende, che salgono e scendono tanto. Metà in obbligazioni, cioè prestiti a Stati e aziende, che si muovono meno. Le azioni sono salite. Adesso hai 700 € in azioni e 300 in obbligazioni. E da parte hai 400 € nuovi.","Puoi tornare a metà e metà senza vendere niente?",
+ scommetti("Il tuo piano: metà in azioni, cioè pezzi di aziende, e metà in obbligazioni, cioè prestiti, che si muovono meno. Le azioni sono salite: adesso sono 700 €, le obbligazioni 300. E hai 400 € nuovi.","Puoi tornare a metà e metà senza vendere niente?",
   ["No: devo vendere delle azioni","Sì, con 200 € di qua e 200 di là","Sì, con tutti i 400 € in obbligazioni"],2,"Sì. Con i soldi nuovi il totale fa 1.400 €. Metà sono 700, e le azioni ci sono già.",esito=""),
  guarda(fig('colonne',x=["Azioni","Obbligazioni"],s=[["","m",[700,0]],["","a",[0,300]],["","g",[0,400]]],et='€',max=900,linea=[700,"la metà di 1.400 €"],leg=[['m',"azioni"],['a',"obbligazioni"],['g',"i 400 € nuovi"]],lab="Azioni 700 euro. Obbligazioni 300 euro più 400 nuovi: 700"),None,None),
  fai('conto',"Hai 5.580 € in azioni e 3.020 in obbligazioni. Il piano dice 60% e 40%. Nei prossimi dodici mesi versi 100 € al mese, e ogni volta scegli dove. Mettiamo che i prezzi restino fermi.","Quanti dei dodici versamenti vanno in obbligazioni?","",
@@ -76,11 +76,11 @@ L('Fo1',6,2,
     (r"x=w\,(V+N)-B","porti B dall'altra parte: x è quanto mandi lì"),
     (r"x\le N\ \Rightarrow\ S\le(1-w)(V+N)","non puoi mandare più soldi di quelli che hai. Vuol dire che S, da sola, non deve superare la sua parte del totale nuovo"),
     (r"N\ge\dfrac{S}{1-w}-V","dividi per 1 meno w, e togli quello che hai già. È il minimo che serve")],
-   "Mettiamo 4.200 € in azioni, 1.800 in obbligazioni, e un piano al 40% di obbligazioni.\n#la parte delle azioni|100% − 40%|60%\n#il totale che serve|4.200 ÷ 60%|7.000 €\n#hai già|4.200 + 1.800|6.000 €\n#il minimo di soldi nuovi|7.000 − 6.000|1.000 €\nMettiamo proprio 1.000 €, tutti in obbligazioni.\n#le obbligazioni pesano|(1.800 + 1.000) ÷ 7.000|40%",
+   "Mettiamo 2.100 € in azioni, 700 in obbligazioni, e un piano al 30% di obbligazioni.\n#la parte delle azioni|100% − 30%|70%\n#il totale che serve|2.100 ÷ 70%|3.000 €\n#hai già|2.100 + 700|2.800 €\n#il minimo di soldi nuovi|3.000 − 2.800|200 €\nMettiamo proprio 200 €, tutti in obbligazioni.\n#le obbligazioni pesano|(700 + 200) ÷ 3.000|30%",
    "Se il piano è già rispettato, il minimo è zero: ogni versamento si divide come dice il piano. Se il piano vuole pochissimo in S, il minimo diventa enorme: lì i versamenti non bastano, e si deve vendere."),
   quandono("Quando i versamenti non bastano","Il metodo funziona finché i soldi nuovi sono abbastanza, rispetto a quelli che hai già.",
    [("Hai già tanti soldi","Mettiamo 70.000 € in azioni e 30.000 in obbligazioni, metà e metà nel piano, e 400 € al mese.\n#mancano|70.000 − 30.000|40.000 €\n#mesi che servono|40.000 ÷ 400|100\nSono più di otto anni. Qui una parte si vende."),
-    ("Il rischio di oggi è troppo alto per te","Se un calo ti farebbe perdere soldi che ti servono, non aspetti i prossimi versamenti. Le tasse costano meno di un rischio che non reggi."),
+    ("Il rischio di oggi è troppo alto per te","Se un calo ti farebbe perdere soldi che ti servono, non aspetti i prossimi versamenti: vendi, e paghi le tasse sul guadagno."),
     ("La data o la soglia?","Alcuni controllano una volta l'anno, sempre nello stesso mese. Altri quando una parte si sposta di molto. Per esempio con un piano al 50% e una soglia di 5 punti:\n#agisci sopra|50% + 5%|55%\n#o sotto|50% − 5%|45%\nCorreggere ogni piccola oscillazione costa e serve a poco."),
     ("Aspettare a pagare le tasse vale qualcosa","Le tasse le paghi quando vendi, non spariscono. Ma intanto quei soldi restano investiti. Mettiamo 100 € di tasse rimandate, dieci anni al 4%.\n#guadagno in più, prima delle tasse|100 × (1,04^10 − 1)|48 €")],
    "Se vendi per ribilanciare, puoi cominciare da quello che è in perdita, o che ha guadagnato poco: paghi meno tasse. E se arrivano dividendi o cedole, cioè i pagamenti delle azioni e delle obbligazioni, mandali dalla parte rimasta indietro: sono soldi nuovi anche quelli."),

@@ -40,8 +40,8 @@ S('Fo1-1-1',t="Perché con la quota da 10 € o da 50 guadagni uguale",ft="Lo st
  pno={"30,67":"Hai diviso tutto quello che c'è dentro, senza togliere i debiti.\n#il tuo conto|92.000 ÷ 3.000|30,67 €","31,33":"I debiti li hai aggiunti, invece di toglierli.\n#il tuo conto|(92.000 + 2.000) ÷ 3.000|31,33 €"},
  nome="Il **valore della quota** dice quanto vale un pezzo del fondo. Prendi quello che c'è dentro, togli i debiti e dividi per il numero di quote. In inglese si chiama **NAV**, net asset value.")
 
-S('Fo1-1-2',t="Perché perdi 30 € anche con 200 aziende",ft="Metti 100 €: quanti vanno in Pedalta?",
- p=[("Tutto in un'azienda sola: rischi tanto","Un'**azione** è un pezzo di un'azienda. Mettiamo che tu ne compri tante, tutte della stessa, e che lei perda il 25% del suo valore.\n#con 1.000 € perdi|1.000 × 25%|250 €\nPer questo si divide tra tante: si dice **diversificare**.",None,None),
+S('Fo1-1-2',t="Perché perdi 30 € anche con 200 aziende",ft="100 € divisi tra 200 aziende, o tra 40",
+ p=[("Tutto in un'azienda sola: rischi tanto","Un'**azione** è un pezzo di un'azienda. Mettiamo che tu compri solo quelle di una, e che perda il 25%.\n#con 1.000 € perdi|1.000 × 25%|250 €\nPer questo si mettono insieme aziende che non si muovono allo stesso modo: si dice **diversificare**.",None,None),
     ("Non sempre si divide in parti uguali","Un **fondo** è una cassa comune che compra azioni di molte aziende. In alcune mette tanto, in altre poco. Metti 100 € in Porto.\n#in Pedalta|100 × 12%|12 €\n#nelle altre 199|100 − 12|88 €\nLa parte messa in Pedalta, il 12%, è il suo **peso**.",None,1),
     ("Pedalta perde un quarto: su 100 € ne perdi 3","Le altre restano ferme, quindi conti solo i 12 € che sono in Pedalta.\n#un quarto|1 ÷ 4|25%\n#perdi|12 × 25%|3 €",None,1),
     ("Con 1.000 € ne perdi 30","Adesso con i soldi che hai messo tu. Le tasse non c'entrano: si pagano sui guadagni.\n#in Pedalta|1.000 × 12%|120 €\n#perdi|120 × 25%|30 €",None,1),

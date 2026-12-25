@@ -71,7 +71,7 @@ ck(12*.05*.4*2000,480); ck(3000*.08*.5,120); ck((.3+.7/1000)**.5,.55); ck(.2658*
 L('Fo1',1,2,
  stima("Metti 1.000 € nel fondo Porto, che è inventato. Raccoglie i soldi di tante persone e li divide tra 200 aziende. Il 12% va a una sola: Pedalta, inventata anche lei, che fa biciclette. Un giorno Pedalta perde un quarto del suo valore. Le altre 199 restano ferme.","Quanti euro perdi?",0,100,1,30,5,"€",
   "30 €. Le aziende sono 200, ma in quella che è scesa c'erano 120 dei tuoi 1.000 €.",esito="Perdi"),
- guarda(fig('quadro',f=[["Porto, 200 aziende",fig('griglia',n=100,col=10,forma='moneta',gruppi=[[12,'c'],[88,'m']],lab="Fondo Porto: 12 monete su 100 sono in Pedalta")],["Vela, 40 aziende",fig('griglia',n=100,col=10,forma='moneta',gruppi=[[3,'c'],[97,'m']],lab="Fondo Vela: 3 monete su 100 sono in Pedalta")]],leg=[['c','in Pedalta'],['m','nelle altre']]),None,None),
+ guarda(fig('quadro',f=[["Porto: 200",fig('griglia',n=100,col=10,forma='moneta',gruppi=[[12,'c'],[88,'m']],lab="Fondo Porto: 12 monete su 100 sono in Pedalta")],["Vela: 40",fig('griglia',n=100,col=10,forma='moneta',gruppi=[[3,'c'],[97,'m']],lab="Fondo Vela: 3 monete su 100 sono in Pedalta")]],leg=[['c','in Pedalta'],['m','nelle altre']]),None,None),
  fai('indagine',"Il fondo Largo, inventato, copia un elenco di aziende già fatto. La pubblicità dice: «300 aziende: con noi non dipendi da nessuno».","Tocca le tre righe che smentiscono la pubblicità","",
   indizi=dict(titolo="Scheda del fondo Largo",righe=[
    ["Aziende nel fondo","300",0,"-"],

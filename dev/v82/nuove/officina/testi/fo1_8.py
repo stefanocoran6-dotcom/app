@@ -30,8 +30,8 @@ L('Fo1',8,1,
  nome("Commissione fissa","-",
   [("tre fondi al mese",r"\A{6\%}=\dfrac{\B{3}\times\C{2}}{\D{100}}"),("un fondo ogni tre mesi",r"\A{0{,}7\%}=\dfrac{\B{1}\times\C{2}}{\D{300}}"),("con le lettere",r"\A{p}=\dfrac{\B{n}\times\C{f}}{\D{M}}")],
   [("p","la parte che se ne va prima di investire"),("n","quanti ordini fai ogni volta"),("f","la commissione di un ordine: 2 €"),("M","quanto metti ogni volta")],"Con tre fondi ogni mese paghi 72 € l'anno. Con uno, ogni tre mesi, 8.",
-  esame=[("commissione di negoziazione: quello che paghi per ogni ordine","trading commission, brokerage fee"),("piano di accumulo: la stessa cifra, a date fisse","regular savings plan"),("prezzo medio di carico: quanto ti è costata in media una quota","average cost per share"),("frequenza ottima dei versamenti: ogni quanto comprare","optimal rebalancing frequency")],
-  regole=dict(anno=2026,x=["In un confronto dell'estate 2026, comprare un fondo in Borsa costava da 0 a circa 4 € per ordine. Molte banche online non fanno pagare gli acquisti automatici di ogni mese. Guarda il prezzo della tua: può cambiare.",
+  esame=[("commissione di negoziazione: quello che paghi per ogni ordine","trading commission, brokerage fee"),("piano di accumulo: la stessa cifra, a date fisse","regular savings plan"),("prezzo medio di carico: quanto ti è costata in media una quota","average cost per share"),("frequenza ottima dei versamenti: ogni quanto comprare","optimal contribution frequency")],
+  regole=dict(anno=2026,x=["In un confronto dell'estate 2026, comprare un fondo in Borsa costava da 0 a circa 4 € per ordine. Alcune banche online non fanno pagare gli acquisti automatici di ogni mese. Guarda il prezzo della tua: può cambiare.",
     "Se vendi un fondo di azioni in guadagno, paghi il 26% di quanto è salito il fondo."],fonti=[CONFRONTO,MINUS])),
  piana=d3("Metti 60 € in un fondo. La banca prende 3 € per l'acquisto. Che parte dei tuoi soldi se ne va?",[("Il 5%",1),("Il 3%","-"),("Il 20%","-")],"-","-"),
  tosta=d3("Nora ha 30 quote di un fondo, comprate in media a 20 €. Oggi si vendono a 16 €. Sul conto ha 90 €. Domani deve pagare 600 € per una spesa improvvisa. Mettiamo che vendere non costi niente, e che i soldi arrivino subito. Le bastano?",
@@ -66,11 +66,11 @@ ck(sum(3+m*.001/12 for m in M),42.5); ck(sum(m*.0035/12 for m in M),22.75)      
 ck((42.5-22.75)/30*12,7.9); ck(42.5+12,54.5); ck(22.75+42,64.75); ck(media([3000]*6+[6000]*6),4500); ck(8+4500*.002,17); ck(4500*.005,22.5); ck((260+3)/30,8.77)
 A2=[[0,0]]+[[k,round(3*k+k*(k+1)/2/12,2)] for k in range(1,13)]+[[24,54.5]]
 B2=[[0,0]]+[[k,round(3.5/12*k*(k+1)/2,2)] for k in range(1,13)]+[[24,64.75]]
-SCHEDA=fig('foglio',titolo="Lanterna",schermo=["Presta soldi a piccole aziende","8% l'anno","obiettivo, non garantito"],righe=[["Dura","7 anni, forse 9"],["Ti rimborsa","solo alla fine"],["All'ingresso paghi","3%"],["Ogni anno paghi","2%"],["Puoi perdere","tutto"]])
+SCHEDA=fig('foglio',titolo="Fondo Lanterna",schermo=["Presta ad aziende","8% l'anno","è l'obiettivo"],righe=[["Dura","7 anni, forse 9"],["Ti rimborsa","solo alla fine"],["All'ingresso paghi","3%"],["Ogni anno paghi","2%"],["Puoi perdere","tutto"]])
 L('Fo1',8,2,
  scommetti("Carla mette 1.000 € all'inizio di ogni mese, per un anno. Due **fondi**, cioè due casse comuni, comprano le stesse aziende. A costa 3 € ogni volta che compri, più lo 0,10% l'anno. B solo lo 0,35% l'anno.","Il primo anno, quale costa meno a Carla?",
   ["A, ha la percentuale più bassa","B","Costano uguale"],1,"B: 22,75 € contro 42,50. Con A paga dodici volte 3 €, e il primo anno i soldi dentro sono ancora pochi.",esito="Costa meno"),
- guarda(fig('linee',x=[0,25],y=[0,74],s=[["","a",A2],["","l",B2]],punti=[[12,0,"42,50 €"],[12,1,"22,75 €"],[24,0,"54,50 €"],[24,1,"64,75 €"]],xl=[[0,"oggi"],[12,"1 anno"],[24,"2 anni"]],leg=[['a','A: 3 € e 0,10%'],['l','B: 0 € e 0,35%']]),None,None),
+ guarda(fig('linee',x=[0,25],y=[0,74],s=[["","a",A2],["","l",B2]],punti=[[12,0,"42,50 €"],[12,1,"22,75 €"],[24,1,"64,75 €"],[24,0,"54,50 €"]],xl=[[0,"oggi"],[12,"1 anno"],[24,"2 anni"]],leg=[['a','A: 3 € e 0,10%'],['l','B: 0 € e 0,35%']]),None,None),
  fai('prova',"","","Hai letto una proposta mai vista con sei domande. L'obiettivo era scritto grande. Quello che decideva era una riga piccola: «solo alla fine».",
   fig=SCHEDA,
   parti=[
@@ -82,7 +82,7 @@ L('Fo1',8,2,
      ["Quando riprendo i soldi?","Tra sette anni, o anche nove","È un **fondo chiuso**: prima della fine non ti rimborsa. Devi trovare tu chi compra."],
      ["Chi c'è dall'altra parte?","Chi vende il fondo, e prende il 3%","Guadagna quando Carla entra, non quando il fondo va bene. Non è un trucco, ma va saputo."]]),
    dict(x="Carla mette 10.000 € nel fondo Lanterna. All'ingresso paga il 3%. Poi, ogni anno, il 2% di quello che è dentro.",meta="Conta i costi del primo anno",fatto="In un anno Carla paga quasi 500 €. I prestiti devono rendere almeno quella cifra, solo per tornare in pari.\n#in tutto|300 + 194|494 €\n#sui soldi nel fondo|494 ÷ 9.700|5,1%",titolo="Il primo anno",
-    conto=[scrivi("Quanti euro paga all'ingresso?",300,"€",ok="#all'ingresso|10.000 × 3%|300 €",no="Il 3% vuol dire 3 € ogni 100. Quante volte sta 100 in 10.000?"),
+    conto=[scrivi("Quanti euro paga all'ingresso?",300,"€",ok="#per entrare|10.000 × 3%|300 €",no="Il 3% vuol dire 3 € ogni 100. Quante volte sta 100 in 10.000?"),
      scrivi("Quanti euro entrano davvero nel fondo?",9700,"€",ok="#nel fondo|10.000 − 300|9.700 €",no="Togli da 10.000 € quello che ha pagato all'ingresso."),
      scrivi("Quanti euro costa il primo anno, con il 2%?",194,"€",ok="#il primo anno|9.700 × 2%|194 €",no="Il 2% si prende su quello che è dentro: 9.700 €, non 10.000.")]),
    d3("Dopo tre anni Carla deve pagare il tetto. Le sue quote valgono 9.500 €. Il fondo non rimborsa, e chi compra le vuole con il 20% di sconto. Quanto incassa?",[("7.600 €",1),("9.500 €","È il valore scritto nei conti del fondo. Ma i soldi arrivano da chi compra, e lui paga di meno.\n#lo sconto|9.500 × 20%|1.900 €"),("10.000 €","È quello che ha messo tre anni prima. Il fondo non lo garantisce, e prima della fine non rimborsa.")],

@@ -89,7 +89,7 @@ S('Fo1-3-3',t="Perché la quota scende e tu non perdi 2 €",ft="La pagina dell'
  ok="La quota ha perso 1 €, ma il fondo te ne ha versati 3.",
  dp=[("Metti insieme tutti i soldi","Alla fine hai quello che incassi vendendo, più quello che il fondo ti ha versato.\n#hai in tutto|59 + 3|62 €"),
      ("Confronta con quello che hai speso","Togli il prezzo che avevi pagato. Poi dividi per 60, perché vuoi sapere quanto hai guadagnato ogni 100 € spesi.\n#il guadagno|62 − 60|2 €\n#in percentuale|2 ÷ 60|3,3%"),
-     ("Quanto resta dopo le tasse","Per esempio, su un fondo di azioni in Italia si paga il 26% di tutti i 3 € versati. L'euro perso sulla quota non si può togliere.\n#in euro|3 × 26%|0,78 €\n#ti restano|2 − 0,78|1,22 €")],
+     ("Quanto resta dopo le tasse","Per esempio, su un fondo di azioni in Italia si paga il 26% di tutti i 3 € versati. L'euro perso sulla quota non si può togliere.\n#le tasse|3 × 26%|0,78 €\n#ti restano|2 − 0,78|1,22 €")],
  no={"Ho perso":"Hai guardato solo la quota.\n#il tuo conto|59 − 60|−1 €\nMa sul conto hai anche i 3 € versati dal fondo.","Ho guadagnato 3":"Hai contato i soldi versati, non il calo della quota.\n#il calo|60 − 59|1 €\n#in tutto|3 − 1|2 €"},
  ind="Quanti soldi hai alla fine, tra la vendita e il conto?",
  tok="«Con i dividendi reinvestiti» vuol dire che i versamenti sono già stati contati.",
