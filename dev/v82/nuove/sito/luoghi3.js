@@ -1,9 +1,9 @@
 // Gli sfondi, terza parte: la ferrovia, la sala dei dati e i sette posti speciali. Quadro 1200x1200, appoggiato in basso. a = i colori del posto (vedi aria() in mano.js).
-import {T,R,f,rr,el,arco,tondo,curva,onde,nube,p,tr,ell,g,dentro,vol,su,fino,tinta,moneta,cespuglio,albero,cipresso,ciuffo,colle,fiore,foglia,vaso,fumo,comignolo,finestra,porta,lampione,bandierina,tegole,mesci,lch,daLch,ombra,lampo} from './mano.js';
+import {T,R,f,rr,el,arco,tondo,curva,onde,nube,p,tr,ell,g,dentro,vol,su,fino,tinta,moneta,cespuglio,albero,cipresso,ciuffo,colle,fiore,foglia,vaso,fumo,comignolo,finestra,porta,lampione,bandierina,tegole,mesci,lch,daLch,ombra,lampo,uno} from './mano.js';
 export const L={};
 const ret=(x,y,w,h,k,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${k}"${o<1?` opacity="${o}"`:''}/>`;
 const tutto=k=>ret(0,0,1200,1200,k);
-const sole=(a,x,y,r)=>ell([x,y,r*1.8],a.lume,.4)+vol(el(x,y,r),['#FFEDB0','#F7D489','#FFF8DC'],{luce:[r*.12,r*.12]});
+const sole=(a,x,y,r)=>uno(ell([x,y,r*1.8],a.lume,.4)+vol(el(x,y,r),['#FFEDB0','#F7D489','#FFF8DC'],{luce:[r*.12,r*.12]}));
 const nuvola=(a,x,y,s,dura,corsa)=>{const N=a.tre(a.notte?a.vicino:mesci(a.lume,'#ffffff',.55));return{d:vol(nube(4,112,1),[N[0],mesci(N[0],a.tinta,.55),N[2]],{luce:[4,13]}),box:[-6,6,220,112],x,y,k:s,moto:'scorre',dura,quanto:corsa}};
 // un pavimento che va lontano: Y = l'orizzonte (nascosto dietro il muro), da y0 in giù, W = quanto è larga una mattonella davanti
 const piano=(Y,vx,W)=>(i,z)=>[f(vx+i*W/z),f(Y+(1200-Y)/z)];
@@ -53,7 +53,7 @@ L.binari=a=>{const V=q=>a.v('verde',q),B=q=>a.v('avorio',q),C=q=>a.v('corallo',q
 /* la sala dei dati: il grande schermo con le colonne che crescono, la scala per arrivare all'ultima, il tavolo con le piante */
 L.grafico=a=>{const V=q=>a.v('verde',q),B=a.v('avorio',.42),S=a.tre(mesci(a.tinta,a.muro,.32)),LG=a.v('legno',.58),alte=[84,128,112,176,222,292];
   const luce=x=>p(`M${x} 330L${x+120} 392V742L${x} 680Z`,a.lume,.5),qui=rr(640,470,640,336,16);
-  const lampada=x=>({d:tr('M60 -400V40',a.riga,6)+vol('M8 98Q10 34 60 34Q110 34 112 98Z',a.tre(a.vicino),{luce:[9,7]})+vol(rr(2,92,116,14,7),a.tre(a.medio),{luce:[4,4]})+vol('M38 106H82Q80 126 60 126Q40 126 38 106Z',a.v('luce',.3),{luce:[5,5]}),box:[0,0,120,128],perno:[60,-400],x,y:338,k:.86,moto:'dondola',dura:7,quanto:1.2});
+  const lampada=x=>({d:tr('M60 -400V40',a.riga,6)+vol('M8 98Q10 34 60 34Q110 34 112 98Z',a.tre(a.vicino),{luce:[9,7]})+vol(rr(2,92,116,14,7),a.tre(a.medio),{luce:[4,4]})+vol('M38 106H82Q80 126 60 126Q40 126 38 106Z',a.v('luce',.3),{luce:[5,5]}),box:[0,0,120,128],perno:[60,-400],x,y:338,k:.86,fuori:[8,410,8,8],moto:'dondola',dura:7,quanto:1.2});
   return[tutto(a.muro)+luce(110)+luce(250)+zoccolo(806,78,a.lontano,a.lume,a.riga)+ret(0,884,1200,316,a.suolo)+scacchi(560,884,600,240,4,a.medio,.8)+
     // lo schermo
     p(rr(628,462,640,400,34),a.medio,.55)+vol(rr(612,440,660,396,34),S,{luce:[9,9]})+vol(qui,[mesci(a.lume,a.muro,.3),a.muro],{luce:[-9,-9],poi:
@@ -109,7 +109,7 @@ L.bottega=a=>{const LG=a.v('legno',.64),L2=a.v('legno',.84),B=a.v('avorio',.3),V
     // i cassetti sotto gli scaffali
     p(rr(640,900,640,26,12),a.riga,.35)+vol(rr(628,812,640,100,12),LG,{luce:[9,9]})+R(3,i=>vol(rr(652+i*192,838,176,54,9),L2,{luce:[5,5]})+vol(el(740+i*192,864,9),a.v('oro',.35),{luce:[2.5,2.5]}))+vol(rr(612,800,660,24,10),a.v('legno',.5),{luce:[0,8]})+gatto,
     {d:tr('M14 8C10 40 40 56 34 88',a.v('pietra',.2)[1],19)+tr('M12 7C8 39 38 55 32 87',a.v('pietra',.2)[0],12),box:[0,0,50,100],perno:[14,8],x:902,y:786,k:1,moto:'dondola',dura:6,quanto:7},
-    {d:tr('M70 -400V20',a.riga,7)+vol('M6 104Q14 22 70 22Q126 22 134 104Z',a.v('menta',.42),{luce:[10,8]})+vol(rr(0,96,140,16,8),a.v('menta',.42),{luce:[4,5]})+vol('M44 112H96Q94 136 70 136Q46 136 44 112Z',a.v('luce',.2),{luce:[6,6]}),box:[0,0,140,140],perno:[70,-400],x:470,y:340,k:.92,moto:'dondola',dura:7,quanto:1.3}]};
+    {d:tr('M70 -400V20',a.riga,7)+vol('M6 104Q14 22 70 22Q126 22 134 104Z',a.v('menta',.42),{luce:[10,8]})+vol(rr(0,96,140,16,8),a.v('menta',.42),{luce:[4,5]})+vol('M44 112H96Q94 136 70 136Q46 136 44 112Z',a.v('luce',.2),{luce:[6,6]}),box:[0,0,140,140],perno:[70,-400],x:470,y:340,k:.92,fuori:[8,410,8,8],moto:'dondola',dura:7,quanto:1.3}]};
 
 /* l'ufficio al terzo piano: la vetrata sulla città, l'ascensore, la scrivania, il pesce rosso sullo schedario */
 L.ufficio=a=>{const M=k=>a.tre(k),LG=a.v('legno',.36),B=a.v('avorio',.4),W=[mesci(a.lume,a.muro,.15),mesci(a.muro,a.tinta,.55)],V=q=>a.v('verde',q),C1=mesci(a.lume,a.tinta,.45),C2=mesci(a.tinta,a.muro,.4);
@@ -185,12 +185,12 @@ L.casa=a=>{const LG=a.v('legno',.5),CA=a.v('iuta',.34),B=a.v('avorio',.4),V=q=>a
     // gli scatoloni
     scatola(-30,800,176,150)+scatola(34,716,120,90)+scatola(160,850,150,116,1)+
     pianta(1150,900,1.1,V(.3),B)+scatola(1064,850,200,140,1),
-    {d:tr('M50 -440V8',a.riga,7)+vol(rr(33,2,34,34,8),a.v('acciaio',.35),{luce:[8,4]})+ell([50,66,52],a.v('luce',.3)[2],.4)+vol('M34 34H66Q66 42 74 50A32 32 0 1 1 26 50Q34 42 34 34Z',a.v('luce',.16),{luce:[6,6],lampo:[38,56,7,4,-28]}),box:[-4,0,108,120],perno:[50,-400],x:440,y:366,k:.9,moto:'dondola',dura:6,quanto:1.8}]};
+    {d:tr('M50 -440V8',a.riga,7)+vol(rr(33,2,34,34,8),a.v('acciaio',.35),{luce:[8,4]})+ell([50,66,52],a.v('luce',.3)[2],.4)+vol('M34 34H66Q66 42 74 50A32 32 0 1 1 26 50Q34 42 34 34Z',a.v('luce',.16),{luce:[6,6],lampo:[38,56,7,4,-28]}),box:[-4,0,108,120],perno:[50,-400],x:440,y:366,k:.9,fuori:[8,450,8,8],moto:'dondola',dura:6,quanto:1.8}]};
 
 /* la notte del faro: mare mosso, luna tra le nuvole, il porto lontano. Il faro grande lo mette l'app, sullo scoglio */
 L.faro=a=>{const LU=lucina(a,'#FFD98A',.08),RO=a.v('lilla',.72),RF=a.v('lilla',.9),mare=[.7,.56,.44].map(q=>a.v('mare',q));
   // un'onda mossa: conche larghe, punte alte, la schiuma su qualche punta
-  const onda=(y,passo,alta,k,cr,dura,quanto,x=0)=>{const n=Math.ceil(1640/passo),d=`M-20 30`+`q${passo*.5} ${alta*2} ${passo} 0`.repeat(n);return{d:p(d+'V460H-20Z',k)+tr(d,cr,13)+R(n,i=>i%2?'':ell([-20+i*passo-15,33,9],cr)+ell([-20+i*passo+1,25,13],cr)+ell([-20+i*passo+18,34,8],cr))+p(R(7,i=>rr(1130+(i*53)%170-i*3,66+(i%3)*22,46+(i%3)*22,8,4)),mesci(LU[0],a.tinta,.5)),box:[0,0,1600,400],x:-200+x,y:y-30,k:1,moto:'scorre',dura,quanto}};
+  const onda=(y,passo,alta,k,cr,dura,quanto,x=0)=>{const n=Math.ceil(1640/passo),d=`M-20 30`+`q${passo*.5} ${alta*2} ${passo} 0`.repeat(n);return{d:p(d+'V460H-20Z',k)+tr(d,cr,13)+R(n,i=>i%2?'':ell([-20+i*passo-15,33,9],cr)+ell([-20+i*passo+1,25,13],cr)+ell([-20+i*passo+18,34,8],cr))+p(R(7,i=>rr(1130+(i*53)%170-i*3,66+(i%3)*22,46+(i%3)*22,8,4)),mesci(LU[0],a.tinta,.5)),box:[0,0,1600,400],fuori:[8,8,8,70],x:-200+x,y:y-30,k:1,moto:'scorre',dura,quanto}};
   const casetta=(x,y,w,h,t)=>vol(rr(x,y-h,w,h+20,3),a.tre(a.vicino),{luce:[8,0]})+vol(tondo([[x-6,y-h+2],[x+w/2,y-h-w*.5],[x+w+6,y-h+2]],4),buio(t,.36,.55),{luce:[3,4]});
   return[tutto(a.muro)+R(16,i=>ell([(i*197+60)%1180,30+(i*137)%520,i%4?3:5],a.lume,i%3?.55:.9))+
     [[92,440,17],[420,372,13],[742,452,18],[880,366,14]].map(([x,y,r])=>p(tondo([[x,y-r],[x+r*.26,y-r*.26],[x+r,y],[x+r*.26,y+r*.26],[x,y+r],[x-r*.26,y+r*.26],[x-r,y],[x-r*.26,y-r*.26]],r*.14),LU[0],.75)).join('')+

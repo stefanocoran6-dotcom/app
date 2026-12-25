@@ -13,9 +13,11 @@
 @keyframes lucciola{0%,100%{opacity:.1;transform:translate3d(0,0,0)}50%{opacity:1;transform:translate3d(14px,-18px,0)}}
 /* I luoghi: un quadro quadrato appoggiato in basso, fatto di strati piatti; alcuni si muovono. Su schermi larghi scende un po', così si vede la parete e non solo il pavimento */
 .diorama{position:absolute;inset:0;overflow:hidden;container-type:size}
-.diorama>div{position:absolute;left:50%;bottom:min(0px,calc(27cqh - 24cqw));width:max(100%,100cqh);aspect-ratio:1;transform:translateX(-50%)}
-.diorama svg{position:absolute;inset:0;display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none;pointer-events:none}
-.apre .diorama>div{animation:l-entra 1.5s cubic-bezier(.16,.7,.2,1) backwards;transform-origin:50% 78%}
+.diorama>div{--t:max(100cqw,100cqh);position:absolute;left:50%;bottom:min(0px,calc(27cqh - var(--t)*.24));width:var(--t);aspect-ratio:1;transform:translateX(-50%);transform-origin:50% 78%}
+.diorama.largo>div{--t:max(100cqh,min(100cqw,max(640px,56cqw)));left:auto;right:0;transform:none;transform-origin:0 78%;overflow:hidden}
+.diorama.largo>div+div{transform:translateX(1px) scaleX(-1)}
+.diorama :is(img,svg){position:absolute;inset:0;display:block;width:100%;height:auto;max-width:none;overflow:visible;user-select:none;-webkit-user-select:none;pointer-events:none}
+.apre .diorama>div{animation:l-entra 1.5s cubic-bezier(.16,.7,.2,1) backwards}
 @keyframes l-entra{from{scale:1.09}}
 .diorama .gira{inset:auto;animation:l-gira var(--giro) linear infinite;animation-direction:var(--verso,normal)}
 .diorama .dondola{inset:auto;animation:l-dondola var(--giro) ease-in-out infinite alternate}
@@ -27,7 +29,12 @@
 @keyframes l-scorre{from{translate:calc(var(--quanto,3)*-1%) 0}to{translate:calc(var(--quanto,3)*1%) 0}}
 @keyframes l-galleggia{from{translate:0 calc(var(--quanto,3)*-1%)}to{translate:0 calc(var(--quanto,3)*1%)}}
 @keyframes l-pulsa{from{opacity:.55}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.aria{display:none}.diorama svg{animation:none!important}}
+/* un palazzo fermo: l'ombra per terra, il disegno, l'insegna. È alto --h0, o quanto dice --h a chi lo mostra */
+.ritratto{--h:var(--h0);position:relative;display:block;height:var(--h);width:calc(var(--h)*var(--r))}
+.ritratto>*{position:absolute;display:block;max-width:none;pointer-events:none;user-select:none;-webkit-user-select:none}
+.ritratto>.figurina{inset:0;width:100%;height:100%}
+.ritratto>.terra{border-radius:50%;background:#000;opacity:.18}
+@media (prefers-reduced-motion:reduce){.aria{display:none}.diorama :is(img,svg){animation:none!important}}
 
 /* il colore che sale su un palazzo: gocce di vernice saltano dal bordo mentre passa */
 .gocce{position:absolute;inset:0;pointer-events:none;z-index:2}

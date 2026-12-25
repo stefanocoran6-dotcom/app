@@ -10,7 +10,7 @@ import {L as L1} from './luoghi1.js';
 import {L as L2} from './luoghi2.js';
 import {L as L3} from './luoghi3.js';
 import {C as COSTUMI} from './costumi1.js';
-import {aria as luci,tinta,fresco,inPiccolo,gesso,terra} from './mano.js';
+import {aria as luci,tinta,fresco,inPiccolo,gesso,terra,senzaUno} from './mano.js';
 import {costruisci,tinteDi,TINTE} from './citta.js';
 import {reso} from './oggetti.js';
 const PALAZZI={...P1,...P2,...P3},LUOGHI={...L1,...L2,...L3};
@@ -18,8 +18,15 @@ export const QUI=new URL('./',import.meta.url).href;
 const url=(w,h,d)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke-linejoin="round" stroke-linecap="round">${d}</svg>`)}")`;
 const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),n1=x=>+x.toFixed(1);
 
+/* ---- un disegno che sta fermo diventa un'immagine sola. Alla vista è identico, ma per la pagina è un pezzo invece di centinaia: scorrere costa poco ---- */
+const CAR={'%':'%25','#':'%23','"':'%22','<':'%3C','>':'%3E','&':'%26'};
+const cifra=s=>s.replace(/<!--\w+-->/g,'').replace(/[%#"<>&]/g,c=>CAR[c]);
+// d è già cifrato: così un palazzo si cifra una volta sola, anche se torna in tante immagini
+const scatto=(x,y,l,a,d,attr='')=>`<img alt="" decoding="sync" ${attr} src="data:image/svg+xml,${cifra(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${l} ${a}" width="${l}" height="${a}">`)}${d}%3C/svg%3E">`;
+const foto=(x,y,l,a,d,attr)=>scatto(x,y,l,a,cifra(d),attr);
+
 /* ---- Rally, con il costume del posto addosso ---- */
-export const rally=(posa='calmo',costume,alto=100)=>`<span class="rally" style="height:${alto}px;width:${Math.round(alto*228/236)}px"><img src="${QUI}rally/${posa}.svg" alt="">${COSTUMI[costume]?`<svg viewBox="-34 -44 228 236" aria-hidden="true">${fresco(COSTUMI[costume])}</svg>`:''}</span>`;
+export const rally=(posa='calmo',costume,alto=100)=>`<span class="rally" style="height:${alto}px;width:${Math.round(alto*228/236)}px"><img src="${QUI}rally/${posa}.svg" alt="">${COSTUMI[costume]?foto(-34,-44,228,236,COSTUMI[costume]):''}</span>`;
 
 /* ---- i palazzi. Il disegno poggia sulla riga y=300 con il centro in x=150; qui si porta tutto alla stessa altezza.
    È un disegno da colorare: sotto c'è quello di carta, sopra lo stesso a colori, e il pennello lo scopre dal basso, una lezione alla volta ---- */
@@ -37,7 +44,23 @@ export const livello=(id,quota)=>{const m=modello(id,true),g=m.y+m.a;return quot
 export function dipinto(id,quota=1,{alto=170,titolo=''}={}){
   const m=modello(id,alto<=110),n='pn'+(++pennelli),o=Math.round(m.x)-70,colore=()=>fresco(m.d)+segno(m);
   return`<svg class="palazzo" viewBox="${n1(m.x)} ${n1(m.y)} ${n1(m.l)} ${n1(m.a)}" height="${Math.round(alto*m.a*m.k/200)}" role="img" aria-label="${titolo}">${m.terra?terra(...m.terra):''}${quota>=1?colore():`${fresco(gesso(m.d))}<g opacity=".38">${segno(m)}</g>${quota>0||alto>110?`<clipPath id="${n}"><path class="pennello" transform="translate(0 ${n1(livello(id,quota))})" d="M${o} 0${'q13-15 26 0t26 0'.repeat(Math.ceil((m.l+200)/52))}V460H${o}z"/></clipPath><g clip-path="url(#${n})">${colore()}</g>`:''}`}</svg>`}
-export const edificio=(id,quota=1,o)=>dipinto(id,quota,o);
+/* lo stesso palazzo quando sta fermo: l'ombra per terra, il disegno in un'immagine, e sopra l'insegna */
+const fermo=(m,id,quota,n='p')=>{const o=Math.round(m.x)-70,pieno=()=>m.pieno??=cifra(m.d);return quota>=1?pieno():(m.gesso??=cifra(gesso(m.d)))+(quota>0?cifra(`<clipPath id="${n}"><path transform="translate(0 ${n1(livello(id,quota))})" d="M${o} 0${'q13-15 26 0t26 0'.repeat(Math.ceil((m.l+200)/52))}V460H${o}z"/></clipPath><g clip-path="url(#${n})">`)+pieno()+'%3C/g%3E':'')};
+const pc=(v,t)=>+(v/t*100).toFixed(2)+'%',dove=(x,y,l,a,L,A)=>`left:${pc(x,L)};top:${pc(y,A)};width:${pc(l,L)};height:${pc(a,A)}`;
+// l'insegna sta fuori dal disegno, sopra: pallida finché il colore non le passa davanti. x0,y0,s = dove e quanto grande sta il palazzo nel riquadro L x A
+const insegna=(m,id,quota,x0,y0,s,L,A)=>{const f=m.insegna&&m.ogg&&reso(m.ogg);if(!f)return'';const[x,y,r]=m.insegna,k=r*1.62/Math.hypot(f.w,f.h),l=f.w*k,a=f.h*k,q=quota>=1?0:(livello(id,quota)-y+a/2)/a,
+  uno=e=>`<img alt="" class="insegna" src="${f.piccolo}" style="${dove(x0+(x-l/2)*s,y0+(y-a/2)*s,l*s,a*s,L,A)}${e}">`;return(q>0?uno(';opacity:.38'):'')+(q<1?uno(q>0?`;clip-path:inset(${(q*100).toFixed(1)}% 0 0)`:''):'')};
+export function ritratto(id,quota=1,{alto=170,titolo=''}={}){
+  const m=modello(id,alto<=110),t=m.terra;
+  return`<span class="ritratto" ${titolo?`role="img" aria-label="${titolo}"`:'aria-hidden="true"'} style="--h0:${Math.round(alto*m.a*m.k/200)}px;--r:${(m.l/m.a).toFixed(4)}">${t?`<i class="terra" style="${dove(t[0]-t[2]-m.x,t[1]-t[3]-m.y,t[2]*2,t[3]*2,m.l,m.a)}"></i>`:''}${scatto(n1(m.x),n1(m.y),n1(m.l),n1(m.a),fermo(m,id,quota),'class="figurina"')}${insegna(m,id,quota,-m.x,-m.y,1,m.l,m.a)}</span>`}
+// la ricetta di un palazzo in piccolo, preparata prima che serva
+export const pronto=id=>{const m=modello(id,true);m.gesso??=cifra(gesso(m.d))};
+/* una cartolina L x A: una fila di palazzi in un'immagine sola, con lo sfondo di w se c'è. Serve dove i palazzi sono tanti e piccoli: la mappa e i manifesti.
+   file: [[id, quota, x del bordo sinistro]…]; alto: quanto è alto un palazzo; base: a che altezza dal fondo poggiano */
+export function cartolina(w,L,A,file,{alto,base=9}){
+  const q=Math.max(L,A),giu=Math.min(0,A*.27-q*.24);let d=w?cifra(`<g transform="translate(${n1((L-q)/2)} ${n1(A-giu-q)}) scale(${(q/1200).toFixed(4)})">${inUno(w)}</g>`):'',sopra='';
+  file.forEach(([id,quota,x],i)=>{const m=modello(id,true),s=alto*m.k/200,x0=x-m.x*s,y0=A-base-(m.y+m.a)*s;d+=cifra(`<g transform="translate(${n1(x0)} ${n1(y0)}) scale(${s.toFixed(4)})">${m.terra?terra(...m.terra):''}`)+fermo(m,id,quota,'p'+i)+'%3C/g%3E';sopra+=insegna(m,id,quota,x0,y0,s,L,A)});
+  return scatto(0,0,L,A,d,'class="figurina"')+sopra}
 /* il colore che sale, nella strada e alla fine della lezione: gocce di vernice saltano dal bordo mentre passa. fine() quando è arrivato in cima */
 export function colora(e,id,da,a,{T=1250,attesa=450,tinte=[],fine}={}){
   const pen=e.querySelector('.pennello'),svg=e.querySelector('svg');if(!pen||!svg)return fine?.();
@@ -50,12 +73,17 @@ export function colora(e,id,da,a,{T=1250,attesa=450,tinte=[],fine}={}){
    (ingranaggi, onde, nuvole), ognuno al suo posto in percentuale. In piccolo è un disegno solo, fermo ---- */
 const quadri=new Map(),q100=v=>+(v/12).toFixed(3)+'%';
 const strati=(nome,t,notte,piccolo)=>{const k=[nome,t,piccolo?1:''].join();if(!quadri.has(k)){const fa=()=>LUOGHI[nome](luci(t,notte));quadri.set(k,piccolo?inPiccolo(fa):fa())}return quadri.get(k)};
+const insieme=S=>S.map(s=>typeof s==='string'?s:`<g transform="translate(${n1(s.x)} ${n1(s.y)}) scale(${s.k??1})">${s.d}</g>`).join('');
+// lo sfondo di un mondo in un pezzo solo, da mettere dentro un'altra immagine
+const inUno=w=>{const n=w.paesaggio??w.id;return LUOGHI[n]?insieme(strati(n,w.colori?.t??w.css['--tinta'],!!w.notte,true)):''};
 export function diorama(nome,t,notte=false,piccolo=false){
   if(!LUOGHI[nome])return'';const S=strati(nome,t,notte,piccolo);
-  const dentro=piccolo?`<svg viewBox="0 0 1200 1200">${S.map(s=>typeof s==='string'?fresco(s):`<g transform="translate(${n1(s.x)} ${n1(s.y)}) scale(${s.k??1})">${fresco(s.d)}</g>`).join('')}</svg>`
-    :S.map(s=>{if(typeof s==='string')return`<svg viewBox="0 0 1200 1200">${fresco(s)}</svg>`;const k=s.k??1,[x,y,l,a]=s.box,[px,py]=s.perno??[x+l/2,y+a/2];
-      return`<svg class="${s.moto}" viewBox="${s.box.join(' ')}" style="left:${q100(s.x+x*k)};top:${q100(s.y+y*k)};width:${q100(l*k)};--giro:${Math.abs(s.dura)}s;${s.dura<0?'--verso:reverse;':''}${s.quanto?`--quanto:${s.quanto};`:''}transform-origin:${n1((px-x)/l*100)}% ${n1((py-y)/a*100)}%">${fresco(s.d)}</svg>`}).join('');
-  return`<div class="diorama" aria-hidden="true"><div>${dentro}</div></div>`}
+  const quadro=specchio=>S.map(s=>{if(typeof s==='string')return foto(0,0,1200,1200,specchio?senzaUno(s):s);if(specchio&&s.uno)return'';const k=s.k??1,[X,Y,L,A]=s.box,[px,py]=s.perno??[X+L/2,Y+A/2],
+      // un'immagine taglia quello che esce dal suo riquadro: un po' d'aria intorno, e «fuori» [sinistra, sopra, destra, sotto] per i fili che scendono dal soffitto
+      F=s.fuori??[8,8,8,8],x=X-F[0],y=Y-F[1],l=L+F[0]+F[2],a=A+F[1]+F[3],quanto=s.moto==='scorre'?(s.quanto??3)*L/l:s.moto==='galleggia'?(s.quanto??3)*A/a:s.quanto;
+      return foto(x,y,l,a,s.d,`class="${s.moto}" style="left:${q100(s.x+x*k)};top:${q100(s.y+y*k)};width:${q100(l*k)};--giro:${Math.abs(s.dura)}s;${s.dura<0?'--verso:reverse;':''}${quanto?`--quanto:${+quanto.toFixed(2)};`:''}transform-origin:${n1((px-x)/l*100)}% ${n1((py-y)/a*100)}%"`)}).join('');
+  // sul computer il quadro resta a misura dei palazzi: sta tutto a destra, e a sinistra, dove è tranquillo, continua a specchio
+  const largo=!piccolo&&globalThis.innerWidth>=900;return`<div class="diorama${largo?' largo':''}" aria-hidden="true"><div>${piccolo?foto(0,0,1200,1200,insieme(S)):quadro()}</div>${largo?`<div>${quadro(true)}</div>`:''}</div>`}
 
 /* ---- la scheda di ogni mondo. I colori diventano variabili di stile ---- */
 const M={

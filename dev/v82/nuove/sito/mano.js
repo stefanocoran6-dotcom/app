@@ -51,6 +51,8 @@ const id=()=>`c_${++N}_`;
 // ogni volta che un disegno entra in pagina i suoi ritagli prendono un nome nuovo: due copie non si pestano i piedi
 export const fresco=s=>{const k=(++G).toString(36);return s.replace(/c_(\d+)_/g,(_,n)=>`c_${n}_${k}`)};
 // in piccolo (la mappa della città) si disegna solo il necessario. fino(…) = un dettaglio che in piccolo sparisce
+// una cosa che al mondo è una sola, come il sole: dove lo sfondo continua a specchio (sul computer) non si ripete
+export const uno=s=>`<!--uno-->${s}<!--fine-->`,senzaUno=s=>s.replace(/<!--uno-->.*?<!--fine-->/gs,'');
 export const inPiccolo=fn=>{poco=true;try{return fn()}finally{poco=false}};
 export const fino=x=>poco?'':typeof x==='function'?x():x;
 export const p=(d,k,o=1)=>`<path d="${d}" fill="${k}"${o<1?` opacity="${o}"`:''}/>`;

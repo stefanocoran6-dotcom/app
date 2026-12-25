@@ -54,7 +54,7 @@ export function integra100(s){
  const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')+readFileSync(qui('cornici.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
  // lo stile delle schermate che non sono disegnate dal motore
  // i luoghi delle lezioni stanno anche dietro ai titoli delle schede: stesse regole, dalla stessa fonte
- const strati=readFileSync(qui('sito/aria.css'),'utf8'),luoghi=strati.slice(strati.indexOf('/* I luoghi:'),strati.indexOf('/* il colore che sale su un palazzo'));if(!luoghi.includes('.diorama svg'))throw Error('aria.css: non trovo le regole dei luoghi');
+ const strati=readFileSync(qui('sito/aria.css'),'utf8'),luoghi=strati.slice(strati.indexOf('/* I luoghi:'),strati.indexOf('/* il colore che sale su un palazzo'));if(!luoghi.includes('.ritratto>.figurina'))throw Error('aria.css: non trovo le regole dei luoghi');
  uno('`;\nfunction ordInjectCss()',readFileSync(qui('casa.css'),'utf8')+luoghi+'\n`;\nfunction ordInjectCss()');
  uno('const SCREENS = {',codice+'\nconst SCREENS = {\n nuova100:p=>html`<${Nuova100} key=${p.id} ...${p}/>`,\n prova100:p=>html`<${Prova100} ...${p}/>`,\n palestra100:p=>html`<${Palestra100} ...${p}/>`,');
  return s;

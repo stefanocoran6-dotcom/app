@@ -5,15 +5,19 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const via=f=>new URL('../../../sfide/sito/'+f,import.meta.url),sito=f=>readFileSync(via(f),'utf8');
-const [{RESI,reso},{mondo,sagoma,luogo,dipinto,rally,livello},{TIPO}]=await Promise.all(['oggetti.js','mondi.js','strada.js'].map(f=>import(via('lezioni/'+f))));
+const [{RESI,reso},{mondo,sagoma,luogo,dipinto,ritratto,cartolina,rally,livello},{TIPO}]=await Promise.all(['oggetti.js','mondi.js','strada.js'].map(f=>import(via('lezioni/'+f))));
 const palazzi=JSON.parse(sito('lezioni/palazzi.json')),strade=JSON.parse(sito('lezioni/strade.json'));
 
 /* 1. ogni capitolo di ogni corso è un posto: un nome, un edificio che si colora, un paesaggio, un costume, e che cosa si impara */
 const nomi=new Set();let posti=0;
 // lo stile è uno solo: tinte piatte, niente contorno nero, niente sfumature, niente filtri. E ogni file nominato in un disegno deve esserci davvero
 const ALTRO_STILE=/Gradient|<filter|(?:fill|stroke)="(?:#000|#000000|#191b21|#121b2f|#1a1a1a|black)"(?! opacity)/i;
-const disegno=(x,id)=>{assert.match(x,/^(<svg .*<\/svg>|<div class="diorama".*<\/div>)$/s,id);assert.doesNotMatch(x,ALTRO_STILE,id+' ha un pezzo di un altro stile');assert.doesNotMatch(x,/NaN|undefined/,id);for(const [,f] of x.matchAll(/(?:src|href)="(file:[^"]+)"/g))assert.ok(existsSync(new URL(f)),id+' manca il file '+f);return x};
-const vestito=(c,id)=>{const x=rally('saluta',c);assert.match(x,/<img [^>]*><svg /,id+' senza il costume '+c);disegno(x.match(/<svg .*<\/svg>/s)[0],id)};
+// Un disegno fermo è un'immagine: dentro deve essere XML pulito, o il telefono non mostra niente
+const pulito=(s,id)=>{const pila=[],resto=s.replace(/<(\/?)([a-zA-Z]+)((?:\s+[\w:-]+="[^"<&]*")*)\s*(\/?)>/g,(_,fine,t,att,solo)=>{const n=[...att.matchAll(/([\w:-]+)=/g)].map(a=>a[1]);assert.equal(new Set(n).size,n.length,id+' ha un attributo scritto due volte: '+t+att.slice(0,90));
+  if(fine)assert.equal(pila.pop(),t,id+' chiude male '+t);else if(!solo)pila.push(t);return''});assert.equal(pila.length,0,id+' non chiude '+pila);assert.doesNotMatch(resto,/[<>&]/,id+' non è XML pulito: '+resto.slice(0,80))};
+const aperto=(x,id)=>x.replace(/data:image\/svg\+xml,([^"]+)/g,(_,d)=>{const s=decodeURIComponent(d);pulito(s,id);return s});
+const disegno=(y,id)=>{const x=aperto(y,id);assert.match(x,/^(<svg .*<\/svg>|<div class="diorama".*<\/div>|<span class="ritratto".*<\/span>|<img .*>)$/s,id);assert.doesNotMatch(x,ALTRO_STILE,id+' ha un pezzo di un altro stile');assert.doesNotMatch(x,/NaN|undefined/,id);for(const [,f] of x.matchAll(/(?:src|href)="(file:[^"]+)"/g))assert.ok(existsSync(new URL(f)),id+' manca il file '+f);return x};
+const vestito=(c,id)=>{const x=rally('saluta',c).match(/<img [^>]*>/g);assert.equal(x.length,2,id+' senza il costume '+c);disegno(x[1],id)};
 for(const n of Object.keys(RESI)){const o=reso(n);assert.ok(o.w>0&&o.h>0&&o.b>.5&&o.b<=1,n);disegno(sito(`lezioni/resi/${n}.svg`),n);assert.ok(existsSync(via(`lezioni/resi/p/${n}.webp`)),n+' manca in piccolo')}
 for(const [k,C] of Object.entries(strade)){
  const cap=Object.values(C.cap);assert.ok(cap.length,k);assert.ok(C.fine?.trim(),k+' senza traguardo');
@@ -25,7 +29,9 @@ for(const [k,C] of Object.entries(strade)){
   // il colore sale con la quota: sotto c'è il palazzo di gesso, sopra lo stesso a colori con il pennello che lo scopre. Sulla facciata, l'oggetto del capitolo
   const alti=[0,.25,.5,1].map(q=>livello(W.edificio,q));assert.ok(alti.every((y,j)=>!j||y<alti[j-1]),id+' il colore non sale');
   if(W.insegna)assert.ok(reso(W.insegna),id+' manca l’insegna '+W.insegna);
-  for(const alto of[200,60])for(const q of[0,.4,1]){const d=disegno(dipinto(W.edificio,q,{alto}),id);assert.equal(d.includes('class="pennello"'),q<1&&(q>0||alto>110),id);if(W.insegna)assert.ok(d.includes(`resi/p/${W.insegna}.webp`),id+' senza insegna')}
+  for(const alto of[200,60])for(const q of[0,.4,1]){const d=disegno(dipinto(W.edificio,q,{alto}),id);assert.equal(d.includes('class="pennello"'),q<1&&(q>0||alto>110),id);if(W.insegna)assert.ok(d.includes(`resi/p/${W.insegna}.webp`),id+' senza insegna');
+   // da fermo, e in piccolo sulla mappa, è la stessa cosa in un'immagine sola
+   for(const f of[ritratto(W.edificio,q,{alto}),cartolina(W,340,138,[[W.edificio,q,20]],{alto:74})]){const r=disegno(f,id);assert.equal(r.includes('clip-path="url(#p'),q>0&&q<1,id);if(W.insegna)assert.ok(r.includes(`resi/p/${W.insegna}.webp`),id+' senza insegna')}}
  });
 }
 assert.equal(Object.keys(strade).length,35);assert.equal(posti,269);

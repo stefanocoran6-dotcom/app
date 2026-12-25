@@ -1,9 +1,9 @@
 // La strada: la schermata iniziale. Ogni capitolo è un posto, con lo stesso fondale, lo stesso edificio e lo stesso Rally che si ritrovano nella lezione.
 // Si scorre col dito da un posto all'altro: il paesaggio sfuma, gli edifici scorrono, Rally cammina e si cambia il costume.
 // La città è un disegno da colorare: ogni lezione finita dà colore al suo edificio. Quando le lezioni sono tutte fatte, la prova del capitolo lo inaugura.
-import {mondo,edificio,dipinto,colora,rally,aria} from './mondi.js';
+import {mondo,dipinto,ritratto,cartolina,sagoma,pronto,colora,rally,aria} from './mondi.js';
 import {oggetto} from './oggetti.js';
-import {QUARTIERI} from './mappa.js';
+import {QUARTIERI,MAPPA} from './mappa.js';
 export const h=(tag,attr={},...figli)=>{const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attr)){if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}
   e.append(...figli.flat(3).filter(x=>x!=null&&x!==false));return e};
@@ -11,6 +11,11 @@ export const raw=(s,classe='')=>{const e=h('span',{class:classe});e.innerHTML=s;
 const D={mappa:'M9 4L3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500zM9 4v13.500M15 6.500V20',va:'M5 12h14M13 6l6 6-6 6',ok:'M5 12.500l4.500 4.500L19 7.500',giu:'M6 9l6 6 6-6',dx:'M9 5l7 7-7 7',sx:'M15 5l-7 7 7 7',fiamma:'M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-10z',lente:'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M16 16l5 5',giro:'M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500'};
 export const ico=(k,q=22,p=2.6)=>`<svg viewBox="0 0 24 24" width="${q}" height="${q}" fill="none" stroke="currentColor" stroke-width="${p}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${D[k]}"/></svg>`;
 const calma=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* lavori a fette: uno per fotogramma, quando il disegno a schermo è già partito. Quello che serve dopo si prepara così, e chi scorre non se ne accorge.
+   Un lavoro può restituire il suo seguito, che va fatto subito dopo */
+export const aFette=()=>{let coda=[],t=0,r=0;
+  const avanti=()=>{if(!t&&!r&&coda.length)r=requestAnimationFrame(()=>{r=0;t=setTimeout(gira)})},gira=()=>{t=0;const x=coda.shift();if(!x)return;const poi=x[1]();if(typeof poi==='function')coda.unshift([x[0],poi]);avanti()};
+  return{metti(k,f){coda=coda.filter(x=>x[0]!==k);coda.push([k,f]);avanti()},togli(k){coda=coda.filter(x=>x[0]!==k)},svuota(){coda=[];clearTimeout(t);cancelAnimationFrame(r);t=r=0}}};
 export const veste=(e,W)=>{for(const[k,v]of Object.entries({'--scritta':'#121b2f','--scritta-piano':'#4b5670',...W.css}))if(!/trama|cornice|pollice/.test(k))e.style.setProperty(k,v);e.classList.toggle('notte',!!W.notte)};
 
 /* ---- le cose che si toccano ---- */
@@ -35,9 +40,15 @@ export function strada(ospite,{leggi,azioni}){
   /* ---- quanto è colorato un posto ---- */
   const fatte=c=>c.righe.filter(r=>r.fatta).length,quota=c=>c.righe.length?Math.min(1,fatte(c)/c.righe.length):1,finito=c=>c.righe.length&&fatte(c)===c.righe.length&&c.tetto!=='pronto';
   // il colore arriva in cima solo quando il capitolo è finito davvero, prova compresa
-  const colore=c=>finito(c)?1:quota(c)*.92,casa=(i,q=colore(cap[i]))=>{const w=W(i);return dipinto(w.edificio,q,{alto:200,titolo:w.nome})};
-  // un palazzo è fatto di centinaia di pezzi: si disegnano solo quelli che si stanno per vedere
-  const vicini=()=>posti.forEach((e,j)=>{const d=Math.abs(j-qui);if(d<=2&&!e.firstChild)e.innerHTML=casa(j);else if(d>4&&e.firstChild)e.replaceChildren()});
+  const colore=c=>finito(c)?1:quota(c)*.92,casa=(i,q=colore(cap[i]),vivo)=>{const w=W(i);return(vivo?dipinto:ritratto)(w.edificio,q,{alto:200,titolo:w.nome})};
+  // si disegnano solo i palazzi che si stanno per vedere
+  const posa=j=>{if(!posti[j].firstChild)posti[j].innerHTML=casa(j)},vicini=(r=2)=>posti.forEach((e,j)=>{const d=Math.abs(j-qui);if(d<=r)posa(j);else if(d>4&&e.firstChild)e.replaceChildren()});
+  // quello che servirà dopo si prepara quando il dito si è fermato, non mentre si scorre
+  let quieto;const fette=aFette(),prepara=(ms=160)=>{clearTimeout(quieto);fette.svuota();quieto=setTimeout(()=>{if(!vivo)return;
+    for(const j of[qui+1,qui-1])if(cap[j]){fette.metti('casa'+j,()=>{posa(j)});fette.metti('fondo'+j,()=>{if(!fondi.has(j)){fondo(j);muovi()}});fette.metti('foglio'+j,()=>{riempi(j)})}
+    fette.metti('vicini',()=>{vicini()});
+    // e intanto si preparano le ricette dei palazzi della mappa, quelli delle strade qui intorno
+    const K=Object.keys(QUARTIERI),i=K.indexOf(S.k);for(const k of[S.k,...K.slice(Math.max(0,i-1),i+4)])for(let n=1;n<=(MAPPA[k]?.length??0);n++)fette.metti(k+n,()=>{pronto(mondo(k,n).edificio)})},ms)};
 
   /* ---- misure: il pavimento del fondale è a 42 su 380 dal basso, e tutto ci poggia sopra ---- */
   function misura(){
@@ -55,18 +66,17 @@ export function strada(ospite,{leggi,azioni}){
     const i=Math.max(0,Math.min(cap.length-1,Math.floor(p))),f=Math.min(1,Math.max(0,p-i));
     for(const[j,e]of fondi)if(Math.abs(j-p)>2){e.remove();fondi.delete(j)}
     const a=fondo(i);a.style.opacity=1;a.style.zIndex=0;a.style.transform=`translate3d(${-f*36}px,0,0)`;
-    if(i+1<cap.length){const b=fondo(i+1);b.style.opacity=f<.02?0:Math.min(1,f*1.25-.12);b.style.zIndex=1;b.style.transform=`translate3d(${(1-f)*36}px,0,0)`}
-    for(const[j,e]of fondi)if(j!==i&&j!==i+1){e.style.opacity=0}
+    if(f>0&&i+1<cap.length){const b=fondo(i+1);b.style.opacity=f<.02?0:Math.min(1,f*1.25-.12);b.style.zIndex=1;b.style.transform=`translate3d(${(1-f)*36}px,0,0)`}
+    for(const[j,e]of fondi){const si=j===i||f>0&&j===i+1;if(!si)e.style.opacity=0;e.style.visibility=si?'':'hidden'}
     fila.style.transform=`translate3d(${-p*passo}px,0,0)`;
     posti.forEach((e,j)=>{const d=Math.min(1,Math.abs(j-p));e.style.transform=`translate3d(-50%,0,0) scale(${(1-.2*d).toFixed(3)})`;e.style.opacity=(1-.18*d).toFixed(2)})}
   let fermo;function scorre(){
     if(!larga)return;const x=giro.scrollLeft/larga,avanti=x>p;if(Math.abs(x-p)<.0005)return;p=x;requestAnimationFrame(muovi);
     omino.classList.add('cammina');omino.classList.toggle('indietro',!avanti);clearTimeout(fermo);fermo=setTimeout(()=>{omino.classList.remove('cammina','indietro');azioni.qui?.(S.k,cap[qui].n)},140);
-    const n=Math.max(0,Math.min(cap.length-1,Math.round(x)));if(n!==qui)arriva(n)}
+    const n=Math.max(0,Math.min(cap.length-1,Math.round(x))),verso=avanti?Math.ceil(x):Math.floor(x);if(cap[verso]){riempi(verso);posa(verso)}if(n!==qui)arriva(n);prepara()}
   function arriva(n,subito){
     qui=n;const w=W(n),c=cap[n];veste(tutta,w);azioni.tinta?.(w.css['--tinta'],w.css['--foglio']);fumetto.hidden=true;
-    for(const j of[n-1,n,n+1])if(cap[j])riempi(j);
-    vicini();
+    riempi(n);vicini(1);prepara(subito?60:160);
     omino.innerHTML=(subito?'':'<span class="sbuffo" aria-hidden="true"></span>')+rally(c.righe.length&&fatte(c)===c.righe.length?'giusto':subito?'saluta':'calmo',w.costume,120);
     omino.dataset.n=n;proporziona(n);segna();prima.hidden=n===0;dopo.hidden=n===cap.length-1;
     fogli.forEach((s,j)=>{s.inert=j!==n;if(j!==n)s.scrollTop=0});alza()}
@@ -112,13 +122,13 @@ export function strada(ospite,{leggi,azioni}){
   // la fiamma porta alle cose di oggi
   function oggi(){const s=fogli[qui],o=s.querySelector('.oggi');s.scrollTo({top:o.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop-testata.offsetHeight-14,behavior:calma()?'instant':'smooth'})}
   // un assaggio degli altri quartieri, come cartoline
-  const cartoline=()=>h('span',{class:'mazzo','aria-hidden':'true'},[['Az1',1],['Ob1',2],['De2',2]].map(([k,n])=>{const w=mondo(k,n),e=h('i',{});e.style.background=w.css['--tinta'];e.innerHTML=edificio(w.edificio,1,{alto:62});return e}));
+  const cartoline=()=>h('span',{class:'mazzo','aria-hidden':'true'},[['Az1',1],['Ob1',2],['De2',2]].map(([k,n])=>{const w=mondo(k,n),e=h('i',{});e.style.background=w.css['--tinta'];e.innerHTML=ritratto(w.edificio,1,{alto:62});return e}));
 
   /* ---- la scena segue il foglio a metà velocità, e la testata prende il colore quando il foglio le arriva sotto ---- */
   function alza(){const y=fogli[qui]?.scrollTop??0;tutta.style.setProperty('--sy',-Math.min(y,600)*.5+'px');tutta.classList.toggle('su',y>parseFloat(tutta.style.getPropertyValue('--h'))-120);if(y>24)fumetto.hidden=true}
   /* si tocca la scena: Rally racconta il posto, l'edificio fa un saltello */
   function tocca(e){const r=tutta.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x>.93||x<.05)return;
-    const c=cap[qui],casa=posti[qui].querySelector('svg');casa.classList.remove('salta');void casa.getBoundingClientRect();casa.classList.add('salta');omino.classList.remove('salta');void omino.offsetWidth;omino.classList.add('salta');
+    const c=cap[qui],casa=posti[qui].firstElementChild;casa.classList.remove('salta');void casa.getBoundingClientRect();casa.classList.add('salta');omino.classList.remove('salta');void omino.offsetWidth;omino.classList.add('salta');
     const t=c.storia||c.f;if(!t)return;fumetto.textContent=t;fumetto.hidden=!fumetto.hidden&&fumetto.dataset.n==qui;fumetto.dataset.n=qui;clearTimeout(timer[0]);timer[0]=setTimeout(()=>fumetto.hidden=true,7000)}
 
   /* ---- tutti i capitoli della strada, come manifesti ---- */
@@ -140,10 +150,10 @@ export function strada(ospite,{leggi,azioni}){
   /* ---- si torna da una lezione: il colore sale davanti a te ---- */
   function cresci(n,da){
     const e=posti[n],a=colore(cap[n]),fine=a>=1,w=W(n);if(calma()){e.innerHTML=casa(n);return}
-    omino.innerHTML=rally('festeggia',null,120);e.innerHTML=casa(n,Math.min(da,.999));e.classList.add('cresce');
+    omino.innerHTML=rally('festeggia',null,120);e.innerHTML=casa(n,Math.min(da,.999),true);e.classList.add('cresce');
     const festa=raw([...Array(16)].map((_,i)=>`<i style="--x:${(i*53)%100}%;--t:${(i*37)%9/12+.5}s;--k:${['#ffda48','#85eabe','#8fc5ff','#ffb4c8','#fff'][i%5]}"></i>`).join(''),'festa');
     timer.push(setTimeout(()=>{if(!vivo)return;via.append(festa);
-        colora(e,w.edificio,da,a,{attesa:0,tinte:[w.css['--cta']],fine:()=>{if(!vivo)return;const nuova=raw(casa(n)).firstElementChild;e.classList.remove('cresce');e.querySelector('svg').replaceWith(nuova);nuova.classList.add(fine?'salta':'gonfia')}})},420),
+        colora(e,w.edificio,da,a,{attesa:0,tinte:[w.css['--cta']],fine:async()=>{const nuova=raw(casa(n)).firstElementChild;await Promise.all([...nuova.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));if(!vivo)return;e.classList.remove('cresce');e.querySelector('svg')?.replaceWith(nuova);nuova.classList.add(fine?'salta':'gonfia')}})},420),
       setTimeout(()=>{festa.remove();if(vivo&&omino.dataset.n==n)omino.innerHTML=rally(fine?'giusto':'calmo',W(n).costume,120)},3200))}
   const senza=({qui,...x})=>JSON.stringify(x);
   function aggiorna(){
@@ -159,9 +169,9 @@ export function strada(ospite,{leggi,azioni}){
   monta();
   // dopo la sigla la strada si apre: sale il foglio, spunta l'edificio, arriva Rally
   const entra=()=>{if(calma())return;tutta.classList.add('entra');timer.push(setTimeout(()=>tutta.classList.remove('entra'),1500))};
-  return{aggiorna,entra,ferma(){omino.classList.remove('cammina')},corso:()=>S.k,vai,chiudi(){vivo=false;occhio.disconnect();timer.forEach(clearTimeout);tutta.remove()}}}
+  return{aggiorna,entra,ferma(){omino.classList.remove('cammina')},corso:()=>S.k,vai,chiudi(){vivo=false;occhio.disconnect();clearTimeout(quieto);fette.svuota();timer.forEach(clearTimeout);tutta.remove()}}}
 
 /* un posto come manifesto: fondale, edificio, Rally. Lo usano la strada e la mappa della città */
 export function manifesto(k,c,q=1,costume=true){
   const w=mondo(k,c),e=h('span',{class:'poster'+(w.notte?' notte':''),'aria-hidden':'true'});e.style.background=w.css['--tinta'];
-  e.innerHTML=w.fondale(true)+`<span class="p-casa">${dipinto(w.edificio,q,{alto:100})}</span>`+(costume?rally('calmo',w.costume,44):'');return e}
+  const m=sagoma(w.edificio),alto=108;e.innerHTML=`<span class="ritratto">${cartolina(w,165,178,[[w.edificio,q,165*.41-m.k*m.l/400*alto]],{alto,base:17})}</span>`+(costume?rally('calmo',w.costume,44):'');return e}

@@ -16,7 +16,10 @@ const dove100=()=>{const k=s2get().qui100?.k,r=attiva79();return mappa().corsi[k
 const rottaDi100=x=>{const r=attiva79();return r.caps.includes(x)?r:rotta79(x.corso.code)};
 const prossima100=k=>corso94(mappa().corsi[k]).e;
 // Si va in una strada: diventa il tuo corso, a meno che non faccia già parte del tuo obiettivo
+// i capitoli ancora aperti l'ultima volta che si è vista la strada: servono a capire se uno è stato finito proprio adesso
+let aperti100=null;
 function vaiStrada100(nav,k,c){
+ if(c)aperti100??=new Set();
  const C=mappa().corsi[k],r=attiva79(),e=prossima100(k);
  qui100(k,c||(e?.x.corso===C?e.x.n:1));
  if(r.caps.some(x=>x.corso===C))nav.tab('home');else fissa79(nav,rotta79(k));
@@ -100,9 +103,10 @@ function Casa100({nav}){
  const entra=(id,altro)=>{const e=trova100(id);entra100(nav,e.x,e,altro)};
  useEffect(()=>{
   const invitato=()=>{const i=invito100();if(!i)return;try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}entra(i.id,{amico:i.amico})};
-  // chi riapre l'app riparte dal primo posto ancora da finire
-  const k=dove100(),q=s2get().qui100,x=q&&mappa().corsi[k].caps[q.c-1],e=prossima100(k);
-  if(x&&e&&e.x!==x&&e.x.corso===x.corso&&(PROGRAMMA100[k]?s2get().tetti100?.[k+'-'+x.n]:capFatto(x)))qui100(k,e.x.n);
+  // chi riapre l'app, o ha appena finito un capitolo, riparte dal primo posto ancora da finire. Chi torna apposta su un capitolo finito ci resta
+  const k=dove100(),q=s2get().qui100,C=mappa().corsi[k],x=q&&C.caps[q.c-1],e=prossima100(k),fatto=y=>!!(PROGRAMMA100[k]?s2get().tetti100?.[k+'-'+y.n]:capFatto(y));
+  if(x&&e&&e.x!==x&&e.x.corso===C&&fatto(x)&&!fatto(e.x)&&(!aperti100||aperti100.has(k+'-'+x.n)))qui100(k,e.x.n);
+  aperti100=new Set(C.caps.filter(y=>!fatto(y)).map(y=>k+'-'+y.n));
   if(subitoDentro100){subitoDentro100=false;entra('Ba1-1-1')}
   invitato();window.addEventListener('hashchange',invitato);return ()=>window.removeEventListener('hashchange',invitato);
  },[]);

@@ -31,7 +31,8 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .cielo .f{position:absolute;inset:0 -40px;overflow:hidden;opacity:0;will-change:opacity,transform}
 .fila{position:absolute;inset:0;will-change:transform}
 .posto{position:absolute;bottom:calc(var(--pav) - 9px);transform:translate3d(-50%,0,0);transform-origin:50% 100%}
-.posto>svg{display:block;height:var(--alto,130px);width:auto;transform-origin:50% 100%}
+.posto>*{transform-origin:50% 100%}
+.posto>svg{display:block;height:var(--alto,130px);width:auto}.posto>.ritratto{--h:var(--alto,130px)}
 .omino{position:absolute;bottom:calc(var(--pav) - 15px);left:calc(var(--centro) + min(21vw,150px));transform-origin:50% 100%}
 .omino .rally{height:var(--alto,96px)!important;width:auto!important;aspect-ratio:228/236}
 .rally{position:relative;display:block}
@@ -59,7 +60,7 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 @keyframes cade{to{transform:translateY(calc(var(--h) + 20px)) rotate(420deg)}}
 .posto.cresce>svg{animation:gonfia .9s .42s ease-in-out}
 @keyframes gonfia{40%{transform:scale(1.050,1.030)}}
-.posto>svg.gonfia{animation:gonfia .5s ease-in-out}
+.posto>.gonfia{animation:gonfia .5s ease-in-out}
 
 /* i capitoli, uno accanto all'altro */
 .giro{position:absolute;inset:0;z-index:2;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -125,7 +126,7 @@ button.riga:active{background:#ffffff70!important}
 .mazzo{display:flex;padding-left:4px}
 .mazzo i{position:relative;width:50px;height:64px;margin-left:-13px;border:2.200px solid var(--nero);outline:2.200px solid #fff;border-radius:10px;overflow:hidden;display:grid;place-items:end center}
 .mazzo i:first-child{margin-left:0;rotate:-6deg}.mazzo i:last-child{rotate:6deg}.mazzo i:nth-child(2){z-index:1}
-.mazzo i>svg{display:block;height:46px;width:auto;margin-bottom:3px}
+.mazzo i>.ritratto{--h:46px;margin-bottom:3px}
 
 /* i manifesti: tutti i capitoli della strada, e i corsi nella mappa */
 .manifesti{position:absolute;inset:0;z-index:8;overflow-y:auto;background:#fff;color:#121b2f;padding:var(--su) max(16px,calc(var(--mezzo,50vw) - 330px)) var(--sotto);animation:sale-m .3s cubic-bezier(.2,.9,.3,1)}
@@ -139,8 +140,7 @@ button.riga:active{background:#ffffff70!important}
 .manifesto b{font-size:16.500px;line-height:1.17;font-weight:780;letter-spacing:-.01em;margin-top:7px;text-wrap:pretty}
 .manifesto small{color:#4b5670}
 .poster{position:relative;display:block;aspect-ratio:1/1.080;border:2.500px solid var(--nero);border-radius:20px;overflow:hidden;isolation:isolate}
-.poster .p-casa{position:absolute;left:41%;bottom:9.500%;transform:translateX(-50%)}
-.poster .p-casa>svg{display:block;height:min(108px,29vw);width:auto}
+.poster .ritratto,.scena .ritratto{position:absolute;inset:0;width:100%;height:100%}
 .poster .rally{position:absolute!important;right:7%;bottom:8%}
 .manifesto.qui .poster{box-shadow:0 0 0 4px #ffda48}
 .manifesto:active .poster{transform:scale(.97)}
@@ -181,10 +181,7 @@ button.riga:active{background:#ffffff70!important}
 .strada:active{transform:scale(.985)}
 .strada.qui{box-shadow:0 0 0 4px #ffda48}
 .scena{position:relative;display:block;height:138px;overflow:hidden;isolation:isolate}
-.case{position:absolute;inset:auto 0 9px;display:flex;align-items:flex-end;justify-content:space-evenly;padding:0 8px}
-.case i{display:block;flex:0 1 auto;margin-inline:-5px}
-.case i>svg{display:block;max-width:100%;overflow:visible}
-.case .rally{flex:none;margin:0 -9px -2px -14px;z-index:1}
+.eccomi{position:absolute;bottom:7px}
 .nome{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:2.500px solid var(--nero)}
 .nome small{display:block;font-size:14.500px;line-height:1.2;font-weight:640;color:#4b5670}
 .nome b{display:block;font-size:20px;line-height:1.14;font-weight:800;letter-spacing:-.02em;text-wrap:pretty}
@@ -194,7 +191,6 @@ button.riga:active{background:#ffffff70!important}
 .trovate button{display:grid!important;width:100%;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;min-height:66px;padding:8px 2px!important;border-bottom:1.500px solid #e3e9f2!important}
 .trovate b{display:block;font-size:17px;line-height:1.2;font-weight:760;text-wrap:pretty}.trovate small{font-size:14.500px;color:#4b5670;font-weight:600}
 .mini{width:52px;height:52px;display:grid;place-items:end center;padding-bottom:4px;border:2.200px solid var(--nero);border-radius:14px;overflow:hidden}
-.mini svg{max-width:44px;max-height:44px;height:auto}
 [hidden]{display:none!important}
 @media (max-width:360px){.st{font-size:16px}.st h1{font-size:26px}.quadro{width:78px;height:78px}.ogg .reso{max-width:72px;max-height:70px}.adesso .testo b{font-size:18.500px}.testa{padding-inline:16px}.griglia{grid-template-columns:1fr 1fr}}
 @media (max-height:600px){.testa{padding-top:calc(var(--su) + 50px)}.st h1{font-size:26px}}
@@ -202,7 +198,7 @@ button.riga:active{background:#ffffff70!important}
 /* dopo la sigla */
 .st.entra .foglio{animation:sipario .66s cubic-bezier(.2,.85,.25,1.04) backwards}
 .st.entra .cielo .f>*{animation:avanza .9s cubic-bezier(.2,.8,.25,1) backwards;transform-origin:50% 80%}
-.st.entra .posto>svg{animation:spunta .62s .16s cubic-bezier(.3,1.5,.5,1) backwards}
+.st.entra .posto>*{animation:spunta .62s .16s cubic-bezier(.3,1.5,.5,1) backwards}
 .st.entra .omino{animation:corre .74s .3s cubic-bezier(.2,.8,.3,1.05) backwards}
 .st.entra :is(.testata,.testa){animation:compare .42s .34s backwards}
 @keyframes sipario{from{transform:translateY(64vh)}}

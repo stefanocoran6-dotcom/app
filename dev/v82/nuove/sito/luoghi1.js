@@ -1,9 +1,9 @@
 // Gli sfondi, prima parte: la natura. Quadro 1200x1200, appoggiato in basso. a = i colori del posto (vedi aria() in mano.js).
 // Uno sfondo è un elenco di strati, dal più lontano al più vicino: un pezzo di SVG sta fermo, {d,box,moto,…} si muove.
-import {T,R,rr,el,arco,tondo,curva,onde,nube,p,tr,ell,g,dentro,vol,su,fino,tinta,cespuglio,albero,cipresso,ciuffo,colle,fiore,foglia,vaso,fumo,comignolo,finestra,porta,mesci,lch,daLch} from './mano.js';
+import {T,R,rr,el,arco,tondo,curva,onde,nube,p,tr,ell,g,dentro,vol,su,fino,tinta,cespuglio,albero,cipresso,ciuffo,colle,fiore,foglia,vaso,fumo,comignolo,finestra,porta,mesci,lch,daLch,uno} from './mano.js';
 export const L={};
 const cielo=a=>`<rect width="1200" height="1200" fill="${a.muro}"/>`;
-const sole=(a,x,y,r)=>ell([x,y,r*1.8],a.lume,.4)+vol(el(x,y,r),['#FFEDB0','#F7D489','#FFF8DC'],{luce:[r*.12,r*.12]});
+const sole=(a,x,y,r)=>uno(ell([x,y,r*1.8],a.lume,.4)+vol(el(x,y,r),['#FFEDB0','#F7D489','#FFF8DC'],{luce:[r*.12,r*.12]}));
 // una nuvola che scorre piano. s = quanto è grande, corsa = di quanto si sposta (in centesimi della sua larghezza)
 const nuvola=(a,x,y,s,dura,corsa)=>{const N=a.tre(a.notte?a.vicino:mesci(a.lume,'#ffffff',.55));return{d:vol(nube(4,112,1),[N[0],mesci(N[0],a.tinta,.55),N[2]],{luce:[4,13]}),box:[-6,6,220,112],x,y,k:s,moto:'scorre',dura,quanto:corsa}};
 
@@ -44,10 +44,10 @@ L.mare=a=>{const M=q=>puro(a,'#5DBEDF',q),S=a.v('crema',.24),W=a.v('bianco',.2),
   const riva=[[-40,972],[180,954],[430,976],[700,1010],[960,990],[1240,934]],giu=k=>curva(riva.map(([x,y])=>[x,y+k]),1240);
   const case1=[[1112,662,66,104,'rosa'],[1036,676,64,82,'crema'],[1178,664,60,84,'sabbia']],case2=[[930,752,62,58,'crema'],[996,756,68,84,'corallo'],[1070,758,74,70,'sabbia'],[1150,754,68,92,'rosino']];
   const vela=vol('M66 12C104 44 128 92 130 134C108 142 86 142 66 136Z',a.v('bianco',.1),{luce:[9,4]})+vol('M54 34C36 66 22 98 18 130C32 138 44 138 54 134Z',a.v('corallo',.3),{luce:[6,4]})+tr('M60 8V150',a.m('legno',.3),6)+vol('M8 146H142C138 176 122 188 100 188H48C26 188 12 174 8 146Z',a.v('corallo',.3),{luce:[0,14]})+p(rr(4,140,142,14,7),a.m('bianco',.1));
-  return[cielo(a)+ell([470,640,150],a.lume,.5)+ell([470,640,86],'#FFF3C9')+
+  return[cielo(a)+uno(ell([470,640,150],a.lume,.5)+ell([470,640,86],'#FFF3C9'))+
     p('M-40 690H1240V1240H-40Z',M(.62)[0]),
     // i luccichii del sole sull'acqua
-    {d:[[0,150],[22,104],[46,170],[72,84],[96,128]].map(([y,w],i)=>p(rr(100-w/2+(i%2)*14,y,w,11,5.5),mesci(M(.6)[0],'#FFF3C9',.75))).join(''),box:[0,0,200,110],x:370,y:704,k:1,moto:'scorre',dura:9,quanto:4},
+    {d:[[0,150],[22,104],[46,170],[72,84],[96,128]].map(([y,w],i)=>p(rr(100-w/2+(i%2)*14,y,w,11,5.5),mesci(M(.6)[0],'#FFF3C9',.75))).join(''),box:[0,0,200,110],x:370,y:704,k:1,moto:'scorre',dura:9,quanto:4,uno:1},
     nuvola(a,730,430,.7,50,14),
     // il promontorio con le case
     colle([[742,812],[778,762],[850,716],[950,690],[1060,652],[1240,636]],puro(a,'verde',.46),830,14)+cipresso(966,690,64,puro(a,'verde',.4))+cipresso(994,686,82,puro(a,'verde',.4))+
@@ -148,7 +148,7 @@ L.deserto=a=>{const S=q=>a.v('#F5C98C',q),M=q=>a.v('mattone',q),V=q=>puro(a,'ver
   // una duna: cresta illuminata e il fianco in ombra che scende a esse
   const duna=(P,t,x,y,l,al=20)=>colle(P,t,1240,al,p(`M${x} ${y-30}C${x-20} ${y+50} ${x+l*.5} ${y+70} ${x+l*.25} ${y+150}C${x+l*.05} ${y+220} ${x+l*.7} ${y+260} ${x+l*.6} 1240H1300V${y-30}Z`,mesci(t[0],t[1],.5)));
   const Z=a.v('legno',.36),rotolo=vol(el(34,34,29,27),a.v('iuta',.1),{luce:[6,6]})+tr('M10 26C20 6 46 4 56 18M7 40C18 60 48 64 60 42M20 12C8 34 22 58 44 60M46 8C64 24 60 50 40 58M16 44C26 28 44 24 58 32M24 52C36 48 48 36 50 20',Z[1],4.4)+tr('M14 20C28 14 44 22 48 38M26 8C22 28 28 44 40 50',Z[0],4.4);
-  return[cielo(a)+ell([880,640,206],a.lume,.45)+ell([880,640,140],mesci('#FFF1C4',a.tinta,.16)),nuvola(a,330,404,.62,56,-14),
+  return[cielo(a)+uno(ell([880,640,206],a.lume,.45)+ell([880,640,140],mesci('#FFF1C4',a.tinta,.16))),nuvola(a,330,404,.62,56,-14),
     mesa([[330,800],[356,690],[520,690],[560,800]],M(.66))+mesa([[508,800],[530,652],[668,652],[704,800]],M(.6))+mesa([[1040,800],[1064,664],[1260,664],[1260,800]],M(.6))+
     duna([[-40,792],[160,742],[360,756],[600,784],[860,752],[1060,724],[1240,744]],S(.55),160,742,190,16)+duna([[-40,850],[200,838],[420,842],[540,838],[640,816],[760,800],[880,816],[1000,836],[1240,790]],S(.38),760,800,170,18),
     // la pianta che rotola avanti e indietro sulla cima della duna

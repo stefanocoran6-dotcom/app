@@ -19,7 +19,6 @@
 .scheda100{--scena:214px}
 .scena100{position:relative;height:calc(var(--otop) + var(--scena));overflow:hidden}
 .scena100 .casa82{position:absolute;right:max(14px,calc(50% - 330px));bottom:38px;transform-origin:100% 100%}
-.scena100 .casa82>svg{display:block}
 .scena100 .rally100{position:absolute;right:calc(max(14px,50% - 330px) + 104px);bottom:32px}
 .testa100{position:relative;padding:calc(var(--otop) + 8px) max(20px,calc(50% - 330px)) 0;color:var(--scritta100)}
 .testa100>small{display:block;font-size:14.5px;line-height:1.3;font-weight:650;margin-bottom:1px}
@@ -55,6 +54,7 @@
 .posto100.stanza100 .o-top{color:var(--scritta100)}
 
 /* schermate a passi */
+.barra100 .diorama>div{bottom:auto;top:calc(var(--t)*-.36)}
 .o-app .passi100>.barra100{flex:none;position:relative;padding-bottom:42px;margin-bottom:-30px;background:var(--tinta100);color:var(--scritta100)}
 .passi100>.barra100+.o-scroll{position:relative;z-index:1;border-radius:30px 30px 0 0;background:var(--foglio100)}
 .o-app .passi100>.o-foot{background:var(--foglio100)!important}
