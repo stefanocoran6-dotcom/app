@@ -100,23 +100,28 @@ function Scritto83({l,top,st,onNext}){
    </article>
  <//>`;
 }
+// Il debito al 6% non è sicuro. Con tasso sicuro al 3% e premio al 5% il suo beta è 0,6.
+// La parte di rischio che porta la banca alleggerisce il beta dei soci.
+// Senza beneficio fiscale il costo medio resta 8%, quello di un progetto senza debito.
 function calcolaBeta83(de,t,f){
- const beta=1+(1-t)*de,ke=.03+beta*.05;
+ const betaD=(.06-.03)/.05,beta=1+(1-betaD)*(1-t)*de,ke=.03+beta*.05;
  const k=(ke+de*.06*(1-t))/(1+de),van=f/(1+k)-100;
- return {beta,ke,k,van};
+ return {betaD,beta,ke,k,van:Math.abs(van)<1e-9?0:van};
 }
 function Beta83(){
  const [de,d]=useState(.5),[t,tax]=useState(20),[f,flusso]=useState(108.5);
- const {beta,ke,k,van}=calcolaBeta83(de,t/100,f);
+ const {betaD,beta,ke,k,van:esatto}=calcolaBeta83(de,t/100,f);
+ // Sotto mezzo centesimo lo schermo scrive 0,00: anche la frase deve dire pareggio.
+ const van=Math.abs(esatto)<.005?0:esatto;
  const fmt=v=>v.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
  return html`<div class="studio83">
-  <small>Investimento 100 € · beta operativo 1 · tasso sicuro 3% · premio 5% · debito al 6%</small>
+  <small>Investimento 100 € · beta operativo 1 · tasso sicuro 3% · premio 5% · debito al 6%, beta del debito ${fmt(betaD)}</small>
   ${[['Debito / mezzi propri',de,0,1.5,.1,d,''],['Beneficio fiscale',t,0,40,5,tax,'%'],['Incasso fra un anno',f,103,114,.25,flusso,'€']].map(([label,v,min,max,step,set,unit])=>html`<label key=${label}>${label} · ${fmt(v)} ${unit}
    <input type="range" min=${min} max=${max} step=${step} value=${v} onInput=${e=>set(+e.target.value)}/></label>`)}
   <div class=${'base83 '+(van>=0?'verde83':'pesca83')} aria-live="polite">
    <b>VAN · ${fmt(van)} €</b>
-   <p>Beta ${fmt(beta)} · soci ${fmt(ke*100)}% · WACC ${fmt(k*100)}%</p>
-   <p>${Math.abs(van)<1e-8?'Il progetto copre esattamente il costo del capitale.':van>0?'Il progetto supera la soglia richiesta.':'Il flusso non remunera tutto il capitale.'}</p>
+   <p>Beta dei soci ${fmt(beta)} · costo dei soci ${fmt(ke*100)}% · WACC ${fmt(k*100)}%</p>
+   <p>${van===0?'Il progetto copre al centesimo il costo del capitale.':van>0?'Il progetto supera la soglia richiesta.':'Il flusso non remunera tutto il capitale.'}</p>
    <p>Incasso di pareggio · ${fmt(100*(1+k))} €</p>
   </div>
   <button type="button" class="link82" onClick=${()=>{d(.5);tax(20);flusso(108.5)}}>Ripristina il caso</button>

@@ -137,11 +137,12 @@ function run(){
    for(let i=0;i<3;i++)assert.equal(problema83(id,i).valore.toFixed(5),rows[i].toFixed(5));
  }
  const noRisk=calcolaBeta83(.5,0,108.5),withTax=calcolaBeta83(.5,.2,108.5);
- assert.equal(withTax.van.toFixed(2),'0.22');assert.equal(noRisk.van.toFixed(2),'-0.46');
+ // il debito al 6% ha beta 0,6: senza imposte il costo medio resta 8%, con le imposte scende di t·D/V
+ assert.equal(withTax.van.toFixed(2),'0.96');assert.equal(noRisk.van.toFixed(2),'0.46');
  for(let i=0;i<=15;i++)for(let j=0;j<=8;j++)for(let f=412;f<=456;f++){
    const k=calcolaBeta83(i/10,j/20,f/4);
    const e=1/(1+i/10),d=1-e;
-   const independent=(.08*e+.11*d*(1-j/20));
+   const independent=.08*(1-d*j/20);
    assert.ok(Math.abs(k.k-independent)<1e-10);
    assert.ok(Math.abs(k.van-(f/4/(1+independent)-100))<1e-9);
  }
