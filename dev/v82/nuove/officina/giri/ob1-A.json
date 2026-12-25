@@ -1,0 +1,48 @@
+{
+ "squadre": [
+  {
+   "autori": [
+    [
+     {
+      "k": "Ob1",
+      "c": 1,
+      "nota": "Nota sul corso Obbligazioni: chi arriva qui ha fatto solo le Basi (Ba1 e Ba2). Non ha fatto le Azioni né i conti finanziari: risultato lordo, valore attuale, tasso interno e forbice si rispiegano da zero la prima volta che servono, in un passo loro, con numeri piccoli. Nota sul capitolo 1: è il primo capitolo di tutto il corso. La 1-1 fa vedere tutte le date e tutti i soldi in euro, uno per uno, e il suo ultimo passo dice che questo titolo si può rivendere: il capitolo 2 lo dà per saputo."
+     },
+     {
+      "k": "Ob1",
+      "c": 2,
+      "nota": "Nota sul capitolo 2: «96» non sono euro, è il prezzo di 100 € di valore nominale. Va chiarito nel primo passo della 2-1, con 960 € per un titolo da 1.000, insieme a dove si scambia."
+     }
+    ],
+    [
+     {
+      "k": "Ob1",
+      "c": 3,
+      "nota": "Nota sul corso Obbligazioni: chi arriva qui ha fatto solo le Basi (Ba1 e Ba2). Non ha fatto le Azioni né i conti finanziari: risultato lordo, valore attuale, tasso interno e forbice si rispiegano da zero la prima volta che servono, in un passo loro, con numeri piccoli. Nota sul capitolo 3: tre numeri diversi si chiamano «rendimento». Lo stesso titolo li ha tutti e tre: cedola 4, cedola su prezzo 4,21, rendimento 9,47. Mettili nella stessa figura, uno per volta."
+     },
+     {
+      "k": "Ob1",
+      "c": 4,
+      "nota": "Nota sul capitolo 4: chi aspetta la scadenza e viene pagato riceve quello che era scritto; a perdere è chi vende prima. Va detto in ogni lezione del capitolo, con parole diverse. La 4-1 fa vedere da dove viene il 6 prima di usarlo."
+     }
+    ]
+   ]
+  },
+  {
+   "autori": [
+    [
+     {
+      "k": "Ob1",
+      "c": 5,
+      "nota": "Nota sul corso Obbligazioni: chi arriva qui ha fatto solo le Basi (Ba1 e Ba2). Non ha fatto le Azioni né i conti finanziari: risultato lordo, valore attuale, tasso interno e forbice si rispiegano da zero la prima volta che servono, in un passo loro, con numeri piccoli. Nota sul capitolo 5: la perdita media (12 €) e la perdita di chi ci capita dentro (600 €) stanno nella stessa figura. La parola «rating» nasce nella 5-3, con la tabella dei fallimenti scritta «circa 3» e «circa 10 su cento». La 5-4 parla di Stati veri: solo fatti con fonte, niente giudizi."
+     },
+     {
+      "k": "Ob1",
+      "c": 6,
+      "nota": "Nota sul capitolo 6: si fa tutto prima in euro (106,09 e 102), poi in percentuale. Il 4% del secondo anno non è una previsione, e va detto."
+     }
+    ]
+   ]
+  }
+ ]
+}

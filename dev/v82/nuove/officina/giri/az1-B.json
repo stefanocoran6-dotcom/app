@@ -1,0 +1,39 @@
+{
+ "squadre": [
+  {
+   "autori": [
+    {
+     "serie": [
+      [
+       {
+        "k": "Az1",
+        "c": 5,
+        "lez": "1–5",
+        "nota": "Nota sul capitolo 5: Il capitolo 5 ha nove lezioni e lo scrivono due autori, uno dopo l'altro, negli stessi due file. La tabella «I gradini del capitolo 5» della mappa decide che cosa si può usare in ogni lezione: la formula con (r − g) non compare prima della 5-7, nemmeno in «A fondo». Tu scrivi il racconto d'ingresso del capitolo e le lezioni da 1 a 5. Il comando dirà «MANCANO le lezioni 6, 7, 8, 9»: è normale, e «gioca» funziona lo stesso. Lascia i due file in ordine, con le lezioni una sotto l'altra: chi viene dopo aggiunge in fondo. La 5-1 apre il capitolo con una cosa di tutti i giorni: una bici usata a 400 € è cara o economica? Dipende da che cosa ci fai. La 5-2 è la lezione che regge le altre: prezzo = utile per azione × quante volte lo paghi, prima con 1 € di utile, poi con Velonda (15 milioni ÷ 20 milioni = 0,75 €; 0,75 × 16 = 12 €). Il P/E l'ha già presentato Ba2 6-3: tieni quella definizione e rispiegala in mezza frase. Nella 5-4 la crescita si fa anno per anno, in una tabella, senza formule. Nella 5-5 nel testo ci sono solo due metri nuovi, P/B e P/S; il resto sta in «A fondo»."
+       }
+      ],
+      [
+       {
+        "k": "Az1",
+        "c": 5,
+        "lez": "6–9",
+        "nota": "Nota sul capitolo 5: Il capitolo 5 ha nove lezioni e lo scrivono due autori, uno dopo l'altro, negli stessi due file. La tabella «I gradini del capitolo 5» della mappa decide che cosa si può usare in ogni lezione: la formula con (r − g) non compare prima della 5-7, nemmeno in «A fondo». Le lezioni da 1 a 5 le ha appena scritte un altro autore: leggile per intero (comando «testo») e continua con le stesse parole e gli stessi numeri di Velonda. Tu scrivi le lezioni da 6 a 9, in fondo ai due file; non riscrivere le prime cinque, a meno che una frase non contraddica le tue. La 5-6 dà tutti e due i numeri, 320 senza togliere la cassa e 300 togliendola, e dice quale si usa e perché. La 5-7 è il gradino più alto di tutto il corso: nessuno, prima, ha spiegato a chi studia che i soldi di domani valgono meno di quelli di oggi. Si sale in tre scalini, ognuno con i suoi conti: 1 € che arriva tra un anno; 1 € fisso ogni anno; 1 € che cresce. Solo dopo arriva Velonda. Se serve un passo in più, mettilo. Nella 5-8 accanto a ognuna delle tre stime (9, 12 e 15 €) c'è la domanda a cui risponde. La 5-9 è il caso intero: chi studia usa quello che ha imparato nel capitolo, e trova sulla pagina tutti i dati che servono."
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "autori": [
+    [
+     {
+      "k": "Az1",
+      "c": 6,
+      "nota": "Nota sul capitolo 6: si entra dall'app della banca, con il dito sul tasto «Compra» e 250 azioni di Velonda. Qui le pagine vere contano più che altrove: la schermata dell'ordine, il libro degli ordini (c'è la figura apposta), l'estratto conto. La frase da fissare nella 6-2 è «compri al più alto, vendi al più basso»; Fo1 3-1, già scritta, insegna a compilare un ordine su un ETF: qui il taglio è un altro, due app a confronto con la stessa azione, e i numeri sono altri. Le imposte sulle transazioni: nel 2026 0,20% in Borsa, e Velonda è troppo piccola per pagarla; il raddoppio dal 2027 aspetta ancora il voto del Senato, quindi si scrive con la data e con il «se». La 6-6 parla di un reato: tono serio, pene solo come le dà la mappa, e il caso di chi riceve la voce da un amico è quello che interessa a chi studia."
+     }
+    ]
+   ]
+  }
+ ]
+}

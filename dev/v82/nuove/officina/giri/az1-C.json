@@ -1,0 +1,62 @@
+{
+ "squadre": [
+  {
+   "autori": [
+    [
+     {
+      "k": "Az1",
+      "c": 7,
+      "nota": "Nota sul capitolo 7: si entra da 83,25 € arrivati sul conto e dal prezzo che è sceso. Le 250 azioni sono di Nora, e i numeri sono quelli di PERSONAGGI.md. Nella 7-4 parti da una tabella con le cinque azioni vecchie e la nuova: (5 × 12 + 9) ÷ 6 = 11,50, e solo dopo arriva il valore del diritto. Nella 7-5 il voto cumulativo è un esempio per capire: nelle quotate italiane si vota per liste, e va detto. Nella 7-6 le soglie sono quelle nuove: 30% e 90%."
+     }
+    ],
+    [
+     {
+      "k": "Az1",
+      "c": 8,
+      "nota": "Nota sul capitolo 8: in testi/az1_8.py e chiare/az1_8.py c’è una bozza del 24 dicembre, scritta prima di PROMPT-MERCATI.md: tieni i fatti e i conti buoni, il testo e l'ordine vanno rifatti con la scheda di oggi. Nella 8-3 i versamenti che sporcano il risultato si spiegano in piccolo: 100 € diventano 98, ne aggiungi 50, leggi 148: non hai guadagnato 48. Il 34% della 8-3 è inventato e va detto. La 8-4 è sulle tasse: le parole «regime amministrato» e «minusvalenza» arrivano dopo il conto, non prima."
+     },
+     {
+      "k": "Az1",
+      "c": 9,
+      "nota": "Nota sul capitolo 9: la 9-1 parte da una bici presa in prestito e venduta, e la bici resta per tre passi interi prima di parlare di azioni. In tutto il capitolo la perdita si dice prima del guadagno. «Leva» qui vuol dire due cose diverse: comprare con soldi a prestito (9-2) e fondo a leva (9-3). Di' ogni volta quale. La scheda del prodotto a leva venduto ai privati è già di Fo1 7-1: qui solo la matematica dei giorni che non tornano."
+     }
+    ]
+   ]
+  },
+  {
+   "autori": [
+    [
+     {
+      "k": "Az1",
+      "c": 10,
+      "nota": "Nota sul capitolo 10: chiude tutto il corso. La 10-2 si appoggia a «Tra mille scimmie una sembra un genio» (Ba2 4-4): leggila, richiamala in mezza frase e usa altri numeri. La 10-1 racconta un disastro in cui sono morte sette persone: si racconta con rispetto, senza gioco sulla tragedia. La 10-5 è la prova di tutto il corso: un'altra azienda, dati tutti sulla pagina, e alla fine un prezzo massimo da difendere."
+     }
+    ]
+   ]
+  }
+ ],
+ "direttori": [
+  {
+   "k": "Az1",
+   "lista": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "altri": "6–10"
+  },
+  {
+   "k": "Az1",
+   "lista": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "altri": "1–5"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "squadre": [
+  {
+   "autori": [
+    [
+     {
+      "k": "De1",
+      "c": 1,
+      "nota": "Nota sul corso Derivati: è l'area dove i risparmiatori perdono più soldi. In ogni lezione quanto si può perdere si dice prima di quanto si può guadagnare. Un derivato serve prima di tutto a chi ha già un rischio (il mulino, il contadino, Velonda): chi scommette arriva dopo, e si vede che è un'altra cosa. Nota sul capitolo 1: è il primo del corso. Due date (oggi si firma, tra sei mesi si paga) e due colonne (prezzo salito, prezzo sceso) alla stessa scala. «Margine» qui non si usa: scrivi «quanto guadagnano su ogni bici»."
+     },
+     {
+      "k": "De1",
+      "c": 2,
+      "nota": "Nota sul capitolo 2: il conto della 2-1 è scritto per intero nella mappa, con i segni giusti: seguilo. Campo e deposito sono due conti separati nella stessa figura. Nella 2-3 la tabella di che cosa rischia un privato viene prima di ogni guadagno."
+     }
+    ],
+    [
+     {
+      "k": "De1",
+      "c": 3,
+      "nota": "Nota sul corso Derivati: è l'area dove i risparmiatori perdono più soldi. In ogni lezione quanto si può perdere si dice prima di quanto si può guadagnare. Un derivato serve prima di tutto a chi ha già un rischio (il mulino, il contadino, Velonda): chi scommette arriva dopo, e si vede che è un'altra cosa. Nota sul capitolo 3: due domande, due righe, sempre separate: mi conviene usare il diritto oggi? ho guadagnato in tutto? La 3-3 parla di chi vende l'opzione: incassa poco e può perdere molto."
+     },
+     {
+      "k": "De1",
+      "c": 4,
+      "nota": "Nota sul capitolo 4: di' subito che un privato non firma uno swap per il mutuo: per lui c'è la surroga. Le tre frecce si disegnano una per volta."
+     }
+    ]
+   ]
+  },
+  {
+   "autori": [
+    [
+     {
+      "k": "De1",
+      "c": 5,
+      "nota": "Nota sul corso Derivati: è l'area dove i risparmiatori perdono più soldi. In ogni lezione quanto si può perdere si dice prima di quanto si può guadagnare. Un derivato serve prima di tutto a chi ha già un rischio (il mulino, il contadino, Velonda): chi scommette arriva dopo, e si vede che è un'altra cosa. Nota sul capitolo 5: il prezzo a termine non è una previsione. Il giro completo a 110 si fa in euro, passo per passo; il tasso (4%) va sempre scritto."
+     },
+     {
+      "k": "De1",
+      "c": 6,
+      "nota": "Nota sul capitolo 6: nella 6-2 l'ordine dei passi è quello della mappa: tabella dei due futuri, differenza, mezza azione, debito, 10. I dati (diritto a 100, tassi a zero, solo alla scadenza, niente dividendi) stanno scritti sulla pagina."
+     }
+    ],
+    [
+     {
+      "k": "De1",
+      "c": 7,
+      "nota": "Nota sul corso Derivati: è l'area dove i risparmiatori perdono più soldi. In ogni lezione quanto si può perdere si dice prima di quanto si può guadagnare. Un derivato serve prima di tutto a chi ha già un rischio (il mulino, il contadino, Velonda): chi scommette arriva dopo, e si vede che è un'altra cosa. Nota sul capitolo 7: «recupera 45» vuol dire 45 € ogni 100 prestati. Un privato non compra questi contratti: impara a leggere il numero quando lo trova sul giornale."
+     },
+     {
+      "k": "De1",
+      "c": 8,
+      "nota": "Nota sul capitolo 8: nella 8-1 due passi in più per dire che cosa vuol dire vendere dollari a termine. Nella 8-2 si vedono tutti e due i lati, mulino e contadino."
+     },
+     {
+      "k": "De1",
+      "c": 9,
+      "nota": "Nota sul capitolo 9: è la prova di tutto il corso, su un piano mai visto. Anche il caso in cui tutto scende: con i contratti si paga di più, ed è giusto così."
+     }
+    ]
+   ]
+  }
+ ],
+ "direttori": [
+  {
+   "k": "De1",
+   "lista": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  }
+ ]
+}

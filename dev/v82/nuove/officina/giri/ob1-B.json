@@ -1,0 +1,62 @@
+{
+ "squadre": [
+  {
+   "autori": [
+    [
+     {
+      "k": "Ob1",
+      "c": 7,
+      "nota": "Nota sul corso Obbligazioni: chi arriva qui ha fatto solo le Basi (Ba1 e Ba2). Non ha fatto le Azioni né i conti finanziari: risultato lordo, valore attuale, tasso interno e forbice si rispiegano da zero la prima volta che servono, in un passo loro, con numeri piccoli. Nota sul capitolo 7: cinque lezioni, cinque titoli diversi. Ognuna parte da un contratto di tutti i giorni (nella mappa ce n'è uno per lezione) e finisce con la domanda: quando ti conviene, e quando no?"
+     }
+    ],
+    [
+     {
+      "k": "Ob1",
+      "c": 8,
+      "nota": "Nota sul corso Obbligazioni: chi arriva qui ha fatto solo le Basi (Ba1 e Ba2). Non ha fatto le Azioni né i conti finanziari: risultato lordo, valore attuale, tasso interno e forbice si rispiegano da zero la prima volta che servono, in un passo loro, con numeri piccoli. Nota sul capitolo 8: è il più difficile del corso e sembra fatto per chi lavora in banca. Ogni lezione si apre con «a te che cosa cambia» e ci torna alla fine. Le parole che la mappa rimanda stanno solo in «A fondo»."
+     }
+    ]
+   ]
+  },
+  {
+   "autori": [
+    [
+     {
+      "k": "Ob1",
+      "c": 9,
+      "nota": "Nota sul corso Obbligazioni: chi arriva qui ha fatto solo le Basi (Ba1 e Ba2). Non ha fatto le Azioni né i conti finanziari: risultato lordo, valore attuale, tasso interno e forbice si rispiegano da zero la prima volta che servono, in un passo loro, con numeri piccoli. Nota sul capitolo 9: quattro soggetti (chi ha il mutuo, la banca, la società veicolo, chi compra il titolo), con lo stesso nome e lo stesso posto nelle figure di tutte e quattro le lezioni."
+     },
+     {
+      "k": "Ob1",
+      "c": 10,
+      "nota": "Nota sul capitolo 10: è la prova di tutto il corso. I numeri di Nora sono quelli di PERSONAGGI.md, e tutti i dati che servono stanno sulla pagina."
+     }
+    ]
+   ]
+  }
+ ],
+ "direttori": [
+  {
+   "k": "Ob1",
+   "lista": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "altri": "6–10"
+  },
+  {
+   "k": "Ob1",
+   "lista": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "altri": "1–5"
+  }
+ ]
+}

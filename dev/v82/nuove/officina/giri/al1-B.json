@@ -1,0 +1,50 @@
+{
+ "squadre": [
+  {
+   "autori": [
+    [
+     {
+      "k": "Al1",
+      "c": 7,
+      "nota": "Nota sul corso Alternativi: chi arriva qui non ha fatto Derivati, Conti finanziari né per forza Azioni: contratto a termine, tasso interno, forbice, risultato lordo e vendita di una cosa presa in prestito si spiegano da zero dove servono, con numeri piccoli. Nota sul capitolo 7: il costo fisso si paga comunque, quello sul risultato solo se va bene. Nella 7-4 il prezzo di 100 è dell'azienda con i debiti dentro."
+     }
+    ],
+    [
+     {
+      "k": "Al1",
+      "c": 8,
+      "nota": "Nota sul corso Alternativi: chi arriva qui non ha fatto Derivati, Conti finanziari né per forza Azioni: contratto a termine, tasso interno, forbice, risultato lordo e vendita di una cosa presa in prestito si spiegano da zero dove servono, con numeri piccoli. Nota sul capitolo 8: da «2 volte in tre anni» a «26% l'anno» si arriva con tre moltiplicazioni a mano, e solo dopo con la radice."
+     },
+     {
+      "k": "Al1",
+      "c": 9,
+      "nota": "Nota sul capitolo 9: è la prova di tutto il corso. I personaggi sono i Sarti (PERSONAGGI.md), non Nora. Promettere non è versare: due colonne, «versato» e «promesso»."
+     }
+    ]
+   ]
+  }
+ ],
+ "direttori": [
+  {
+   "k": "Al1",
+   "lista": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "altri": "6–9"
+  },
+  {
+   "k": "Al1",
+   "lista": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "altri": "1–5"
+  }
+ ]
+}
