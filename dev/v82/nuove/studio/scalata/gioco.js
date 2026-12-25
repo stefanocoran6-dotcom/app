@@ -30,31 +30,36 @@ function compra(g,id){g.base=g.cap;const p=premio(g.cap,id);g.opz=id||null;g.cap
 // una domanda risolta per un giocatore: cambia il capitale, dà il prestito se serve, dice com'è andata
 function risolvi(g,n,{quota,leva,ok,ms=0}){const c=conto(g.cap,quota,leva),prima=g.cap;if(leva)g.leva[bloccoDi(n)-1]=true;g.cap=ok?c.su:c.giu;g.tempo+=ms;if(ok){g.giuste++;if(n>=6)g.terza++}
   const m={n,quota,leva:!!leva,ok,prima,dopo:g.cap,...c,zero:g.cap<=0,prestito:false,fuori:false};
-  if(m.zero){if(g.prestito){m.fuori=g.fuori=true}else{g.prestito=REGOLE.prestito;g.cap=REGOLE.prestito;m.prestito=true}}
+  // all'ultima domanda il prestito non serve più: la partita è finita
+  if(m.zero){if(g.prestito){m.fuori=g.fuori=true}else if(n<REGOLE.due-1){g.prestito=REGOLE.prestito;g.cap=REGOLE.prestito;m.prestito=true}}
   g.mosse.push(m);return m}
 // la fine: si incassa l'opzione, si restituisce il prestito
-function chiudi(g,altro){const perso=g.dopoPremio-g.cap+(g.mosse.some(m=>m.n>=6&&m.prestito)?REGOLE.prestito:0),inc=g.fuori?0:paga(g.opz,g.base,g.opz==='altro'?altro.terza:g.terza,perso);g.incasso=inc;g.finale=g.fuori?0:Math.max(0,g.cap+inc-g.prestito);return g.finale}
-const vincitore=(a,b)=>a.finale!==b.finale?(a.finale>b.finale?a:b):a.tempo!==b.tempo?(a.tempo<b.tempo?a:b):null;
+function chiudi(g,altro){const perso=g.dopoPremio-g.cap+(g.mosse.some(m=>m.n>=6&&m.prestito)?REGOLE.prestito:0);g.perso=perso;const inc=g.fuori?0:paga(g.opz,g.base,g.opz==='altro'?altro.terza:g.terza,perso);g.incasso=inc;g.finale=g.fuori?0:Math.max(0,g.cap+inc-g.prestito);return g.finale}
+const vincitore=(a,b)=>!!a.fuori!==!!b.fuori?(a.fuori?b:a):a.finale!==b.finale?(a.finale>b.finale?a:b):a.tempo!==b.tempo?(a.tempo<b.tempo?a:b):null;
 /* ---- Rally ---- */
 const RALLY={prudente:{nome:'Rally prudente',giuste:.55,quote:[10,20],leva:()=>false,opz:'put',secondi:[7,13],dice:'Investe poco e si assicura.'},
-  sveglio:{nome:'Rally sveglio',giuste:.70,quote:[30,40],leva:(facile)=>facile,opz:null,secondi:[5,10],dice:'Rischia di più quando è dietro.'},
+  sveglio:{nome:'Rally sveglio',giuste:.70,quote:[30,40],leva:(facile)=>facile,opz:null,secondi:[5,10],dice:'Rischia di più se è dietro.'},
   spericolato:{nome:'Rally spericolato',giuste:.85,quote:[60,80],leva:()=>true,opz:'call',secondi:[3,7],dice:'Tanto coraggio e sempre la leva.'}};
 function sceglieRally(k,g,altro,n,facile,caso=Math.random){const r=RALLY[k],[a,b]=r.quote;let q=a+10*Math.floor(caso()*((b-a)/10+1));if(k==='sveglio'&&g.cap<altro.cap*.8)q+=10;return{quota:Math.min(100,q),leva:puoLeva(g,n)&&r.leva(facile)}}
 /* ---- la frase finale: racconta la partita con quello che è successo davvero ---- */
 const ORD=['prima','seconda','terza','quarta','quinta','sesta','settima','ottava','nona'];
 const senzaOpzione=g=>{const h=giocatore(g.chi);for(const m of g.mosse)if(!h.fuori)risolvi(h,m.n,m);h.finale=h.fuori?0:Math.max(0,h.cap-h.prestito);return h.finale};
+const la=n=>n===7?'l’ottava':'la '+ORD[n],alla=n=>n===7?'all’ottava':'alla '+ORD[n],Su=s=>s[0].toUpperCase()+s.slice(1);
 function racconto(io,lui,nome='Rally'){const v=vincitore(io,lui),vinto=v===io,E=soldi,colpo=g=>g.mosse.filter(m=>!m.ok).sort((a,b)=>(b.prima-b.dopo)-(a.prima-a.dopo))[0],media=g=>Math.round(g.mosse.reduce((s,m)=>s+m.quota,0)/g.mosse.length),mio=colpo(io),suo=colpo(lui),piu=io.giuste-lui.giuste;
   if(!v)return'Pari in tutto, anche nel tempo. Serve la rivincita.';
+  if(io.finale===lui.finale&&!!io.fuori===!!lui.fuori)return`${io.finale?`Stessa cifra, ${E(io.finale)} a testa`:'Zero a testa'}: a parità vince chi risponde più in fretta, e stavolta ${vinto?'sei tu':'è '+nome}.`;
   if(io.opz&&!io.fuori){const s=senzaOpzione(io),che=io.opz==='call'?'call':'put';if(vinto&&s<lui.finale)return`Ha deciso la ${che}: senza, chiudevi a ${E(s)} e vinceva ${nome}.`;if(!vinto&&s>lui.finale)return`Il premio della ${che} ti è costato la vittoria: senza, chiudevi a ${E(s)}.`}
   if(lui.opz&&!lui.fuori){const s=senzaOpzione(lui),che=lui.opz==='call'?'call':'put';if(!vinto&&s<io.finale)return`Ha deciso la ${che} di ${nome}: senza, chiudeva a ${E(s)} e vincevi tu.`}
-  if(io.fuori)return`Sei finito a zero due volte: alla ${ORD[mio.n]} ${mio.leva?'la leva non ti ha lasciato niente':'avevi investito il '+mio.quota+'%'}. Chi rischia tutto deve indovinare sempre.`;
-  if(lui.fuori)return`${nome} è finito a zero due volte: rischiava sempre tanto. A te è bastato restare in piedi.`;
-  if(!vinto&&piu>0){if(mio?.zero)return`Hai risposto meglio tu, ma ${mio.leva?'con la leva alla '+ORD[mio.n]:'alla '+ORD[mio.n]+', investendo il '+mio.quota+'%,'} hai perso tutto.`;
+  if(io.fuori)return`Due volte a zero: ${alla(mio.n)} ${mio.leva?'la leva non ti ha lasciato niente':'avevi investito il '+mio.quota+'%'}. Chi rischia tutto deve indovinare sempre.`;
+  if(lui.fuori)return`${nome} è finito a zero due volte${lui.mosse.filter(m=>m.zero).every(m=>m.leva)?', sempre con la leva':': rischiava sempre tanto'}. A te è bastato restare in piedi.`;
+  if(!vinto&&piu>0){if(mio?.zero)return`Hai risposto meglio tu, ma ${mio.leva?'con la leva '+alla(mio.n):alla(mio.n)+', investendo il '+mio.quota+'%,'} hai perso tutto.`;
     if(media(io)<media(lui)-12)return`Hai risposto meglio tu, ma hai investito poco: in media il ${media(io)}%, ${nome} il ${media(lui)}%.`;
-    return`Hai risposto meglio tu, ma alla ${ORD[mio.n]} hai perso ${E(mio.prima-mio.dopo)} in un colpo solo.`}
-  if(vinto&&piu<0)return suo?`${nome} ha indovinato più di te, ma alla ${ORD[suo.n]} ha perso ${E(suo.prima-suo.dopo)}${suo.leva?' con la leva':''}. Contava anche quanto rischiare.`:`${nome} ha indovinato più di te, ma ha investito poco: in media il ${media(lui)}%.`;
-  if(piu===0&&vinto&&suo?.zero)return`Stesse risposte giuste, ${io.giuste} a testa. Ma alla ${ORD[suo.n]} ${nome} aveva investito il ${suo.quota}%${suo.leva?' con la leva':''}, e ha perso tutto.`;
-  if(piu===0)return vinto?`Stesse risposte giuste, ${io.giuste} a testa. Hai vinto perché hai scelto meglio quanto investire.`:`Stesse risposte giuste, ${io.giuste} a testa. ${mio&&(mio.prima-mio.dopo)>io.finale*.5?'Ha pesato la '+ORD[mio.n]+': lì hai perso '+E(mio.prima-mio.dopo)+'.':nome+' ha scelto meglio quanto investire.'}`;
-  if(vinto)return`${io.giuste} risposte giuste contro ${lui.giuste}, e hai investito in media il ${media(io)}%: abbastanza da far contare quello che sai.`;
-  return`${nome} ha risposto meglio, ${lui.giuste} a ${io.giuste}. ${mio?(mio.n===7?'L’ottava':'La '+ORD[mio.n])+' ti è costata '+E(mio.prima-mio.dopo)+': se non sei sicuro, investi meno.':''}`}
+    // chi non sbaglia mai non ha nessun colpo da raccontare
+    if(!mio)return`Nove su nove: hai risposto meglio tu. Ma ${nome} ha rischiato di più, e stavolta gli è andata bene.`;
+    return`Hai risposto meglio tu, ma ${alla(mio.n)} hai perso ${E(mio.prima-mio.dopo)} in un colpo solo.`}
+  if(vinto&&piu<0)return suo?`${nome} ha indovinato più di te, ma ${alla(suo.n)} ha perso ${E(suo.prima-suo.dopo)}${suo.leva?' con la leva':''}. Contava anche quanto rischiare.`:`${nome} ha indovinato più di te, ma ha investito poco: in media il ${media(lui)}%.`;
+  if(piu===0&&vinto&&suo?.zero)return`Stesse risposte giuste, ${io.giuste} a testa. Ma ${alla(suo.n)} ${nome} aveva investito il ${suo.quota}%${suo.leva?' con la leva':''}, e ha perso tutto.`;
+  if(piu===0)return vinto?`Stesse risposte giuste, ${io.giuste} a testa. Hai vinto perché hai scelto meglio quanto investire.`:`Stesse risposte giuste, ${io.giuste} a testa. ${mio&&(mio.prima-mio.dopo)>io.finale*.5?'Ha pesato '+la(mio.n)+': lì hai perso '+E(mio.prima-mio.dopo)+'.':nome+' ha scelto meglio quanto investire.'}`;
+  if(vinto)return`${io.giuste===1?'1 risposta giusta':io.giuste+' risposte giuste'} contro ${lui.giuste}, e hai investito in media il ${media(io)}%: abbastanza da far contare quello che sai.`;
+  return`${nome} ha risposto meglio, ${lui.giuste} a ${io.giuste}. ${mio?`${Su(la(mio.n))} ti è costata ${E(mio.prima-mio.dopo)}: se hai dubbi, investi meno.`:''}`}
 if(typeof module!=='undefined')module.exports={punti,soldi,REGOLE,resaSolo,sali,pieno,premioCopertura,conto,OPZIONI,premio,paga,giocatore,bloccoDi,puoLeva,compra,risolvi,chiudi,vincitore,RALLY,sceglieRally,racconto,ORD};

@@ -5,7 +5,7 @@ const L={...F};
 // di ogni lotto si usa l'ultima versione che si disegna tutta: i disegnatori possono salvare mentre costruisco
 const prova=async f=>{const m=await import(f+'?'+Math.random());for(const n in m.Z)for(const a of m.Z[n].prova??[[]]){const r=m.Z[n](...a);if(!r?.d||r.box?.length!==4||/NaN|undefined/.test(r.d))throw Error(n+' non si disegna')}return m.Z};
 for(const k of['prato','roccia','ghiaccio','strumenti']){const f=Q+'pezzi/'+k+'.mjs',b=Q+'buoni/'+k+'.mjs';let z=null;if(fs.existsSync(f))try{z=await prova(f);fs.copyFileSync(f,b)}catch(e){console.log('lotto',k,'a metà:',e.message)}if(!z&&fs.existsSync(b))z=await prova(b);if(z)Object.assign(L,z);else finti.push(k)}
-const n1=x=>x.replace(/(\d+\.\d{2})\d+/g,'$1'),z=o=>({box:o.box,d:n1(o.d)}),svg=(o,[x,y,w,h]=o.box,extra='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" ${extra}>${n1(fresco(o.d))}</svg>`;
+const n1=x=>x.replace(/(\d+\.\d{2})\d+/g,(m,a)=>+m<.2?(+m).toFixed(4):a),z=o=>({box:o.box,d:n1(o.d)}),svg=(o,[x,y,w,h]=o.box,extra='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" ${extra}>${n1(fresco(o.d))}</svg>`;
 const Zz={};
 Zz.monti=z(To.monti());Zz.colline=z(To.colline());Zz.prato=z(To.prato());Zz.nuvola=z(To.nuvola(1));Zz.mare=z(To.mare(false));Zz.mareS=z(To.mare(true));Zz.milione=z(To.milione());Zz.banco=z(To.banco());
 Zz.sole=z({box:[-70,-70,140,140],d:p(el(0,0,66),'#FFF3C4',' opacity=".55"')+vol(el(0,0,44),['#FFD95A','#F5BE36','#FFF0A6'],{luce:[5,5],lampo:[-14,-18,9,5,-30]})});

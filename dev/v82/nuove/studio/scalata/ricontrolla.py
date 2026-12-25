@@ -20,7 +20,8 @@ def gioca(M,opz):
         if m['ok']: giuste+=1; terza+=n>=6
         if cap2<=0:
             if prestito: fuori=True;cap=0;break
-            prestito=10000;cap=10000;pp=pp or n>=6
+            if n<8: prestito=10000;cap=10000;pp=pp or n>=6
+            else: cap=0
         else: cap=cap2; assert m['dopo']==cap,(m['dopo'],cap)
     return dict(cap=cap,prestito=prestito,fuori=fuori,terza=terza,giuste=giuste,base=base,perso=dopo-cap+(10000 if pp else 0))
 def fine(a,opz,b):
@@ -38,7 +39,8 @@ def senza(G):
         inv=r(F(cap*m['quota'],100));x=3 if m['leva'] else 1;c=r(F(2*inv*5,100)) if x==3 else 0;n=max(0,cap+(x if m['ok'] else -x)*inv-c)
         if n<=0:
             if pr: return 0
-            pr=10000;n=10000
+            if m['n']<8: pr=10000;n=10000
+            else: n=0
         cap=n
     return max(0,cap-pr)
 for f in glob.glob('esce/partite-due-*.json'):

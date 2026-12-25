@@ -1,0 +1,11 @@
+// I tre Rally con le regole vere della prova (gioco.js): quante volte vince chi gioca, e dove finisce Rally.  node conti/rally-finale.mjs [N]
+import {createRequire} from 'node:module';const G=createRequire(import.meta.url)('../gioco.cjs'),N=+(process.argv[2]||40000),R=Math.random;
+const una=(p,quota,tipo,v={})=>{const io=G.giocatore('tu'),lui=G.giocatore('rally');lui.tipo=tipo;const f=3+Math.floor(R()*3);
+  for(let n=0;n<9&&!io.fuori&&!lui.fuori;n++){if(n===6)G.compra(lui,G.RALLY[tipo].opz);const facile=n<3||n===f,s=G.sceglieRally(tipo,lui,io,n,facile);if(s.leva&&v.quotaLeva)s.quota=v.quotaLeva[Math.floor(R()*v.quotaLeva.length)];if(v.meno&&s.leva===false)s.quota=Math.max(10,s.quota-v.meno);
+    const q=Array.isArray(quota)?quota[Math.floor(R()*quota.length)]:quota;G.risolvi(io,n,{quota:q,leva:false,ok:R()<p,ms:9000*R()});G.risolvi(lui,n,{...s,ok:R()<(v.giuste??G.RALLY[tipo].giuste),ms:6000*R()})}
+  G.chiudi(io,lui);G.chiudi(lui,io);return{v:G.vincitore(io,lui)===io,c:lui.finale,z:lui.mosse.some(m=>m.zero),f:!!lui.fuori}};
+const riga=(tipo,v,nome)=>{const V=[.55,.6,.7,.8].map(p=>{let w=0;for(let i=0;i<N;i++)w+=una(p,[30,40],tipo,v).v;return(w/N*100).toFixed(1).padStart(5)+'%'});const C=[],z=[0,0];for(let i=0;i<N;i++){const r=una(.7,[30,40],tipo,v);C.push(r.c);z[0]+=r.z;z[1]+=r.f}C.sort((a,b)=>a-b);console.log(nome.padEnd(46),V.join('  '),'· capitale tipico',Math.round(C[N/2|0]).toLocaleString('it-IT').padStart(11),'· a zero almeno una volta',(z[0]/N*100).toFixed(1)+'%')};
+console.log('Vince chi gioca investendo il 30-40%, senza leva né opzioni. Colonne: sa il 55, 60, 70, 80 per cento');
+riga('prudente',{},'Prudente, come nel documento');riga('sveglio',{},'Sveglio, come nel documento');riga('spericolato',{},'Spericolato, come nel documento');
+riga('sveglio',{quotaLeva:[10,20]},'Sveglio, 10-20% quando usa la leva');for(const g of[.8,.75,.7])riga('spericolato',{giuste:g},'Spericolato al '+g*100+'%');for(const g of[.8,.75])riga('spericolato',{giuste:g,quotaLeva:[40]},'Spericolato al '+g*100+'%, leva col 40%');
+console.log('Con la leva ferma al 40%:');riga('spericolato',{quotaLeva:[40]},'Spericolato all’85%, leva col 40%');riga('spericolato',{giuste:.8,quotaLeva:[40]},'Spericolato all’80%, leva col 40%');
