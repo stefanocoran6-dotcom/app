@@ -14,7 +14,7 @@ const giraCorse=t=>{for(const c of[...corse]){const x=stringi((t-c.da)*1000/c.ms
 const PALCHI=[];let ACCESO=false,disegnato=0,lenti=0,tPrima=0;const QUIETE=new Set(['attesa','rifletti','dispiace','trema']);
 const giraTutto=()=>{const t=ora(),muove=corse.size>0;giraCorse(t);
   // mentre si legge basta ridisegnare venti volte al secondo: la batteria ringrazia
-  const calmi=PALCHI.every(P=>P.spento||P.scal.every(S=>QUIETE.has(S.mossa))),riposo=!muove&&calmi&&!window.__regia?.film&&t-disegnato<.045;if(!riposo){disegnato=t;for(const P of PALCHI)if(!P.spento)P.quadro(t)}
+  const calmi=PALCHI.every(P=>P.spento||P.scal.every(S=>QUIETE.has(S.mossa))),riposo=!muove&&calmi&&!window.__regia?.film&&t-disegnato<.064;if(!riposo){disegnato=t;for(const P of PALCHI)if(!P.spento)P.quadro(t)}
   // se il telefono non ce la fa, si fermano nuvole e stelle: contano i due che salgono
   if(muove){lenti=t-tPrima>.05?lenti+1:0;if(lenti>5)document.documentElement.classList.add('leggera')}tPrima=t;requestAnimationFrame(giraTutto)};
 let FR=0;

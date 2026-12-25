@@ -31,7 +31,7 @@ function creaParete(casa,Z){
   A.foglioAlto=()=>P.H*.5;A.finestra=()=>[A.testata??64,P.H-A.foglioAlto()];
   /* ---- l'inquadratura: dentro ci stanno i due scalatori e quello che serve vedere. Se sono troppo lontani si resta su di te, e Rally diventa una targhetta al bordo con la sua testina ---- */
   const STRETTA=118,INSIEME=.42,DA_SOLO=.34;
-  A.calcola=({ys=[],yr=[],zM=.8,larga=0,solo,sopra}={})=>{const[a,b]=A.finestra(),eti=sopra??(b-a<STRETTA?6:50),alto=b-a-eti,ci=(G,Y)=>{const T=Math.min(...G.map(S=>S.y-205),...Y),B=Math.max(...G.map(S=>S.y+34),...Y),X=Math.max(G.length>1?262:200,larga,...G.map(S=>Math.abs(S.x)+84));return{G,T,B,z:Math.min(alto/(B-T),P.W/2/X)}};
+  A.calcola=({ys=[],yr=[],zM=.8,larga=0,solo,sopra}={})=>{const[a,b]=A.finestra(),eti=sopra??(b-a<STRETTA?6:50),alto=b-a-eti,ci=(G,Y)=>{const T=Math.min(...G.map(S=>S.y-(S.alto??206)),...Y),B=Math.max(...G.map(S=>S.y+34),...Y),X=Math.max(G.length>1?262:200,larga,...G.map(S=>Math.abs(S.x)+84));return{G,T,B,z:Math.min(alto/(B-T),P.W/2/X)}};
     let r=ci(solo?[solo]:A.due,solo?ys:[...ys,...yr]);if(!solo&&r.z<INSIEME)r=ci([A.tu],ys);
     const chi=r.G.length===1?r.G[0]:null,z=stringi(r.z,chi?Math.min(DA_SOLO,alto/239):INSIEME,zM);let y=(r.T+r.B)/2;
     // quello che non ci sta si taglia, ma chi sale resta intero
@@ -69,5 +69,5 @@ function creaParete(casa,Z){
   A.sbuffo=(x,y,k)=>P.sbuffo(gente,x,y,k);
   A.scintille=(S,n=12)=>{const[x,y]=P.schermo(S.x,S.y-95);for(let i=0;i<n;i++){const e=nodo('scint'),a=i/n*Math.PI*2+.3,r=54+(i*37%46);sopra.append(e);e.innerHTML=i%3?Z.monetina:Z.stellina;anima(760+i%4*90,(k,q)=>{e.style.transform=`translate3d(${x+Math.cos(a)*r*k-11}px,${y+Math.sin(a)*r*k*.9+90*q*q-11}px,0) rotate(${q*260*(i%2?1:-1)}deg) scale(${.5+.5*k})`;e.style.opacity=q<.6?1:(1-q)/.4}).then(()=>e.remove())}};
   /* ---- le buste della scelta segreta ---- */
-  A.busta=(S,testo,sotto)=>{const pic=P.H<700,e=nodo('busta '+S.chi+(pic?' piccola':''),`<div class="chiusa">${Z['busta'+S.chi]}</div><div class="aperta">${Z['bustaA'+S.chi]}<p><b>${testo}</b>${sotto?`<small>${sotto}</small>`:''}</p></div>`);sopra.append(e);P.vivi.push(e.segue=()=>{if(!e.isConnected)return false;const[x,y]=P.schermo(S.x,S.y-(S.alto??206));const w=e.offsetWidth/2*(pic?.68:1)+6;e.style.left=stringi(x,w,P.W-w)+'px';e.style.top=stringi(y-46,(A.testata??64)+(pic?94:134),P.H-A.foglioAlto()+(pic?-4:60))+'px'});return e};
+  A.busta=(S,testo,sotto)=>{const pic=P.H<700,e=nodo('busta '+S.chi+(pic?' piccola':''),`<div class="chiusa">${Z['busta'+S.chi]}</div><div class="aperta">${Z['bustaA'+S.chi]}<p><b>${testo}</b>${sotto&&!(pic&&/€/.test(sotto))?`<small>${sotto}</small>`:''}</p></div>`);sopra.append(e);P.vivi.push(e.segue=()=>{if(!e.isConnected)return false;const[x,y]=P.schermo(S.x,S.y-(S.alto??206));const w=e.offsetWidth/2*(pic?.68:1)+6;e.style.left=stringi(x,w,P.W-w)+'px';e.style.top=stringi(y-46,(A.testata??64)+(pic?94:134),P.H-A.foglioAlto()+(pic?-4:60))+'px'});return e};
   P.accendi();return A}

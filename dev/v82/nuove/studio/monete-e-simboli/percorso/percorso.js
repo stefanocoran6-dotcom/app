@@ -71,7 +71,7 @@ const accenna=(a,alto=.44,ritardo=0)=>{const q=st.q[a.id];if(CALMO.matches||q>=1
 const testata=()=>{const a=scelto?P[scelto]:null,T=notte?[]:tappe(),L=T.length?T.map(t=>P[t.id]):A,ora=a??(notte?null:adesso());
   const seg=(x,i)=>{const qui=x===ora,q=T.length?T[i].cap.filter(c=>F[x.id].has(c)).length/T[i].cap.length:notte?+acceso(x):livello(x);return`<i class="${qui?'qui':q>=1?'fatta':''}">${q>0&&(qui||q<1)?`<u style="width:${q*100}%"></u>`:''}</i>`};
   $('tacche').innerHTML=L.map(seg).join('');const i=a?L.indexOf(a):-1;
-  $('conta').textContent=a?(i<0?'Fuori dalle tue tappe':T.length?`Tappa ${i+1} di ${T.length}`:`Argomento ${a.n} di ${A.length}`):notte?'Corsi avanzati':scopo?scopo.corto:'Scegli un obiettivo';const conto=notte?`${accesi()} ${accesi()===1?'acceso':'accesi'} su ${A.length}`:T.length?`${uni(tappeFatte(),'tappa','tappe')} su ${T.length}`:`${uni(finiti(),'argomento','argomenti')} su ${A.length}`;
+  $('conta').textContent=a?(i<0?'Non è una tappa':T.length?`Tappa ${i+1} di ${T.length}`:`Argomento ${a.n} di ${A.length}`):notte?'Corsi avanzati':scopo?scopo.corto:'Scegli un obiettivo';const conto=notte?`${accesi()} ${accesi()===1?'acceso':'accesi'} su ${A.length}`:T.length?`${uni(tappeFatte(),'tappa','tappe')} su ${T.length}`:`${uni(finiti(),'argomento','argomenti')} su ${A.length}`;
   const b=$('indietro'),d=$('dove'),fermo=!!a||notte;b.innerHTML=a||modo==='obiettivi'?I.x:I.sx;b.setAttribute('aria-label',a||modo==='obiettivi'?'Torna alla città':'Torna alla tua strada');$('cerca').innerHTML=I.lente;
   d.classList.toggle('fermo',fermo);d.setAttribute('aria-disabled',fermo);d.setAttribute('aria-label',$('conta').textContent+(a?'':`. ${conto}`)+(!fermo&&scopo?'. Tocca per cambiare obiettivo':''));
   const l=$('luna');l.innerHTML=notte?I.sole:I.luna;l.setAttribute('aria-label',notte?'Torna al giorno':'Fai notte: i corsi avanzati');
@@ -84,7 +84,7 @@ const faccia=()=>`<span class="faccia">${POSE.calmo.replace(/viewBox="[^"]*"/,'v
 // la striscia in basso: sempre una cosa sola, la prossima da fare
 const passo=()=>{const a=adesso(),pronta=notte&&daAccendere(),i=a?tappaDi(a):-1;
   if(pronta)return{su:'Pronto da accendere',giu:pronta.cartello,fa:()=>scegli(pronta.id)};
-  if(a)return{su:notte?'Prima finisci di giorno':i>=0?`Tappa ${i+1} di ${tappe().length}`:quanti(a)?'Riprendi da qui':'Il prossimo',giu:a.cartello+(i>=0||quanti(a)?`, capitolo ${arrivo(a)}${i>=0?'':` di ${a.cap}`}`:''),fa:()=>entra(a.id)};
+  if(a)return{su:notte?'Prima finisci di giorno':i>=0?`Tappa ${i+1} di ${tappe().length} · capitolo ${arrivo(a)}`:quanti(a)?`Riprendi dal capitolo ${arrivo(a)}`:'Il prossimo',giu:a.cartello,fa:()=>entra(a.id)};
   if(scopo)return{su:'Obiettivo raggiunto',giu:'Scegline un altro',fa:()=>apriObiettivi()};
   return notte?null:{su:'La città è tutta a colori',giu:'Adesso accendila di notte',fa:()=>luce(true)}};
 const striscia=()=>{const p=passo();$('riprendi').hidden=!p;if(p)$('riprendi').innerHTML=`${faccia()}<span><small>${p.su}</small><b>${p.giu}</b></span><span class="va">${I.via}</span>`};

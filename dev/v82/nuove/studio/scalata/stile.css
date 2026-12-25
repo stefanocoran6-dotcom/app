@@ -103,7 +103,7 @@ input::-moz-range-thumb{width:42px;height:42px;border:0;border-radius:50%;backgr
 .vera{background:#efeaff}
 .busta.piccola{scale:.68;transform-origin:50% 0;margin-top:20px}
 .fare>*{animation:compare .22s .06s both}@keyframes compare{from{opacity:0}}
-@media (max-height:619px){.domanda .fare:has(.cta:disabled){display:none}}
+@media (max-height:719px){.domanda .fare:has(.cta:disabled:not(.serve)){display:none}}
 .voce{position:relative;justify-self:end;width:fit-content;max-width:78%;margin:11px 4px 3px auto;padding:6px 13px 7px;border:2.500px solid var(--nero);border-radius:15px;background:#fff;font-size:16px;line-height:1.24;font-weight:720;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .25s}.voce.si{opacity:1;transform:none}.voce:before{content:"";position:absolute;right:26px;top:-9px;width:13px;height:13px;border:2.500px solid var(--nero);border-width:2.500px 0 0 2.500px;border-radius:4px 0 0;background:#fff;transform:rotate(45deg)}
 @media (max-width:350px){.cta{font-size:17px}}
 /* le tre caselle prendono tutta la riga, così le cifre ci stanno */
@@ -112,3 +112,4 @@ input::-moz-range-thumb{width:42px;height:42px;border:0;border-radius:50%;backgr
 @media (max-height:719px){.ripeti{display:none}}
 /* la leva si spiega in una schermata sola anche sul telefono più piccolo */
 @media (max-height:619px){.esempio .ico{display:none}.esempio{grid-template-columns:1fr;font-size:16px;margin-top:9px}.esempio p{font-size:16px;line-height:1.25}}
+.busta.piccola p{top:13px}.busta.piccola p b{font-size:38px}.busta.piccola p small{font-size:17px;line-height:1}.busta.piccola p:has(small){top:6px}.busta.piccola p:has(small) b{font-size:32px}

@@ -34,7 +34,8 @@ node prova-partite.mjs due 4 402 874 31
 node prova-partite.mjs uno 1 375 667 34
 python3 ricontrolla.py             # rifà i conti delle partite provate
 node prova-racconto.mjs            # la frase finale regge in 200.000 partite (prima: cp gioco.js gioco.cjs)
-node dita/prova.mjs doppi 180      # anche: mezzo, gira, ics, calmo meta
+node dita/prova.mjs doppi 180      # anche: mezzo, gira, ics, calmo meta, sotto
+bash prove.sh                      # tutte insieme, due alla volta
 node conti/rally-finale.mjs        # quanto è forte ognuno dei tre Rally
 ```
 
@@ -50,6 +51,7 @@ node conti/rally-finale.mjs        # quanto è forte ognuno dei tre Rally
 ## Prima di metterla nell'app
 
 1. Il nuovo capitale e i record da convertire (DECISO) toccano `dev/ordine/p47_arena.js`: vedi il documento, punto 1.
-2. Le regole in due aspettano un sì. Quello che non torna, e il rimedio più piccolo per ognuno, è in `conti/rapporto.json`.
+2. Tre correzioni consigliate alle regole in due, provate con i conti (`conti/rapporto.json`, `conti/rally-finale.mjs`, `conti/put_nona.py`) ma non ancora nella prova: con la leva si investe al massimo il 40%; la put su di te ridà metà di quello che hai perso nelle ultime tre domande, al massimo il 30% del capitale, senza guardare quante ne hai indovinate; Rally spericolato risponde giusto all'80% e non all'85%.
+   Le regole in due aspettano un sì. Quello che non torna, e il rimedio più piccolo per ognuno, è in `conti/rapporto.json`.
 3. Le domande devono uscire dal motore dell'app, con lo stesso seme per tutti e due.
 4. Con gli amici, dal vivo, risposte e scelte segrete le tiene il server.

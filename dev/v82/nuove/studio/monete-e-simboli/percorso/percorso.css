@@ -12,7 +12,7 @@ section:focus-visible{outline:0}
 .tel{--nero:#191b21;--su:max(12px,calc(env(safe-area-inset-top,0px) + 6px));--giu:max(12px,env(safe-area-inset-bottom,0px));--tinta:#96e9cb;--carta:#f4fbf8;position:relative;width:100%;height:100%;overflow:hidden;background:#a9daff;touch-action:none}
 @media (min-width:560px){.tel{width:402px;height:min(874px,calc(100% - 44px));border-radius:46px;box-shadow:0 0 0 10px #191b21}}
 .nota{display:none}
-@media (min-width:980px){.tavolo{grid-template-columns:320px auto 320px;justify-content:center;gap:56px}.tel{grid-column:2}.nota{display:block;grid-row:1}.nota h2{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}.nota p{font-size:17px;line-height:1.42;margin-top:10px;color:#3b4566}}
+@media (min-width:1200px){.tavolo{grid-template-columns:320px auto 320px;justify-content:center;gap:56px}.tel{grid-column:2}.nota{display:block;grid-row:1}.nota h2{font-size:34px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin-bottom:14px}.nota p{font-size:17px;line-height:1.42;margin-top:10px;color:#3b4566}}
 .copertina,#tela,.lampo{position:absolute;inset:0;width:100%;height:100%;display:block}
 .copertina{object-fit:cover;object-position:50% 100%;transition:opacity .3s}.pronta .copertina{opacity:0}
 #tela{opacity:0}.pronta #tela{opacity:1}
@@ -166,3 +166,5 @@ summary::-webkit-details-marker{display:none}summary h3{margin:0!important}summa
 .annuncio{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (orientation:landscape) and (max-height:500px) and (hover:none){.tavolo::after{content:'Gira il telefono: la città si guarda in verticale.';position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;background:#e7e1f6;color:#121b2f;font-size:22px;line-height:1.25;font-weight:800;text-align:center}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (min-width:351px) and (max-width:374px){.riprendi b{letter-spacing:-.03em}.conta{font-size:13.500px;letter-spacing:-.02em}}
+@media (max-width:350px){.conta{letter-spacing:-.04em}}
