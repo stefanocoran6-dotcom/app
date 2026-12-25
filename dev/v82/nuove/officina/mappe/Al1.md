@@ -2,9 +2,9 @@
 
 Dati cercati il 25 dicembre 2026. **Come sono stati controllati:** da questa sessione i siti non si aprono. I fatti vengono dagli estratti della ricerca. «2 fonti» = due fonti indipendenti dicono la stessa cosa. «uff.» = l'estratto è della pagina ufficiale. Prima di citare un link in una lezione, aprilo e rileggi la riga. **Tasse e tutele uguali per tutti i corsi:** `mappe/regole-mercati.md`. Se una riga di qui è diversa, vale quella.
 
-**Numeri delle lezioni.** Qui si usano quelli nuovi, con le tre lezioni aggiunte. Chi lavora sul programma di oggi guarda la seconda colonna.
+**Numeri delle lezioni.** Qui si usano quelli nuovi, con le tre lezioni aggiunte e approvate dal direttore dell'area. Il corso passa da 25 a 28 lezioni.
 
-| Nuovo | Oggi | Lezione |
+| Nuovo | Prima | Lezione |
 |---|---|---|
 | 1-1, 1-2 | uguali | affitto; mese vuoto |
 | **1-3** | nuova | Un pezzo di palazzo con 100 € |
@@ -78,56 +78,78 @@ Nei capitoli 1–6 entra ogni volta uno strumento nuovo: prima della fine del ca
 - Risponde a: quando e come riprendo i soldi; è la prova delle sei domande insieme.
 - Ci si perde: promettere non è versare. Mostra due colonne: «versato» e «promesso». **Personaggi:** i Sarti, non Nora né i Riva (PERSONAGGI.md, parte 5). 9-1: 30 disponibili contro 25 al fondo e 12 alla figlia. 9-3: 110.000 € e tre impegni.
 
+### Confini con gli altri corsi
+
+Lo stesso tema torna in più corsi. Qui il taglio di ognuno, così chi studia non rilegge la stessa lezione.
+
+- **I soldi in cassa non bastano per tutti**, tre volte e con tre regole diverse: 1-3 tutti ricevono la stessa parte (67 centesimi) e aspettano il resto · 5-2 si esce solo in certi giorni, e fino a un tetto · 6-2 chi arriva primo prende tutto, gli ultimi niente. Dillo ogni volta: la regola è scritta prima.
+- **Leva**: 1-2 è il mutuo di una casa, 4-1 un'azienda comprata a debito, guardata da chi vuole capire se il gestore è bravo. ROE e debito sono di Az1 4-2.
+- **Copertura del debito**: 3-2 la guarda trimestre per trimestre. Ob1 8-6 e 9-4 dalla parte di chi presta.
+- **Chi viene pagato per primo**: 4-2 sono due prestiti alla stessa azienda. La banca in crisi è di Ob1 5-2, le fasce di mutui di Ob1 9-2.
+- **Il prezzo che si vede poco**: 4-3 dice perché il fondo sembra calmo. 7-2 rifà il conto e cambia il portafoglio.
+- **Giochi cambiati**: 5-1 diventa «leva» (la 4-4 è già «conto»); la 6-1 nuova è «documento» (la 6-2 è già «simula»).
+
 ## 3. Le parole
 
-Definizioni nuove. Quelle di Ba1 e Ba2 restano le loro: patrimonio netto, leva, liquidità, diversificazione, costo annuo, premio per il rischio, orizzonte.
+**Le definizioni sono quelle di `parole-mercati.md`**, uguali per tutti i corsi: se cambi una parola, si cambia prima lì. Quelle di Ba1 e Ba2 restano le loro: patrimonio netto, leva, liquidità, diversificazione, costo annuo, premio per il rischio, orizzonte.
 
-| Parola | Inglese | Definizione | Dove |
-|---|---|---|---|
-| Rendimento lordo | gross yield | L'affitto di un anno diviso il prezzo della casa: 9.000 su 120.000 è il 7,5% | 1-1 |
-| Cedolare secca | flat tax on rents | Tassa a percentuale fissa sull'affitto, al posto di Irpef, registro e bollo. Di solito è il 21% | 1-1 |
-| Mesi vuoti | vacancy | I mesi senza inquilino: l'affitto non entra, le spese restano | 1-2 |
-| Fondo immobiliare | property fund | Tanti mettono i soldi, un gestore compra palazzi. Ognuno ha una quota di tutto | 1-3 |
-| SIIQ | REIT | Società in Borsa che vive di affitti. Non paga tasse su quel guadagno, ma deve distribuirne almeno il 70% | 1-3 |
-| Oro da investimento | investment gold | Lingotti e monete molto puri, comprati per il metallo e non come gioielli | 2-1 |
-| Titolo sull'oro (ETC) | exchange-traded commodity | Un titolo di Borsa che segue il prezzo dell'oro. È un debito di chi lo emette, garantito dall'oro | 2-1 |
-| Contratto a termine in Borsa | future | Accordo di oggi su prezzo e quantità di una cosa che si scambia in una data futura | 2-2 |
-| Rinnovo | roll | Vendere il contratto che scade e comprare quello dopo, che ha un altro prezzo | 2-2 |
-| Costo del capitale | cost of capital | Quanto renderebbero gli stessi soldi in un'altra scelta con lo stesso rischio | 2-3 |
-| Concessione | concession | Lo Stato lascia a una società il diritto di gestire un'opera per un certo numero di anni | 3-1 |
-| Copertura del debito | DSCR | Soldi disponibili divisi per la rata: 0,9 vuol dire 90 centesimi per ogni euro da pagare | 3-2 |
-| Riserva | reserve account | Soldi messi da parte prima, per pagare la rata nei mesi scarsi | 3-2 |
-| Investire insieme al gestore | co-investment | Comprare con il fondo un pezzo di un solo progetto, scelto da lui | 3-3 |
-| Fondo chiuso | closed-end fund | Entri all'inizio ed esci alla fine, spesso dopo dieci anni. In mezzo non puoi chiedere indietro i soldi | 4-1 |
-| Acquisto a debito | leveraged buyout | Comprare un'azienda usando in parte soldi prestati, che poi restituisce l'azienda stessa | 4-1 |
-| Debito principale | senior debt | Il prestito che si rimborsa per primo | 4-2 |
-| Debito subordinato | subordinated debt | Il prestito che si rimborsa solo dopo il principale: rischia di più e chiede di più | 4-2 |
-| Perizia | appraisal | Una stima del valore fatta da un esperto, quando non c'è un prezzo di mercato | 4-3 |
-| Insolvenza | default | Chi ha preso il prestito non paga quello che deve, quando lo deve | 4-4 |
-| Recupero sul prestito | recovery rate | Quanto si riprende di un prestito non pagato: 50 € su 100 | 4-4 |
-| Vendita allo scoperto | short selling | Vendere un titolo preso in prestito, per ricomprarlo dopo. Già in Az1 9-1 | 5-1 |
-| Esposizione netta | net exposure | Quanto hai comprato meno quanto hai venduto: 100 meno 100 fa zero | 5-1 |
-| Finestra di uscita | redemption window | I pochi giorni dell'anno in cui il fondo accetta le richieste di rimborso | 5-2 |
-| Tetto ai rimborsi | gate | Se chiedono in troppi, il fondo ne paga solo una parte: per esempio il 5% ogni tre mesi | 5-2 |
-| Registro distribuito | blockchain | Un elenco di passaggi di mano, copiato uguale su tanti computer | 6-1 |
-| Chiave privata | private key | Un codice segreto: chi ce l'ha può spostare i token scritti a quell'indirizzo | 6-1 |
-| Token | token | Una riga su un registro distribuito che si può passare a un altro | 6-2 |
-| Token a valore stabile | stablecoin | Un token che promette di valere sempre una moneta, per esempio 1 € | 6-2 |
-| Profondità | market depth | Quanti pezzi puoi vendere prima che il prezzo scenda | 6-3 |
-| Custodia | custody | Tenere le chiavi, o i titoli, per conto di un altro | 6-4 |
-| Piattaforma autorizzata | CASP | Società con il permesso europeo di vendere o tenere token per i clienti | 6-4 |
-| Commissione di gestione | management fee | Percentuale che il gestore prende ogni anno, anche se perdi | 7-1 |
-| Commissione sul risultato | performance fee, carry | Parte del guadagno che va al gestore: spesso il 20% | 7-1 |
-| Smussare | smoothing | Quando ogni stima ricorda la precedente, e gli scossoni si vedono poco | 7-2 |
-| ELTIF | ELTIF | Fondo europeo che investe a lungo in cose poco vendibili. È aperto anche ai piccoli risparmiatori | 7-3 |
-| Deposito a garanzia | escrow | Parte del prezzo che resta ferma finché si vede che il venditore ha detto il vero | 7-4 |
-| Multiplo | TVPI | Quanto vale in tutto ogni euro versato: 1,6 vuol dire 160 su 100 | 8-1 |
-| Tasso interno | IRR | Rendimento annuo che tiene conto del giorno in cui ogni euro entra ed esce | 8-1 |
-| Già distribuito | DPI | I soldi tornati sul conto, divisi per quelli versati: 40 su 100 fa 0,4 | 8-2 |
-| Impegno | commitment | La cifra che hai promesso al fondo, anche se non l'ha ancora chiesta | 9-1 |
-| Richiamo | capital call | La lettera con cui il fondo chiede una parte dei soldi promessi, entro pochi giorni | 9-1 |
+| Parola | Inglese | Definizione | Esempio o nota | Lezione |
+|---|---|---|---|---|
+| cedolare secca | flat tax on rents | Tassa a percentuale fissa sull'affitto, al posto dell'Irpef e delle imposte sul contratto. | di solito il 21%: 1.890 € su 9.000 | 1-1 |
+| rendimento lordo dell'affitto | gross yield | L'affitto di un anno diviso il prezzo della casa, prima di spese e tasse. | 9.000 ÷ 120.000 = 7,5% | 1-1 |
+| tasso di capitalizzazione | cap rate | L'affitto di un anno, tolte le spese, diviso quanto vale la casa. | 6.000 ÷ 120.000 = 5%, solo in «A fondo» | 1-1 |
+| leva a debito | financial leverage, buying on margin | Comprare più di quanto hai, usando soldi presi a prestito. | il mutuo di una casa in affitto | 1-2 |
+| mesi vuoti | vacancy | I mesi senza inquilino: l'affitto non entra, le spese restano. |  | 1-2 |
+| fondo immobiliare | property fund | Un fondo che con i soldi di tutti compra palazzi, e divide affitti e guadagni. |  | 1-3 |
+| SIIQ | REIT | Società di Borsa che vive di affitti e deve dare ai soci almeno il 70% di quel guadagno. |  | 1-3 |
+| tetto ai rimborsi | gate | Se chiedono in troppi, il fondo ne paga solo una parte. | la porta che si chiude, senza il nome | 1-3 |
+| ETC | exchange-traded commodity | Titolo di Borsa che segue il prezzo di una materia prima: è un debito di chi lo emette. | quello sull'oro ha l'oro come garanzia | 2-1 |
+| oro da investimento | investment gold | Lingotti e monete d'oro molto puro, comprati per il metallo e non come gioielli. |  | 2-1 |
+| future | futures | Contratto a termine uguale per tutti, scambiato in Borsa, con i conti fatti ogni giorno. | Al1 non chiede De1: rispiegalo da zero | 2-2 |
+| rinnovo del contratto | roll | Vendere il future che scade e comprare quello dopo, che ha un altro prezzo. |  | 2-2 |
+| costo del capitale | cost of capital | Quanto renderebbero gli stessi soldi in un'altra scelta con lo stesso rischio. | il 4% | 2-3 |
+| concessione | concession | Il diritto, dato dallo Stato, di gestire un'opera pubblica per un certo numero di anni. |  | 3-1 |
+| copertura del debito | DSCR | I soldi disponibili per la rata, divisi per la rata: sotto 1 non bastano. | 90 ÷ 100 = 0,9 | 3-2 |
+| riserva per la rata | debt service reserve account | Soldi messi da parte prima, per pagare la rata nei periodi scarsi. |  | 3-2 |
+| investire insieme al gestore | co-investment | Comprare con il fondo una parte di un solo affare, scelto dal gestore. |  | 3-3 |
+| acquisto a debito | leveraged buyout, LBO | Comprare un'azienda in buona parte con soldi prestati, che poi restituisce l'azienda stessa. | 100 pagati con 60 di debito | 4-1 |
+| fondo chiuso | closed-end fund | Un fondo che non ti rimborsa quando vuoi: aspetti la fine, o trovi chi compra. | spesso dura dieci anni | 4-1 |
+| fondo di private equity | private equity fund | Un fondo che compra aziende fuori dalla Borsa e prova a rivenderle più care. |  | 4-1 |
+| leva a debito | financial leverage, buying on margin | Comprare più di quanto hai, usando soldi presi a prestito. |  | 4-1 |
+| debito principale | senior debt | Il prestito che viene rimborsato prima degli altri. |  | 4-2 |
+| debito subordinato | subordinated debt | Un prestito rimborsato solo dopo gli altri debiti: rischia di più e rende di più. |  | 4-2 |
+| mezzanino | mezzanine debt | Prestito che sta in mezzo: rimborsato dopo il debito principale, ma prima dei soci. |  | 4-2 |
+| perizia | appraisal | Una stima del valore fatta da un esperto, quando manca un prezzo di mercato. |  | 4-3 |
+| insolvenza | default | Il debitore non paga quello che deve, o non lo paga in tempo. |  | 4-4 |
+| quota recuperata | recovery rate | La parte di un prestito che torna indietro dopo l'insolvenza. | 50 ogni 100 | 4-4 |
+| esposizione lorda | gross exposure | Quanto hai comprato più quanto hai venduto allo scoperto. | 100 + 100 = 200 | 5-1 |
+| esposizione netta | net exposure | Quello che resta a rischio dopo aver tolto le parti che si compensano. | 100 − 100 = 0 | 5-1 |
+| vendita allo scoperto | short selling | Vendere titoli presi in prestito, sperando di ricomprarli dopo a meno. | richiamo, in due passi | 5-1 |
+| finestra di uscita | redemption window | I giorni in cui un fondo accetta le richieste di chi vuole uscire. |  | 5-2 |
+| tetto ai rimborsi | gate | Se chiedono in troppi, il fondo ne paga solo una parte. | 5% ogni tre mesi | 5-2 |
+| chiave privata | private key | Un codice segreto: chi ce l'ha può spostare i token di quell'indirizzo. |  | 6-1 |
+| registro distribuito | distributed ledger, blockchain | Un elenco di passaggi di mano, copiato uguale su tanti computer. |  | 6-1 |
+| token | token | Una riga su un registro distribuito che si può passare a un altro. |  | 6-2 |
+| token a valore stabile | stablecoin | Un token che promette di valere sempre quanto una moneta, per esempio 1 €. |  | 6-2 |
+| profondità | market depth | Quanti pezzi puoi vendere prima che il prezzo scenda. | dieci token a 4 € | 6-3 |
+| token di moneta elettronica | e-money token, EMT | Token legato a una sola moneta: chi lo emette deve rimborsarlo a quel valore. | quello in euro si tassa al 26%, non al 33% | 6-3 |
+| custodia | custody | Tenere i titoli, o le chiavi di un token, per conto di un altro. |  | 6-4 |
+| piattaforma autorizzata (cripto) | crypto-asset service provider, CASP | Società con il permesso europeo di vendere o custodire token per i clienti. |  | 6-4 |
+| commissione di gestione | management fee | La percentuale che il gestore prende ogni anno, anche se perdi. |  | 7-1 |
+| commissione sul risultato | performance fee, carried interest | La parte del guadagno che va al gestore, in più della commissione di ogni anno. | spesso il 20% | 7-1 |
+| massimo precedente | high-water mark | Il valore più alto già toccato: finché sei sotto, niente commissione sul risultato. | 100: si paga solo su 105 − 100 | 7-1 |
+| soglia minima di rendimento | hurdle rate | Quanto il fondo deve rendere prima che il gestore prenda la sua parte di guadagno. |  | 7-1 |
+| smussare | smoothing | Quando ogni stima somiglia troppo alla precedente, e gli scossoni si vedono poco. | 60% la stima vecchia, 40% quella nuova | 7-2 |
+| ELTIF | ELTIF | Fondo europeo che investe a lungo in cose difficili da vendere, aperto anche ai piccoli risparmiatori. |  | 7-3 |
+| deposito a garanzia | escrow | La parte del prezzo che resta ferma finché si vede che il venditore ha detto il vero. | 10 su 100 | 7-4 |
+| multiplo (TVPI) | total value to paid-in | Quanto vale in tutto ogni euro versato nel fondo: soldi già tornati più stime. | 1,6 vuol dire 160 su 100 | 8-1 |
+| tasso interno (TIR) | internal rate of return, IRR | Il tasso che fa valere uguale quello che ricevi e la fila dei pagamenti. | già in Nu1-2-7, che Al1 non chiede: rispiegalo | 8-1 |
+| già distribuito (DPI) | distributions to paid-in | I soldi che il fondo ti ha già ridato, divisi per quelli che hai versato. | 40 ÷ 100 = 0,4 | 8-2 |
+| impegno | commitment | La cifra che hai promesso al fondo, anche se non l'ha ancora chiesta. | 25 | 9-1 |
+| richiamo dell'impegno | capital call | La lettera con cui il fondo chiede una parte dei soldi promessi, entro pochi giorni. |  | 9-1 |
+| effetto denominatore | denominator effect | Una parte pesa di più perché le altre sono scese, non perché ne hai comprata altra. | dal 20 al 26% | 9-2 |
 
-Da dire senza farne una parola nuova: «il negozio vende a 102 e ricompra a 98» (2-1); «guadagno di vendita» (2-1, 6-3), non «plusvalenza». «Premio», «base», «corto», «posizione» qui hanno un altro senso: evitali, o spiegali la prima volta. «Recupero» in Ba2-2-1 è un'altra cosa (il guadagno per tornare in pari): qui scrivi sempre «recupero sul prestito».
+Da dire senza farne una parola nuova: «il negozio vende a 102 e ricompra a 98» (2-1); «guadagno di vendita» (2-1, 6-3), non «plusvalenza». «Premio», «base», «corto», «posizione» qui hanno un altro senso: evitali, o spiegali la prima volta. «Recupero» in Ba2-2-1 è un'altra cosa (il guadagno per tornare in pari): qui scrivi sempre «quota recuperata».
 
 ## 4. Fatti controllati
 
@@ -147,15 +169,15 @@ Da dire senza farne una parola nuova: «il negozio vende a 102 e ricompra a 98»
 | SIIQ | distribuisce almeno il 70% del guadagno da affitti; un socio al massimo il 60%; il 26% lo paga chi incassa | dal 2014 | 2 fonti: [Diritto Bancario](https://www.dirittobancario.it/art/decreto-sblocca-italia-le-modifiche-al-regime-siiq/), [Studio Pizzano](https://www.studiopizzano.it/regime-siiq-esenzione-requisiti-dividendi-soci/) | 1-3 | 2027 |
 | Fondi immobiliari italiani | 144,5 mld di immobili; 125,7 mld di patrimonio netto; quasi tutti riservati | fine 2025 | Scenari Immobiliari su [Teleborsa](https://www.teleborsa.it/News/2026/06/09/fondi-immobiliari-italia-tra-i-mercati-piu-dinamici-d-europa-nel-2025-patrimonio-oltre-144-miliardi-4percent-111.html), [MF](https://www.milanofinanza.it/news/fondi-immobiliari-italiani-da-132-miliardi-nel-2026-il-97-dei-veicoli-e-gestito-da-20-sgr-202606091941221000) | 1-3 | giu 2027 |
 | Fondi tedeschi di palazzi con i rimborsi fermi | 8 nel 2026, 4 dei quali in chiusura | autunno 2026 | [MTR Legal](https://www.mtrlegal.com/magazin/en/open-ended-real-estate-funds-increased-liquidity-pressure/), una fonte | 1-3 | 2027 |
-| BTP a 10 anni | circa 4,3% lordo (4,32% il 23 dic) | dic 2026 | 2 fonti: [Soldionline](https://www.soldionline.it/notizie/obbligazioni-italia/spread-btp-bund-risale-a-1062-punti-cosa-sta-muovendo-i-rendimenti), [QuiFinanza](https://quifinanza.it/economia/finanza/spread-btp-bund-7-dicembre-2026/1027089/) | 1-1, 2-1 | ogni mese |
+| BTP a 10 anni | circa 4,3% lordo (4,28% il 22 dic; 4,32% il 23, ma su una fonte sola). Una settimana prima era 4,16%: vedi `Ob1.md` | dic 2026 | [ANSA, 22/12](https://www.ansa.it/sito/notizie/topnews/2026/12/22/lo-spread-btp-bund-chiude-in-rialzo-a-105-punti-base_60bb59c4-4158-432b-a817-d085eb979052.html), [Soldionline, 23/12](https://www.soldionline.it/notizie/obbligazioni-italia/spread-btp-bund-risale-a-1062-punti-cosa-sta-muovendo-i-rendimenti) | 1-1, 2-1 | ogni mese |
 | Tasso BCE sui depositi | 2,75% | dal 23 dic 2026 | 2 fonti: [Rivaluta](https://www.rivaluta.it/bce-aumento-tassi-dicembre-2026/), [Fortune Italia](https://www.fortuneita.com/2026/12/17/bce-linflazione-spinge-i-tassi-dinteresse-al-rialzo-25-punti-base/) | 2-1, 2-3 | feb 2027 |
 
 ### Oro e materie prime
 
 | Che cosa | Valore | Data | Fonte | Lezioni | Rivedere |
 |---|---|---|---|---|---|
-| Prezzo dell'oro | circa 3.600 $ l'oncia (3.598). Con 1 € = 1,07 $ sono circa 108 € al grammo (3.598 ÷ 1,07 ÷ 31,1035) | 23 dic 2026 | 2 fonti: [USAGOLD](https://www.usagold.com/daily-precious-metals-market-report-december-23-2026/), [ISA Bullion](https://www.isabullion.com/reports/daily-gold-and-silver-market-analysis-23-december-2026/) | 2-1 | prima di pubblicare |
-| Massimo di sempre | circa 5.600 $ (5.594 o 5.602, secondo la fonte). Da lì a 3.598: **−36%**. Da inizio anno circa −17%: il peggiore dal 2013 | 29 gen 2026 | 2 fonti: [FXStreet](https://www.fxstreet.com/analysis/gold-heads-for-its-worst-year-since-2013-nearly-40-below-its-record-202612211431), [Nation](https://nationthailand.com/business/economy/40074491) | 2-1 | gen 2027 |
+| Prezzo dell'oro | circa 3.600 $ l'oncia (3.598). Con il cambio BCE del 23 dic, 1 € = 1,0678 $, sono circa 108 € al grammo (3.598 ÷ 1,0678 ÷ 31,1035) | 23 dic 2026 | 2 fonti: [USAGOLD](https://www.usagold.com/daily-precious-metals-market-report-december-23-2026/), [ISA Bullion](https://www.isabullion.com/reports/daily-gold-and-silver-market-analysis-23-december-2026/) | 2-1 | prima di pubblicare |
+| Massimo di sempre | circa 5.600 $ **durante la giornata** (5.594 o 5.602, secondo la fonte); in chiusura circa 5.480. Da 5.594 a 3.598: **−36%** (dalla chiusura −34%). Scrivi sempre quale massimo usi. Da inizio anno circa −17%: il peggiore dal 2013 | 29 gen 2026 | 2 fonti: [FXStreet](https://www.fxstreet.com/analysis/gold-heads-for-its-worst-year-since-2013-nearly-40-below-its-record-202612211431), [Nation](https://nationthailand.com/business/economy/40074491) | 2-1 | gen 2027 |
 | Lungo periodo | dal 1900 per 5,2 volte **oltre** i prezzi, cioè l'1,3% l'anno, in dollari | 1900-2025 | uff. [UBS Yearbook 2026](https://www.ubs.com/global/en/media/display-page-ndp/en-20260303-global-investment-returns-yearbook-2026.html) | 2-1 | mar 2027 |
 | Oro e prezzi che salgono | in perdita in 13 dei 28 anni con i prezzi oltre il 3% | 1900-2025 | uff. UBS (sopra) | 2-1 | mar 2027 |
 | Il periodo peggiore | dal 1980 al 2001 ha perso circa l'80% del potere d'acquisto | in dollari | 2 fonti: [InflationData](https://inflationdata.com/Inflation/Inflation_Rate/Gold_Inflation.asp), [MeltValue](https://meltvalue.com/gold-price-adjusted-for-inflation) | 2-1 | mai |
@@ -212,7 +234,7 @@ Conto pronto per 6-3: 50 token pagati 120 €, venduti a 168 (10 × 4 + 40 × 3,
 | 1 | **Il fondo che ha chiuso la porta.** Il 25 marzo 2026 un fondo di palazzi tedesco da circa 400 milioni di € ferma i rimborsi, fino a 36 mesi: in cassa non bastavano i soldi per chi voleva uscire. [Global Banking](https://www.globalbankingandfinance.com/ubs-halts-withdrawals-469-million-real-estate-fund-up-3/), [Börsen-Zeitung](https://www.boersen-zeitung.de/banken-finanzen/dritter-immobilienfonds-muss-schliessen) | 1-3: un palazzo non si vende in un giorno |
 | 2 | **Pagare per farsi portare via il petrolio.** Il 20 aprile 2020 il contratto americano chiude a −37,63 $: i depositi erano quasi pieni e chi aveva il contratto doveva ritirare i barili. Link in parte 4 | 2-2: compri un contratto con una data, non petrolio |
 | 3 | **La Brebemi.** Previste da 50.000 a 60.000 auto al giorno (le fonti non concordano); nel 2019 erano 20.100. Lo Stato ha aggiunto 320 milioni e sei anni di concessione. [ANAC](https://www.anticorruzione.it/documents/91439/685c9867-266d-e326-f6cf-28e94ae3a5e1), [Il Giorno](https://www.ilgiorno.it/milano/cronaca/corte-dei-conti-brebemi-ravfs9gn) | 3-1: chi paga se le auto non passano |
-| 4 | **Chiedono 11, tornano 5.** All'inizio del 2026 due grandi gestori americani di prestiti privati ricevono richieste di uscita per oltre l'11% del fondo e ne pagano il 5% in quel trimestre: a chi chiede tornano meno di 50 centesimi per euro. [CEPS](https://www.ceps.eu/ceps-publications/private-credits-liquidity-facade-is-beginning-to-fracture/), [Morningstar](https://www.morningstar.com/funds/semiliquid-funds-what-investors-need-know-about-fees-liquidity-more) | 4-3: calmo sulla carta non vuol dire facile da vendere |
+| 4 | **Chiedono 11, tornano 5.** All'inizio del 2026 due grandi fondi americani di prestiti privati ricevono richieste di uscita per l'11,6 e l'11,2% delle quote, e ne pagano il 5%: a chi chiede tornano 43 e 45 centesimi per euro. Il resto si richiede il trimestre dopo. Non nominare i gestori. [Ares, AltsWire](https://altswire.com/ares-strategic-income-fund-fulfills-43-1-of-first-quarter-redemption-requests/), [Apollo, AltsWire](https://altswire.com/apollo-debt-solutions-bdc-to-return-45-of-q1-redemption-requests/), [CEPS](https://www.ceps.eu/ceps-publications/private-credits-liquidity-facade-is-beginning-to-fracture/) | 4-3: calmo sulla carta non vuol dire facile da vendere |
 | 5 | **LTCM, 1998.** Un fondo famoso di New York perde 4,6 miliardi di $ in meno di quattro mesi. 14 banche ne mettono 3,6 per evitare il crollo; la banca centrale coordina e non paga. [Federal Reserve History](https://www.federalreservehistory.org/essays/ltcm-near-failure) | 5-1: scommesse «in equilibrio» più debito |
 | 6 | **TerraUSD, maggio 2022.** Doveva valere sempre 1 $. In otto giorni, dal 5 al 13 maggio, scende a 0,20. Con il token gemello spariscono circa 40 miliardi di $; al fondatore 15 anni di carcere. [Dipartimento di Giustizia USA](https://www.justice.gov/usao-sdny/pr/crypto-enabled-fraudster-sentenced-orchestrating-40-billion-fraud) | 6-2: una promessa vale quanto la cassa che ha dietro |
 | 7, 8 | nessuna: usa i dati della parte 4 | |
@@ -251,7 +273,8 @@ FTX resta un dato in 6-4: due righe, non una seconda storia.
 - **IMU, base di calcolo** (rendita × 1,05 × 160) e **minimo di 1.000 €** sulla tassa del 9%: il primo non l'ho cercato, sul secondo le fonti si contraddicono.
 - **Quante SIIQ sono in Borsa oggi**: nessun elenco aggiornato. Non scrivere un numero.
 - **Costi dell'oro.** La cassetta da 63 € l'anno è l'esempio di una sola banca nel 2025. Le differenze di prezzo (35 € l'oncia per il chilo, 100 € per i 50 g) vengono dalla tabella di una banca, senza data. Usali come ipotesi dichiarate.
-- **Prezzo ufficiale di Londra dell'oro** al 23–24 dicembre e **cambio BCE** dello stesso giorno: non trovati. L'1,07 viene dai giornali del 17 dicembre.
+- **Prezzo ufficiale di Londra dell'oro** al 23–24 dicembre: non trovato. I 3.598 $ del 23 dicembre non li ho ritrovati una seconda volta: nei giorni vicini si legge tra 3.580 e 3.660. Il cambio BCE del 23 dicembre invece c'è: 1,0678.
+- **Bitcoin**: il 46.886 $ del 14 dicembre viene da una fonte sola. Il 23 dicembre si leggeva tra 47.000 e 47.300 $: il calo dal massimo resta intorno al 63%.
 - **Azioni +6,6% l'anno oltre i prezzi dal 1900**: riportato da due testate dello stesso gruppo, senza dire se è solo l'America. Aprire il rapporto UBS prima di confrontarlo con l'oro.
 - **Curva del petrolio di dicembre 2026.** Una sola fonte, che si contraddice nella stessa settimana (consegna a gennaio 2028 più bassa di circa 11 $ l'11 dicembre, più alta il 9). Se vera, oggi il rinnovo **aiuta**: 2-2 resta un caso inventato.
 - **Rendimento netto dei fondi privati italiani** nel 2025 ed **edizioni 2025-26 di Invest Europe**: non lette.

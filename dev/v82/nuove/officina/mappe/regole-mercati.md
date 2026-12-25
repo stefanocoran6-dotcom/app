@@ -177,7 +177,7 @@ Le fonti sono quelle delle righe corrispondenti; tutto vale al 25/12/2026.
 
 Non usare questi punti come fatti finché qualcuno non apre la fonte.
 
-1. **Testo finale della manovra 2027.** Ho letto estratti dei dossier della Camera, non la legge: aliquote della Tobin tax e della cedolare vanno rilette sul testo in Gazzetta. Sui negozi una fonte parla di 21%, ridotto al 10% nelle grandi città. A novembre un emendamento portava la soglia della Tobin tax da 500 milioni a 1 miliardo: il 21 dicembre Milano Finanza scrive ancora 500 milioni. L'elenco delle società esenti per il 2027 non si trova.
+1. **Testo finale della manovra 2027.** (Riletto il 25/12: una testata scriveva che il raddoppio della Tobin tax era saltato; il dossier della Camera e altri tre giornali dicono di no.) Ho letto estratti dei dossier della Camera, non la legge: aliquote della Tobin tax e della cedolare vanno rilette sul testo in Gazzetta. Sui negozi una fonte parla di 21%, ridotto al 10% nelle grandi città. A novembre un emendamento portava la soglia della Tobin tax da 500 milioni a 1 miliardo: il 21 dicembre Milano Finanza scrive ancora 500 milioni. L'elenco delle società esenti per il 2027 non si trova.
 2. **Conto Risparmio e Investimento Italia.** Un estratto lo attribuisce al governo, un altro a un gruppo parlamentare. Nel testo del 21 dicembre non l'ho trovato, ma non ho potuto cercarlo parola per parola.
 3. **Dividendi esteri.** Se si possa recuperare la tassa pagata all'estero è discusso: la Cassazione (25698/2022) ha dato ragione a un contribuente, l'Agenzia ha una linea diversa. Il 15% degli Stati Uniti non è confermato: usalo solo come «se».
 4. **Data della delega fiscale.** La Camera scrive in un punto 24 e in un altro 29 agosto 2026. Scrivi «agosto 2026».

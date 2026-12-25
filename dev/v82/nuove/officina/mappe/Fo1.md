@@ -6,9 +6,9 @@ Aggiornata al **25 dicembre 2026**. Tasse e tutele stanno in `regole-mercati.md`
 
 **I conti** sono rifatti in Python. Se non c'è scritto altro sono esempi inventati, prima di tasse e bollo.
 
-**La numerazione.** Propongo tre lezioni nuove. In questa mappa i numeri sono quelli **dopo** la modifica.
+**La numerazione.** Tre lezioni sono nuove, e sono già nel programma (19 lezioni). In questa mappa i numeri sono quelli **dopo** la modifica.
 
-| Oggi | Dopo | Lezione |
+| Prima | Adesso | Lezione |
 |---|---|---|
 | — | **1-3** | nuova: la società del fondo fallisce |
 | — | **3-1** | nuova: due prezzi e un ordine |
@@ -56,7 +56,7 @@ Le sei domande: **1** che cosa ho in mano · **2** da dove viene il guadagno · 
 - **Si entra da**: apri l'app della banca, cerchi un ETF e vedi due prezzi invece di uno.
 - **Domande**: 1, 5 e 6 (3-1); 4 (3-2); 2 (3-3). L'ETF compare qui: le sei risposte corte entro 3-3.
 - **Dove ci si perde**: tre numeri diversi per la stessa quota: **valore**, **prezzo a cui compri**, **prezzo a cui vendi**. Mettili sempre in fila, con lo stesso colore in tutto il capitolo.
-- **Buco di oggi**: 3-2 e 4-1 usano la differenza tra i due prezzi, ma Fo1 chiede solo Ba2 e lì non è spiegata (si impara in Az1-6-2). La spiega la nuova 3-1.
+- **Da spiegare qui**: 3-2 e 4-1 usano la forbice, e Fo1 chiede solo Ba2, dove non c'è (Az1-6-2 non è obbligatoria prima). La spiega la 3-1, da zero.
 
 ### Cap. 4 · Quanto mi costa davvero?
 - **Si entra da**: arriva il foglio annuale della banca, con i costi in euro.
@@ -101,36 +101,57 @@ Le sei domande: **1** che cosa ho in mano · **2** da dove viene il guadagno · 
 
 ---
 
+### Confini con gli altri corsi
+
+Lo stesso tema torna in più corsi. Qui il taglio di ognuno, così chi studia non rilegge la stessa lezione.
+
+- **Leva**: 7-1 è la **scheda del prodotto** (che cosa promette, per quanto tempo, a chi non serve). Usa +25% e −20%, e di' che sono numeri esagerati apposta. La matematica con +10% e −10% è di Az1 9-3.
+- **Cambio**: 5-1 è la differenza tra la moneta sullo schermo e quella dentro il fondo, più la copertura e il suo costo. Az1 1-5 fa solo prezzo per cambio.
+- **Forbice**: 3-1 insegna a compilare l'ordine senza sbagliare. Il confronto tra due app è di Az1 6-2.
+- **Uscire quando tutti escono**: 7-2 parla di un fondo chiuso quotato, dove esci solo se qualcuno compra. I fondi che pagano solo una parte delle richieste sono di Al1 1-3 e 5-2.
+- **Gestione attiva**: 2-1 è la classifica dopo i costi. La fortuna è di Az1 10-2.
+
 ## 3. Le parole
 
-Al massimo due nuove per lezione. **Da Ba1 e Ba2, con la definizione di là**: diversificare, orizzonte, rischio specifico e di mercato, costo annuo (TER), KID, piano di accumulo, prezzo medio di carico, ribilanciare, indice, tasso di cambio, capitalizzazione, recupero, punto di pareggio, liquidità.
+**Le definizioni sono quelle di `parole-mercati.md`**, uguali per tutti i corsi: se cambi una parola, si cambia prima lì. Al massimo due nuove per lezione. **Da Ba1 e Ba2, con la definizione di là**: diversificare, orizzonte, rischio specifico e di mercato, costo annuo (TER), KID, piano di accumulo, prezzo medio di carico, ribilanciare, indice, tasso di cambio, capitalizzazione, recupero, punto di pareggio, liquidità.
 
-| Parola | Inglese | Definizione | Lezione |
-|---|---|---|---|
-| valore della quota | net asset value, NAV | quello che c'è nel fondo, meno i debiti, diviso per il numero di quote: 100.000 ÷ 2.000 = 50 € | 1-1, già scritta |
-| peso | portfolio weight | la parte dei soldi del fondo che sta in un'azienda: 12 € su 100 = 12% | 1-2, già scritta |
-| patrimonio separato | segregated assets | i soldi del fondo sono divisi da quelli della società: i suoi creditori non li toccano | 1-3 |
-| banca depositaria | depositary | la banca che custodisce i titoli del fondo e controlla chi li gestisce | 1-3 |
-| fondo attivo | active fund | un fondo in cui delle persone scelgono che cosa comprare, per fare meglio dell'indice | 2-1 |
-| fondo indicizzato | index fund | un fondo che copia un indice, senza scegliere | 2-1 |
-| revisione dell'indice | index rebalancing | il giorno in cui cambia l'elenco delle aziende: chi copia deve comprare e vendere | 2-2 |
-| ETF | exchange-traded fund | un fondo le cui quote si comprano e si vendono in Borsa, come un'azione | 3-1 |
-| forbice (denaro-lettera) | bid-ask spread | la differenza tra il prezzo a cui compri e quello a cui vendi: 25,02 − 24,98 = 0,04 € | 3-1 |
-| premio e sconto | premium, discount | quanto il prezzo in Borsa è sopra o sotto il valore: pago 101 quello che vale 100 | 3-2 |
-| ordine con limite | limit order | un ordine con il prezzo massimo che accetti di pagare; se nessuno vende lì, non compri | 3-2 |
-| a distribuzione | distributing | il fondo versa sul tuo conto i dividendi e gli interessi che incassa | 3-3 |
-| ad accumulo | accumulating | il fondo tiene quei soldi e li reinveste: la quota cresce, sul conto non arriva niente | 3-3 |
-| costo totale | total cost of ownership | tutto quello che paghi: comprare, tenere, vendere. In euro e sugli anni in cui lo tieni | 4-1 |
-| incentivo (retrocessione) | inducement | la parte del costo del fondo che va a chi te lo ha venduto | 4-2 |
-| consulenza indipendente | independent advice | la paghi tu, e chi ti consiglia non può tenersi soldi dai fondi | 4-2 |
-| rischio di cambio | currency risk | puoi perdere perché la moneta di quello che hai dentro vale meno euro | 5-1 |
-| copertura del cambio | currency hedging | un accordo che toglie quasi tutto l'effetto della moneta, e ha un costo | 5-1 |
-| indicatore di rischio | summary risk indicator | il numero da 1 a 7 nel KID: dice soprattutto quanto oscilla il prezzo | 5-2 |
-| scarto dall'indice | tracking difference | di quanto il fondo resta indietro, o avanti, rispetto al suo indice in un anno | 5-3 |
-| replica | replication | come il fondo copia: compra i titoli (fisica) o fa un accordo con una banca (sintetica) | 5-3 |
-| sovrapposizione | overlap | la parte di due fondi che sta nelle stesse aziende | 6-1 |
-| fondo a leva | leveraged fund | un fondo che moltiplica il movimento **di un giorno**: +1% diventa +2%, −1% diventa −2% | 7-1 |
-| fondo chiuso | closed-end fund | un fondo che non ti rimborsa quando vuoi: aspetti la fine, o trovi chi compra | 7-2 |
+| Parola | Inglese | Definizione | Esempio o nota | Lezione |
+|---|---|---|---|---|
+| fondo | investment fund | Tanti mettono i soldi insieme, un gestore li investe, e ognuno ha una parte di tutto. |  | 1-1 |
+| quota del fondo | fund share, unit | Una delle parti uguali in cui è diviso un fondo. |  | 1-1 |
+| valore della quota (NAV) | net asset value | Quello che c'è nel fondo, meno i debiti, diviso per il numero di quote. | 100.000 ÷ 2.000 = 50 € | 1-1 |
+| peso | portfolio weight | La parte dei soldi che sta in un titolo, in percentuale sul totale. | 12 € su 100 = 12% | 1-2 |
+| banca depositaria | depositary | La banca che custodisce i titoli del fondo e controlla chi li gestisce. |  | 1-3 |
+| Fondo nazionale di garanzia | investor compensation scheme | Rimborsa fino a 20.000 € se l'intermediario fallisce e non riesce a ridarti soldi o titoli. | non copre chi perde perché il prezzo scende | 1-3 |
+| patrimonio separato | segregated assets | Soldi e titoli dei clienti sono divisi da quelli della società: i suoi creditori non li toccano. |  | 1-3 |
+| fondo attivo | active fund | Un fondo in cui delle persone scelgono che cosa comprare, per fare meglio dell'indice. |  | 2-1 |
+| fondo indicizzato | index fund | Un fondo che copia un indice, senza scegliere i titoli. |  | 2-1 |
+| gestione attiva | active management | Scegliere i titoli per fare meglio dell'indice. |  | 2-1 |
+| indice di riferimento | benchmark | L'indice con cui confronti il tuo risultato, scelto prima e non dopo. |  | 2-1 |
+| revisione dell'indice | index rebalancing, reconstitution | Il giorno in cui cambia l'elenco dei titoli di un indice: chi lo copia deve comprare e vendere. |  | 2-2 |
+| denaro e lettera | bid, ask | Denaro è il prezzo a cui puoi vendere subito, lettera quello a cui puoi comprare subito. | 24,98 e 25,02 | 3-1 |
+| ETF | exchange-traded fund | Un fondo le cui quote si comprano e si vendono in Borsa, come le azioni. |  | 3-1 |
+| forbice | bid-ask spread | La differenza tra il prezzo a cui compri e quello a cui vendi nello stesso momento. | 25,02 − 24,98 = 0,04 € | 3-1 |
+| ordine al mercato | market order | Un ordine che si esegue subito, al prezzo che trova. |  | 3-1 |
+| ordine con limite | limit order | Un ordine con il prezzo peggiore che accetti: può anche non eseguirsi. | «compro, ma non sopra questo prezzo» | 3-1 |
+| regolamento di uno scambio | settlement | Il giorno in cui titoli e soldi passano davvero di mano. | solo in «A fondo» | 3-1 |
+| premio e sconto di un fondo | premium, discount | Quanto il prezzo in Borsa sta sopra (premio) o sotto (sconto) il valore della quota. | 101 per 100 | 3-2 |
+| a distribuzione | distributing | Il fondo ti versa sul conto i dividendi e gli interessi che incassa. |  | 3-3 |
+| ad accumulo | accumulating | Il fondo tiene dividendi e interessi e li reinveste: la quota cresce, sul conto non arriva niente. |  | 3-3 |
+| costo totale dell'investimento | total cost of ownership | Tutto quello che spendi per comprare, tenere e vendere, negli anni in cui lo tieni. |  | 4-1 |
+| imposta di bollo | stamp duty | Lo 0,20% l'anno sul valore dei tuoi investimenti: la paghi anche se hai perso. | una riga a parte: non è un costo del fondo | 4-1 |
+| consulenza indipendente | independent advice | Consigli pagati da te, dati da chi non può tenersi soldi dai prodotti che propone. |  | 4-2 |
+| incentivo (retrocessione) | inducement | La parte del costo di un prodotto che va a chi te lo ha venduto. |  | 4-2 |
+| copertura del cambio | currency hedging | Un accordo che toglie quasi tutto l'effetto della moneta sul tuo investimento, e ha un costo. |  | 5-1 |
+| rischio di cambio | currency risk | Il guadagno o la perdita che arriva dalla moneta, non da quello che hai comprato. |  | 5-1 |
+| indicatore di rischio | summary risk indicator, SRI | Il numero da 1 a 7 nel KID: dice soprattutto quanto oscilla il prezzo. |  | 5-2 |
+| KID | key information document | Documento di tre pagine al massimo, con rischio, costi e durata consigliata di un prodotto. |  | 5-2 |
+| replica | replication | Il modo di rifare il risultato di un'altra cosa, per esempio un indice o un'opzione. | fisica: compra i titoli; sintetica: si accorda con una banca | 5-3 |
+| scarto dall'indice | tracking difference | Di quanto un fondo fa peggio, o meglio, del suo indice in un anno. | 0,10 e 0,25 punti | 5-3 |
+| sovrapposizione | overlap | La parte di due fondi che sta nelle stesse aziende. |  | 6-1 |
+| fondo a leva | leveraged fund | Un fondo che moltiplica il movimento di ogni giorno dell'indice, in su e in giù. | +1% diventa +2%, −1% diventa −2% | 7-1 |
+| fondo chiuso | closed-end fund | Un fondo che non ti rimborsa quando vuoi: aspetti la fine, o trovi chi compra. | quotato in Borsa | 7-2 |
+| premio e sconto di un fondo | premium, discount | Quanto il prezzo in Borsa sta sopra (premio) o sotto (sconto) il valore della quota. | 90 per 100 | 7-2 |
 
 **Parole normali che qui cambiano senso.** Dillo la prima volta.
 
