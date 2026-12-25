@@ -12,7 +12,7 @@ NOKIAQ=("Reuters, Nokia dal 40% al 15% dei telefoni, settembre 2013","https://ww
 # ------------------------------------------------------------------ 1. la distanza
 ck(900-700,200); ck(700-400,300); ck(700-150-400,150); ck(900-150-700,50); ck(700-200-400,100); ck(900-200-700,0)
 ck(120-35-90,-5); ck(80-35-40,5); ck(100-35-75,-10); ck(420-(500-450)-10-260,100); ck(420-60-260,100)
-ck(80-30-40,10); ck(160-30-110,20); ck(110-30-85,-5)
+ck(90-30-45,15); ck(160-30-110,20); ck(115-30-92,-7)
 L('Az1',4,1,
  scommetti("Due aziende inventate fanno bici. Per quella bellissima un cliente pagherebbe fino a 900 €, e farla costa 700 €. Per quella semplice pagherebbe fino a 700 €, e farla costa 400 €.","Le due aziende si contendono gli stessi clienti. Quale è più forte?",
   ["Quella della bici bellissima","Quella della bici semplice","Sono forti uguale"],1,
@@ -34,7 +34,7 @@ L('Az1',4,1,
   [("100 €",1),("160 €","-"),("180 €","-")],"-","-"),
  fondo=[perche("Perché a metà strada si guadagna poco?",["i clienti scelgono dove risparmiano di più, rispetto al loro prezzo massimo","il risparmio lo decide il rivale più generoso: è S","costi e prezzi massimi non cambiano mentre si fa il conto"],
    [(r"V-P\ge S","il cliente compra da te solo se risparmia almeno S. V è il suo prezzo massimo, P il tuo prezzo"),(r"P=V-S","il prezzo più alto che puoi chiedere"),(r"P-C=(V-C)-S","quello che ti resta: la tua distanza, meno il risparmio che devi lasciare"),(r"V-C>S","guadagni solo se la distanza è più grande di S. Puoi arrivarci con C basso o con V alto. Chi non ha né l'uno né l'altro resta sotto")],
-   "Prova con tre aziende e un risparmio S di 30 €. La prima costa poco: V vale 80 € e C 40 €. La seconda vale tanto: per esempio V fa 160 € e C 110 €. La terza sta a metà: mettiamo V a 110 € e C a 85 €.\n#la prima|80 − 40 − 30|10 €\n#la seconda|160 − 110 − 30|20 €\n#quella a metà|110 − 85 − 30|−5 €",
+   "Prova con tre aziende e un risparmio S di 30 €. La prima costa poco: V vale 90 € e C 45 €. La seconda vale tanto: per esempio V fa 160 € e C 110 €. La terza sta a metà: mettiamo V a 115 € e C a 92 €.\n#la prima|90 − 45 − 30|15 €\n#la seconda|160 − 110 − 30|20 €\n#quella a metà|115 − 92 − 30|−7 €",
    "Stare a metà non è vietato: se costi quasi come la prima e vali quasi come la seconda, vinci tu. Succede di rado, perché le due strade chiedono scelte opposte."),
   quandono("Da dove può nascere un vantaggio","Di solito nasce da qui. La prova è sempre la stessa: quanto costerebbe a un rivale ricco averlo anche lui?",
    [("Costi più bassi","una fabbrica enorme, o un modo di lavorare che gli altri non sanno copiare"),("Un marchio","il cliente paga di più per lo stesso oggetto, perché si fida o perché lo vuole mostrare"),("Clienti legati, o più utili se sono tanti","cambiare costa tempo e soldi. Una chat senza amici dentro non serve a nessuno"),("Una cosa rara","una licenza, un brevetto, una miniera: ce n'è una sola")],
@@ -49,7 +49,7 @@ L('Az1',4,1,
 # ------------------------------------------------------------------ 2. il ROE e i debiti
 ck((10-60*.05)/40*100,17.5); ck(10/100*100,10); ck((2-3)/40*100,-2.5); ck(2/100*100,2); ck(40*.1+60*.05,7)
 ck((16-.04*100)/(200-100)*100,12); ck((16-.04*95)/(105)*100,11.62,.01); ck(5-.04*125,0); ck((16-.04*110)/90*100,12.89,.01); ck((5-.04*110)/90*100,.67,.01)
-ck((8-80*.05)/20,.2); ck(15/300*300/250*250/120,.125); ck(9/120*120/80*80/45,.2); ck(9/120,.075); ck(80/45,1.78); ck(250/120,2.08); ck(112/73.7,1.52,.001); ck(5*.26,1.3)
+ck((8-80*.05)/20,.2); ck(15/300*300/250*250/120,.125); ck(9/120*120/80*80/45,.2); ck(9/120,.075); ck(80/45,1.78); ck(250/120,2.08); ck(112/73.7,1.52,.001); ck(5*.26,1.3); ck(9/50,.18); ck(24/250,.096); ck(12.5/80,.156,.0003); ck((1200-480)/8000,.09)
 L('Az1',4,2,
  scommetti("Due aziende hanno 100 € di macchine e merce ciascuna. Prima di pagare la banca guadagnano 10 € l'anno. La prima usa solo soldi dei **soci**, cioè dei proprietari, e a loro rende il 10%. La seconda ha 60 € prestati al 5%, e ai soci rende il 17,5%.","Quale delle due lavora meglio?",
   ["La seconda: ai soci rende di più","La prima: non ha debiti","Nessuna delle due: lavorano uguale"],2,
@@ -63,11 +63,11 @@ L('Az1',4,2,
  nome("ROE","-",[("senza debiti",r"\A{10\%}=\dfrac{\B{10}}{\C{100}}"),("con i debiti",r"\A{17{,}5\%}=\dfrac{\B{10-3}}{\C{40}}"),("con le lettere",r"\A{ROE}=\dfrac{\B{U}}{\C{P}}"),("quanto pesano i debiti",r"\D{L}=\dfrac{100}{40}=2{,}5")],
   [("ROE","quanto rendono in un anno i soldi dei soci"),("U","l'utile: quello che resta dopo tutti i costi, interessi compresi"),("P","il patrimonio netto: i soldi dei soci"),("L","la **leva dell'azienda**: quante volte quello che possiede è più grande dei soldi dei soci. Senza debiti è 1")],ritorno="La seconda ha un utile più piccolo, 7 € invece di 10. Ma lo divide per 40 € dei soci, non per 100. Per questo il ROE sale, e l'azienda è uguale.",
   esame=[("ROE, redditività del capitale proprio","return on equity"),("leva dell'azienda: attivo diviso patrimonio","financial leverage, equity multiplier"),("rendimento del capitale investito","return on invested capital, ROIC"),("scomposizione di DuPont","DuPont analysis")]),
- piana=d3("I soci hanno messo 50 € in un'azienda. In un anno l'utile è 6 €. Quanto fa il ROE?",[("12%",1),("6%","-"),("8,3%","-")],"-","-"),
+ piana=d3("I soci hanno messo 50 € in un'azienda. In un anno l'utile è 9 €. Quanto fa il ROE?",[("18%",1),("9%","-"),("5,6%","-")],"-","-"),
  tosta=d3("Velonda e Pedalta sono due aziende inventate di bici. Velonda possiede 250 milioni, di cui 120 dei soci, e ha 15 di utile: ROE 12,5%. Pedalta possiede 80 milioni, di cui 45 dei soci, e ha 9 di utile: ROE 20%. È merito dei debiti?",
   [("No: Pedalta ne usa meno di Velonda",1),("Sì: un ROE più alto viene dai debiti","-"),("Sì: possiede di più, rispetto ai soldi dei soci","-")],"-","-"),
  fondo=[perche("Da dove viene un ROE?",["U è l'utile, R i ricavi, A tutto quello che l'azienda possiede, P i soldi dei soci","D sono i debiti con le banche, i il tasso che chiedono","r è quanto rendono tutti i soldi usati, prima degli interessi. Nell'ultima riga i conti sono senza tasse, e tutti i debiti pagano interessi"],
-   [(r"ROE=\dfrac{U}{R}\times\dfrac{R}{A}\times\dfrac{A}{P}","è l'**analisi DuPont**. Moltiplicando, R e A si semplificano e resta U diviso P"),(r"\dfrac{U}{R}\quad\text{e}\quad\dfrac{R}{A}","quanto resta di ogni euro di vendite, e quante vendite fa ogni euro posseduto. Queste due parlano di come lavora"),(r"\dfrac{A}{P}","la leva dell'azienda: parla solo di debiti"),(r"ROE=r+(r-i)\,\dfrac{D}{P}","i debiti alzano il ROE finché r è più grande di i. Se r scende sotto i, lo abbassano")],
+   [(r"ROE=\dfrac{U}{R}\times\dfrac{R}{A}\times\dfrac{A}{P}","è l'**analisi DuPont**. Moltiplicando, R e A si semplificano e resta U diviso P"),(r"\dfrac{U}{R}\quad\text{e}\quad\dfrac{R}{A}","quanto resta di ogni euro di vendite, e quante vendite fa ogni euro posseduto. Queste due parlano soprattutto di come lavora, ma nell'utile gli interessi sono già tolti"),(r"\dfrac{A}{P}","la leva dell'azienda: parla solo di debiti"),(r"ROE=r+(r-i)\,\dfrac{D}{P}","i debiti alzano il ROE finché r è più grande di i. Se r scende sotto i, lo abbassano")],
    "Prova con Velonda, che per esempio ha 15 milioni di utile, 300 di ricavi, 250 di cose possedute, 120 dei soci.\n#di ogni euro venduto resta|15 ÷ 300|5%\n#vendite per euro posseduto|300 ÷ 250|1,2\n#la leva dell'azienda|250 ÷ 120|2,08\n#il ROE|5% × 1,2 × 2,08|12,5%\nE con l'azienda della lezione, quella con 60 € di debiti.\n#debiti per ogni euro dei soci|60 ÷ 40|1,5\n#anno buono|10% + (10% − 5%) × 1,5|17,5%\n#anno cattivo|2% + (2% − 5%) × 1,5|−2,5%",
    "Il confronto onesto è un altro: quanto rendono tutti i soldi usati, contro quanto renderebbero altrove con lo stesso rischio. Il primo si chiama **rendimento del capitale investito**, il secondo **costo del capitale**. L'azienda crea valore solo se il primo è più alto."),
   quandono("Quando il ROE inganna","Un ROE alto può venire da un'azienda brava, da tanti debiti, o da un patrimonio piccolo.",
@@ -82,7 +82,7 @@ L('Az1',4,2,
 
 # ------------------------------------------------------------------ 3. quanto dura
 ck(100*.9**5,59.05); ck(100*.9**3,72.9); ck(100*.9**4,65.61); ck(100*.95**5,77.38); ck(59+7+7+8+9+10,100); ck(100*.8**5,32.77); ck(100*.95**10,59.87); ck(100*.9**12,28.24)
-ck(200*.8,160); ck(200*.9,180); ck(20*300-4000,2000); ck(200*.81-200*.64,34); ck(1000000+300000-1050000,250000); ck((1000-120-50+250)/1000,1.08); ck(200*.81,162); ck(10+20/2**3,12.5)
+ck(200*.8,160); ck(200*.9,180); ck(20*300-4000,2000); ck(200*.81-200*.64,34); ck(1000000+300000-1050000,250000); ck((1000-120-50+250)/1000,1.08); ck(300*.64,192); ck(400*.75**2,225); ck(400*.95**2,361); ck(10+20/2**3,12.5)
 L('Az1',4,3,
  stima("Una palestra ha 100 iscritti. Ogni anno se ne va 1 su 10 di quelli rimasti, e non si iscrive nessuno di nuovo.","Quanti ne restano dopo 5 anni?",0,100,1,59,5,"iscritti",
   "Circa 59. Ogni anno se ne va 1 su 10, ma di un gruppo sempre più piccolo.",esito="Ne restano"),
@@ -102,7 +102,7 @@ L('Az1',4,3,
  nome("Tasso di abbandono","-",[("dopo 5 anni",r"\A{59}=\B{100}\times\C{0{,}90}^{5}"),("con le lettere",r"\A{N_n}=\B{N_0}\,(1-\C{a})^{n}")],
   [("N_n","quanti clienti restano dopo n anni"),("N_0","quanti erano all'inizio"),("a","il tasso di abbandono: 10%, quindi 1 − a fa 0,90"),("n","quanti anni passano")],conto="Ne restano",
   esame=[("tasso di abbandono","churn rate"),("quanto pagano oggi i clienti di un anno fa","net revenue retention, NRR"),("quanto dura un vantaggio","competitive advantage period"),("valore di un cliente per tutto il tempo che resta","customer lifetime value")]),
- piana=d3("Un giornale ha 200 abbonati. Ogni anno ne perde 1 su 10, e non ne arrivano di nuovi. Quanti ne ha dopo due anni?",[("162",1),("160","-"),("180","-")],"-","-"),
+ piana=d3("Un giornale ha 300 abbonati. Ogni anno ne perde 1 su 5, e non ne arrivano di nuovi. Quanti ne ha dopo due anni?",[("192",1),("180","-"),("240","-")],"-","-"),
  tosta=d3("I clienti di un programma l'anno scorso hanno pagato in tutto 1.000.000 €. Quest'anno alcuni se ne vanno: 120.000 € in meno. Altri riducono: 50.000 € in meno. Altri comprano di più: 250.000 €. Su 100 € dell'anno scorso, quanti ne pagano oggi gli stessi clienti?",
   [("108 €",1),("88 €","-"),("125 €","-")],"-","-"),
  fondo=[perche("Quanto vale un cliente che resta?",["ogni anno se ne va una parte a dei clienti rimasti, sempre la stessa","ogni cliente lascia m euro di guadagno l'anno, dall'anno in cui arriva","si contano gli euro di oggi e quelli di domani come uguali"],

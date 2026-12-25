@@ -156,7 +156,7 @@ Oltre alle cinque voci di `AUTORI.md`, per ogni lezione rispondi sì a tutte:
 
 ## 8. Gli errori che tornano
 
-Li hanno trovati, uno per uno, i lettori «da zero» sui capitoli dei Fondi già scritti con questo prompt. Controlla questi per primi: sono quelli che chi scrive non vede.
+Li hanno trovati, uno per uno, i lettori «da zero» sui capitoli dei Fondi e delle Azioni già scritti con questo prompt. Controlla questi per primi: sono quelli che chi scrive non vede.
 
 | Che cosa succede | Com'era | Com'è adesso |
 |---|---|---|
@@ -173,5 +173,12 @@ Li hanno trovati, uno per uno, i lettori «da zero» sui capitoli dei Fondi già
 | **La consegna non dice quando hai vinto** | «Scegli il piano di Nora» | «Scegli il piano che a Nora costa meno, contando la banca e l'attesa» |
 | **Manca chi paga anche quando va male** | si vede il costo solo nell'anno buono | «il fondo toglie i costi anche quando scende» |
 | **Il finale si ferma prima della tasca** | 20 € di guadagno | tolto il 26% restano 14,80 €, e la commissione è ancora da togliere |
+| **Manca il caso cattivo** | si vede solo quanto rende l'azienda con i debiti | un passo suo: «se chiude, i soci perdono tutti i loro 40 €» |
+| **Una risposta sbagliata non dice l'errore** | «Guadagna 4,8» mostrava il conto giusto | il conto di chi sbaglia, 3.000 × 1.600, e che cosa ha dimenticato |
+| **Alla domanda manca un dato**, o ha due risposte difendibili | «quanti abbonati restano?», senza dire se i nuovi sono rimasti | il dato è scritto nella domanda, e la risposta è una sola |
+| **Il titolo svela la risposta** | «Il fatturato cresce e i negozi si svuotano» | «Vendite +18%: stai crescendo davvero?» |
+| **La spiegazione non torna alla domanda d'inizio** | finisce parlando del settore | l'ultimo passo la ripete: «il settore vende il 20% in più, tu guadagni il 30% in meno» |
+| **Una potenza scritta e basta** | 1,072 con un 20 piccolo | «si moltiplica per 1,072 venti volte», e in piccolo le prime due |
+| **Un numero troppo piccolo per dire qualcosa** | lo 0,00125% dell'azienda | «una azione ogni 80.000» |
 
 Tre cose sulla forma: le etichette degli oggetti in apertura stanno sotto le 14 lettere, altrimenti gli oggetti si rimpiccioliscono; in apertura niente figura se il testo è già di quattro righe, perché la domanda la copre; una lezione può arrivare a 1.450 parole se ogni passo serve: non si toglie un passaggio per stare più corti.

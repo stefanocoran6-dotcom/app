@@ -10,7 +10,7 @@ IFRS8=("IFRS Foundation, IFRS 8: i risultati di ogni settore dell'azienda","http
 VANMOOF=("DutchNews, luglio 2023: il fallimento di VanMoof","https://www.dutchnews.nl/2023/07/dutch-bicycle-maker-vanmoof-goes-bust-curators-look-at-restart")
 VANMOOF2=("TechCrunch, 18 luglio 2023: VanMoof in fallimento","https://techcrunch.com/2023/07/18/vanmoof-goes-vanpoof-bankruptcy")
 VENTISEI=("Agenzia delle Entrate, circolare 19/E del 27 giugno 2014: l'aliquota del 26%","https://agenziaentrate.gov.it/portale/documents/20143/298850/Circolare+n19E+del+27+giugno+2014_Cir19e+del+27+06+14.pdf/429c76f6-6236-4071-79ae-65af4aadd134")
-MISCAL=("Ben-David, Graham e Harvey, «Managerial Miscalibration», 2013","https://www.nber.org/papers/w16215")
+MISCAL=("Ben-David, Graham e Harvey, «Managerial Miscalibration», Quarterly Journal of Economics, 2013","https://econpapers.repec.org/RePEc:oup:qjecon:v:128:y:2013:i:4:p:1547-1584")
 
 # ------------------------------------------------------------------ 1. il conto economico
 ck(300-180-90-6-4,20); ck(20*.25,5); ck(20-5,15); ck(100-60-30-2-1.33,6.67); ck(6.67*.25,1.67); ck(4/300*100,1.33); ck(5/300*100,1.67)
@@ -86,7 +86,7 @@ L('Az1',2,2,
     (r"s\,V=g\,s+g\,s^2+\dots","moltiplica tutto per s: è la stessa fila, senza il primo pezzo"),
     (r"V-s\,V=g","togli la seconda riga dalla prima. Resta solo g"),
     (r"V=\dfrac{g}{1-s}","raccogli V e dividi. 1 − s è la parte di clienti che ogni anno se ne va")],
-   "Un cliente di Velonda lascia 75 € l'anno di ricambi, e ne restano 60. Mettiamo che ogni anno resti con lei il 90% dei clienti.\n#quanto lascia in media|60 ÷ (1 − 90%)|600 €\nSe ne resta l'80%, vale la metà.\n#con l'80%|60 ÷ (1 − 80%)|300 €",
+   "Un cliente di Velonda lascia 75 € l'anno di ricambi, e ne restano 60. Mettiamo che ogni anno resti con lei il 90% dei clienti.\n#quanto lascia in media|60 ÷ (1 − 90%)|600 €\nIl 10% se ne va ogni anno: in media un cliente resta dieci anni. Se ne resta l'80%, vale la metà.\n#con l'80%|60 ÷ (1 − 80%)|300 €",
    "Un cliente di domani vale meno di uno di oggi, perché i soldi arrivano dopo. Nei conti veri ogni anno si divide anche per il tasso di interesse. E la parte di clienti che resta cambia: di solito i più affezionati restano."),
   quandono("Quando i soldi che tornano smettono di tornare","Chi investe ama i ricavi ricorrenti, perché si prevedono meglio. Ma non sono garantiti.",
    [("Qualcuno fa lo stesso pezzo e lo vende a metà prezzo","I clienti passano a lui. L'azienda ha venduto la bici, e il guadagno lo prende un altro."),
@@ -103,20 +103,20 @@ L('Az1',2,2,
 
 # ------------------------------------------------------------------ 3. a parità di negozi
 ck((590-500)/500*100,18); ck(590-110,480); ck((480-500)/500*100,-4); ck(172+0,172); ck(174+136+98+72,480); ck(180+140+100+80,500); ck(500*.6-4*65,40); ck(590*.6-6*65,-36)
-ck((9.6-2-8)/8*100,-5); ck(4.41/4.2,1.05); ck((4.41-5)/5*100,-11.8); ck((660-90-600)/600*100,-5); ck(1.1/1.25,.88); ck(1.25*.96*1.05,1.26)
+ck((9.6-2-8)/8*100,-5); ck(4.32/4,1.08); ck((4.32-5)/5*100,-13.6); ck((660-78-600)/600*100,-3); ck((36-3.9-30)/30*100,7); ck(1.1/1.25,.88); ck(1.25*.96*1.05,1.26)
 L('Az1',2,3,
  stima("Bora è una catena inventata di gelaterie. L'anno scorso aveva quattro negozi e vendeva per 500.000 €. Quest'anno ne apre altri due, e vende per 590.000 €: il 18% in più. Dentro ci sono i 110.000 € dei due negozi nuovi.","Di quanto cambiano le vendite dei quattro negozi vecchi?",-20,20,1,-4,1,"%",
   "Scendono del 4%. Il totale cresce solo perché ci sono due negozi in più.",esito="I vecchi fanno"),
  guarda(fig('colonne',x=["l'anno scorso","quest'anno"],s=[["",'a',["500","480"]],["",'g',["0","110"]]],et='n0',max=640,linea=[500,""],leg=[['a',"i quattro vecchi: prima 500, adesso 480"],['g',"i due nuovi: 110"]],lab="Le vendite di Bora: 500 mila euro l'anno scorso, 590 quest'anno, di cui 110 dei negozi nuovi"),None,None),
  fai('indagine',"","","",indizi=dict(titolo="Palestre, un anno in sei righe",righe=[
   ["Ricavi dell'anno scorso","8 milioni",1,"-"],["Ricavi di quest'anno","9,6 milioni",1,"-"],["Crescita dei ricavi","+20%",0,"-"],["Palestre","18, erano 15",0,"-"],["Ricavi delle 3 palestre nuove","2 milioni",1,"-"],["Persone che ci seguono online","+35%",0,"-"]])),
- domanda("Una catena di dieci librerie vendeva per 5 milioni. Quest'anno ne chiude una, che da sola faceva 0,8 milioni. Le altre nove adesso vendono per 4,41 milioni. Come vanno i negozi rimasti?",
-  [("Bene: +5%",1),("Male: −11,8%","-"),("Male: −10%, come i negozi","-")],"-","-"),
+ domanda("Una catena di dieci librerie vendeva per 5 milioni. Il primo giorno di quest'anno ne chiude una, che da sola faceva 1 milione. Le altre nove adesso vendono per 4,32 milioni. Come vanno i negozi rimasti?",
+  [("Bene: +8%",1),("Male: −13,6%","-"),("Male: −10%, come i negozi","-")],"-","-"),
  nome("Crescita a parità di negozi","-",
   [("Bora senza i nuovi, in migliaia di €",r"480=\B{590}-\C{110}"),("contro l\'anno scorso",r"\A{-4\%}=\dfrac{480-\D{500}}{\D{500}}"),("con le lettere",r"\A{g}=\dfrac{\B{R_1}-\C{N}-\D{R_0}}{\D{R_0}}")],
   [("g","la crescita a parità di negozi"),("R_1","i ricavi di quest'anno, cioè tutte le vendite"),("N","quello che hanno venduto i negozi nuovi"),("R_0","i ricavi dell'anno scorso, con gli stessi negozi")],conto="I vecchi fanno",
   esame=[("crescita a parità di negozi","like-for-like growth, same-store sales growth"),("fatturato, ricavi","revenue, sales"),("un negozio nuovo che toglie clienti a uno vecchio","cannibalization"),("quanto cambia l'insieme delle cose vendute","product mix")]),
- piana=d3("Una catena di bar passa da 600 a 660 mila euro di vendite. I bar aperti quest'anno ne hanno fatti 90 mila. Di quanto cambiano i bar vecchi?",[("Scendono del 5%",1),("Salgono del 10%","-"),("Salgono del 15%","-")],"-","-"),
+ piana=d3("Una catena di bar passa da 600 a 660 mila euro di vendite. I bar aperti quest'anno ne hanno fatti 78 mila. Di quanto cambiano i bar vecchi?",[("Scendono del 3%",1),("Salgono del 10%","-"),("Salgono del 13%","-")],"-","-"),
  tosta=d3("Un chiosco vende granite. Quest'anno alza i prezzi del 25%, e le vendite in euro salgono del 10%. Di quanto cambia il numero di granite?",
   [("Scende del 12%",1),("Scende del 15%","-"),("Sale del 10%","-")],"-","-"),
  fondo=[perche("Da dove viene la crescita?",["ogni negozio vende in media \\(q\\) pezzi al prezzo \\(p\\)","i negozi sono \\(n\\)","\\(\\nu,\\kappa,\\pi\\) sono le crescite di negozi, pezzi e prezzo. Si leggono «ni», «cappa» e «pi»"],
@@ -135,7 +135,7 @@ L('Az1',2,3,
   spiega(("Che cosa misura?",["quanto crescono le vendite dei negozi che c'erano già l'anno prima"]),
    ("Perché si tolgono i negozi nuovi?",["aprire un negozio aggiunge vendite sempre, anche se i clienti non sono contenti"]),
    ("Quando il totale basta?",["quando i negozi sono gli stessi in tutti e due gli anni"]),
-   ("Una catena di profumerie vendeva per 30 milioni. Ora vende per 36. I negozi nuovi ne hanno fatti 4,5. Quanto crescono i vecchi?",r"\dfrac{36-4{,}5-30}{30}","5%","Togli i nuovi, poi confronta. In milioni.\n#i vecchi, quest'anno|36 − 4,5|31,5\n#in più|31,5 − 30|1,5\n#la crescita|1,5 ÷ 30|5%"))],
+   ("Una catena di profumerie vendeva per 30 milioni. Ora vende per 36. I negozi nuovi ne hanno fatti 3,9. Quanto crescono i vecchi?",r"\dfrac{36-3{,}9-30}{30}","7%","Togli i nuovi, poi confronta. In milioni.\n#i vecchi, quest'anno|36 − 3,9|32,1\n#in più|32,1 − 30|2,1\n#la crescita|2,1 ÷ 30|7%"))],
  adesso="Davanti a «vendite in crescita» so chiedere: quanto fanno i negozi di prima?",scena=[['giornale','+18%'],['gelato','Bora'],['negozio','due nuovi',1]],serve="Az1.2.1",
  vero="Pensa a una catena che nella tua zona ha aperto da poco. I negozi vecchi sono pieni come prima? Se è quotata, cerca «like-for-like» nei suoi ultimi risultati.",fonti=[])
 
@@ -166,7 +166,7 @@ L('Az1',2,4,
     (r"L=\dfrac{M}{M-F}","con M = mR. Se F è zero la leva è 1. Se F si avvicina a M, la leva cresce senza limite"),
     (r"L_U=\dfrac{M}{M-F-A-I}","la leva sull'utile. Ammortamenti A e interessi I sono altri costi che non scendono. Le imposte, in percentuale, non cambiano il rapporto")],
    "Velonda, con le vendite giù del 10%.\n#la leva operativa|120 ÷ (120 − 90)|4\n#prima degli ammortamenti|10% × 4|40%\n#la leva sull'utile|120 ÷ (120 − 90 − 6 − 4)|6\n#l'utile|10% × 6|60%\nSono gli stessi cali che hai trovato una riga alla volta.",
-   "La leva vale per un movimento a partire da oggi. Dopo un anno cattivo è già cambiata: le vendite sono 270 milioni.\n#tolti i costi variabili|270 × (1 − 60%)|108\n#la leva, dopo il calo|108 ÷ (108 − 90)|6\nPiù ti avvicini al pareggio, più diventa lunga."),
+   "La leva vale per un movimento a partire da oggi. Dopo un anno cattivo è già cambiata: le vendite sono 270 milioni.\n#tolti i costi variabili|270 × (1 − 60%)|108\n#la leva, dopo il calo|108 ÷ (108 − 90)|6\nPiù ti avvicini al pareggio, più diventa lunga.\nMolti libri contano anche gli ammortamenti tra i costi fissi, e guardano il risultato operativo. Prima di confrontare due leve, controlla come sono fatte.\n#la leva di Velonda, fatta così|120 ÷ (120 − 90 − 6)|5"),
   quandono("Quando i costi fissi si possono muovere","Fissi non vuol dire per sempre. Vuol dire: fermi per un po', mentre le vendite cambiano.",
    [("Velonda fa montare le bici a un'altra azienda","Mettiamo che i costi fissi scendano a 60 milioni e i variabili salgano al 70%. Oggi resta lo stesso. Con le vendite giù del 10%, il calo è più piccolo.\n#oggi|300 × 30% − 60|30 milioni\n#con 270 di vendite|270 × 30% − 60|21 milioni\n#il calo|(30 − 21) ÷ 30|30%"),
     ("Le vendite crescono tanto","A un certo punto serve una seconda fabbrica. I costi fissi salgono tutti insieme, come un gradino."),
@@ -176,7 +176,7 @@ L('Az1',2,4,
   spiega(("Che cos'è la leva operativa?",["quante volte il risultato si muove più delle vendite, perché i costi fissi restano fermi"]),
    ("Perché amplifica?",["quando vendi meno, i costi fissi non scendono con te","quando vendi di più, non salgono"]),
    ("Quando è pericolosa?",["quando sei vicino al pareggio: basta poco per andare in perdita"]),
-   ("Un'azienda vende per 50 milioni. I costi variabili sono il 40% e i costi fissi 25 milioni. Se le vendite salgono del 10%, di quanto sale quello che resta?",r"\dfrac{50\times60\%}{50\times60\%-25}\times10\%","60%","In milioni.\n#tolti i costi variabili|50 × 60%|30\n#resta|30 − 25|5\n#la leva|30 ÷ 5|6\n#quello che resta sale del|10% × 6|60%"))],
+   ("Un'azienda vende per 50 milioni. I costi variabili sono il 40% e i costi fissi 24 milioni. Se le vendite salgono del 10%, di quanto sale quello che resta?",r"\dfrac{50\times60\%}{50\times60\%-24}\times10\%","50%","In milioni.\n#tolti i costi variabili|50 × 60%|30\n#resta|30 − 24|6\n#la leva|30 ÷ 6|5\n#quello che resta sale del|10% × 5|50%"))],
  adesso="Davanti a un calo delle vendite so chiedere: quali costi scendono, e quali no?",scena=[['altalena','in bilico'],['fabbrichetta','costa uguale',1]],serve="Az1.2.1",
  vero="Prendi il bar o il negozio dove vai più spesso. Scrivi tre costi che paga anche in un giorno senza clienti, e tre che paga solo se vende.",fonti=[])
 

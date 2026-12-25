@@ -685,6 +685,21 @@
 .lz-f.si,.lz-f.no,.lz-f.viola,.lz-f.nota{padding-top:13px;gap:9px}.lz-f h2{font-size:21px}.lz-f p{font-size:15.500px;margin-top:4px}
 }
 
+/* L'apertura che non ci sta anche su un telefono alto (app dalla schermata Home, racconto lungo): il motore le mette «stretta», e vale lo stesso vestito degli schermi bassi */
+.stretta{font-size:16px}
+.stretta .apre{padding-top:calc(var(--su) + 46px);padding-bottom:33px}
+.stretta .apre h1{font-size:clamp(23px,6.4vw,27px);margin-block:3px 7px}
+.stretta .apre .dice>p{font-size:14px;padding:5px 11px;line-height:1.22}
+:where(.stretta) .apre .chi{zoom:.72}
+.stretta .palco{min-height:74px}.stretta .palco figure svg{zoom:.78}.stretta .palco figcaption{font-size:13px;padding:1px 8px}
+.stretta .pagina{gap:8px;padding-block:13px 6px}
+.stretta .dom{font-size:clamp(18px,4.8vw,20px)}
+.stretta .molla{gap:7px;padding-bottom:4px}.stretta .molla::before{height:8px}
+.scorre .molla{position:static}.scorre .molla::before{display:none}
+.stretta .stima{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:5px 14px 3px;text-align:left;border-radius:20px}
+.stretta .stima output{font-size:26px;margin:0}.stretta .stima>div,.stretta .stima>p{grid-column:1/-1}.stretta .stima>p{margin-top:-7px!important;font-size:12.500px}
+.stretta .opz{min-height:52px;padding:7px 12px;gap:11px}.stretta .scelte{gap:8px}
+
 /* i conti si scrivono da soli: prima l'operazione, poi il risultato */
 .passetti .conti>div{animation:riga .3s calc(.14s + var(--n,0)*.16s) ease-out both}
 .passetti .conti>div>dd>b{animation:esce .36s calc(.3s + var(--n,0)*.16s) cubic-bezier(.2,1.5,.4,1) both}

@@ -30,11 +30,16 @@ for l in LEZ:
     if 'parti' in m and not m.get('meta'): guaio(l,f"l'esercizio ha {len(m['parti'])} prove ma in cima manca la frase grande che dice che cosa si fa in tutto: aggiungi nel file del capitolo consegna('{s}',\"…\"), con un verbo (compila, trova, scegli) e senza punto finale")
     if re.match(r'(Quant|Qual|Come |Dove )',m.get('meta') or ''): guaio(l,f"la frase in cima all'esercizio è una domanda («{m['meta'][:60]}»): deve dire che cosa fare, con un verbo (trova, scegli, sposta, compila)")
     if s in RIGHE: m['secchi']=RIGHE[s][0]; m['scene']=[[scrivi.T(RIGHE[s][1][r[0]]),*r[1:]] for r in m['scene']]
-# le risposte cambiano posto, sempre allo stesso modo
+# le risposte cambiano posto, sempre allo stesso modo. Dai Fondi in poi, dentro un capitolo nessun posto esce molto più degli altri; Ba1, Ba2, Nu1 e Nu2 sono già online così e non si toccano
+POSTI=collections.defaultdict(lambda:[0,0,0])
 def sparge(l,q,n):
     o=q['opz']; assert len(o)==3
     if sum(1 for x in o if x[1])!=1: guaio(l,f"una domanda ha {sum(x[1] for x in o)} risposte giuste: {q['q'][:40]}")
     r=random.Random(f"{l['corso']}{l['cap']}{l['i']}{n}"); r.shuffle(o)
+    if l['corso'] in('Ba1','Ba2','Nu1','Nu2'): return
+    c=POSTI[l['corso'],l['cap']]; i=next((j for j,x in enumerate(o) if x[1]),0)
+    if c[i]-min(c)>1: k=r.choice([j for j in range(3) if c[j]==min(c)]); o[i],o[k]=o[k],o[i]; i=k
+    c[i]+=1
 LIM=dict(stima=dict(x=260,q=130,dopo=230),disegno=dict(x=290,altro=270),mani=dict(x=260,meta=120,fatto=250),domanda=dict(q=290,indizio=130,giusto=260),formula=dict(x=280,ritorno=170))
 VIETATE=r'\bCFA\b|\bFRM\b|\bCAIA\b|learning outcome|\bcandidat[oi] all|semplicemente|ovviamente|banalmente|in altre parole|ricorda che|è importante|scopri(amo)? insieme|in conclusione|non solo .{3,40} ma anche|—|\bfondamentale\b|\bcruciale\b|andiamo a vedere|vediamo insieme|Bravo!|Ottimo!'
 def testi(x,p=''):

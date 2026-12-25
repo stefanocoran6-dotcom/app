@@ -213,7 +213,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   let corpo=h('div',{class:'lz-c'});const piede=h('footer',{class:'lz-f'}),velo=h('div',{class:'velo','aria-hidden':'true'},Array.from({length:8},()=>h('i',{})));
   /* se sotto il bordo c'è altro da leggere si vede: una sfumatura e una freccia, che spariscono in fondo */
   const sotto=h('button',{type:'button',class:'ancora',tabindex:'-1','aria-hidden':'true',hidden:true,onclick:()=>corpo.scrollBy({top:corpo.clientHeight*.7,behavior:calma?'auto':'smooth'})});sotto.innerHTML=ico('va',20,3);
-  const altro=()=>!st.tutto&&!corpo.querySelector('.molla,.comandi')&&corpo.scrollHeight-corpo.clientHeight-corpo.scrollTop>=34;let fermo;
+  const altro=()=>!st.tutto&&(corpo.classList.contains('scorre')||!corpo.querySelector('.molla,.comandi'))&&corpo.scrollHeight-corpo.clientHeight-corpo.scrollTop>=34;let fermo;
   // il segnale aspetta che la pagina sia ferma: mentre scorre da sola non deve lampeggiare
   const guarda=()=>{clearTimeout(fermo);if(!altro())sotto.hidden=true;else if(sotto.hidden)fermo=setTimeout(()=>{sotto.hidden=!altro()},260)},occhio=new ResizeObserver(guarda);
   const tutta=h('div',{class:'lz',style:Object.entries(W.css).map(([k,v])=>`${k}:${v}`).join(';'),'data-mondo':W.id,'data-targa':W.targa??''},barra,corpo,sotto,piede,velo);if(W.notte)tutta.classList.add('notte');new ResizeObserver(()=>tutta.style.setProperty('--mezzo',tutta.clientWidth/2+'px')).observe(tutta);if(info.apertura){tutta.classList.add('apertura');barra.inert=true}
@@ -418,13 +418,14 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   /* gli oggetti sul palco crescono finché c'è posto: la domanda e i tasti restano sempre in vista */
   const cresce=c=>{const P=c.querySelector('.palco');if(!P?.querySelector('.reso')||st.tutto)return;const molti=P.children.length>3,metti=(a,r,w)=>{P.style.setProperty('--a',a);P.style.setProperty('--ra',r);P.classList.toggle('fitto',w)};
     const chi=P.querySelector(':scope>.chi'),ci=suo=>[...P.children].reduce((s,x)=>s+(x===chi&&suo?suo:Math.max(x.scrollWidth,x.offsetWidth)),0)+(P.children.length-1)*(parseFloat(getComputedStyle(P).columnGap)||0)<=P.clientWidth+12;
-    const prova=()=>{if(!c.isConnected)return;P.style.paddingTop='';metti(74,1,false);const u=c.lastElementChild,libero=()=>c.clientHeight-(u.getBoundingClientRect().bottom-c.getBoundingClientRect().top+c.scrollTop),A=Math.round(Math.max(80,Math.min(molti?112:140,74+libero()*.72))); // se la pagina scorre comunque, il palco non si rimpicciolisce più di così
+    const prova=()=>{if(!c.isConnected)return;c.classList.remove('stretta','scorre');misura();if(resta<-5){c.classList.add('stretta');misura();c.classList.toggle('scorre',resta<-5)}}; // se il racconto finisce sotto la domanda, l'apertura si stringe come sugli schermi bassi; se non basta (telefoni piccolissimi), la domanda scorre dopo il racconto
+    let resta=0;const misura=()=>{P.style.paddingTop='';metti(74,1,false);const u=c.lastElementChild,libero=()=>c.clientHeight-(u.getBoundingClientRect().bottom-c.getBoundingClientRect().top+c.scrollTop),A=Math.round(Math.max(80,Math.min(molti?112:140,74+libero()*.72))); // se la pagina scorre comunque, il palco non si rimpicciolisce più di così
       // le etichette stanno su una riga; se la fila è troppo larga si stringe prima Rally, poi un po' gli oggetti, poi vanno a capo le etichette
       const prove=[];for(const[da,a,r,w]of[[A,Math.max(70,A*.86),1,false],[A,Math.max(70,A*.8),.78,false],[A,Math.max(66,A*.72),1,true],[A,46,.78,true]])for(let x=da;x>=a;x-=3)prove.push([x,r,w]);
       const giro=suo=>{for(const p of prove){metti(...p);if(ci(suo*p[0]*p[1]/84))return p[0]}return 0};
       // Rally si stringe con «zoom», e offsetWidth non lo vede: se con le etichette lunghe gli oggetti diventano minuscoli, si rifà il conto con la sua larghezza vera
       if(giro(0)<66&&chi){metti(84,1,false);giro(chi.offsetWidth)}
-      const r=libero();if(r>26)P.style.paddingTop=Math.min(46,Math.round((r-20)*.55))+'px'};prova();document.fonts?.ready?.then(prova);for(const i of P.querySelectorAll('img'))if(!i.complete)i.addEventListener('load',prova,{once:true})};
+      const r=resta=libero();if(r>26)P.style.paddingTop=Math.min(46,Math.round((r-20)*.55))+'px'};prova();document.fonts?.ready?.then(prova);for(const i of P.querySelectorAll('img'))if(!i.complete)i.addEventListener('load',prova,{once:true})};
   const FA={
     stima(p){
       const poi=(ok,v)=>{st.scommessa=v;st.vicino=ok;st.giusta=p.opz?p.opz[p.giusto]:num(p.giusto,0,2)+(p.unita==='%'?'':'\u00a0')+p.unita;if(ok)st.s++;accendi(p);oltre()};
