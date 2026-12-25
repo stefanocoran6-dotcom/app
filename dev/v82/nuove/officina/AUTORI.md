@@ -104,7 +104,7 @@ Quasi trecento correzioni sui primi capitoli. Sono quasi sempre queste. Prima di
 
 ### La figura
 
-Ce n'è una per lezione e resta ferma in alto mentre arrivano i passi. Deve mostrare **la risposta o il perché**, non decorare. Ha un titolo (`ft`) che dice che cosa si vede, etichette corte, una legenda. Tipi: `barre`, `colonne`, `linee`, `nuvola`, `quadro`, `intervalli`, `griglia`, `foglio`, `tempo`, `chat`, `tabella`, `cascata`, `bicchieri`, `flussi`, `campana`, `albero`, `schema`. Colori: `m` verde, `g` giallo, `a` azzurro, `l` lilla, `c` arancione, `n` grigio, `b` bianco. Per i parametri guarda gli esempi già scritti: `grep -n "fig('albero'" testi/*.py`.
+Ce n'è una per lezione e resta ferma in alto mentre arrivano i passi. Deve mostrare **la risposta o il perché**, non decorare. Ha un titolo (`ft`) che dice che cosa si vede, etichette corte, una legenda. Tipi: `barre`, `colonne`, `linee`, `nuvola`, `quadro`, `intervalli`, `griglia`, `foglio`, `tempo`, `chat`, `tabella`, `cascata`, `bicchieri`, `flussi`, `campana`, `albero`, `schema`, e per i mercati `ordini` (il libro degli ordini), `linee` con `zero=1` (guadagno e perdita), `foglio` con `schermo` (la pagina di un'app). Colori: `m` verde, `g` giallo, `a` azzurro, `l` lilla, `c` arancione, `n` grigio, `b` bianco. Per i parametri guarda gli esempi già scritti: `grep -n "fig('albero'" testi/*.py`.
 
 Le figure e gli oggetti hanno volume e luce: li disegna il motore, tu scrivi solo i dati. Gli oggetti della prima schermata (`OGGETTI.md`) sono disegnati come Rally: scegline da uno a tre, che raccontino la scena.
 

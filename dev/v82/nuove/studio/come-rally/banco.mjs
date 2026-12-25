@@ -9,7 +9,7 @@ process.removeAllListeners('warning');process.on('warning',()=>{});
 const {chromium}=createRequire('/')('playwright'),QUI=new URL('./',import.meta.url).pathname,SITO=QUI+'../../sito/';
 const M=await import(SITO+'mano.js'),{TINTE}=await import(SITO+'citta.js');const {fresco,inPiccolo,gesso,aria,tinta,svg,T}=M;
 const [cosa,elenco='',altro='']=process.argv.slice(2),nomi=elenco.split(',').filter(Boolean);mkdirSync(QUI+'prove',{recursive:true});
-const carica=async(base,dir,chiave)=>{const o={};for(const n of['',0,1,2,3,4]){const f=dir+base+n+(dir===SITO?'.js':'.mjs');if(existsSync(f))Object.assign(o,(await import(pathToFileURL(f).href))[chiave]??{})}return o};
+const carica=async(base,dir,chiave)=>{const o={};for(const n of['',0,1,2,3,4,5,6,7,8,9]){const f=dir+base+n+(dir===SITO?'.js':'.mjs');if(existsSync(f))Object.assign(o,(await import(pathToFileURL(f).href))[chiave]??{})}return o};
 const uri=f=>`data:image/${f.endsWith('svg')?'svg+xml':'webp'};base64,`+readFileSync(f).toString('base64'),rally=(k='calmo')=>uri(`${SITO}rally/${k}.svg`);
 const O=await carica('oggetti',QUI,'A'),avvisi=[];
 const ogg=n=>{const s=O[n]?.();return s&&fresco(s)},abito=k=>{const p=TINTE[k];return{muro:tinta(p.A),tetto:tinta(p.R),altro:tinta(p.c),oro:tinta(p.o)}};

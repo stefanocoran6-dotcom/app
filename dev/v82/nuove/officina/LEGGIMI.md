@@ -90,6 +90,12 @@ Conti nei giochi: `+ - * / ^`, confronti (`==` per l'uguale), `& |`, `se(c,a,b)`
 
 Figure: `barre`, `colonne`, `linee`, `griglia`, `foglio`, `tempo`, `chat`, `tabella`, `cascata`, `bicchieri`, `flussi`, `campana`, `albero`, `schema`, `nuvola` (punti sparsi e rette), `intervalli`, `quadro` (figure piccole affiancate). In `griglia`, `gruppi=[[quanti, colore]]` colora a blocchi. Colori: m verde, g giallo, l lilla, c arancione, a azzurro, n grigio.
 
+Figure nate per i mercati (la parte da accendere nei passi è il numero della riga, contando da 1 e dall'alto):
+
+- **Guadagno e perdita**: `fig('linee', x=[60,140], s=[["Il tuo risultato",'l',"max(x-100,0)-6"]], zero=1, xl=[[60,"60 €"],[100,"100 €"],[140,"140 €"]], punti=[[106,0,"pari a 106 €"],[80,0,"−6 €"]])`. Con `zero=1` la prima linea è un risultato: verde e «guadagni» sopra lo zero, arancione e «perdi» sotto. In orizzontale il prezzo, in verticale i tuoi euro. Una seconda serie può fare da confronto (`["Solo l'azione",'n',"x-100"]`, con la sua `leg`).
+- **Il libro degli ordini**: `fig('ordini', vende=[[12.10,900],[12.05,400],[12.02,100]], compra=[[11.98,250],[11.95,600],[11.90,1200]], presi=300, leg=[['g',"quelle che compri tu"]])`. Chi vende sta sopra, dal prezzo più alto; chi compra sotto. `presi` è quante ne prende un ordine che non aspetta (con il meno, quante ne vende): si colorano di giallo. Le parole si cambiano con `nv`, `nc`, `nq`, `nm`; `u` è il formato del prezzo. Righe: prima chi vende, poi la differenza, poi chi compra.
+- **La pagina di un'app o la scheda di un titolo**: `fig('foglio', titolo="BTP a dieci anni", schermo=["Scade l'1 agosto 2036","98,40","ultimo prezzo"], righe=[["Cedola","4% l'anno"],["Taglio minimo","1.000 €"]], tasti=["Compra","Vendi"])`. `schermo` è [riga piccola, numero grande, che cos'è il numero]; `c` è il colore della testa. Senza `schermo` resta un foglio normale (conto economico, estratto conto). In tutti e due la riga accesa diventa gialla.
+
 ## La città
 
 `../mappa.js` ha una riga per ognuno dei 269 capitoli: nome del posto, forma dell'edificio, insegna, costume di Rally, fondale. `../citta.js` ne fa un mondo intero: edificio, fondale, colori, tavolo, cornice, cursore, targa, passaggio. Per cambiare un posto si cambia la sua riga. Gli oggetti di scena sono in `../oggetti.js`. `python3 provini.py mondi 0 60` li fotografa.

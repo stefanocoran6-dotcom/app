@@ -50,15 +50,25 @@ const DIS={
     return svg(W,H,b,f.lab??'Grafico a colonne')},
   // linee: x=[da,a]; s=[[nome,colore,conto in x oppure punti],…]
   linee(f,c){const[a,z]=f.x.map(v=>calcola(v,c)),W=320,H=Math.round(200*ALTO),su=12,giu=27,S=f.s.map(([nome,k,e])=>[nome,k,Array.isArray(e)?e.map(([x,y])=>[calcola(x,c),calcola(y,c)]):Array.from({length:61},(_,i)=>{const x=a+(z-a)*i/60;return[x,calcola(e,{...c,x})]})]);
-    const tutti=S.flatMap(s=>s[2].map(p=>p[1])),mn=f.y?calcola(f.y[0],c):Math.min(0,...tutti),mx=f.y?calcola(f.y[1],c):Math.max(...tutti)*1.06,X=x=>6+(x-a)/(z-a)*(W-12),Y=y=>su+(mx-Math.min(mx,Math.max(mn,y)))/(mx-mn)*(H-su-giu);let b='';
+    const tutti=S.flatMap(s=>s[2].map(p=>p[1])),giro=f.zero&&!f.y?Math.max(0,...tutti)-Math.min(0,...tutti):0,mn=f.y?calcola(f.y[0],c):Math.min(0,...tutti)-(Math.min(...tutti)<0?giro*.13:0),mx=f.y?calcola(f.y[1],c):giro?Math.max(0,...tutti)+giro*.08:Math.max(...tutti)*1.06,X=x=>6+(x-a)/(z-a)*(W-12),Y=y=>su+(mx-Math.min(mx,Math.max(mn,y)))/(mx-mn)*(H-su-giu);let b='';
     for(const[y,l,lato]of f.yl??[]){const q=calcola(y,c);b+=`<path d="M4 ${Y(q)}h${W-8}" stroke-width="1.4" stroke-dasharray="3 6" stroke="#8a94a8"/>`;b+=lato?tx(W-6,Y(q)-6,riempi(l,c),TENUE+' '+FINE):tx(6,Y(q)-5,riempi(l,c),TENUE)}
     if(mn<=0)b=(mn<0?`<path d="M4 ${Y(0)}h${W-8}"/>`:piano(2,W-2,Y(0)))+b;const base=Y(Math.max(mn,Math.min(0,mx)));
     const D=S.map(([,,p])=>p.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('')); // prima tutte le velature, poi le linee: nessuna linea resta coperta
-    S.forEach(([,k,p],j)=>{if(p.length>1&&k!=='b')b+=`<g class="tira" data-r="${j+1}"><path class="velina" d="${D[j]}L${X(p.at(-1)[0]).toFixed(1)} ${base.toFixed(1)}L${X(p[0][0]).toFixed(1)} ${base.toFixed(1)}z" fill="${K[k]}" fill-opacity="${S.length>1?.2:.3}" stroke="none"/></g>`});
-    S.forEach(([,k],j)=>{b+=`<g class="tira" data-r="${j+1}">${tubo(D[j],K[k])}</g>`});
+    // zero: la prima linea è un guadagno o una perdita. Verde sopra lo zero, arancione sotto, e due parole che lo dicono, dove la linea non passa
+    const presi=[];let parole='';
+    if(f.zero&&S[0][2].length>1){const P=[];S[0][2].forEach((q,i,A)=>{const p=A[i-1];if(p&&p[1]*q[1]<0)P.push([p[0]+(q[0]-p[0])*p[1]/(p[1]-q[1]),0]);P.push(q)});
+      for(const g of[1,-1]){let d='';for(let i=1;i<P.length;i++){const[p,q]=[P[i-1],P[i]];if((p[1]+q[1])*g>0)d+=`M${X(p[0]).toFixed(1)} ${Y(0).toFixed(1)}L${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}L${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}L${X(q[0]).toFixed(1)} ${Y(0).toFixed(1)}z`}if(d)b+=`<path d="${d}" fill="${g>0?K.m:K.c}" fill-opacity=".42" stroke="none"/>`}
+      // la parola sta dentro la sua area, dove è più alta; se l'area è troppo sottile, subito fuori; se non c'è posto, dall'altra parte dello zero dove la linea non passa
+      const scrivi=(t,g,k)=>{const l=t.length*7.4,alt=(x0,peggio)=>{const v=[];for(let i=0;i<=12;i++){const x=x0-3+(l+6)*i/12,n=P.findIndex(q=>X(q[0])>=x),q=P[n<0?P.length-1:n],p=P[Math.max(0,(n<0?P.length:n)-1)],m=q[0]===p[0]?q[1]:p[1]+(q[1]-p[1])*(Math.min(1,Math.max(0,(x-X(p[0]))/(X(q[0])-X(p[0])))));v.push((Y(0)-Y(m))*g)}return peggio?Math.min(...v):Math.max(...v)};
+        const picco=X(P.reduce((m,q)=>q[1]*g>m[1]*g?q:m)[0]),D=[[8,''],[W-8-l,FINE],[Math.min(W-8-l,Math.max(8,picco-l/2)),MEZZO]],su=D.map(d=>[alt(d[0],1),...d]).sort((u,v)=>v[0]-u[0])[0],giu1=D.map(d=>[alt(d[0]),...d]).sort((u,v)=>u[0]-v[0])[0];
+        const fuori=Y(0)-g*(alt(su[1])+(g>0?9:18)),[q,y]=su[0]>=17?[su,Y(0)+(g>0?-5:14)]:su[0]>0&&fuori>11&&fuori<H-giu+2?[su,fuori]:[giu1,Y(0)+(g>0?-8:18)];
+        if(y>9&&y<H-giu+3){presi.push([q[1],y-11,q[1]+l,y+3]);parole+=tx(q[2]===FINE?W-8:q[2]?q[1]+l/2:8,y,t,`${q[2]} style="font-weight:800;fill:${k}"`)}};
+      if(mx>0)scrivi('guadagni',1,'#1f7a58');if(mn<0)scrivi('perdi',-1,'#a8452a')}
+    S.forEach(([,k,p],j)=>{if(p.length>1&&k!=='b'&&!(f.zero&&!j))b+=`<g class="tira" data-r="${j+1}"><path class="velina" d="${D[j]}L${X(p.at(-1)[0]).toFixed(1)} ${base.toFixed(1)}L${X(p[0][0]).toFixed(1)} ${base.toFixed(1)}z" fill="${K[k]}" fill-opacity="${S.length>1?.2:.3}" stroke="none"/></g>`});
+    b+=parole;S.forEach(([,k],j)=>{b+=`<g class="tira" data-r="${j+1}">${tubo(D[j],K[k])}</g>`});
     const mete=(f.punti??[]).map(([x,i,l])=>{const q=calcola(x,c);if(q<a||q>z)return null;const e=f.s[i][2],y=Array.isArray(e)?S[i][2].find(p=>Math.abs(p[0]-q)<1e-9)?.[1]:calcola(e,{...c,x:q});return y==null?null:[X(q),Y(y),l&&riempi(l,{...c,x:q,y}),K[S[i][1]]]}).filter(Boolean);
     for(const[px,py,,k]of mete)b+=palla(Math.min(W-10,Math.max(10,px)),py,8.4,k);
-    const occupati=(f.yl??[]).map(([y,l])=>{const q=Y(calcola(y,c));return[4,q-17,6+riempi(l,c).length*7,q]}),tracce=[...S.flatMap(s=>s[2].slice(1).map((p,i)=>[X(s[2][i][0]),Y(s[2][i][1]),X(p[0]),Y(p[1])])),...(f.yl??[]).map(([y])=>{const q=Y(calcola(y,c));return[4,q,W-4,q]})];
+    const occupati=[...presi,...(f.yl??[]).map(([y,l])=>{const q=Y(calcola(y,c));return[4,q-17,6+riempi(l,c).length*7,q]})],tracce=[...(f.zero?[[4,Y(0),W-4,Y(0)]]:[]),...S.flatMap(s=>s[2].slice(1).map((p,i)=>[X(s[2][i][0]),Y(s[2][i][1]),X(p[0]),Y(p[1])])),...(f.yl??[]).map(([y])=>{const q=Y(calcola(y,c));return[4,q,W-4,q]})];
     for(const[px,py,l]of mete)if(l){const[x,y,o,r]=posto(px,py,l,W,H-(f.xl?20:2),tracce,mete,occupati);occupati.push(r);b+=tx(x,y,l,o+' style="stroke:#fff;stroke-width:4.5px;paint-order:stroke"')}
     for(const[x,l]of f.xl??[]){const q=X(calcola(x,c));b+=tx(Math.min(W-3,Math.max(3,q)),H-6,riempi(l,c),(q<24?'':q>W-40?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Grafico a linee')},
@@ -83,8 +93,14 @@ const DIS={
     const tinte=(f.gruppi??[]).flatMap(([q,t],j)=>Array(Math.round(calcola(q,c))).fill([K[t],j+1]));
     for(let i=0;i<n;i++){const t=f.gruppi?tinte[i]?.[0]:i<p?k:null;b+=`<g ${tinte[i]?`data-r="${tinte[i][1]}" `:''}transform="translate(${(i%col+.5)*s+2} ${(Math.floor(i/col)+.5)*s+2})">${F(s,t)}</g>`}
     return svg(320,r*s+4,b,f.lab??`${p} su ${n}`)},
-  // un foglio: righe [voce, valore, stile?] con stile «tot», «sez» o «meno»
-  foglio(f,c,h){return h('div',{class:'ff'},f.titolo&&h('p',{class:'ff-t'},f.titolo),f.righe.map(([a,b,s])=>h('p',{class:s??''},h('span',{},riempi(a,c)),b==null?null:h('b',{},riempi(b,c)))))},
+  // un foglio: righe [voce, valore, stile?] con stile «tot», «sez» o «meno». Con schermo=[sopra, numero grande, sotto?] è la pagina di un'app o la scheda di un titolo; tasti=['Compra','Vendi']
+  foglio(f,c,h){const R=f.righe.map(([a,b,s],i)=>h('p',{class:s??'','data-r':i+1},h('span',{},riempi(a,c)),b==null?null:h('b',{},riempi(b,c))));if(!f.schermo)return h('div',{class:'ff'},f.titolo&&h('p',{class:'ff-t'},f.titolo),R);
+    const[su,n,giu]=f.schermo;return h('div',{class:'fsch',style:veste(K[f.c??'a'])},h('header',{},h('div',{},h('b',{},f.titolo),su&&h('span',{},riempi(su,c))),n&&h('div',{},h('b',{},riempi(n,c)),giu&&h('span',{},riempi(giu,c)))),h('div',{class:'ff'},R),f.tasti&&h('footer',{},f.tasti.map((t,i)=>h('span',{style:veste(K[f.tasti.length>1&&!i?'m':'g'])},t))))},
+  // il libro degli ordini: chi vende sopra, dal prezzo più alto; chi compra sotto. presi = quante azioni si prende un ordine che non aspetta (con il meno: quante ne vende)
+  ordini(f,c,h){const L=k=>f[k].map(([p,q])=>[calcola(p,c),calcola(q,c)]),V=L('vende'),C=L('compra'),mx=Math.max(...[...V,...C].map(r=>r[1])),u=f.u??'e2',via=new Map();let r=calcola(f.presi??0,c);
+    for(const R of r>0?[...V].reverse():C){const q=Math.min(Math.abs(r),R[1]);via.set(R,q);r-=Math.sign(r)*q}
+    const riga=(R,k,i)=>h('div',{class:'fo-r','data-r':i,style:veste(K[k])},h('b',{},fmt(R[0],u)),h('i',{},h('i',{style:`width:${(R[1]/mx*100).toFixed(1)}%`},via.get(R)?h('i',{style:`width:${(via.get(R)/R[1]*100).toFixed(1)}%;${veste(K.g)}`}):null)),h('span',{},fmt(R[1],'n0')));
+    return h('div',{class:'fo'},h('small',{},f.nv??'Chi vuole vendere',h('span',{},f.nq??'quante')),V.map((R,i)=>riga(R,'c',i+1)),h('div',{class:'fo-m','data-r':V.length+1},h('span',{},f.nm??'la differenza'),h('b',{},fmt(V.at(-1)[0]-C[0][0],u))),h('small',{},f.nc??'Chi vuole comprare',h('span',{},f.nq??'quante')),C.map((R,i)=>riga(R,'m',V.length+2+i)))},
   // tappe in fila: [quando, che cosa, colore?]
   tempo(f,c,h){return h('ol',{class:'ft'},f.tappe.map(([q,t,k],i)=>h('li',{'data-r':i+1,style:veste(K[k??'g'])},h('b',{},riempi(q,c)),h('span',{},riempi(t,c)))))},
   chat(f,c,h){return h('div',{class:'fc'},f.m.map(([chi,t,mio])=>h('p',{class:mio?'io':''},chi&&h('small',{},chi),riempi(t,c))))},

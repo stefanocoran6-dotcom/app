@@ -26,7 +26,9 @@ def monta():
         if os.path.exists(f'{Q}/{d}/{NOME}.py'): lega(f'{Q}/{d}/{NOME}.py',f'officina/{d}/{NOME}.py')
     if not os.path.exists(f'{Q}/testi/{NOME}.py'): sys.exit(f'Manca testi/{NOME}.py')
     if os.path.exists(f'{Q}/prime7.json'): lega(f'{Q}/prime7.json','officina/prime7.json')
-    for f in('citta.js','conti.js','disegni.js','mappa.js','mondi.js','motore.js','motore.css','oggetti.js','palestra.js','patto.js','stampi.js','bricolage.woff2','rally'): lega(os.path.join(A,f),'sito/'+f)
+    # tutto quello che il motore delle lezioni può chiedere: moduli, stili, disegni di Rally e degli oggetti
+    for f in sorted(os.listdir(A)):
+        if f.endswith(('.js','.css','.woff2')) or f in('rally','resi'): lega(os.path.join(A,f),'sito/'+f)
     for f in('index.html','fili.json','prova.js','scritte.json'): lega(os.path.join(B,f),'sito/'+f)
     for f in('lezioni.json','corsi.json'): shutil.copy(os.path.join(B,f),f'{SITO}/{f}')
     lega(os.path.join(A,'katex','katex.min.js'),'sito/katex/katex.min.js')
@@ -37,6 +39,11 @@ def costruisci():
 monta(); male=costruisci()
 LEZ=[l for l in json.load(open(f'{SITO}/testi/{K}.json',encoding='utf-8')) if l['cap']==C] if os.path.exists(f'{SITO}/testi/{K}.json') else []
 prog=[l for l in json.load(open(f'{B}/lezioni.json',encoding='utf-8')) if l['k']==K and l['c']==C]
+# anche una bozza con dei guai si può fotografare: per il banco le lezioni che ci sono contano come scritte
+_L=json.load(open(f'{SITO}/lezioni.json',encoding='utf-8')); _F={(K,C,x['i']) for x in LEZ}
+for l in _L:
+    if (l['k'],l['c'],l['i']) in _F: l['w']=1
+json.dump(_L,open(f'{SITO}/lezioni.json','w',encoding='utf-8'),ensure_ascii=False)
 manca=[f"{l['i']} «{l['t']}»" for l in prog if l['i'] not in[x['i'] for x in LEZ]]
 if manca: print('MANCANO le lezioni:',', '.join(manca)); male=1
 if CHE=='testo':
