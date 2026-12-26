@@ -55,10 +55,10 @@ export {oggetto} from './oggetti.js';
 export const oggettoDi=async(k,c,i,j=0)=>{const s=i&&(await datiDi('palazzi.json')).find(x=>x.k===k)?.cap.find(y=>y.n===c)?.lez.find(y=>y.i===i)?.scena;return s?(s[j]??s[0])[0]:mondo(k,c).insegna??'libro'};
 /* La palestra, il caso lungo e l'appello di un capitolo. che: 'palestra', 'caso' o 'appello'. segna(id, stato) salva: id è l'esercizio, vuoto per gli altri due */
 const palestre={},palestraDi=k=>palestre[k]??=fetch(u(`palestra/${k}.json`)).then(r=>r.ok?r.json():Promise.reject(Error(k))).catch(e=>{delete palestre[k];throw e});
-export async function allena(ospite,{corso,area,capitolo,che,lezioni,stato,segna,seme,apri,chiedi,esci}){
+export async function allena(ospite,{corso,area,capitolo,che,lezioni,stato,segna,seme,apri,chiedi,esci,finanziaria}){
   const[P,{box}]=await Promise.all([palestraDi(`${corso}-${capitolo}`),prepara(ospite,[])]),[passo,nome,titolo]={caso:[{k:'caso',...P.caso},'Il caso',P.caso.t],appello:[{k:'appello',...P.appello},'L’appello',P.appello?.titolo],palestra:[{k:'palestra',stampi:P.stampi},'Palestra','La palestra']}[che];
   suona(ospite,{box,l:{passi:[passo],fondo:[],scena:[],diversa:nome},mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),dopo:null,esci,segna:()=>({}),
-    info:{id:`${che}-${corso}${capitolo}`,titolo,cap:capitolo,chiedi,lezioni,palestra:{stato,segna,seme,apri}}})}
+    info:{id:`${che}-${corso}${capitolo}`,titolo,cap:capitolo,chiedi,lezioni,finanziaria,palestra:{stato,segna,seme,apri}}})}
 /* La strada e la città. L'app manda i progressi, qui si aggiungono i disegni e le frasi di ogni lezione già scritta */
 const dati={},datiDi=f=>dati[f]??=fetch(u(f)).then(r=>r.ok?r.json():Promise.reject(Error(f))).catch(e=>{delete dati[f];throw e});
 async function schermata(ospite){const radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'});lettere();await Promise.all([foglio(radice,u('aria.css')),foglio(radice,u('strada.css')),carattere.load().catch(()=>{})])}

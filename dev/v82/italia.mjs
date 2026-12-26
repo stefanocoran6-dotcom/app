@@ -1,5 +1,19 @@
 // I moduli italiani si applicano dopo la costruzione delle altre lingue.
+/* I conti vanno avanti con il numero intero, non con quello arrotondato che si legge sullo schermo: 5 ÷ 12 si legge 0,42,
+   ma la rata di un mutuo vuole 0,41666… S.pieno è il numero intero di quello che c'è sullo schermo; chi scrive a mano lo cancella */
+function contiInteri(s,swap){
+ const a=s.indexOf('function TICalculator('),b=s.indexOf('// ========== AI ON-DEVICE',a);if(a<0||b<a)throw Error('Calcolatrice inattesa');let c=s.slice(a,b);
+ c=swap(c,'const fmt = n => {\n','const fmt = n => {\n    S.pieno = n;\n');
+ c=swap(c,"const cur = () => S.input !== '' ? parseFloat(S.input) || 0 : parseFloat(String(S.display).replace(/,/g, '')) || 0;",
+  "const cur = () => S.input !== '' ? parseFloat(S.input) || 0 : Number.isFinite(S.pieno) ? S.pieno : parseFloat(String(S.display).replace(/,/g, '')) || 0;");
+ const mani=/S\.display = (S\.input|'0'|'\.\.\.')/g;if((c.match(mani)??[]).length!==6)throw Error('Calcolatrice inattesa');
+ c=c.replace(mani,(t)=>'S.pieno = null, '+t);
+ // il segno cambia sul risultato intero, e il numero resta scritto come prima
+ c=swap(c,'const plusMinus = () => {\n',"const plusMinus = () => {\n    if (S.input === '') { const v = cur(); if (v) show(-v); return; }\n");
+ return s.slice(0,a)+c+s.slice(b);
+}
 export function strumenti82(s,src,swap){
+ s=contiInteri(s,swap);
  const calc='function TICalculator({\n  onClose\n}) {';
  s=swap(s,calc,src('calcolatrice.js')+'\nfunction TICalculator({onClose,onInsert,answerMode}) {');
  s=swap(s,'RichText, TICalculator, AiChatModal,','RichText, TICalculator, CalcChat82, AiChatModal, ensureKatex,');
@@ -17,7 +31,7 @@ export function strumenti82(s,src,swap){
  const content=s.indexOf('React.createElement("div", {\n    style: { background: \'#E3F0FF\'',start);
  if(ui<0||start<0||content<start||end<content||!s.slice(start,end).endsWith('));'))throw Error('Calcolatrice inattesa');
  // Riutilizza display e tastiera del programma originale, senza duplicare i tasti.
- const first=`return React.createElement(CalcPanel82,{onClose,onInsert,answerMode,value:S.display},...body);`;
+ const first=`return React.createElement(CalcPanel82,{onClose,onInsert,answerMode,value:S.display,pieno:cur()},...body);`;
  const common=s.slice(content,end-3);
  return s.slice(0,start)+'const body=['+common+'];\n  if(FL_LANG==="it")'+first+'\n  '+s.slice(start,content)+'...body));'+s.slice(end);
 }

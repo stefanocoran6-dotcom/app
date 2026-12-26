@@ -37,8 +37,13 @@ COME SPIEGARE QUI (vale più della regola delle 150 parole):
 - Chiudi chiedendo se è chiaro, oppure proponendo una domanda facile per provare.`;
 const rally100=(nav,id,titolo,dove)=>({passo,nome,testo,prima})=>nav.askAbout({id:`nuova_${id}_${passo}`,title:'Lezione: '+titolo,back:{tab:'home'},first:prima,
  ctx:{kind:'lesson',title:titolo,where:dove,page:nome.slice(0,200),text:testo.slice(0,6000),others:'',come:COME100}});
+/* La calcolatrice finanziaria di sempre, aperta sopra una lezione o un esercizio. Il numero che scegli torna nel campo da cui sei partito */
+function useFinanziaria100(){
+ const [usa,scegli]=useState(null);
+ return [f=>scegli(()=>f),usa&&html`<${K.TICalculator} answerMode=${true} onClose=${()=>scegli(null)} onInsert=${v=>{const n=Number(v.replace(',','.'));if(Number.isFinite(n))usa(n)}}/>`];
+}
 function Nuova100({nav,rid,id,casa,da,amico}){
- const ref=useRef(null),r=rotta79(rid),e=sequenza91(r).find(a=>a.id===id),[male,riprova]=useState(0);
+ const [finanziaria,calcolatrice]=useFinanziaria100(),ref=useRef(null),r=rotta79(rid),e=sequenza91(r).find(a=>a.id===id),[male,riprova]=useState(0);
  useEffect(()=>{
   if(!e)return;
   let vivo=true;const n=e.nuova,P=PROGRAMMA100[e.x.corso.code],cap=P.cap[n.c],s=s2get();
@@ -64,10 +69,10 @@ function Nuova100({nav,rid,id,casa,da,amico}){
   carica100().then(m=>vivo&&ref.current&&m.apri(ref.current,{corso:e.x.corso.code,area:P.area,capitolo:n.c,numero:n.i,
    livello:media>=1.5?1:media<=-1?-1:0,segna,esci:()=>nav.back(),dopo,
    appunto:{testo:s.nuove100?.[n.id]?.x||'',salva:x=>registra({x})},
-   info:{id:n.id,avanzo:s.nuove100?.[n.id]?.a,tieni:a=>registra({a}),titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
+   info:{id:n.id,avanzo:s.nuove100?.[n.id]?.a,tieni:a=>registra({a}),titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),finanziaria,ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
   })).then(()=>sipario100(true)).catch(er=>{console.error(er);sipario100(true);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[id,male>=0?male:0]);
  if(!e||male<0)return html`<${Page79} nav=${nav} title="La lezione non si è caricata"><p class="copy79">Controlla la connessione e riprova.</p>${e&&html`<button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button>`}<//>`;
- return html`<div key=${id} ref=${ref} style=${attesa100(e.x.corso.code,e.nuova.c)}></div>`;
+ return html`<${React.Fragment}><div key=${id} ref=${ref} style=${attesa100(e.x.corso.code,e.nuova.c)}></div>${calcolatrice}<//>`;
 }

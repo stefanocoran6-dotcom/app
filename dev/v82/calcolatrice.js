@@ -8,7 +8,7 @@ function CalcChat82({edit}){
     onClick:()=>setOpen(true)},h(Calculator,{size:22})),
   open&&h(TICalculator,{onClose:()=>setOpen(false),onInsert:value=>edit(s=>s+(s&&!/\s$/.test(s)?' ':'')+value)}));
 }
-function CalcPanel82({onClose,onInsert,answerMode,value,children}){
+function CalcPanel82({onClose,onInsert,answerMode,value,pieno,children}){
  const ref=useRef(null), h=React.createElement;
  React.useLayoutEffect(()=>{
    const d=ref.current, previous=document.activeElement, viewport=window.visualViewport;
@@ -41,6 +41,7 @@ function CalcPanel82({onClose,onInsert,answerMode,value,children}){
      h('div',{className:'display82','aria-live':'polite'},display),
      h('div',{className:'keys82'},...rest),
      onInsert&&h('button',{type:'button',className:'insert82',disabled:!usable,onClick:()=>{
-       onInsert(number.replace('.',','));onClose()
+       // come risposta va il numero intero: arrotonda chi controlla
+       onInsert((answerMode&&Number.isFinite(pieno)?String(+pieno.toPrecision(12)):number).replace('.',','));onClose()
      }},answerMode?'Usa come risposta':'Inserisci nella chat',h(ChevronRight,{size:18}))));
 }

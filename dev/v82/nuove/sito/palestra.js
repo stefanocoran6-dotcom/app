@@ -2,12 +2,13 @@
 // Una regola sola: si scrive il numero. Chi sbaglia sa quale errore ha fatto, chi si blocca chiede un passo alla volta.
 import {calcola,contesto,fmt,riempi} from './conti.js';
 import {esercizio,giudica,leggi} from './stampi.js';
+import {leggiConto} from './conto-scritto.js';
 
 const LIVELLI=['','Facili','Medi','Da esame'],LIV1=['','Facile','Medio','Da esame'];
 // quante cifre dopo la virgola: più il numero è piccolo, più ne servono
 const cifre=v=>{const d=Math.abs(v)>=1000?3:Math.abs(v)>=1?6:8;return v.toFixed(d).replace(/\.?0+$/,'')||'0'};
 const punti=t=>{const[a,b]=t.split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(b!=null?','+b:'')};
-export const valuta=s=>{try{const v=calcola(s.replace(/%/g,'*0.01'));return isFinite(v)?v:null}catch{return null}};
+export const valuta=s=>{try{const v=leggiConto(s);return Number.isFinite(v)?v:null}catch{return null}};
 
 export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti,foglio,pagina,cornice,segui,st,info,testata,quesito,rallyRisponde,ico,fonti,segnaScelta,adatta,esci}=T;
   /* il conto scritto come sul quaderno: gli esponenti stanno in alto */
@@ -15,6 +16,8 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
       if(/[\d.]/.test(c)){let t='';while(i<s.length&&/[\d.]/.test(s[i]))t+=s[i++];f.push(punti(t));continue}
       if(c==='^'){let e='',n=0;i++;if(s[i]==='-')e+=s[i++];if(s[i]==='('){do{n+=s[i]==='('?1:s[i]===')'?-1:0;e+=s[i++]}while(i<s.length&&n>0)}else while(i<s.length&&/[\d.]/.test(s[i]))e+=s[i++];f.push(h('sup',{},e?bella(e):'▢'));continue}
       if(s.startsWith('ln',i)){f.push('ln');i+=2;continue}
+      if(s.startsWith('rad(',i)){f.push('√(');i+=4;continue}
+      if(s.startsWith('exp(',i)){let e='',n=1;i+=4;while(i<s.length&&n>0){n+=s[i]==='('?1:s[i]===')'?-1:0;if(n>0)e+=s[i];i++}f.push('e',h('sup',{},e?bella(e):'▢'));continue}
       f.push(({'*':' × ','/':' ÷ ','+':' + ','-':i&&!/[(*/^+-]/.test(s[i-1])?' − ':'−'})[c]??c);i++}return f};
 
   /* la tastiera: fa i conti, ricorda i risultati, e il numero che mostra è la risposta */

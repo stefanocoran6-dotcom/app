@@ -157,7 +157,7 @@ function Prova100({nav,tipo,k,c,ids}){
 }
 /* la palestra, il caso lungo e l'appello di un capitolo. Qui si salvano solo gli esiti: gli esercizi li fa il motore, con numeri sempre nuovi */
 function Palestra100({nav,k,c,che}){
- const ref=useRef(null),[male,riprova]=useState(0);
+ const [finanziaria,calcolatrice]=useFinanziaria100(),ref=useRef(null),[male,riprova]=useState(0);
  useEffect(()=>{
   let vivo=true;const id=k+'-'+c,posto={caso:'caso100',appello:'appello100'}[che]||'palestra100',stato=s2get()[posto]?.[id]||{};
   const segna=(es,x)=>{const prima=s2get()[posto]?.[id]||{};
@@ -165,12 +165,12 @@ function Palestra100({nav,k,c,che}){
    if(es){if((x.n||0)>(prima[es]?.n||0))addXp(prima[es]?.n?3:10)}else if((x.n||0)>(prima.n||0))addXp(10);
    s2set(q=>({[posto]:{...q[posto],[id]:es?{...q[posto]?.[id],[es]:x}:x}}))};
   const cap=PROGRAMMA100[k].cap[c].q;
-  carica100().then(m=>vivo&&ref.current&&m.allena(ref.current,{corso:k,area:PROGRAMMA100[k].area,capitolo:c,che,stato,segna,lezioni:elenco100(k).filter(e=>e.nuova.c===c).map(e=>({i:e.nuova.i,t:e.nuova.t,vai:()=>entra100(nav,e.x,e)})),chiedi:rally100(nav,`${che}_${k}${c}`,{caso:'Il caso',appello:'L’appello'}[che]||'Palestra',cap),esci:nav.back}))
+  carica100().then(m=>vivo&&ref.current&&m.allena(ref.current,{corso:k,area:PROGRAMMA100[k].area,capitolo:c,che,stato,segna,finanziaria,lezioni:elenco100(k).filter(e=>e.nuova.c===c).map(e=>({i:e.nuova.i,t:e.nuova.t,vai:()=>entra100(nav,e.x,e)})),chiedi:rally100(nav,`${che}_${k}${c}`,{caso:'Il caso',appello:'L’appello'}[che]||'Palestra',cap),esci:nav.back}))
    .catch(er=>{console.error(er);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[male>=0?male:0]);
  if(male<0)return html`<${Page79} nav=${nav} title="Gli esercizi non si sono caricati"><p class="copy79">Controlla la connessione e riprova.</p><button type="button" class="vai91" onClick=${()=>riprova(1-male)}>Riprova</button><//>`;
- return html`<div ref=${ref} style=${attesa100(k,c)}></div>`;
+ return html`<${React.Fragment}><div ref=${ref} style=${attesa100(k,c)}></div>${calcolatrice}<//>`;
 }
 /* Il primo avvio è già la prima lezione. Si risponde, l'app entra dietro la stessa scena, e la lezione continua dalla spiegazione */
 let subitoDentro100=false;
