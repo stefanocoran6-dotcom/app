@@ -58,11 +58,11 @@ export const appello=T=>{const{h,raw,testo,schermo,cta,metti,quieti,pagina,corni
     /* ---- una domanda: si scrive il numero e si va avanti. Nessuno dice se è giusto */
     const domanda=n=>{const v=V[n];if(v.t!=null)return scritta(n);const{i,k}=v,E=F[i][k],e=B.esercizi[i],mie=V.filter(w=>w.i===i&&w.k<k&&C.r[id(w)]!=null);let b;
       testata(V.map((w,j)=>j===n?'ora':data(w)?'si':''),`Esercizio ${i+1} · domanda ${lettera(k)}`);
-      const T1=tastiera({unita:E.u==='%'?'%':'\u00a0'+E.u,perc:E.u==='%',noti:mie.map(w=>{const G=F[i][w.k];return[G.t,noto({...G,ris:C.r[id(w)]})[1]]}).reverse(),inizio:C.r[id(v)]??null,manda:()=>b?.click(),cambia:x=>{if(b)b.textContent=x==null?'Salta per ora':`Scrivi ${mostra(E,x)}`}});
+      const T1=tastiera({unita:E.u==='%'?'%':'\u00a0'+E.u,perc:E.u==='%',noti:mie.map(w=>{const G=F[i][w.k];return[G.t,noto({...G,ris:C.r[id(w)]})[1]]}).reverse(),inizio:C.r[id(v)]??null,manda:()=>b?.click(),cambia:x=>{if(!b)return;b.classList.toggle('salta',x==null);b.textContent=x==null?'Salta per ora':`Scrivi ${mostra(E,x)}`}});
       const tieni=()=>{const L=T1.letture();if(!L)delete C.r[id(v)];else C.r[id(v)]=quale(E,L);segnaCorso()},avanti=()=>{tieni();n+1<V.length?domanda(n+1):indice()};
       schermo('usa numero-e',pr(E.t),[cornice(),pagina(h('small',{class:'cartello'},`Domanda ${lettera(k)} · ${punti(quote(PE,e.parti.length)[k])}`),h('h1',{class:'medio'},testo(e.titolo)),h('p',{class:'dati'},testo(E.x)),h('p',{class:'dom'},testo(E.q)),
           mie.length>0&&h('dl',{class:'v-a'},h('b',{},'Hai scritto'),mie.map(w=>h('div',{},h('dt',{},`${lettera(w.k)}. `,testo(F[i][w.k].t)),h('dd',{},mostra(F[i][w.k],C.r[id(w)]))))))],
-        ()=>{b=h('button',{type:'button',class:'cta',onclick:avanti},'Salta per ora');metti('tasti',T1.e,quieti([n>0&&['Indietro',()=>{tieni();domanda(n-1)}],['Tutto il foglio',()=>{tieni();indice()}]]),b);const x=T1.letture()?.[0];if(x!=null)b.textContent=`Scrivi ${mostra(E,x)}`})};
+        ()=>{b=h('button',{type:'button',class:'cta salta',onclick:avanti},'Salta per ora');metti('tasti',T1.e,quieti([n>0&&['Indietro',()=>{tieni();domanda(n-1)}],['Tutto il foglio',()=>{tieni();indice()}]]),b);const x=T1.letture()?.[0];if(x!=null){b.classList.remove('salta');b.textContent=`Scrivi ${mostra(E,x)}`}})};
 
     /* ---- una domanda di teoria: su un foglio, o qui sotto. Si corregge dopo la consegna */
     const scritta=n=>{const{t}=V[n],d=B.teoria[t],box=h('textarea',{class:'appunto risposta-a','aria-label':'La tua risposta',placeholder:'Scrivi su un foglio, oppure qui.'});box.value=C.x[t]??'';
