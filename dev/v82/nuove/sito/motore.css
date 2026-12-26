@@ -221,7 +221,7 @@
 .comandi{position:sticky;bottom:10px;z-index:3;background:#fff;color:#121b2f;border:2.500px solid var(--nero);border-radius:20px;padding:10px 15px 6px;box-shadow:0 20px 0 3px var(--tavolo)}
 .leva.seg{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.seg p{line-height:1.2}.seg .segmenti{gap:6px;padding:4px 0;flex-wrap:nowrap}.seg .segmenti button{min-height:46px;padding:4px 10px;font-size:15px}
 .ob{display:flex;align-items:center;gap:7px;margin:0 0 5px!important;font-size:14.500px;font-weight:780;line-height:1.2;color:#2559a8}
-.ob svg{flex:none}
+.ob>:first-child,.ob svg{flex:none}
 .preso{border-color:#1f8a63;background:#e4fbf1}.preso .ob{color:#12704d}.preso .ob,.preso .leva output{animation:preso .5s cubic-bezier(.2,.9,.3,1.6)}
 @keyframes preso{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1)}}
 .comandi .lanci{padding:3px 0 7px}.preso .lanci{opacity:.45}
@@ -501,7 +501,8 @@
 .eserc i div,.eserc i svg{display:block}
 .eserc b{display:block;font-size:16.500px;line-height:1.24;font-weight:760}
 .eserc small{display:block;font-size:14px;line-height:1.25;font-weight:600;color:#4b5670;margin-top:1px}
-.numero-e .dati{font-size:17px;line-height:1.4}
+.capo-d{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.capo-d h1{min-width:0}.capo-d .cartello{flex:none;margin-top:-2px;padding:3px 11px}
+.numero-e .dati{font-size:17px;line-height:1.4}.numero-e .f-tempo{padding:10px 14px 9px}
 .numero-e .dom{margin-top:2px;scroll-margin-bottom:50px}
 .arrotonda{font-size:14.500px;color:#4b5670;font-weight:600}.lz.notte .arrotonda{color:#c9c6f2}
 .lz-f.tasti{gap:7px;border-top:2px solid #dfe5ec;padding-top:9px;max-height:none}

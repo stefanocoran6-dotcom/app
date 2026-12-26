@@ -68,7 +68,7 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
   const perRally=(E,extra='')=>()=>`Esercizio: ${E.t}\n${E.x}\n${E.q}\nRisposta giusta: ${E.detto}.\nCome ci si arriva:\n${E.passi.map(([t,x,F,L],i)=>`${i+1}. ${t}: ${x} ${(F??[]).map((f,j)=>(L?.[j]?L[j]+': ':'')+f).join(' ; ')}`).join('\n')}${extra}`;
 
   /* un esercizio in cui si scrive il numero. dopo(aiutato): che cosa succede quando è giusto */
-  const numero=(E,{sotto=[],p,dopo,soluzione,cartello,noti=[],disegno})=>{let visti=0,errati=0,b;const lista=h('ol',{class:'passetti stretti'}),ultimo=E.passi.length-1;lista.hidden=true;
+  const numero=(E,{sotto=[],p,dopo,soluzione,nome,cartello,noti=[],disegno})=>{let visti=0,errati=0,b;const lista=h('ol',{class:'passetti stretti'}),ultimo=E.passi.length-1;lista.hidden=true;
     const T1=tastiera({unita:E.u==='%'?'%':'\u00a0'+E.u,perc:E.u==='%',noti,manda:()=>b&&!b.disabled&&b.click(),cambia:v=>{if(!b)return;b.disabled=v==null;b.textContent=v==null?'Controlla':`Controlla: ${mostra(E,v)}`}});
     const passo=()=>{if(visti>=ultimo)return soluzione(true);lista.hidden=false;const P=E.passi[visti++];lista.append(passetto(P));(P[2]??[]).forEach((f,j)=>{const t=f.includes('=')&&daRiga(f.slice(f.lastIndexOf('=')+1));if(t)T1.noto(P[3]?.[j]||P[0],t)});adatta(lista);T1.apri(false);piedi();segui(lista.lastChild)};
     const aiuti=()=>[[visti>=ultimo?'Guarda la soluzione':visti?'Un altro passo':'Dammi un passo',passo],errati>1&&visti<ultimo&&['Guarda la soluzione',()=>soluzione(true)]];
@@ -76,7 +76,7 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
     const controlla=()=>{const L=T1.letture();if(!L)return;const g=giudica(E,L),detto=mostra(E,L[0]);segnaScelta(detto,g.ok);
       if(g.ok){p.risolto=true;return dopo({aiuti:visti,errati,detto})}
       errati++;T1.svuota();foglio('no','Non ancora.',[testo(g.x??`${detto} non torna, e non è uno degli errori che conosco. ${visti?'Rifai il conto un passo alla volta.':'Chiedi il primo passo, poi riprova.'}`),!g.x&&E.ind&&[h('b',{},'Un indizio. '),...testo(E.ind)]],'Riprova',()=>{piedi();T1.apri(true)},[aiuti()[0],rallyRisponde()])};
-    schermo('usa numero-e',p,[cornice(),pagina(cartello&&h('small',{class:'cartello'},cartello),h('h1',{class:'medio'},E.t),h('p',{class:'dati'},testo(E.x)),disegno,h('p',{class:'dom'},testo(E.q)),E.aiuto&&provaTasso(E),sotto,lista,h('p',{class:'arrotonda'},'Arrotonda solo alla fine.'))],piedi)};
+    schermo('usa numero-e',p,[cornice(),pagina(h('div',{class:'capo-d'},h('h1',{class:'medio'},nome??E.t),cartello&&h('small',{class:'cartello'},cartello)),h('p',{class:'dati'},testo(E.x)),disegno,h('p',{class:'dom'},testo(E.q)),E.aiuto&&provaTasso(E),sotto,lista,h('p',{class:'arrotonda'},'Arrotonda solo alla fine.'))],piedi)};
 
   const lettere=E=>[E.forma?.length&&h('h1',{class:'medio'},'La formula, con le lettere'),E.forma?.length&&h('dl',{class:'forme'},E.forma.map(([a,t])=>h('div',{},h('dt',{},a),h('dd',{},mat(t))))),
     E.legenda?.length&&legenda(E.legenda,(E.forma??[]).map(r=>r[1]))];

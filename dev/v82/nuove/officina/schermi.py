@@ -23,7 +23,7 @@ def gioca(g,les,foto=None,sbaglia=False,pulito=True,limite=60):
           // il compito rifatto con altri numeri non finisce mai: un giro basta
           if(cta&&/^Rifallo con altri numeri/.test(cta.textContent)){[...f.querySelectorAll('.quieti button')].find(b=>/Vai avanti/.test(b.textContent)).click();return'vado avanti'}
           // il numero si scrive con la tastiera; chi sbaglia scrive prima un errore vero
-          if(f.querySelector('.tast')&&cta?.disabled){const k=Math.max(0,'abcdefgh'.indexOf((/Domanda (\w) /.exec(c.querySelector('.cartello')?.textContent??'')??[])[1]??'a')),R=window.__tocca[k],n=window.__tv[k]=(window.__tv[k]??0)+1,v=sb&&n===1&&R.no!=null?R.no:R.ris;for(const x of String(+v.toFixed(6)))document.dispatchEvent(new KeyboardEvent('keydown',{key:x,bubbles:true}));return'scrivo '+k}
+          if(f.querySelector('.tast')&&cta?.disabled){const k=+(/(\d) di \d/.exec(c.querySelector('.cartello')?.textContent??'')??[0,1])[1]-1,R=window.__tocca[k],n=window.__tv[k]=(window.__tv[k]??0)+1,v=sb&&n===1&&R.no!=null?R.no:R.ris;for(const x of String(+v.toFixed(6)))document.dispatchEvent(new KeyboardEvent('keydown',{key:x,bubbles:true}));return'scrivo '+k}
           // l'orale: prima si spunta quello che si è detto, poi si legge la risposta
           const sp=A('.lz-c .scala input:not(:checked)');if(sp.length&&cta&&/^Leggi una risposta/.test(cta.textContent)&&(!sb||!A('.lz-c .scala input:checked').length)){sp[0].click();return'spunto'}
           const L=window.__l;
