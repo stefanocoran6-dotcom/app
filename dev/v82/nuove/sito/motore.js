@@ -346,9 +346,9 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
       const riga=c=>{if(c.r){carta.hidden=false;carta.append(h('p',{class:c.r[2]??''},h('span',{},c.r[0]),h('b',{},c.r[1])))}};
       const passo=prima=>{const c=p.conto[i];if(!c){qui.replaceChildren(...(prima?[prima]:[]));return fatto(err)}
         const giusto=()=>{riga(c);i++;passo(c.ok?esito('si',testo(c.ok)):null);segui(qui,carta)},sotto=h('div',{class:'pila'});let n=0;const no=(...f)=>{err++;n++;sotto.replaceChildren(esito('no',...f));segui(sotto,qui)};
-        if(c.num!=null){const inp=h('input',{type:'text',inputmode:'decimal',class:'scrivi','aria-label':c.q,autocomplete:'off',placeholder:'0'}),va=()=>{const v=+inp.value.replace(/\./g,'').replace(',','.').replace(/[^\d.-]/g,'');if(!inp.value.trim()||isNaN(v))return;
+        if(c.num!=null){const inp=h('input',{type:'text',inputmode:'decimal',class:'scrivi','aria-label':c.q,autocomplete:'off',placeholder:'0'}),va=()=>{const v=+inp.value.replace(/\./g,'').replace(',','.').replace('−','-').replace(/[^\d.-]/g,'');if(!inp.value.trim()||isNaN(v))return;
             if(Math.abs(v-c.num)<=(c.tol??.011))return giusto();no(testo(c.no??'Non torna. Rifai il conto un passo alla volta.'));if(n>1)sotto.append(h('button',{type:'button',class:'piccolo',onclick:giusto},'Fammi vedere'))};
-          qui.replaceChildren(...(prima?[prima]:[]),h('p',{class:'dom'},testo(c.q)),h('form',{class:'riga-num',onsubmit:e=>{e.preventDefault();va()}},inp,h('span',{},c.u??''),h('button',{type:'submit',class:'piccolo'},'Controlla')),calcolatrice(),sotto)}
+          qui.replaceChildren(...(prima?[prima]:[]),h('p',{class:'dom'},testo(c.q)),h('form',{class:'riga-num',onsubmit:e=>{e.preventDefault();va()}},inp,h('span',{},c.u??''),h('button',{type:'submit',class:'piccolo'},'Controlla')),calcolatrice({va:t=>{inp.value=t},manda:va,perc:c.u==='%'}),sotto)}
         else qui.replaceChildren(...(prima?[prima]:[]),h('p',{class:'dom'},testo(c.q)),h('div',{class:'chips'},c.opz.map(([t,ok,perche])=>h('button',{type:'button',onclick:e=>{if(ok)return giusto();e.currentTarget.disabled=true;e.currentTarget.classList.add('no');no(testo(perche))}},testo(t)))),sotto)};
       if(st.tutto)for(const c of p.conto){riga(c);qui.append(h('div',{class:'chiedi'},h('p',{},h('b',{},testo(c.q))),c.ok&&h('p',{},testo(c.ok)),...(c.opz??[]).filter(o=>!o[1]).map(o=>esito('no',[h('b',{},'«',testo(o[0]),'» '),...testo(o[2])]))))}else passo();
       return[p.sopra&&figura(p.sopra),carta,qui]},
@@ -418,9 +418,8 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
       if(Z.leg)piedi.replaceChildren(...Z.leg.map(([c,t])=>h('span',{},h('b',{style:'background:'+c}),t)));else if(Z.nota)piedi.textContent=Z.nota;piedi.hidden=!Z.leg&&!Z.nota;if(vero&&Z.ok&&!preso){preso=true;pl.preso(fatto)}return Z.ok};
     if(st.tutto){const[a,z]=[+r.min,+r.max],s=+r.step,giu=/^(bici|pacco)$/.test(p.leva.m);for(let v=giu?z:a;giu?v>=a:v<=z;v+=giu?-s:s){r.value=v;if(muovi(false))break}}else muovi(false);
     return pl.nodi};
-  const calcolatrice=()=>{let s='';const v=h('output',{},'0'),scrivi=()=>{v.textContent=s.replace(/\*/g,'×').replace(/\//g,'÷').replace(/-/g,'−').replace(/\./g,',')||'0'};
-    const tasti=[...'789÷456×123−0,^+()C='],dt={'÷':'/','×':'*','−':'-',',':'.'};
-    return h('details',{class:'calc'},h('summary',{},'Calcolatrice'),v,h('div',{},tasti.map(t=>h('button',{type:'button','aria-label':t==='C'?'Cancella':t,onclick:()=>{if(t==='C')s='';else if(t==='='){try{const r=calcola(s);s=isFinite(r)?String(+r.toFixed(6)):''}catch{s=''}}else s+=dt[t]??t;scrivi()}},t))))};
+  // la calcolatrice di Rally nella pagina: la stessa degli esercizi
+  const calcolatrice=o=>P.cassa(o);
   const cornice=()=>h('div',{class:'cornice','aria-hidden':'true'}),pagina=(...f)=>h('div',{class:'pagina'},f.flat(6).filter(Boolean));
 
   const scena=()=>{const palco=(l.scena??[]).map((o,i)=>{const[id,et,oro]=Array.isArray(o)?o:[o];return h('figure',{class:id==='freccia'?'va':'',style:'--q:'+i},raw(brillante(id,id==='freccia'?24:l.scena.length>3?62:76,i)),et&&h('figcaption',{class:oro?'oro':''},et))});

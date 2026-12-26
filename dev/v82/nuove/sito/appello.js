@@ -62,7 +62,7 @@ export const appello=T=>{const{h,raw,testo,schermo,cta,metti,quieti,pagina,corni
       const tieni=()=>{const L=T1.letture();if(!L)delete C.r[id(v)];else C.r[id(v)]=quale(E,L);segnaCorso()},avanti=()=>{tieni();n+1<V.length?domanda(n+1):indice()};
       schermo('usa numero-e',pr(E.t),[cornice(),pagina(h('small',{class:'cartello'},`Domanda ${lettera(k)} · ${punti(quote(PE,e.parti.length)[k])}`),h('h1',{class:'medio'},testo(e.titolo)),h('p',{class:'dati'},testo(E.x)),h('p',{class:'dom'},testo(E.q)),
           mie.length>0&&h('dl',{class:'v-a'},h('b',{},'Hai scritto'),mie.map(w=>h('div',{},h('dt',{},`${lettera(w.k)}. `,testo(F[i][w.k].t)),h('dd',{},mostra(F[i][w.k],C.r[id(w)]))))))],
-        ()=>{b=h('button',{type:'button',class:'cta',onclick:avanti},'Salta per ora');metti('tasti',T1.e,b,quieti([n>0&&['Indietro',()=>{tieni();domanda(n-1)}],['Tutto il foglio',()=>{tieni();indice()}]]));const x=T1.letture()?.[0];if(x!=null)b.textContent=`Scrivi ${mostra(E,x)}`})};
+        ()=>{b=h('button',{type:'button',class:'cta',onclick:avanti},'Salta per ora');metti('tasti',T1.e,quieti([n>0&&['Indietro',()=>{tieni();domanda(n-1)}],['Tutto il foglio',()=>{tieni();indice()}]]),b);const x=T1.letture()?.[0];if(x!=null)b.textContent=`Scrivi ${mostra(E,x)}`})};
 
     /* ---- una domanda di teoria: su un foglio, o qui sotto. Si corregge dopo la consegna */
     const scritta=n=>{const{t}=V[n],d=B.teoria[t],box=h('textarea',{class:'appunto risposta-a','aria-label':'La tua risposta',placeholder:'Scrivi su un foglio, oppure qui.'});box.value=C.x[t]??'';
