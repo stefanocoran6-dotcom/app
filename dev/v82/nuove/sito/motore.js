@@ -258,7 +258,8 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const mostraPassi=(S,dove)=>{if(!S)return;dove.append(S);adatta(S);requestAnimationFrame(()=>S.closest('.lz-c')?.scrollBy({top:S.getBoundingClientRect().top-barra.getBoundingClientRect().bottom-64,behavior:calma?'auto':'smooth'}))};
   const quesito=(p,finita)=>{const giusta=p.opz.findIndex(o=>o[1]);let scelta=-1,sbagli=0;
     const T=p.opz.map((o,j)=>h('button',{type:'button',class:'opz',onclick:()=>{scelta=j;T.forEach((b,z)=>b.setAttribute('aria-pressed',String(z===j)));attivo()}},h('i',{},'ABC'[j]),h('span',{},testo(o[0]))));
-    const attivo=()=>cta('Controlla',controlla,{fermo:scelta<0});
+    // chi ha la calcolatrice nel piede (p.piede) mette il bottone accanto a lei
+    const attivo=()=>{if(!p.piede||st.tutto)return cta('Controlla',controlla,{fermo:scelta<0});const b=h('button',{type:'button',class:'cta',onclick:controlla},'Controlla');b.disabled=scelta<0;p.piede(b)};
     /* la soluzione, un passaggio alla volta: arriva dopo ogni risposta, o quando la chiedi. Il foglio sotto dice solo com'è andata */
     const chiusa=titolo=>{T.forEach((b,z)=>{b.disabled=true;b.removeAttribute('aria-pressed');b.classList.toggle('si',z===giusta)});
       foglio('si',titolo,righe(p.giusto),...((a)=>[a[0],a[1],[...(a[2]??[]),rallyRisponde()]])(finita(sbagli)));mostraPassi(soluzione(p),T[0].closest('.pagina,.chiedi'))};

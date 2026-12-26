@@ -63,7 +63,10 @@ def gioca(k,mazzo):
                         E=g.evaluate("([id,n])=>esercizio(D.stampi.find(s=>s.id===id),n)",[id,seme])
                         if pul(E['q']) not in pul(q('.lz-c').inner_text()): no('non è l’esercizio atteso')
                         if E['liv']==1:
-                            guarda('testo'); g.locator('.lz-c .piccolo').click(); guarda('passo')
+                            guarda('testo'); q('.lz-f .tas-c').click(); guarda('calcolatrice')
+                            d=g.evaluate("()=>{const r=document.getElementById('o').shadowRoot,d=r.querySelector('.lz-c .dom').getBoundingClientRect(),c=r.querySelector('.lz-c').getBoundingClientRect();return[d.top-r.querySelector('.lz-b').getBoundingClientRect().bottom,c.bottom-d.bottom]}")
+                            if min(d)<-1: no('con la calcolatrice aperta la domanda non si vede tutta',d)
+                            quieto('Dammi un passo'); guarda('passo')
                             for o in [o for o in E['opz'] if not o[1]]:
                                 q('.opz',has_text=o[0]).first.click(); cta(); 
                                 if pul(o[2]) not in pul(q('.lz-f').inner_text()): no('spiegazione diversa',o[0])

@@ -39,7 +39,7 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
     return pagina.querySelectorAll('.num-t,.num-s').length};
 
   // perc: la risposta è una percentuale. noti: i numeri già trovati, [nome, come si scrive]: si toccano invece di ricopiarli. dentro: sta nella pagina, non nel piede
-  const tastiera=({cambia,manda,aperta=false,unita='',inizio=null,perc=false,noti=[],dentro=false})=>{let s=inizio==null?'':cifre(inizio),finito=inizio!=null,letto=finito,intero=false,suoi=0,tieni=[],avviso='',festa=false;const conPerc=()=>perc&&/^-?[\d.]+%$/.test(s);
+  const tastiera=({cambia,manda,aperta=false,unita='',inizio=null,perc=false,noti=[],dentro=false,invito='Tocca e scrivi il numero'})=>{let s=inizio==null?'':cifre(inizio),finito=inizio!=null,letto=finito,intero=false,suoi=0,tieni=[],avviso='',festa=false;const conPerc=()=>perc&&/^-?[\d.]+%$/.test(s);
     const sopra=h('span',{class:'tas-s',tabindex:-1}),sotto=h('b',{class:'tas-v'}),fatti=h('div',{class:'tas-r'}),tasti=h('div',{class:'tas-t'}),viso=segno(muso(),'tas-m'),testi=h('span',{class:'tas-d'},sopra,sotto),detto=h('span',{class:'tas-a',role:'status'}),campo=h('button',{type:'button',class:'tas-c','aria-label':'La tua risposta',onclick:ev=>{if(eco(ev))return;const d=dentro&&e.closest('details');if(!d)return apri(!e.classList.contains('su'));d.open=false;d.firstChild.focus({preventScroll:true})}},viso,testi,h('i',{'aria-hidden':'true'}));
     const valore=()=>s?valuta(s):null;
     /* come si può leggere quello che c'è scritto: la prima lettura è quella che si mostra. Una percentuale si scrive 92,2 oppure 92,2% oppure 0,922; e 29,5 ÷ 32 è il 92,2% */
@@ -54,11 +54,11 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
     /* un numero intero in un tocco: pronto nella calcolatrice, preso dal testo, o dalla finanziaria. Se ne stavi scrivendo un altro prende il suo posto, il resto del conto rimane */
     const ULTIMO=/(?:\(-[\d.]+%?\)|[\d.]+%?)$/,togli=()=>{s=s.replace(intero?ULTIMO:/[\d.]+%?$/,'')};
     const usa=t=>{if(finito)s='';else togli();if(/[)%]$/.test(s))s+='*';finito=letto=festa=false;intero=true;avviso='';s+=t[0]==='-'?`(${t})`:t;scrivi()},bello=t=>punti(t).replace('-','−');
-    const scrivi=()=>{const v=valore(),solo=/^-?[\d.]*$/.test(s)||conPerc(),nuda=perc&&finito&&!letto&&Math.abs(v)<=1;sopra.replaceChildren(...(s&&!solo?bella(s):[]));sotto.replaceChildren(...(avviso?[h('em',{},avviso)]:!s?[aperta&&suoi&&!saputo&&h('small',{class:'dritta'},'Tocca i numeri nel testo',h('span',{},', o scrivili')),aperta?h('small',{class:'zero'},'0'):h('small',{},'Tocca e scrivi il numero')].filter(Boolean):solo?[(s[0]==='-'?'−':'')+punti(s.replace(/[-%]/g,''))+(v!=null&&!nuda?unita:'')]:enorme(v)?[h('small',{class:'zero'},v==null&&finora()||'…')]:[bello(cifre(v))]));
+    const scrivi=()=>{const v=valore(),solo=/^-?[\d.]*$/.test(s)||conPerc(),nuda=perc&&finito&&!letto&&Math.abs(v)<=1;sopra.replaceChildren(...(s&&!solo?bella(s):[]));sotto.replaceChildren(...(avviso?[h('em',{},avviso)]:!s?[aperta&&suoi&&!saputo&&h('small',{class:'dritta'},'Tocca\u00a0i\u00a0numeri nel\u00a0testo',h('span',{},', o\u00a0scrivili')),aperta?h('small',{class:'zero'},'0'):h('small',{},invito)].filter(Boolean):solo?[(s[0]==='-'?'−':'')+punti(s.replace(/[-%]/g,''))+(v!=null&&!nuda?unita:'')]:enorme(v)?[h('small',{class:'zero'},v==null&&finora()||'…')]:[bello(cifre(v))]));
       const prima=tieni.filter(t=>!(finito&&t===s));fatti.replaceChildren(...prima.map(t=>tasto('','Usa '+punti(t),()=>usa(t),bello(t))),...noti.map(([nome,t])=>tasto('noto',`${nome}: usa ${punti(t)}`,()=>usa(t),h('small',{},corto(nome)),bello(t))));fila(!!(prima.length||noti.length)&&e.classList.contains('su'));fatti.classList.toggle('taglia',fatti.scrollWidth>fatti.clientWidth+1);
       e.dataset.f=avviso?'triste':festa?'felice':s&&!finito?'pensa':'calmo';posto();cambia(letture()?.[0]??null)};
-    // «Il prezzo di oggi» su un'etichetta è «Prezzo di oggi»: così ce ne stanno due
-    const corto=t=>{const q=t.replace(/^(Il|Lo|La|I|Gli|Le) |^L[’']/,'');return q[0].toUpperCase()+q.slice(1)};
+    // «Il prezzo di oggi» su un'etichetta è «Prezzo di oggi»: così ce ne stanno due. Una frase intera («Il primo versamento rende…») resta com'è
+    const corto=t=>{if(t.split(' ').length>5)return t;const q=t.replace(/^(Il|Lo|La|I|Gli|Le) |^L[’']/,'');return q[0].toUpperCase()+q.slice(1)};
     // quando sopra lo schermo arriva la fila dei numeri pronti la cassa cresce: se la domanda si vedeva, si sposta e resta intera
     const fila=si=>{if(fatti.hidden===!si)return;const d=e.closest('.lz')?.querySelector('.numero-e .dom'),c=d?.closest('.lz-c').getBoundingClientRect(),r=d?.getBoundingClientRect(),vista=si&&d&&r.bottom<=c.bottom&&r.top>=c.top;fatti.hidden=!si;e.classList.toggle('con',si);if(vista)d.scrollIntoView({block:'nearest'})};
     // per tenersi Rally accanto il numero si fa un poco più piccolo, poi più stretto. Se il conto è lungo lui si abbassa e lascia tutto il posto, e all'uguale torna su
@@ -118,6 +118,8 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
     return h('details',{class:'calc nuova',ontoggle:e=>{if(!e.target.open)return;T1.segna();e.target.scrollIntoView({block:'nearest'})}},h('summary',{},h('span',{class:'tas-c'},segno(muso(),'tas-m'),h('b',{class:'tas-d'},'Calcolatrice'),h('i',{'aria-hidden':'true'}))),T1.e)};
   /* un numero scritto in una riga, pronto per la tastiera: «2,40 €» è 2.4, «4,8%» è 4.8%. Se la riga ne ha più di uno non si sa quale serve, e si lascia stare */
   const daRiga=t=>{const N=String(t).replace(/\{,\}/g,',').replace(/\\%/g,'%').match(/[-−]?\d[\d.]*(?:,\d+)?%?/g)??[];if(N.length!==1)return null;const p=N[0].endsWith('%'),v=leggi(N[0].replace('%',''))[0];return v==null?null:cifre(v)+(p?'%':'')};
+  // un passo regalato lascia i suoi numeri pronti sulla calcolatrice
+  const regala=(T1,P)=>(P[2]??[]).forEach((f,j)=>{const t=f.includes('=')&&daRiga(f.slice(f.lastIndexOf('=')+1));if(t)T1.noto(P[3]?.[j]||P[0],t)});
   const noto=E=>[E.t,cifre(+E.ris.toFixed(E.u==='%'?4:6))+(E.u==='%'?'%':'')];
   const mostra=(E,v)=>E.u==='%'?fmt(v,'p2'):E.u==='volte'?fmt(v,'volta|volte'):fmt(v,Math.abs(v-Math.round(v))<.005?'e0':'e2');
 
@@ -138,7 +140,7 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
   /* un esercizio in cui si scrive il numero. dopo(aiutato): che cosa succede quando è giusto */
   const numero=(E,{sotto=[],p,dopo,soluzione,nome,cartello,noti=[],disegno})=>{let visti=0,errati=0,b;const lista=h('ol',{class:'passetti stretti'}),ultimo=E.passi.length-1;lista.hidden=true;
     const T1=tastiera({unita:E.u==='%'?'%':'\u00a0'+E.u,perc:E.u==='%',noti,manda:()=>b&&!b.disabled&&b.click(),cambia:v=>{if(!b)return;b.disabled=v==null;b.textContent=v==null?'Controlla':`Controlla: ${mostra(E,v)}`}});
-    const passo=()=>{if(visti>=ultimo)return soluzione(true);lista.hidden=false;const P=E.passi[visti++];lista.append(passetto(P));(P[2]??[]).forEach((f,j)=>{const t=f.includes('=')&&daRiga(f.slice(f.lastIndexOf('=')+1));if(t)T1.noto(P[3]?.[j]||P[0],t)});adatta(lista);T1.apri(false);piedi();segui(lista.lastChild)};
+    const passo=()=>{if(visti>=ultimo)return soluzione(true);lista.hidden=false;const P=E.passi[visti++];lista.append(passetto(P));regala(T1,P);adatta(lista);T1.apri(false);piedi();segui(lista.lastChild)};
     const aiuti=()=>[[visti>=ultimo?'Guarda la soluzione':visti?'Un altro passo':'Dammi un passo',passo],errati>1&&visti<ultimo&&['Guarda la soluzione',()=>soluzione(true)]];
     const piedi=()=>{const q=quieti(aiuti());if(q.children[1])q.classList.add('due');b=h('button',{type:'button',class:'cta',onclick:()=>controlla()},'Controlla');metti('tasti',T1.e,q,b);const v=T1.letture()?.[0];b.disabled=v==null;if(v!=null)b.textContent=`Controlla: ${mostra(E,v)}`};
     const controlla=()=>{const L=T1.letture();if(!L)return;const g=giudica(E,L),detto=mostra(E,L[0]);segnaScelta(detto,g.ok);
@@ -166,10 +168,12 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
     const apri=(id,altri)=>{const s=S.find(x=>x.id===id);semi[id]=altri||stato[id]?.p?(info.palestra.seme?.(id)??nuovo()):semi[id]??0;const E=esercizio(s,semi[id]),p={k:'esercizio',titolo:E.t};p.perRally=perRally(E);barra(E);
       const vai=a=>{salva(id,{n:(stato[id]?.n??0)+1,s:a?stato[id]?.s??0:1,p:1});barra(E);const q=prossimo(id);
         foglio('si',a?'Adesso sì.':'Giusto.',[testo(a?`${E.detto}. Rifallo con altri numeri, senza aiuti: è lì che lo impari.`:`${E.detto}. ${E.trucco}`)],...(a?['Rifallo con altri numeri',()=>apri(id,true)]:[q?'Il prossimo':'Torna agli esercizi',()=>q?apri(q.id):elenco()]),[a?['Torna agli esercizi',elenco]:['Altri numeri',()=>apri(id,true)],['Guarda il conto',()=>soluzione(E)],rallyRisponde()])};
-      if(E.liv===1){let aiutato=0;const lista=h('ol',{class:'passetti stretti',hidden:true}),q=quesito({q:E.q,opz:E.opz,giusto:`${E.passi.at(-1)[0]}: ${E.passi.at(-1)[2].at(-1)}`,indizio:E.passi[0][1]},sbagli=>{p.risolto=true;const a=sbagli+aiutato;salva(id,{n:(stato[id]?.n??0)+1,s:a?stato[id]?.s??0:1,p:1});barra(E);const z=prossimo(id);
+      if(E.liv===1){let aiutato=0,b;const lista=h('ol',{class:'passetti stretti',hidden:true}),T1=tastiera({invito:'Calcolatrice',manda:()=>b&&!b.disabled&&b.click(),cambia(){}});
+        // la calcolatrice sta nel piede come negli altri esercizi: la domanda resta in vista, e il risultato sullo schermo mentre scorri le risposte
+        const piede=x=>{b=x;metti('tasti',T1.e,quieti([aiutato<E.passi.length-1&&[aiutato?'Un altro passo':'Dammi un passo',passo]]),b)},passo=()=>{const P=E.passi[aiutato++];lista.hidden=false;lista.append(passetto(P));regala(T1,P);adatta(lista);T1.apri(false);piede(b);segui(lista.lastChild)};
+        const q=quesito({piede,q:E.q,opz:E.opz,giusto:`${E.passi.at(-1)[0]}: ${E.passi.at(-1)[2].at(-1)}`,indizio:E.passi[0][1]},sbagli=>{p.risolto=true;const a=sbagli+aiutato;salva(id,{n:(stato[id]?.n??0)+1,s:a?stato[id]?.s??0:1,p:1});barra(E);const z=prossimo(id);
             return a?['Rifallo con altri numeri',()=>apri(id,true),[['Torna agli esercizi',elenco],['Guarda il conto',()=>soluzione(E)]]]:[z?'Il prossimo':'Torna agli esercizi',()=>z?apri(z.id):elenco(),[['Altri numeri',()=>apri(id,true)],['Guarda il conto',()=>soluzione(E)]]]});
-        const n=()=>{lista.hidden=false;lista.append(passetto(E.passi[aiutato++]));adatta(lista);segui(lista.lastChild);if(aiutato>=E.passi.length-1)passo.remove()},passo=h('button',{type:'button',class:'piccolo',onclick:n},'Dammi un passo');
-        return schermo('usa numero-e',p,[cornice(),pagina(h('h1',{class:'medio'},E.t),h('p',{class:'dati'},testo(E.x)),q.nodi,lista,passo,cassa())],q.attivo)}
+        return schermo('usa numero-e',p,[cornice(),pagina(h('h1',{class:'medio'},E.t),h('p',{class:'dati'},testo(E.x)),q.nodi,lista)],q.attivo)}
       numero(E,{p,dopo:({aiuti,errati})=>vai(aiuti+errati),soluzione:()=>{salva(id,{p:1});soluzione(E)}})};
     const soluzione=E=>{barra(E);schermo('nome',{k:'esercizio',titolo:E.t,risolto:true,perRally:perRally(E)},[cornice(),pagina(h('small',{class:'cartello'},E.t),h('p',{class:'dati'},testo(E.x)),h('h1',{},`Come si arriva a ${E.detto}`),spiegata(E))],()=>cta('Rifallo con altri numeri',()=>apri(E.id,true),{altre:[['Torna agli esercizi',elenco],rallyRisponde()]}))};
     if(st.tutto)return S.forEach(s=>soluzione(esercizio(s,0)));
