@@ -60,5 +60,5 @@ def costruisci(f):
     global DOVE
     STAMPI.clear(); CASI.clear(); LEGGI.clear(); APPELLI.clear(); DOVE=STAMPI
     exec(compile(open(f,encoding='utf-8').read(),f,'exec'),{'__name__':'palestra'})
-    liv=[s['liv'] for s in STAMPI]; assert [liv.count(k) for k in(1,2,3)]==[4,4,4],liv; assert len(CASI)==1 and len(CASI[0]['domande'])==5 and len(LEGGI)==2
+    liv=[s['liv'] for s in STAMPI]; assert all(4<=liv.count(k)<=6 for k in(1,2,3)),liv; assert len(CASI)==1 and len(CASI[0]['domande'])==5 and len(LEGGI)==2
     return dict(stampi=list(STAMPI),caso=CASI[0],leggi=list(LEGGI),**({'appello':APPELLI[0]} if APPELLI else {}))

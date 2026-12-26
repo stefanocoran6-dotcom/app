@@ -83,6 +83,23 @@ stampo('crescita-roe',1,"Da dove viene la crescita",4,"tasso di crescita sosteni
  altra="(lambda p:100*((p+p*R/100*(100-k)/100)*R/100-p*R/100)/(p*R/100))(250.0)")
 
 # ------------------------------------------------------------------ medi: il numero lo scrivi tu
+stampo('prezzo-atteso',2,"Che prezzo hanno in testa",1,"prezzo atteso implicito nel prezzo di mercato",[
+  veste("Gelsomaro è una società di traghetti. Oggi un'azione costa {P|e2}, e tra un anno paga {D|e2} di dividendo. Chi la compra a quel prezzo vuole guadagnare {r|il} l'anno.","A che prezzo pensa di rivenderla tra un anno, subito dopo il dividendo?"),
+  veste("Una società fa caschi da bici. In Borsa un'azione costa {P|e2}. Tra un anno il dividendo è {D|e2}. Chi compra chiede {r|il} l'anno.","Quale prezzo ci si aspetta tra un anno, appena pagato il dividendo?"),
+  veste("Compri oggi un'azione a {P|e2}. Tra un anno incassi {D|e2} di dividendo, e lo stesso giorno la vendi. In tutto vuoi guadagnare {r|il}.","A quanto la devi vendere, almeno?")],
+ num=dict(D=(.5,3,.1),P=(10,70,.5),r=(6,13,.5)),primo=dict(D=1,P=20,r=10),se=["100*D/P>=1.5","100*D/P<=min(8,r-1)","arr(P*q,6)==s"],
+ calc=dict(q="1+r/100",s="arr(P*q,2)",ris="arr(s-D,2)"),tol="0.01",
+ passi=[("Quanto deve avere tra un anno","Chi paga {P|e2} e vuole {r|il} in più deve ritrovarsi una cifra più alta.",r"@P|n2@\times@q|x@=@s|n2@","€"),
+  ("Togli il dividendo","Una parte arriva dal dividendo. Il resto lo deve dare la vendita.",r"@s|n2@-@D|n2@=@ris|n2@","€")],
+ errori=[("s","Questo è tutto quello che deve avere tra un anno. Una parte è il dividendo, {D|e2}: toglila."),
+  ("arr(s+D,2)","Hai aggiunto il dividendo. Ma è già una parte del guadagno: alla vendita resta da coprire di meno."),
+  ("arr((P-D)*q,2)","Hai tolto il dividendo dal prezzo di oggi. Arriva tra un anno: prima fai crescere {P|e2}, poi lo togli."),
+  ("arr(P/q-D,2)","Hai diviso. Ma qui vai da oggi a tra un anno: i soldi crescono, quindi si moltiplica."),
+  ("arr(P*q-D/q,2)","Hai portato a oggi il dividendo. Arriva lo stesso giorno della vendita: si toglie così com'è.")],
+ forma=[("con le lettere",r"\D{P_1}=\A{P_0}\,(1+\C{r})-\B{D_1}")],legenda=lettere("P_0","D_1","r",("P_1","il prezzo tra un anno, dopo il dividendo")),
+ prova=("Rifai la strada al contrario: dividendo e vendita insieme, riportati a oggi, devono fare {P|e2}.",[("oggi",r"@s|n2@\div@q|x@=@P|n2@","€")]),trucco="Fai crescere quello che paghi, poi togli il dividendo.",
+ ind="Quanto deve ritrovarsi in tutto, tra un anno?",altra="P*(1+r/100)-D")
+
 stampo('tra-anni',2,"Il prezzo tra qualche anno",3,"prezzo atteso all'anno n, terminal value",[
   veste("Ferrochiaro fa binari. Tra un anno paga {D|e2} per azione, e poi il dividendo cresce {g|del} l'anno, per sempre. I soci chiedono {r|il} l'anno.","Quale sarà il prezzo giusto tra {n} anni, subito dopo il dividendo di quell'anno?"),
   veste("Compri oggi un'azione di una società di lavanderie. La vuoi vendere tra {n} anni, appena incassato il dividendo di quell'anno. Il prossimo dividendo è {D|e2}, tra un anno, e poi cresce {g|del} l'anno, per sempre. Chi compra chiede {r|il} l'anno.","A quanto la puoi vendere?"),

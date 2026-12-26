@@ -51,7 +51,7 @@ def esercizio(E,intero=True):
     if E.get('nota'): P('Nella vita vera:',E['nota'][0],'('+E['nota'][1]+')')
 def numeri(parti,giri=(0,11,23)):
     "le domande legate di un compito, con i numeri: la prima volta e poi altri due"
-    open('/tmp/_te2.mjs','w').write(f"import {{readFileSync}} from 'node:fs';import {{esercizio}} from '{SITO}/stampi.js';const D=JSON.parse(readFileSync(0,'utf8'));console.log(JSON.stringify(D.map(s=>{json.dumps(giri)}.map(n=>esercizio(s,n)))))")
+    open('/tmp/_te2.mjs','w').write(f"import {{readFileSync}} from 'node:fs';import {{esercizio}} from '{SITO}/stampi.js';const D=JSON.parse(readFileSync(0,'utf8'));console.log(JSON.stringify(D.map(s=>{json.dumps(giri)}.map(n=>esercizio(s,n,D)))))")
     return json.loads(subprocess.run(['node','/tmp/_te2.mjs'],input=json.dumps(parti),capture_output=True,text=True,check=True).stdout)
 def compito(parti):
     for j,V in enumerate(numeri(parti)): P(f"\n**Domanda {'abcdef'[j]}: {V[0]['t']}**"); esercizio(V[0])

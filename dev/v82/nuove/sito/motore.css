@@ -562,7 +562,7 @@
 
 /* finita: il posto del capitolo, con un altro po' di colore, e che cosa sai adesso */
 .lz .apre.fuori-e{padding-bottom:0;height:min(300px,42vh);display:flex;flex-direction:column}
-.fuori-e .posto-e{position:absolute;left:0;right:0;bottom:calc(max(var(--mezzo,50vw)*2,min(300px,42vh)*393/380)*.107 - 6px);display:flex;justify-content:center;align-items:flex-end;gap:4px;max-width:none}
+.fuori-e .posto-e{position:absolute;left:0;right:0;bottom:min(36px,calc(max(var(--mezzo,50vw)*2,min(300px,42vh)*393/380)*.107 - 6px));display:flex;justify-content:center;align-items:flex-end;gap:4px;max-width:none}
 .casa-e{position:relative}
 .casa-e.piena>svg{animation:gonfia-e .5s ease-in-out;transform-origin:50% 100%}
 @keyframes gonfia-e{40%{transform:scale(1.050,1.030)}}
@@ -763,7 +763,7 @@
 /* la riga disegnata: le bambole e le monete dicono la stessa cosa della formula */
 .ug{margin:1px 0 5px}.ug svg{display:block;max-width:100%;height:auto}.ug svg text{font-family:Bricolage,system-ui,sans-serif;fill:#121b2f}.dice .ug{margin:4px 0 0}
 .dm{position:relative;font-size:19px;padding:3px 0 5px;min-height:34px}.dm .katex-html>.base{margin-block:.2em}.dm-r+.dm-r{margin-top:7px}.dm>div:not(.copre){overflow-x:auto;overflow-y:hidden;padding-block:3px}
-.protocollo[data-modo=l] li:not([data-modo]) .num,.protocollo[data-modo=n] li:not([data-modo]) .let,.dimo li[data-modo=l] .num,.dimo li[data-modo=n] .let{display:none}.dimo .num{color:#1d4fa3}
+.protocollo[data-modo=l] li:not([data-modo]) .num,.protocollo[data-modo=n] li:not([data-modo]) .let,.dimo li[data-modo=l] .num,.dimo li[data-modo=n] .let{display:none}.dimo .num{color:#1d4fa3}.dimo .dn{display:block;margin-top:5px;font:600 14.5px/1.32 Bricolage,system-ui,sans-serif;white-space:normal}
 .gira>.dm{cursor:pointer}.gira-i{position:absolute;right:-11px;top:50%;margin-top:-10px;color:#7f8bb8;line-height:0}.gira[data-modo] .gira-i{color:#1d4fa3}.coperta .gira-i{display:none}
 .giro-d{font-size:15px;color:#4b5670;font-weight:600;margin-top:-6px!important}
 .dice.piccolo-d{flex-wrap:wrap}.piccolo-d>p{flex:1 1 0;min-width:0}

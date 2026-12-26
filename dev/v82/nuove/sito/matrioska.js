@@ -116,7 +116,7 @@ export function uguaglianza(t){
   return fresco(`<svg viewBox="0 0 ${Math.ceil(x+4)} ${G+4}" width="${Math.ceil(x+4)}" height="${G+4}" role="img" aria-label="${[...t].map(q=>LETTO[q]??'').join(' ')}">${b}</svg>`)}
 
 /* ---- 4. la linea del tempo di un compito: f.date=[[quando,[[chi,scritta],…]],…], f.qui=la data della domanda. chi: o un dividendo, A B C un prezzo. La cosa da trovare è «?».
-   f.arco='rende': tra la prima data e la seconda c'è una freccia con il punto di domanda */
+   f.arco='rende ?': tra la prima data e la seconda c'è una freccia con quella scritta sopra */
 export function tempo(f,c){
   const W=330,G=84,N=f.date.length,X=i=>N>1?36+i*(W-100)/(N-1)+(i&&i<N-1?-4:0):W/2;let b=piano(8,W-8,G);const s=.29;
   f.date.forEach(([quando,cose],i)=>{const x=X(i),qui=f.qui===i,q=x-((cose.length-1)*44)/2,lp=quando.length*7.2+20,xp=Math.max(lp/2+3,Math.min(W-lp/2-3,x));
@@ -125,5 +125,5 @@ export function tempo(f,c){
     cose.forEach(([chi,t],j)=>{const xx=q+j*46-(cose.length>1?1:0),domanda=t==='?',scritta=domanda?'':riempi(t,c);
       if(chi==='o')b+=moneta(xx,G-17,16.5)+tx(xx,G-42,scritta,M,'font-size:14.5px;font-weight:800');
       else{b+=g(`translate(${n(xx)} ${G}) scale(${s})`,bambola(CHI[chi]));if(domanda)b+=vol(el(xx,14,13),'viola',{luce:[2,2]})+tx(xx,20,'?',M,'font-size:17px;font-weight:850;fill:#fff');else b+=tx(xx,G-66,scritta,M,'font-size:14.5px;font-weight:800')}})});
-  if(f.arco){const a=X(0)+26,z=X(1)-60,m=(a+z)/2;b+=`<path d="M${n(a)} ${G-34}Q${n(m)} ${G-64} ${n(z)} ${G-38}" stroke="#9C7DF0" stroke-width="4" fill="none" stroke-linecap="round"/>`+p(`M${n(z+7)} ${G-32}L${n(z-9)} ${G-34}L${n(z+1)} ${G-47}Z`,'#9C7DF0')+vol(rr(m-31,G-68,62,25,12.5),'viola',{luce:[2,2]})+tx(m-1,G-50.5,f.arco+' ?',M,'font-size:13.5px;font-weight:800;fill:#fff')}
+  if(f.arco){const a=X(0)+26,z=X(1)-60,m=(a+z)/2,detto=riempi(f.arco,c),la=detto.length*7.6+9;b+=`<path d="M${n(a)} ${G-34}Q${n(m)} ${G-64} ${n(z)} ${G-38}" stroke="#9C7DF0" stroke-width="4" fill="none" stroke-linecap="round"/>`+p(`M${n(z+7)} ${G-32}L${n(z-9)} ${G-34}L${n(z+1)} ${G-47}Z`,'#9C7DF0')+vol(rr(m-la/2,G-68,la,25,12.5),'viola',{luce:[2,2]})+tx(m-1,G-50.5,detto,M,'font-size:13.5px;font-weight:800;fill:#fff')}
   return fresco(`<svg viewBox="0 0 ${W} ${G+38}" role="img" aria-label="${f.date.map(([q,C])=>q+': '+(C.map(([k,t])=>(k==='o'?'dividendo ':'prezzo ')+(t==='?'?'da trovare':riempi(t,c))).join(' e ')||'niente')).join('; ')}">${b}</svg>`)}

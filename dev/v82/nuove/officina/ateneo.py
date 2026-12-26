@@ -91,18 +91,19 @@ MATE={k:v for k,v in SCR.AMB.items() if k not in('E','P','N')}; MATE.update(all=
 def _prova(e,c,dove):
     try: return eval(e,{'__builtins__':{},**MATE},dict(c)) if not re.search(r'\b(?:for|lambda)\b',e) else eval(e,{'__builtins__':{},**MATE,**c})
     except Exception as x: guaio(dove,f'non riesco a calcolare «{e}»: {type(x).__name__} {x}')
-def riga(tex,regola,x,num=None,scegli=None,vale=None,chiede=None,fig=None):
+def riga(tex,regola,x,num=None,scegli=None,vale=None,chiede=None,fig=None,dn=None):
     """una riga della dimostrazione.
     tex    la riga, in LaTeX. Se le formule sono due ([prima, seconda]) stanno una sotto l'altra; anche num può averne due
     regola che cosa la permette: «per H1», «definizione», «sostituzione», «algebra», «limite», «derivata»
     x      la frase che la spiega: che cosa ho fatto e perché posso farlo
     num    la stessa riga con i numeri dell'esempio, in LaTeX
+    dn     due parole sotto i numeri: quanto vale n, da dove viene un totale
     vale   la prova: una tupla di espressioni Python che devono valere uguale, oppure una condizione vera. Si calcola con tutti i numeri di «con»
     scegli le righe sbagliate fra cui scegliere: [(tex, perché no), …] oppure [(tex, perché no, espressione che NON deve valere come quella giusta), …]
     chiede la domanda da fare quando si sceglie, se «Quale riga viene adesso?» non basta
     fig    la stessa riga, disegnata: A il prezzo di oggi, B tra un anno, C l'ultimo prezzo, o un dividendo, * tutta la fila, C>0 il prezzo che sparisce. Per esempio A=o+B"""
     if fig: assert re.fullmatch(r'[ABCo*+=>0]+',fig),f'disegno della riga: «{fig}»'
-    return dict(tex=tex,regola=regola,x=x,num=num,scegli=scegli,vale=vale,chiede=chiede,fig=fig)
+    return dict(tex=tex,regola=regola,x=x,num=num,scegli=scegli,vale=vale,chiede=chiede,fig=fig,dn=dn)
 def dimostra(titolo,tesi,dice,righe,ricorda,x=None,sotto=(),prova=None,con=(),calc=None,segni=None):
     """titolo  che cosa si dimostra, detto a parole
     tesi, dice la formula da dimostrare e come si legge
@@ -138,7 +139,7 @@ def dimostra(titolo,tesi,dice,righe,ricorda,x=None,sotto=(),prova=None,con=(),ca
         for t in [r['tex'],r['num']]:
             for f in (t if isinstance(t,(list,tuple)) else [t]) if t else (): controlla_tex(f,d)
     return dict(k='dimostra',_uni=1,**_p(titolo=T(titolo),x=T(x) if x else None,tesi=_p(tex=tesi,dice=T(dice)),segni=[[a,T(b)] for a,b in segni] if segni else None,vale=[T(v) for v in sotto] or None,
-        passaggi=[_p(tex=r['tex'],regola=T(r['regola']),x=T(r['x']),num=r['num'],chiede=T(r['chiede']) if r['chiede'] else None,fig=r['fig'],scegli=[dict(tex=o[0],x=T(o[1])) for o in r['scegli']] if r['scegli'] else None) for r in righe],
+        passaggi=[_p(tex=r['tex'],regola=T(r['regola']),x=T(r['x']),num=r['num'],dn=T(r['dn']) if r['dn'] else None,chiede=T(r['chiede']) if r['chiede'] else None,fig=r['fig'],scegli=[dict(tex=o[0],x=T(o[1])) for o in r['scegli']] if r['scegli'] else None) for r in righe],
         verifica=T(prova) if prova else None,ricorda=T(ricorda)))
 def _corto(c): return ', '.join(f'{k}={v:.4g}' if isinstance(v,(int,float)) else f'{k}=…' for k,v in list(c.items())[:7])
 
