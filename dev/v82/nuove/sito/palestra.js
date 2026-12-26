@@ -57,26 +57,32 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
     const scrivi=()=>{const v=valore(),solo=/^-?[\d.]*$/.test(s)||conPerc(),nuda=perc&&finito&&!letto&&Math.abs(v)<=1;const dritta=!s&&aperta&&suoi&&!saputo;sopra.classList.toggle('vuota',!s);sopra.replaceChildren(...(s&&!solo?bella(s):finito&&scritto?[...bella(scritto),' =']:!s&&aperta&&!dritta&&!dentro&&unita?[chiede]:[]));
       sotto.replaceChildren(...(avviso?[h('em',{},avviso)]:!s?[dritta?h('small',{class:'dritta'},'Tocca\u00a0i\u00a0numeri nel\u00a0testo',', o\u00a0scrivili'):aperta?h('small',{class:'zero'},'0'):h('small',{},invito)]:solo?[(s[0]==='-'?'−':'')+punti(s.replace(/[-%]/g,''))+(v!=null&&!nuda?unita:'')]:enorme(v)?[h('small',{class:'zero'},v==null&&finora()||'…')]:[bello(cifre(v))]));
       const prima=tieni.filter(t=>!(finito&&t===s));fatti.replaceChildren(...prima.map(t=>tasto('','Usa '+punti(t),()=>usa(t),bello(t))),...noti.map(([nome,t])=>tasto('noto',`${nome}: usa ${punti(t)}`,()=>usa(t),h('small',{},corto(nome)),bello(t))));fila(!!(prima.length||noti.length)&&e.classList.contains('su'));fatti.classList.toggle('taglia',fatti.scrollWidth>fatti.clientWidth+1);
-      e.dataset.f=avviso?'triste':festa?'felice':s&&!finito?'pensa':'calmo';posto();cambia(letture()?.[0]??null)};
+      campo.setAttribute('aria-label',(dentro?'Calcolatrice':'La tua risposta')+(s?`: ${sotto.textContent}`:''));e.dataset.f=avviso?'triste':festa?'felice':s&&!finito?'pensa':'calmo';posto();cambia(letture()?.[0]??null)};
     // «Il prezzo di oggi» su un'etichetta è «Prezzo di oggi»: così ce ne stanno due. Una frase intera («Il primo versamento rende…») resta com'è
     const corto=t=>{if(t.split(' ').length>5)return t;const q=t.replace(/^(Il|Lo|La|I|Gli|Le) |^L[’']/,'');return q[0].toUpperCase()+q.slice(1)};
     // quando sopra lo schermo arriva la fila dei numeri pronti la cassa cresce: se la domanda si vedeva, si sposta e resta intera
     const fila=si=>{if(fatti.hidden===!si)return;const d=e.closest('.lz')?.querySelector('.numero-e .dom'),c=d?.closest('.lz-c').getBoundingClientRect(),r=d?.getBoundingClientRect(),vista=si&&d&&r.bottom<=c.bottom&&r.top>=c.top;fatti.hidden=!si;e.classList.toggle('con',si);if(vista)d.scrollIntoView({block:'nearest'})};
     // per tenersi Rally accanto il numero si fa un poco più piccolo, poi più stretto. Se il conto è lungo lui si abbassa e lascia tutto il posto, e all'uguale torna su
     const posto=()=>{const l=testi.clientWidth;if(!l)return;if(sotto.firstChild?.className==='dritta'){sotto.style.setProperty('--z',1);sotto.classList.remove('stretto');e.classList.remove('basso');return}const k=sotto.classList,p=sopra.classList,largo=()=>sotto.offsetWidth+1,con=l-viso.offsetWidth+3;
-      // prima si stringe il conto. Dopo l'uguale Rally torna sempre su: se il conto di prima non ci sta accanto a lui, si toglie
-      p.remove('stretto');if(sopra.scrollWidth>con)p.add('stretto');if(finito&&sopra.scrollWidth>con){sopra.replaceChildren();p.remove('stretto')}const a=sopra.scrollWidth;sotto.style.setProperty('--z',1);k.remove('stretto');
+      // prima si stringe il conto. Se è lungo lui resta giù anche dopo l'uguale: quello che hai scritto si deve poter ricontrollare
+      p.remove('stretto');if(sopra.scrollWidth>con)p.add('stretto');const a=sopra.scrollWidth;sotto.style.setProperty('--z',1);k.remove('stretto');
       const min=(avviso?19.800:21)/parseFloat(getComputedStyle(sotto).fontSize),sta=(b,q)=>b*(k.contains('stretto')?min:Math.max(min,.86))<=q;let b=largo(),q=con,su=avviso||a<=con;
       if(su&&!sta(b,q)){k.add('stretto');b=largo();su=sta(b,q)}if(!su){k.remove('stretto');b=largo();q=l-4;if(!sta(b,q)){k.add('stretto');b=largo()}}
       if(su)e.style.setProperty('--da',e.classList.contains('basso')?'112px':'0px');e.classList.toggle('basso',!su);sopra.classList.toggle('taglia',a>q);sotto.style.setProperty('--z',Math.min(1,q/b).toFixed(3));sopra.scrollLeft=9999};
     const FUN=/(ln|rad|exp)\($/;
-    const batti=t=>{festa=false;avviso='';
-      if(t==='C')s='';else if(t==='<')s=finito&&scritto?scritto:FUN.test(s)?s.replace(FUN,''):s.slice(0,-1); // appena dopo l'uguale torna il conto, da correggere
+    /* √x, eˣ e ln prendono il numero appena scritto, come sulla calcolatrice grande: 9 √x è √(9). Vale anche per una parentesi chiusa, e il meno davanti è del numero: −0,05 eˣ.
+       Se prima non c'è un numero aprono la parentesi, come sulla carta */
+    const veste=t=>{let i=s.length;while(s[i-1]==='%')i--;if(s[i-1]===')'){let n=0;do n+=s[--i]===')'?1:s[i]==='('?-1:0;while(n&&i);i-=/(?:ln|rad|exp)?$/.exec(s.slice(0,i))[0].length}else while(/[\d.]/.test(s[i-1]??''))i--;
+      if(s[i-1]==='-'&&(i===1||/[(+\-*/^]/.test(s[i-2])))i--;const q=s.slice(i);return s.slice(0,i)+t+(/^\(.*\)$/.test(q)?q.slice(1,-1):q)+')'};
+    // √x apre già la sua parentesi: chi preme anche «(», come sulla carta, non ne trova due. Per averne due davvero si preme un'altra volta
+    let nudo='',giaAperta=false;
+    const batti=t=>{const senza=nudo,fun=FUN.test(t),doppia=giaAperta&&t==='(';nudo='';giaAperta=false;if(doppia)return;festa=false;avviso='';
+      if(t==='C')s='';else if(t==='<')s=senza||(finito&&scritto?scritto:FUN.test(s)?s.replace(FUN,''):s.slice(0,-1)); // appena dopo l'uguale torna il conto, da correggere; dopo una funzione torna il numero
       else if(t==='='){const v=valore();if(s&&enorme(v))avviso=manca();else if(v!=null&&!/^-?[\d.]*$/.test(s)&&!conPerc()){scritto=s;s=cifre(v);letto=intero=false;tieni=[s,...tieni.filter(x=>x!==s)].slice(0,5);finito=festa=true}scrivi();detto.textContent=sotto.textContent;return}
-      else{const op=/^[+\-*/^%]$/.test(t);if(finito&&!op&&t!==')')s='';if(intero&&/^[\d.]$/.test(t))togli();
+      else{const op=/^[+\-*/^%]$/.test(t);if(finito&&!op&&!fun&&t!==')')s='';if(intero&&/^[\d.]$/.test(t))togli();
         if(t==='.'){const u=/[\d.]*$/.exec(s)[0];if(u.includes('.'))return scrivi();if(!u)s+='0'}
         if(/^[+*/^%)]$/.test(t)&&!s)return scrivi();if(/^[+*/^]$/.test(t)&&/[+\-*/^]$/.test(s))s=s.replace(/[+\-*/^]+$/,'');
-        if(/^\d$/.test(t))s=s.replace(/(^|[^\d.])0$/,'$1');if((/^\d$/.test(t)||t==='.')&&/[)%]$/.test(s))s+='*';if((t==='('||FUN.test(t))&&/[\d.)%]$/.test(s))s+='*';s+=t}
+        if(/^\d$/.test(t))s=s.replace(/(^|[^\d.])0$/,'$1');if((/^\d$/.test(t)||t==='.')&&/[)%]$/.test(s))s+='*';if(fun&&/[\d.)%]$/.test(s)){nudo=s;s=veste(t)}else{if(t==='('&&/[\d.)%]$/.test(s))s+='*';s+=t;giaAperta=fun}}
       finito=letto=intero=false;scritto='';scrivi()};
     // gli occhi vanno dove tocchi, poi tornano sul conto
     let torna;const guarda=b=>{if(calma)return;const a=viso.getBoundingClientRect(),r=b.getBoundingClientRect(),x=r.left+r.width/2-a.left-a.width/2,y=r.top+r.height/2-a.top-a.height/2,l=Math.hypot(x,y)||1;viso.style.setProperty('--x',(x/l*4).toFixed(1)+'px');viso.style.setProperty('--y',(y/l*4).toFixed(1)+'px');clearTimeout(torna);torna=setTimeout(()=>{viso.style.removeProperty('--x');viso.style.removeProperty('--y')},420)};
@@ -86,7 +92,7 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
     let primo=null;const dita=[],eco=ev=>ev.isTrusted&&dita.some(([x,y,t])=>performance.now()-t<500&&Math.hypot(ev.clientX-x,ev.clientY-y)<16);
     const tasto=(cl,nome,f,...et)=>{const b=h('button',{type:'button',class:cl,'aria-label':nome},h('span',{class:'et'},...et.flat()));let da=0;
       let ripete;const scatta=()=>{if(primo!==scatta)return;primo=null;f()},su=()=>{clearTimeout(ripete);if(!da)return;const t=80-performance.now()+da;da=0;setTimeout(()=>da||b.classList.remove('giu'),Math.max(0,t))},via=()=>{if(primo===scatta)primo=null;su()};
-      b.addEventListener('pointerdown',ev=>{if(ev.button)return;primo?.();da=performance.now();primo=scatta;b.classList.add('giu');guarda(b);
+      b.addEventListener('pointerdown',ev=>{if(ev.button)return;tab=false;primo?.();da=performance.now();primo=scatta;b.classList.add('giu');guarda(b);
         // chi tiene premuto «cancella una cifra» ne cancella una dietro l'altra
         if(nome==='Cancella una cifra'){const ancora=()=>{primo=null;f();ripete=setTimeout(ancora,75)};ripete=setTimeout(ancora,450)}});
       b.addEventListener('pointerup',ev=>{dita.unshift([ev.clientX,ev.clientY,performance.now()]);dita.length=Math.min(dita.length,4);const r=b.getBoundingClientRect();if(ev.clientX<r.left-9||ev.clientX>r.right+9||ev.clientY<r.top-9||ev.clientY>r.bottom+9)return via();scatta();su()});
@@ -116,13 +122,16 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
     const segna=()=>{const c=e.closest('.lz')?.querySelector('.lz-c');if(!c)return;suoi=segnaNumeri(c);viva=(t,b)=>{if(!e.isConnected||!e.classList.contains('su'))return;saputo=true;guarda(b);b.classList.add('presa');setTimeout(()=>b.classList.remove('presa'),300);usa(t);vola(b)}};
     const apri=su=>{aperta=su;e.classList.toggle('su',su);if(su)segna();campo.setAttribute('aria-expanded',String(su));tasti.hidden=!su;scrivi();if(e.isConnected&&!dentro)su?inVista():riga()};
     const e=h('div',{class:'tast'+(info.finanziaria?' fin':'')},fatti,campo,tasti,detto);new ResizeObserver(posto).observe(campo);
-    // chi è al computer usa la tastiera vera. Una calcolatrice chiusa nella pagina non ascolta
-    const fisica=ev=>{if(!e.isConnected)return document.removeEventListener('keydown',fisica);if(ev.ctrlKey||ev.metaKey||ev.altKey||/^(textarea|input)$/i.test(ev.composedPath()[0]?.tagName??'')||dentro&&(!e.closest('details')?.open||ev.key==='Enter'&&!e.contains(ev.composedPath()[0])))return;
-      const t=({',':'.','.':'.','x':'*',Backspace:'<',Escape:null})[ev.key]??(/^[\d+\-*/()^%=]$/.test(ev.key)?ev.key:null);if(ev.key==='Enter'){ev.preventDefault();if(/^-?[\d.]*$/.test(s)||finito||conPerc())manda();else batti('=');return}if(t){ev.preventDefault();if(!aperta)apri(true);batti(t)}};document.addEventListener('keydown',fisica);
+    // chi è al computer usa la tastiera vera. Una calcolatrice chiusa nella pagina non ascolta. Su un tasto raggiunto con Tab, Invio preme quel tasto come ogni bottone
+    let tab=false;
+    const fisica=ev=>{if(!e.isConnected)return document.removeEventListener('keydown',fisica);if(ev.key==='Tab'){tab=true;return}if(ev.key==='Enter'&&tab&&ev.composedPath()[0]?.tagName==='BUTTON')return;if(ev.ctrlKey||ev.metaKey||ev.altKey||/^(textarea|input)$/i.test(ev.composedPath()[0]?.tagName??'')||dentro&&(!e.closest('details')?.open||ev.key==='Enter'&&!e.contains(ev.composedPath()[0])))return;
+      const t=({',':'.','.':'.','x':'*',Backspace:'<',Escape:null})[ev.key]??(/^[\d+\-*/()^%=]$/.test(ev.key)?ev.key:null);if(ev.key==='Enter'){ev.preventDefault();if(/^-?[\d.]*$/.test(s)||finito||conPerc())manda();else batti('=');return}if(t){ev.preventDefault();tab=false;if(!aperta)apri(true);batti(t)}};document.addEventListener('keydown',fisica);
+    // il telefono si gira: la domanda torna in vista, e nelle lezioni i tasti
+    const giro=matchMedia('(orientation:landscape)'),gira=()=>{if(!e.isConnected)return giro.removeEventListener('change',gira);if(aperta)setTimeout(()=>{if(!e.offsetWidth)return;if(dentro)e.scrollIntoView({block:'end'});else inVista()},260)};giro.addEventListener?.('change',gira);
     apri(aperta);return{e,apri,segna:()=>{segna();scrivi()},valore,letture,noto:(nome,t)=>{if(noti.some(x=>x[1]===t))return;noti=[[nome,t],...noti];scrivi()},svuota:()=>{s='';finito=letto=intero=festa=false;avviso='';scrivi()}}};
   // in una pagina, chiusa è lo schermo con lui e il nome; aperta è la calcolatrice intera
   // va: dove scrivere il risultato, se la domanda ha già il suo campo. Così non si ricopia a mano
-  const cassa=({va,manda=()=>{},perc=false}={})=>{const T1=tastiera({cambia:v=>{if(v!=null)va?.(punti(cifre(v)).replace('-','−'))},manda,perc,aperta:true,dentro:true});
+  const cassa=({va,manda=()=>{},perc=false}={})=>{const T1=tastiera({cambia:v=>va?.(v==null?'':punti(cifre(v)).replace('-','−')),manda,perc,aperta:true,dentro:true});
     return h('details',{class:'calc nuova',ontoggle:e=>{if(!e.target.open)return;T1.segna();e.target.scrollIntoView({block:'nearest'})}},h('summary',{},h('span',{class:'tas-c'},segno(muso(),'tas-m'),h('b',{class:'tas-d'},'Calcolatrice'),h('i',{'aria-hidden':'true'}))),T1.e)};
   /* un numero scritto in una riga, pronto per la tastiera: «2,40 €» è 2.4, «4,8%» è 4.8%. Se la riga ne ha più di uno non si sa quale serve, e si lascia stare */
   const daRiga=t=>{const N=String(t).replace(/\{,\}/g,',').replace(/\\%/g,'%').match(/[-−]?\d[\d.]*(?:,\d+)?%?/g)??[];if(N.length!==1)return null;const p=N[0].endsWith('%'),v=leggi(N[0].replace('%',''))[0];return v==null?null:cifre(v)+(p?'%':'')};

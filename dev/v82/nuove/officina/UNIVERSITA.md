@@ -101,11 +101,12 @@ Una lezione si scrive con `U(...)` (gli attrezzi sono spiegati in cima a `ateneo
 
 ### La calcolatrice
 
-È una sola per tutta l'app, quella di Rally, e la mette il motore. Chi scrive deve sapere tre cose:
+È una sola per tutta l'app, quella di Rally, e la mette il motore. Chi scrive deve sapere quattro cose:
 
 - **I numeri del testo, della domanda e della linea del tempo si toccano** e vanno nel conto. Quindi si scrivono in cifre, con la loro unità. Gli anni come 2026 non si toccano.
 - **Aperta copre mezza pagina.** La domanda resta sempre intera, il testo sopra no: i dati che servono al conto stanno anche nel disegno, compreso quello che chi compra vuole guadagnare (`vuoi=`).
 - **Un passo regalato e una risposta trovata diventano etichette** sopra lo schermo, con il loro nome. Nomi corti, al massimo cinque parole: «Il prezzo tra un anno».
+- **√x, eˣ e ln prendono il numero appena scritto**, come sulla calcolatrice grande: 9 e poi √x dà √(9). Se davanti non c'è un numero aprono la parentesi, come sulla carta. Nei passi vanno bene tutti e due i modi.
 
 ### I limiti e gli studi
 

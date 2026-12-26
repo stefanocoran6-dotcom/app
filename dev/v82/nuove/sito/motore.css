@@ -505,12 +505,12 @@
   position:relative;border:2.500px solid var(--nero);border-radius:26px;background:#fff;color:#1a1a1a;box-shadow:0 4px 0 var(--nero);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @supports(height:1dvh){.tast,.calc.nuova>summary{--v:1dvh}}
 .tast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g);padding:var(--c)}
-.tast.su{padding:calc(var(--c) + 3px) calc(var(--c) + 5.500px) calc(var(--c) + 6.500px) calc(var(--c) + 3px)}
-.lz-f.tasti{display:grid;grid-template-columns:auto minmax(112px,1fr);align-items:center;gap:12px 11px;padding:3px max(10.500px,calc(50% - 217.500px)) max(10px,env(safe-area-inset-bottom,0px)) max(8px,calc(50% - 220px));max-height:calc(100vh - 110px)}
+.tast.su{padding:calc(var(--c) + 3px) calc(var(--c) + 5.500px) calc(var(--c) + 4.500px) calc(var(--c) + 3px)}
+.lz-f.tasti{display:grid;grid-template-columns:auto minmax(112px,1fr);align-items:center;gap:10px 11px;padding:3px max(10.500px,calc(50% - 217.500px)) max(10px,env(safe-area-inset-bottom,0px)) max(8px,calc(50% - 220px));max-height:calc(100vh - 110px)}
 .lz-f.tasti:has(.tast.su){overflow:visible}
 .lz-f.tasti>*{width:auto;max-width:none;margin:0}.lz-f.tasti>.tast,.lz-f.tasti>.tast+.cta{grid-column:1/-1}
 /* sotto, gli stessi tasti: gli aiuti bianchi, e quello che risponde con il colore della lezione. «Salta per ora» è bianco finché non c'è un numero */
-.lz-f.tasti>.cta,.lz .lz-f.tasti .quieti button{min-height:48px;border:2.500px solid var(--nero);border-radius:14px;box-shadow:2.500px 2.500px 0 var(--nero);line-height:1.120;text-wrap:balance;transition:transform .06s,box-shadow .06s;touch-action:manipulation}
+.lz-f.tasti>.cta,.lz .lz-f.tasti .quieti button{min-height:46px;border:2.500px solid var(--nero);border-radius:14px;box-shadow:2.500px 2.500px 0 var(--nero);line-height:1.120;text-wrap:balance;transition:transform .06s,box-shadow .06s;touch-action:manipulation}
 .lz-f.tasti>.cta{padding:4px 8px}.lz-f.tasti>.cta:disabled{border-color:#aab4c6;box-shadow:none}
 .lz-f.tasti>.quieti{flex-flow:row nowrap;gap:9px}.lz .lz-f.tasti .quieti button{min-width:0;padding:3px 11px;background:#fff;color:#121b2f;font-size:14.500px;text-decoration:none}.lz-f.tasti>.salta{background:#fff;color:#121b2f}.lz .lz-f.tasti .due button{padding-inline:8px}
 .lz-f.tasti>.cta:active:not(:disabled),.lz .lz-f.tasti .quieti button:active{transform:translate(2.500px,2.500px);box-shadow:0 0 0 var(--nero);filter:none;transition:none}
@@ -581,13 +581,14 @@
 .calc.nuova{max-width:440px;width:100%;margin-inline:0 auto;padding-bottom:4px}.calc.nuova[open]{margin-top:24px}
 summary .tas-d{font-size:18px;font-weight:800}summary .tas-c>i{transform:rotate(45deg);margin-top:-3px}
 /* telefoni bassi: con la calcolatrice aperta il disegno si toglie, e restano in vista i dati scritti da toccare */
-@media(max-height:600px){.lz:has(.lz-f .tast.su) .numero-e .f-tempo{display:none}}
+@media(max-height:600px){.lz:has(.lz-f .tast.su) .numero-e .f-tempo{display:none}.lz:has(.lz-f .tast.su) .numero-e .pagina{row-gap:5px}.lz:has(.lz-f .tast.su) .numero-e .dom{margin-top:0}
+  .lz-f .tast.su{--k:37px;--s:46px;--g:7px;padding-top:calc(var(--c) + 2px);padding-bottom:calc(var(--c) + 3px)}.lz-f.tasti:has(.tast.su){row-gap:9px;padding-top:2px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}.lz-f.tasti:has(.tast.su)>.cta,.lz .lz-f.tasti:has(.tast.su) .quieti button{min-height:43px}}
 /* telefono girato di lato: a sinistra la pagina, a destra la calcolatrice intera */
 @media(max-height:460px) and (orientation:landscape){.lz:has(.lz-f .tast.su){--lato:calc(min(396px,55vw) + env(safe-area-inset-right,0px));padding-right:var(--lato)}.lz:has(.lz-f .tast.su) .lz-b{right:var(--lato);padding-inline:max(14px,env(safe-area-inset-left,0px)) 14px}
   .lz-f.tasti:has(.tast.su){position:absolute;inset:0 0 0 auto;width:var(--lato);max-height:none;align-content:end;gap:10px 11px;padding:0 calc(10.500px + env(safe-area-inset-right,0px)) 10px 8px;background:none}.lz-f.tasti:has(.tast.su)::before{content:none!important}
   .lz-f .tast.su{--k:clamp(30px,calc(25*var(--v) - 53px),38px);--s:44px;--g:7px}}
 @media(max-height:460px) and (max-width:700px) and (orientation:landscape){.tas-v .dritta{font-size:13px}.lz:has(.lz-f .tast.su) .lz-b{gap:8px}.lz:has(.lz-f .tast.su) .lz-q{padding:0 11px}.lz:has(.lz-f .tast.su) .lz-q span{display:none}.lz .lz-f.tasti .due button{font-size:13px;padding-inline:4px}.lz-f.tasti>.cta{font-size:15.500px}.lz-f.tasti{grid-template-columns:auto minmax(92px,1fr)}}
-@media(max-width:350px){.tas-v .dritta{font-size:14px}.tast,.calc.nuova>summary{--c:5px;--g:7px}.lz-f.tasti{padding-inline:6px 8.500px;gap:12px 9px}.lz .lz-f.tasti .quieti button{font-size:14px;padding-inline:8px}.lz .lz-f.tasti .due button{padding-inline:6px}.lz-f.tasti>.cta{font-size:16px}.calc.nuova{width:auto;margin-inline:-9px}}
+@media(max-width:350px){.tas-v .dritta{font-size:14px}.tast,.calc.nuova>summary{--c:5px;--g:7px}.lz-f.tasti{padding-inline:6px 8.500px;gap:10px 9px}.lz .lz-f.tasti .quieti button{font-size:14px;padding-inline:8px}.lz .lz-f.tasti .due button{padding-inline:6px}.lz-f.tasti>.cta{font-size:16px}.calc.nuova{width:auto;margin-inline:-9px}}
 .passetti .calcolo+.calcolo{margin-top:6px}.calcolo .ris{white-space:nowrap}.calcolo>.formula,.calcolo>span{margin-right:3px}
 .lz-t[hidden]{display:none}
 
