@@ -100,6 +100,8 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
       ['ln(','f','ln','Logaritmo naturale'],['1','n'],['2','n'],['3','n'],['-','o','−'],[')','o'],
       ['^','f',['y',h('sup',{},'x')],'Alla potenza'],['0','n'],['.','n',','],['%','o'],['+','o'],['=','u','=','Uguale']];
     for(const[t,cl,et=t,nome=et]of K)tasti.append(tasto(cl,nome,()=>batti(t),et));
+    // «Arrotonda solo alla fine.» si vede intera, o non si vede: mai mezza riga che spunta dietro un'etichetta
+    const riga=()=>{const a=e.closest('.lz')?.querySelector('.numero-e .arrotonda');if(!a)return;const A=a.getBoundingClientRect(),E=e.getBoundingClientRect();a.classList.toggle('sotto',aperta&&A.bottom>E.top-30&&A.right>E.left)};
     /* aperta, copre mezza pagina: la domanda resta intera, sopra ci stanno più dati che si può, e nessuna riga resta tagliata a metà */
     const inVista=()=>{const L=e.closest('.lz'),c=L?.querySelector('.numero-e'),d=c?.querySelector('.dom');if(!d)return;
       // in fondo ci sono le etichette a cavallo della cassa: la domanda resta sopra anche a loro
@@ -108,12 +110,11 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
       const da=Math.max(0,q+D.bottom+6-C.bottom),fino=Math.min(da+110,q+D.top-6-cima,c.scrollHeight-c.clientHeight);let meglio=Math.min(da,fino),costo=1e9;
       for(let S=meglio;S<=fino;S+=2){const su=cima+S-q,giu=C.bottom+S-q,k=R.reduce((k,[a,b,dato])=>k+5*(a<su-1&&b>su+1)+2*(a<giu-1&&b>giu+1)+4*(dato&&a<su-1),(S-da)/200);if(k<costo){costo=k;meglio=S}}
       c.scrollTo({top:meglio,behavior:calma?'auto':'smooth'});
-      // la riga dopo la domanda si vede intera o non si vede, finché uno non muove la pagina
-      const a=c.querySelector('.arrotonda');if(a&&q+a.getBoundingClientRect().bottom-meglio>C.bottom-8){a.classList.add('sotto');setTimeout(()=>c.addEventListener('scroll',()=>a.classList.remove('sotto'),{once:true,passive:true}),700)}};
+      c.onscroll=riga;riga()};
     const vola=b=>{if(calma)return;const a=(b.querySelector?.('text')??b).getBoundingClientRect(),z=(sopra.firstChild?sopra:sotto).getBoundingClientRect(),g=h('span',{class:'vola','aria-hidden':'true',style:`left:${a.left}px;top:${a.top}px`},b.textContent);e.closest('.lz').append(g);
       g.animate([{transform:'none',opacity:1},{opacity:1,offset:.7},{transform:`translate(${z.right-a.right}px,${z.top-a.top}px)`,opacity:0}],{duration:300,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>g.remove()};
     const segna=()=>{const c=e.closest('.lz')?.querySelector('.lz-c');if(!c)return;suoi=segnaNumeri(c);viva=(t,b)=>{if(!e.isConnected||!e.classList.contains('su'))return;saputo=true;guarda(b);b.classList.add('presa');setTimeout(()=>b.classList.remove('presa'),300);usa(t);vola(b)}};
-    const apri=su=>{aperta=su;e.classList.toggle('su',su);if(su)segna();else e.closest('.lz')?.querySelector('.arrotonda')?.classList.remove('sotto');campo.setAttribute('aria-expanded',String(su));tasti.hidden=!su;scrivi();if(su&&e.isConnected&&!dentro)inVista()};
+    const apri=su=>{aperta=su;e.classList.toggle('su',su);if(su)segna();campo.setAttribute('aria-expanded',String(su));tasti.hidden=!su;scrivi();if(e.isConnected&&!dentro)su?inVista():riga()};
     const e=h('div',{class:'tast'+(info.finanziaria?' fin':'')},fatti,campo,tasti,detto);new ResizeObserver(posto).observe(campo);
     // chi è al computer usa la tastiera vera. Una calcolatrice chiusa nella pagina non ascolta
     const fisica=ev=>{if(!e.isConnected)return document.removeEventListener('keydown',fisica);if(ev.ctrlKey||ev.metaKey||ev.altKey||/^(textarea|input)$/i.test(ev.composedPath()[0]?.tagName??'')||dentro&&(!e.closest('details')?.open||ev.key==='Enter'&&!e.contains(ev.composedPath()[0])))return;
