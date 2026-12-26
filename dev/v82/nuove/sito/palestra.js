@@ -4,6 +4,7 @@ import {calcola,contesto,fmt,riempi} from './conti.js';
 import {esercizio,giudica,leggi} from './stampi.js';
 import {leggiConto} from './conto-scritto.js';
 
+const QUANTI={12:'Dodici',13:'Tredici',14:'Quattordici',15:'Quindici',16:'Sedici'};
 const LIVELLI=['','Facili','Medi','Da esame'],LIV1=['','Facile','Medio','Da esame'];
 // quante cifre dopo la virgola: più il numero è piccolo, più ne servono
 const cifre=v=>{const d=Math.abs(v)>=1000?3:Math.abs(v)>=1?6:8;return v.toFixed(d).replace(/\.?0+$/,'')||'0'};
@@ -90,7 +91,7 @@ export const palestra=T=>{const{h,raw,testo,mat,legenda,schermo,cta,metti,quieti
     const riga=s=>{const segno=solo(s.id)?'si':fatto(s.id)?'meta':'';
       return h('button',{type:'button',onclick:()=>apri(s.id)},h('i',{class:segno,'aria-hidden':'true'},segno&&raw(ico('ok',15,4))),h('span',{},h('b',{},s.t),h('small',{},segno==='si'?'Fatto da solo':segno?'Fatto con un aiuto':`Dalla lezione ${s.da}`)))};
     const elenco=()=>{testata(null,'Palestra');const finiti=S.every(s=>solo(s.id)),q=prossimo();
-      schermo('usa elenco-e',{k:'palestra',titolo:'La palestra',risolto:true},[cornice(),pagina(h('h1',{},'Dodici esercizi, e i numeri cambiano sempre'),h('p',{},'Nei primi quattro scegli la risposta. Negli altri il numero lo scrivi tu. Se ti blocchi, chiedi un passo alla volta.'),
+      schermo('usa elenco-e',{k:'palestra',titolo:'La palestra',risolto:true},[cornice(),pagina(h('h1',{},`${QUANTI[S.length]??S.length} esercizi, e i numeri cambiano sempre`),h('p',{},'Nei primi quattro scegli la risposta. Negli altri il numero lo scrivi tu. Se ti blocchi, chiedi un passo alla volta.'),
         [1,2,3].map(l=>h('section',{class:'eserc'},h('h2',{},LIVELLI[l]),S.filter(s=>s.liv===l).map(riga))),
         finiti&&h('div',{class:'sai'},h('b',{},'Li hai fatti tutti da solo'),h('p',{},'Se vuoi tenerli in mente, rifanne uno da esame tra una settimana.')))],
         ()=>cta(!q?'Uno da esame, numeri nuovi':Object.keys(stato).length?`Continua: ${q.t}`:'Comincia dal primo',()=>q?apri(q.id):apri(S.filter(s=>s.liv===3)[Math.floor(Math.random()*4)].id,true)))};

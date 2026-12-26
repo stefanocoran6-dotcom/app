@@ -77,7 +77,7 @@ for(const c of pronti){
   }
   if(T.some(t=>t.cap===x.n&&t.uni))esami.push(c.k+'-'+x.n);
   assert.ok(prove>=5,`La prova di ${c.k}-${x.n} ha solo ${prove} domande`);
-  if(x.extra){const P=JSON.parse(sito(`lezioni/palestra/${c.k}-${x.n}.json`));assert.equal([1,2,3].map(n=>P.stampi.filter(s=>s.liv===n).length).join(),'4,4,4');assert.equal(P.caso.domande.length,5);
+  if(x.extra){const P=JSON.parse(sito(`lezioni/palestra/${c.k}-${x.n}.json`));assert.ok([1,2,3].every(n=>{const q=P.stampi.filter(s=>s.liv===n).length;return q>=4&&q<=6}),'da quattro a sei esercizi per livello');assert.equal(P.caso.domande.length,5);
    assert.equal(x.extra.leggi.length,2);assert.ok(x.extra.leggi.every(l=>/^https:/.test(l[3])));const uni=T.some(t=>t.cap===x.n&&t.uni);assert.equal(T.filter(t=>t.cap===x.n&&t.diversa).length,uni?0:1);assert.ok(P.stampi.every(s=>x.lez.some(l=>l.i===s.da)));
    if(x.extra.appello){const A=P.appello;assert.equal(A.titolo,x.extra.appello);assert.equal(24%A.esercizi.length,0);assert.equal(A.teoria.length,2);voto(A,c.k+'-'+x.n);const da=[...A.esercizi.flatMap(e=>e.parti),...A.teoria].map(p=>p.da).filter(Boolean);assert.ok(da.every(n=>x.lez.some(l=>l.i===n)));appelli.push(c.k+'-'+x.n)}else assert.ok(!uni,c.k+x.n+' senza appello');finiti.push(c.k+'-'+x.n)}
  }
