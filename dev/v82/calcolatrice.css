@@ -2,16 +2,17 @@ dialog.calc82{position:fixed;inset:var(--visY,0) 0 auto;margin:0 auto;width:100%
 dialog.calc82[open]{display:flex;align-items:center;justify-content:center}
 dialog.calc82::backdrop{background:transparent}
 .calc82 *{box-sizing:border-box}
-.calc82 section{background:white;border-radius:25px;box-shadow:0 12px 50px #08173446;border:2px solid #121b2f;display:flex;flex-direction:column;max-height:100%;width:min(386px,100%);overflow:hidden}
+.calc82 section{background:#f7a62d;border-radius:25px;box-shadow:inset 0 -7px 0 #d98314,0 5px 0 #191b21,0 14px 40px #08173446;border:2.4px solid #191b21;display:flex;flex-direction:column;max-height:100%;width:min(386px,100%);overflow:hidden}
 .calc82 header{display:flex;flex:none;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;font-size:18px}
 .calc82 header button,.calc82 .insert82{width:auto;height:auto;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:#121b2f;color:white;font:800 15px/1.2 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer;border:none;padding:0 13px;border-radius:15px;flex:none}
-.calc82 .insert82{margin:8px 12px 10px;background:#96e8c7;color:#121b2f}
+.calc82 .insert82{margin:9px 10px 15px;background:#96e8c7;color:#121b2f;border:2.2px solid #191b21;box-shadow:0 3px 0 #191b21}
 .calc82 .insert82:disabled{opacity:.5}
 .calc82 .display82{margin:0 12px;flex:none}
 .calc82 .display82>div{margin:0!important}
 .calc82 .display82>div>div{display:flex;align-items:center;gap:5px;justify-content:space-between}
 .calc82 .display82 .truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.calc82 .keys82{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:16px 13px 10px;scroll-padding:14px;touch-action:pan-y}
+.calc82 .keys82{overflow-y:auto;overscroll-behavior:contain;min-height:0;margin:10px 9px 0;padding:16px 9px 10px;border-radius:20px;background:#fff3d6;scroll-padding:14px;touch-action:pan-y}
+.calc82 .keys82:last-child{margin-bottom:16px}
 .calc82 .keys82>div:first-child{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .calc82 .keys82 button{position:relative;text-align:center}
 .calc82 .keys82 button span{position:absolute;pointer-events:none}

@@ -570,12 +570,12 @@
 .lz:has(.lz-f .tast.su,.calc[open]) :is(.num-s .riga,.num-s .tocco){display:inline}.num-s{touch-action:manipulation}.lz:has(.tast.su) .num-s{cursor:pointer}.num-s.presa .riga{fill:#9c7df0}
 .lz.notte:has(.lz-f .tast.su,.calc[open]) .num-t{background-image:linear-gradient(#6a53b8,#6a53b8)}
 .vola{position:fixed;z-index:9;pointer-events:none;padding:0 7px;margin:-3px -9px;border:2.500px solid var(--nero);border-radius:10px;background:#d6c8ff;color:#121b2f;font-size:16.500px;line-height:1.5;font-weight:800;white-space:nowrap}
-.tas-v:has(.dritta){display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}.tas-v .dritta{flex:1;font-size:13.500px;line-height:1.2;font-weight:680;text-align:start;white-space:normal;text-wrap:balance}.fin .dritta span{display:none}.fin .dritta{font-size:13px;letter-spacing:-.015em}.tas-v .zero{margin-left:auto}
+.tas-v:has(.dritta){width:100%}.tas-v .dritta{display:block;font-size:15px;line-height:1.2;font-weight:680;text-align:end;white-space:normal;text-wrap:balance}.fin .dritta span{display:none}
 .calc.nuova>summary{display:block;padding:var(--c);cursor:pointer;list-style:none}.calc.nuova>summary::-webkit-details-marker{display:none}
 .calc.nuova[open]>summary{display:none}
 .calc.nuova{max-width:440px;width:100%;margin-inline:auto;padding-bottom:4px}
 summary .tas-d{font-size:18px;font-weight:800}summary .tas-c>i{transform:rotate(45deg);margin-top:-3px}
-@media(max-width:350px){.tas-v .dritta{font-size:13px}.dritta span,.fin .dritta{display:none}.tast,.calc.nuova>summary{--c:5px;--g:7px}.lz-f.tasti{padding-inline:6px;gap:12px 10px}.lz-f.tasti .quieti button{font-size:14.500px}.lz-f.tasti>.cta{font-size:16px}.calc.nuova{width:auto;margin-inline:-9px}}
+@media(max-width:350px){.tas-v .dritta{font-size:14px}.fin .tas-v .dritta{font-size:12.500px;letter-spacing:-.015em}.tast,.calc.nuova>summary{--c:5px;--g:7px}.lz-f.tasti{padding-inline:6px;gap:12px 10px}.lz-f.tasti .quieti button{font-size:14.500px}.lz-f.tasti>.cta{font-size:16px}.calc.nuova{width:auto;margin-inline:-9px}}
 .passetti .calcolo+.calcolo{margin-top:6px}.calcolo .ris{white-space:nowrap}.calcolo>.formula,.calcolo>span{margin-right:3px}
 .lz-t[hidden]{display:none}
 
