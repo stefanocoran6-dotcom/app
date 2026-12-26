@@ -43,13 +43,28 @@ Da quattro a sei lezioni, poi l'esame. Ogni lezione fa salire di un gradino solo
 5. **Che cosa dice al contrario**: dal prezzo alle attese, dal risultato alle ipotesi.
 6. **Dove si rompe**: quanto è sensibile, che cosa hanno trovato gli studi, con la data.
 
-Alla fine: **palestra** (dodici esercizi, quattro facili, quattro medi, quattro da esame), **caso** (un documento e cinque domande collegate) e **appello** (tre esercizi e due domande di teoria, con il tempo e il voto).
+Alla fine: **palestra** (da dodici a diciotto esercizi, da quattro a sei per livello), **caso** (un documento e cinque domande collegate) e **appello** (tre esercizi e due domande di teoria, con il tempo e il voto).
 
 Una storia sola tiene insieme il capitolo. Per la finanza d'azienda è Velonda: i suoi numeri stanno in `PERSONAGGI.md` e nella mappa degli esami, e non si cambiano. Gli esercizi invece hanno sempre aziende e numeri diversi.
 
 ---
 
-## 3. Le schermate
+## 3. Una lezione alla volta
+
+Dal 26 dicembre 2026 si lavora così: una lezione, la si mostra a chi ha voluto l'app, e si passa alla successiva solo quando convince. Il modello è la lezione 1 di `testi/az2_2.py`.
+
+1. **Leggila come la vede chi studia**, schermata per schermata, e segna dove ti fermi: `capitolo.py Az2 2 foto 1`.
+2. **Di' l'idea in una frase.** Se ne servono due, sono due lezioni. «Dentro ogni prezzo ci sono un dividendo e il prezzo dopo.»
+3. **Trova la figura che è quell'idea**, non un grafico messo accanto. Un prezzo dentro l'altro è una matriosca: si apre, e dentro c'è un'altra bambola.
+4. **La stessa figura torna in ogni schermata**: la apri nella spiegazione, la muovi nella prova, la ritrovi disegnata sopra ogni riga della dimostrazione, è nel testo del compito.
+5. **I colori della figura sono quelli delle lettere.** In questa lezione P₀ è corallo, P₁ viola, i prezzi dopo blu, i dividendi gialli. Nelle formule si scrivono con `\E{…}`, `\C{…}`, `\A{…}`, `\B{…}`.
+6. **Togli.** Quello che non serve all'idea va in palestra o in un'altra lezione.
+
+Gli attrezzi: `fig('matrioska',…)` si apre un tocco alla volta, `fig('anni',…)` è la stessa con un cursore, `fig='A=o+B'` disegna una riga di dimostrazione, `tempo=dict(qui=…,vuoi='{r|p}',date=[…])` è la linea del tempo di un compito, `segni=[…]` spiega i simboli prima di cominciare, `dn="…"` è la frase che accompagna una riga con i numeri.
+
+---
+
+## 4. Le schermate
 
 Una lezione si scrive con `U(...)` (gli attrezzi sono spiegati in cima a `ateneo.py`). Da cinque a nove schermate: comincia con la domanda, ha la spiegazione da zero, finisce con il formulario. Almeno una fra dimostrazione, compito svolto e limiti. Almeno una fra compito da fare e orale.
 
@@ -84,6 +99,14 @@ Una lezione si scrive con `U(...)` (gli attrezzi sono spiegati in cima a `ateneo
 - Ogni risposta è rifatta per un'altra strada (`altra=`), di solito vivendo il problema anno per anno. `capitolo.py … esercizi` la controlla su 3.000 varianti.
 - Con qualunque variante i numeri devono restare credibili: niente crescita sopra il rendimento, niente prezzi da 3.000 €, niente risposte che coincidono con un errore riconosciuto.
 
+### La calcolatrice
+
+È una sola per tutta l'app, quella di Rally, e la mette il motore. Chi scrive deve sapere tre cose:
+
+- **I numeri del testo, della domanda e della linea del tempo si toccano** e vanno nel conto. Quindi si scrivono in cifre, con la loro unità. Gli anni come 2026 non si toccano.
+- **Aperta copre mezza pagina.** La domanda resta sempre intera, il testo sopra no: i dati che servono al conto stanno anche nel disegno, compreso quello che chi compra vuole guadagnare (`vuoi=`).
+- **Un passo regalato e una risposta trovata diventano etichette** sopra lo schermo, con il loro nome. Nomi corti, al massimo cinque parole: «Il prezzo tra un anno».
+
 ### I limiti e gli studi
 
 - Solo studi che esistono, con anno, autori e fonte. Si dice che cosa hanno trovato e su quali dati.
@@ -100,7 +123,7 @@ Una lezione si scrive con `U(...)` (gli attrezzi sono spiegati in cima a `ateneo
 
 ---
 
-## 4. Lo stile non cambia
+## 5. Lo stile non cambia
 
 Il livello sale, le parole no.
 
@@ -121,7 +144,7 @@ Il livello sale, le parole no.
 
 ---
 
-## 5. Quello che i lettori correggono sempre
+## 6. Quello che i lettori correggono sempre
 
 1. **Il numero che spunta.** Anche in una dimostrazione: se scrivi ≈ 0,9633, la divisione sta nella riga prima.
 2. **La data.** Un dividendo «pagato» o «da pagare», un valore di oggi o di tra un anno. È l'errore più comune dei compiti, e anche di chi li scrive.
@@ -134,7 +157,7 @@ Il livello sale, le parole no.
 
 ---
 
-## 6. Come si consegna
+## 7. Come si consegna
 
 ```
 python3 capitolo.py Az2 2             regole, conti, parole vietate, leggibilità
