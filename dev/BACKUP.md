@@ -14,6 +14,8 @@ Il corso «Azioni» riscritto (50 lezioni) è arrivato dopo la mappa nuova. L'ul
 
 Il primo capitolo di livello università («Quanto vale una cosa che paga per sempre?») è andato online il 26 dicembre 2026. L'ultima versione online senza di lui è il commit `2cb64ce`.
 
+`725c4cb`: ultima versione con la tastiera grigia negli esercizi e la lezione 1 di prima (26 dicembre 2026). Chiedere «torna alla calcolatrice di prima».
+
 ## Per tornare indietro
 
 Basta chiedere a Claude «torna alla versione del backup d712589». A mano: un commit nuovo su `main` con i file di quella versione, senza cancellare la storia.
