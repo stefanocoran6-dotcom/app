@@ -1,5 +1,6 @@
 // Protezione, misura e legami: lucchetto, castello, cuscino, telescopio, sfera, volante, imbuto, cestino, catena…
 import {T,R,f,rr,el,arco,tondo,curva,ell,p,tr,g,dentro,vol,su,terra,moneta,tendina,bandierina,occhio,foglia,tinta,svg} from '../../sito/mano.js';
+import {bambola} from '../../sito/matrioska.js';
 const A={};
 /* ---- pezzi di questo gruppo ---- */
 // un tubo cicciotto; un anello (l'ellisse di dentro gira al contrario: resta il buco); un luccichio a quattro punte
@@ -149,14 +150,9 @@ A.catena=()=>{const an=(x,y,a,t,l=-32)=>{const d=rr(-60,-33,120,66,33),[L,O,Z]=T
  const a=an(70,80,-44,'acciaio'),b=an(139,82,44,'oro'),c=an(208,80,-44,'acciaio',12);
  return svg('2 4 274 158',terra(139,148,118,9)+a.join('')+c.join('')+b.join('')+dentro('M66 0H150V62H66Z',a[0])+dentro('M64 0H150V64H64Z',a[1])+dentro('M128 100H214V170H128Z',c[0])+dentro('M128 98H216V170H128Z',c[1]))};
 
-// tre bamboline: stessa forma, tre colori
-A.matrioska=()=>{const D='M0 -200C34 -200 54 -178 54 -148C54 -128 74 -106 74 -62C74 -22 60 0 30 0H-30C-60 0 -74 -22 -74 -62C-74 -106 -54 -128 -54 -148C-54 -178 -34 -200 0 -200Z';
- const fio=(x,y,r,k,m)=>R(5,i=>{const a=(i*72-90)*Math.PI/180;return ell([x+Math.cos(a)*r,y+Math.sin(a)*r,r*.68],k)})+ell([x,y,r*.6],m);
- const una=(x,y,s,t,u,k,m)=>g(`translate(${x} ${y}) scale(${s})`,vol(D,t,{luce:[9,7],lampo:[-34,-172,6,14,32],poi:p('M-90 -96Q0 -66 90 -96V20H-90Z',T[u][1])+p('M-90 -96Q0 -66 80 -94L60 -8Q0 4 -90 -8Z',T[u][0])+p('M-90 -18Q0 -6 90 -18V20H-90Z',T[t][1])}),
-  vol(el(0,-146,36,34),'pelle',{luce:[3,3]}),p('M-35 -152C-34 -188 34 -188 35 -152C22 -156 6 -164 0 -176C-6 -164 -22 -156 -35 -152Z',T.bruno[0]),
-  ell([-13,-142,4.500,5.500],T.bruno[1]),ell([13,-142,4.500,5.500],T.bruno[1]),ell([-22,-130,6.500,4.500],T.corallo[0],.7),ell([22,-130,6.500,4.500],T.corallo[0],.7),
-  fio(0,-48,14,k,m),foglia(-20,-34,24,-70),foglia(20,-34,24,70));
- return svg('2 0 284 226',terra(144,216,134,9)+una(80,216,1.02,'corallo','crema',T.corallo[0],T.oro[0])+una(178,218,.72,'viola','oro','#fff',T.corallo[0])+una(249,219,.48,'mare','bianco',T.rosa[0],T.oro[0]))};
+// tre bambole con il muso di Rally: le stesse che si aprono nella lezione (sito/matrioska.js)
+A.matrioska=()=>{const una=(x,y,s,t)=>g(`translate(${x} ${y}) scale(${s})`,bambola(t));
+ return svg('2 0 284 226',terra(144,216,134,9)+una(80,216,1.02,'corallo')+una(178,218,.72,'viola')+una(249,219,.48,'mare'))};
 
 // la fontana: l'acqua trabocca da una vasca all'altra, dall'alto in basso
 A.fontana=()=>{const vasca=(y,w,h)=>{const o=w*.1,D=`M${120-w/2} ${y}H${120+w/2}C${f(120+w*.47)} ${f(y+h*.8)} ${f(120+w*.2)} ${y+h} 120 ${y+h}C${f(120-w*.2)} ${y+h} ${f(120-w*.47)} ${f(y+h*.8)} ${120-w/2} ${y}Z`;return vol(D,'avorio',{luce:[w*.06,h*.12]})+vol(el(120,y,w/2+5,o+2),'avorio',{luce:[3,3]})+p(el(120,y-1,w/2-5,o-3),T.mare[1])+p(el(119,y+1,w/2-8,o-5),T.mare[0])};

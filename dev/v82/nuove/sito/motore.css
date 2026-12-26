@@ -230,6 +230,9 @@
 .mano.indietro{animation-name:mano2}.mano svg{display:block;overflow:visible}
 @keyframes mano{0%{transform:none;opacity:0}14%{transform:none;opacity:1}62%{transform:translateX(82px);opacity:1}78%,100%{transform:translateX(82px);opacity:0}}
 .mano.su{animation-name:mano3}
+/* la figura che si apre con un tocco: la mano batte sulla bambola finché non lo fai tu */
+.si-tocca{position:relative;cursor:pointer}.mano.tocca{left:55%;top:57%;animation-name:mano4}.mano.tocca[hidden]{display:none}
+@keyframes mano4{0%,6%{transform:translate(20px,22px);opacity:0}24%{transform:none;opacity:1}36%{transform:scale(.84)}48%{transform:none;opacity:1}72%,100%{transform:translate(12px,14px);opacity:0}}
 @keyframes mano3{0%{transform:none;opacity:0}12%{transform:none;opacity:1}36%{transform:translateY(-30px)}70%{transform:translateY(34px);opacity:1}84%,100%{transform:translateY(34px);opacity:0}}
 @keyframes mano2{0%{transform:none;opacity:0}14%{transform:none;opacity:1}62%{transform:translateX(-82px);opacity:1}78%,100%{transform:translateX(-82px);opacity:0}}
 .leva+.leva{border-top:2px dashed #cfd6e2;margin-top:7px;padding-top:9px}
@@ -689,12 +692,12 @@
 .stima output{font-size:26px;margin:0}.stima>div,.stima>p{grid-column:1/-1}.stima>p{margin-top:-7px!important;font-size:12.500px}
 .leva output{font-size:23px}.leva input[type=range]{height:42px}.comandi{padding:7px 14px 3px;bottom:8px}
 .leva+.leva{margin-top:3px;padding-top:5px}.seg .segmenti{padding:3px 0}.seg .segmenti button{min-height:42px}
-.prova .banco{padding:12px;gap:9px}.prova .banco .fig svg{max-height:168px}.prova .bassa .fig svg{max-height:112px}.banco.solo>div{display:none}
+.prova .banco{padding:12px;gap:9px}.prova .banco .fig svg{max-height:168px}.prova .banco .f-anni svg{max-height:204px}.prova .bassa .fig svg{max-height:112px}.banco.solo>div{display:none}
 .guarda .pagina,.nome .pagina{gap:9px;padding-top:9px}
 .pagina>.dice .chi{zoom:.7}.pagina>.dice>p{font-size:14px;padding:5px 11px;line-height:1.22}
 .numeri{gap:8px}.numeri p{padding:5px 11px;font-size:14px}.numeri b{font-size:18.500px}
 .lz h1.medio{font-size:clamp(17.500px,4.75vw,19px)}
-.guarda .fig{padding:11px 13px;border-radius:20px}.guarda .fig svg{max-height:165px}.leg{margin-top:7px;font-size:13.500px}
+.guarda .fig{padding:11px 13px;border-radius:20px}.guarda .fig svg{max-height:165px}.guarda .f-matrioska svg{max-height:204px}.guarda .f-matrioska{padding:7px 11px 9px}.leg{margin-top:7px;font-size:13.500px}
 .fb{gap:8px}.fb p{font-size:14px;margin-bottom:3px}.fb-b{height:23px}.fb-b i{font-size:12px;line-height:18.500px}
 .fx td{padding:6px 5px 6px 8px;font-size:16px}.fx th{padding:5px;font-size:14px}.fx{border-spacing:0 4px}.ft li{padding-bottom:10px}.fg-v{height:92px}
 .opz{min-height:52px;padding:7px 12px;gap:11px}.scelte{gap:8px}
@@ -751,15 +754,20 @@
 .protocollo{position:relative;margin-inline:-6px;padding:0 0 12px;border:2.400px solid var(--nero);border-radius:20px;box-shadow:0 5px 0 var(--nero);color:#121b2f;overflow:hidden;background:#fff linear-gradient(#dfe8fb 1px,transparent 1px) 0 0/22px 22px;background-image:linear-gradient(#e2eafb 1px,transparent 1px),linear-gradient(90deg,#e2eafb 1px,transparent 1px);background-size:22px 22px}
 .tesi{padding:10px 16px 12px;background:#ffe584;border-bottom:2.400px solid var(--nero);text-align:center}
 .tesi small{display:block;font-size:13.500px;font-weight:760;color:#5b4a10}.tesi-f{font-size:21px;padding:2px 0 3px;overflow-x:auto;overflow-y:hidden}.tesi>p{font-size:15.500px;font-weight:600;line-height:1.34;text-wrap:balance}
+/* che cosa vogliono dire i segni della tesi, prima di cominciare */
+.tesi .lettere{margin:9px 0 2px;gap:5px 10px;text-align:left;font-size:15px;font-weight:600}.tesi .lettere dt{font-size:16px;min-width:40px;border:1.800px solid var(--nero)}.tesi .lettere dt.c0{background:#fff}.tesi .lettere dt.cB{background:#fff3c4}
 .vale-r{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:5px 7px;margin-top:8px!important}.vale-r li{padding:2px 10px 3px;border-radius:99px;background:#d9caff;border:1.800px solid var(--nero);font-size:14px;font-weight:720;line-height:1.35}
 .dimo{list-style:none;counter-reset:r;display:grid}
 .dimo li{counter-increment:r;position:relative;padding:11px 14px 11px 52px;border-top:1.500px solid #cdd9f3}.dimo li:first-child{border-top:0}
 .dimo li::before{content:counter(r);position:absolute;left:0;top:0;bottom:0;width:38px;padding-top:15px;text-align:center;font-size:14.500px;font-weight:800;color:#5a67a0;border-right:2px solid #ff9aa8}
+/* la riga disegnata: le bambole e le monete dicono la stessa cosa della formula */
+.ug{margin:1px 0 5px}.ug svg{display:block;max-width:100%;height:auto}.ug svg text{font-family:Bricolage,system-ui,sans-serif;fill:#121b2f}.dice .ug{margin:4px 0 0}
 .dm{position:relative;font-size:19px;padding:3px 0 5px;min-height:34px}.dm .katex-html>.base{margin-block:.2em}.dm-r+.dm-r{margin-top:7px}.dm>div:not(.copre){overflow-x:auto;overflow-y:hidden;padding-block:3px}
 .protocollo[data-modo=l] li:not([data-modo]) .num,.protocollo[data-modo=n] li:not([data-modo]) .let,.dimo li[data-modo=l] .num,.dimo li[data-modo=n] .let{display:none}.dimo .num{color:#1d4fa3}
 .gira>.dm{cursor:pointer}.gira-i{position:absolute;right:-11px;top:50%;margin-top:-10px;color:#7f8bb8;line-height:0}.gira[data-modo] .gira-i{color:#1d4fa3}.coperta .gira-i{display:none}
 .giro-d{font-size:15px;color:#4b5670;font-weight:600;margin-top:-6px!important}
-.richiamo{grid-column:1/-1;list-style:none;margin:8px 0 0;padding:8px 12px;border-radius:14px;background:#eef3ff;color:#121b2f;display:grid;gap:6px}.richiamo li{display:flex;align-items:center;gap:10px;overflow-x:auto}.richiamo li::before{content:attr(value);flex:none;min-width:22px;text-align:center;font-size:14px;font-weight:800;color:#5a67a0}
+.dice.piccolo-d{flex-wrap:wrap}.piccolo-d>p{flex:1 1 0;min-width:0}
+.richiamo{flex:0 0 100%;list-style:none;margin:2px 0 0;padding:8px 12px;border-radius:14px;background:#eef3ff;color:#121b2f;display:grid;gap:6px}.richiamo li{display:flex;align-items:center;gap:10px;overflow-x:auto}.richiamo li::before{content:attr(value);flex:none;min-width:22px;text-align:center;font-size:14px;font-weight:800;color:#5a67a0}
 .dimo li>p{font-size:15.500px;line-height:1.4;font-weight:560;color:#2c3557}
 .regola{display:inline-block;padding:0 9px 1px;margin-right:3px;border-radius:8px;background:#e7ebf5;color:#121b2f;font-size:14px;font-weight:760!important;line-height:1.5}
 .regola.ip-r{background:#d9caff}.regola.de{background:#ffe584}.regola.li{background:#ffd2bf}.regola.dv{background:#bff3dc}.regola.so{background:#badcff}

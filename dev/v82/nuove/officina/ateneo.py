@@ -91,7 +91,7 @@ MATE={k:v for k,v in SCR.AMB.items() if k not in('E','P','N')}; MATE.update(all=
 def _prova(e,c,dove):
     try: return eval(e,{'__builtins__':{},**MATE},dict(c)) if not re.search(r'\b(?:for|lambda)\b',e) else eval(e,{'__builtins__':{},**MATE,**c})
     except Exception as x: guaio(dove,f'non riesco a calcolare «{e}»: {type(x).__name__} {x}')
-def riga(tex,regola,x,num=None,scegli=None,vale=None,chiede=None):
+def riga(tex,regola,x,num=None,scegli=None,vale=None,chiede=None,fig=None):
     """una riga della dimostrazione.
     tex    la riga, in LaTeX. Se le formule sono due ([prima, seconda]) stanno una sotto l'altra; anche num può averne due
     regola che cosa la permette: «per H1», «definizione», «sostituzione», «algebra», «limite», «derivata»
@@ -99,11 +99,14 @@ def riga(tex,regola,x,num=None,scegli=None,vale=None,chiede=None):
     num    la stessa riga con i numeri dell'esempio, in LaTeX
     vale   la prova: una tupla di espressioni Python che devono valere uguale, oppure una condizione vera. Si calcola con tutti i numeri di «con»
     scegli le righe sbagliate fra cui scegliere: [(tex, perché no), …] oppure [(tex, perché no, espressione che NON deve valere come quella giusta), …]
-    chiede la domanda da fare quando si sceglie, se «Quale riga viene adesso?» non basta"""
-    return dict(tex=tex,regola=regola,x=x,num=num,scegli=scegli,vale=vale,chiede=chiede)
-def dimostra(titolo,tesi,dice,righe,ricorda,x=None,sotto=(),prova=None,con=(),calc=None):
+    chiede la domanda da fare quando si sceglie, se «Quale riga viene adesso?» non basta
+    fig    la stessa riga, disegnata: A il prezzo di oggi, B tra un anno, C l'ultimo prezzo, o un dividendo, * tutta la fila, C>0 il prezzo che sparisce. Per esempio A=o+B"""
+    if fig: assert re.fullmatch(r'[ABCo*+=>0]+',fig),f'disegno della riga: «{fig}»'
+    return dict(tex=tex,regola=regola,x=x,num=num,scegli=scegli,vale=vale,chiede=chiede,fig=fig)
+def dimostra(titolo,tesi,dice,righe,ricorda,x=None,sotto=(),prova=None,con=(),calc=None,segni=None):
     """titolo  che cosa si dimostra, detto a parole
     tesi, dice la formula da dimostrare e come si legge
+    segni      [(segno, che cosa vuol dire)]: i segni della tesi che chi parte da zero non ha mai visto
     sotto      le ipotesi che servono, in due o tre parole l'una: «H1: tasso costante»
     con        i numeri con cui si controlla ogni riga: una lista di dizionari, almeno tre, il primo è quello dell'esempio
     calc       quello che si ricava dai numeri di «con»: {nome: espressione}, in ordine
@@ -134,8 +137,8 @@ def dimostra(titolo,tesi,dice,righe,ricorda,x=None,sotto=(),prova=None,con=(),ca
             if len(o)>2 and v and not isinstance(v,str) and C and all(abs(_prova(o[2],c,d)-_prova(v[-1],c,d))<1e-7*max(1,abs(_prova(v[-1],c,d))) for c in C): guaio(d,f'la riga sbagliata «{o[0]}» in realtà è giusta')
         for t in [r['tex'],r['num']]:
             for f in (t if isinstance(t,(list,tuple)) else [t]) if t else (): controlla_tex(f,d)
-    return dict(k='dimostra',_uni=1,**_p(titolo=T(titolo),x=T(x) if x else None,tesi=_p(tex=tesi,dice=T(dice)),vale=[T(v) for v in sotto] or None,
-        passaggi=[_p(tex=r['tex'],regola=T(r['regola']),x=T(r['x']),num=r['num'],chiede=T(r['chiede']) if r['chiede'] else None,scegli=[dict(tex=o[0],x=T(o[1])) for o in r['scegli']] if r['scegli'] else None) for r in righe],
+    return dict(k='dimostra',_uni=1,**_p(titolo=T(titolo),x=T(x) if x else None,tesi=_p(tex=tesi,dice=T(dice)),segni=[[a,T(b)] for a,b in segni] if segni else None,vale=[T(v) for v in sotto] or None,
+        passaggi=[_p(tex=r['tex'],regola=T(r['regola']),x=T(r['x']),num=r['num'],chiede=T(r['chiede']) if r['chiede'] else None,fig=r['fig'],scegli=[dict(tex=o[0],x=T(o[1])) for o in r['scegli']] if r['scegli'] else None) for r in righe],
         verifica=T(prova) if prova else None,ricorda=T(ricorda)))
 def _corto(c): return ', '.join(f'{k}={v:.4g}' if isinstance(v,(int,float)) else f'{k}=…' for k,v in list(c.items())[:7])
 
@@ -150,17 +153,18 @@ def ipotesi(titolo,righe,casi,x=None):
         if not 1<=c[1]<=len(righe): guaio(dove,f'il caso «{c[0][:30]}» parla di un’ipotesi che non c’è')
     return dict(k='ipotesi',_uni=1,**_p(titolo=T(titolo),x=T(x) if x else None,righe=[[T(r[0]),T(r[1]),T(r[2]),*r[3:]] for r in righe],casi=[[T(a),n,T(b)] for a,n,b in casi]))
 def capisci(titolo,fig,passi,quindi,errore=None,trucco=None,esempio=None):
-    """la spiegazione da zero. passi: (titoletto che dice il contenuto, frasi e conti[, parte del disegno da accendere])"""
-    return dict(k='disegno',_uni=1,**_p(fig=giu(fig),titolo=T(titolo),passi=[[T(p[0]),T(p[1]),None,*( [p[2]] if len(p)>2 and p[2] is not None else [])] for p in passi],quindi=T(quindi),errore=T(errore) if errore else None,trucco=T(trucco) if trucco else None,facile=T(esempio) if esempio else None))
+    """la spiegazione da zero. passi: (titoletto che dice il contenuto, frasi e conti[, parte del disegno da accendere[, che cosa dice il tasto]]).
+    Le figure che si muovono (matrioska) al posto della parte vogliono lo stato: 0 chiusa, 1 aperta, 2 portata a oggi, 3 aperta la seconda, 4 portata a oggi, …"""
+    return dict(k='disegno',_uni=1,**_p(fig=giu(fig),titolo=T(titolo),passi=[[T(p[0]),T(p[1]),None,*([p[2]] if len(p)>2 and p[2] is not None else []),*([T(p[3])] if len(p)>3 else [])] for p in passi],quindi=T(quindi),errore=T(errore) if errore else None,trucco=T(trucco) if trucco else None,facile=T(esempio) if esempio else None))
 def svolto(titolo,testo,dati,domande,punti=(),da='Dal compito'):
     """un compito svolto. dati: (nome, valore).  domande: (la domanda, [(titoletto, frase e conti), …]).  punti: (dove si perdono i punti, perché)"""
     dove=f'svolto «{titolo[:40]}»'
     if len(domande)<2: guaio(dove,'una domanda sola: un compito ne ha almeno due, legate')
     if not punti: guaio(dove,'manca «dove si perdono i punti»')
     return dict(k='svolto',_uni=1,**_p(titolo=T(titolo),da=T(da),testo=T(testo),dati=[[T(a),T(b)] for a,b in dati],domande=[dict(q=T(q),passi=[[T(a),T(b)] for a,b in P]) for q,P in domande],punti=[[T(a),T(b)] for a,b in punti] or None))
-def parte(id,t,q,calc,passi,errori,prova,trucco,u='€',fm='e2',tol='0.02',ind=None,poi=None,esame=None,forma=(),legenda=(),altra=None,da='',segno=False,nuova=False):
-    "da: nell'appello, il numero della lezione che lo spiega. Una domanda del compito da fare: come uno stampo della palestra, senza il testo e senza i numeri, che stanno in tocca(). altra: la risposta rifatta per un'altra strada, in Python: si può vivere il problema anno per anno con fila(D,r,g,n), resta, cresce, oggi, lineare (stanno in provastampi.py)"
-    return dict(id=id,t=t,q=q,calc=calc,passi=passi,errori=errori,prova=prova,trucco=trucco,u=u,fm=fm,tol=tol,ind=ind,poi=poi,esame=esame,forma=forma,legenda=legenda,altra=altra,da=da,segno=segno,nuova=nuova)
+def parte(id,t,q,calc,passi,errori,prova,trucco,u='€',fm='e2',tol='0.02',ind=None,poi=None,esame=None,forma=(),legenda=(),altra=None,da='',segno=False,nuova=False,tempo=None):
+    "tempo: la linea del tempo, dict(qui=0, date=[(quando, [(chi, scritta), …]), …]), con chi = o un dividendo, A B C un prezzo, e «?» la cosa da trovare. da: nell'appello, il numero della lezione che lo spiega. Una domanda del compito da fare: come uno stampo della palestra, senza il testo e senza i numeri, che stanno in tocca(). altra: la risposta rifatta per un'altra strada, in Python: si può vivere il problema anno per anno con fila(D,r,g,n), resta, cresce, oggi, lineare (stanno in provastampi.py)"
+    return dict(id=id,t=t,q=q,calc=calc,passi=passi,errori=errori,prova=prova,trucco=trucco,u=u,fm=fm,tol=tol,ind=ind,poi=poi,esame=esame,forma=forma,legenda=legenda,altra=altra,da=da,segno=segno,nuova=nuova,tempo=tempo)
 def tocca(titolo,testo,num,primo,parti,base=None,se=(),fine=None):
     """il compito da fare: un testo, le domande a, b, c legate. I numeri sono gli stessi per tutte le domande e cambiano a ogni giro.
     num, primo, se: come negli stampi.  base: i conti che servono a più domande"""
@@ -170,11 +174,12 @@ def tocca(titolo,testo,num,primo,parti,base=None,se=(),fine=None):
             if len(p['errori'])<2: guaio(dove,f"la domanda «{p['t']}» riconosce meno di due errori")
             if p['altra']: ALTRE[p['id']]=p['altra']
             else: guaio(dove,f"la domanda «{p['t']}» non ha la risposta rifatta per un'altra strada (altra=…)")
-            z={k:v for k,v in p.items() if k not in('id','t','q','calc','altra','da')}
+            z={k:v for k,v in p.items() if k not in('id','t','q','calc','altra','da','tempo')}
             stampi.stampo(p['id'],3,p['t'],p['da'],z.pop('esame'),[veste(testo,p['q'])],num,primo,{**(base or {}),**p['calc']},se=se,**z)
         D=stampi.DOVE
     finally: stampi.DOVE=prima
-    return dict(k='tocca',_uni=1,**_p(titolo=T(titolo),parti=D,fine=T(fine) if fine else None))
+    tempi=[{**p['tempo'],'date':[[T(q),[[a,b] for a,b in C]] for q,C in p['tempo']['date']]} if p['tempo'] else None for p in parti]
+    return dict(k='tocca',_uni=1,**_p(titolo=T(titolo),parti=D,tempi=tempi if any(tempi) else None,fine=T(fine) if fine else None))
 def limiti(titolo,righe,prove=(),x=None,nota=None):
     """righe: (la situazione, che cosa succede alla formula).
     prove: (anno, chi, che cosa ha trovato, che cosa ne segue, (fonte, link)): solo fatti controllati, con la loro fonte"""
