@@ -170,7 +170,9 @@ if not guai: open(f'{SITO}/lezioni.json','w',encoding='utf-8').write('[\n'+',\n'
 import stampi; os.makedirs(f'{SITO}/palestra',exist_ok=True)
 for f in sorted(glob.glob(f'{Q}/palestra/*_*.py')):
     if os.path.basename(f)[0]=='_': continue
-    k,n=os.path.basename(f)[:-3].split('_'); d=stampi.costruisci(f); open(f"{SITO}/palestra/{k.capitalize()}-{n}.json",'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
+    k,n=os.path.basename(f)[:-3].split('_'); G=getattr(sys.modules.get('ateneo'),'GUAI',[]); prima=len(G); d=stampi.costruisci(f)
+    for g in G[prima:]: guai.append(f'palestra {k}.{n}: {g}'); print('GUAIO',guai[-1])   # anche i compiti e la teoria dell'appello
+    open(f"{SITO}/palestra/{k.capitalize()}-{n}.json",'w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,separators=(',',':')))
     for dove,t in testi({a:b for a,b in d.items()}):
         if dove.endswith(('.conto','.fm','.id','.tol','.u')): continue
         z=re.search(VIETATE,re.sub('fondamentale','',t) if dove.endswith('.esame') else t,re.I) # «P/E fondamentale» è il nome vero di quel multiplo

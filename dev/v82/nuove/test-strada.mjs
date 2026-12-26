@@ -43,14 +43,16 @@ const somma=R=>R.reduce((a,x)=>a+x.p,0),nomeRis=(p,E)=>({...p.calc,...p.vesti[E.
 function voto(A,id){
  const PE=24/A.esercizi.length;let portati=0;
  for(const e of A.esercizi)for(let seme=0;seme<40;seme++){
-  const F=e.parti.map(p=>esercizio(p,seme)),segna=V=>correggi(e.parti,F,V,PE),che=`${id} «${e.titolo}» ${seme}`;
+  const F=e.parti.map(p=>esercizio(p,seme,e.parti)),segna=V=>correggi(e.parti,F,V,PE),che=`${id} «${e.titolo}» ${seme}`;
   assert.equal(somma(segna(F.map(E=>E.ris))),PE,che);assert.equal(somma(segna(F.map(()=>null))),0,che);
   const storto=F[0].errori.find(o=>Math.abs(o.v-F[0].ris)>F[0].tol*6),primo=nomeRis(e.parti[0],F[0]);if(!storto||!/^\w+$/.test(primo))continue;
   const V=[+storto.v.toFixed(2)];for(let k=1;k<F.length;k++){const C={...e.parti[k].calc,...e.parti[k].vesti[F[k].veste].calc},da={};e.parti.slice(0,k).forEach((p,j)=>{const n=nomeRis(p,F[j]);if(/^\w+$/.test(n)&&n in C)da[n]=V[j]});V.push(+contesto({...C,...da},F[k].num).ris.toFixed(2))}
   if(!V.every(isFinite))continue; // con quel numero il conto dopo non si può fare: per esempio la crescita uguale a quello che si chiede
   const R=segna(V);assert.equal(R[0].p,0,che);R.slice(1).forEach((x,k)=>assert.equal(x.p,x.max,`${che}: la domanda ${k+2} parte dal numero sbagliato, ma il conto è giusto`));if(R.some(x=>x.che==='trascinata'))portati++}
  assert.ok(portati,id+': nessuna domanda parte dal risultato di un’altra');
- for(const d of A.teoria)assert.equal(puntiTeoria(d.punti.length,d.punti.length),3);assert.deepEqual([17.4,17.5,30].map(votoFinale),[17,18,30]);
+ for(const d of A.teoria){const tutti=d.punti.map(()=>true),senza=d.punti.map(p=>p[1]!==18);
+  assert.equal(puntiTeoria(d.punti,tutti),3);assert.equal(puntiTeoria(d.punti,tutti,true),2);assert.equal(puntiTeoria(d.punti,[]),0);assert.ok(puntiTeoria(d.punti,senza)<=1,id+': senza i punti per passare non si va oltre 1')}
+ assert.deepEqual([17.4,17.5,30].map(votoFinale),[17,18,30]);
 }
 /* 2. le lezioni nuove: scena, frase, domanda, esercizio con un obiettivo, spiegazione a passi, abbastanza domande per la prova del capitolo */
 const pronti=palazzi.filter(c=>existsSync(via(`lezioni/testi/${c.k}.json`))),stanze=[],finiti=[],appelli=[],esami=[],capitoli=pronti.flatMap(c=>c.cap.map(x=>c.k+'-'+x.n));

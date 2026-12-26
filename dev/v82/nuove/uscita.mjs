@@ -1,6 +1,6 @@
 // L'ultima versione pubblicata: il nome della copia salvata sul telefono e la data che si legge in fondo al Profilo.
 // A ogni pubblicazione si cambiano tutte e due: è dal nome nuovo che il telefono capisce di dover scaricare tutto.
-export const USCITA82={copia:'centcraft-82-citta108a',data:'25 dicembre 2026'};
+export const USCITA82={copia:'centcraft-82-citta108a',data:'26 dicembre 2026'};
 /* La pagina si accorge da sola di una versione nuova: quando si apre e, se resta aperta, ogni volta che torna davanti (al massimo ogni dieci minuti).
    Poi si ricarica una volta sola, e mai a metà di una lezione, di un gioco o mentre si scrive: aspetta che si torni a una delle schede (fermi100, vedi index.mjs) */
 export function aggiorna82(pagina,swap){

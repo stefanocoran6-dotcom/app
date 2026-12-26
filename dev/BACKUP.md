@@ -12,6 +12,8 @@ La mappa con cinque città e le Basi davanti ha preso il posto dei sedici monume
 
 Il corso «Azioni» riscritto (50 lezioni) è arrivato dopo la mappa nuova. L'ultima versione online senza di lui è il commit `03f8dd9`.
 
+Il primo capitolo di livello università («Quanto vale una cosa che paga per sempre?») è andato online il 26 dicembre 2026. L'ultima versione online senza di lui è il commit `2cb64ce`.
+
 ## Per tornare indietro
 
 Basta chiedere a Claude «torna alla versione del backup d712589». A mano: un commit nuovo su `main` con i file di quella versione, senza cancellare la storia.

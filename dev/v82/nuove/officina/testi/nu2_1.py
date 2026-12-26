@@ -1,6 +1,7 @@
 """Nu2, capitolo 1, «Cosa spiega un rendimento?». La sala dei pesi.
 L'R² corretto sale quando il t della variabile in più è sopra 1 o sotto −1 (per un gruppo: F sopra 1). Non prova che serva: a una variabile inutile capita circa 32 volte su 100.
 La linea grigia della figura e la leva sono la media di tante prove: cinque colonne a caso portano dal 60 al 67,7%. Il 61% del programma è un caso raro: un punto solo, o meno, capita una volta su cento.
+La stima accetta da 60 a 68, cioè da «come prima» alla media. Il cursore parte da 60: sulle case già viste non si può scendere.
 La domanda usa il 95% e non il 98%: con il 98% l'R² corretto insegnato qui sceglieva il modello con dieci informazioni (78% contro 63%)."""
 from scrivi import *
 ck(1.2*2+.3*-1,2.1); ck(2.4-2.1,.3); ck(1.1*3+.5*2,4.3); ck(4-4.3,-.3); ck(8*4,32); ck(40-32,8); ck(.8*5,4); ck(1.2+.3*.5,1.35); ck(4.6-.9*4-.5*1,.5); ck(.3*.5,.15); ck(.9*4,3.6); ck(.1/2,.05)
@@ -58,7 +59,7 @@ aic=lambda S,k,n=30:n*math.log(S/n)+2*(k+1); bic=lambda S,k,n=30:n*math.log(S/n)
 ck(aic(40,3),16.6,.05); ck(aic(39,8),25.9,.05); ck(bic(40,3),22.2,.05); ck(bic(39,8),38.5,.05); assert math.log(7)<2<math.log(8)
 ck((2.4-.2)-1.2*(2-.2)-.3*(-1-.2),.4)   # lezione 1: la parte di Dario, tolto il tasso sicuro
 L('Nu2',1,2,
- stima("Un modello usa tre informazioni per spiegare il prezzo di trenta case, e ne spiega il 60%. Ne aggiungi cinque a caso: la targa del venditore, il suo numero di scarpe…","Quanto spiega adesso, di quei trenta prezzi?",0,100,1,61,7,"%",
+ stima("Un modello usa tre informazioni per spiegare il prezzo di trenta case, e ne spiega il 60%. Ne aggiungi cinque a caso: la targa del venditore, il suo numero di scarpe…","Quanto spiega adesso, di quei trenta prezzi?",60,100,1,61,7,"%",
   "Il 61%. Sui prezzi che ha già visto, nessuna informazione sembra inutile. È questo il trucco. Quasi sempre cinque a caso portano anche di più: in media si arriva al 68%.",esito="Spiega il"),
  guarda(fig('linee',x=[0,20],s=[["","n",[[x,100*vec(x)] for x in range(0,21)]],["","c",[[x,max(-5,100*nuo(x))] for x in range(0,21)]]],y=[-5,100],yl=[["0","niente"]],xl=[["0","nessuna"],["20","20 colonne inutili"]],leg=[['n','sulle case già viste, in media'],['c','su case nuove, in media']]),
   "La linea grigia sale sempre: ogni colonna in più è una manopola da girare per avvicinarsi ai prezzi vecchi. Quella arancione dice quanto indovina su case nuove. Scende da subito.",

@@ -14,7 +14,7 @@ SITO=os.path.normpath(os.path.join(os.path.dirname(os.path.realpath(__file__)),'
 N=int(sys.argv[1]) if len(sys.argv)>1 else 5000; SOLO=sys.argv[2] if len(sys.argv)>2 else ''; CAPIT=sys.argv[3] if len(sys.argv)>3 else ''; TM=tempfile.mkdtemp()
 NODE="""import {readFileSync,createWriteStream} from 'node:fs';import {esercizio,giudica} from 'SITO/stampi.js';import {calcola} from 'SITO/conti.js';
 const S=JSON.parse(readFileSync(process.argv[2],'utf8')),N=+process.argv[3],o=createWriteStream(process.argv[4]);
-for(const s of S)for(let k=0;k<N;k++){const E=esercizio(s,k);if(!k)E.primi=(s.se??[]).filter(e=>!calcola(e,E.num));E.g=[giudica(E,E.ris).ok,...E.errori.map(e=>{const g=giudica(E,+e.v.toFixed(2));return g.ok?'giusto':g.x===e.x?'':'altro'})];o.write(JSON.stringify(E)+'\\n')}o.end();"""
+for(const s of S)for(let k=0;k<N;k++){const E=esercizio(s,k,s.gemelle??[s]);E.inganna=(s.errori??[]).filter(([e])=>Math.abs(calcola(e,E.num)-E.ris)<=E.tol*1.5).length;if(!k)E.primi=(s.se??[]).filter(e=>!calcola(e,E.num));E.g=[giudica(E,E.ris).ok,...E.errori.map(e=>{const g=giudica(E,+e.v.toFixed(2));return g.ok?'giusto':g.x===e.x?'':'altro'})];o.write(JSON.stringify(E)+'\\n')}o.end();"""
 # ---- l'altra strada: si vive il problema, un periodo alla volta
 def lineare(f):
     "f(x) è una retta: con due prove si trova dove vale zero"
@@ -138,6 +138,9 @@ CASI={'nu1_2':(caso_nu1_2,[.01,.05,.05,.05,.01])}
 def costruisci():
     import stampi
     return {f[:-3]:json.loads(json.dumps(stampi.costruisci(dove('palestra',f)))) for f in elenco('palestra') if f[0]!='_' and f.endswith('.py') and CAPIT in('',f[:-3])}
+def gemelle(parti):
+    "le domande dello stesso compito hanno gli stessi numeri: ognuna porta con sé le altre, come nell'app"
+    return [{**p,'gemelle':parti} for p in parti]
 def compiti():
     "gli esercizi che stanno fuori dalla palestra: quelli delle lezioni universitarie (tocca)"
     import scrivi,ateneo; R=[]
@@ -145,10 +148,10 @@ def compiti():
         if not f.endswith('.py') or CAPIT not in('',f[:-3]): continue
         t=open(dove('testi',f),encoding='utf-8').read()
         if 'from ateneo import' not in t: continue
-        prima=len(scrivi.LEZ); exec(compile(t,f,'exec'),{'__name__':'testi'}); R+=[p for l in scrivi.LEZ[prima:] for s in l['passi'] if s['k']=='tocca' for p in s['parti']]
+        prima=len(scrivi.LEZ); exec(compile(t,f,'exec'),{'__name__':'testi'}); R+=[p for l in scrivi.LEZ[prima:] for s in l['passi'] if s['k']=='tocca' for p in gemelle(s['parti'])]
     return json.loads(json.dumps(R))
 if __name__=='__main__':
-    CAP=costruisci(); S=[s for d in CAP.values() for s in d['stampi']+[p for e in d.get('appello',{}).get('esercizi',[]) for p in e['parti']] if SOLO in s['id']]+[s for s in compiti() if SOLO in s['id']]; doppi=[k for k,n in collections.Counter(s['id'] for s in S).items() if n>1]; assert not doppi,('due esercizi con lo stesso nome',doppi); S=S[PARTE::DI]; json.dump(S,open(TM+'/st.json','w'),ensure_ascii=False); open(TM+'/st.mjs','w').write(NODE.replace('SITO',SITO)); subprocess.run(['node',TM+'/st.mjs',TM+'/st.json',str(N),TM+'/st.jsonl'],check=True)
+    CAP=costruisci(); S=[s for d in CAP.values() for s in d['stampi']+[p for e in d.get('appello',{}).get('esercizi',[]) for p in gemelle(e['parti'])] if SOLO in s['id']]+[s for s in compiti() if SOLO in s['id']]; doppi=[k for k,n in collections.Counter(s['id'] for s in S).items() if n>1]; assert not doppi,('due esercizi con lo stesso nome',doppi); S=S[PARTE::DI]; json.dump(S,open(TM+'/st.json','w'),ensure_ascii=False); open(TM+'/st.mjs','w').write(NODE.replace('SITO',SITO)); subprocess.run(['node',TM+'/st.mjs',TM+'/st.json',str(N),TM+'/st.jsonl'],check=True)
     C=collections.defaultdict(collections.Counter); diversi=collections.defaultdict(set); scarto=collections.defaultdict(float); guai=[]; amano=collections.Counter(); righe=0; veste=collections.defaultdict(collections.Counter); gap=collections.defaultdict(lambda:9e9)
     for r in open(TM+'/st.jsonl',encoding='utf-8'):
         E=json.loads(r); id=E['id']; c=E['num']; C[id]['n']+=1; diversi[id].add((E['veste'],E['x'],E['q'])); veste[id][E['veste']]+=1
@@ -166,6 +169,7 @@ if __name__=='__main__':
                 for f in p[2]: righe+=sum(riga(f))
         except AssertionError as e: no('riga',e.args[0])
         for o in E['errori']: gap[id]=min(gap[id],abs(o['v']-E['ris'])/E['tol'])
+        if E['inganna']: no('con questi numeri un metodo sbagliato dà la risposta giusta')
         if not E['g'][0]: no('la risposta giusta non passa')
         if 'giusto' in E['g'][1:]: no('un errore passa per giusto')
         C[id]['altro']+=E['g'].count('altro')

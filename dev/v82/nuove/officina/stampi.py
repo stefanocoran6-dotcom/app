@@ -12,6 +12,9 @@ passi:  (titolo, testo, formula, unità dopo la formula) oppure (titolo, testo, 
 prova:  una frase, oppure (frase, righe) con le righe come nei passi
 aiuto:  dict(conto, dice): dove non c'è una formula si prova un tasso (la x del conto) e si vede che cosa viene
 altra:  la risposta rifatta per un'altra strada (in Python, senza la formula della soluzione): serve ai controlli, non arriva nell'app
+u:      '€', '%' oppure 'volte' (con fm='n2': 15 volte, per P/E e P/B)
+segno:  True se la risposta può essere negativa: allora si riconoscono anche gli errori con il segno meno
+nuova:  True se la domanda cambia azienda: i conti delle domande prima non si vedono più
 poi:    una frase da dire quando la risposta è giusta (nel caso lungo porta alla domanda dopo)
 errori: (conto sbagliato, che cosa hai fatto e perché non va). Nei facili diventano le altre due risposte
 """
@@ -29,10 +32,11 @@ def uno(i,n,P='p',H='h',F='f',che='al mese',per='mesi'):
     return [(f"1 € {che}, senza fine",rf"1\div@{i}|x@=@{P}|x@","€"),(f"la parte dopo {{{n}|n0}} {per}",rf"@{P}|x@\div@1+{i}|x@^{{@{n}|n0@}}=@{H}|x@","€"),(f"restano {{{n}|n0}} {per}",rf"@{P}|x@-@{H}|x@=@{F}|x@","€")]
 def _v(k): return {a:b for a,b in k.items() if b is not None}
 def veste(x,q,num=None,primo=None,se=None,calc=None): return _v(dict(x=T(x),q=T(q),num={a:_n(b) for a,b in num.items()} if num else None,primo=primo,se=se,calc=calc))
-def stampo(id,liv,t,da,esame,vesti,num,primo,calc,passi,errori,prova,trucco,u='€',fm='e2',tol='0.02',se=(),forma=(),legenda=(),ind=None,aiuto=None,nota=None,poi=None,altra=None):
+def stampo(id,liv,t,da,esame,vesti,num,primo,calc,passi,errori,prova,trucco,u='€',fm='e2',tol='0.02',se=(),forma=(),legenda=(),ind=None,aiuto=None,nota=None,poi=None,altra=None,segno=False,nuova=False):
+    assert u in('€','%','volte'),f'{id}: la risposta può essere in €, in % o in volte'
     if altra: ALTRE[id]=altra
     DOVE.append(_v(dict(id=id,liv=liv,t=T(t),da=da,esame=T(esame) if esame else None,vesti=vesti,num={a:_n(b) for a,b in num.items()},primo=primo,se=list(se),calc=calc,u=u,fm=fm,tol=tol,passi=_passi(passi),
-        forma=[[T(a),b] for a,b in forma],legenda=[[a,T(b)] for a,b in legenda],errori=[[a,T(b)] for a,b in errori],prova=T(prova) if isinstance(prova,str) else [T(prova[0]),[[T(r[0]),r[1],r[2] if len(r)>2 else ''] for r in prova[1]]],trucco=T(trucco),ind=T(ind) if ind else None,aiuto=dict(conto=aiuto['conto'],dice=T(aiuto['dice'])) if aiuto else None,poi=T(poi) if poi else None,nota=[T(nota[0]),*nota[1:]] if nota else None)))
+        forma=[[T(a),b] for a,b in forma],legenda=[[a,T(b)] for a,b in legenda],errori=[[a,T(b)] for a,b in errori],prova=T(prova) if isinstance(prova,str) else [T(prova[0]),[[T(r[0]),r[1],r[2] if len(r)>2 else ''] for r in prova[1]]],trucco=T(trucco),ind=T(ind) if ind else None,aiuto=dict(conto=aiuto['conto'],dice=T(aiuto['dice'])) if aiuto else None,poi=T(poi) if poi else None,nota=[T(nota[0]),*nota[1:]] if nota else None,segno=True if segno else None,nuova=True if nuova else None)))
 def caso(t,x,foglio,parole,base,calc,domande,fine):
     """un documento e cinque domande collegate. base: i numeri del foglio; calc: i conti che servono a tutte le domande.
     domande: funzioni senza argomenti che chiamano stampo(...); fine: titolo, righe (voce, valore), schede (stile, titolo, testo)"""
@@ -46,9 +50,10 @@ def caso(t,x,foglio,parole,base,calc,domande,fine):
 def leggi(titolo,dove,x,url): LEGGI.append([T(titolo),T(dove),T(x),url])
 def appello(titolo,x,esercizi,teoria,minuti=40):
     """la prova d'esame del capitolo: numeri nuovi ogni volta, un orologio, nessun aiuto, il voto in trentesimi.
-    esercizi: due o tre tocca(…) di ateneo.py, con due o tre domande legate ciascuno: valgono 24 punti in tutto, 8 a esercizio se sono tre
-    teoria:   due chiede(…) di ateneo.py: valgono 3 punti l'una, e chi studia le corregge da solo con l'elenco dei punti"""
-    assert 2<=len(esercizi)<=3 and len(teoria)==2 and all(2<=len(e['parti'])<=4 for e in esercizi),'appello: due o tre esercizi con due-quattro domande, e due domande di teoria'
+    esercizi: da due a otto tocca(…) di ateneo.py, con due o tre domande legate ciascuno. A ogni compito ne escono tre, 8 punti l'uno: la prima volta i primi tre, poi a caso
+    teoria:   da due a dieci chiede(…) di ateneo.py, da lezioni diverse. A ogni compito ne escono due, 3 punti l'una: chi studia le corregge da solo con l'elenco dei punti"""
+    assert 2<=len(esercizi)<=8 and 2<=len(teoria)<=10 and all(2<=len(e['parti'])<=4 for e in esercizi),'appello: da due a otto esercizi con due-quattro domande, e da due a dieci domande di teoria'
+    assert all(d.get('da') for d in teoria) and len({d['da'] for d in teoria})>1,'appello: ogni domanda di teoria dice da quale lezione viene (da=…), e le lezioni sono almeno due'
     APPELLI.append(dict(titolo=T(titolo),x=T(x),minuti=minuti,esercizi=[dict(titolo=e['titolo'],parti=e['parti']) for e in esercizi],teoria=list(teoria)))
 def costruisci(f):
     "legge un file della palestra e restituisce i dati per il sito"
