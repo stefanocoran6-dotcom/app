@@ -5,6 +5,15 @@
   for(const area of['localStorage','sessionStorage'])try{window[area].setItem('prova-spazio','1');window[area].removeItem('prova-spazio')}catch{try{Object.defineProperty(window,area,{value:memoria(),configurable:true})}catch{}}
   // qui dentro c'è solo la versione italiana
   try{window.localStorage.setItem('fl_lang','it')}catch{}
+  // la prima volta si apre già sulla materia da guardare (la sceglie genera.mjs), senza la domanda d'ingresso. I progressi già fatti in questa pagina restano
+  const PARTENZA=null;
+  if(PARTENZA)try{const chiave='prova-partenza-'+PARTENZA.materia,L=window.localStorage;
+    if(!L.getItem(chiave)){const t=Date.now();let s=null;try{s=JSON.parse(L.getItem('fl2_state'))}catch{}
+      s={v:1,name:'',started:[],basi:[],tests:{},seen:{},gold:{},xp:{},...(s||{})};
+      s.onboard={goal:'zero',start:'zero',level:true,t,...(s.onboard||{})};s.mis={goal:'zero',level:'zero',known:[],more:[],add:[],t,go:null,...(s.mis||{})};s.cur='basi';
+      Object.assign(s,{rotta78:PARTENZA.nome,materia100:PARTENZA.materia,qui100:{k:PARTENZA.k,c:PARTENZA.c}});
+      if(!L.getItem('finlearn_user')){const uid='guest_'+t;L.setItem('finlearn_user',JSON.stringify({uid,email:null,displayName:'',photoURL:null,guest:true}));L.setItem('finlearn_data_'+uid,JSON.stringify({stats:{xp:0,coins:0,level:1,streak:0,quizzes:0,correct:0,cards:0},completedLessons:[],activeLesson:1,settings:{timerEnabled:false}}))}
+      L.setItem('fl2_state',JSON.stringify(s));L.setItem(chiave,'1')}}catch{}
 
   // da questa pagina non si può uscire verso altri siti: chi prova a collegare OpenRouter deve saperlo, invece di trovarsi lo schermo bianco
   let detto=false;

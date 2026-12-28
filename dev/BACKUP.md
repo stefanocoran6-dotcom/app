@@ -18,6 +18,8 @@ Il primo capitolo di livello università («Quanto vale una cosa che paga per se
 
 `b52f829`: ultima versione con la mappa a cinque città e i monumenti (notizie del 28 dicembre 2026). Dopo arriva la mappa degli argomenti: 22 materie, 154 argomenti, disegnata da chi ha ideato l’app. I capitoli sono gli stessi, raccolti in un altro ordine: i codici non cambiano e i progressi restano. I file della mappa a cinque città (`zone.js`, `zone-paesaggi.js`, `zone.css`, `zone.json`) sono ancora in `dev/v82/nuove/sito/`, ma non vanno nel sito; la pagina che li apriva era `vie.js`, in quel commit. Chiedere «torna alla mappa con le città».
 
+Di `b52f829` c'è anche un archivio completo, `Centcraft-backup-2026-12-28.zip`, mandato in chat il 28 dicembre 2026: ricostruito da zero dallo zip, passa tutti i test di quella versione. Per averne uno uguale: `git archive --format=zip b52f829`.
+
 ## Per tornare indietro
 
 Basta chiedere a Claude «torna alla versione del backup d712589». A mano: un commit nuovo su `main` con i file di quella versione, senza cancellare la storia.
