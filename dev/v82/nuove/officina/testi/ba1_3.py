@@ -1,7 +1,8 @@
 """Ba1, capitolo 3, «Lo stipendio». L'ufficio paghe. Marco: 30.000 € lordi, 13 mensilità, abita a Milano, nessun familiare a carico, regole 2026.
 DA RIGUARDARE OGNI GENNAIO: contributi, scaglioni, detrazioni, addizionali, TFR.
 Al 24 dicembre 2026 la manovra 2027 è passata alla Camera (22 dicembre) e aspetta il voto del Senato: porta il secondo scaglione da 50.000 a 55.000 €, solo per il 2027.
-Il costo per l'azienda è 39.215 € e non 39.365: lo 0,5% che si toglie dal TFR è già dentro il 23,81% di contributi, quindi contarlo nel TFR lo conterebbe due volte. Così il TFR è 2.072 € in tutto il corso."""
+Il costo per l'azienda è 39.215 € e non 39.365: lo 0,5% che si toglie dal TFR è già dentro il 23,81% di contributi, quindi contarlo nel TFR lo conterebbe due volte. Così il TFR è 2.072 € in tutto il corso.
+Lezioni 5 e 6: durata dei contratti a termine e della prova, aliquote di apprendisti e collaboratori, NASpI; imposta dell'1% sui premi e limite di 1.000 o 2.000 € per i benefit, che valgono fino al 2027; buoni pasto."""
 from scrivi import *
 CONTRIBUTI=("Centro Fiscale, «Contributi INPS in busta paga 2026»","https://centrofiscale.com/contributi-inps-busta-paga-2026/")
 DETRAZIONI=("Ipsoa, «Detrazioni lavoro dipendente: come si calcolano»","https://www.ipsoa.it/guide/detrazioni-lavoro-dipendente-calcolano")
@@ -23,6 +24,30 @@ TESORERIA=("INPS, «Fondo di Tesoreria: nuove soglie dal 2026»","https://www.in
 AUTOMATICA=("Ministero del Lavoro, «Dal 1° luglio 2026 l'adesione automatica alla previdenza complementare»","https://lavoro.gov.it/previdenza-complementare/comunicazione/notizie/dal-1deg-luglio-2026-entra-vigore-ladesione-automatica-alla-previdenza-complementare")
 TASSATFR=("Partitaiva.it, «Tassazione TFR: in azienda o in un fondo pensione»","https://www.partitaiva.it/tassazione-tfr/")
 TREDICI=("Studio Cataldi, «Tredicesima e quattordicesima»","https://www.studiocataldi.it/articoli/30746-tredicesima-e-quattordicesima.asp")
+# le fonti delle lezioni 5 e 6, tutte riviste a dicembre 2026
+SCRITTO=("Ministero del Lavoro, «Lavoro trasparente», sul decreto legislativo 104/2022","https://www.lavoro.gov.it/temi-e-priorita/rapporti-di-lavoro-e-relazioni-industriali/focus-on/Lavoro-trasparente-D-lgs-n-104-2022/Pagine/default.aspx")
+ISPETTORATO=("Ispettorato del Lavoro, circolare 4/2022: che cosa va scritto, ed entro quando","https://www.ispettorato.gov.it/files/2023/01/INL-circolare-4-2022-chiarimenti-decreto-trasparenza.pdf")
+TERMINE=("Informazione Fiscale, «Contratti a termine: durata e causali nel 2026»","https://www.informazionefiscale.it/causali-flessibili-contratti-termine-come-funziona-2026")
+PROVA6=("EC News, «Decreto Trasparenza: come cambia il periodo di prova»","https://www.ecnews.it/lavoro/speciale-della-settimana/decreto-trasparenza-cambia-periodo-prova/")
+PROVA15=("EC News, «Collegato lavoro: la prova per i contratti a termine», sulla legge 203/2024","https://www.ecnews.it/lavoro/news-del-giorno/collegato-lavoro-la-prova-contratti-termine/")
+ANNUNCI=("Ipsoa, «Trasparenza retributiva: nuove regole in vigore dal 7 giugno», sul decreto legislativo 96/2026","https://www.ipsoa.it/documents/quotidiano/2026/06/03/trasparenza-retributiva-parita-nuove-regole-vigore-7-giugno")
+DIVISORE=("Legge in Chiaro, «CCNL metalmeccanici: orario e straordinari», sul divisore 173","https://leggeinchiaro.it/ccnl-metalmeccanici-industria-orario-lavoro-straordinari/")
+CNEL=("Il Foglio, sui 1.052 contratti nazionali depositati al CNEL a fine 2025, 10 aprile 2026","https://www.ilfoglio.it/economia/2026/04/10/news/pochi-pirati-nella-giungla-dei-ccnl--268948")
+GARNERO=("Garnero, «The dog that barks doesn't bite: coverage and compliance of sectoral minimum wages in Italy», IZA, 2017","https://docs.iza.org/dp10511.pdf")
+APPRENDISTI=("Money.it, «Contributi per apprendistato, come funzionano e aliquote INPS»","https://www.money.it/contributi-apprendistato-come-funzionano-aliquote-inps")
+SEPARATA=("INPS, «Gestione separata: le aliquote contributive per il 2026»","https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html")
+NASPI=("Informazione Fiscale, «NASpI: domanda, requisiti e importo»","https://www.informazionefiscale.it/Naspi-domanda-indennita-disoccupazione-inps-requisiti-importo")
+PREAVVISO=("Money.it, «Preavviso di dimissioni: calcolo, giorni e sanzioni»","https://www.money.it/preavviso-dimissioni-calcolo-giorni-sanzioni")
+ANTICIPATE=("Fisco e Tasse, «Il preavviso nel contratto a tempo determinato»","https://www.fiscoetasse.com/approfondimenti/16988-il-preavviso-nel-contratto-a-tempo-determinato-regole-eccezioni-e-rischi.html")
+PREMIO1=("Ipsoa, «Imposte sostitutive per i dipendenti: come applicarle in busta paga», 25 febbraio 2026","https://www.ipsoa.it/documents/quotidiano/2026/02/25/imposte-sostitutive-dipendenti-applicarle-busta-paga")
+PREMIO5=("Fiscomania, «Premi di risultato: detassazione»","https://fiscomania.com/premi-di-risultato-detassazione/")
+WELFARE=("QuiFinanza, «Premi di risultato 2026, il tetto da 5.000 € vale anche per il welfare», sulla risoluzione 22/E del 9 giugno 2026","https://quifinanza.it/lavoro/premi-risultato-welfare-aziendale-2026/997992/")
+BENEFIT=("Fisco e Tasse, «Fringe benefit 2026: regole confermate»","https://www.fiscoetasse.com/new-rassegna-stampa/3355-fringe-benefit-2026-regole-confermate-novita-facsimile.html")
+GRADINO=("Italia Oggi, «La soglia dei fringe benefit: il superamento fa scattare la tassazione sull'intero importo»","https://www.italiaoggi.it/native-content/la-soglia-dei-fringe-benefit-il-superamento-fa-scattare-la-tassazione-sullintero-importo-l967byg0")
+PASTO=("Informazione Fiscale, «Buoni pasto: che cosa cambia con la legge di bilancio 2026»","https://www.informazionefiscale.it/Buoni-pasto-novita-legge-bilancio-2026-cosa-cambia")
+COEFF=("Centro Fiscale, «Coefficienti di trasformazione 2027»","https://centrofiscale.com/coefficienti-di-trasformazione-2027-pensioni/")
+KLEVEN=("Kleven e Waseem, «Using Notches to Uncover Optimization Frictions and Structural Elasticities», Quarterly Journal of Economics, 2013","https://ideas.repec.org/a/oup/qjecon/v128y2013i2p669-723.html")
+WALDFOGEL=("American Economic Association, su «The Deadweight Loss of Christmas» di Waldfogel, 1993","https://www.aeaweb.org/research/did-holiday-gift-giving-just-create-loss")
 
 # ------------------------------------------------------------------ 1. dal costo dell'azienda al netto
 RAL=30000; CI=.0919*RAL; IMP=RAL-CI; DLAV=1910+1190*(28000-IMP)/13000+65; IRP=.23*IMP-DLAV-1000; ADD=15000*.0123+(IMP-15000)*.0158+IMP*.008; NET=IMP-IRP-ADD; CA=.2381*RAL; TF=RAL/13.5-.005*RAL; K=RAL+CA+TF
@@ -184,6 +209,93 @@ L('Ba1',3,4,
  adesso="Prima porto tutto a un anno, poi confronto.",scena=[['offerte','13 o 14?'],['cedolino','quale firmi?',1]],serve="Ba1.3.2",
  vero="Prendi uno stipendio che conosci e portalo a un anno intero: mensilità, premi, buoni pasto. Poi togli quanto costa andare al lavoro.")
 
+# ------------------------------------------------------------------ 5. la lettera di assunzione
+ck(20/40,.5); ck(30000*.5,15000); ck(15000/13,1154,.5); ck(365/15,24.3,.05); ck(1900*14,26600); ck(1900*13,24700); ck(26000*30/40,19500); ck(19500/13,1500); ck(26000/13,2000); ck(19500/12,1625); ck(24000*.75,18000); ck(24960/(40*52),12); ck(20800/(30*52),13.33); ck(24960-20800,4160)
+ck(30000/13,2308,.5); ck(52*40/12,173.3,.05); ck(2307.69/173.33,13.31); ck(1153.85/86.67,13.31); ck(2307.69/168,13.74); ck(1000*.0584,58.4); ck(1000*.3503/3,116.77); ck(1650/30*18,990); ck(100*13,1300)
+L('Ba1',3,5,
+ stima("Hai risposto a un annuncio da 30.000 € lordi l'anno, cioè prima di togliere contributi e tasse. Nella lettera da firmare leggi: «30.000 € a tempo pieno, cioè 40 ore a settimana. Il tuo orario: 20 ore».","Quanti euro lordi prendi in un anno?",0,40000,1000,15000,1000,"€",
+  "15.000. I 30.000 € sono la paga di chi lavora 40 ore. Tu ne lavori la metà.",esito="Ne prendi"),
+ guarda(fig('foglio',titolo="La tua lettera di assunzione",righe=[["Orario","20 ore a settimana"],["Paga a tempo pieno","30.000 € l'anno"],["Durata","12 mesi"],["Periodo di prova","24 giorni di lavoro"],["Livello","4°"]]),None,None),
+ fai('indagine',"","","-",fig=fig('chat',m=[["Ufficio del personale","Ci vediamo lunedì, nella sede in centro! Contratto senza scadenza, 40 ore. 1.900 € lordi al mese per 14 mensilità, 3° livello. E buoni pasto da 8 €."]]),
+  indizi=dict(titolo="La lettera di assunzione",righe=[
+   ["Primo giorno","lunedì",0,""],
+   ["Sede","in centro",0,""],
+   ["Durata","12 mesi",1,""],
+   ["Orario","40 ore",0,""],
+   ["Paga di un mese","1.900 € lordi",0,""],
+   ["Mensilità","13",1,""],
+   ["Livello","4°",1,""],
+   ["Buoni pasto","8 € al giorno",0,""]])),
+ domanda("Un annuncio dice 26.000 € lordi l'anno, a tempo pieno: 40 ore. Tu firmi per 30 ore a settimana, con 13 mensilità. Quanto prendi, lordo, ogni mese?",
+  [("2.000 €","-"),("1.500 €",1),("1.625 €","-")],"-","-"),
+ nome("Contratto di lavoro","-",
+  [("la tua paga",r"\A{15.000}=\B{30.000}\times\dfrac{\C{20}}{\D{40}}"),("con le lettere",r"\A{R}=\B{P}\times\dfrac{\C{h}}{\D{H}}")],
+  [("R","quanto prendi in un anno, prima di contributi e tasse"),("P","la paga scritta per chi lavora a tempo pieno"),("h","le tue ore a settimana"),("H","le ore del tempo pieno: di solito 40, a volte meno")],conto="Ne prendi",
+  esame=[("contratto a tempo indeterminato, cioè senza scadenza, e a termine","permanent and fixed-term contract"),("tempo parziale: la paga segue le ore","part-time, pro rata pay"),("contratto collettivo nazionale di lavoro, CCNL","national collective agreement"),("periodo di prova","probation period")],
+  regole=dict(anno=2026,x=["L'azienda deve darti le condizioni per iscritto, su carta o in digitale. Le principali al più tardi sette giorni dopo l'inizio, le altre entro un mese.","Un contratto a termine dura fino a 12 mesi. Fino a 24 serve un motivo scritto. Alcuni contratti nazionali hanno regole diverse.","La prova dura al massimo sei mesi, o meno se lo dice il contratto nazionale. In un contratto a termine è un giorno di lavoro ogni 15 giorni di calendario.","Dal 7 giugno 2026 gli annunci devono dire la paga iniziale, oppure da quanto a quanto. E chi assume non può chiederti quanto prendevi prima."],fonti=[SCRITTO,ISPETTORATO,TERMINE,PROVA6,PROVA15,ANNUNCI])),
+ piana=d3("La paga a tempo pieno è 24.000 € lordi l'anno. Tu firmi per il 75% delle ore. Quanto prendi in un anno?",
+  [("24.000 €","-"),("18.000 €",1),("6.000 €","-")],"-"),
+ tosta=d3("Lavoro A: 40 ore a settimana, 24.960 € lordi l'anno. Lavoro B: 30 ore, 20.800 €. Un anno ha 52 settimane. Quale paga di più ogni ora?",
+  [("B, di 1,33 €",1),("A: dà 4.160 € in più","-"),("Pagano uguale","-")],"-","-"),
+ fondo=[perche("Quanto vale un'ora del tuo lavoro?",["ogni mese ha la stessa paga, e ogni settimana le stesse ore","la **RAL**, cioè la paga lorda di un anno, è divisa in \\(n\\) mensilità","contiamo anche le ore di ferie, che sono pagate"],
+   [(r"M=\dfrac{R}{n}","la paga di un mese M: la RAL, cioè R, divisa per le mensilità"),(r"H=\dfrac{52\,h}{12}","le ore di un mese H: 52 settimane per le ore di una settimana h, divise in 12 mesi"),(r"w=\dfrac{M}{H}","la paga di un'ora w: dividi i soldi del mese per le ore del mese"),(r"w=\dfrac{12\,R}{52\,n\,h}","metti insieme le tre righe: la paga oraria sale con la RAL e scende con le ore")],
+   "Prova con 30.000 € l'anno, 13 mensilità e 40 ore.\n#la paga di un mese|30.000 ÷ 13|2.307,69 €\n#le ore di un mese|52 × 40 ÷ 12|173,33 ore\n#la paga di un'ora|2.307,69 ÷ 173,33|13,31 €\nAdesso con 15.000 € e 20 ore.\n#la paga di un mese|15.000 ÷ 13|1.153,85 €\n#le ore di un mese|52 × 20 ÷ 12|86,67 ore\n#la paga di un'ora|1.153,85 ÷ 86,67|13,31 €",
+   "Se le ore e la RAL si dimezzano insieme, la paga di un'ora non cambia.",
+   anche="Le ore di un mese scritte nel contratto nazionale si chiamano **divisore orario**. Per esempio, per 40 ore a settimana i metalmeccanici usano 173 e il commercio 168. Con lo stesso mese, il divisore più piccolo dà un'ora più cara: conta quando ti pagano gli straordinari.\n#con 168|2.307,69 ÷ 168|13,74 €"),
+  quandono("Chi versa i contributi, e che cosa succede alla fine","Immagina 1.000 € lordi con tre contratti diversi. I **contributi** sono i soldi versati all'INPS per la pensione e per quando resti senza lavoro. Una parte la versi tu, un'altra l'azienda.",
+   [("Dipendente, senza scadenza o a termine","quello senza scadenza finisce se uno dei due lo decide, con delle regole. Quello a termine finisce da solo, alla data scritta. Per esempio, su 1.000 € la tua parte è il 9,19%\n#trattenuti a te|1.000 × 9,19%|91,90 €"),
+    ("Apprendistato: lavori e intanto impari","alla fine della formazione tu o l'azienda potete fermarvi, avvisando prima. Se nessuno dice niente, il lavoro continua senza scadenza. Per esempio, su 1.000 € la tua parte è il 5,84%\n#trattenuti a te|1.000 × 5,84%|58,40 €"),
+    ("Collaborazione: non sei un dipendente","finisce alla data scritta, e di solito non ci sono ferie pagate, TFR e tredicesima. Per esempio, su 1.000 € i contributi sono il 35,03%: un terzo lo versi tu, due terzi chi ti paga\n#in tutto|1.000 × 35,03%|350,30 €\n#trattenuti a te|350,30 ÷ 3|116,77 €")],
+   "Il giorno dopo la fine di un lavoro da dipendente puoi chiedere all'INPS la **NASpI**, l'indennità di disoccupazione. Servono almeno 13 settimane di contributi negli ultimi quattro anni. Se hai i requisiti, fai la domanda entro 68 giorni. Di solito non spetta a chi se ne va di sua scelta."),
+  spiega(("Che cos'è il contratto nazionale, o CCNL?",["un accordo tra sindacati e imprese di un settore: paghe minime, livelli, orari","dentro ci sono gli **scatti**: piccoli aumenti che arrivano con gli anni di lavoro","a fine 2025 ne risultavano 1.052: per questo lo stesso lavoro può avere minimi diversi"]),
+   ("Perché conviene confrontare il minimo con la busta paga?",["Andrea Garnero ha studiato l'Italia dal 2008 al 2015: circa un lavoratore su dieci prendeva meno del minimo del suo settore","in media, un quinto in meno. Succedeva di più al Sud, nelle imprese piccole, alle donne e nei contratti a termine"]),
+   ("Quando andarsene costa dei soldi?",["senza scadenza: se non dai il **preavviso**, cioè i giorni che lavori ancora dopo averlo detto","a termine: se te ne vai prima della data. L'azienda può chiederti i danni","mai, se c'è una giusta causa: per esempio, se la paga non arriva"]),
+   ("Prendi 1.650 € lordi al mese. Il preavviso è di 30 giorni, ma tu te ne vai dopo 12. Quanto ti trattengono, più o meno?",r"\dfrac{1.650}{30}\times(30-12)","990 €","Conta i giorni che mancano, e quanto vale un giorno.\n#mancano|30 − 12|18 giorni\n#un giorno vale|1.650 ÷ 30|55 €\n#ti trattengono|55 × 18|990 €\nLa cifra vera può contare anche un pezzo di tredicesima. Se l'azienda è d'accordo a lasciarti andare prima, non ti trattiene niente."))],
+ adesso="Prima le ore e la paga, insieme. Poi durata, prova e livello.",scena=[['contratto','lunedì firmi'],['lente','che cosa leggi?',1],['timbro']],serve="Ba1.3.4",fonti=[DIVISORE,CNEL,GARNERO,APPRENDISTI,SEPARATA,NASPI,PREAVVISO,ANTICIPATE],
+ vero="Prendi un contratto o un annuncio, tuo o di qualcuno che conosci. Cerca cinque righe: ore, paga, durata, prova, livello. Quale manca?")
+
+# ------------------------------------------------------------------ 6. aumento, premio, benefit
+def _netto(R):
+    "il netto di Marco con un altro lordo: le stesse regole della lezione 1, anche sopra i 28.000 € di imponibile (Lombardia 1,72%)"
+    I=R*(1-.0919); d=(1910+1190*(28000-I)/13000 if I<=28000 else 1910*(50000-I)/22000)+65+1000
+    return I-(.23*min(I,28000)+.33*max(0,I-28000)-d)-(15000*.0123+(min(I,28000)-15000)*.0158+max(0,I-28000)*.0172+I*.008)
+ck(_netto(30000),NET); AUM=_netto(31000)-NET; ck(AUM,579.89); ck(_netto(31050)-NET,605.23); ck(1000*.9081*(1-.3614),579.9,.02); ck(_netto(31830)-NET,1000.45); ck(1830*(1-.4533),1000.46); ck(1050*.4236,444.78); ck(1000*.9081*.99,899.02); ck(500*.9081*.99,449.51); ck(500*.9081*(1-.3614),290,.1); ck(1050-605,445)
+ck(1000*.33,330); ck(330*.05514,18.2); ck(1000/13.5-5,69.07); ck(580+69.07+18.2*20,1013.07); ck(1000+238.1+69.07,1307.17); ck(580*5,2900); ck(2000*.9081*.99,1798.04); ck(1798.04/580,3.1); ck((12-10)*200,400)
+L('Ba1',3,6,
+ scommetti("L'azienda vuole dare 1.000 € in più a Marco. Lui vive a Milano, non ha figli e guadagna 30.000 € lordi l'anno, cioè prima di contributi e tasse.","In quale modo gli resta di meno?",
+  ["Con l'aumento","Con i buoni","È uguale: sono 1.000 €"],0,"Con l'aumento: gliene restano circa 580. Con un premio di risultato ne restano 899. Con i buoni 1.000, ma da spendere solo in certi posti.",esito="Gli resta di meno"),
+ guarda(fig('quadro',f=[["Aumento",fig('griglia',n=100,col=20,gruppi=[[58,'m'],[33,'c'],[9,'l']],lab="Aumento: di 100 parti ne restano 58")],["Premio",fig('griglia',n=100,col=20,gruppi=[[90,'m'],[1,'c'],[9,'l']],lab="Premio: di 100 parti ne restano 90")],["Buoni",fig('griglia',n=100,col=20,gruppi=[[100,'g']],lab="Buoni: restano tutte e 100 le parti")]],leg=[['m','in tasca'],['g','in buoni'],['c','imposte'],['l','contributi']]),None,None),
+ fai('secchi',"","","-",
+  secchi=["Arriva intero","Quasi tutto","Poco più di metà"],scene=[["Bollette rimborsate: 300 €",0,""],["Aumento di 1.000 € lordi",2,""],["Premio di risultato: 800 €",1,""],["Buoni pasto sul telefono: 8 € al giorno",0,""],["Regalo di Natale: un buono da 150 €",0,""],["L'anno dopo: 1.050 € di buoni spesa",2,""]]),
+ domanda("Non hai figli, quindi il tuo limite è 1.000 € l'anno. L'azienda ti ha già rimborsato 700 € di bollette. A dicembre ti dà altri 400 € in buoni spesa. Su quanti euro paghi contributi e tasse?",
+  [("Su 100 €, la parte in più","-"),("Su tutti e 1.100 €",1),("Su niente: sono buoni","-")],"-","-"),
+ nome("Fringe benefit","-",
+  [("l'aumento",r"1.000\times0{,}9081\times\C{0{,}6386}=\A{580}"),("il premio",r"1.000\times0{,}9081\times\C{0{,}99}=\A{899}"),("con le lettere",r"\A{N}=L\times(1-\B{c})\times(1-\C{t})")],
+  [("N","quello che resta a te"),("L","la cifra che ti danno, prima di togliere contributi e tasse"),("c","la parte che va in contributi: 9,19%, e zero per i buoni entro il limite"),("t","la parte che va in imposte: per Marco circa 36% sull'aumento, 1% sul premio, zero sui buoni")],
+  "Gli stessi 1.000 € diventano 580, 899 o 1.000. Dipende da come te li danno.",
+  esame=[("retribuzione in natura: cose e servizi al posto dei soldi","fringe benefits, benefits in kind"),("premio di risultato: arriva se si raggiunge un obiettivo","performance bonus"),("imposta sostitutiva: prende il posto dell'IRPEF","substitute tax"),("gradino: passi una soglia di poco e perdi molto","notch")],
+  regole=dict(anno=2026,x=["Premio di risultato: imposta dell'1% per quelli pagati nel 2026 e nel 2027, fino a 5.000 € lordi. Serve un accordo aziendale, e l'anno prima devi aver guadagnato al massimo 80.000 €.","Lo stesso premio si può prendere in servizi, il **welfare**. Il tetto di 5.000 € è uno solo.","Buoni e rimborsi: niente contributi né tasse fino a 1.000 € l'anno, fino al 2027. Con figli a carico 2.000, se lo dichiari all'azienda. Se superi il limite, paghi su tutto.","Buoni pasto: fuori da quel limite. Niente tasse fino a 10 € al giorno se sono elettronici, 4 € se sono di carta."],fonti=[PREMIO1,PREMIO5,WELFARE,BENEFIT,GRADINO,PASTO])),
+ piana=d3("Ti danno un premio di risultato di 500 € lordi. Togli il 9,19% di contributi, poi l'1% di imposta su quello che resta. Quanto arriva?",
+  [("500 €","-"),("Circa 450 €",1),("Circa 290 €","-")],"-"),
+ tosta=d3("L'azienda ti dà buoni pasto elettronici da 12 €, per 200 giorni di lavoro. Fino a 10 € al giorno non si paga niente. Qui, sopra il limite, si paga solo sulla parte in più. Su quanti euro all'anno paghi?",
+  [("400 €",1),("2.400 €","-"),("Zero","-")],"-","-"),
+ fondo=[perche("Buoni oggi, o pensione domani?",["gli stessi 1.000 € possono essere un aumento, oppure buoni","i contributi per la pensione sono il 33% del lordo: il 9,19% lo versi tu, il 23,81% l'azienda. Sui buoni non ci sono","non contiamo quanto crescono i contributi e il TFR con gli anni"],
+   [(r"C=0{,}33\,L","i contributi C sull'aumento lordo L. Finiscono sul tuo conto all'INPS"),(r"p=k\,C","la pensione in più di un anno, p. La lettera k è il **coefficiente di trasformazione**: la parte dei contributi che ricevi ogni anno. A 67 anni, dal 2027, è il 5,514%"),(r"T=\dfrac{L}{13{,}5}-0{,}005\,L","il **TFR** T: la parte di stipendio che ricevi quando lasci il lavoro. Lo 0,5% tolto va all'INPS"),(r"V=N+T+a\,p","quanto vale l'aumento in tutto: il netto di oggi N, il TFR, e la pensione in più per a anni")],
+   "Prova con 1.000 € di aumento, 580 € netti, e 20 anni di pensione. Per esempio, i contributi sono il 33% e il coefficiente il 5,514%. Per il TFR prova con il lordo diviso 13,5 meno lo 0,5% del lordo.\n#i contributi|1.000 × 33%|330 €\n#la pensione in più, ogni anno|330 × 5,514%|18,20 €\n#il TFR in più|1.000 ÷ 13,5 − 1.000 × 0,5%|69,07 €\n#+in tutto|580 + 69,07 + 18,20 × 20|1.013,07 €\nPiù o meno come 1.000 € di buoni. Ma una parte arriva dopo tanti anni, e ci si pagano le imposte.",
+   "Chi conta solo i soldi di oggi mette \\(T=0\\) e \\(p=0\\): l'aumento vale 580 €, i buoni 1.000.",
+   anche="Anche l'azienda fa i suoi conti. Per esempio, su un aumento paga il 23,81% di contributi e il TFR. Sui buoni entro il limite no.\n#+l'aumento le costa|1.000 + 1.000 × 23,81% + 69,07|1.307,17 €\n#i buoni le costano||1.000 €\n#risparmia|1.307,17 − 1.000|307,17 €"),
+  quandono("50 € in più, e ne perdi 395","Marco, senza figli, può ricevere fino a 1.000 € l'anno in buoni e rimborsi senza pagare niente. Se supera il limite, contributi e tasse si contano su tutto. Gli economisti lo chiamano **gradino**, in inglese notch.",
+   [("Riceve 1.000 €","è al limite, e non paga niente\n#gli restano||1.000 €"),
+    ("Riceve 1.050 €","per esempio, a Marco tolgono il 42,36%, tra contributi e tasse\n#paga|1.050 × 42,36%|445 €\n#gli restano|1.050 − 445|605 €\n#rispetto a prima|605 − 1.000|−395 €"),
+    ("Riceve 1.830 €","torna al punto di prima solo qui. Per esempio, se a Marco tolgono il 45,33%\n#gli restano|1.830 × (1 − 45,33%)|1.000 €")],
+   "Nel 2013 Kleven e Waseem hanno guardato le dichiarazioni dei redditi in Pakistan, dove le tasse avevano dei gradini. Molti si fermavano appena sotto. Altri restavano appena sopra, con meno soldi in tasca. Non sempre si può cambiare la cifra, o si sa che il gradino c'è."),
+  spiega(("Che cos'è un fringe benefit?",["una cosa o un rimborso che l'azienda ti dà oltre alla paga","bollette, buoni spesa, buoni benzina, un regalo di Natale: contano tutti nello stesso limite"]),
+   ("Perché un aumento può battere un premio?",["il premio arriva una volta, l'aumento resta ogni anno","in cinque anni l'aumento lascia a Marco 580 × 5 = 2.900 €, un premio solo 899 €","l'aumento fa salire anche tredicesima, TFR e pensione"]),
+   ("Quando un buono vale meno della cifra scritta sopra?",["quando scade, o compra cose che non ti servono","nel 1993 Joel Waldfogel chiese a studenti americani quanto valevano per loro i regali di Natale: tra un decimo e un terzo in meno del prezzo. Studi venuti dopo trovano perdite più piccole"]),
+   ("Un premio di risultato di 2.000 € lordi, una volta sola. Oppure un aumento che lascia 580 € netti ogni anno. In quale anno l'aumento passa davanti?",r"\dfrac{2.000\times0{,}9081\times0{,}99}{580}","Nel quarto anno","Prima trova quanto resta del premio.\n#tolti i contributi|2.000 × (1 − 9,19%)|1.816,20 €\n#tolta l'imposta|1.816,20 × (1 − 1%)|1.798,04 €\n#quanti anni di aumento|1.798,04 ÷ 580|3,1\nDopo tre anni è ancora avanti il premio. Nel quarto passa davanti l'aumento.\n#tre anni|580 × 3|1.740 €\n#quattro anni|580 × 4|2.320 €"))],
+ adesso="Non chiedo solo quanto. Chiedo come me lo danno.",scena=[['cento','aumento?'],['coppa','premio?',1],['regalo','buoni?']],serve="Ba1.3.5",fonti=[COEFF,KLEVEN,WALDFOGEL],
+ vero="Chiedi all'ufficio del personale quanti benefit hai già ricevuto quest'anno, e qual è il tuo limite. Se non lavori, chiedilo a qualcuno che ha un contratto.")
+
 # ---- l'ingresso del capitolo e le consegne degli esercizi
 racconto('Ba1',3,"Marco ha un contratto da 30.000 € l'anno. Sul conto gli arrivano in media 1.802 €, per 13 stipendi. Sale all'ufficio paghe, dove lavora Rally, a chiedere dov'è finito il resto.",
  ["passare da quanto spende l'azienda a quanto arriva a te","calcolare quanto ti resta di un aumento","confrontare due offerte con mensilità diverse"])
@@ -191,3 +303,5 @@ consegna('Ba1-3-1',"Tocca le 3 righe che Marco ritroverà più avanti","È la su
 consegna('Ba1-3-2',"Alza il reddito finché, in media, Marco paga il 25%","Il reddito riempie un bicchiere alla volta, e ogni bicchiere ha la sua percentuale. La media è tutta l'imposta, divisa per tutto il reddito.","in media 25%")
 consegna('Ba1-3-3',"Trova tre numeri, uno alla volta","Fai il conto, poi porta il cursore vicino al risultato: dopo il terzo numero hai finito. Il TFR di un anno è il lordo diviso 13,5, meno lo 0,5% del lordo. Poi cresce ogni anno: 1,5%, più tre quarti dell'aumento dei prezzi.")
 consegna('Ba1-3-4',"Scegli che cosa dire, e porta l'offerta ad almeno 21.000 €","Ti offrono 1.500 € netti al mese per 13 mensilità: 19.500 € l'anno. Stai parlando con l'ufficio del personale. Devi rispondere tre volte: dopo la terza guarda se l'offerta di un anno è arrivata a 21.000 €.")
+consegna('Ba1-3-5',"Trova le 3 righe diverse dal messaggio","Sopra c'è il messaggio con quello che ti hanno promesso. Sotto, la lettera da firmare. Tocca solo le righe che dicono un'altra cosa.","3 righe su 3")
+consegna('Ba1-3-6',"Metti ognuna delle 6 proposte al suo posto","Ti chiedi quanto arriva a te, non quanto c'è scritto. Lo stipendio è quello di Marco: 30.000 € lordi, senza figli. Il limite per buoni e rimborsi è 1.000 € l'anno. I buoni pasto stanno fuori dal limite, e sono liberi fino a 10 € al giorno.")

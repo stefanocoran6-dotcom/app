@@ -203,7 +203,7 @@ L('Ba1',1,5,
      [dict(k="k+30.08"),"Invece devi. Rischi una multa: 30 + 4% × 2 = 30,08 €."],
      [dict(k="k+30.08"),"Anzi, devi. Rischi una multa: 30 + 4% × 2 = 30,08 €."])),
    dict(t="Pagamento 2",b="2",x="Un signore ha svuotato il salvadanaio: paga 60 € con 60 monete da 1 €.",opz=_tre(
-     [dict(r="r"),"Le puoi prendere, ma non sei obbligato: sono più di 50 monete."],
+     [dict(r="r"),"Non proprio. Le puoi prendere, ma non sei obbligato: sono più di 50 monete."],
      [dict(r="r+1"),"Sì. Oltre 50 monete puoi rifiutare. Vi accordate: 50 monete e una banconota da 10."],
      [dict(k="k+60"),"Vietato no: se vuoi, le prendi. Perdi una vendita da 60 €."])),
    dict(t="Pagamento 3",b="3",x="Una cliente compra un armadio e mette sul banco 6.000 € in banconote.",opz=_tre(
