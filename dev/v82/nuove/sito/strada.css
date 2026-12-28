@@ -43,7 +43,7 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .omino.cammina .rally{animation:cammina .36s ease-in-out infinite}
 .omino.indietro{scale:-1 1}
 .salta{animation:salta .5s cubic-bezier(.3,1.500,.5,1)}
-.sbuffo{position:absolute;inset:-6px;z-index:2;border-radius:50%;background:radial-gradient(circle at 30% 60%,#fff 22%,#fff0 23%),radial-gradient(circle at 68% 40%,#fff 26%,#fff0 27%),radial-gradient(circle at 52% 74%,#fff 24%,#fff0 25%),radial-gradient(circle at 44% 30%,#fff 18%,#fff0 19%);animation:sbuffo .38s ease-out forwards}
+.sbuffo{position:absolute;inset:-6px;z-index:2;border-radius:50%;background:radial-gradient(circle at 30% 60%,#fff 22%,#fff0 23%),radial-gradient(circle at 68% 40%,#fff 26%,#fff0 27%),radial-gradient(circle at 52% 74%,#fff 24%,#fff0 25%),radial-gradient(circle at 44% 30%,#fff 18%,#fff0 19%);opacity:0;animation:sbuffo .38s ease-out}
 @keyframes respira{50%{transform:scale(1.012,.985)}}
 @keyframes cammina{0%,100%{transform:rotate(-5deg)}25%,75%{transform:translateY(-7px)}50%{transform:rotate(5deg)}}
 @keyframes salta{0%{transform:scale(1.060,.9)}45%{transform:scale(.97,1.060) translateY(-4%)}100%{transform:none}}
@@ -72,6 +72,8 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .testa{position:relative;height:calc(var(--h) - 26px);padding:calc(var(--su) + 56px) max(20px,calc(var(--mezzo,50vw) - 280px)) 0}
 .testa h1{max-width:560px;text-shadow:0 0 14px var(--tinta),0 0 14px var(--tinta)}
 .notte .testa h1{text-shadow:0 2px 12px #120a30}
+/* scorrendo, il titolo svanisce prima di passare sotto le scritte della testata */
+.testa>*{opacity:calc(1 - (var(--y,0) - 14)/34)}.testa>:not(h1){opacity:calc(1 - var(--y,0)/18)}
 .posto-l{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;max-width:560px;margin:0 0 4px}
 .livello.fondo{background:var(--scritta);color:var(--foglio)}
 .livello{flex:none;font-size:13px;line-height:1.2;font-weight:760;padding:3px 9px 4px;border-radius:99px;background:#6b3fc4;color:#fff}

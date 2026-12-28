@@ -77,7 +77,7 @@ export function strada(ospite,{leggi,azioni}){
   function arriva(n,subito){
     qui=n;const w=W(n),c=cap[n];veste(tutta,w);azioni.tinta?.(w.css['--tinta'],w.css['--foglio']);fumetto.hidden=true;
     riempi(n);vicini(1);prepara(subito?60:160);
-    omino.innerHTML=(subito?'':'<span class="sbuffo" aria-hidden="true"></span>')+rally(c.righe.length&&fatte(c)===c.righe.length?'giusto':subito?'saluta':'calmo',w.costume,120);
+    omino.innerHTML=(subito||calma()?'':'<span class="sbuffo" aria-hidden="true"></span>')+rally(c.righe.length&&fatte(c)===c.righe.length?'giusto':subito?'saluta':'calmo',w.costume,120);
     omino.dataset.n=n;proporziona(n);segna();prima.hidden=n===0;dopo.hidden=n===cap.length-1;
     fogli.forEach((s,j)=>{s.inert=j!==n;if(j!==n)s.scrollTop=0});alza()}
   // una tacca per argomento: si riempie con i suoi capitoli di base. È vuota se le lezioni sono ancora da scrivere
@@ -136,7 +136,7 @@ export function strada(ospite,{leggi,azioni}){
   const cartoline=()=>h('span',{class:'mazzo','aria-hidden':'true'},[['Az1',1],['Ob1',2],['De2',2]].map(([k,n])=>{const w=mondo(k,n),e=h('i',{});e.style.background=w.css['--tinta'];e.innerHTML=ritratto(w.edificio,1,{alto:62});return e}));
 
   /* ---- la scena segue il foglio a metà velocità, e la testata prende il colore quando il foglio le arriva sotto ---- */
-  function alza(){const y=fogli[qui]?.scrollTop??0;tutta.style.setProperty('--sy',-Math.min(y,600)*.5+'px');tutta.classList.toggle('su',y>parseFloat(tutta.style.getPropertyValue('--h'))-120);if(y>24)fumetto.hidden=true}
+  function alza(){const y=fogli[qui]?.scrollTop??0;tutta.style.setProperty('--sy',-Math.min(y,600)*.5+'px');tutta.style.setProperty('--y',Math.max(0,Math.min(y,99)));tutta.classList.toggle('su',y>parseFloat(tutta.style.getPropertyValue('--h'))-120);if(y>24)fumetto.hidden=true}
   /* si tocca la scena: Rally racconta il posto, l'edificio fa un saltello */
   function tocca(e){const r=tutta.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x>.93||x<.05)return;
     const c=cap[qui],casa=posti[qui].firstElementChild;casa.classList.remove('salta');void casa.getBoundingClientRect();casa.classList.add('salta');omino.classList.remove('salta');void omino.offsetWidth;omino.classList.add('salta');
