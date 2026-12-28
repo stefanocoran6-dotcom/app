@@ -36,14 +36,16 @@ function run(){
  K={flShuffle:a=>a,albumLoad:()=>({}),losProgress:[]};
  assert.equal(TAB_NAMES.map(t=>t[0]).join('/'),'home/allenati/news/coach/profilo');
  assert.equal(GIORNO_N,7);assert.equal(SCALATA_N,27);assert.equal(QUIZ_N,20);assert.equal(TEMPO_S,60);
- assert.equal(mappa().caps.length,269);
- assert.equal(mappa().caps.flatMap(x=>unitLessons(x.u)).length,1089);
+ // Due corsi sono nati con la mappa degli argomenti (undici capitoli): hanno le lezioni nuove e una domanda di ripasso per capitolo, niente prova scritta finale
+ const dellaMappa=['Pi1','So1'];
+ assert.equal(mappa().caps.length,280);
+ assert.equal(mappa().caps.flatMap(x=>unitLessons(x.u)).length,1100);
  const m=mappa(), all=m.caps.flatMap(x=>unitLessons(x.u));
- assert.equal(Object.keys(m.corsi).length,35);
- assert.equal(m.mat.filter(x=>x.corsi.length).length,17);
- assert.equal(m.caps.filter(x=>unitLessons(x.u).length<2).length,0);
- assert.equal(new Set(all.map(l=>l.key)).size,1089);
- assert.equal(new Set(rotta79('all').caps.map(x=>x.u)).size,269);
+ assert.equal(Object.keys(m.corsi).length,37);
+ assert.equal(m.mat.filter(x=>x.corsi.length).length,19);
+ assert.equal(m.caps.filter(x=>unitLessons(x.u).length<2).map(x=>x.corso.code).join(),m.caps.filter(x=>dellaMappa.includes(x.corso.code)).map(x=>x.corso.code).join());
+ assert.equal(new Set(all.map(l=>l.key)).size,1100);
+ assert.equal(new Set(rotta79('all').caps.map(x=>x.u)).size,280);
  assert.equal(all.filter(l=>l.campus83).length,145);
  assert.equal(all.filter(l=>l.esame83).length,35);
  // Ricalcolo separato. Gli esiti delle schede sono salvati come numeri decimali.
@@ -56,7 +58,7 @@ function run(){
   Ec1:x=>x+20,Ec2:x=>Math.round((x-4)*100/1.04)/100,Ca1:x=>10*x/11,Ca2:x=>Math.max(8800,100*x-200),
   As1:x=>Math.max(0,Math.min(x,3500)-500),As2:x=>x/5+20,As3:x=>x*1.25,IT1:x=>Math.max(0,50000-x)
  };
- for(const code of Object.keys(m.corsi)){
+ for(const code of Object.keys(m.corsi).filter(k=>!dellaMappa.includes(k))){
   const differenti=new Set();
   for(let i=0;i<4;i++){
    const v=variante83(code,i);
@@ -157,8 +159,8 @@ function run(){
  assert.ok(scaduti83(s2get(),now+86400000*2).includes(old));
  programma83(old,true,now);assert.equal(s2get().ripassi83[old].livello,1);
  s2set({basi:[],ripassi83:{}});
- console.log('OK · Ateneo · 1089 lezioni, 269 capitoli, 35 prove scritte, 1054 schede di ripasso, 6.480 scenari WACC.');
- const mercati=mappa().caps.filter(x=>x.corso.mat.cat==='mercati');
+ console.log('OK · Ateneo · 1100 lezioni, 280 capitoli, 35 prove scritte, 1054 schede di ripasso, 6.480 scenari WACC.');
+ const mercati=mappa().caps.filter(x=>x.corso.mat.cat==='mercati'&&!dellaMappa.includes(x.corso.code));
  assert.equal(mercati.length,103);
  assert.equal(new Set(mercati.map(x=>x.corso.code)).size,13);
  const mercato=mercati.flatMap(x=>unitLessons(x.u)), casi=mercato.filter(l=>l.breve);
@@ -360,7 +362,7 @@ function run(){
    const session=dailyItems82(profilo80(r));
    // cinque domande, o tutte quelle che ci sono se la materia è ancora piccola
    const quante=Math.min(5,new Set([...p.qs,...p.ext.filter(q=>q.lesson)].map(q=>q.key)).size);
-   assert.ok(quante===5||r.materia,r.title);assert.equal(session.length,quante,r.title);assert.equal(new Set(session.map(q=>q.key)).size,quante);
+   assert.ok(quante===5||r.materia||dellaMappa.includes(r.id),r.title);assert.equal(session.length,quante,r.title);assert.equal(new Set(session.map(q=>q.key)).size,quante);
    assert.equal(session[0].key,item.key);
    assert.ok(prepara80(session).every(q=>q.q&&q.options.length>=2));
    s2set({ans:{[item.key]:[[now,0],[now+10,1]]}});

@@ -9,7 +9,9 @@
 | a distribuzione | distributing | Il fondo ti versa sul conto i dividendi e gli interessi che incassa. | **Fo1-3-3** |
 | acquisto a debito | leveraged buyout, LBO | Comprare un’azienda in buona parte con soldi prestati, che poi restituisce l’azienda stessa. | **Al1-4-1** |
 | ad accumulo | accumulating | Il fondo tiene dividendi e interessi e li reinveste: la quota cresce, sul conto non arriva niente. | **Fo1-3-3** |
+| adeguatezza | suitability | Il controllo di chi ti consiglia: conosci il prodotto, reggi la perdita, è in linea con i tuoi scopi? | **Pi1-2-2** |
 | alla pari | at par | Un titolo è alla pari quando il suo prezzo è uguale al valore nominale, cioè 100. | **Ob1-2-2** |
+| appropriatezza | appropriateness | Il controllo più corto, senza consiglio: conosci questo prodotto e i suoi rischi? | **Pi1-2-2** |
 | arbitraggio | arbitrage | Guadagno senza rischio, preso da due prezzi che dovrebbero essere uguali e non lo sono. | **De1-5-1** |
 | asta a prezzi multipli | multiple-price auction | Asta in cui ognuno di quelli accettati paga il prezzo che ha offerto. | **Ob1-8-3** |
 | asta a prezzo unico (marginale) | uniform-price auction | Asta in cui tutti quelli che ottengono il titolo pagano lo stesso prezzo: l’ultimo accettato. | **Ob1-8-3** |
@@ -20,11 +22,13 @@
 | banca depositaria | depositary | La banca che custodisce i titoli del fondo e controlla chi li gestisce. | **Fo1-1-3** |
 | barriera all’ingresso | barrier to entry | Quello che impedisce a un nuovo concorrente di entrare in un mercato. | **Az1-3-2** |
 | base | base | Il prezzo su cui calcoli la percentuale si chiama base. Il primo sconto ha come base 100 €. Il secondo ha come base 80 €, il prezzo che resta dopo il primo. | **Ba1-1-2** (Basi), torna in De1-8-2 parla di «rischio di base»: è un’altra cosa |
+| Borsa di quotazione | trading venue | Il mercato dove compri quel titolo: decide moneta, orari e commissioni. | **Pi1-3-3** |
 | BOT | Treasury bill | Titolo dello Stato italiano che dura al massimo un anno e non paga cedole. | **Ob1-1-2** |
 | BTP | Italian government bond | Titolo dello Stato italiano che dura più di un anno e paga cedole a date fisse. | **Ob1-1-2** |
 | BTP Valore | — | BTP venduto solo ai piccoli risparmiatori, con cedole che salgono nel tempo. | **Ob1-1-2** |
 | call | call option | Opzione che dà il diritto di comprare una cosa a un prezzo scritto. | **De1-3-1** |
 | cambio a termine | currency forward | Cambio tra due monete fissato oggi, per uno scambio che si farà dopo. | **De1-8-1** |
+| canone | account fee | Quello che paghi ogni mese per avere il conto, anche se non compri niente. | **Pi1-2-1** |
 | capitalizzazione | market capitalisation | La capitalizzazione è quanto costano, al prezzo di oggi, tutte le azioni di un’azienda. Si trova moltiplicando il prezzo di una azione per quante ne esistono. | **Ba2-1-1** (Basi), torna in Az1-5-1 |
 | cartolarizzazione | securitisation | Tanti prestiti messi insieme e trasformati in titoli: li ripagano le rate di chi ha i prestiti. | **Ob1-9-1** |
 | cassa di compensazione | clearing house, CCP | Società che si mette tra chi compra e chi vende, e garantisce i pagamenti. | **Az1-6-1**, poi De1-8-3 |
@@ -35,15 +39,19 @@
 | CFD | contract for difference | Contratto con un broker: vi scambiate la differenza tra il prezzo d’inizio e quello di fine. | **De1-2-3** |
 | chiave privata | private key | Un codice segreto: chi ce l’ha può spostare i token di quell’indirizzo. | **Al1-6-1** |
 | ciclica e difensiva | cyclical, defensive | Un’azienda ciclica vende molto meno quando l’economia va male, una difensiva quasi uguale. | **Az1-3-1** |
+| classe di un fondo | share class | Una versione dello stesso fondo: cambiano dividendi, moneta o costi, e cambia il codice. | **Pi1-3-1** |
 | clausola | covenant | Una promessa o un divieto scritto nel contratto, per proteggere chi ha prestato. | **Ob1-1-3** |
+| codice ISIN | ISIN | I 12 caratteri che indicano un solo titolo in tutto il mondo. | **Pi1-3-1** |
 | commissione di gestione | management fee | La percentuale che il gestore prende ogni anno, anche se perdi. | **Al1-7-1** |
 | commissione sul risultato | performance fee, carried interest | La parte del guadagno che va al gestore, in più della commissione di ogni anno. | **Al1-7-1** |
 | compensare le perdite | loss offsetting | Togliere le perdite di una vendita dai guadagni di un’altra, prima di calcolare la tassa. | **Az1-8-4** |
 | compensazione dei debiti | netting | Cancellare debiti e crediti opposti e pagare solo la differenza. | **De1-8-3** |
 | concentrazione | concentration (HHI) | Quanto un mercato è in mano a poche aziende. | **Az1-3-3** |
 | concessione | concession | Il diritto, dato dallo Stato, di gestire un’opera pubblica per un certo numero di anni. | **Al1-3-1** |
+| conferma di esecuzione | contract note | Il documento che dice che cosa hai comprato o venduto, quando e a quanto. | **Pi1-5-2** |
 | consulenza indipendente | independent advice | Consigli pagati da te, dati da chi non può tenersi soldi dai prodotti che propone. | **Fo1-4-2** |
 | conto economico | income statement | La tabella che parte dalle vendite, toglie i costi uno per volta e arriva all’utile. | **Az1-2-1** |
+| conto titoli (dossier) | securities account | Il cassetto dove l’intermediario segna i titoli che sono tuoi. | **Pi1-5-4**; la parola si usa già da Pi1-2-1 |
 | contratto a termine | forward | Contratto che fissa oggi il prezzo di uno scambio che si farà dopo, e obbliga tutti e due. | **De1-1-1** |
 | controllata | subsidiary | Un’azienda comandata da un’altra, che di solito ha più di metà dei voti. | **Az1-1-4** |
 | convessità | convexity | A pari movimento dei tassi, il prezzo di un’obbligazione sale più di quanto scende. | **Ob1-4-3** |
@@ -75,6 +83,7 @@
 | diritto di opzione | subscription right | Il diritto dei soci di comprare per primi le azioni nuove: si può anche vendere. | **Az1-7-4** |
 | diversificazione, correlazione | diversification, correlation | Diversificare vuol dire mettere insieme cose che non si muovono allo stesso modo. La correlazione misura quanto si muovono insieme. Va da 1, sempre insieme, a −1, sempre all’opposto. | **Ba2-2-2** (Basi), torna in Fo1-1-2, Fo1-6-1, Al1-4-3 |
 | dividendo | dividend | La parte degli utili che l’azienda versa ai soci, se l’assemblea lo decide. | **Az1-1-1** |
+| durata dell’ordine | time in force | Fino a quando il tuo ordine resta in attesa: stasera, una data, o finché lo togli. | **Pi1-4-3** |
 | duration | duration | Quanti anni aspetti in media i tuoi soldi, dando più peso ai pagamenti che valgono di più. | **Ob1-4-2** |
 | duration modificata (sensibilità) | modified duration | Di quanto si muove il prezzo, in percentuale, se il rendimento cambia di un punto. | **Ob1-4-1** |
 | EBITDA | EBITDA | Quello che resta delle vendite prima di ammortamenti, interessi e tasse. | **Az1-2-1**, poi Ob1-1-3 |
@@ -102,6 +111,8 @@
 | garanzia dei depositi | deposit guarantee | La garanzia dei depositi ti ridà i soldi del conto se la banca fallisce, fino a 100.000 €. Vale per ogni persona e per ogni banca. | **Ba1-4-4** (Basi), torna in Fo1-1-3, Ob1-5-2 |
 | gestione attiva | active management | Scegliere i titoli per fare meglio dell’indice. | **Fo1-2-1**, poi Az1-10-2 |
 | già distribuito (DPI) | distributions to paid-in | I soldi che il fondo ti ha già ridato, divisi per quelli che hai versato. | **Al1-8-2** |
+| guadagno realizzato | realised gain | Il guadagno fissato con la vendita: è su questo che paghi la tassa. | **Pi1-6-2** |
+| guadagno sulla carta | unrealised gain | Il guadagno che vedi e non hai ancora preso: può sparire. | **Pi1-6-2** |
 | impatto sul prezzo | market impact | Quanto il tuo ordine sposta il prezzo contro di te. | **Az1-6-5** |
 | impegno | commitment | La cifra che hai promesso al fondo, anche se non l’ha ancora chiesta. | **Al1-9-1** |
 | imposta di bollo | stamp duty | Lo 0,20% l’anno sul valore dei tuoi investimenti: la paghi anche se hai perso. | **Fo1-4-1**, poi Ob1-3-3, Az1-8-4 |
@@ -147,6 +158,7 @@
 | opzione | option | Contratto che dà a chi lo compra il diritto, non l’obbligo, di usare un prezzo scritto. | **De1-1-3** |
 | ordine al mercato | market order | Un ordine che si esegue subito, al prezzo che trova. | **Az1-6-1**, poi Fo1-3-1 |
 | ordine con limite | limit order | Un ordine con il prezzo peggiore che accetti: può anche non eseguirsi. | **Az1-6-3**, poi Fo1-3-1 |
+| ordine eseguito in parte | partial fill | Una parte è comprata, il resto aspetta ancora. | **Pi1-5-1** |
 | ordine stop | stop order | Un ordine che parte quando il prezzo tocca un livello, ma non ti garantisce quel prezzo. | **Az1-6-3** |
 | orizzonte | time horizon | L’orizzonte è il tempo che manca a quando ti servono i soldi. Prima decidi quello, poi scegli dove metterli. | **Ba2-1-4** (Basi), torna in Ob1-10-1 |
 | oro da investimento | investment gold | Lingotti e monete d’oro molto puro, comprati per il metallo e non come gioielli. | **Al1-2-1** |
@@ -158,6 +170,7 @@
 | patrimonio netto, attivo, leva | equity, assets, leverage | Tutto quello che un’azienda possiede si chiama attivo. Quello che resta ai soci, tolti i debiti, è il patrimonio netto. La tabella con attivo, debiti e patrimonio netto è lo stato patrimoniale. La leva dice quante volte l’attivo è più grande del patrimonio netto. | **Ba2-6-1** (Basi), torna in Az1-4-2 |
 | patrimonio separato | segregated assets | Soldi e titoli dei clienti sono divisi da quelli della società: i suoi creditori non li toccano. | **Fo1-1-3** |
 | perdita attesa, premio di una polizza | expected loss, insurance premium | La perdita attesa è quanto costa in media un rischio in un anno: la probabilità che capiti, per quanto perdi. Il premio è quello che paghi alla compagnia, ed è di solito più alto. | **Ba1-7-1** (Basi), torna in Ob1-5-1 |
+| perdita sostenibile | capacity for loss | I soldi che puoi perdere senza dover cambiare la tua vita. | **Pi1-1-3** |
 | perizia | appraisal | Una stima del valore fatta da un esperto, quando manca un prezzo di mercato. | **Al1-4-3** |
 | peso | portfolio weight | La parte dei soldi che sta in un titolo, in percentuale sul totale. | **Fo1-1-2** |
 | piano di ammortamento | amortisation schedule | Il piano di ammortamento è la tabella con tutte le rate. Per ognuna dice quanti soldi sono interessi e quanti sono capitale, cioè debito che restituisci. | **Ba1-5-1** (Basi), torna in Ob1-7-2 |
@@ -191,6 +204,7 @@
 | regolamento di uno scambio | settlement | Il giorno in cui titoli e soldi passano davvero di mano. | **Az1-6-1**, poi Fo1-3-1 |
 | regolamento giornaliero | daily settlement, mark to market | Ogni giorno chi ha perso paga chi ha guadagnato, senza aspettare la scadenza. | **De1-2-1** |
 | reinvestimento | reinvestment | Rimettere al lavoro i soldi appena arrivati, al tasso che trovi quel giorno. | **Ob1-3-2** |
+| rendiconto | account statement | Il riassunto di un periodo: soldi messi, tolti, guadagnati, costi e tasse. | **Pi1-7-1** |
 | rendimento a scadenza | yield to maturity | Il guadagno annuo se tieni l’obbligazione fino alla fine e reinvesti le cedole a quel tasso. | **Ob1-3-1** |
 | rendimento al peggio | yield to worst | Il più basso tra i rendimenti a tutte le date in cui il titolo può finire. | **Ob1-7-1** |
 | rendimento annuo | annualised return | Il rendimento annuo dice quanto guadagni in un anno, se lasci lì gli interessi. Serve a confrontare promesse che usano tempi diversi. | **Ba1-7-3** (Basi), torna in Al1-8-1 |
@@ -205,6 +219,7 @@
 | ribilanciare | rebalancing | Ribilanciare vuol dire riportare le parti dei tuoi investimenti alle proporzioni decise nel piano. Serve a tenere fermo il rischio, non a guadagnare di più. | **Ba2-3-4** (Basi), torna in Fo1-6-2 |
 | ricavi | revenue, sales | I soldi delle vendite di un anno, prima di togliere i costi. | **Az1-2-1** |
 | ricavi ricorrenti | recurring revenue | Vendite che tornano da sole ogni anno. | **Az1-2-2** |
+| ricavo netto | net proceeds | Quello che ti arriva dalla vendita, tolte tasse e commissione. | **Pi1-6-1** |
 | richiamo del margine | margin call | La richiesta di versare subito altri soldi in garanzia: se non lo fai, vendono per te. | **Az1-9-2**, poi De1-2-1 |
 | richiamo del titolo | call provision | Il diritto di chi ha emesso il titolo di ridarti i soldi prima della scadenza. | **Ob1-7-1** |
 | richiamo dell’impegno | capital call | La lettera con cui il fondo chiede una parte dei soldi promessi, entro pochi giorni. | **Al1-9-1** |
@@ -221,6 +236,7 @@
 | ritenuta | withholding tax | La tassa che la banca toglie prima di darti i soldi. | **Ob1-3-3** |
 | ROE | return on equity | L’utile di un anno diviso il patrimonio netto, cioè i soldi dei soci. | **Az1-4-2** |
 | rotazione | turnover | Quanta parte dei tuoi investimenti compri e vendi in un anno. | **Az1-10-4** |
+| saldo disponibile | available balance | I soldi che puoi usare adesso, tolti quelli bloccati. | **Ba1-4-2** (Basi), torna in Pi1-4-1 |
 | scadenza | maturity, expiry | Il giorno in cui un titolo o un contratto finisce. | **Ob1-1-1**, poi De1-1-1 |
 | scambio di tassi (swap) | interest rate swap | Due si scambiano interessi calcolati sulla stessa cifra: uno paga fisso, l’altro variabile. | **De1-4-1** |
 | scarto dall’indice | tracking difference | Di quanto un fondo fa peggio, o meglio, del suo indice in un anno. | **Fo1-5-3** |
@@ -266,6 +282,7 @@
 | vantaggio competitivo | competitive advantage, moat | Il motivo per cui un’azienda guadagna più delle rivali, e per molto tempo. | **Az1-4-1** |
 | vendita allo scoperto | short selling | Vendere titoli presi in prestito, sperando di ricomprarli dopo a meno. | **Az1-9-1**, poi Al1-5-1 |
 | venditore dell’opzione | option writer | Chi incassa il premio e deve fare quello che l’altro sceglie. | **De1-3-3** |
+| verifica del nome | verification of payee | La banca controlla se il nome che scrivi è quello del conto con quell’IBAN. | **Pi1-2-4** |
 | vita media | average life | Dopo quanti anni, in media, torna ogni euro di capitale. | **Ob1-9-3** |
 | voto cumulativo | cumulative voting | Per ogni azione hai un voto per ogni posto, e puoi darli tutti a una persona sola. | **Az1-7-5** |
 | voto di lista | slate voting | Si votano liste di nomi, e almeno un posto va alla minoranza. | **Az1-7-5** |

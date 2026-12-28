@@ -1,10 +1,14 @@
 // La mappa della città: ogni corso è un quartiere, ogni capitolo un edificio con il suo mestiere.
 // Una riga per capitolo: nome | forma | insegna | costume di Rally | fondale [| tinta]
 // Le prime sette di Ba1 e la seconda di De2 sono disegnate a mano in mondi.js, qui c'è solo un trattino.
-export const QUARTIERI={Ba1:'Il centro',Ba2:'Il porto vecchio',Nu1:'Il colle dei numeri',Az1:'La piazza della Borsa',Ob1:'La via dei prestiti',Fo1:'I mercati generali',De1:'Il molo dei patti',Al1:'L’altra riva',Bi1:'La strada di Velonda',Fi1:'La sala di comando',Po1:'I giardini',Ec1:'La città che gira',Ca1:'L’aeroporto',As1:'Il borgo degli ombrelli',IT1:'La piazza del municipio',Et1:'Il palazzo di vetro',Nu2:'La fabbrica dei modelli',Az2:'La via degli orafi',Ob2:'L’orologeria dei tassi',Fo2:'La sala motori',De2:'La città di notte',Al2:'La riva alta',Bi2:'Gli archivi',Fi2:'I cantieri',Mi1:'La valle dei cronometri',Ec2:'Il colle dei venti',Ca2:'Le rotte',As2:'Il palazzo delle promesse',Az3:'La scuderia',Ob3:'Il canale',De3:'I teatri',Po2:'Il parco grande',Mi2:'La cinta delle torri',Sa1:'Il viale dei palazzi',As3:'La fortezza'};
+export const QUARTIERI={Ba1:'Il centro',So1:'Il rione delle botteghe',Ba2:'Il porto vecchio',Nu1:'Il colle dei numeri',Az1:'La piazza della Borsa',Ob1:'La via dei prestiti',Fo1:'I mercati generali',Pi1:'La strada del primo passo',De1:'Il molo dei patti',Al1:'L’altra riva',Bi1:'La strada di Velonda',Fi1:'La sala di comando',Po1:'I giardini',Ec1:'La città che gira',Ca1:'L’aeroporto',As1:'Il borgo degli ombrelli',IT1:'La piazza del municipio',Et1:'Il palazzo di vetro',Nu2:'La fabbrica dei modelli',Az2:'La via degli orafi',Ob2:'L’orologeria dei tassi',Fo2:'La sala motori',De2:'La città di notte',Al2:'La riva alta',Bi2:'Gli archivi',Fi2:'I cantieri',Mi1:'La valle dei cronometri',Ec2:'Il colle dei venti',Ca2:'Le rotte',As2:'Il palazzo delle promesse',Az3:'La scuderia',Ob3:'Il canale',De3:'I teatri',Po2:'Il parco grande',Mi2:'La cinta delle torri',Sa1:'Il viale dei palazzi',As3:'La fortezza'};
 const T=s=>s.trim().split('\n').map(r=>r.trim());
 export const MAPPA={
 Ba1:['-','-','-','-','-','-','-'],
+So1:T(`Lo studio sopra il porto|palazzo|cassetto|pittore|mare
+La cisterna sul tetto|torrione|torreAcqua|guardiano|colline
+La via delle vetrine|mercato|offerte|cassiere|stelle
+La stazione delle prime volte|stazione|cappelloLaurea|laureato|binari`),
 Ba2:T(`Il mercato coperto|mercato|barattoli|cuoco|mare
 La ruota panoramica|ruota|dadi|arbitro|nuvole
 Il rifugio|rifugio|scarpe|sciatore|monti
@@ -51,6 +55,13 @@ La sala delle etichette|biblioteca|targhetta|detective|scaffali
 L’orchestra|teatro|campana|musicista|sipario
 Il pronto intervento|officina|martello|pompiere|macchine
 Il balcone di Nora|casaalbero|salvadanaio|pittore|colline`),
+Pi1:T(`Il treno lungo|treno|biglietto|ferroviere|campi
+La portineria|palazzo|tessera|guardiano|citta
+I quattro libri uguali|biblioteca|lente|detective|scaffali
+La cabina di comando|nave|volante|marinaio|mare
+Il banco dei pacchi|edicola|raccomandata|impiegato|finestra
+Il frutteto|serra|albero|giardiniere|colline
+Il belvedere|osservatorio|binocolo|esploratore|monti`),
 De1:T(`Il mugnaio e il fornaio|mulino|spiga|cuoco|campi
 La stanza dei pegni|castello|cassaforte|guardiano|scaffali
 L’ombrellaio|edicola|ombrello|giardiniere|pioggia

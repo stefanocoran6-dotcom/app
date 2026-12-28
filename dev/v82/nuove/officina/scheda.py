@@ -11,7 +11,7 @@ for d,m in((-1,'Il capitolo prima'),(1,'Il capitolo dopo')):
 riga=re.search(r'\b'+K+r':T\(`(.*?)`',open(os.path.join(Q,'..','sito','mappa.js'),encoding='utf-8').read(),re.S); riga=riga[1].strip().split('\n')[C-1].split('|') if riga else []
 if len(riga)<5:
     m=json.loads(subprocess.run(['node','--input-type=module','-e',f"import{{mondo}}from{json.dumps(os.path.realpath(os.path.join(Q,'..','sito','mondi.js')))};const w=mondo('{K}',{C});console.log(JSON.stringify([w.nome,w.edificio,w.insegna??'-',w.costume,w.id]))"],capture_output=True,text=True,check=True).stdout); riga=m
-print(f"Il luogo: {riga[0].strip()} (forma {riga[1]}, insegna {riga[2]}, costume di Rally {riga[3]}, fondale {riga[4]}). La scena della lezione usa gli oggetti di ../sito/oggetti.js: "+', '.join(re.findall(r"^\s*'?([a-z]\w*)'?:",open(os.path.join(Q,'..','sito','oggetti.js'),encoding='utf-8').read(),re.M)))
+print(f"Il luogo: {riga[0].strip()} (forma {riga[1]}, insegna {riga[2]}, costume di Rally {riga[3]}, fondale {riga[4]}). La scena della lezione usa gli oggetti di OGGETTI.md: "+', '.join(re.findall(r'"([a-z]\w*)":\[',open(os.path.join(Q,'..','sito','resi.js'),encoding='utf-8').read())))
 print('\n## Le lezioni da scrivere')
 for l in lez:
     if l['k']==K and l['c']==C: print(f"\n{K}-{C}-{l['i']}  «{l['t']}»\n  gioco: {l['a']}\n  l'idea sbagliata da smontare: {l['p']}\n  il numero che sorprende: {l['s']}\n  che cosa si fa con le mani: {l['b']}\n  a fondo: {l['u']}\n  nasce dalle lezioni di prima: {'; '.join(l['d']) or 'nuova'}")

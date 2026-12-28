@@ -8,7 +8,7 @@ Tutti inventati. Alla prima comparsa in ogni capitolo di' che Velonda è inventa
 | i numeri di tutti, in uno sguardo | parte 1 |
 | i conti interi di **Velonda** (utile, bilancio, cassa, multipli) | parte 2 |
 | **Pedalta, Nordciclo**, Cicli Sasso | parte 4 |
-| **Nora, Marco, Sara, Luca, i Riva**, i Sarti, i Rinaldi, Rally | parte 5 |
+| **Nora, Marco, Sara, Luca, i Riva**, i Fabbri, **Livia, Nino, Gaia**, i Sarti, i Rinaldi, Rally | parte 5 |
 | un nome che hai già visto da qualche parte | parte 6 |
 | un numero delle lezioni di prima che non torna | parte 7 |
 
@@ -277,9 +277,17 @@ Due genitori con figli che fanno sport. Famiglia normale, conti stretti, un'auto
 |---|---|---|
 | 1. In affitto | 1.600 € al mese, ne spendono 1.440: restano 160 | Ba1 2.1 |
 | 2. L'anno dopo | 1.600 − 1.400 = 200 al mese. 500 € sul conto a gennaio, 1.100 di auto a febbraio: −400. Nella lezione 3 la riserva è 4.200 €: 3 mesi | Ba1 2.2, 2.3 |
-| 3. In affitto, tre mesi con uno stipendio | 1.590 € al mese, 1.100 sul conto. Spese 1.840: casa 850 (affitto 750 e bollette 100, S), cibo 550, prestito 300, attività dei ragazzi 140. A febbraio 500 di auto. Saldi 850, 100, **−150** | Ba1 7.6 |
-| 4. Comprano casa, con due stipendi | 2.400 € al mese, 1.500 di spese senza la rata. Casa 200.000 €: 40.000 loro, 160.000 di mutuo al 3,5% per 25 anni, rata 801 €. Le spese sono 12.968: servono 52.968 € in tutto. Se il tasso va al 5,5% reggono solo 140.000 €, rata 860 | Ba1 6 |
-| 5. Più avanti | 12.000 € da parte. Caldaia da 5.000 € tra sei mesi | Ba2 1 |
+| 3. Comprano casa, con due stipendi | 2.400 € al mese, 1.500 di spese senza la rata. Casa 200.000 €: 40.000 loro, 160.000 di mutuo al 3,5% per 25 anni, rata 801 €. Le spese sono 12.968: servono 52.968 € in tutto. Se il tasso va al 5,5% reggono solo 140.000 €, rata 860 | Ba1 6 |
+| 4. Più avanti | 12.000 € da parte. Caldaia da 5.000 € tra sei mesi | Ba2 1 |
+
+### I Fabbri
+Un'altra famiglia, in affitto: compaiono solo in Ba1 7.6. Per tre mesi, da gennaio a marzo, hanno uno stipendio solo: 1.590 € al mese, 1.100 sul conto. Spese 1.840: casa 850 (affitto 750 e bollette 100, S), cibo 550, prestito 300, attività dei ragazzi 140. A febbraio 500 di auto. Saldi 850, 100, **−150**.
+
+### Livia, Nino, Gaia (28 dicembre 2026, materia «Soldi, lavoro e risparmio»)
+Ogni conto sta in `mappe/So1.md`, parte 3: comanda quella pagina.
+- **Livia**: grafica con la partita IVA, da sola. Il primo anno incassa 2.500 € al mese e paga il 5% di imposta (So1 1.2). Dopo sette anni paga il 15%, e un cliente le paga 3.000 € (So1 1.1). Consegna un lavoro il 28 marzo, manda la fattura il 10 aprile, incassa il 9 giugno (So1 1.3). Età e città mai dette.
+- **Nino**: porta i turisti in barca da maggio a settembre. In mano 3.600 € al mese per cinque mesi, tasse e spese già tolte: 18.000 € l'anno (So1 1.4).
+- **Gaia**: cresce lungo il capitolo 4. A 14 anni ha la paghetta (4.1); a 19 studia in un'altra città, ISEE della famiglia 15.000 €, deve mettere 3.194,62 € (4.2); a 26 guadagna 1.650 € netti e affitta casa a 600 € (4.3); poi il contratto finisce il 31 gennaio, dopo 18 mesi e con 2.200 € lordi di media (4.4). Nessun cognome.
 
 ### I Sarti (nome nuovo, S)
 - Famiglia con un'azienda propria, una figlia che studia e tanti soldi fermi in azienda. Prende il posto dei «Riva» ricchi delle lezioni di prima.
@@ -319,6 +327,9 @@ Prima di usare un nome nuovo cercalo qui. In una lezione puoi ridare un altro ru
 | Teresa | 65 anni, in pensione tra due | Ba2 5 |
 | Toni | vende l'abbonamento alla piscina: 20 € al mese o 180 l'anno | Ba1 2.4 |
 | Alba e Brina | fanno **biscotti**. Alba 10 € × 50 milioni, Brina 100 € × 2 milioni | Ba2 1 |
+| Banca Nespola | la banca italiana dove apri il conto titoli: 0,20% a ordine, minimo 5 € (28 dicembre 2026) | Pi1 |
+| Corniolo | l'app estera che le si confronta: 0 € a ordine, 1,50 € al mese | Pi1 |
+| Cinciallegra Azioni Mondo | il fondo di azioni di tutto il mondo che compri nella storia: 38,40 € a quota il 19 gennaio 2026. Prezzi e codice inventati, in `mappe/Pi1-conti.md` | Pi1 |
 | Banca Colle (nome nuovo, S) | la banca che presta a Velonda. Prende il posto di «Banca Riva» | Bi2 4, Mi2 3 |
 | Bora | catena di gelaterie: sedi Porto, Faro, Piazza, Molo | vecchio Az1 2.2 |
 | Fondi Porto e Vela | 200 titoli con uno al 12%; 40 titoli con uno al 3% | Fo1 1.2 |
@@ -363,5 +374,5 @@ Prima di usare un nome nuovo cercalo qui. In una lezione puoi ridare un altro ru
 | Dove | Che cosa dice | Come va letto |
 |---|---|---|
 | Nu2 4.1 | «Il titolo Velonda oggi vale 150 €» | da correggere in «Immagina che…» |
-| Ba1 7.6 | dopo Ba1 6 i Riva pagano ancora l'affitto | nella storia viene prima dell'acquisto |
+| Ba1 7.6 | una famiglia in affitto, dopo che in Ba1 6 i Riva hanno comprato casa | sono i Fabbri, un'altra famiglia |
 | Ba1 3 | Nora con 21.600 € lordi e con 48.000 di reddito tassato | 35 e 42 anni |

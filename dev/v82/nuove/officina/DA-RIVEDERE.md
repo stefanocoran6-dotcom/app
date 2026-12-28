@@ -41,4 +41,45 @@ Le lezioni dicono come stanno le cose il 25 dicembre 2026.
 | Una volta l'anno | Az1 7.6 | Offerta obbligatoria sopra il 30%, acquisto forzato dal 90% |
 | Ogni gennaio | Az1 7.1 e 8.4 | Tasse su dividendi e guadagni: 26%; le perdite si usano entro quattro anni |
 
+## Soldi, lavoro e risparmio (So1)
+
+Le lezioni dicono come stanno le cose il 28 dicembre 2026. Fonti e frasi già pronte: `mappe/So1.md`, parte 5.
+
+| Quando | Lezione | Che cosa |
+|---|---|---|
+| Dopo il voto del Senato sulla legge di bilancio 2027 | So1 1.1 e 1.2 | Forfettario: soglia di 85.000 €, che per le imposte può diventare 100.000. Imposta al 15%, o al 5% nei primi cinque anni |
+| Stesso voto | So1 1.1 «A fondo» e 4.4 «A fondo» | IRPEF: il 33% fino a 55.000 € invece di 50.000 |
+| Stesso voto | So1 4.3 «A fondo» | Cedolare secca sui canoni concordati: 10%, che può diventare 5% per i contratti del 2027 |
+| Stesso voto | So1 2.1 | Bollo dell'auto: dal 1° gennaio 2027 molte auto fino a 80 kW non lo pagano, una per persona. Non si usa mai come esempio |
+| Gennaio-febbraio 2027 | So1 1.1, 1.2 e 1.3 | Contributi 2026: 26,07% per la gestione separata, 33,72% per chi non ha partita IVA; minimo di artigiani e commercianti 4.611,64 € |
+| Gennaio-febbraio 2027 | So1 4.4 | NASpI 2026: soglia 1.456,72 €, tetto 1.584,70 €. DIS-COLL e assegno di inclusione |
+| Gennaio e luglio 2027, poi ogni sei mesi | So1 1.3 | Interessi per i pagamenti in ritardo: 10,40% |
+| Gennaio 2027, poi ogni tre mesi | So1 2.3 | Carta che si restituisce a rate: tasso medio 16,50%, soglia di usura 24,50% (ottobre-dicembre 2026) |
+| Febbraio 2027 | So1 2.2 e 2.3 | Conti correnti allo 0,40%, depositi a durata fissa al 2,72% (ottobre 2026) |
+| Gennaio 2027 | So1 2.1 | Prezzo medio dell'assicurazione auto: 422 € (secondo trimestre 2026) |
+| Febbraio-giugno 2027 | So1 4.2 | Borsa minima per chi è fuori sede: 7.171,11 €, con i limiti di ISEE del nuovo anno. Tassa regionale e sconti per ISEE |
+| Prima di giugno 2027 | So1 1.4 «A fondo» | ISCRO: condizioni e importi |
+| Maggio 2027 | So1 3.3 | 35,7% delle persone in Italia e 27,5% nell'Unione europea non può permettersi una settimana di vacanza (Eurostat, dati 2025) |
+| Agosto 2027 | So1 4.2 | Stanza singola: 575 € in media in Italia, 704 a Milano (annunci, agosto 2026). Detrazione dell'affitto: al massimo 500,27 € |
+| Settembre 2027 | So1 3.4 | Cibo buttato nelle case dell'Unione europea: 69 kg a testa (dati 2024) |
+| Ottobre 2027 | So1 3.2 | Spesa media delle famiglie: 2.782 € al mese (2025) |
+| Quando l'Europa vota le nuove regole sul commercio online | So1 3.1 e 3.3 | 14 giorni per ripensarci, orologi falsi, pubblicità nascosta: per ora è solo una proposta (11 novembre 2026) |
+
+## Il mio primo investimento (Pi1)
+
+Le lezioni dicono come stanno le cose il 28 dicembre 2026. La storia è tutta nel 2026, con le regole del 2026. Se cambia un numero della storia si parte da `mappe/pi1.py`.
+
+| Quando | Lezione | Che cosa |
+|---|---|---|
+| Dopo il voto del Senato sulla legge di bilancio 2027, poi ogni gennaio | Pi1 2.3, 5.4, 6.1, 6.3 e 7.2 | Tassa sul guadagno 26%, bollo 0,20% (34,20 € sul conto corrente). Perdite da usare entro quattro anni |
+| Gennaio 2027, poi ogni tre mesi | Pi1 1.2 | Un debito al 9% è credibile: i prestiti personali costano in media il 12,08% (ottobre-dicembre 2026) |
+| Se cambia il testo unico bancario | Pi1 1.2 «A fondo» | Chiudere tutto un debito fino a 10.000 € non ha penale; sopra, al massimo l'1% |
+| Quando la Consob chiude la consultazione del 17 luglio 2026 | Pi1 2.2 | I due controlli, con e senza consiglio, e quando possono non chiederti niente |
+| Luglio 2027 | Pi1 2.2 | Nuove regole europee contro il riciclaggio: documenti e riconoscimento |
+| Primavera 2027 | Pi1 2.3 «A fondo» | Quadri M, T e W del 730, scadenze della dichiarazione |
+| Ogni volta che si ripubblica | Pi1 2.4 | Siti oscurati dalla Consob: 400 dal 1° gennaio al 23 dicembre 2026 |
+| Quando entra in vigore il nuovo documento con le informazioni chiave | Pi1 3.4 | Tre pagine e rischio da 1 a 7: il Parlamento europeo ha detto sì al nuovo modello il 12 novembre 2026, ma vale ancora quello di oggi |
+| Una volta l'anno | Pi1 4.2 «A fondo» | Orari di Borsa a Milano e le due aste |
+| 11 ottobre 2027 | Pi1 5.3, e la data in 5.2, 6.1 | Tra l'ordine e lo scambio passerà un giorno invece di due |
+
 Come si cambia una lezione: si corregge il file in `testi/` o `chiare/`, poi `costruisci.py Ba` (deve dire «guai 0»), poi si ricostruisce il sito.

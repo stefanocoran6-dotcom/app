@@ -202,16 +202,16 @@ function verifica(){
     }
    }
   }
-  assert.equal(materie.size,17);
-  assert.equal(corsi.size,35);
+  assert.equal(materie.size,19);
+  assert.equal(corsi.size,37);
  }
  catalogo();
  const rotte=rotte79();
- assert.equal(rotte.filter(r=>r.course).length,35);
+ assert.equal(rotte.filter(r=>r.course).length,37);
  assert.equal(rotte.filter(r=>typeof r.id==='number').length,19);
  const materie=rotte.filter(r=>r.materia);
  assert.equal(materie.length,mappa100().materie.filter(m=>m.n).length);assert.equal(rotte.indexOf(materie.at(-1)),materie.length-1,'Le materie vengono prima dei percorsi di prima');
- assert.equal(new Set(rotte.map(r=>r.id)).size,55+materie.length);assert.equal(rotta79('una che non c’è').id,0);
+ assert.equal(new Set(rotte.map(r=>r.id)).size,57+materie.length);assert.equal(rotta79('una che non c’è').id,0);
  for(const r of rotte){
   // un obiettivo di prima con lo stesso nome di una materia adesso è quella materia
   if(rotte.find(x=>x.title===r.title)!==r){assert.equal(r.id,1);continue}
@@ -281,7 +281,7 @@ function verifica(){
    if(!q.notte)assert.equal(q.attuale.stato,'cantiere');
   }
  }
- assert.equal(capitoli,269);
+ assert.equal(capitoli,280);
  assert.equal(annoComposto95(2).extra,2.5);
  assert.equal(saldoComposto95(30).toFixed(2),'4321.94');
  assert.equal(scalataPieno(9),2357);
@@ -319,5 +319,5 @@ function verifica(){
  assert.deepEqual(saldiRiva95(pianoRiva95({mese:2})).mesi.map(m=>m.saldo),[850,100,-150])
  assert.deepEqual(saldiRiva95(pianoRiva95({mese:2,auto:false})).mesi.map(m=>m.saldo),[850,600,350])
  assert.deepEqual(saldiRiva95(pianoRiva95({mese:3,pieno:[false,false,false],attivita:[true,true,true]})).mesi.map(m=>m.saldo),[1000,260,20])
- console.log('OK · Città sui 269 capitoli, 256 bilanci dei Riva, interesse composto, 27 livelli e inviti.');
+ console.log('OK · Mappa sui 280 capitoli, 256 bilanci dei Riva, interesse composto, 27 livelli e inviti.');
 }
