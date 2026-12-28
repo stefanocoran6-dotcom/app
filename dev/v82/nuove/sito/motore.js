@@ -185,11 +185,21 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const figura=(f,c={})=>{const vec=Object.keys(f).length===1||!DIS[f.t]?VECCHIE[f.t]:null,e=h('div',{class:'fig f-'+f.t}),r=vec?vec(f):DIS[f.t](f,c,h),leg=vec?LEG[f.t]:f.leg?.map(([k,t])=>[K[k],riempi(t,c)]);
     if(f.tit)e.append(h('b',{class:'fig-t'},f.tit));if(typeof r==='string')e.append(raw(r));else{e.append(r);if(r.vai)e.vai=r.vai}
     if(leg)e.append(h('div',{class:'leg'},leg.map(([k,t])=>h('span',{},h('b',{style:'background:'+k}),t))));if(f.nota)e.append(h('p',{class:'sotto'},riempi(f.nota,c)));
-    e.tipo=f.t;if(typeof r==='string')e.rifai=k=>{const v=e.querySelector('svg'),d=h('div',{});ALTO=k;try{d.innerHTML=vec?vec(f):DIS[f.t](f,c,h)}finally{ALTO=1}v.replaceWith(d.firstElementChild);return e.querySelector('svg')};return e};
+    e.tipo=f.t;if(typeof r==='string')e.rifai=k=>{const v=e.querySelector('svg'),d=h('div',{});ALTO=k;try{d.innerHTML=vec?vec(f):DIS[f.t](f,c,h)}finally{ALTO=1}const A=[...v.querySelectorAll('.acceso')].map(x=>x.dataset.r);v.replaceWith(d.firstElementChild);for(const x of e.querySelectorAll('svg [data-r]'))if(A.includes(x.dataset.r))x.classList.add('acceso');return e.querySelector('svg')};return e};
   /* I grafici sono elastici: larghi quanto il foglio, alti quanto serve. Le scritte restano della stessa misura, cambiano le colonne.
      Se nello schermo avanza posto la figura se lo prende; appena parte la spiegazione torna compatta */
   const ELASTICI=/^(colonne|linee|nuvola|flussi|campana)$/,misure=F=>{const v=F.querySelector('svg');if(!v)return;v.style.maxHeight='';const tetto=parseFloat(getComputedStyle(v).maxHeight)||1e3;v.style.maxHeight='none';const largo=v.parentElement.clientWidth,b=v.viewBox.baseVal;F.naturale??=Math.min(430,largo)*b.height/b.width;return{tetto,pieno:F.naturale}};
-  const alza=(F,px)=>{const v=F.querySelector('svg');if(ELASTICI.test(F.tipo)&&F.rifai){const n=F.rifai(Math.max(.7,Math.min(1.5,px/F.naturale)));n.style.maxHeight='none';return n}v.style.maxHeight=Math.min(px,F.naturale)+'px';return v};
+  const alza=(F,px)=>{const v=F.querySelector('svg');if(ELASTICI.test(F.tipo)&&F.rifai){const n=F.rifai(Math.max(.5,Math.min(1.5,px/F.naturale)));n.style.maxHeight='none';return n}v.style.maxHeight=Math.min(px,F.naturale)+'px';return v};
+  /* La figura di un gioco. Un grafico che ha poco posto in altezza si ridisegna più basso: resta largo quanto il foglio e le scritte non rimpiccioliscono.
+     Si fanno i conti una volta sola, quando il foglio cambia larghezza: mentre muovi il cursore il grafico si disegna già della misura giusta */
+  const tela=(comandi=()=>null)=>{const e=h('div',{});let k=1,ultima=null,largo=0;
+    const fai=()=>{ALTO=k;try{e.replaceChildren(figura(...ultima))}finally{ALTO=1}const v=e.querySelector('svg');if(k<1&&v)v.style.maxHeight='none';return e.firstChild};
+    const regola=()=>{k=1;const F=fai();if(!F.rifai||!ELASTICI.test(F.tipo))return;let{tetto,pieno}=misure(F);const v=F.querySelector('svg');v.style.maxHeight='';
+      // appena aperto: se i comandi coprirebbero un pezzo del grafico e quello che si vede basta, prende solo quello
+      const c=st.tutto?null:comandi(),b=e.closest('.banco');if(c&&b){const q=v.getBoundingClientRect(),su=c.getBoundingClientRect().top-12-(b.getBoundingClientRect().bottom-q.bottom)-q.top;if(su>=108)tetto=Math.min(tetto,su)}
+      if(tetto<pieno-4){k=Math.max(.5,tetto/pieno);fai()}};
+    new ResizeObserver(()=>{const w=e.clientWidth;if(w!==largo){largo=w;if(w&&ultima)regola()}}).observe(e);
+    return{e,vuota(){ultima=null;e.replaceChildren()},disegna(f,c){ultima=[f,c];fai()}}};
   const allunga=c=>{if(st.tutto||!/guarda|nome/.test(c.className))return;const P=c.querySelector('.pagina'),F=P?.querySelector(':scope>.fig,:scope>.posto-fig .fig');if(!F)return;
     const libero=()=>{const u=[...P.children].findLast(x=>x.offsetHeight);return c.clientHeight-(u.getBoundingClientRect().bottom-c.getBoundingClientRect().top+c.scrollTop)-14};
     const prova=()=>{if(!c.isConnected)return;F.classList.remove('comoda');if(!F.rifai||F.querySelector('.quadro')){if(libero()>58)F.classList.add('comoda');if(libero()<0)F.classList.remove('comoda');return}
@@ -285,30 +295,48 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
     const f=c.querySelector('.spiega-t .dice>h1')?.getBoundingClientRect(),fig=c.querySelector('.posto-fig'),pg=fig?.closest('.pagina');
     if(f&&pg){const g=Math.max(0,giu),su=pg.getBoundingClientRect().top;if(f.top-g<cima-8&&f.bottom-g>cima-10)giu=su-cima+6;pg.style.minHeight=Math.ceil(Math.max(0,giu)+c.getBoundingClientRect().bottom-su)+'px'}
     if(giu>2)c.scrollBy({top:giu,behavior:calma?'auto':'smooth'})})};
-  /* Il disegno della spiegazione non sparisce mai: si aggancia sotto la barra e si stringe quanto serve al passo che arriva.
-     Se il passo è molto alto si ripiega in una striscia. Un tocco lo riapre grande, un altro lo rimette com'era.
+  /* Il disegno della spiegazione non sparisce mai: si aggancia sotto la barra e prende il posto che il passo gli lascia, senza rimpicciolire le scritte.
+     Una figura fatta di righe tiene la testata e le righe di cui si parla, a grandezza piena: le altre rientrano da sole quando c'è posto.
+     Un grafico si ridisegna più basso. Se non basta si ripiega in una striscia. Un tocco riapre la figura intera, un altro la rimette com'era.
      I conti usano le posizioni nella pagina, non quelle sullo schermo: le entrate animate non li spostano */
   const teca=(posto,fig,pag)=>{
-    const STRISCIA=46,CODA=34,SOPRA=8,SOTTO=12,scritta=h('span',{}),tasto=h('button',{type:'button',class:'riapri',hidden:true,onclick:()=>{aperta=!aperta;anima(aperta?F+CODA:S)}},scritta,raw(ico('grande',16,3),'')),vetro=h('div',{class:'teca'},fig,tasto),banda=h('div',{class:'banda'},vetro);
-    let F=0,K=0,S=0,m=0,ora=-1,aperta=false,giro=0,ultimo=null;posto.classList.add('viva');posto.replaceChildren(banda);
+    const STRISCIA=46,CODA=34,SOPRA=8,SOTTO=12,scritta=h('span',{}),tasto=h('button',{type:'button',class:'riapri',hidden:true,onclick:()=>{aperta=!aperta;if(!aperta)return io.sta(ultimo,true);if(fig.basso)alza(fig,fig.basso);misura();anima(F+CODA)}},scritta,raw(ico('grande',16,3),'')),vetro=h('div',{class:'teca'},fig),banda=h('div',{class:'banda'},vetro,tasto);
+    let F=0,K=0,S=0,m=0,ora=-1,aperta=false,bassa=false,mia=false,giro=0,ultimo=null,pezzi=null,chiave='',alto=0;posto.classList.add('viva');posto.replaceChildren(banda);
     const px=(e,k)=>parseFloat(getComputedStyle(e)[k])||0,P=x=>{let y=0;for(;x&&x!==pag;x=x.offsetParent)y+=x.offsetTop;return y},aggancio=()=>barra.getBoundingClientRect().bottom+SOPRA,scorso=()=>aggancio()-K-pag.getBoundingClientRect().top;
-    const disegna=()=>{if(!F)return;const a=Math.max(m,Math.min(F,F-scorso()));if(Math.abs(a-ora)<.3)return;ora=a;
-      // stretta, resta in mezzo; ma a destra lascia sempre il posto al tasto
-      const k=Math.min(1,(a-5)/(F-5)),libero=(1-k)*fig.offsetWidth,piega=a<F*.5&&!aperta;
-      vetro.style.height=a+'px';fig.style.transform=k>.995?'':`translateX(${Math.min(libero/2,Math.max(0,libero-38)).toFixed(1)}px) scale(${k.toFixed(4)})`;fig.style.opacity=Math.max(0,Math.min(1,(k-.42)/.14));
-      tasto.hidden=!aperta&&S>F*.9;tasto.classList.toggle('su',aperta);tasto.setAttribute('aria-expanded',String(aperta));tasto.setAttribute('aria-label',aperta?'Rimpicciolisci la figura':'Ingrandisci la figura');scritta.textContent=aperta?'Rimpicciolisci':piega?'Rivedi la figura':''};
+    /* i pezzi che possono rientrare, dal primo che serve all'ultimo: le righe accese, il titolo, la legenda, le righe più vicine, le note */
+    const righe=()=>[...fig.querySelectorAll('[data-r]')].filter(e=>!e.closest('svg')&&!e.parentElement.closest('[data-r]')),scala=()=>{const R=righe(),A=R.map((e,i)=>e.classList.contains('acceso')?i:-1).filter(i=>i>=0),una=(q)=>[...fig.querySelectorAll(q)];
+      const lontano=i=>Math.min(...A.map(a=>Math.abs(a-i)+(i>a?.1:0)));
+      return{servono:A.map(i=>R[i]),altri:[...una(':scope>.fig-t'),...una(':scope>.leg'),...(A.length?R.map((e,i)=>i).filter(i=>!A.includes(i)).sort((x,y)=>lontano(x)-lontano(y)).map(i=>R[i]):[]),...una('footer'),...una(':scope>.sotto')],R}};
+    // una scritta tra le righe («Chi vuole vendere») resta solo se sotto le resta una riga
+    const intertitoli=R=>{const q=R[0]?.parentElement;if(!q||q.tagName==='TBODY')return;let viva=false;for(const e of[...q.children].reverse()){if(R.includes(e))viva||=!e.classList.contains('fuori');else{e.classList.toggle('fuori',!viva);viva=false}}};
+    /* fa stare la figura in «posto» pixel togliendo i pezzi che servono meno, e dice quanto è alta adesso. Ogni pezzo si pesa una volta sola a ogni passo: mentre la figura si muove restano somme, non misure */
+    const pesa=()=>{const{servono,altri,R}=pezzi=scala();for(const e of fig.querySelectorAll('.fuori'))e.classList.remove('fuori');const V=pezzi.via=R.length&&servono.length?altri:altri.filter(e=>!R.includes(e));V.forEach(e=>e.classList.add('fuori'));intertitoli(R);let h=pezzi.minima=fig.offsetHeight;pezzi.peso=V.map(e=>{e.classList.remove('fuori');intertitoli(R);const q=fig.offsetHeight,d=q-h;h=q;return d});pezzi.scelta='';pezzi.alta=h};
+    const componi=posto=>{if(posto>=F-6){const T=fig.querySelectorAll('.fuori');if(T.length){mia=true;T.forEach(e=>e.classList.remove('fuori'));pezzi=null}return F-5}if(!pezzi)pesa();let h=pezzi.minima;const T=pezzi.peso.map(d=>h+d<=posto+1&&(h+=d,true)),scelta=T.map(Number).join('');if(scelta!==pezzi.scelta&&(pezzi.scelta||T.includes(false))){mia=true;pezzi.via.forEach((e,i)=>e.classList.toggle('fuori',!T[i]));intertitoli(pezzi.R);pezzi.alta=fig.offsetHeight}pezzi.scelta=scelta;return pezzi.alta};
+    const disegna=()=>{if(!F)return;const a=Math.max(m,Math.min(F,F-scorso()));if(Math.abs(a-ora)<.3)return;ora=a;const striscia=a<=STRISCIA+1&&S===STRISCIA&&!aperta;
+      const k0=String(Math.round(a/3));if(k0!==chiave){chiave=k0;alto=componi(a-5)}
+      const k=Math.min(1,(a-5)/alto),libero=(1-k)*fig.offsetWidth;
+      vetro.style.height=a+'px';fig.style.transform=k>.995?'':`translateX(${(libero/2).toFixed(1)}px) scale(${k.toFixed(4)})`;fig.style.opacity=S===STRISCIA&&!aperta?Math.max(0,Math.min(1,(a-STRISCIA-16)/40)):1;
+      tasto.hidden=!aperta&&S>=F-3&&!bassa;tasto.classList.toggle('su',aperta);tasto.classList.toggle('striscia',striscia);tasto.setAttribute('aria-expanded',String(aperta));tasto.setAttribute('aria-label',aperta?'Rimpicciolisci la figura':'Vedi la figura intera');scritta.textContent=aperta?'Rimpicciolisci':striscia?'Rivedi la figura':''};
     const anima=v=>{cancelAnimationFrame(giro);if(calma){m=v;return disegna()}const da=m,t0=performance.now(),su=t=>{const x=Math.min(1,Math.max(0,t-t0)/300);m=da+(v-da)*(1-(1-x)**3);disegna();if(x<1)giro=requestAnimationFrame(su)};giro=requestAnimationFrame(su)};
-    const misura=()=>{const f=fig.offsetHeight+5;if(!fig.offsetHeight||Math.abs(f-F)<1)return;const intera=S>=F-3,su=px(banda,'paddingTop');F=f;K=px(pag,'paddingTop')+px(posto,'marginTop')+su;posto.style.height=F+su+'px';posto.style.top=aggancio()-su-corpo.getBoundingClientRect().top+'px';if(intera)S=m=F;ora=-1;disegna()};
-    return{strizza(){const v=fig.querySelector('svg'),prima=F,h1=v?.getBoundingClientRect().height;if(!fig.basso||h1<fig.basso+4)return;const n=alza(fig,fig.basso),h0=n.getBoundingClientRect().height;misura();if(prima>F+2){m=prima;ora=-1;disegna();if(!calma){n.style.transformOrigin='50% 0';n.animate({transform:[`scaleY(${(h1/h0).toFixed(3)})`,'none']},{duration:300,easing:'ease-out'})}}},
+    // F è l'altezza della figura intera. Dice se è cambiata
+    const misura=()=>{if(!fig.offsetHeight)return false;const T=[...fig.querySelectorAll('.fuori')];T.forEach(e=>e.classList.remove('fuori'));const f=fig.offsetHeight+5;T.forEach(e=>e.classList.add('fuori'));if(Math.abs(f-F)<1)return false;
+      const intera=S>=F-3,su=px(banda,'paddingTop');F=f;K=px(pag,'paddingTop')+px(posto,'marginTop')+su;posto.style.height=F+su+'px';posto.style.top=aggancio()-su-corpo.getBoundingClientRect().top+'px';if(intera)S=m=F;ora=-1;chiave='';disegna();return true};
+    /* un grafico cambia altezza e si vede che si abbassa, non salta */
+    const porta=px=>{const v=fig.querySelector('svg'),h1=v?.getBoundingClientRect().height,prima=F;if(!h1)return;const n=alza(fig,px),h0=n.getBoundingClientRect().height;bassa=!!fig.basso&&px<fig.basso-12;pezzi=null;misura();if(prima>F+2){m=Math.max(m,Math.min(prima,m+prima-F));ora=-1;disegna()}
+      if(!calma&&n!==v){n.style.transformOrigin='50% 0';n.animate({transform:[`scaleY(${(h1/h0).toFixed(3)})`,'none']},{duration:300,easing:'ease-out'})}};
+    const io={strizza(){const v=fig.querySelector('svg');if(fig.basso&&v?.getBoundingClientRect().height>=fig.basso+4)porta(fig.basso)},
       // la figura torna intera, sotto la barra: serve quando sta per muoversi
       apri(){aperta=false;S=F;const g=scorso();if(g<0||g>F)corpo.scrollBy({top:-Math.min(0,g)||0,behavior:'smooth'});anima(F)},
-      monta(){misura();S=m=F;corpo.addEventListener('scroll',disegna,{passive:true});new ResizeObserver(()=>{misura();ultimo&&this.sta(ultimo,true)}).observe(fig)},
+      monta(){misura();S=m=F;corpo.addEventListener('scroll',disegna,{passive:true});new ResizeObserver(()=>{if(mia)return mia=false;if(misura()&&ultimo&&!aperta){pezzi=null;io.sta(ultimo,true)}}).observe(fig)},
       // il passo che arriva si porta subito sotto il disegno, con quelli prima se c'è posto. Se si vede già tutto non si muove niente
-      sta(el,fermo){ultimo=el;aperta=false;requestAnimationFrame(()=>{if(!corpo.contains(posto)||!F)return;
-        const C=corpo.getBoundingClientRect().bottom,su=aggancio(),blocchi=[...pag.querySelectorAll(':scope>.passetti>li,:scope>.quindi,:scope>.scheda')],fondo=P(blocchi.at(-1))+blocchi.at(-1).offsetHeight,A=C-su-SOTTO-14,resto=A-(fondo-P(el)),g=scorso();
-        S=resto>=F?F:resto>=F*(fig.vai?.45:.6)?resto:Math.min(F,STRISCIA);if(S===F&&g<=0&&su-K-g+fondo+14<=C)return anima(F);
+      sta(el,fermo){ultimo=el;aperta=mia=false;pezzi=null;chiave='';requestAnimationFrame(()=>{if(!corpo.contains(posto)||!F)return;
+        const C=corpo.getBoundingClientRect().bottom,su=aggancio(),blocchi=[...pag.querySelectorAll(':scope>.passetti>li,:scope>.quindi,:scope>.scheda')],fondo=P(blocchi.at(-1))+blocchi.at(-1).offsetHeight,A=C-su-SOTTO-14,resto=A-(fondo-P(el));
+        // un grafico si ridisegna alto quanto può
+        if(fig.rifai&&fig.basso&&ELASTICI.test(fig.tipo)&&!fig.vai){const v=fig.querySelector('svg').getBoundingClientRect().height/(fig.getBoundingClientRect().width/fig.offsetWidth||1),fuori=F-5-v,basso=Math.min(98,fig.basso),vuole=Math.round(Math.max(basso,Math.min(fig.basso,resto-5-fuori)));if(Math.abs(vuole-v)>5)porta(vuole)}
+        const g=scorso(),prima=ora;let c=F-5;if(resto<F){c=componi(resto-5);chiave=''}
+        S=resto>=F?F:c<=resto-5+1?c+5:resto-5>=c*(fig.vai?.45:righe().length?.8:.62)?resto:Math.min(F,STRISCIA);if(S===STRISCIA)componi(1e4);if(S===F&&g<=0&&su-K-g+fondo+14<=C)return anima(F);
         const primo=blocchi.slice(0,blocchi.indexOf(el)+1).find(x=>fondo-P(x)<=A-S)??el,meta=Math.max(0,P(primo)-K-S-SOTTO);
-        pag.style.minHeight=Math.ceil(C-su+K+meta)+'px';if(!fermo&&Math.abs(meta-g)>2)corpo.scrollBy({top:meta-g,behavior:calma?'auto':'smooth'});anima(S)})}}};
+        pag.style.minHeight=Math.ceil(C-su+K+meta)+'px';if(!fermo&&Math.abs(meta-g)>2)corpo.scrollBy({top:meta-g,behavior:calma?'auto':'smooth'});ora=-1;chiave='';disegna();anima(S)})}};return io};
   /* i comandi restano attaccati in basso, dove arriva il pollice. Al primo tocco la figura si porta tutta sopra di loro */
   const mira=t=>{const e=h('p',{class:'ob'},raw(ico('mira',20,2.6)),h('span',{},t));return e};
   const MANO='<svg viewBox="0 0 24 24" width="34" height="34" fill="#fff" stroke="#191b21" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.500V4a2 2 0 0 0-4 0v11.200l-1.300-1.300a2 2 0 0 0-2.800 2.800l3.700 3.700A8.500 8.500 0 0 0 11.500 22.500H14a8 8 0 0 0 8-8V11a2 2 0 0 0-4 0 2 2 0 0 0-4-1 2 2 0 0 0-4-.800z"/></svg>';
@@ -327,12 +355,12 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
   const MANI={
     // un dito veloce salta dei valori: qui si passa comunque da tutti, e se lungo la strada c'è quello giusto ci si ferma lì
     leva(p,fatto){const L=p.leva;if(L.m)return vecchiaLeva(p,fatto);
-      const CO=L.comandi??[L],id=k=>k.id??'x',S={},fig=h('div',{}),val=h('dl',{class:'valori'}),scrivi=[],imposta=(k,v)=>{S[id(k)]=v;scrivi.forEach(f=>f())};
+      const CO=L.comandi??[L],id=k=>k.id??'x',S={},fig=tela(()=>pl.nodi[1]),val=h('dl',{class:'valori'}),scrivi=[],imposta=(k,v)=>{S[id(k)]=v;scrivi.forEach(f=>f())};
       const pezzi=CO.map(k=>{S[id(k)]=k.da;
         if(k.opz){const g=h('div',{class:'segmenti',role:'group','aria-label':k.nome},k.opz.map(([t,v])=>h('button',{type:'button',onclick:()=>{imposta(k,v);muovi(true)}},t)));scrivi.push(()=>k.opz.forEach((o,j)=>g.children[j].setAttribute('aria-pressed',String(o[1]===S[id(k)]))));return h('div',{class:'leva seg'},h('p',{},h('span',{},k.nome)),g)}
         const out=h('output',{}),r=h('input',{type:'range',min:k.min,max:k.max,step:k.step??1,'aria-label':k.nome,oninput:()=>{const v=+r.value,p0=k.step??1,da=S[id(k)],verso=Math.sign(v-da);if(!preso&&verso)for(let n=1,q;(q=+(da+verso*p0*n).toFixed(6),(v-q)*verso>1e-9);n++){S[id(k)]=q;if(calcola(L.ok,contesto(L.calc,S))){r.value=q;imposta(k,q);return muovi(true)}}imposta(k,v);muovi(true)}});r.value=k.da;
-        scrivi.push(()=>{r.value=S[id(k)];r.style.setProperty('--q',(S[id(k)]-k.min)/(k.max-k.min)*100+'%');out.textContent=fmt(S[id(k)],k.u);r.setAttribute('aria-valuetext',out.textContent)});return h('div',{class:'leva'},h('p',{},h('span',{},k.nome),out),corsa(r))}),pl=plancia(h('div',{class:'banco'},fig,val),pezzi,p.ob);let preso=false;
-      const muovi=vero=>{const c=contesto(L.calc,S);fig.replaceChildren(figura(L.fig,c));val.replaceChildren(...(L.val??[]).map(([a,e,f])=>h('div',{},h('dt',{},a),h('dd',{},fmt(calcola(e,c),f)))));if(vero&&!preso&&calcola(L.ok,c)){preso=true;pl.preso(fatto)}};
+        scrivi.push(()=>{r.value=S[id(k)];r.style.setProperty('--q',(S[id(k)]-k.min)/(k.max-k.min)*100+'%');out.textContent=fmt(S[id(k)],k.u);r.setAttribute('aria-valuetext',out.textContent)});return h('div',{class:'leva'},h('p',{},h('span',{},k.nome),out),corsa(r))}),pl=plancia(h('div',{class:'banco'},fig.e,val),pezzi,p.ob);let preso=false;
+      const muovi=vero=>{const c=contesto(L.calc,S);fig.disegna(L.fig,c);val.replaceChildren(...(L.val??[]).map(([a,e,f])=>h('div',{},h('dt',{},a),h('dd',{},fmt(calcola(e,c),f)))));if(vero&&!preso&&calcola(L.ok,c)){preso=true;pl.preso(fatto)}};
       if(st.tutto&&L.a!=null)for(const k of CO)S[id(k)]=typeof L.a==='object'?L.a[id(k)]:L.a;
       scrivi.forEach(f=>f());muovi(false);return pl.nodi},
     secchi(p,fatto){let fatte=0,err=0;const lista=h('ul',{class:'scene'},p.scene.map(([t,g,perche])=>{const frase=h('p',{hidden:!st.tutto},testo(perche)),riga=h('li',{});
@@ -364,9 +392,9 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
       const inizio=()=>{chat.replaceChildren();m=X.metro.da;i=0;dico();giro()};
       if(st.tutto){const strada=(n,m)=>{const g=X.giri[n];if(!g)return calcola(X.ok,{m})?[]:null;for(let j=0;j<g.opz.length;j++){const r=strada(n+1,nuovo(m,g.opz[j][1]));if(r)return[[m,j],...r]}return null},via=strada(0,X.metro.da)??[];
         X.giri.forEach((g,n)=>{const[da,buona]=via[n]??[X.metro.da,-1];m=da;bolla(X.chi,g.dice);g.opz.forEach(([t,d,r],j)=>{const a=nuovo(da,d),c={m:a};chat.append(h('p',{class:'io'+(j===buona?' buona':'')},t,r&&h('small',{},`${X.chi}: «${riempi(r,c)}»`),h('small',{},`${X.metro.nome}: `+(Math.abs(a-da)<1e-9?`resta ${fmt(da,X.metro.u)}.`:`da ${fmt(da,X.metro.u)} a ${fmt(a,X.metro.u)}.`))))})});return[chat,via.length&&h('p',{class:'nota-via'},'Il segno di spunta indica una strada che funziona. Le cifre sono quelle che trovi seguendola.')].filter(Boolean)}inizio();return[metro,chat,qui]},
-    simula(p,fatto){const S=p.simula;let c,i,storia,ultimo,err=0;const val=h('dl',{class:'valori'}),fig=h('div',{}),qui=h('div',{class:'pila'}),diario=h('ol',{class:'diario'}),banco=h('div',{class:'banco bassa'},val,fig);
+    simula(p,fatto){const S=p.simula;let c,i,storia,ultimo,err=0;const val=h('dl',{class:'valori'}),fig=tela(),qui=h('div',{class:'pila'}),diario=h('ol',{class:'diario'}),banco=h('div',{class:'banco bassa'},val,fig.e);
       const dopo=(da,e)=>{const d={...da};for(const[k,x]of Object.entries(e??{}))d[k]=calcola(x,da);return d},crolla=d=>S.cade&&calcola(S.cade[0],d),applica=e=>{c=dopo(c,e)};
-      const dico=()=>{val.replaceChildren(...S.mostra.map(([a,e,f])=>h('div',{},h('dt',{},a),h('dd',{},fmt(calcola(e,c),f)))));if(S.fig&&storia.length)fig.replaceChildren(figura({t:'colonne',x:S.turni.map(t=>t.b??t.t),s:[['','a',S.turni.map((_,j)=>storia[j]??0)]],et:S.fig.u??'e0',fino:storia.length-1,min:S.fig.min,max:S.fig.max,lab:'Come è andata finora'}));else fig.replaceChildren();banco.classList.toggle('solo',storia.length<2)};
+      const dico=()=>{val.replaceChildren(...S.mostra.map(([a,e,f])=>h('div',{},h('dt',{},a),h('dd',{},fmt(calcola(e,c),f)))));if(S.fig&&storia.length)fig.disegna({t:'colonne',x:S.turni.map(t=>t.b??t.t),s:[['','a',S.turni.map((_,j)=>storia[j]??0)]],et:S.fig.u??'e0',fino:storia.length-1,min:S.fig.min,max:S.fig.max,lab:'Come è andata finora'});else fig.vuota();banco.classList.toggle('solo',storia.length<2)};
       const eco=()=>ultimo?[h('p',{class:'eco'},ultimo)]:[];
       const male=t=>{err++;diario.hidden=false;qui.replaceChildren(esito('no',testo(t)),h('button',{type:'button',class:'piccolo',onclick:()=>{inizio();segui(qui,banco)}},'Ricomincia'));segui(qui,banco)};
       const segno=()=>{storia[i]=calcola(S.fig?.v??Object.keys(S.stato)[0],c);dico();return crolla(c)};
@@ -402,14 +430,14 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
     stime(p,fatto){const qui=h('div',{class:'pila larga'});let i=0,err=0;const una=()=>{const q=p.stime[i];if(!q)return fatto(err);const c=cursore(q,ok=>{if(!ok)err++;s.append(esito('si',testo(q.dopo)));i++;una();qui.lastChild.scrollIntoView({block:'nearest',behavior:calma?'auto':'smooth'})}),s=h('div',{class:'chiedi'},h('p',{class:'dom'},testo(q.q)),c.nodi);qui.append(s);c.attivo()};
       if(st.tutto){p.stime.forEach(q=>qui.append(h('div',{class:'chiedi'},h('p',{class:'dom'},testo(q.q)),cursore(q).nodi,esito('si',testo(q.dopo)))));return[qui]}return{nodi:[qui],attivo:una}},
     // il caso ripetuto: ogni tocco lancia ancora, e la forma si vede nascere
-    lancia(p,fatto){const G=p.lancia,F=(G.nomi??[]).map(()=>0),I=[],c={n:0,s:0,u:0},fig=h('div',{}),val=h('dl',{class:'valori'+(G.val.length===3?' tre':'')}),ora=h('p',{class:'lancio',role:'status'},st.tutto?null:'Tocca per cominciare');
+    lancia(p,fatto){const G=p.lancia,F=(G.nomi??[]).map(()=>0),I=[],c={n:0,s:0,u:0},fig=tela(()=>pl.nodi[1]),val=h('dl',{class:'valori'+(G.val.length===3?' tre':'')}),ora=h('p',{class:'lancio',role:'status'},st.tutto?null:'Tocca per cominciare');
       const dico=()=>{const k={...c};F.forEach((v,i)=>k['f'+i]=v);const forte=i=>(G.forti??[]).includes(i);
-        fig.replaceChildren(figura(G.vero!=null?{t:'intervalli',v:I.slice(-20),vero:G.vero,x:G.x,xl:G.xl,leg:G.leg}:{t:'colonne',x:G.nomi,s:[['','a',F.map((v,i)=>forte(i)?0:v)],['','c',F.map((v,i)=>forte(i)?v:0)]],et:'n0',max:Math.max(4,...F),leg:G.leg,lab:'Quante volte è uscito ogni risultato'},k));
+        fig.disegna(G.vero!=null?{t:'intervalli',v:I.slice(-20),vero:G.vero,x:G.x,xl:G.xl,leg:G.leg}:{t:'colonne',x:G.nomi,s:[['','a',F.map((v,i)=>forte(i)?0:v)],['','c',F.map((v,i)=>forte(i)?v:0)]],et:'n0',max:Math.max(4,...F),leg:G.leg,lab:'Quante volte è uscito ogni risultato'},k);
         val.replaceChildren(...G.val.map(([a,e,f])=>h('div',{},h('dt',{},a),h('dd',{},c.n?fmt(calcola(e,k),f):'–'))));return k};
       const uno=e=>{if(G.vero!=null){const m=calcola(G.mezzo,c);I.push([e-m,e+m]);c.u=Math.abs(e-G.vero)<=m?1:0;c.s+=c.u}else{c.u=e;F[e]++;c.s+=calcola(G.vale??'u',c)}};
       const tira=q=>{for(let i=0;i<q;i++){c.n++;Object.assign(c,contesto(G.calc,c));uno(calcola(G.esito,c))}ora.textContent=q===1?(G.nomi?G.nomi[c.u]:c.u?'Preso':'Mancato'):`Altri ${num(q)}`;ora.classList.remove('salta');void ora.offsetWidth;ora.classList.add('salta');const k=dico();if(p.ob)pl.segna(`Sei a ${num(calcola(p.obc??'n',k))} su ${p.ob}`);if(calcola(G.ok,k)&&!preso){preso=true;pl.preso(fatto)}};let preso=false;
-      if(st.tutto){if(G.vero!=null)for(const e of G.attesi){c.n++;uno(e)}else G.attesi.forEach((q,i)=>{F[i]=q;c.n+=q;c.u=i;c.s+=q*calcola(G.vale??'u',c)});dico();return[h('div',{class:'banco'},fig,val)]}dico();
-      const pl=plancia(h('div',{class:'banco'},ora,fig,val),h('div',{class:'lanci'},G.quanti.map(q=>h('button',{type:'button',onclick:()=>tira(q)},`${G.verbo??'Lancia'} ${q===1?'una volta':num(q)}`))),p.ob);return pl.nodi},
+      if(st.tutto){if(G.vero!=null)for(const e of G.attesi){c.n++;uno(e)}else G.attesi.forEach((q,i)=>{F[i]=q;c.n+=q;c.u=i;c.s+=q*calcola(G.vale??'u',c)});dico();return[h('div',{class:'banco'},fig.e,val)]}dico();
+      const pl=plancia(h('div',{class:'banco'},ora,fig.e,val),h('div',{class:'lanci'},G.quanti.map(q=>h('button',{type:'button',onclick:()=>tira(q)},`${G.verbo??'Lancia'} ${q===1?'una volta':num(q)}`))),p.ob);return pl.nodi},
     parti(p,fatto){const qui=h('div',{class:'pila larga'}),tot=p.parti.length;let i=0,err=0;
       const una=()=>{const q=p.parti[i];if(!q)return fatto(err);const s=h('div',{class:'chiedi'+(q.leva||q.lancia?' col':'')},h('small',{},`Prova ${i+1} di ${tot}`)),poi=e=>{err+=e;i++;una();if(i<tot)qui.lastChild.scrollIntoView({block:'start',behavior:calma?'auto':'smooth'})};
         if(q.opz){const z=quesito(q,e=>{if(i===tot-1){err+=e;i++;setTimeout(()=>fatto(err));return['Continua',oltre]}return['Avanti',()=>poi(e)]});s.append(...z.nodi.filter(Boolean));qui.append(s);z.attivo()}

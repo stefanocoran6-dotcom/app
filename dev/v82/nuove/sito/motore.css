@@ -64,10 +64,11 @@
 .banda::after{content:"";position:absolute;inset:100% 0 auto;height:16px;background:linear-gradient(var(--foglio),transparent)}
 .teca{position:relative;pointer-events:auto;overflow:hidden;background:#fff;border:2.400px solid var(--nero);border-radius:20px;box-shadow:0 4px 0 var(--nero)}
 .spiega .teca>.fig{border:0;box-shadow:none;border-radius:0;background:none;transform-origin:0 0}
-.lz .riapri{position:absolute;inset:0;border:0;background:none;padding:0 13px;display:flex;align-items:flex-start;justify-content:flex-end;font:inherit;color:#121b2f;cursor:pointer}
+.fig .fuori{display:none!important}
+.lz .riapri{position:absolute;inset:9px 16px 4px;border:0;background:none;padding:0 13px;display:flex;align-items:flex-start;justify-content:flex-end;font:inherit;color:#121b2f;cursor:pointer;pointer-events:auto}
 .lz .riapri[hidden]{display:none}
-.riapri>:last-child{display:grid;place-items:center;width:28px;height:28px;margin:7px -6px 0 0;border-radius:50%;background:#fff;border:2.200px solid var(--nero);transition:rotate .25s}
-.riapri.su{align-items:flex-end;padding-bottom:5px}.riapri.su>:last-child{rotate:90deg}.riapri.su>:first-child{line-height:28px;text-align:right;padding-right:12px;color:#4b5670;font-size:15px}
+.riapri>:last-child{position:absolute;right:-10px;top:-10px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:2.200px solid var(--nero);transition:rotate .25s}.riapri.striscia>:last-child{right:9px;top:9px}
+.riapri.su{align-items:flex-end;padding-bottom:7px}.riapri.su>:last-child{rotate:90deg;top:auto;right:10px;bottom:8px}.riapri.su>:first-child{line-height:28px;text-align:right;padding-right:36px;color:#4b5670;font-size:15px;animation:riga .18s .2s both}
 .riapri>:first-child{flex:1;text-align:left;font-size:15.500px;line-height:41px;font-weight:760}
 .lungo .posto-fig{position:static}
 .lz-n{font-size:13.500px;line-height:1.1;font-weight:760;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--scritta)}
