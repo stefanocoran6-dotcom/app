@@ -86,8 +86,8 @@ S('Pi1-7-3',t="Perché il primo giorno costa 75,05 €",ft="Quanto costa cambiar
     ("Poi, ogni anno","Mettiamo che il tuo fondo costi lo 0,22% l'anno, e il nuovo l'1,80%.\n#la differenza|1,80% − 0,22%|1,58%\n#in euro, il primo anno|1.798,30 × 1,58%|28,41 €\n#dopo un anno|75,05 + 28,41|103,46 €",None,[5,6]),
     ("Un pezzo, prima o poi, lo paghi","La tassa si paga anche tra dieci anni, quando vendi. Cambiando la paghi prima. Commissione e ingresso invece non tornano.\n#non tornano|5 + 36,70|41,70 €",None,[1,2,3]),
     ("Quattro cose da chiedere","Il codice, che dice quale fondo è. Il **KID**, il documento di tre pagine con rischio e costi. Il conto in euro. Il tempo per leggere. La loro fretta non è un problema tuo.",None,None),
-    ("La tua lista: quattro righe prima di comprare","I soldi: non mi servono per anni, e reggo un calo. A chi li do: è nel registro ufficiale. Che cosa compro: il codice è quello del KID. L'ordine: ho riletto le sette righe.",None,None),
-    ("E tre righe per dopo","Dopo: la conferma è uguale all'ordine? Prima di vendere: perché vendo, e quanto mi resta? Una volta l'anno: quanto ho versato, quanto vale, quanto è costato? La trovi intera nella schermata «Ricorda».",None,None)],
+    ("La tua lista: quattro righe prima di comprare","I soldi: non mi servono per anni, reggo un calo. A chi li do: è nel registro. Che cosa compro: il codice del KID. L'ordine: ho riletto ogni riga. Se ne manca una, non premo.",None,None),
+    ("E tre righe per dopo","Dopo: la conferma è uguale all'ordine? Prima di vendere: perché vendo, e quanto mi resta? Una volta l'anno: quanto ho versato, quanto vale, quanto è costato? La lista intera è nella schermata «Ricorda».",None,None)],
  q="Il primo giorno sei sotto di 75,05 €, e poi paghi 1,58% in più ogni anno. Il +12% è già successo, a chi c'era. Se lo rifaresti lo dice la lista: codice, KID, costi in euro, tempo.",
  err="Contare solo l'ingresso. Uscire, qui, costa anche di più.\n#l'ingresso|1.835 × 2%|36,70 €\n#l'uscita|33,35 + 5|38,35 €\n#in tutto|36,70 + 38,35|75,05 €",
  tr="Per ogni proposta, due domande. Quanto costa uscire da qui? Quanto costa entrare lì? Poi quanto costa restarci.",
@@ -111,4 +111,4 @@ S('Pi1-7-3',t="Perché il primo giorno costa 75,05 €",ft="Quanto costa cambiar
  pp=[("Due pezzi","#la tassa|100 × 26%|26 €\n#in tutto|26 + 2|28 €")],
  pno={"2 €":"Manca la tassa sul guadagno.\n#la tassa|100 × 26%|26 €","262 €":"Hai messo la tassa su tutto il valore. Si paga solo sul guadagno.\n#il tuo conto|1.000 × 26% + 2|262 €"},
  pind="Il guadagno è 100 €: la tassa si calcola lì.",
- nome="Il **costo del cambio** è quello che paghi per uscire da un fondo ed entrare in un altro. Sotto c'è la tua lista intera, da tenere sul telefono.")
+ nome="Il **costo per cambiare** è quello che paghi per uscire da un fondo ed entrare in un altro. Sotto c'è la tua lista intera, da tenere sul telefono.")
