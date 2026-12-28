@@ -468,6 +468,7 @@ const hasTerms = text => (String(text || '').match(/\*\*[^*]+\*\*/g) || []).some
 //   - corso fatto di unità (le Basi): la mappa dice quali unità del corso vero gli toccano (u); i capitoli sono quelle, con i nomi e l'ordine che hanno lì
 //     (così valgono anche in inglese e per paese). Le Basi sulla mappa sono due corsi: «I miei soldi» sul gradino Risparmio, «Prima di investire» su Investo.
 // Una materia con un paese (p) si vede solo a chi ha scelto quel paese: «Investire in Italia» non si traduce, si riscrive paese per paese.
+// Una materia con una lingua (l) c'è solo in quella: le lezioni nate per l'Italia, in italiano, non compaiono nelle altre versioni finché non sono riscritte.
 const MAPPA_APP = { Ba1: 'basi', Ba2: 'basi', Az1: 'azioni' };
 const CAT_STILE = { basi: [AZ, Sprout], mercati: [PESCA, TrendingUp], aziende: [MENTA, Briefcase], portafoglio: [LILLA, PieChart], economia: [GIALLO, Scale] };
 let MAPPA_MEMO = null;
@@ -475,7 +476,7 @@ function mappa() {
   if (MAPPA_MEMO) return MAPPA_MEMO;
   const corsi = {}, mat = [];
   MAPPA.mat.forEach(m => {
-    if (m.p && m.p !== COUNTRY) return;
+    if ((m.p && m.p !== COUNTRY) || (m.l && m.l !== LANG)) return;
     const M = { sig: m.s, nome: m.n, frase: m.f, cat: m.c, color: (CAT_STILE[m.c] || [AZ])[0], corsi: [] };
     m.corsi.forEach((c, k) => {
       const app = courseById(MAPPA_APP[c.k]) || null, C = { code: c.k, g: c.g, title: c.t, fine: c.fine, pre: c.pre, mat: M, num: k + 1, app };

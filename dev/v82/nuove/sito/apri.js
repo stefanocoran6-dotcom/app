@@ -2,7 +2,7 @@
 import {lezione} from './motore.js';
 import {mondo,luogo,rally,ritratto} from './mondi.js';
 import {strada as inStrada} from './strada.js';
-import {citta as inCitta} from './vie.js';
+import {mappa as inMappa,materia as inMateria} from './materie.js';
 const h=(tag,attr={},...figli)=>{const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attr)){if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v)}
   e.append(...figli.flat().filter(x=>x!=null&&x!==false));return e};
@@ -59,25 +59,20 @@ export async function allena(ospite,{corso,area,capitolo,che,lezioni,stato,segna
   const[P,{box}]=await Promise.all([palestraDi(`${corso}-${capitolo}`),prepara(ospite,[])]),[passo,nome,titolo]={caso:[{k:'caso',...P.caso},'Il caso',P.caso.t],appello:[{k:'appello',...P.appello},'L’appello',P.appello?.titolo],palestra:[{k:'palestra',stampi:P.stampi},'Palestra','La palestra']}[che];
   suona(ospite,{box,l:{passi:[passo],fondo:[],scena:[],diversa:nome},mondo:mondo(corso,capitolo,area),h,testo,formula,ritorno:null,livello:0,nota:h('span',{}),dopo:null,esci,segna:()=>({}),
     info:{id:`${che}-${corso}${capitolo}`,titolo,cap:capitolo,chiedi,lezioni,finanziaria,palestra:{stato,segna,seme,apri}}})}
-/* La strada e la città. L'app manda i progressi, qui si aggiungono i disegni e le frasi di ogni lezione già scritta */
+/* La strada, la mappa e le materie. L'app manda i progressi, qui si aggiungono i disegni e le frasi di ogni lezione già scritta */
 const dati={},datiDi=f=>dati[f]??=fetch(u(f)).then(r=>r.ok?r.json():Promise.reject(Error(f))).catch(e=>{delete dati[f];throw e});
-async function schermata(ospite){const radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'});lettere();await Promise.all([foglio(radice,u('aria.css')),foglio(radice,u('strada.css')),carattere.load().catch(()=>{})])}
+async function schermata(ospite,...altri){const radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'});lettere();await Promise.all([...['aria.css','strada.css',...altri].map(f=>foglio(radice,u(f))),carattere.load().catch(()=>{})])}
 export async function strada(ospite,{leggi,azioni}){
   const[P,V]=await Promise.all([datiDi('palazzi.json'),datiDi('strade.json'),schermata(ospite)]);
-  const ricche=()=>{const D=leggi(),p=P.find(c=>c.k===D.k),v=V[D.k];
-    return{...D,cap:D.cap.map(c=>{const x=p?.cap.find(y=>y.n===c.n);return{...v?.cap[c.n],...c,extra:c.nuovo?x?.extra:null,righe:c.righe.map(r=>{const l=r.i&&x?.lez.find(y=>y.i===r.i);return l?.scena?{...r,o:l.scena.map(s=>s[0]),adesso:l.adesso}:r})}})}};
+  const ricche=()=>{const D=leggi();
+    return{...D,cap:D.cap.map(c=>{const x=P.find(y=>y.k===c.k)?.cap.find(y=>y.n===c.n);return{...V[c.k]?.cap[c.n],...c,extra:c.nuovo?x?.extra:null,righe:c.righe.map(r=>{const l=r.i&&x?.lez.find(y=>y.i===r.i);return l?.scena?{...r,o:l.scena.map(s=>s[0]),adesso:l.adesso}:r})}})}};
   const p=inStrada(ospite,{leggi:ricche,azioni:conTinta(ospite,azioni)});
   // la lezione che stai per aprire si scarica mentre guardi la strada
   (self.requestIdleCallback??setTimeout)(()=>{pronte();if(P.some(c=>c.k===p.corso()))testiDi(p.corso()).catch(()=>{});for(const f of['motore.css','katex/katex.min.css'])fetch(u(f)).catch(()=>{})});
   return p}
-/* La mappa: cinque città, le Basi davanti. Se i suoi disegni non arrivano, o il telefono non riesce a farli, c'è l'elenco delle strade */
-export async function citta(ospite,cose){
-  // ha un suo guscio: i suoi stili e quelli della strada non si incontrano. Si attacca subito, color Basi, perché un foglio di stile si carica solo se è nella pagina
-  const azioni=conTinta(ospite,cose.azioni),radice=ospite.shadowRoot??ospite.attachShadow({mode:'open'}),guscio=h('div',{style:'position:absolute;inset:0;z-index:0;background:#96e9cb'}),dentro=guscio.attachShadow({mode:'open'});
-  const elenco=()=>{guscio.remove();return inCitta(ospite,{...cose,azioni})};let p,rotta=false;radice.append(guscio);
-  try{const[m,D]=await Promise.all([import('./zone.js'),datiDi('zone.json'),foglio(dentro,u('zone.css')),schermata(ospite)]);
-    p=m.zone(ospite,dentro,D,{...cose,azioni:{...azioni,guasta(){if(rotta)return;rotta=true;p?.chiudi();p=elenco()}}});ospite.citta100=()=>p}catch(e){console.error(e);await schermata(ospite);p=elenco()}
-  return{aggiorna:()=>p.aggiorna(),ferma:()=>p.ferma?.(),chiudi:()=>p.chiudi()}}
+/* La mappa degli argomenti e la pagina di una materia */
+const pagina=f=>async(ospite,{azioni,...cose})=>{await schermata(ospite,'materie.css');return f(ospite,{...cose,azioni:conTinta(ospite,azioni)})};
+export const mappa=pagina(inMappa),materia=pagina(inMateria);
 /* Solo domande, prese dalle lezioni già scritte. tipo «tetto»: tutto il capitolo; tipo «riaccendi»: una per stanza.
    stanze: [{k,c,i,t,giro}], giro cambia la domanda a ogni ritorno */
 const TIPI=['domanda','tosta','piana'],presa=(l,t)=>t==='domanda'?l.passi.find(p=>p.k==='domanda')??l.domanda:l[t];

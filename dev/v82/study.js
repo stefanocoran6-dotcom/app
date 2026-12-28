@@ -50,13 +50,15 @@ function related82(a){
 }
 function dailyItems82(p){
  const list=[],seen=new Set();
- for(const group of [p.err,p.due,p.rip]){
-   for(const q of sparse80(group,group.length)){
-     if(seen.has(q.key))continue;
-     seen.add(q.key);list.push(q);
-     if(list.length===5)return list;
-   }
- }
+ const aggiungi=groups=>{
+  for(const group of groups)for(const q of sparse80(group,group.length)){
+   if(list.length===5)return;
+   if(!seen.has(q.key)){seen.add(q.key);list.push(q)}
+  }
+ };
+ aggiungi([p.err,p.due,p.rip]);
+ // una materia piccola ha poche domande: il ripasso si completa con quello che hai già studiato nelle altre
+ if(list.length<5&&p.r.materia){const t=profilo80(rotta79('all'));aggiungi([t.err,t.due,t.rip])}
  return list;
 }
 function Gym82({nav}){

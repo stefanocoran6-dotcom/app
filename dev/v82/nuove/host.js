@@ -64,12 +64,12 @@ function Nuova100({nav,rid,id,casa,da,amico}){
   // dalla strada: la lezione dopo dello stesso capitolo, poi la sua prova. Da altrove: il passo dopo del percorso, che può essere un caso o una verifica
   const poi=()=>{const j=sorelle.indexOf(e);return sorelle.slice(j+1).concat(sorelle.slice(0,j)).find(a=>!fatta100(a))};
   const prova=()=>!s2get().tetti100?.[e.x.corso.code+'-'+n.c];
-  const dopo=casa?{get t(){return poi()?'Prossima lezione':prova()?'Fai la prova del capitolo':'Torna in strada'},vai:()=>{const a=poi();a?nav.replace('nuova100',{rid,id:a.id,casa:true}):prova()?nav.replace('prova100',{tipo:'tetto',k:e.x.corso.code,c:n.c}):nav.back()}}
+  const dopo=casa?{get t(){return poi()?'Prossima lezione':prova()?'Fai la prova del capitolo':'Torna al capitolo'},vai:()=>{const a=poi();a?nav.replace('nuova100',{rid,id:a.id,casa:true}):prova()?nav.replace('prova100',{tipo:'tetto',k:e.x.corso.code,c:n.c}):nav.back()}}
    :{t:'Continua',vai:()=>{const p=dopo91(r,e);capFatto(e.x)?apriFesta95(nav,e.x,true):p?apriPasso91(nav,r,p,true):nav.back()}};
   carica100().then(m=>vivo&&ref.current&&m.apri(ref.current,{corso:e.x.corso.code,area:P.area,capitolo:n.c,numero:n.i,
    livello:media>=1.5?1:media<=-1?-1:0,segna,esci:()=>nav.back(),dopo,
    appunto:{testo:s.nuove100?.[n.id]?.x||'',salva:x=>registra({x})},
-   info:{id:n.id,avanzo:s.nuove100?.[n.id]?.a,tieni:a=>registra({a}),titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,cap:n.c,capi:e.x.corso.caps.length,capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),finanziaria,ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
+   info:{id:n.id,avanzo:s.nuove100?.[n.id]?.a,tieni:a=>registra({a}),titolo:n.t,prima:n.p,scopri:n.s,i:n.i,tot:sorelle.length,dove:luogo100(e.x.corso.code,n.c),capitolo:cap.q,storia:cap.storia,sai:cap.sai,diretto:casa,da,amico,chiedi:rally100(nav,n.id,n.t,`${r.title} · ${cap.q}`),finanziaria,ripresa:casa&&!da&&n.id==='basi-1-1'&&s.ripresa100&&!fatta100(e)?{detto:s.ripresa100}:null}
   })).then(()=>sipario100(true)).catch(er=>{console.error(er);sipario100(true);vivo&&riprova(-Math.abs(male)-1)});
   return ()=>{vivo=false};
  },[id,male>=0?male:0]);

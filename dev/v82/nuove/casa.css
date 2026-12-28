@@ -92,3 +92,4 @@
 .sagoma100 :is(svg,.reso){filter:brightness(0);opacity:.16}
 /* di quando è la versione sul telefono: in fondo al Profilo */
 .o-app .scheda100 .box82 .versione100{margin:20px 0 2px;text-align:center;font-size:14px;line-height:1.3;font-weight:620;color:#4b5670}
+.o-app .foglio100 .item79.chosen79{margin:0 -12px;width:calc(100% + 24px);padding:12px;border-radius:18px;border-top-color:transparent}.o-app .foglio100 .chosen79+.item79{border-top-color:transparent}

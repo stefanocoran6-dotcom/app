@@ -20,7 +20,14 @@ export function integra100(s){
  // ogni corso è una strada: chi apre un corso, o torna in città da un'attività, ci arriva davanti
  uno('function Corso79({nav,code,vista}){','function Corso79({nav,code,vista}){\n if(LANG===\'it\')return html`<${Verso100} nav=${nav} code=${code}/>`;');
  uno(' const vai=replace?nav.replace:nav.go;\n',' if(LANG===\'it\')return vaiStrada100(nav,x.corso.code,x.n);\n const vai=replace?nav.replace:nav.go;\n');
- uno(' catalogo:p=>html`<${Esplora79} ...${p}/>`,'," catalogo:p=>LANG==='it'?html`<${Citta100} ...${p}/>`:html`<${Esplora79} ...${p}/>`,");
+ // la mappa degli argomenti è l'unico elenco: ci portano tutte le porte che prima aprivano corsi, aree e obiettivi
+ uno(' catalogo:p=>html`<${Esplora79} ...${p}/>`,'," catalogo:p=>LANG==='it'?html`<${Mappa100} ...${p}/>`:html`<${Esplora79} ...${p}/>`,");
+ uno(' obiettivo79:p=>html`<${Scelta79} ...${p}/>`,'," obiettivo79:p=>LANG==='it'?html`<${Mappa100} ...${p} scheda=\"obiettivo\"/>`:html`<${Scelta79} ...${p}/>`,");
+ uno(' percorso80:p=>html`<${Percorso80} ...${p}/>`,'," percorso80:p=>LANG==='it'?html`<${Percorso100} ...${p}/>`:html`<${Percorso80} ...${p}/>`,");
+ uno("nav.go('area79',{id:'mercati'});","nav.go(LANG==='it'?'catalogo':'area79',{id:'mercati'});");
+ // le 22 materie sono percorsi: Allenati, il ripasso, i risultati e Rally seguono quella che stai studiando
+ uno('elenco79=[...rotte78(),','elenco79=[...rotteMaterie100(),...rotte78(),');
+ uno('function rotta79(id){return rotte79().find(r=>r.id===id)||rotte79()[0]}','function rotta79(id){return rotte79().find(r=>r.id===id)||rotte78()[0]}');
  // i link diretti: …#impara-Bi1-5 porta davanti al capitolo 5 di quella strada
  uno("nav.tab('home');nav.go('corso79',{code:c.code});\n     nav.go('percorso',{course:c.app.id,unit:c.caps[base?4:5].u.id});","vaiStrada100(nav,c.code,base?5:6);");
  uno("nav.tab('home');nav.go('corso79',{code:c.code});\n       if(n)nav.go('percorso',{course:c.app.id,unit:c.caps[n-1].u.id});","vaiStrada100(nav,c.code,n);");
@@ -35,7 +42,9 @@ export function integra100(s){
  uno('    <${TermHost}/>\n    ${dopo && html`','    ${LANG===\'it\'&&html`<i class="orlo100" aria-hidden="true"></i>`}\n    <${TermHost}/>\n    ${dopo && html`');
  uno('    <${GameTop82} nav=${nav} g=${g} gOk=${gOk} gFatta=${gFatta} gioca=${gioca} a=${a} fila=${fila}/>','    ${GameTop82({nav,g,gOk,gFatta,gioca,a,fila})}');
  // in fondo al Profilo si legge di quando è la versione che hai sul telefono
- uno("'Tutte le materie':'The map'} click=${()=>nav.go('catalogo')}/>\n <//>`;","'Tutte le materie':'The map'} click=${()=>nav.go('catalogo')}/>\n  ${it82&&html`<p class=\"versione100\">Versione del "+USCITA82.data+"</p>`}\n <//>`;");
+ uno("${R('Obiettivo', /* IT78 */attiva79().title","${R(LANG==='it'?'La tua materia':'Obiettivo', /* IT78 */attiva79().title");
+ uno("R('Tutte le materie', 'Corsi, capitoli e lezioni'","R(LANG==='it'?'La mappa degli argomenti':'Tutte le materie', LANG==='it'?'22 materie':'Corsi, capitoli e lezioni'");
+ uno("'Tutte le materie':'The map'} click=${()=>nav.go('catalogo')}/>\n <//>`;","'La mappa degli argomenti':'The map'} click=${()=>nav.go('catalogo')}/>\n  ${it82&&html`<p class=\"versione100\">Versione del "+USCITA82.data+"</p>`}\n <//>`;");
  // gli oggetti in 3D delle lezioni anche nelle altre schermate: righe, schede, notizie, figurine
  uno('function Row82({icon,color=',"function Row82(p){return LANG==='it'?html`<${Riga100} ...${p}/>`:html`<${Riga82} ...${p}/>`}\nfunction Riga82({icon,color=");
  const tegola=n=>"  ${LANG==='it'&&html`<${Tegola100} n=${"+n+"}/>`}";
@@ -54,12 +63,12 @@ export function integra100(s){
  // la sigla: lo stile c'è già al primo fotogramma, e alla fine aspetta che la strada sotto sia pronta
  uno(' const ref=useRef(null);\n useEffect(()=>{\n   ordInjectCss();\n   const quick=',' const ref=useRef(null);useMemo(()=>ordInjectCss(),[]);\n useEffect(()=>{\n   const quick=');
  uno("localStorage.setItem('fl_avvio81','1');}catch{}\n     onComplete();\n   });","localStorage.setItem('fl_avvio81','1');}catch{}\n     onComplete();\n   },LANG==='it'&&!full?window.scena100:null);");
- const codice=(readFileSync(qui('host.js'),'utf8')+readFileSync(qui('casa.js'),'utf8')+readFileSync(qui('cornici.js'),'utf8')).replace('__PROGRAMMA__',()=>JSON.stringify(JSON.parse(readFileSync(qui('programma.json'),'utf8'))));
+ const dati=f=>JSON.stringify(JSON.parse(readFileSync(qui(f),'utf8'))),codice=['host.js','materie.js','casa.js','cornici.js'].map(f=>readFileSync(qui(f),'utf8')).join('').replace('__PROGRAMMA__',()=>dati('programma.json')).replace('__MATERIE__',()=>dati('materie.json'));
  // lo stile delle schermate che non sono disegnate dal motore
  // i luoghi delle lezioni stanno anche dietro ai titoli delle schede: stesse regole, dalla stessa fonte
  const strati=readFileSync(qui('sito/aria.css'),'utf8'),luoghi=strati.slice(strati.indexOf('/* I luoghi:'),strati.indexOf('/* il colore che sale su un palazzo'));if(!luoghi.includes('.ritratto>.figurina'))throw Error('aria.css: non trovo le regole dei luoghi');
  uno('`;\nfunction ordInjectCss()',readFileSync(qui('casa.css'),'utf8')+luoghi+'\n`;\nfunction ordInjectCss()');
- uno('const SCREENS = {',codice+'\nconst SCREENS = {\n nuova100:p=>html`<${Nuova100} key=${p.id} ...${p}/>`,\n prova100:p=>html`<${Prova100} ...${p}/>`,\n palestra100:p=>html`<${Palestra100} ...${p}/>`,');
+ uno('const SCREENS = {',codice+'\nconst SCREENS = {\n nuova100:p=>html`<${Nuova100} key=${p.id} ...${p}/>`,\n prova100:p=>html`<${Prova100} ...${p}/>`,\n palestra100:p=>html`<${Palestra100} ...${p}/>`,\n materia100:p=>html`<${Materia100} ...${p}/>`,');
  return s;
 }
 // L'apertura e la casa sono una scena sola: la sigla finisce sul marchio, aspetta che sotto la strada sia pronta (al massimo un secondo e mezzo) e sfuma su di lei
@@ -80,8 +89,8 @@ export function integraApp100(s){
  uno('    onUser: setUser\n  });\n}','    onUser: setUser\n  });\n  return sotto100?React.createElement(React.Fragment,null,app100,sigla100):app100;\n}');
  return s.replace(pausa,(_,x,y)=>x+"React.createElement('span',{style:{display:'inline-block',background:'#121b2f',borderRadius:999,padding:'7px 13px'}}, "+y+")),");
 }
-// l'isola e il palazzo restano in archivio (dev/BACKUP.md): nel sito non ci vanno
-const FUORI100=/\/(isola(\/|\.|$)|palazzo\.(js|css)$|quadro\.js$)/;
+// l'isola, il palazzo e la città dei monumenti restano in archivio (dev/BACKUP.md): nel sito non ci vanno
+const FUORI100=/\/(isola(\/|\.|$)|palazzo\.(js|css)$|quadro\.js$|zone(-paesaggi)?\.(js|css|json)$)/;
 export function copia100(sito){cpSync(fileURLToPath(qui('sito')),join(sito,'lezioni'),{recursive:true,filter:f=>!FUORI100.test(f.split('/nuove/sito')[1]??'')})}
 const cartella=(d,re)=>readdirSync(qui('sito/'+d)).filter(f=>re.test(f)).sort().map(f=>d+'/'+f);
-export const guscio100=['apri.js','motore.js','conti.js','patto.js','stampi.js','conto-scritto.js','muso.js','palestra.js','ateneo.js','appello.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','materia.js','matrioska.js','resi.js','mano.js','luoghi1.js','luoghi2.js','luoghi3.js','palazzi1.js','palazzi2.js','palazzi3.js','costumi1.js','strada.js','vie.js','zone.js','zone-paesaggi.js','zone.css','zone.json','base.css','motore.css','strada.css','aria.css','palazzi.json','strade.json','katex/katex.min.css','katex/katex.min.js',...cartella('katex',/^KaTeX_(Main-Regular|Math-Italic|AMS-Regular|Size\d-Regular)\.woff2$/),'bricolage.woff2',...cartella('testi',/\.json$/),...cartella('palestra',/\.json$/)].map(f=>'./lezioni/'+f);
+export const guscio100=['apri.js','motore.js','conti.js','patto.js','stampi.js','conto-scritto.js','muso.js','palestra.js','ateneo.js','appello.js','mondi.js','citta.js','mappa.js','oggetti.js','disegni.js','materia.js','matrioska.js','resi.js','mano.js','luoghi1.js','luoghi2.js','luoghi3.js','palazzi1.js','palazzi2.js','palazzi3.js','costumi1.js','strada.js','materie.js','materie.css','base.css','motore.css','strada.css','aria.css','palazzi.json','strade.json','katex/katex.min.css','katex/katex.min.js',...cartella('katex',/^KaTeX_(Main-Regular|Math-Italic|AMS-Regular|Size\d-Regular)\.woff2$/),'bricolage.woff2',...cartella('testi',/\.json$/),...cartella('palestra',/\.json$/)].map(f=>'./lezioni/'+f);

@@ -1,6 +1,6 @@
 // Dalla radice del progetto, dopo node sfide/prepara-sito.mjs.
 // node dev/v82/nuove/test-strada.mjs
-// La città: un posto per ogni capitolo, una strada per ogni corso, il colore che segue i progressi di sempre, e le lezioni scritte come si deve.
+// La mappa degli argomenti e le sue materie, un posto per ogni capitolo, il colore che segue i progressi di sempre, e le lezioni scritte come si deve.
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -83,10 +83,10 @@ for(const c of pronti){
  }
 }
 
-/* 3. tutto quello che serve per aprire una strada senza rete sta nel guscio; l'isola e il palazzo non ci sono più */
+/* 3. tutto quello che serve per aprire la strada e la mappa senza rete sta nel guscio; l'isola, il palazzo e la città dei monumenti non ci sono più */
 const sw=sito('sw.js'),visti=new Set(),segui=f=>{if(visti.has(f))return;visti.add(f);assert.ok(existsSync(via('lezioni/'+f)),f);assert.ok(sw.includes(`./lezioni/${f}`),f+' non è nel guscio');if(f.endsWith('.js')&&!f.includes('/'))for(const [,g] of sito('lezioni/'+f).matchAll(/from '\.\/([^']+)'/g))segui(g)};
-for(const f of['apri.js','base.css','aria.css','motore.css','strada.css','palazzi.json','strade.json'])segui(f);
-for(const f of['isola.js','palazzo.js','quadro.js','isola/scena.js'])assert.ok(!existsSync(via('lezioni/'+f)),f+' è ancora nel sito');
+for(const f of['apri.js','base.css','aria.css','motore.css','strada.css','materie.css','palazzi.json','strade.json'])segui(f);
+for(const f of['isola.js','palazzo.js','quadro.js','isola/scena.js','vie.js','zone.js','zone.json'])assert.ok(!existsSync(via('lezioni/'+f)),f+' è ancora nel sito');
 
 /* 4. lo stato, con le funzioni vere dell'app */
 const archivio=new Map(),raw={getItem:k=>archivio.get(k)??null,setItem:(k,v)=>archivio.set(k,String(v)),removeItem:k=>archivio.delete(k),key:i=>[...archivio.keys()][i]??null,get length(){return archivio.size}};
@@ -94,57 +94,77 @@ const localStorage=vm.runInNewContext(sito('storage82.js').replaceAll('export co
 const env={assert,console,localStorage,URL,setTimeout,clearTimeout,navigator:{language:'it-IT'},location:{hostname:'localhost',origin:'http://localhost',pathname:'/',hash:''},React:{useSyncExternalStore:(_,g)=>g(),createElement:(type,props,...kids)=>({type,props,kids})}};
 const codice=sito('ordine.js').replace(/^import .*? from '\.\/.*?';$/gm,'').replace(/^import\s+([^;]*?)\s+from '(react|lucide-react)';/gm,(_,d)=>{for(const i of d.match(/{([\s\S]+)}/)[1].split(','))env[i.trim().split(/\s+as\s+/).pop()]=()=>{};return ''}).replace(/^export function /gm,'function ');
 Object.assign(env,{useState:()=>[true,()=>{}],capitoli,stanze,finiti,appelli,esami,posti,quanti:Object.fromEntries(Object.entries(strade).map(([k,C])=>[k,Object.keys(C.cap).length])),tipi:Object.keys(TIPO),pose:p=>existsSync(via(`lezioni/rally/${p}.svg`))});
-env.ZONE_JSON=sito('lezioni/zone.json');
+env.disegni=n=>!!RESI[n];
 vm.runInNewContext(codice+'\n('+verifica.toString()+')()',env,{filename:'ordine.js'});
 function verifica(){
  K={flShuffle:a=>a,albumLoad:()=>({}),losProgress:[],flActLoad:()=>({}),flStudied:()=>false,albumLearn:()=>{},albumReview:()=>{},setStats:()=>{}};
  const riapri=()=>{s2=null;return s2get()},vuoto=()=>{localStorage.removeItem(S2_KEY);return riapri()},clic=[],nav={go:(n,a)=>clic.push([n,a]),tab:t=>clic.push([t]),back(){},replace(){}};
  for(const p of Object.values(POSE100))assert.ok(pose(p),'Rally non ha la posa '+p);
- // ogni corso ha la sua strada: un posto per capitolo, e ogni attività ha un disegno
- for(const k of Object.keys(mappa().corsi)){
-  vuoto();qui100(k,1);riapri();const S=strada100();
-  assert.equal(S.k,k);assert.equal(S.cap.length,quanti[k],k);for(const x of S.cap)assert.equal(x.nuovo,capitoli.includes(k+'-'+x.n),k+x.n);
-  for(const x of S.cap){assert.ok(x.righe.length,k+x.n);for(const r of [...x.righe,...(x.altre||[])]){assert.ok(r.t&&r.id,k+x.n);assert.ok(tipi.includes(r.tipo),`${k}-${x.n}: «${r.tipo}» non ha un disegno`);assert.ok(!r.fatta,r.id)}}
-  assert.ok(S.prossima&&S.cap.some(x=>x.righe.some(r=>r.id===S.prossima)),k+' non dice da dove si comincia');
+ // la mappa: 22 materie in cinque aree, sette argomenti l'una, e ogni capitolo dell'app sta in una materia sola
+ const D=MATERIE100,M=mappa().corsi,ovunque=Object.keys(M).flatMap(k=>M[k].caps.map(x=>k+'-'+x.n)),inMappa=D.materie.flatMap(m=>pagine100(m.id).map(p=>p.id));
+ assert.equal(D.aree.map(a=>a.id).join(),'basi,mercati,aziende,portafoglio,economia');assert.equal(D.materie.length,22);assert.equal(D.materie.flatMap(m=>m.argomenti).length,154);
+ assert.equal(inMappa.length,new Set(inMappa).size,'Un capitolo sta in due materie');assert.equal([...inMappa].sort().join(),[...ovunque].sort().join(),'Un capitolo non è sulla mappa, o la mappa ne nomina uno che non c’è');
+ assert.equal(D.materie.map(m=>D.aree.findIndex(a=>a.id===m.area)).join(),D.materie.map(m=>D.aree.findIndex(a=>a.id===m.area)).sort((a,b)=>a-b).join(),'Le materie seguono l’ordine delle aree');
+ assert.equal(D.obiettivi.flatMap(o=>o.domande).sort((a,b)=>a-b).join(),D.materie.map(m=>m.id).join(),'Ogni domanda sta in un obiettivo solo');
+ for(const x of[...D.aree,...D.obiettivi,...D.materie])assert.ok(disegni(x.ico),`${x.nome}: manca il disegno «${x.ico}»`);
+ D.materie.forEach((m,i)=>{assert.equal(m.id,i+1);assert.equal(m.argomenti.length,7,m.nome);assert.ok(m.domanda.endsWith('?'),m.nome);assert.ok(m.collegate.length===2&&m.collegate.every(c=>c!==m.id&&D.materie[c-1]),m.nome);
+  for(const a of m.argomenti){const dove=[...(a.cap||[]),...(a.su||[])];assert.ok(a.t&&a.voci.length>1,a.t);for(const v of a.no||[])assert.ok(a.voci.includes(v),`${a.t}: «${v}» non è una sua voce`);
+   for(const v of a.vedi||[])assert.ok(!dove.includes(v)&&dimora100(...v.split('-')),`${a.t}: ${v} è già qui, o non esiste`);
+   assert.ok(!dove.length&&!a.vedi||(a.no||[]).length<a.voci.length,`${a.t}: non ha niente di spiegato, ma apre dei capitoli`)}});
+ assert.equal([...new Set(Object.keys(M))].sort().join(),Object.keys(quanti).sort().join());for(const k in quanti)assert.equal(M[k].caps.length,quanti[k],k);
+ // ogni materia ha la sua strada: i capitoli dei suoi argomenti, e ogni attività ha un disegno
+ for(const m of D.materie){
+  const P=pagine100(m.id),F=(vuoto(),scheda100(m.id));assert.equal(F.argomenti.length,7);assert.equal(F.n,P.length);assert.equal(F.q,0);assert.equal(!!F.prossima,P.length>0,m.nome);assert.equal(F.argomenti.flatMap(a=>a.cap).length,P.length);
+  for(const c of F.argomenti.flatMap(a=>a.cap))assert.ok(c.lezioni>0&&c.min>0&&!c.fatto&&c.q1===0,c.id);
+  if(!P.length)continue;
+  vaiMateria100(nav,m.id);riapri();const S=strada100();
+  assert.equal(S.m,m.id);assert.equal(attiva79().id,'m'+m.id);assert.equal(S.cap.map(x=>x.id).join(),P.map(p=>p.id).join(),m.nome);assert.equal(S.qui,P[0].id);assert.equal(S.argomenti.length,7);
+  assert.equal(S.cap.map(x=>x.fondo).join(),S.cap.map(x=>x.fondo).sort().join(),m.nome+': prima le basi, poi gli approfondimenti');for(const fondo of[false,true])assert.equal(S.cap.filter(x=>x.fondo===fondo).map(x=>x.a).join(),S.cap.filter(x=>x.fondo===fondo).map(x=>x.a).sort().join(),m.nome);
+  for(const x of S.cap){assert.equal(x.nuovo,capitoli.includes(x.id),x.id);assert.ok(x.righe.length,x.id);for(const r of [...x.righe,...(x.altre||[])]){assert.ok(r.t&&r.id,x.id);assert.ok(tipi.includes(r.tipo),`${x.id}: «${r.tipo}» non ha un disegno`);assert.ok(!r.fatta,r.id)}}
+  assert.ok(S.prossima&&S.cap[0].righe.concat(S.cap[0].altre||[]).some(r=>r.id===S.prossima),m.nome+' non dice da dove si comincia');
  }
+ vuoto();assert.equal(luogo100('Ba1',1),'Argomento 1 di 7');{const p=pagine100(9).find(p=>p.tot>1);assert.equal(luogo100(p.k,p.n),`Argomento ${p.a+1} di 7 · capitolo ${p.j} di ${p.tot}`)}
  // un capitolo di livello università e quello da zero che lo prepara portano l'uno all'altro (officina/livelli.txt)
  assert.equal(Object.entries(PROGRAMMA100).flatMap(([k,P])=>Object.keys(P.cap).filter(n=>P.cap[n].uni).map(n=>k+'-'+n)).sort().join(),[...esami].sort().join(),'livelli.txt e i capitoli di livello università non coincidono');
- for(const id of esami){const [k,n]=id.split('-'),da=PROGRAMMA100[k].cap[n].uni;vuoto();qui100(k,+n);riapri();const a=strada100().cap[n-1];assert.equal(a.uni.k+'-'+a.uni.n,da.join('-'));assert.ok(a.uni.q&&!a.su,id);
-  vaiStrada100(nav,a.uni.k,a.uni.n,true);riapri();const b=strada100();assert.equal(b.k+'-'+b.qui,da.join('-'));const c=b.cap[b.qui-1];assert.ok(c.nuovo&&!c.uni,id);assert.equal(c.su.k+'-'+c.su.n,id);assert.ok(c.su.q&&c.su.lezioni>3,id)}
+ for(const id of esami){const [k,n]=id.split('-'),da=PROGRAMMA100[k].cap[n].uni;vuoto();vaiStrada100(nav,k,+n);riapri();const davanti=()=>{const S=strada100();return S.cap.find(x=>x.id===S.qui)},a=davanti();assert.equal(a.id,id);assert.equal(a.uni.k+'-'+a.uni.n,da.join('-'));assert.ok(a.uni.q&&!a.su,id);
+  vaiStrada100(nav,a.uni.k,a.uni.n);riapri();const c=davanti();assert.equal(c.id,da.join('-'));assert.ok(c.nuovo&&!c.uni,id);assert.equal(c.su.k+'-'+c.su.n,id);assert.ok(c.su.q&&c.su.lezioni>3,id)}
  // le lezioni nuove corrispondono a un passo del corso, e nessuna si accende due volte
  const tutte=Object.keys(PROGRAMMA100).flatMap(elenco100);
  assert.equal(tutte.map(sigla100).sort().join(),[...stanze].sort().join());
  for(const e of tutte){assert.equal(trova100(sigla100(e)),e);assert.ok(e.nuova.chiavi.length||!e.nuova.da.length)}
  const chiavi=tutte.flatMap(e=>e.nuova.chiavi);assert.equal(new Set(chiavi).size,chiavi.length,'Due lezioni si accendono con la stessa di prima');
  // il colore: niente all'inizio, un po' con ogni lezione, tutto solo con la prova superata
- const quota=(k,c)=>citta100().aree.flatMap(a=>a.corsi).find(x=>x.k===k).q[c-1],fai=es=>{for(const e of es){if(e.nuova.chiavi.length)s2set(q=>({basi:[...new Set([...(q.basi||[]),...e.nuova.chiavi])]}));annota100(e.nuova.id,{s:1,t:Date.now(),g:0});riapri()}};
- { // la mappa: cinque città nell'ordine delle aree dell'app, le Basi per prime, e ogni corso sta in un posto solo della sua città
-  const D=JSON.parse(ZONE_JSON),aree=citta100().aree;assert.equal(D.Z.map(z=>z.id).join(),aree.map(a=>a.id).join());assert.equal(D.Z[0].nome,'Basi');assert.equal(D.Z.reduce((n,z)=>n+z.arg.length,0),16);
-  D.Z.forEach((z,i)=>assert.deepEqual(z.arg.flatMap(a=>[a.k,...a.poi.map(x=>x.k)]).sort().join(),aree[i].corsi.map(c=>c.k).sort().join(),z.nome));
-  assert.ok(aree.flatMap(a=>a.corsi).every(c=>c.d.length===c.q.length&&c.n>0&&c.min>0));
- }
- vuoto();assert.equal(citta100().aree.flatMap(a=>a.corsi).length,35);assert.ok(citta100().aree.flatMap(a=>a.corsi).every(c=>c.q.every(q=>q===0)));
+ const quota=(k,c)=>quota100(pagine100(dimora100(k,c)).find(p=>p.k===k&&p.n===c),s2get()),capo=id=>strada100().cap.find(x=>x.id===id),fai=es=>{for(const e of es){if(e.nuova.chiavi.length)s2set(q=>({basi:[...new Set([...(q.basi||[]),...e.nuova.chiavi])]}));annota100(e.nuova.id,{s:1,t:Date.now(),g:0});riapri()}};
+ vuoto();{const m=mappa100();assert.equal(m.qui,1);assert.equal(m.argomenti,154);assert.ok(m.materie.every(x=>x.q===0&&!x.fatta));assert.equal(m.materie.reduce((n,x)=>n+x.n,0),inMappa.length)}
  const cap1=elenco100('Ba1').filter(e=>e.nuova.c===1);let prima=0;
  for(const e of cap1){fai([e]);const q=quota('Ba1',1);assert.ok(q>prima&&q<1,'Il colore non sale: '+q);prima=q}
- qui100('Ba1',1);riapri();assert.equal(strada100().cap[0].tetto,'pronto');s2set({tetti100:{'Ba1-1':Date.now()}});riapri();assert.equal(strada100().cap[0].tetto,'fatto');assert.equal(quota('Ba1',1),1);assert.equal(quota('Ba1',2),0);
+ qui100('Ba1',1);riapri();assert.equal(capo('Ba1-1').tetto,'pronto');assert.ok(prossima100(1).prova,'Letto il capitolo, manca la prova');s2set({tetti100:{'Ba1-1':Date.now()}});riapri();assert.equal(capo('Ba1-1').tetto,'fatto');assert.equal(quota('Ba1',1),1);assert.equal(quota('Ba1',2),0);
  // chi aveva già studiato con le lezioni di prima trova il colore al suo posto
  vuoto();s2set({basi:cap1.flatMap(e=>e.nuova.chiavi)});riapri();assert.ok(quota('Ba1',1)>.9);
  // una lezione che ne unisce due vale solo quando sono finite entrambe
- const doppia=tutte.find(e=>e.nuova.chiavi.length>1),riga=()=>{qui100(doppia.x.corso.code,doppia.nuova.c);riapri();return strada100().cap[doppia.nuova.c-1].righe.find(r=>r.id===doppia.id)};
+ const doppia=tutte.find(e=>e.nuova.chiavi.length>1),riga=()=>{vaiStrada100(nav,doppia.x.corso.code,doppia.nuova.c);riapri();return capo(doppia.x.corso.code+'-'+doppia.nuova.c).righe.find(r=>r.id===doppia.id)};
  vuoto();s2set({basi:[doppia.nuova.chiavi[0]]});riapri();assert.equal(riga().fatta,false);s2set({basi:[...doppia.nuova.chiavi]});riapri();assert.equal(riga().fatta,true);assert.equal(riga().fioca,false);
  // una lezione che non nasce da una di prima si accende da sola, e non lascia chiavi in giro
  const sola=tutte.find(e=>!e.nuova.chiavi.length);if(sola){vuoto();annota100(sola.nuova.id,{s:1,t:Date.now(),g:0});riapri();assert.equal(statoPasso91(sola,s2get()),1);assert.ok(!(s2get().basi||[]).some(k=>/^nuova:/.test(k)))}
  // il ripasso arriva nei giorni giusti
  const G=864e5,n=doppia.nuova.id;vuoto();s2set({basi:[...doppia.nuova.chiavi]});
  GIRI100.forEach((d,g)=>{for(const [giorni,atteso] of [[d-1,false],[d,true]]){s2set({nuove100:{[n]:{s:1,t:Date.now()-giorni*G,g}}});riapri();assert.equal(riga().fioca,atteso,`${giorni} giorni, giro ${g}`);assert.equal(strada100().oggi.fioche.includes(sigla100(doppia)),atteso)}});
- // cambiare strada: si va al primo capitolo da fare; se fa già parte dell'obiettivo l'obiettivo resta
- vuoto();vaiStrada100(nav,'Nu1');riapri();assert.equal(JSON.stringify(s2get().qui100),'{"k":"Nu1","c":1}');assert.equal(dove100(),'Nu1');
- const primo=elenco100('Nu1').filter(e=>e.nuova.c===1);fai(primo);vaiStrada100(nav,'Nu1');riapri();assert.equal(s2get().qui100.c,2);vaiStrada100(nav,'Nu1',5);riapri();assert.equal(strada100().qui,5);
- vuoto();fissa79(nav,mappa().rotte?.find?.(r=>r.caps.some(x=>x.corso.code==='Ba2'))||attiva79());const mio=attiva79().id;vaiStrada100(nav,attiva79().caps.at(-1).corso.code);riapri();assert.equal(attiva79().id,mio,'Cambiare strada nel proprio obiettivo non deve cambiare l’obiettivo');
- // finita una strada si vede la prossima
- vuoto();vaiStrada100(nav,'Ba1');fai(elenco100('Ba1'));qui100('Ba1',7);riapri();const S=strada100();assert.ok(S.cap.every(x=>x.righe.every(r=>r.fatta)));assert.ok(S.dopo?.k&&S.dopo.k!=='Ba1'||S.prossima,'Dopo una strada finita non c’è niente');
+ // andare a un capitolo: si resta nella propria materia se lo comprende, altrimenti si passa alla sua. Un corso si riprende da dove era rimasto
+ const qui=()=>{riapri();const S=strada100();return S.m+' '+S.qui},casa=id=>dimora100(...id.split('-'))+' '+id;
+ vuoto();vaiStrada100(nav,'Nu1');assert.equal(qui(),casa('Nu1-1'));fai(elenco100('Nu1').filter(e=>e.nuova.c===1));vaiStrada100(nav,'Nu1');assert.equal(qui(),casa('Nu1-2'));vaiStrada100(nav,'Nu1',5);assert.equal(qui(),casa('Nu1-5'));
+ vuoto();vaiMateria100(nav,9);const lontano=pagine100(9).at(-1);vaiStrada100(nav,lontano.k,lontano.n);assert.equal(qui(),'9 '+lontano.id);
+ // girare le materie non fa perdere il posto: tornando si riparte dal primo capitolo ancora da finire
+ vuoto();const finisci=p=>{const L=sezione91(p.x);fai(L.filter(e=>e.nuova));if(!nuovo100(p.k,p.n))s2set(q=>({basi:[...new Set([...(q.basi||[]),...unitLessons(p.x.u).map(l=>l.key)])],cammino91:{...q.cammino91,fatte:{...q.cammino91?.fatte,...Object.fromEntries(L.map(e=>[e.id,1]))}}}));if(nuovo100(p.k,p.n))s2set(q=>({tetti100:{...q.tetti100,[p.id]:1}}));riapri()};
+ const P1=pagine100(1);finisci(P1[0]);vaiMateria100(nav,2);vaiMateria100(nav,1);assert.equal(qui(),'1 '+P1[1].id);assert.equal(prossima100(1).p,P1[1]);
+ // finita una materia si vede la prossima da studiare, e la mappa la segna
+ for(const p of P1)finisci(p);assert.ok(stato100(1,s2get()).fatta);assert.equal(prossima100(1),null);{const S=strada100();assert.equal(S.dopo?.id,2);assert.equal(S.prossima,null);assert.ok(scheda100(1).fatta)}
+ // le basi finite non aprono da sole gli approfondimenti: si scelgono
+ vuoto();for(const p of base100(9))finisci(p);assert.ok(stato100(9,s2get()).fatta&&prossima100(9)===null&&pagine100(9).some(p=>p.fondo&&!finito100(p)));
+ // chi studiava con i corsi o con gli obiettivi di prima si ritrova nella materia del suo capitolo, con lo stesso titolo se c'è ancora
+ vuoto();s2set({rotta78:rotta79('Az1').title,qui100:{k:'Az1',c:3}});assert.equal(qui(),casa('Az1-3'));vuoto();s2set({rotta78:'I miei soldi'});riapri();assert.equal(materia100(),1);
  // la ricerca trova lezioni e corsi, senza doppioni
- vuoto();for(const q of['mutuo','btp','inflazione','opzioni']){const R=cerca100(nav,q);assert.ok(R.lezioni.length,q);assert.equal(new Set(R.lezioni.map(l=>l.t+l.s)).size,R.lezioni.length,'Doppioni cercando '+q);assert.ok(R.lezioni.every(l=>mappa().corsi[l.k]?.caps[l.c-1]),q)}
+ vuoto();for(const q of['mutuo','btp','inflazione','opzioni']){const R=cerca100(nav,q);assert.ok(R.lezioni.length,q);assert.equal(new Set(R.lezioni.map(l=>l.t+l.s)).size,R.lezioni.length,'Doppioni cercando '+q);assert.ok(R.lezioni.every(l=>mappa().corsi[l.k]?.caps[l.c-1]),q);assert.ok(R.argomenti.every(a=>D.materie[a.m-1].argomenti[a.a].t===a.t),q)}
+ assert.equal(cerca100(nav,'IBAN').argomenti[0].m,2);assert.ok(cerca100(nav,'partita iva').argomenti.some(a=>a.m===1),'La ricerca trova anche gli argomenti ancora da scrivere');
  assert.equal(cerca100(nav,'  '),null);assert.ok(cerca100(nav,'zzzz').lezioni.length===0);
  // il link a un amico: solo lezioni vere, e il numero se è intero
  const apri=h=>{location.hash=h;return invito100()};
@@ -152,6 +172,6 @@ function verifica(){
  for(const h of ['','#stanza-ba1-9-9','#stanza-xx-1-1','#stanza-ba1-1-1-x','#gara=1'])assert.equal(apri(h),null,h);location.hash='';
  // chi risponde alla prima domanda entra senza moduli, e trova la lezione da cui è partito
  vuoto();s2set({caffe95:{stima:80,bloccata:true}});subito100();riapri();
- assert.equal(attiva79().id,'Ba1');assert.equal(JSON.stringify(s2get().qui100),'{"k":"Ba1","c":1}');assert.ok(s2get().ripresa100.startsWith('80'));assert.equal(strada100().meta,trova100('Ba1-1-1').id);
- console.log(`OK · Città: ${posti} posti in 35 strade, ${stanze.length} lezioni nuove in ${capitoli.length} capitoli. Con la palestra: ${finiti.join(', ')||'nessuno'}. Con l’appello: ${appelli.join(', ')||'nessuno'}. Colore, ripasso, ricerca, link e primo ingresso.`);
+ assert.equal(attiva79().id,'m1');assert.equal(materia100(),1);assert.equal(JSON.stringify(s2get().qui100),'{"k":"Ba1","c":1}');assert.ok(s2get().ripresa100.startsWith('80'));assert.equal(strada100().meta,trova100('Ba1-1-1').id);
+ console.log(`OK · Mappa: ${posti} capitoli in 22 materie, ${stanze.length} lezioni nuove in ${capitoli.length} capitoli. Con la palestra: ${finiti.join(', ')||'nessuno'}. Con l’appello: ${appelli.join(', ')||'nessuno'}. Colore, ripasso, ricerca, link e primo ingresso.`);
 }

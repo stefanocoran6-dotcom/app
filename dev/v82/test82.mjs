@@ -358,7 +358,9 @@ function run(){
    const item=p.qs.at(-1), now=Date.now();
    s2set({basi:p.lessons.map(l=>l.key),ans:{[item.key]:[[now,0]]}});
    const session=dailyItems82(profilo80(r));
-   assert.equal(session.length,5);assert.equal(new Set(session.map(q=>q.key)).size,5);
+   // cinque domande, o tutte quelle che ci sono se la materia è ancora piccola
+   const quante=Math.min(5,new Set([...p.qs,...p.ext.filter(q=>q.lesson)].map(q=>q.key)).size);
+   assert.ok(quante===5||r.materia,r.title);assert.equal(session.length,quante,r.title);assert.equal(new Set(session.map(q=>q.key)).size,quante);
    assert.equal(session[0].key,item.key);
    assert.ok(prepara80(session).every(q=>q.q&&q.options.length>=2));
    s2set({ans:{[item.key]:[[now,0],[now+10,1]]}});

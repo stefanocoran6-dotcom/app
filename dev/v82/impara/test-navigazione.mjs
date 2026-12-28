@@ -70,15 +70,13 @@ function verifica(){
   // Ogni corso è una strada: chi lo apre ci arriva davanti (dev/v82/nuove/casa.js)
   const corso=Corso79({nav,code:c.code});
   assert.equal(corso.type,Verso100);assert.equal(corso.props.code,c.code);
-  const via=strada100();
-  assert.equal(via.k,c.code,r.title);
-  assert.equal(via.cap.length,c.caps.length,c.code);
-  if(e){
-   const posto=via.cap[x.n-1];
-   assert.equal(via.prossima,e.id,r.title);
-   assert.equal(via.qui,x.n,r.title);
-   assert.ok([...posto.righe,...(posto.altre||[])].some(a=>a.id===e.id&&!a.fatta),e.id);
-  }
+  // La strada è quella della materia del capitolo. Se il percorso è una materia, propone lo stesso passo
+  const via=strada100(),posto=via.cap.find(p=>p.id===c.code+'-'+x.n);
+  assert.ok(posto,r.title+': la strada non ha '+c.code+'-'+x.n);
+  if(e)assert.ok([...posto.righe,...(posto.altre||[])].some(a=>a.id===e.id&&!a.fatta),e.id);
+  if(e&&r.materia){assert.equal(via.m,r.materia);assert.equal(via.qui,posto.id,r.title);
+   // in un capitolo riscritto un esercizio di prima non passa davanti alle lezioni nuove
+   if(!posto.fondo)assert.equal(via.prossima,(posto.righe.find(a=>a.id===e.id)||posto.righe.find(a=>!a.fatta)).id,r.title)}
   const v=corso94(c,s),locale=piano91(rotta79(c.code),s);
   assert.equal(v.p.lezioni,locale.lezioni);
   assert.equal(v.p.attivita,locale.attivita);
@@ -157,14 +155,19 @@ function verifica(){
    return b.props.onClick;
   }
   const link=pulsante(Learn82({nav}),'tutte94','Tutte le materie');
-  // In italiano il catalogo è la mappa della città. L'elenco di prima resta come riserva, se la mappa non si carica: i suoi collegamenti devono funzionare
-  assert.equal(SCREENS[(visita(link.props.onClick,'catalogo'),'catalogo')]({nav}).type,Citta100);
-  const mappaCitta=citta100();
-  assert.equal(mappaCitta.aree.length,5);
-  assert.equal(new Set(mappaCitta.aree.flatMap(a=>a.corsi.map(c=>c.m))).size,17);
-  assert.equal(mappaCitta.aree.flatMap(a=>a.corsi).length,35);
-  assert.equal(mappaCitta.aree.flatMap(a=>a.corsi.flatMap(c=>c.q)).length,269);
-  assert.equal(mappaCitta.qui,e.x.corso.code);
+  // In italiano il catalogo è la mappa degli argomenti. L'elenco di prima resta come riserva, se la mappa non si carica: i suoi collegamenti devono funzionare
+  assert.equal(SCREENS[(visita(link.props.onClick,'catalogo'),'catalogo')]({nav}).type,Mappa100);
+  // La scelta dell'obiettivo è l'altra scheda della stessa mappa, e una materia si apre da tutte e due
+  assert.equal(SCREENS.obiettivo79({nav}).type,Mappa100);assert.equal(SCREENS.obiettivo79({nav}).props.scheda,'obiettivo');
+  assert.equal(SCREENS.materia100({nav,m:9}).type,Materia100);assert.equal(SCREENS.percorso80({nav}).type,Percorso100);
+  const M100=mappa100();
+  assert.equal(M100.aree.length,5);assert.equal(M100.materie.length,22);assert.equal(M100.argomenti,154);
+  assert.equal(M100.materie.reduce((n,m)=>n+m.n,0),mappa().caps.length);
+  assert.equal(M100.qui,dimora100(e.x.corso.code,e.x.n));
+  // Allenati si può spostare su ogni materia che ha già le lezioni
+  const scelte=nodi(Percorso100({nav}),Item79);assert.equal(scelte.length,M100.materie.filter(m=>m.n).length);assert.equal(scelte.filter(x=>x.props.selected).length,1);
+  // Un riquadro mancante del motore non lascia senza elenco: la riserva è quella di sempre
+  assert.equal(Mappa100({nav}).props.altrimenti.type,Esplora79);assert.equal(Materia100({nav,m:1}).props.altrimenti.type,Esplora79);
   const indice=Esplora79({nav});
   const gruppi=nodi(indice,Materie79);
   assert.equal(gruppi.length,5);
@@ -206,8 +209,12 @@ function verifica(){
  const rotte=rotte79();
  assert.equal(rotte.filter(r=>r.course).length,35);
  assert.equal(rotte.filter(r=>typeof r.id==='number').length,19);
- assert.equal(new Set(rotte.map(r=>r.id)).size,55);
+ const materie=rotte.filter(r=>r.materia);
+ assert.equal(materie.length,mappa100().materie.filter(m=>m.n).length);assert.equal(rotte.indexOf(materie.at(-1)),materie.length-1,'Le materie vengono prima dei percorsi di prima');
+ assert.equal(new Set(rotte.map(r=>r.id)).size,55+materie.length);assert.equal(rotta79('una che non c’è').id,0);
  for(const r of rotte){
+  // un obiettivo di prima con lo stesso nome di una materia adesso è quella materia
+  if(rotte.find(x=>x.title===r.title)!==r){assert.equal(r.id,1);continue}
   azzera(r);
   const passi=sequenza91(r),primo=passi[0];
   if(r.id===0)assert.equal(primo.x.corso.code,'Ba1');
@@ -221,12 +228,13 @@ function verifica(){
   const attivita=passi.filter(e=>e.screen!=='lezione');
   const e=attivita.find(a=>a.x.corso!==primo.x.corso)||attivita.find(a=>a.x!==primo.x)||attivita[0];
   assert.ok(e,r.title);
-  if(!r.course){
+  if(!r.course&&!r.materia){
    // La posizione autonoma del corso non deve prevalere sul percorso attivo.
    const locale=rotta79(e.x.corso.code);
    segna91(locale,sequenza91(locale)[0]);
   }
   segna91(r,e);
+  if(r.materia)qui100(e.x.corso.code,e.x.n); // aprire un passo dalla strada segna anche il posto
   riapri();
   percorso(r,e);
  }
@@ -245,7 +253,7 @@ function verifica(){
   completa(sequenza91(r));
   percorso(r,undefined);
  }
- console.log('OK · Home e corso allineati per 19 obiettivi, 35 corsi e Imparare tutto. Verificati 17 materie, 55 segnalibri, tre cambi di corso e quattro percorsi conclusi.');
+ console.log('OK · Home e corso allineati per 19 obiettivi, 35 corsi e Imparare tutto. Verificati 22 materie sulla mappa, 17 in quello di riserva, 55 segnalibri, tre cambi di corso e quattro percorsi conclusi.');
 
  // La mappa deve ricostruire gli edifici anche dai salvataggi precedenti.
  let capitoli=0;

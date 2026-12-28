@@ -1,4 +1,4 @@
-/* La strada e la mappa della città. Stesse misure della lezione: testata, scena, foglio con gli angoli tondi, contorni neri. */
+/* La strada, e i pezzi che ha in comune con la mappa. Stesse misure della lezione: testata, scena, foglio con gli angoli tondi, contorni neri. */
 :host{all:initial;visibility:inherit;pointer-events:inherit;position:absolute;inset:0;display:block;color-scheme:light;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;min-width:0}
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
@@ -9,7 +9,7 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .st h2{font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.015em}
 .st small{font-size:14.500px;line-height:1.3;font-weight:620}
 
-/* testata: come nella lezione, un segmento per capitolo */
+/* testata: come nella lezione, una tacca per argomento */
 .testata{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:12px;padding:var(--su) max(16px,calc(var(--mezzo,50vw) - 300px)) 8px;transition:background .2s}
 .su .testata{background:var(--tinta)}
 .tasto{flex:none;height:44px;min-width:44px;display:flex!important;align-items:center;justify-content:center;gap:5px;border-radius:14px!important;background:#fffffff0!important;color:#191b21!important}
@@ -20,10 +20,12 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .tacche{display:flex;gap:4px;max-width:270px}
 .tacche i{position:relative;flex:1;height:10px;border:2.200px solid var(--nero);border-radius:9px;background:#fff;overflow:hidden}
 .tacche i.fatta{background:var(--nero)}
+.tacche i.vuota{border-style:dotted;background:none;opacity:.6}
 .tacche i.qui{background:#ffda48;flex:1.7}
 .tacche u{position:absolute;inset:0 auto 0 0;background:var(--nero)}
 .notte .tacche i{border-color:#fff;background:transparent}.notte .tacche i.fatta,.notte .tacche u{background:#fff}.notte .tacche i.qui{background:#ffda48}
-.conta{font-size:14.500px;line-height:1.1;font-weight:780;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nome-m{display:flex;align-items:center;gap:3px;min-width:0}.nome-m>span{flex:none;display:grid;opacity:.75}
+.conta{font-size:15px;line-height:1.15;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* la scena: cielo, edifici, Rally */
 .cielo,.via{position:absolute;inset:0 0 auto;height:var(--h);transform:translate3d(0,var(--sy),0);will-change:transform;overflow:hidden}
@@ -70,9 +72,10 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 .testa{position:relative;height:calc(var(--h) - 26px);padding:calc(var(--su) + 56px) max(20px,calc(var(--mezzo,50vw) - 280px)) 0}
 .testa h1{max-width:560px;text-shadow:0 0 14px var(--tinta),0 0 14px var(--tinta)}
 .notte .testa h1{text-shadow:0 2px 12px #120a30}
-.posto-l{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:0 0 4px}.posto-l .luogo{margin:0}
+.posto-l{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;max-width:560px;margin:0 0 4px}
+.livello.fondo{background:var(--scritta);color:var(--foglio)}
 .livello{flex:none;font-size:13px;line-height:1.2;font-weight:760;padding:3px 9px 4px;border-radius:99px;background:#6b3fc4;color:#fff}
-.luogo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.500px;line-height:1.2;font-weight:740;margin:0 0 3px;opacity:.86}
+.luogo{font-size:14.500px;line-height:1.2;font-weight:740;opacity:.88;text-wrap:pretty}
 .freccia{position:absolute;z-index:4;top:calc(var(--h) - var(--pav) - 74px);width:44px;height:44px;display:none!important;place-items:center;border-radius:50%!important;background:#fffffff0!important;color:#191b21!important;transform:translate3d(0,var(--sy),0)}
 .freccia.sx{left:14px}.freccia.dx{right:14px}.freccia span{display:grid}
 @media (hover:hover) and (pointer:fine){.freccia:not([hidden]){display:grid!important}}
@@ -131,22 +134,6 @@ button.riga:active{background:#ffffff70!important}
 .mazzo i:first-child{margin-left:0;rotate:-6deg}.mazzo i:last-child{rotate:6deg}.mazzo i:nth-child(2){z-index:1}
 .mazzo i>.ritratto{--h:46px;margin-bottom:3px}
 
-/* i manifesti: tutti i capitoli della strada, e i corsi nella mappa */
-.manifesti{position:absolute;inset:0;z-index:8;overflow-y:auto;background:#fff;color:#121b2f;padding:var(--su) max(16px,calc(var(--mezzo,50vw) - 330px)) var(--sotto);animation:sale-m .3s cubic-bezier(.2,.9,.3,1)}
-@keyframes sale-m{from{transform:translateY(36px);opacity:0}}
-.manifesti header{position:sticky;top:calc(var(--su)*-1);z-index:2;margin:calc(var(--su)*-1) -16px 0;padding:var(--su) 16px 12px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.manifesti header h2{font-size:27px;line-height:1.08;letter-spacing:-.025em}
-.manifesti header small{color:#4b5670}
-.manifesti .tasto{background:#eef2f8!important}
-.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 14px}
-.manifesto{display:grid!important;align-content:start;gap:2px}
-.manifesto b{font-size:16.500px;line-height:1.17;font-weight:780;letter-spacing:-.01em;margin-top:7px;text-wrap:pretty}
-.manifesto small{color:#4b5670}
-.poster{position:relative;display:block;aspect-ratio:1/1.080;border:2.500px solid var(--nero);border-radius:20px;overflow:hidden;isolation:isolate}
-.poster .ritratto,.scena .ritratto{position:absolute;inset:0;width:100%;height:100%}
-.poster .rally{position:absolute!important;right:7%;bottom:8%}
-.manifesto.qui .poster{box-shadow:0 0 0 4px #ffda48}
-.manifesto:active .poster{transform:scale(.97)}
 /* quello che si apre sotto il capitolo */
 .oggi{display:grid;gap:10px;margin-top:4px}
 .oggi h2{margin-bottom:-6px}
@@ -156,46 +143,20 @@ button.riga:active{background:#ffffff70!important}
 .sai a b{font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .filo{justify-self:center;min-height:44px;padding:6px 12px!important;font-weight:740!important;text-decoration:underline!important;text-underline-offset:4px}
 
-/* tutta la città: una strada per corso, vista di fianco */
-.vie{--su:max(12px,calc(var(--sat,env(safe-area-inset-top,0px)) + 6px));--nero:#191b21;position:absolute;inset:0;overflow-y:auto;background:#fff;color:#121b2f;font:600 17px/1.4 Bricolage,"Avenir Next",system-ui,sans-serif;font-variant-numeric:tabular-nums;scrollbar-width:none;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-.vie::-webkit-scrollbar{display:none}
-.vie button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}
-.vie :focus-visible{outline:3px solid #2f7cf6;outline-offset:3px;border-radius:14px}
-.vie header{position:sticky;top:0;z-index:3;padding:var(--su) max(16px,calc(var(--mezzo,50vw) - 480px)) 10px;background:#85eabe;border-radius:0 0 24px 24px;display:grid;gap:10px}
-.vie .tasto{background:#fff!important}
-.riga-t{display:flex;align-items:center;gap:13px}
-.vie h1{font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.03em}
+/* il campo per cercare e i risultati, nella mappa */
 .campo{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 14px;border-radius:15px;background:#fff;border:2.500px solid var(--nero)}
 .campo span{display:grid;flex:none}
-.campo input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font-family:inherit;font-size:17px;font-weight:620;-webkit-appearance:none;appearance:none;height:44px}
+.campo input{flex:1;min-width:0;border:0;outline:0;background:none;color:inherit;font-family:inherit;font-size:17px;font-weight:620;-webkit-appearance:none;appearance:none;height:40px}
 .campo input::-webkit-search-cancel-button{display:none}
-.vie .campo input:focus-visible{outline:0}
+.campo input:focus-visible{outline:0}
 .campo:focus-within{box-shadow:0 0 0 3px #2f7cf6}
-.via-x{width:34px;height:44px;font-size:27px!important;line-height:1!important;text-align:center!important}
-.zone{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
-.zone::-webkit-scrollbar{display:none}
-.zone button{flex:none;min-height:40px;padding:0 14px!important;border-radius:20px;background:#ffffffb0!important;font-size:15.500px!important;font-weight:760!important}
-.corpo{padding:0 max(16px,calc(var(--mezzo,50vw) - 480px))}
-.corpo h2{font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.025em;margin-top:26px}
-.corpo section>p,.esito>p{margin:3px 0 12px;font-size:16px;color:#4b5670}
-.esito>p{margin-top:18px}
-.elenco{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.strada{display:block!important;border:2.500px solid var(--nero)!important;border-radius:24px!important;overflow:hidden;background:#fff!important;transition:transform .1s}
-.strada:active{transform:scale(.985)}
-.strada.qui{box-shadow:0 0 0 4px #ffda48}
-.scena{position:relative;display:block;height:138px;overflow:hidden;isolation:isolate}
-.eccomi{position:absolute;bottom:7px}
-.nome{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 12px;border-top:2.500px solid var(--nero)}
-.nome small{display:block;font-size:14.500px;line-height:1.2;font-weight:640;color:#4b5670}
-.nome b{display:block;font-size:20px;line-height:1.14;font-weight:800;letter-spacing:-.02em;text-wrap:pretty}
-.nome em{flex:none;font-style:normal;font-size:14.500px;font-weight:760;padding:4px 11px;border-radius:20px;background:#eef2f8}
-.nome em.parte{background:#ffda48}.nome em.si{background:#85eabe}
-.trovate{display:grid;margin-top:12px}
-.trovate button{display:grid!important;width:100%;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;min-height:66px;padding:8px 2px!important;border-bottom:1.500px solid #e3e9f2!important}
+.via-x{width:34px;height:40px;font-size:27px!important;line-height:1!important;text-align:center!important}
+.trovate{display:grid}
+.trovate button{display:grid!important;width:100%;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;min-height:66px;padding:8px 2px!important;border-bottom:1.500px solid #e3e6ee!important}
 .trovate b{display:block;font-size:17px;line-height:1.2;font-weight:760;text-wrap:pretty}.trovate small{font-size:14.500px;color:#4b5670;font-weight:600}
 .mini{width:52px;height:52px;display:grid;place-items:end center;padding-bottom:4px;border:2.200px solid var(--nero);border-radius:14px;overflow:hidden}
 [hidden]{display:none!important}
-@media (max-width:360px){.st{font-size:16px}.st h1{font-size:26px}.quadro{width:78px;height:78px}.ogg .reso{max-width:72px;max-height:70px}.adesso .testo b{font-size:18.500px}.testa{padding-inline:16px}.griglia{grid-template-columns:1fr 1fr}}
+@media (max-width:360px){.st{font-size:16px}.st h1{font-size:26px}.quadro{width:78px;height:78px}.ogg .reso{max-width:72px;max-height:70px}.adesso .testo b{font-size:18.500px}.testa{padding-inline:16px}}
 @media (max-height:600px){.testa{padding-top:calc(var(--su) + 50px)}.st h1{font-size:26px}}
 @media (min-width:700px){.st h1{font-size:40px}}
 /* dopo la sigla */

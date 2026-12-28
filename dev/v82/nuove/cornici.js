@@ -6,7 +6,7 @@ const attesa100=(k,c)=>({position:'fixed',inset:0,zIndex:70,background:k&&c&&pro
 // la sigla e il disegno del primo avvio aspettano questa promessa: sotto di loro la prima schermata si prepara, e quando sfumano c'è già
 let scenaFatta100=()=>{};
 if(LANG==='it'&&typeof window!=='undefined'){window.scena100=new Promise(ok=>{scenaFatta100=()=>ok()});window.addEventListener?.('sfuma100',()=>setTimeout(tingi100,420));setTimeout(()=>carica100().catch(()=>{}))}
-const quiOra100=()=>{const k=dove100(),q=s2get().qui100;return [k,q?.k===k&&mappa().corsi[k].caps[q.c-1]?q.c:1]};
+const quiOra100=()=>{const p=posto100();return [p.k,p.n]};
 function usaPosto100(tab=tabOra100){
  const [m,metti]=useState(()=>pronto100);
  useEffect(()=>{let vivo=true;if(!m)carica100().then(x=>vivo&&metti(()=>x)).catch(()=>{});return ()=>{vivo=false}},[]);

@@ -535,13 +535,13 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
         h('div',{class:'cambio-idea'},h('small',{},'Prima pensavi'),h('p',{class:'era'},info.prima),h('small',{},'Adesso sai'),h('p',{class:'ora-si'},testo(l.adesso??info.scopri))),
         l.vero&&h('div',{class:'fuori'},h('b',{},'Nella vita vera'),h('p',{},testo(l.vero))),
         pieno&&info.sai?.length&&h('div',{class:'sai'},h('b',{},'Che cosa sai fare adesso'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('ok',18,3.6)),h('span',{},x))))))],
-      ()=>{cta(dopo?dopo.t:'Torna in strada',vai,{altre:[!fondo&&l.fondo.length>0&&['Vai più a fondo',attico],dopo&&['Torna in strada',esci]]});if(nuova)pennella(scena,q(fatte-1),q(fatte))})}
+      ()=>{cta(dopo?dopo.t:'Torna al capitolo',vai,{altre:[!fondo&&l.fondo.length>0&&['Vai più a fondo',attico],dopo&&['Torna al capitolo',esci]]});if(nuova)pennella(scena,q(fatte-1),q(fatte))})}
   // la prova del capitolo e il ripasso: solo domande. Conta il primo tentativo, ma si va avanti sempre con la risposta giusta
   function chiudiProva(){const{tipo,soglia}=info.prova,bene=esiti.filter(e=>!e[1]).length,passa=tipo!=='tetto'||bene>=soglia,rivedi=[...new Set(esiti.filter(e=>e[1]).map(e=>l.passi.find(p=>p.id===e[0]).stanza))];
     segna({tipo,esiti,bene,passa});if(passa)return dopo.vai();
     schermo('fine',null,[fuori('traguardo',.92,'pensa',W.costume),pagina(h('h1',{},'Ci sei quasi'),h('p',{},`${bene===1?'Una giusta':bene+' giuste'} su ${esiti.length} al primo colpo. Per finire di colorare questo posto ne servono ${soglia}.`),
-      h('div',{class:'sai'},h('b',{},rivedi.length===1?'Riguarda questa lezione':'Riguarda queste lezioni'),h('ul',{},rivedi.map(t=>h('li',{},raw(ico('va',18,3)),h('span',{},t))))))],()=>cta('Riprova adesso',info.prova.ancora,{altre:[['Torna in strada',esci]]}))}
-  const entra=poi=>schermo('entrata',null,[fuori('soglia',1,'saluta',W.costume,h('div',{},h('p',{class:'cap-n'},`Capitolo ${info.cap} di ${info.capi}`),h('h1',{},info.capitolo))),
+      h('div',{class:'sai'},h('b',{},rivedi.length===1?'Riguarda questa lezione':'Riguarda queste lezioni'),h('ul',{},rivedi.map(t=>h('li',{},raw(ico('va',18,3)),h('span',{},t))))))],()=>cta('Riprova adesso',info.prova.ancora,{altre:[['Torna al capitolo',esci]]}))}
+  const entra=poi=>schermo('entrata',null,[fuori('soglia',1,'saluta',W.costume,h('div',{},h('p',{class:'cap-n'},info.dove??`Capitolo ${info.cap} di ${info.capi}`),h('h1',{},info.capitolo))),
     pagina(h('p',{class:'dom'},W.nome),h('p',{},info.storia),info.sai?.length&&h('div',{class:'sai'},h('b',{},'Alla fine sai'),h('ul',{},info.sai.map(x=>h('li',{},raw(ico('va',18,3)),h('span',{},x))))))],()=>cta('Entra',poi));
   // una lezione lunga lasciata a metà: si riparte dalla pagina dov'eri, oppure da capo
   const pagine=(P,ora,tocca)=>h('ol',{class:'pagine-l'},P.map(p=>h('li',{class:fatti.has(p)&&p!==ora?'si':p===ora?'ora':''},h(tocca?'button':'div',tocca?{type:'button',onclick:()=>tocca(p)}:{},h('i',{'aria-hidden':'true'},raw(fatti.has(p)&&p!==ora?ico('ok',17,3.4):`<b>${l.passi.indexOf(p)+1}</b>`)),h('span',{},h('small',{},NOMI[p.k]),h('b',{},testo(p.titolo??p.nome??p.q??p.d?.[0]?.q??NOMI[p.k])))))));

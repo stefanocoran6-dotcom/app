@@ -4,7 +4,7 @@ function corsiStudio() {
   const lista = [];
   for (const m of MAPPA.mat) for (const c of m.corsi) {
     const casi = CASI78[c.k];
-    if (!casi || (m.p && m.p !== COUNTRY)) continue;
+    if (!casi || (m.p && m.p !== COUNTRY) || (m.l && m.l !== LANG)) continue;
     const id = 'studio-' + c.k, [color,ico] = CAT_STILE[m.c];
     MAPPA_APP[c.k] = id;
     const units = c.ch.map(([name],i) => {
@@ -830,7 +830,7 @@ function memorizza79(l){
 function fissa79(nav,r,open=false){
   const {next,active}=stato79(r);
   const mis=misGet(), course=next?.course||r.caps[0].corso.app;
-  const goal=[1,5,6,'Az1','Ob1','Fo1'].includes(r.id)?'invest':(typeof r.id==='number'&&(r.id>=7&&r.id<=13||r.id>=16))||r.course?.mat.cat==='aziende'?'work':'zero';
+  const goal=r.materia?({mercati:'invest',portafoglio:'invest',aziende:'work'})[MATERIE100.materie[r.materia-1].area]||'zero':[1,5,6,'Az1','Ob1','Fo1'].includes(r.id)?'invest':(typeof r.id==='number'&&(r.id>=7&&r.id<=13||r.id>=16))||r.course?.mat.cat==='aziende'?'work':'zero';
   const keep=BASI.units.filter(u=>unitLessons(u).some(l=>isHad(l.key))||r.caps.some(x=>x.u===u));
   const add=course===BASI?mis.add||[]:Array.from(new Set([...(mis.add||[]),course.id]));
   s2set({rotta78:r.title,cur:course.id,mis:{...mis,goal,add,more:Array.from(new Set([...(mis.more||[]),...keep.map(u=>u.id)]))}});
