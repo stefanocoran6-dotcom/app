@@ -56,7 +56,7 @@ export function mappa(ospite,{leggi,azioni,scheda='materia',area}){
 export function materia(ospite,{leggi,azioni,aperto}){
   const{pagina,metro}=cornice(ospite,'materia',azioni);let S=leggi(),aperti=new Set(),vivo=true;const NOMI={basi:'Basi',mercati:'Mercati',aziende:'Aziende',portafoglio:'Portafoglio',economia:'Economia e regole'};
   const minuti=m=>m===1?'1 minuto':`${m} minuti`;
-  const quando=c=>c.fatto?'Finito':c.fatte?`${c.fatte} di ${quante(c.lezioni,'lezione','lezioni')}`:`${quante(c.lezioni,'lezione','lezioni')} · ${minuti(c.min)}`;
+  const quando=c=>c.fatto?c.nuovo&&c.fatte<c.lezioni?`Finito · ${quante(c.lezioni-c.fatte,'lezione nuova','lezioni nuove')}`:'Finito':c.fatte?`${c.fatte} di ${quante(c.lezioni,'lezione','lezioni')}`:`${quante(c.lezioni,'lezione','lezioni')} · ${minuti(c.min)}`;
   const capitolo=c=>h('li',{},h('button',{type:'button',class:'cap-m'+(c.fatto?' fatto':''),onclick:()=>azioni.vai(c.k,c.n)},mini(c.k,c.n,c.q1),h('span',{},h('b',{},c.q),h('small',{},quando(c))),c.fatto?raw(ico('ok',16,3.4),'si'):raw(ico('dx',16,3.2),'va')));
   function argomento(a,i){
     const B=a.cap.filter(c=>!c.fondo),U=B.length?B:a.cap,fatti=U.length>0&&U.every(c=>c.fatto),mosso=a.cap.some(c=>c.fatte),uno=a.cap.length===1&&a.cap[0],altri=!a.cap.length&&a.vedi.length>0,vuoto=!a.cap.length&&!altri,su=aperti.has(i);

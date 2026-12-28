@@ -18,8 +18,8 @@ function luogo100(k,n){
 // le materie sono percorsi come gli altri: Allenati, il ripasso e Rally le leggono così
 const rotteMaterie100=()=>LANG!=='it'?[]:MATERIE100.materie.filter(m=>pagine100(m.id).length).map(m=>({id:'m'+m.id,title:m.nome,goal:m.domanda,caps:pagine100(m.id).map(p=>p.x),materia:m.id}));
 const finito100=(p,s=s2get())=>!!(nuovo100(p.k,p.n)?s.tetti100?.[p.id]:capFatto(p.x));
-// quanto è colorato un capitolo. Arriva in cima solo quando è finito davvero, prova compresa
-const quota100=(p,s)=>{const righe=lezioni100(mappa().corsi[p.k],p.x),n=righe.filter(e=>statoPasso91(e,s)).length/righe.length;return n<1?n*.92:nuovo100(p.k,p.n)&&!s.tetti100?.[p.id]?.92:1};
+// quanto è colorato un capitolo. Arriva in cima solo quando è finito davvero, prova compresa. Chi l'ha finito tiene il colore anche se poi il capitolo cresce di una lezione
+const quota100=(p,s)=>{const nuovo=nuovo100(p.k,p.n);if(nuovo&&s.tetti100?.[p.id])return 1;const righe=lezioni100(mappa().corsi[p.k],p.x),n=righe.filter(e=>statoPasso91(e,s)).length/righe.length;return n<1?n*.92:nuovo?.92:1};
 const base100=id=>{const P=pagine100(id),B=P.filter(p=>!p.fondo);return B.length?B:P};
 /* La materia che stai studiando. Chi arriva dai corsi o dagli obiettivi di prima riparte dalla materia del suo capitolo */
 function materia100(){

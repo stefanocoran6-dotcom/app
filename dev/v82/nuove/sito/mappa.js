@@ -59,7 +59,7 @@ Pi1:T(`Il treno lungo|treno|biglietto|ferroviere|campi
 La portineria|palazzo|tessera|guardiano|citta
 I quattro libri uguali|biblioteca|lente|detective|scaffali
 La cabina di comando|nave|volante|marinaio|mare
-Il banco dei pacchi|edicola|raccomandata|impiegato|finestra
+Il banco dei pacchi|edicola|raccomandata|impiegato|binari
 Il frutteto|serra|albero|giardiniere|colline
 Il belvedere|osservatorio|binocolo|esploratore|monti`),
 De1:T(`Il mugnaio e il fornaio|mulino|spiga|cuoco|campi

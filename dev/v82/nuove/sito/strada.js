@@ -39,8 +39,8 @@ export function strada(ospite,{leggi,azioni}){
 
   /* ---- quanto è colorato un posto ---- */
   const fatte=c=>c.righe.filter(r=>r.fatta).length,quota=c=>c.righe.length?Math.min(1,fatte(c)/c.righe.length):1,finito=c=>c.righe.length&&fatte(c)===c.righe.length&&c.tetto!=='pronto';
-  // il colore arriva in cima solo quando il capitolo è finito davvero, prova compresa
-  const colore=c=>finito(c)?1:quota(c)*.92,casa=(i,q=colore(cap[i]),vivo)=>{const w=W(i);return(vivo?dipinto:ritratto)(w.edificio,q,{alto:200,titolo:w.nome})};
+  // il colore arriva in cima solo quando il capitolo è finito davvero, prova compresa. Poi resta, anche se il capitolo cresce di una lezione
+  const colore=c=>finito(c)||c.tetto==='fatto'?1:quota(c)*.92,casa=(i,q=colore(cap[i]),vivo)=>{const w=W(i);return(vivo?dipinto:ritratto)(w.edificio,q,{alto:200,titolo:w.nome})};
   // si disegnano solo i palazzi che si stanno per vedere
   const posa=j=>{if(!posti[j].firstChild)posti[j].innerHTML=casa(j)},vicini=(r=2)=>posti.forEach((e,j)=>{const d=Math.abs(j-qui);if(d<=r)posa(j);else if(d>4&&e.firstChild)e.replaceChildren()});
   // quello che servirà dopo si prepara quando il dito si è fermato, non mentre si scorre
