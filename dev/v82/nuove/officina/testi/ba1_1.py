@@ -1,6 +1,7 @@
 """Ba1, capitolo 1, «I soldi nel tempo». La torre dell'orologio. È il primo capitolo dell'app: la prima lezione è la prima cosa che vede chiunque.
 L'apertura dell'app fa la stessa domanda della lezione 1 (100 €, il caffè da 1 a 2 €, da 0 a 100, risposta 50): se si cambia qui, si cambia anche là.
-Che cosa invecchia: l'imposta del 26% sugli interessi (lezione 4) e la regola dei 30 giorni sugli sconti (lezione 2)."""
+Che cosa invecchia: l'imposta del 26% sugli interessi (lezione 4) e la regola dei 30 giorni sugli sconti (lezione 2).
+Lezione 5: le banconote e M1 (BCE, ottobre 2026), il limite dei contanti (dal 10 luglio 2027 c'è anche il tetto europeo), a che punto è l'euro digitale."""
 from scrivi import *
 BCE=("Banca centrale europea, «Cos'è l'inflazione?»","https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_inflation.it.html")
 ISTAT=("Istat, «Gli indici dei prezzi al consumo», nota informativa, 23 febbraio 2026","https://www.istat.it/wp-content/uploads/2026/02/NOTA_INFORMATIVA_PANIERE_2026-1.pdf")
@@ -11,6 +12,23 @@ ADULTI=("Banca d'Italia, «Tu e l'economia. Educazione finanziaria per adulti»"
 QUADERNI=("Banca d'Italia, quaderni didattici per le superiori, «Tutti per uno, economia per tutti», guida per gli insegnanti","https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/72447E_GUIDA_INSEGNANTI_SUPERIORI.pdf")
 IMPOSTA=("Agenzia delle Entrate, circolare 19/E del 27 giugno 2014","https://www.agenziaentrate.gov.it/portale/documents/20143/298850/Circolare+n19E+del+27+giugno+2014_Cir19e+del+27+06+14.pdf/429c76f6-6236-4071-79ae-65af4aadd134")
 ISTR730=("Agenzia delle Entrate, istruzioni del modello 730/2026","https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_2026_istruzioni_agg-13-05-2026")
+# le fonti della lezione 5, tutte riviste a dicembre 2026
+CONTANTI=("Money.it, «Quanto si può pagare in contanti? I limiti massimi per il 2026»","https://www.money.it/limite-pagamento-contanti-quanto-si-puo-pagare-o-versare")
+TETTOUE=("Investire Oggi, «Limite contanti: regole nazionali o UE?», sul regolamento (UE) 2024/1624","https://www.investireoggi.it/limite-contanti-2025-regole-nazionali-o-ue/")
+POS=("Confcommercio, «POS obbligatorio»","https://www.confcommercio.it/-/pos-obbligatorio")
+MONETA=("Banca centrale europea, «Che cos'è la moneta?»","https://www.ecb.europa.eu/ecb/educational/explainers/tell-me-more/html/what_is_money.it.html")
+BANCONOTE=("BCE, situazione contabile dell'Eurosistema al 13 ottobre 2026: le banconote in circolazione","https://www.ecb.europa.eu/press/annual-reports-financial-statements/wfs/2026/html/ecb.fst261013.it.html")
+MASSE=("BCE, «Andamenti monetari nell'area dell'euro: ottobre 2026»","https://www.ecb.europa.eu/press/stats/md/html/ecb.md2610~4bad1d63b5.it.html")
+CENTESIMI=("Banca d'Italia, «Le monete»: il limite di 50 monete per pagamento","https://www.bancaditalia.it/compiti/emissione-euro/monete/index.html")
+CAMBIO=("Banca d'Italia, «Cambio di banconote e monete»","https://www.bancaditalia.it/servizi-cittadino/servizi/cambio-banconote/index.html")
+SOSPETTE=("Banca d'Italia, «Banconote sospette di falsità»","https://www.bancaditalia.it/servizi-cittadino/servizi/banconote-sospette/index.html")
+INGHILTERRA=("Bank of England, McLeay, Radia e Thomas, «Money creation in the modern economy», 2014","https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy")
+BUNDESBANK=("Deutsche Bundesbank, «How money is created», aprile 2017","https://www.bundesbank.de/en/tasks/topics/how-money-is-created-667392")
+WERNER=("Werner, «Can banks individually create money out of nothing?», International Review of Financial Analysis, 2014","https://ideas.repec.org/a/eee/finana/v36y2014icp1-19.html")
+RISERVA=("Banca d'Italia, la riserva obbligatoria nell'Eurosistema","https://www.bancaditalia.it/compiti/polmon-garanzie/riserve-eurosistema/index.html")
+SCOTTI=("Banca d'Italia, intervento di Chiara Scotti, 25 settembre 2026: il contante è la sola moneta della banca centrale che tutti possono usare","https://www.bancaditalia.it/pubblicazioni/interventi-direttorio/int-dir-2026/20260925-scotti/")
+DIGITALE=("Commissione europea, l'accordo sull'euro digitale, 10 dicembre 2026","https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2481")
+WEIMAR=("Bundestag, «Hyperinflation», sui prezzi in Germania nel 1923","https://www.bundestag.de/parlament/geschichte/100-jahre-weimar/hyperinflation-970722")
 
 # ------------------------------------------------------------------ 1. il potere d'acquisto
 ck(100/2,50); ck(1.03**23,1.97); ck(1.03**24,2.03); ck(int(100/1.03**23),50); ck(int(100/1.03**24),49); ck(20/2.5,8); ck(10000*1.02**10,12189.94); ck(1000/1.04**10,675.56); ck((2**(1/20)-1)*100,3.53)
@@ -169,6 +187,73 @@ L('Ba1',1,4,
    ("Il conto rende il 3%, i prezzi salgono dell'8%. Qual è il tasso reale esatto?",r"\dfrac{1{,}03}{1{,}08}-1","−4,63%","Parti da 100 € e da un carrello che costa 100 €.\n#i tuoi soldi, a fine anno|100 × 1,03|103 €\n#il carrello, a fine anno|100 × 1,08|108 €\n#quanta parte ne compri|103 ÷ 108|0,9537\n#il tasso reale|0,9537 − 1|−4,63%\n#con la sottrazione|3% − 8%|−5%"))],
  adesso="Non conta quanto rende il conto. Conta se rende più dei prezzi.",scena=[['bancomat','A rende il 2%'],['carrello','chi lo riempie?',1],['bancomat','B rende il 5%']],serve="Ba1.1.3",fonti=[QUADERNI],
  vero="Cerca due numeri di oggi: quanto rende il tuo conto in un anno, tolta l'imposta, e l'ultima inflazione sul sito dell'Istat. Fai la sottrazione. Viene sopra o sotto zero?")
+
+# ------------------------------------------------------------------ 5. che cos'è la moneta
+ck(100*1633/11381,14.35); ck(11381-1633,9748); ck(30+.04*2,30.08); ck(30+.04*5100,234); ck(20*2,40); ck(100*1633/17764,9.19); ck(1000/.1,10000); ck(1000+900+810,2710); ck(1/.01,100); ck(80+100,180); ck(1200-100,1100); ck(270+20,290)
+_tre=lambda a,b,c: [["Devo accettarlo",*a],["Posso dire di no",*b],["È vietato",*c]]
+L('Ba1',1,5,
+ stima("In tasca hai una banconota da 50 €. Sul conto leggi 50 €. Adesso prendi tutti i soldi pronti da spendere nei Paesi dell'euro, in tasca e sui conti, e dividili in gruppi da 100 €.","Di ogni 100 €, quanti sono banconote?",0,100,1,14,6,"€",
+  "Circa 14. Gli altri 86 sono numeri scritti sui conti. Non c'è un foglio in cassaforte per ognuno.",esito="Banconote"),
+ guarda(fig('griglia',n=100,col=10,forma='moneta',gruppi=[[14,'m'],[86,'a']],leg=[['m','14 € in banconote'],['a','86 € sui conti']],lab="Cento euro pronti da spendere: 14 in banconote, 86 sui conti"),None,None),
+ fai('simula',"Per un giorno la cassa della bottega è tua. Arrivano sette pagamenti. Per ognuno di' che cosa prevede la regola.","Indovina la regola in almeno 6 pagamenti su 7","-",ob="6 regole su 7",
+  simula=dict(stato=dict(r=0,k=0),mostra=[["Regole giuste","r","n0"],["Soldi persi","k","e2"]],fig=dict(v="r",u="n0",min=0,max=7),cade=["r<0",""],ok="r>=6",
+   no="Le regole giuste sono meno di 6. I numeri da ricordare sono tre: 5.000 € per i contanti, 50 monete, più di metà foglio. Puoi rigiocare.",turni=[
+   dict(t="Pagamento 1",b="1",x="Una ragazza compra un quaderno da 2 € e vuole usare la carta.",opz=_tre(
+     [dict(r="r+1"),"Sì. Chi vende deve accettare la carta per qualunque cifra."],
+     [dict(k="k+30.08"),"Invece devi. Rischi una multa: 30 + 4% × 2 = 30,08 €."],
+     [dict(k="k+30.08"),"Anzi, devi. Rischi una multa: 30 + 4% × 2 = 30,08 €."])),
+   dict(t="Pagamento 2",b="2",x="Un signore ha svuotato il salvadanaio: paga 60 € con 60 monete da 1 €.",opz=_tre(
+     [dict(r="r"),"Le puoi prendere, ma non sei obbligato: sono più di 50 monete."],
+     [dict(r="r+1"),"Sì. Oltre 50 monete puoi rifiutare. Vi accordate: 50 monete e una banconota da 10."],
+     [dict(k="k+60"),"Vietato no: se vuoi, le prendi. Perdi una vendita da 60 €."])),
+   dict(t="Pagamento 3",b="3",x="Una cliente compra un armadio e mette sul banco 6.000 € in banconote.",opz=_tre(
+     [dict(k="k+1000"),"Da 5.000 € in su i contanti sono vietati. La multa parte da 1.000 €, per te e per lei."],
+     [dict(r="r"),"Non puoi scegliere: da 5.000 € in su è vietato, anche se siete d'accordo."],
+     [dict(r="r+1"),"Sì. Da 5.000 € in su serve un bonifico o la carta."])),
+   dict(t="Pagamento 4",b="4",x="Un ragazzo paga con una banconota da 20 €. Manca un angolo grande.",opz=_tre(
+     [dict(r="r"),"Se la prendi, tocca a te portarla a cambiare. Ma potevi chiederne un'altra."],
+     [dict(r="r+1"),"Sì. Lui non perde niente: con più di metà foglio, la Banca d'Italia gliela cambia."],
+     [dict(k="k+20"),"Quella banconota vale ancora. Perdi una vendita da 20 €."])),
+   dict(t="Pagamento 5",b="5",x="Una coppia compra una cucina da 5.100 € e vuole pagarla con la carta.",opz=_tre(
+     [dict(r="r+1"),"Sì. Il limite dei 5.000 € vale solo per i contanti."],
+     [dict(k="k+234"),"Invece devi. La multa: 30 + 4% × 5.100 = 234 €."],
+     [dict(k="k+234"),"Il limite dei 5.000 € è per i contanti. La multa: 30 + 4% × 5.100 = 234 €."])),
+   dict(t="Pagamento 6",b="6",x="Torna la cliente dell'armadio: «3.000 € in banconote oggi e 3.000 domani, così stiamo sotto il limite».",opz=_tre(
+     [dict(k="k+1000"),"L'armadio è uno e costa 6.000 €. La multa parte da 1.000 €."],
+     [dict(r="r"),"Non puoi scegliere: l'armadio è uno e costa 6.000 €."],
+     [dict(r="r+1"),"Sì. L'armadio è uno e costa 6.000 €: dividere il pagamento non cambia la regola."])),
+   dict(t="Pagamento 7",b="7",x="Una signora paga 40 € con 20 monete da 2 €.",opz=_tre(
+     [dict(r="r+1"),"Sì. Conta quante sono, non quanto valgono: 20 è meno di 50."],
+     [dict(k="k+40"),"Fino a 50 monete devi. Perdi una vendita da 40 €."],
+     [dict(k="k+40"),"Fino a 50 monete devi prenderle. Perdi una vendita da 40 €."]))])),
+ domanda("Vendi il motorino al vicino per 5.400 €. Arriva con tutti i soldi in banconote. Che cosa gli rispondi?",
+  [("Va bene, siamo due privati","-"),("Va bene, ma in due giorni: 2.700 e 2.700","-"),("Meglio un bonifico: così è vietato",1)],"-","-"),
+ nome("Moneta","-",
+  [("nell'area euro, in miliardi di euro",r"\A{11.381}=\B{1.633}+\C{9.748}"),("con le lettere",r"\A{M}=\B{C}+\C{D}")],
+  [("M","i soldi pronti da spendere, a ottobre 2026"),("C","le banconote, fatte dalla banca centrale"),("D","tutto il resto: quasi solo soldi sui conti, che le banche devono ai clienti")],conto="Sono circa",
+  fig=fig('tabella',righe=[["","In tasca","Sul conto"],["Che cos'è","un foglio","un numero"],["Chi lo fa","la banca centrale","la tua banca"],["Se perdi portafoglio e carta","è perso","c'è ancora"],["Per pagare 5.000 €","vietato","si può"]]),
+  esame=[("moneta a corso legale: per legge si accetta nei pagamenti","legal tender"),("moneta fiduciaria: non si può cambiare in oro","fiat money"),("moneta bancaria: i depositi, cioè i soldi sui conti","bank money, deposits"),("aggregati monetari: M1 sono i contanti più i conti da cui prelevi subito","monetary aggregates")],
+  regole=dict(anno=2026,x=["Da 5.000 € in su non si paga in contanti, nemmeno tra privati. Versare o prelevare sul proprio conto non è un pagamento.","Dal 10 luglio 2027 ci sarà un tetto europeo di 10.000 €. Ogni Paese può tenerne uno più basso: per l'Italia, oggi, resta 5.000.","Chi rifiuta la carta rischia 30 € più il 4% della cifra. Non vale se l'apparecchio è davvero guasto."],fonti=[CONTANTI,TETTOUE,POS])),
+ piana=d3("Sul conto hai 270 €. In tasca hai 30 €, e ne versi 20 allo sportello. Quanto ti deve la banca, adesso?",
+  [("290 €",1),("300 €","-"),("250 €","-")],"-"),
+ tosta=d3("Il cane ha mangiato un pezzo della tua banconota da 100 €. Te ne resta il 60%. La porti alla Banca d'Italia. Quanto ti danno?",
+  [("100 €",1),("60 €","-"),("Niente: è rovinata","-")],"-","-"),
+ fondo=[perche("Quanta moneta nasce da 1.000 € versati?",["la banca tiene ferma una quota \\(r\\) di ogni deposito: si chiama riserva","presta tutto il resto","chi riceve i soldi prestati, o chi li incassa dopo, li mette su un conto"],
+   [(r"D_1=D","il primo deposito: per esempio 1.000 €"),(r"D_2=D\,(1-r)","la banca tiene ferma la quota r e presta il resto. Quei soldi finiscono su un altro conto, e lì sono un deposito nuovo"),(r"M=D\,[1+(1-r)+(1-r)^2+\dots]","il giro si ripete, ogni volta un po' più piccolo. Sommi tutti i depositi"),(r"M=\dfrac{D}{r}","in una somma così ogni pezzo è il precedente per (1 − r). Il totale è il primo pezzo diviso quello che manca a 1, cioè r")],
+   "Prova con una riserva del 10%: la banca tiene fermi 10 € ogni 100 e presta gli altri 90.\n#il primo deposito||1.000 €\n#il secondo|1.000 × (1 − 10%)|900 €\n#il terzo|900 × (1 − 10%)|810 €\n#+dopo tre giri|somma|2.710 €\n#con tutti i giri|1.000 ÷ 10%|10.000 €",
+   "Con \\(r=1\\) la banca tiene fermo tutto, non presta niente, e i 1.000 € restano 1.000.",
+   anche="Il numero \\(1 \\div r\\) si chiama **moltiplicatore**. Nell'area euro la riserva obbligatoria è circa l'1% dei depositi. Se questo racconto bastasse, ogni euro ne farebbe nascere cento.\n#il moltiplicatore|1 ÷ 1%|100\nNei dati non succede: la moneta non segue le riserve in quel modo."),
+  quandono("Le banche centrali lo raccontano al contrario","Nel conto dei libri prima arriva il deposito, poi il prestito. La Banca d'Inghilterra nel 2014, e la Bundesbank, cioè la banca centrale tedesca, nel 2017 hanno spiegato che in pratica comincia tutto dal prestito.",
+   [("Ti prestano 1.000 €","la banca scrive due numeri nello stesso momento. Non li toglie dal conto di un altro cliente: è moneta nuova\n#hai sul conto||1.000 €\n#devi alla banca||1.000 €"),
+    ("Restituisci i 1.000 €","i due numeri si cancellano, e quella moneta non c'è più\n#sul conto|1.000 − 1.000|0 €\n#il debito|1.000 − 1.000|0 €"),
+    ("Può crearne quanta ne vuole?","no. Serve qualcuno che chieda un prestito e che possa restituirlo. La banca deve avere abbastanza soldi dei soci per coprire le perdite. E il tasso della banca centrale decide quanto costa")],
+   "Nel 2014 l'economista Richard Werner ha guardato i conti di una piccola banca tedesca mentre dava un prestito vero. Nessun altro conto era sceso. È un caso solo, e se ne discute. Quando i soldi vanno a un'altra banca, infatti, la prima deve comunque procurarsi le riserve per pagarla."),
+  spiega(("Quali sono i tre mestieri della moneta?",["**mezzo di scambio**: la dai e ricevi una cosa","**unità di conto**: i prezzi si scrivono in euro","**riserva di valore**: la tieni e la spendi dopo. Se i prezzi salgono, questo mestiere lo fa peggio"]),
+   ("Perché un foglio vale 50 €?",["la banca centrale ne controlla la quantità, e per legge si accetta","ognuno lo prende perché conta che lo prenderanno gli altri","se la fiducia finisce, finisce il valore: in Germania, a novembre 1923, un dollaro costava 4.200 miliardi di marchi"]),
+   ("Quando un numero sul telefono sarà della banca centrale?",["con l'**euro digitale**: come il contante, ma sul telefono, e con un limite a quanto puoi tenerne","il 10 dicembre 2026 Parlamento europeo e governi si sono accordati sulle regole. Manca il voto finale","la prova è prevista dal 2027. L'uso vero non prima del 2029, se la BCE decide di sì"]),
+   ("M1 sono i soldi pronti da spendere. M3 aggiunge quelli quasi pronti, come i depositi vincolati per poco: in tutto circa 17.764 miliardi. Che parte di M3 sono le banconote?",r"\dfrac{1.633}{17.764}","Circa il 9%","Le banconote sono sempre le stesse. Cresce il numero sotto.\n#su M1|1.633 ÷ 11.381|14%\n#su M3|1.633 ÷ 17.764|9%\nPiù larga è la misura della moneta, meno contano le banconote."))],
+ adesso="In tasca ho un foglio della banca centrale. Sul conto ho una promessa della mia banca.",scena=[['portafoglio','in tasca'],['telefono','sul conto',1],['banca','chi li fa?']],fonti=[MONETA,BANCONOTE,MASSE,INGHILTERRA,BUNDESBANK,WERNER,RISERVA,SCOTTI,DIGITALE,WEIMAR],
+ vero="Apri l'app della tua banca e leggi il saldo disponibile. Poi conta i soldi nel portafoglio. Di ogni 100 € che puoi spendere oggi, quanti sono di carta?")
 
 racconto('Ba1',1,"Siamo alla torre dell'orologio. Le lancette girano, e intanto i prezzi cambiano. Rally tiene 100 € in un cassetto, ed è sicuro che varranno sempre uguale.",
  ["dire quante cose comprano i tuoi soldi, oggi e tra vent'anni","calcolare due sconti, uno dopo l'altro","vedere quanto crescono i soldi su un conto, e se crescono più dei prezzi"])
