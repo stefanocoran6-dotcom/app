@@ -3,6 +3,11 @@ uso: python3 prepara.py <cartella con lezioni.json, corsi.json e testi/>"""
 import json,sys,os,re
 S=sys.argv[1].rstrip('/')+'/'; QUI=os.path.dirname(os.path.abspath(__file__))+'/'
 L=json.load(open(S+'lezioni.json',encoding='utf-8')); C={c['k']:c for c in json.load(open(S+'corsi.json',encoding='utf-8'))}
+# «900 €» non si spezza a fine riga: vale per titoli e frasi, non per 'd', che sono i titoli delle lezioni di prima e servono a ritrovarle
+unito=lambda o:re.sub(r'(?<=\d) (?=[€%])','\u00a0',o) if isinstance(o,str) else [unito(x) for x in o] if isinstance(o,list) else o
+for r in [*L,*(x for c in C.values() for x in c['cap'])]:
+    for q in('t','p','s','q','f','storia','sai'):
+        if q in r: r[q]=unito(r[q])
 # Entra nell'app un corso intero, in cui ogni lezione del programma ha il suo testo, oppure un capitolo solo, se è scritto in officina/capitoli.txt.
 SOLI={(r.split()[0],int(r.split()[1])) for r in open(QUI+'officina/capitoli.txt',encoding='utf-8') if r.strip() and r[0]!='#'}
 # i capitoli di livello università, e il capitolo da zero che li prepara (officina/livelli.txt)

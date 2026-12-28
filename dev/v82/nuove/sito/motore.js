@@ -9,7 +9,7 @@ import {patto} from './patto.js';
 import {palestra} from './palestra.js';
 import {ateneo} from './ateneo.js';
 import {appello} from './appello.js';
-import {matrioska,anni,tempo,uguaglianza} from './matrioska.js';
+import {matrioska,anni,tempo as scadenze,uguaglianza} from './matrioska.js';
 
 /* ---------- figure: sempre su fondo bianco, con i colori dell'app ---------- */
 const esc=t=>String(t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
@@ -104,8 +104,8 @@ const DIS={
     for(const R of r>0?[...V].reverse():C){const q=Math.min(Math.abs(r),R[1]);via.set(R,q);r-=Math.sign(r)*q}
     const riga=(R,k,i)=>h('div',{class:'fo-r','data-r':i,style:veste(K[k])},h('b',{},fmt(R[0],u)),h('i',{},h('i',{style:`width:${(R[1]/mx*100).toFixed(1)}%`},via.get(R)?h('i',{style:`width:${(via.get(R)/R[1]*100).toFixed(1)}%;${veste(K.g)}`}):null)),h('span',{},fmt(R[1],'n0')));
     return h('div',{class:'fo'},h('small',{},f.nv??'Chi vuole vendere',h('span',{},f.nq??'quante')),V.map((R,i)=>riga(R,'c',i+1)),h('div',{class:'fo-m','data-r':V.length+1},h('span',{},f.nm??'la differenza'),h('b',{},fmt(V.at(-1)[0]-C[0][0],u))),h('small',{},f.nc??'Chi vuole comprare',h('span',{},f.nq??'quante')),C.map((R,i)=>riga(R,'m',V.length+2+i)))},
-  // tappe in fila: [quando, che cosa, colore?]
-  tempo(f,c,h){return h('ol',{class:'ft'},f.tappe.map(([q,t,k],i)=>h('li',{'data-r':i+1,style:veste(K[k??'g'])},h('b',{},riempi(q,c)),h('span',{},riempi(t,c)))))},
+  // tappe in fila: [quando, che cosa, colore?]. Con f.date è la linea del tempo di un compito: che cosa arriva, e quando
+  tempo(f,c,h){return f.date?scadenze(f,c):h('ol',{class:'ft'},f.tappe.map(([q,t,k],i)=>h('li',{'data-r':i+1,style:veste(K[k??'g'])},h('b',{},riempi(q,c)),h('span',{},riempi(t,c)))))},
   chat(f,c,h){return h('div',{class:'fc'},f.m.map(([chi,t,mio])=>h('p',{class:mio?'io':''},chi&&h('small',{},chi),riempi(t,c))))},
   tabella(f,c,h){const[t,...r]=f.righe;return h('table',{class:'fx'},h('thead',{},h('tr',{},t.map(x=>h('th',{},x)))),h('tbody',{},r.map((z,i)=>h('tr',{'data-r':i+1},z.map((x,j)=>h(j?'td':'th',{},riempi(x,c)))))))},
   // dal totale a quello che resta: [voce, quanto si aggiunge o si toglie] oppure [voce, 'tot']
@@ -132,8 +132,8 @@ const DIS={
       const g=Math.atan2(y2-y1,x2-x1),p=(r,s)=>`${x2-r*Math.cos(g)+s*Math.sin(g)} ${y2-r*Math.sin(g)-s*Math.cos(g)}`;b+=`<path d="M${x1} ${y1}L${x2} ${y2}M${p(10,7)}L${x2} ${y2}L${p(10,-7)}" stroke-width="3.4"/>`;
       if(t){const mx=(x1+x2)/2,my=(y1+y2)/2;b+=oriz?tx(mx,sp>0?my+17:my-8,t,MEZZO+' style="font-size:12px;font-weight:600"'):tx(mx+(sp<0?-8:8),my+4,t,(sp<0?FINE:'')+' style="font-size:12px;font-weight:600"')}}
     f.nodi.forEach((n,i)=>{const r=riempi(n[0],c).split('\n'),due=r.length>1;b+=`<g data-r="${i+1}">${nodo(X(n)-LN/2,Y(n)-(due?23:20),LN,due?46:40,K[n[3]??'b'])}${due?tx(X(n),Y(n)-4,r[0],MEZZO+' style="font-size:13px;font-weight:600"')+tx(X(n),Y(n)+14,r[1],MEZZO+' style="font-size:15.5px"'):tx(X(n),Y(n)+5,r[0],MEZZO)}</g>`});return svg(W,H,b,f.lab??'Chi dà che cosa a chi')},
-  // i prezzi uno dentro l'altro, un cursore sugli anni, la linea del tempo di un compito
-  matrioska,anni,tempo
+  // i prezzi uno dentro l'altro, un cursore sugli anni
+  matrioska,anni
 };
 
 /* ---------- la lezione, una schermata alla volta ---------- */
