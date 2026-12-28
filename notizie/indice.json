@@ -1,11 +1,29 @@
 {
  "v": 1,
- "aggiornato": "2026-12-25",
+ "aggiornato": "2026-12-28",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-28-saldi-invernali-2027",
+   "data": "2026-12-28",
+   "cat": "Prezzi",
+   "titolo": "Saldi invernali dal 5 gennaio, ma il Codacons non vede il boom",
+   "nastro": "Saldi invernali al via dal 5 gennaio",
+   "numero": "5 gennaio",
+   "min": 3
+  },
+  {
+   "id": "2026-12-28-legge-chip-cina-trump",
+   "data": "2026-12-28",
+   "cat": "Stati Uniti",
+   "titolo": "Trump non firma la legge sui chip alla Cina, ma la lascia passare",
+   "nastro": "Chip alla Cina, la stretta Usa diventa legge",
+   "numero": "331 a 0",
+   "min": 3
+  },
   {
    "id": "2026-12-25-tregua-dazi-usa-cina",
    "data": "2026-12-25",

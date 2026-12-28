@@ -3,6 +3,167 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-28-saldi-invernali-2027",
+   "cat": "Prezzi",
+   "nastro": "Saldi invernali al via dal 5 gennaio",
+   "titolo": "Saldi invernali dal 5 gennaio, ma il Codacons non vede il boom",
+   "evid": "Saldi invernali dal 5 gennaio",
+   "sommario": "In quasi tutta Italia gli sconti di fine stagione cominciano martedì 5 gennaio 2027. Secondo il Codacons la spesa resterà sotto quella dell'anno scorso, dopo un Natale costoso.",
+   "numero": "5 gennaio",
+   "nota": "2 gennaio in Valle d'Aosta",
+   "didascalia": "Il giorno in cui cominciano i saldi invernali 2027 nella maggior parte delle regioni italiane",
+   "breve": [
+    "I saldi invernali cominciano sabato 2 gennaio 2027 in Valle d'Aosta e martedì 5 gennaio in quasi tutte le altre regioni; in provincia di Trento ogni negozio sceglie le proprie date.",
+    "Domenica 27 dicembre il Codacons, un'associazione di consumatori, ha stimato che con i saldi si spenderanno meno di 4,5 miliardi di euro, meno dell'anno scorso.",
+    "Lo sconto si calcola sul prezzo più basso che il negozio ha fatto nei 30 giorni prima dei saldi: è una regola in vigore dal 2023."
+   ],
+   "corpo": [
+    {
+     "h": "Quando cominciano",
+     "p": [
+      "I saldi sono gli sconti di fine stagione, che i negozi possono fare solo nei periodi decisi da ogni regione. Per l'inverno 2027 si parte sabato 2 gennaio in Valle d'Aosta e martedì 5 gennaio in quasi tutto il resto d'Italia.",
+      "Ci sono due eccezioni. In provincia di Bolzano la maggior parte dei comuni comincia il 5 gennaio, ma alcune località turistiche aspettano sabato 13 febbraio. In provincia di Trento non c'è una data unica: ogni negozio sceglie il proprio periodo, fino a un massimo di 60 giorni.",
+      "Nella maggior parte delle regioni i saldi durano circa due mesi."
+     ]
+    },
+    {
+     "h": "La stima del Codacons",
+     "p": [
+      "Domenica 27 dicembre il Codacons, un'associazione che difende i consumatori, ha diffuso le sue previsioni. Secondo l'associazione non ci sarà un boom di acquisti: il giro d'affari dei saldi dovrebbe restare sotto i 4,5 miliardi di euro, meno dell'inverno scorso e ancora lontano da prima della pandemia.",
+      "Il Codacons indica quattro motivi: i prezzi più alti, cioè l'**inflazione**, che riduce quello che le famiglie possono spendere; il costo del Natale, che secondo la sua stima è arrivato a 17,3 miliardi di euro tra regali, cibo, pranzi e viaggi; il Black Friday di novembre, che ha fatto anticipare molti acquisti; e i negozi online, che fanno promozioni tutto l'anno."
+     ]
+    },
+    {
+     "h": "Come si calcola lo sconto",
+     "p": [
+      "Dal 2023 una regola del Codice del consumo dice che, quando un negozio annuncia uno sconto, il prezzo di partenza deve essere il più basso che ha fatto nei 30 giorni precedenti. Il ministero delle Imprese ha chiarito che la regola vale anche per i saldi.",
+      "Facciamo un esempio. Una giacca costava 120 euro, ma a dicembre per qualche giorno è stata venduta a 100. Se nei saldi costa 75 euro, lo sconto va calcolato su 100: è del 25%, non del 37,5%."
+     ]
+    },
+    {
+     "h": "Cambi, difetti e pagamenti",
+     "p": [
+      "In negozio il cambio di un prodotto senza difetti non è obbligatorio per legge: dipende dal negozio. Se invece il prodotto è difettoso, il venditore deve ripararlo o sostituirlo, oppure ridurre il prezzo o restituire i soldi, anche se era in saldo.",
+      "Anche durante i saldi i negozi devono accettare i pagamenti con **carta di debito** e **carta di credito**."
+     ]
+    }
+   ],
+   "perche": "I saldi sono uno dei momenti in cui si spende di più nell'anno. Sapere come si calcola lo sconto aiuta a capire se un prezzo è davvero conveniente, e conoscere le regole su cambi e difetti evita brutte sorprese.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "Le previsioni del Codacons sui saldi invernali (27 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/27/codacons-i-saldi-invernali-rischiano-il-flop-pesano-inflazione-e-vendite-online_5efe6b5a-d666-493b-b60c-c1df5aa7119e.html"
+    },
+    {
+     "nome": "Affaritaliani",
+     "titolo": "La stima del Codacons sul giro d'affari dei saldi e sul costo del Natale (27 dicembre)",
+     "url": "https://www.affaritaliani.it/economia/saldi-invernali-2027-il-codacons-frena-le-aspettative-nessun-boom-di-acquisti-giro-daffari-sotto-i-45-miliardi.html"
+    },
+    {
+     "nome": "Confcommercio",
+     "titolo": "Il calendario dei saldi invernali regione per regione",
+     "url": "https://www.confcommercio.it/-/saldi-invernali-ai-nastri-di-partenza"
+    },
+    {
+     "nome": "Altroconsumo",
+     "titolo": "Date dei saldi 2027 e regole su cambi, difetti, prezzi e carte (23 dicembre)",
+     "url": "https://www.altroconsumo.it/vita-privata-famiglia/viaggi-tempo-libero/consigli/saldi-2027-consigli-acquisti-sicuri"
+    },
+    {
+     "nome": "Businessonline",
+     "titolo": "Le date per regione e le regole sui cambi e sul prezzo di partenza (20 dicembre)",
+     "url": "https://www.businessonline.it/news/saldi-invernali-2027-quando-iniziano-regione-per-regione-date-durata-e-regole-su-cambi-e-prezzi_n89876.html"
+    },
+    {
+     "nome": "Ministero delle Imprese e del made in Italy",
+     "titolo": "Le domande frequenti sugli annunci di riduzione di prezzo",
+     "url": "https://www.mimit.gov.it/it/assistenza/domande-frequenti/annunci-di-riduzione-di-prezzo-domande-frequenti-faq"
+    }
+   ],
+   "data": "2026-12-28"
+  },
+  {
+   "id": "2026-12-28-legge-chip-cina-trump",
+   "cat": "Stati Uniti",
+   "nastro": "Chip alla Cina, la stretta Usa diventa legge",
+   "titolo": "Trump non firma la legge sui chip alla Cina, ma la lascia passare",
+   "evid": "la legge sui chip",
+   "sommario": "Domenica 27 dicembre il presidente americano ha detto che non firmerà la legge che limita la vendita di chip avanzati alla Cina, ma non la bloccherà: entrerà in vigore il 1° gennaio. Pechino minaccia contromisure.",
+   "numero": "331 a 0",
+   "nota": "il voto alla Camera",
+   "didascalia": "Il risultato del voto con cui la Camera degli Stati Uniti ha approvato la legge sull'export di chip, lunedì 21 dicembre 2026",
+   "breve": [
+    "Domenica 27 dicembre Donald Trump ha detto che non firmerà la legge sui controlli all'export di chip, approvata all'unanimità dal Congresso, ma che la lascerà diventare legge.",
+    "La legge vieta di vendere alla Cina i chip più potenti di Nvidia per l'intelligenza artificiale e dà al Congresso più controllo sulle vendite degli altri; entrerà in vigore il 1° gennaio 2027.",
+    "La Cina ha minacciato contromisure. La legge riguarda anche l'Europa, perché spinge gli alleati degli Stati Uniti a limitare la vendita alla Cina delle macchine per fare chip."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa è successo",
+     "p": [
+      "Domenica 27 dicembre Trump ha scritto sul suo social, Truth, che non firmerà l'Export Controls Modernization Act del 2026, la legge che rende più severi i controlli sulla vendita all'estero di chip. Ha aggiunto però che non porrà il veto, cioè non la bloccherà.",
+      "Negli Stati Uniti, se il presidente non firma e non blocca una legge entro dieci giorni mentre il Congresso è al lavoro, questa diventa legge lo stesso. Così la legge varrà dal 1° gennaio 2027. Ancora giovedì 24 dicembre Trump aveva detto che l'avrebbe firmata."
+     ]
+    },
+    {
+     "h": "Che cosa prevede la legge",
+     "p": [
+      "Il Senato l'aveva approvata all'unanimità e la Camera lunedì 21 dicembre, con 331 voti a favore e nessuno contro.",
+      "La legge vieta di vendere alla Cina i chip Blackwell di Nvidia, tra i più potenti per l'intelligenza artificiale, e obbliga il governo ad avvisare il Congresso quando autorizza la vendita di altri chip avanzati. Prevede anche controlli contro il contrabbando di chip.",
+      "Una parte riguarda le macchine che servono a fabbricare i chip: spinge i paesi alleati a limitarne la vendita alla Cina. Tra i produttori c'è l'olandese ASML, una delle più grandi aziende europee. In Europa questa parte ha suscitato proteste."
+     ]
+    },
+    {
+     "h": "Perché Trump non la firma",
+     "p": [
+      "Secondo Trump la legge non serve, perché il governo ha già gli strumenti per controllare le vendite di chip, e danneggia molto i rapporti con la Cina. Il presidente ha anche detto che l'impegno della Cina a comprare più prodotti agricoli americani, come soia e grano, ormai è saltato."
+     ]
+    },
+    {
+     "h": "Che cosa succede adesso",
+     "p": [
+      "Il ministero del Commercio cinese aveva già avvertito che, se la legge fosse andata avanti, la Cina avrebbe preso contromisure. Secondo l'agenzia Reuters, Pechino valuta di limitare di più la vendita all'estero delle terre rare, metalli usati nell'elettronica e anche nelle macchine per fare i chip.",
+      "Mercoledì 23 dicembre Stati Uniti e Cina avevano allungato fino al 10 luglio 2027 la tregua sui dazi, le tasse sulle merci che arrivano dall'estero. Le prossime settimane diranno se la nuova legge cambierà i rapporti tra i due paesi."
+     ]
+    }
+   ],
+   "perche": "I chip sono dentro telefoni, computer e auto, e le regole su chi può venderli e a chi toccano anche le aziende europee. Da guardare ora è la risposta della Cina, soprattutto sulle terre rare.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "Trump annuncia che non firmerà la legge sui chip (27 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/27/trump-non-firmo-la-stretta-sui-controlli-ai-chip-danneggia-i-rapporti-con_4abe1a33-c47a-4f1e-824e-e59b9b8d25dd.html"
+    },
+    {
+     "nome": "AP, sul Korea Times",
+     "titolo": "Che cosa prevede la legge e quando entra in vigore (28 dicembre)",
+     "url": "https://www.koreatimes.co.kr/world/20261228/trump-says-he-wont-sign-chips-export-control-bill-but-it-will-become-law-without-him"
+    },
+    {
+     "nome": "ABC News",
+     "titolo": "Il voto al Congresso e le ragioni di Trump (27 dicembre)",
+     "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+    },
+    {
+     "nome": "Yahoo Finance",
+     "titolo": "Le tre parti della legge, le macchine per i chip e la reazione cinese (27 dicembre)",
+     "url": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html"
+    },
+    {
+     "nome": "Investing.com",
+     "titolo": "L'entrata in vigore il 1° gennaio e le terre rare (27 dicembre)",
+     "url": "https://it.investing.com/news/stock-market-news/trump-non-firmera-il-disegno-di-legge-sui-chip-per-la-cina-ma-lo-lascera-diventare-legge-3699029"
+    },
+    {
+     "nome": "Internazionale",
+     "titolo": "ASML e la protesta europea contro la legge americana (24 dicembre)",
+     "url": "https://www.internazionale.it/opinione/pierre-haski/2026/12/24/asml-chip-europa"
+    }
+   ],
+   "data": "2026-12-28"
+  },
+  {
    "id": "2026-12-25-tregua-dazi-usa-cina",
    "cat": "Commercio",
    "nastro": "Usa-Cina, tregua sui dazi fino a luglio",
