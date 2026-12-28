@@ -212,6 +212,7 @@ function verifica(){
  const materie=rotte.filter(r=>r.materia);
  assert.equal(materie.length,mappa100().materie.filter(m=>m.n).length);assert.equal(rotte.indexOf(materie.at(-1)),materie.length-1,'Le materie vengono prima dei percorsi di prima');
  assert.equal(new Set(rotte.map(r=>r.id)).size,57+materie.length);assert.equal(rotta79('una che non c’è').id,0);
+ let segnalibri=0;
  for(const r of rotte){
   // un obiettivo di prima con lo stesso nome di una materia adesso è quella materia
   if(rotte.find(x=>x.title===r.title)!==r){assert.equal(r.id,1);continue}
@@ -226,7 +227,8 @@ function verifica(){
   percorso(r,primo);
   // Scegli un passo fuori dal primo capitolo, preferendo un corso successivo.
   const attivita=passi.filter(e=>e.screen!=='lezione');
-  const e=attivita.find(a=>a.x.corso!==primo.x.corso)||attivita.find(a=>a.x!==primo.x)||attivita[0];
+  // Una materia nata tutta nuova ha solo stanze, senza gli esercizi di prima: allora il segnalibro va su una stanza più avanti.
+  const e=attivita.find(a=>a.x.corso!==primo.x.corso)||attivita.find(a=>a.x!==primo.x)||attivita[0]||passi.find(a=>a.x!==primo.x);
   assert.ok(e,r.title);
   if(!r.course&&!r.materia){
    // La posizione autonoma del corso non deve prevalere sul percorso attivo.
@@ -236,7 +238,7 @@ function verifica(){
   segna91(r,e);
   if(r.materia)qui100(e.x.corso.code,e.x.n); // aprire un passo dalla strada segna anche il posto
   riapri();
-  percorso(r,e);
+  percorso(r,e);segnalibri++;
  }
  // Il corso della home cambia insieme al prossimo passo, a obiettivo invariato.
  for(const id of [0,2,'all']){
@@ -253,7 +255,7 @@ function verifica(){
   completa(sequenza91(r));
   percorso(r,undefined);
  }
- console.log('OK · Home e corso allineati per 19 obiettivi, 35 corsi e Imparare tutto. Verificati 22 materie sulla mappa, 17 in quello di riserva, 55 segnalibri, tre cambi di corso e quattro percorsi conclusi.');
+ console.log(`OK · Home e corso allineati per 19 obiettivi, ${rotte.filter(r=>r.course).length} corsi, ${materie.length} materie e Imparare tutto. ${segnalibri} segnalibri, tre cambi di corso e quattro percorsi conclusi.`);
 
  // La mappa deve ricostruire gli edifici anche dai salvataggi precedenti.
  let capitoli=0;

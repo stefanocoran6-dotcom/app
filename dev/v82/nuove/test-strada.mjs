@@ -34,7 +34,7 @@ for(const [k,C] of Object.entries(strade)){
    for(const f of[ritratto(W.edificio,q,{alto}),cartolina(W,340,138,[[W.edificio,q,20]],{alto:74})]){const r=disegno(f,id);assert.equal(r.includes('clip-path="url(#p'),q>0&&q<1,id);if(W.insegna)assert.ok(r.includes(`resi/p/${W.insegna}.webp`),id+' senza insegna')}}
  });
 }
-assert.equal(Object.keys(strade).length,35);assert.equal(posti,269);
+assert.equal(Object.keys(strade).length,37);assert.equal(posti,280);
 for(const t of['allenati','news','coach','profilo']){const W=luogo(t);assert.ok(sagoma(W.edificio)&&W.nome,t);if(W.costume!=='-')vestito(W.costume,t);disegno(W.fondale(true),t)}
 for(const [t,o] of Object.entries(TIPO))assert.ok(RESI[o],`${t}: manca il disegno «${o}»`);
 
@@ -140,7 +140,10 @@ function verifica(){
  for(const e of cap1){fai([e]);const q=quota('Ba1',1);assert.ok(q>prima&&q<1,'Il colore non sale: '+q);prima=q}
  qui100('Ba1',1);riapri();assert.equal(capo('Ba1-1').tetto,'pronto');assert.ok(prossima100(1).prova,'Letto il capitolo, manca la prova');s2set({tetti100:{'Ba1-1':Date.now()}});riapri();assert.equal(capo('Ba1-1').tetto,'fatto');assert.equal(quota('Ba1',1),1);assert.equal(quota('Ba1',2),0);
  // chi aveva già studiato con le lezioni di prima trova il colore al suo posto
- vuoto();s2set({basi:cap1.flatMap(e=>e.nuova.chiavi)});riapri();assert.ok(quota('Ba1',1)>.9);
+ const diPrima=cap1.filter(e=>e.nuova.chiavi.length);assert.equal(diPrima.length,4);
+ vuoto();s2set({basi:diPrima.flatMap(e=>e.nuova.chiavi)});riapri();assert.ok(diPrima.every(e=>statoPasso91(e,s2get())===1));assert.ok(Math.abs(quota('Ba1',1)-.92*diPrima.length/cap1.length)<1e-9);
+ // e chi aveva finito il capitolo, prova compresa, lo ritrova finito e tutto a colori, anche se intanto sono arrivate lezioni nuove
+ s2set({tetti100:{'Ba1-1':Date.now()}});riapri();assert.equal(quota('Ba1',1),1);assert.ok(finito100(pagine100(1).find(p=>p.id==='Ba1-1'),s2get()));
  // una lezione che ne unisce due vale solo quando sono finite entrambe
  const doppia=tutte.find(e=>e.nuova.chiavi.length>1),riga=()=>{vaiStrada100(nav,doppia.x.corso.code,doppia.nuova.c);riapri();return capo(doppia.x.corso.code+'-'+doppia.nuova.c).righe.find(r=>r.id===doppia.id)};
  vuoto();s2set({basi:[doppia.nuova.chiavi[0]]});riapri();assert.equal(riga().fatta,false);s2set({basi:[...doppia.nuova.chiavi]});riapri();assert.equal(riga().fatta,true);assert.equal(riga().fioca,false);
