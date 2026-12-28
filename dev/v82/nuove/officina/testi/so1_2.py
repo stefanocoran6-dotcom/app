@@ -62,7 +62,7 @@ L('So1',2,1,
  vero="Apri l'app della banca e scorri dodici mesi. Scrivi le spese che non sono di tutti i mesi, con il mese accanto. Sommale e dividi per 12: è la cifra da mettere via. Poi cerca il mese in cui ne arrivano di più: è quello che ti serve controllare.")
 
 # ------------------------------------------------------------------ 2. quanti sono liberi domani
-ck(2800-600-300,1900); ck(1900+3200+3000,8100); ck(600*.16/12,8); ck(3000*.023*8/12,46); ck(46*.74,34.04); ck(3000*.16*8/12,320); ck(34.04/320,.1064,.0001)
+ck(2800-600-300,1900); ck(1900-400,1500); ck(1500/20,75); ck(1900+3200+3000,8100); ck(600*.16/12,8); ck(3000*.023*8/12,46); ck(46*.74,34.04); ck(3000*.16*8/12,320); ck(34.04/320,.1064,.0001)
 ck(1700-500,1200); ck(1200+1500,2700); ck(3400-1100,2300); ck(3400+4100+5000,12500); ck(1700+1500+2800,6000)
 from datetime import date as _d,timedelta as _t
 assert _d(2027,3,10)+_t(32)==_d(2027,4,11)
@@ -108,7 +108,7 @@ L('So1',2,2,
    ("Hai 4.000 € sul conto, 1.300 già promessi, e 2.500 con 32 giorni di preavviso. Quanti ne hai liberi domani, e quanti tra 32 giorni?",r"4.000-1.300","2.700 € domani","Prima togli i promessi, poi aggiungi quelli che arrivano.\n#domani|4.000 − 1.300|2.700 €\n#tra 32 giorni|2.700 + 2.500|5.200 €"))],
  adesso="Non chiedo quanto ho. Chiedo quanti posso usarne domani.",scena=[['telefono','9.000 €'],['lucchetto','8 mesi'],['auto','si ferma',1]],serve="Ba1.2.2",
  fonti=[ABI,VINC,USURA,KVW],
- vero="Prendi il telefono e apri l'app della banca. Guarda il saldo, poi gli addebiti in arrivo nei prossimi sette giorni. Fai la sottrazione e scrivi il numero su un foglio. Se hai un deposito, cerca nel contratto la parola «preavviso» e scrivi i giorni accanto alla cifra.")
+ vero="Apri l'app della banca. Dal saldo togli i pagamenti che partono prima del prossimo stipendio, e la cifra che vuoi tenere per gli imprevisti. Dividi per i giorni che mancano: è quanto ti resta, al giorno. Con la paghetta funziona uguale. Se le tue entrate cambiano, conta fino al prossimo incasso sicuro.")
 
 # ------------------------------------------------------------------ 3. debito e risparmi insieme
 K=lambda q,i,r,t=0:q*(i-r*(1-t))
@@ -148,8 +148,8 @@ L('So1',2,3,
   quandono("Quando l'ordine cambia","L'idea è sempre quella: guardare i due tassi, e che cosa succede se i soldi finiscono.",
    [("Un debito a tasso zero","Mettiamo 2.500 € senza interessi e senza spese, e risparmi al 2%.\n#se aspetti, in un anno ricevi|2.500 × 2%|50 €\nQui non c'è fretta di chiuderlo. Basta pagare ogni rata il giorno giusto."),
     ("La carta che si ricarica","Prova con i tassi medi della fine del 2026, 16,50% per la carta e 0,40% per il conto.\n#paghi, su 1.000 €|1.000 × 16,50%|165 €\n#ricevi|1.000 × 0,40%|4 €\n#ti costa|165 − 4|161 €"),
-    ("Un debito che costa poco","Prova con un mutuo al 3% e un deposito al 2,72%, con la tassa del 26%.\n#ricevi, su 1.000 €|1.000 × 2,72% × (1 − 26%)|20,13 €\n#paghi|1.000 × 3%|30 €\n#ti costa|30 − 20,13|9,87 €\nPer meno di 10 € l'anno, tenersi 1.000 € liberi può valere la pena. E sul mutuo della prima casa c'è di solito uno sconto sulle tasse, che qui non è contato."),
-    ("Hai già chiuso tutto","Allora la rete si rifà subito, prima degli altri obiettivi. I soldi della vecchia rata sono già abituati a uscire: falli andare lì.")],
+    ("Un debito che costa poco","Prova con un mutuo al 3% e un deposito a durata fissa al 2,72%, con la tassa del 26%.\n#ricevi, su 1.000 €|1.000 × 2,72% × (1 − 26%)|20,13 €\n#paghi|1.000 × 3%|30 €\n#ti costa|30 − 20,13|9,87 €\nPer meno di 10 € l'anno, tenersi 1.000 € da parte può valere la pena. E sul mutuo della prima casa c'è di solito uno sconto sulle tasse, che qui non è contato."),
+    ("Hai già chiuso tutto","Allora la rete si rifà subito, prima degli altri obiettivi. I soldi della vecchia rata adesso sono liberi: ogni mese mettili lì.")],
    "Avere insieme debito e risparmi sembra strano, e gli economisti lo chiamano «enigma». Greene e Stavins (Federal Reserve, 2022) hanno guardato un gruppo di americani: nel 2019 più di quattro su dieci avevano tutti e due. Una spiegazione è semplice: quei soldi servono per le bollette del mese. Se sia prudenza o abitudine è ancora discusso."),
   spiega(("Che cos'è la priorità?",["quello che paghi per primo","serve quando i soldi non bastano per tutto"]),
    ("Perché tenere risparmi e debito insieme costa?",["il debito ti chiede molto più di quanto il risparmio ti dà","paghi tu la differenza tra i due tassi"]),

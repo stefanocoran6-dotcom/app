@@ -2,7 +2,8 @@
 DA RIGUARDARE OGNI GENNAIO: contributi, scaglioni, detrazioni, addizionali, TFR.
 Al 24 dicembre 2026 la manovra 2027 è passata alla Camera (22 dicembre) e aspetta il voto del Senato: porta il secondo scaglione da 50.000 a 55.000 €, solo per il 2027.
 Il costo per l'azienda è 39.215 € e non 39.365: lo 0,5% che si toglie dal TFR è già dentro il 23,81% di contributi, quindi contarlo nel TFR lo conterebbe due volte. Così il TFR è 2.072 € in tutto il corso.
-Lezioni 5 e 6: durata dei contratti a termine e della prova, aliquote di apprendisti e collaboratori, NASpI; imposta dell'1% sui premi e limite di 1.000 o 2.000 € per i benefit, che valgono fino al 2027; buoni pasto."""
+Lezioni 5 e 6: durata dei contratti a termine e della prova, aliquote di apprendisti e collaboratori, NASpI; imposta dell'1% sui premi e limite di 1.000 o 2.000 € per i benefit, che valgono fino al 2027; buoni pasto.
+Lezione 7: scaglioni e detrazioni del cedolino, rate delle addizionali, scadenza del conguaglio, sentenze sui cinque anni per chiedere i soldi che mancano."""
 from scrivi import *
 CONTRIBUTI=("Centro Fiscale, «Contributi INPS in busta paga 2026»","https://centrofiscale.com/contributi-inps-busta-paga-2026/")
 DETRAZIONI=("Ipsoa, «Detrazioni lavoro dipendente: come si calcolano»","https://www.ipsoa.it/guide/detrazioni-lavoro-dipendente-calcolano")
@@ -49,6 +50,20 @@ PASTO=("Informazione Fiscale, «Buoni pasto: che cosa cambia con la legge di bil
 COEFF=("Centro Fiscale, «Coefficienti di trasformazione 2027»","https://centrofiscale.com/coefficienti-di-trasformazione-2027-pensioni/")
 KLEVEN=("Kleven e Waseem, «Using Notches to Uncover Optimization Frictions and Structural Elasticities», Quarterly Journal of Economics, 2013","https://ideas.repec.org/a/oup/qjecon/v128y2013i2p669-723.html")
 WALDFOGEL=("American Economic Association, su «The Deadweight Loss of Christmas» di Waldfogel, 1993","https://www.aeaweb.org/research/did-holiday-gift-giving-just-create-loss")
+# le fonti della lezione 7, riviste a dicembre 2026
+PROSPETTO=("Legge 5 gennaio 1953, n. 4, sul prospetto di paga, su Normattiva","https://www.normattiva.it/eli/stato/LEGGE/1953/01/05/4/CONSOLIDATED")
+PROSPETTO2=("EC News, «La consegna del prospetto di paga»","https://www.ecnews.it/lavoro/speciale-della-settimana/consegna-prospetto-paga/")
+CONGUAGLIO=("Quotidianopiù, «Conguaglio fiscale 2026»","https://www.quotidianopiu.it/dettaglio/16860523/conguaglio-fiscale-2026-il-reddito-da-assoggettare")
+CONGUAGLIO2=("PMI.it, «Conguaglio di fine anno in busta paga: regole e scadenze»","https://www.pmi.it/economia/lavoro/348063/conguaglio-fine-anno-busta-paga-regole-scadenze.html")
+RATE=("INPS, «Addizionali IRPEF regionali e comunali»","https://www.inps.it/it/it/dettaglio-approfondimento.schede-informative.53546.pensioni-addizionali-irpef-regionali-e-comunali.html")
+RATE2=("Legge in Chiaro, «Addizionali IRPEF in busta paga»","https://leggeinchiaro.it/addizionali-irpef-regionali-comunali-busta-paga/")
+CINQUEANNI=("Ipsoa, «Crediti di lavoro: la prescrizione decorre dalla fine del rapporto», sulla sentenza 26246/2022 della Cassazione","https://www.ipsoa.it/documents/quotidiano/2023/01/09/crediti-lavoro-prescrizione-decorre-cessazione-rapporto-lavoro")
+CINQUEANNI2=("Fisco e Tasse, «Prescrizione dei crediti dei dipendenti»","https://www.fiscoetasse.com/rassegna-stampa/32907-prescrizione-crediti-dei-dipendenti-scatta-dalla-fine-del-rapporto-di-lavoro.html")
+LEGGERE=("Il Post, «Come si legge una busta paga», 13 giugno 2025","https://www.ilpost.it/2025/06/13/come-si-legge-busta-paga/")
+LEGGERE2=("Money.it, «Come leggere la busta paga»","https://www.money.it/Come-leggere-la-busta-paga")
+VENTISEI=("Money.it, «Perché in busta paga ci sono 26 giorni lavorativi»","https://www.money.it/busta-paga-sai-perche-ci-sono-solo-26-giorni-lavorativi")
+VENTISEI2=("Leggi Oggi, «Busta paga: permessi e assenze»","https://www.leggioggi.it/busta-paga-permessi-assenze/")
+JONES=("Jones, «Inertia and Overwithholding», American Economic Journal: Economic Policy, 2012","https://econpapers.repec.org/RePEc:aea:aejpol:v:4:y:2012:i:1:p:158-85")
 
 # ------------------------------------------------------------------ 1. dal costo dell'azienda al netto
 RAL=30000; CI=.0919*RAL; IMP=RAL-CI; DLAV=1910+1190*(28000-IMP)/13000+65; IRP=.23*IMP-DLAV-1000; ADD=15000*.0123+(IMP-15000)*.0158+IMP*.008; NET=IMP-IRP-ADD; CA=.2381*RAL; TF=RAL/13.5-.005*RAL; K=RAL+CA+TF
@@ -298,9 +313,74 @@ L('Ba1',3,6,
  adesso="Non chiedo solo quanto. Chiedo come me lo danno.",scena=[['cento','aumento?'],['coppa','premio?',1],['regalo','buoni?']],serve="Ba1.3.5",fonti=[COEFF,KLEVEN,WALDFOGEL],
  vero="Chiedi all'ufficio del personale quanti benefit hai già ricevuto quest'anno, e qual è il tuo limite. Se non lavori, chiedilo a qualcuno che ha un contratto.")
 
+# ------------------------------------------------------------------ 7. il cedolino
+# il mese col permesso: si rifà il conto dell'anno con 177,51 € di lordo in meno, e tutta la differenza va in questo mese. Le cifre stampate sono in euro tondi
+GIORNO=RAL/13/26; ck(GIORNO,88.76); ck(NET-_netto(RAL-2*GIORNO),105.53,.02); ck(NET/13,1802,.1); ck(2308/26,88.77); ck(88.77*2,177.54)
+ck(2308-178,2130); ck(2130*.0919,196,.5); ck(2308*.0919,212,.5); ck(2130-196,1934); ck(1934*.23,445,.5); ck((1910+1190*(28000-IMP)/13000+1065)/13,234,.5); ck(2308-212-482+234-46,1802); ck(1934-445+249-42,1696); ck(482-234+46,294); ck(445-249+42,238); ck(178-16-56,106); ck(2130/13.5-2130*.005,147,.5); ck(2308/173,13.34); ck(13.34*8,106.72)
+ck(1900*.0919,175,.5); ck(1900-175,1725); ck(1725*.23,397,.5); ck((1910+1190*(28000-1900*13*.9081)/13000+1000)/13,263,.5); ck(1900-175-397+263,1591); ck(1591-27,1564); ck(1900/13.5-1900*.005,131,.5); ck(131*11,1441); ck(1441+3*131,1834)
+ck(1560/26,60); ck(180*.9081*(1-.23-1190/13000-.0158),108.3,.1); ck(200*13-2480,120); ck(28000*.23+12000*.33-2*4600,1200); ck(28000*.23+5000*.33-33000*.23,500)
+L('Ba1',3,7,
+ scommetti("A Marco arrivano in media 1.802 € al mese. A maggio ne arrivano 1.696, cioè 106 in meno. Quel mese ha preso due giorni di permesso non pagato.","Quanto gli ha tolto l'azienda dal lordo, cioè dalla paga prima di contributi e tasse?",
+  ["Circa 60 €","Proprio 106 €","Circa 178 €"],2,"Circa 178 €. Se il lordo scende, scendono anche contributi e tasse. Per questo in tasca ne mancano solo 106.",esito="Dal lordo mancano"),
+ guarda(fig('foglio',titolo="Cedolino di maggio",schermo=["Marco · livello 4 · 40 ore","1.696 €","netto"],righe=[["Retribuzione","2.308 €"],["Permesso, 2 giorni","−178 €",'meno'],["Contributi, su 2.130 €","−196 €",'sez'],["IRPEF, su 1.934 €","−445 €"],["Detrazioni","+249 €"],["Addizionali","−42 €"],["Netto","1.696 €",'tot'],["TFR del mese","147 €"],["Ferie che restano","14 giorni"]]),None,None),
+ fai('documento',None,"Trova le righe giuste sul cedolino di Tullio","-",parti=[
+  dict(x="Tullio ha cominciato a lavorare l'anno scorso. A gennaio gli arrivano 27 € in meno di novembre. Ogni riga ha due cifre: prima novembre, poi gennaio.",meta="Tocca la riga che ha fatto scendere il netto",
+   fatto="Sono le addizionali, le imposte per Regione e Comune. Si pagano l'anno dopo, a rate. Nel suo primo anno di lavoro non c'erano, da gennaio sì.",
+   indizi=dict(titolo="Novembre → gennaio",righe=[
+    ["Retribuzione del mese","1.900 → 1.900",0,"È uguale: nessuna assenza e nessuno straordinario."],
+    ["Contributi INPS","−175 → −175",0,"La retribuzione è la stessa, quindi anche i contributi."],
+    ["IRPEF","−397 → −397",0,"È uguale: l'imposta sul reddito non è cambiata."],
+    ["Detrazioni","+263 → +263",0,"Lo sconto sull'imposta è lo stesso."],
+    ["Addizionali","0 → −27",1,"Prima era zero. È l'unica riga nuova.\n#il netto scende di|1.591 − 1.564|27 €"],
+    ["Netto","1.591 → 1.564",0,"È cambiato, ma è il risultato. La causa sta in una riga più in alto."]])),
+  dict(x="Adesso guarda solo gennaio. Tullio vuole sapere tre cose: quanti giorni di ferie ha ancora, quanto TFR ha messo via questo mese, e su che cifra paga l'IRPEF.",meta="Tocca le tre righe che rispondono a Tullio",
+   fatto="Ha ancora 11 giorni di ferie, 131 € di TFR del mese, e paga l'IRPEF su 1.725 €. Le righe con un nome simile dicono un'altra cosa.",
+   indizi=dict(titolo="Gennaio",righe=[
+    ["Imponibile previdenziale","1.900 €",0,"Su questa cifra si contano i contributi. L'IRPEF si conta dopo averli tolti."],
+    ["Contributi INPS","−175 €",0,"È quello che va all'INPS per la pensione."],
+    ["Imponibile fiscale","1.725 €",1,"È quello che resta tolti i contributi. Su questo si conta l'IRPEF.\n#tolti i contributi|1.900 − 175|1.725 €"],
+    ["Netto","1.564 €",0,"È quello che arriva sul conto."],
+    ["Ferie prese nel mese","2 giorni",0,"Questi li ha già usati."],
+    ["Ferie che restano","11 giorni",1,"Sono i giorni che può ancora prendere."],
+    ["TFR del mese","131 €",1,"È la parte messa via a gennaio: la riceve quando lascia il lavoro."],
+    ["TFR messo via finora","1.834 €",0,"È la somma di tutti i mesi, non solo di gennaio."]]))]),
+ domanda("Nadia guadagna 1.560 € lordi al mese. Prende tre giorni di permesso non pagato. Nel suo contratto la paga di un giorno è quella del mese divisa per 26. Il netto scende di 108 €. Il conto torna?",
+  [("Sì: dal lordo ne mancano 180",1),("Sì: dal lordo ne mancano 108","-"),("No: dovevano mancarne 180","-")],"-","-"),
+ nome("Cedolino","-",
+  [("maggio",r"\A{1.696}=\B{2.130}-\C{196}-\C{238}"),("con le lettere",r"\A{N}=\B{L}-\C{C}-\C{T}")],
+  [("N","il netto: quello che arriva sul conto"),("L","il lordo del mese, dopo assenze e straordinari"),("C","i contributi che paghi tu"),("T","le imposte: IRPEF meno detrazioni, più addizionali")],
+  "Se il lordo cambia, cambiano anche le altre tre righe.",
+  esame=[("cedolino, busta paga, prospetto di paga","payslip, pay statement"),("imponibile: la cifra su cui si conta un'imposta o un contributo","taxable base"),("trattenute: quello che l'azienda toglie e versa per te","withholdings, deductions"),("conguaglio di fine anno","year-end tax adjustment")],
+  regole=dict(anno=2026,x=["L'azienda deve darti il cedolino quando ti paga, su carta o online.","Conguaglio: l'azienda lo fa entro il 28 febbraio dell'anno dopo, quasi sempre a dicembre. Se lasci il lavoro prima, lo fa con l'ultima paga.","Addizionali: quelle dell'anno prima si pagano a rate, di solito undici, da gennaio a novembre. Il Comune può chiedere anche un anticipo, da marzo.","I soldi che mancano si possono chiedere per 5 anni. Per molti contratti delle aziende private si contano da quando lasci il lavoro, dice la Cassazione dal 2022. Prima lo scrivi, più è facile."],fonti=[PROSPETTO,PROSPETTO2,CONGUAGLIO,CONGUAGLIO2,RATE,RATE2,CINQUEANNI,CINQUEANNI2])),
+ piana=d3("Sul cedolino leggi: retribuzione 1.200 €, contributi 110 €, imposte 90 €. Quanto ti arriva sul conto?",
+  [("1.000 €",1),("1.090 €","-"),("1.400 €","-")],"-"),
+ tosta=d3("L'azienda ti ha trattenuto 200 € di imposta per ognuno dei 13 stipendi. A dicembre rifà il conto: l'imposta giusta dell'anno è 2.480 €. Che cosa trovi sul cedolino?",
+  [("120 € in più",1),("120 € in meno","-"),("Niente: hai già pagato","-")],"-","-"),
+ fondo=[perche("Perché a dicembre il netto cambia?",["ci sono solo gli **scaglioni**: fino a una soglia si paga poco, su quello che passa la soglia si paga di più","ogni mese l'azienda conta l'imposta come se tutti i mesi fossero uguali a quello","l'imposta vera però si conta una volta sola, sulla somma dell'anno"],
+   [(r"T(Y)","l'imposta di un anno, T, quando in un anno guadagni Y. Ogni euro in più paga la stessa percentuale di prima, o una più alta: una funzione così si chiama **convessa**"),
+    (r"\dfrac{T(12\,x_m)}{12}","la trattenuta del mese m. L'azienda prende il tuo mese, \\(x_m\\), lo ripete dodici volte, conta l'imposta di quell'anno immaginario e ne prende un dodicesimo"),
+    (r"T(z)\ge T(Y)+t\,(z-Y)","chiama z uno di questi anni immaginari, cioè dodici volte un mese, e t la percentuale sull'ultimo euro di Y. Se z è più alto di Y, i nuovi euro pagano almeno t. Se è più basso, gli euro che togli pagavano al massimo t"),
+    (r"\frac{1}{12}\sum z_m=Y","fai la media dei dodici mesi. In media i dodici anni immaginari fanno proprio Y, quindi il pezzo con \\(z-Y\\) si annulla"),
+    (r"\frac{1}{12}\sum T(12\,x_m)\ge T(Y)","la somma delle dodici trattenute è uguale o più grande dell'imposta dell'anno. È la **disuguaglianza di Jensen**: la differenza torna con il conguaglio")],
+   "Prova con un anno di due mesi soli. Per esempio, ogni mese si paga il 10% fino a 1.000 € e il 30% su quello che passa. In un anno così la soglia è 2.000 €. Mettiamo un mese da 500 € e uno da 1.500.\n#il primo mese|500 × 10%|50 €\n#il secondo mese|1.000 × 10% + 500 × 30%|250 €\n#+trattenuti in tutto|50 + 250|300 €\nAdesso rifai il conto sull'anno intero: non passa la soglia.\n#guadagnati|500 + 1.500|2.000 €\n#l'imposta giusta|2.000 × 10%|200 €\n#tornano indietro|300 − 200|100 €",
+   "Se i due mesi fossero uguali, 1.000 € e 1.000 €, non tornerebbe niente. E lo stesso quando sono diversi ma restano nello stesso scaglione, per esempio 400 € e 800.\n#mese per mese|400 × 10% + 800 × 10%|120 €\n#sull'anno|(400 + 800) × 10%|120 €",
+   anche="**Nella realtà il conguaglio può anche chiedere soldi.** Qui ci sono solo gli scaglioni. Sul cedolino vero ci sono anche le detrazioni, che scendono quando il reddito sale. Se durante l'anno te ne hanno date troppe, a dicembre una parte la restituisci."),
+  quandono("Due aziende, e nessuna vede l'altra","Il conguaglio funziona se una sola azienda vede tutto il tuo anno. Mettiamo due lavori, con 20.000 € tassabili ciascuno. Nel 2026 l'IRPEF è il 23% fino a 28.000 €, poi il 33%. Contiamo solo gli scaglioni.",
+   [("Quello che vedono le due aziende","ognuna vede metà del reddito, per esempio 20.000 €, e si ferma al primo scaglione, al 23%\n#ogni azienda trattiene|20.000 × 23%|4.600 €\n#in tutto|4.600 × 2|9.200 €"),
+    ("Quello che vede lo Stato","un reddito solo, che passa la soglia: per esempio due volte 20.000 €, con il 23% fino a 28.000 € e il 33% sopra\n#in tutto|20.000 × 2|40.000 €\n#fino alla soglia|28.000 × 23%|6.440 €\n#sopra la soglia|(40.000 − 28.000) × 33%|3.960 €\n#l'imposta giusta|6.440 + 3.960|10.400 €"),
+    ("Quello che manca","si paga con la dichiarazione dei redditi, l'anno dopo. Per esempio, qui l'imposta giusta è 10.400 € e ne hanno trattenuti 9.200\n#da pagare|10.400 − 9.200|1.200 €"),
+    ("Hai cambiato azienda a metà anno","succede la stessa cosa. Ma puoi dare alla nuova la **CU**, il foglio con quello che ti ha pagato la vecchia, e chiedere un conguaglio solo")],
+   "In più, le due aziende possono darti tutte e due lo stesso sconto per chi lavora: anche quello in parte si restituisce. Se hai due lavori, metti da parte qualcosa ogni mese. Così l'anno dopo i soldi ci sono."),
+  spiega(("Che cos'è il conguaglio?",["il conto dell'anno rifatto alla fine, tutto insieme","se hai pagato troppo ti torna una parte, se hai pagato poco ti tolgono la differenza"]),
+   ("Perché mese per mese si può pagare troppo?",["un mese ricco sembra un anno ricco, e paga la percentuale più alta","un mese povero paga poco, ma non restituisce quello che il mese ricco ha pagato in più"]),
+   ("Che cosa è ancora discusso?",["se convenga pagare troppo durante l'anno. Il rimborso fa piacere, ma è un prestito senza interessi allo Stato","negli Stati Uniti Damon Jones, nel 2012, ha contato che più di tre contribuenti su quattro ricevono un rimborso. Pochi correggono subito la trattenuta: per lui conta molto l'inerzia, cioè restare dove si è","altri la vedono come un modo per mettere via soldi senza pensarci"]),
+   ("Due lavori nello stesso anno: 15.000 € e 18.000 € tassabili. Ogni azienda trattiene il 23%. Sopra i 28.000 € l'aliquota è il 33%. Quanto resta da pagare, contando solo gli scaglioni?",r"(33.000-28.000)\times(0{,}33-0{,}23)","500 €","Prima somma i due redditi, poi confronta.\n#insieme|15.000 + 18.000|33.000 €\n#hanno trattenuto|33.000 × 23%|7.590 €\n#sopra la soglia|33.000 − 28.000|5.000 €\n#l'imposta giusta|28.000 × 23% + 5.000 × 33%|8.090 €\n#da pagare|8.090 − 7.590|500 €"))],
+ adesso="Se il netto cambia, parto dalle righe in mezzo.",scena=[['cedolino','maggio'],['calcolatrice','mancano 106 €',1]],serve="Ba1.3.6",fonti=[LEGGERE,LEGGERE2,VENTISEI,VENTISEI2,DIVISORE,JONES],
+ vero="Prendi il tuo ultimo cedolino, o fattene mostrare uno. Trova tre righe: il netto, le ferie che restano, il TFR del mese. Se una non la trovi, scrivi all'ufficio paghe e chiedi come si chiama lì.")
+
 # ---- l'ingresso del capitolo e le consegne degli esercizi
 racconto('Ba1',3,"Marco ha un contratto da 30.000 € l'anno. Sul conto gli arrivano in media 1.802 €, per 13 stipendi. Sale all'ufficio paghe, dove lavora Rally, a chiedere dov'è finito il resto.",
- ["passare da quanto spende l'azienda a quanto arriva a te","calcolare quanto ti resta di un aumento","confrontare due offerte con mensilità diverse"])
+ ["passare da quanto spende l'azienda a quanto arriva a te, e trovare la riga giusta sul cedolino","calcolare quanto ti resta di un aumento","confrontare due offerte con mensilità diverse"])
 consegna('Ba1-3-1',"Tocca le 3 righe che Marco ritroverà più avanti","È la sua busta paga di un mese: ogni cifra è quella di un anno, divisa per 13 stipendi. Tre righe non arrivano sul conto adesso. Le ritroverà come pensione, o quando lascia il lavoro.")
 consegna('Ba1-3-2',"Alza il reddito finché, in media, Marco paga il 25%","Il reddito riempie un bicchiere alla volta, e ogni bicchiere ha la sua percentuale. La media è tutta l'imposta, divisa per tutto il reddito.","in media 25%")
 consegna('Ba1-3-3',"Trova tre numeri, uno alla volta","Fai il conto, poi porta il cursore vicino al risultato: dopo il terzo numero hai finito. Il TFR di un anno è il lordo diviso 13,5, meno lo 0,5% del lordo. Poi cresce ogni anno: 1,5%, più tre quarti dell'aumento dei prezzi.")

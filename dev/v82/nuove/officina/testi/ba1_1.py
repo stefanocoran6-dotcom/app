@@ -1,7 +1,9 @@
 """Ba1, capitolo 1, «I soldi nel tempo». La torre dell'orologio. È il primo capitolo dell'app: la prima lezione è la prima cosa che vede chiunque.
 L'apertura dell'app fa la stessa domanda della lezione 1 (100 €, il caffè da 1 a 2 €, da 0 a 100, risposta 50): se si cambia qui, si cambia anche là.
 Che cosa invecchia: l'imposta del 26% sugli interessi (lezione 4) e la regola dei 30 giorni sugli sconti (lezione 2).
-Lezione 5: le banconote e M1 (BCE, ottobre 2026), il limite dei contanti (dal 10 luglio 2027 c'è anche il tetto europeo), a che punto è l'euro digitale."""
+Lezione 5: le banconote (BCE, ottobre 2026), M1 (agosto 2026) e M3 (luglio 2026), a che punto è l'euro digitale.
+Lezione 6: il limite dei contanti (dal 10 luglio 2027 c'è anche il tetto europeo) e la multa per chi rifiuta la carta.
+Lezione 7: l'inflazione dei cinque gruppi di famiglie (Istat, terzo trimestre 2026) e quella percepita (BCE, febbraio 2026). L'anno con i quattro rincari è inventato."""
 from scrivi import *
 BCE=("Banca centrale europea, «Cos'è l'inflazione?»","https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_inflation.it.html")
 ISTAT=("Istat, «Gli indici dei prezzi al consumo», nota informativa, 23 febbraio 2026","https://www.istat.it/wp-content/uploads/2026/02/NOTA_INFORMATIVA_PANIERE_2026-1.pdf")
@@ -12,7 +14,7 @@ ADULTI=("Banca d'Italia, «Tu e l'economia. Educazione finanziaria per adulti»"
 QUADERNI=("Banca d'Italia, quaderni didattici per le superiori, «Tutti per uno, economia per tutti», guida per gli insegnanti","https://www.bancaditalia.it/pubblicazioni/quaderni-didattici/tuttixuno/72447E_GUIDA_INSEGNANTI_SUPERIORI.pdf")
 IMPOSTA=("Agenzia delle Entrate, circolare 19/E del 27 giugno 2014","https://www.agenziaentrate.gov.it/portale/documents/20143/298850/Circolare+n19E+del+27+giugno+2014_Cir19e+del+27+06+14.pdf/429c76f6-6236-4071-79ae-65af4aadd134")
 ISTR730=("Agenzia delle Entrate, istruzioni del modello 730/2026","https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_2026_istruzioni_agg-13-05-2026")
-# le fonti della lezione 5, tutte riviste a dicembre 2026
+# le fonti delle lezioni 5, 6, 7 e 8, tutte riviste a dicembre 2026
 CONTANTI=("Money.it, «Quanto si può pagare in contanti? I limiti massimi per il 2026»","https://www.money.it/limite-pagamento-contanti-quanto-si-puo-pagare-o-versare")
 TETTOUE=("Investire Oggi, «Limite contanti: regole nazionali o UE?», sul regolamento (UE) 2024/1624","https://www.investireoggi.it/limite-contanti-2025-regole-nazionali-o-ue/")
 RATE=("Federazione Italiana Pallacanestro, «Limite utilizzo contante 2024»: riporta la risposta del Ministero dell'Economia sulle rate","https://sportellofiscalelegale.fip.it/wp-content/uploads/2024/01/20240110_Fip_News-Limite-utilizzo-contante-2024.pdf")
@@ -31,6 +33,24 @@ RISERVA=("Banca d'Italia, la riserva obbligatoria nell'Eurosistema","https://www
 FUORI=("BCE, «The international role of the euro», giugno 2021: quante banconote stanno fuori dall'area euro","https://www.ecb.europa.eu/press/other-publications/ire/html/ecb.ire202106~a058f84c61.en.html")
 SCOTTI=("Banca d'Italia, intervento di Chiara Scotti, 25 settembre 2026: il contante è la sola moneta della banca centrale che tutti possono usare","https://www.bancaditalia.it/pubblicazioni/interventi-direttorio/int-dir-2026/20260925-scotti/")
 DIGITALE=("Commissione europea, l'accordo sull'euro digitale, 10 dicembre 2026","https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2481")
+LIVELLI=("BCE, allegato agli andamenti monetari di luglio 2026 (copia della Banque de France): M1 a 11.293 miliardi, M3 a 17.614. Trading Economics dà M1 a 11.293 miliardi anche ad agosto","https://www.banque-france.fr/system/files/2026-08/ecb-monetary-development-202607_annex_en.pdf")
+FITD=("Fondo interbancario di tutela dei depositi, opuscolo informativo","https://www.fitd.it/Content/public/FITD_opuscolo_informativo_cosa_facciamo.pdf")
+RIFIUTO=("Brocardi, codice penale, articolo 693: rifiuto di monete aventi corso legale","https://www.brocardi.it/codice-penale/libro-terzo/titolo-i/capo-i/sezione-iii/art693.html")
+TAGLI=("Commissione europea, raccomandazione 2010/191/UE del 22 marzo 2010: che cosa vuol dire corso legale, e quando si può rifiutare una banconota grande","https://eur-lex.europa.eu/eli/reco/2010/191/oj/eng")
+TAGLI2=("EUbusiness, «Legal tender for euro cash», 2010: la buona fede e il resto che manca","https://eubusiness.com/euro/legal-tender-10")
+BAUMOL=("Baumol, «The Transactions Demand for Cash», 1952, e Tobin, «The Interest-Elasticity of Transactions Demand for Cash», 1956: il modello è riassunto e provato in Alvarez e Lippi, NBER 13416","https://www.nber.org/papers/w13416")
+ALVAREZ=("Alvarez e Lippi, «Financial Innovation and the Transactions Demand for Cash», Econometrica, 2009","https://ideas.repec.org/a/ecm/emetrp/v77y2009i2p363-402.html")
+SECCHI_=("Lippi e Secchi, Banca d'Italia, Temi di discussione 697, dicembre 2008, sulle famiglie italiane dal 1989 al 2004","https://econpapers.repec.org/RePEc:bdi:wptemi:td_697_08")
+PECUNIA=("Giammatteo, Iezzi e Zizza, «Pecunia olet», Banca d'Italia, 2021, poi Journal of Economic Behavior & Organization, 2022","https://www.bancaditalia.it/pubblicazioni/qef/2021-0649/index.html")
+PAGELLA=("Pagella Politica, «Tetto al contante»: le due posizioni","https://pagellapolitica.it/dizionario/tetto-al-contante")
+AFFITTI=("PMI.it, «Rivalutazione affitti Istat», dicembre 2026: l'indice FOI, la clausola nel contratto, la cedolare secca","https://www.pmi.it/economia/mercati/373214/istat-e-affitti-scatto-e-calcolo-adeguamento-per-le-locazioni.html")
+ISTAT22=("Istat, prezzi al consumo di dicembre 2022: 12,1% per le famiglie con la spesa più bassa, 7,2% per quelle con la più alta","https://www.istat.it/it/files/2023/01/Prezzi-al-consumo_Def_Dic2022.pdf")
+ISTAT26=("Istat, prezzi al consumo di settembre 2026: l'inflazione per gruppi di famiglie nel terzo trimestre","https://www.istat.it/comunicato-stampa/prezzi-al-consumo-settembre-2026")
+DACUNTO=("D'Acunto, Malmendier, Ospina e Weber, «Exposure to Grocery Prices and Inflation Expectations», Journal of Political Economy, 2021","https://www.nber.org/papers/w26237")
+PERCEPITA=("BCE, discorso del 26 febbraio 2026: l'inflazione percepita e quella misurata","https://ecb.europa.eu/press/key/date/2026/html/ecb.sp260226~87d6c12449.en.html")
+ARKES=("Arkes e Blumer, «The Psychology of Sunk Cost», 1985","https://cognition.aau.at/bg/BA/Arkes%20%26%20Blumer%201985.pdf")
+FERRARO=("Ferraro e Taylor, «Do Economists Recognize an Opportunity Cost When They See One?», 2005","https://ideas.repec.org/a/bpj/bejeap/vcontributions.4y2005i1n7.html")
+POTTER=("Potter e Sanders, la risposta a Ferraro e Taylor, Southern Economic Journal, 2012","https://ideas.repec.org/a/wly/soecon/v79y2012i2p248-256.html")
 WEIMAR=("Bundestag, «Hyperinflation», sui prezzi in Germania nel 1923","https://www.bundestag.de/parlament/geschichte/100-jahre-weimar/hyperinflation-970722")
 
 # ------------------------------------------------------------------ 1. il potere d'acquisto
@@ -192,60 +212,58 @@ L('Ba1',1,4,
  vero="Cerca due numeri di oggi: quanto rende il tuo conto in un anno, tolta l'imposta, e l'ultima inflazione sul sito dell'Istat. Fai la sottrazione. Viene sopra o sotto zero?")
 
 # ------------------------------------------------------------------ 5. che cos'è la moneta
-ck(100*1633/11381,14.35); ck(11381-1633,9748); ck(30+.04*2,30.08); ck(30+.04*5100,234); ck(20*2,40); ck(100*1633/17764,9.19); ck(1000/.1,10000); ck(1000+900+810,2710); ck(1/.01,100); ck(80+100,180); ck(1200-100,1100); ck(270+20,290); ck(30+.04*25,31); ck(100*40/(40+760),5); ck(100*1633/9748,16.75); ck((1+.1675)/(.1675+.01),6.58); ck(331.6+1954.7,2286.3); ck(1633+2286,3919); ck(11381/3919,2.904); ck(100*2286/9748,23.45); ck((1+.1675)/(.1675+.2345),2.904)
-_tre=lambda a,b,c: [["Devo accettarlo",*a],["Posso dire di no",*b],["È vietato",*c]]
+ck(100*1633/11300,14.45); ck(11300-1633,9667); ck(100*1633/17600,9.28); ck(1000/.1,10000); ck(1000+900+810,2710); ck(1/.01,100); ck(80+100,180); ck(1200-100,1100); ck(270+20,290); ck(100*40/(40+760),5)
+ck(100*1633/9667,16.89); ck((1+.1689)/(.1689+.01),6.53); ck(331.6+1954.7,2286.3); ck(1633+2286.3,3919.3); ck(11300/3919.3,2.88)
+# la giornata in banca: cassa e debiti verso i clienti, turno per turno
+ck(100+50,150); ck(150-30,120); ck(120+100,220); ck(220-120,100); ck(500+400,900); ck(2000+600-300,2300); ck(2000-300,1700)
+_banca=lambda c,d,*o: [[t,dict(c=str(c),d=str(d),**(dict(g="g+1") if ok else {})),x] for t,ok,x in o]
 L('Ba1',1,5,
  stima("In tasca hai una banconota da 50 €. Sul conto leggi 50 €. Adesso prendi tutti i soldi pronti da spendere nei Paesi dell'euro, in tasca e sui conti, e dividili in gruppi da 100 €.","Di ogni 100 €, quanti sono banconote?",0,100,1,14,6,"€",
   "Circa 14. Gli altri 86 sono numeri scritti sui conti. Non c'è un foglio in cassaforte per ognuno.",esito="Banconote"),
  guarda(fig('griglia',n=100,col=10,forma='moneta',gruppi=[[14,'m'],[86,'a']],leg=[['m','14 € in banconote'],['a','86 € sui conti']],lab="Cento euro pronti da spendere: 14 in banconote, 86 sui conti"),None,None),
- fai('simula',"Per un giorno la cassa della bottega è tua. Arrivano sette pagamenti. Per ognuno di' che cosa prevede la regola.","Indovina la regola in tutti e 7 i pagamenti","-",ob="7 regole su 7",
-  simula=dict(stato=dict(r=0,k=0),mostra=[["Regole giuste","r","n0"],["Soldi persi","k","e2"]],fig=dict(v="r",u="n0",min=0,max=7),cade=["r<0",""],ok="r>=7",
-   no="Le regole giuste non sono ancora 7. I numeri da ricordare sono tre: 5.000 € per i contanti, 50 monete, più di metà foglio. Rigioca: i pagamenti sono gli stessi.",turni=[
-   dict(t="Pagamento 1",b="1",x="Una ragazza compra un quaderno da 2 € e vuole usare la carta.",opz=_tre(
-     [dict(r="r+1"),"Sì. Chi vende deve accettare la carta per qualunque cifra."],
-     [dict(k="k+30.08"),"Invece devi. Rischi una multa: 30 + 4% × 2 = 30,08 €."],
-     [dict(k="k+30.08"),"Anzi, devi. Rischi una multa: 30 + 4% × 2 = 30,08 €."])),
-   dict(t="Pagamento 2",b="2",x="Un signore ha svuotato il salvadanaio: paga 60 € con 60 monete da 1 €.",opz=_tre(
-     [dict(r="r"),"Non proprio. Le puoi prendere, ma non sei obbligato: sono più di 50 monete."],
-     [dict(r="r+1"),"Sì. Oltre 50 monete puoi rifiutare. Vi accordate: 50 monete e una banconota da 10."],
-     [dict(k="k+60"),"Vietato no: se vuoi, le prendi. Perdi una vendita da 60 €."])),
-   dict(t="Pagamento 3",b="3",x="Una cliente compra un armadio e mette sul banco 6.000 € in banconote.",opz=_tre(
-     [dict(k="k+1000"),"Da 5.000 € in su i contanti sono vietati. La multa parte da 1.000 €, per te e per lei."],
-     [dict(r="r"),"Non puoi scegliere: da 5.000 € in su è vietato, anche se siete d'accordo."],
-     [dict(r="r+1"),"Sì. Da 5.000 € in su serve un bonifico o la carta."])),
-   dict(t="Pagamento 4",b="4",x="Un ragazzo paga con una banconota da 20 €. Manca un angolo grande.",opz=_tre(
-     [dict(r="r"),"Se la prendi, tocca a te portarla a cambiare. Ma potevi chiederne un'altra."],
-     [dict(r="r+1"),"Sì. Lui non perde niente: con più di metà foglio, la Banca d'Italia gliela cambia."],
-     [dict(k="k+20"),"Quella banconota vale ancora. Perdi una vendita da 20 €."])),
-   dict(t="Pagamento 5",b="5",x="Una coppia compra una cucina da 5.100 € e vuole pagarla con la carta.",opz=_tre(
-     [dict(r="r+1"),"Sì. Il limite dei 5.000 € vale solo per i contanti."],
-     [dict(k="k+234"),"Invece devi. La multa: 30 + 4% × 5.100 = 234 €."],
-     [dict(k="k+234"),"Il limite dei 5.000 € è per i contanti. La multa: 30 + 4% × 5.100 = 234 €."])),
-   dict(t="Pagamento 6",b="6",x="Torna la cliente dell'armadio: «3.000 € in banconote oggi e 3.000 domani, così stiamo sotto il limite».",opz=_tre(
-     [dict(k="k+1000"),"L'armadio è uno e costa 6.000 €. La multa parte da 1.000 €."],
-     [dict(r="r"),"Non puoi scegliere: l'armadio è uno e costa 6.000 €."],
-     [dict(r="r+1"),"Sì. L'armadio è uno e costa 6.000 €: dividere il pagamento non cambia la regola."])),
-   dict(t="Pagamento 7",b="7",x="Una signora paga 40 € con 20 monete da 2 €.",opz=_tre(
-     [dict(r="r+1"),"Sì. Conta quante sono, non quanto valgono: 20 è meno di 50."],
-     [dict(k="k+40"),"Fino a 50 monete devi. Perdi una vendita da 40 €."],
-     [dict(k="k+40"),"Fino a 50 monete devi prenderle. Perdi una vendita da 40 €."]))])),
- domanda("Vendi il motorino al vicino per 5.400 €. Arriva con tutti i soldi in banconote. Che cosa gli rispondi?",
-  [("Va bene, siamo due privati","-"),("Va bene, ma in due giorni: 2.700 e 2.700","-"),("Meglio un bonifico: così è vietato",1)],"-","-"),
+ fai('simula',"Per un giorno la banca sei tu. Al mattino hai 100 € di banconote in cassa. E devi 100 € a Ivo, il tuo unico cliente.","Di' ogni volta che cosa succede ai due numeri: indovinane almeno 4 su 6","-",ob="4 risposte giuste su 6",
+  simula=dict(stato=dict(c=100,d=100,g=0),mostra=[["Banconote in cassa","c","e0"],["Devi ai clienti","d","e0"]],cade=["c<0",""],ok="g>=4",
+   no="Le risposte giuste sono meno di 4. Per ogni turno fatti due domande. Si è mosso un foglio? Allora cambia la cassa. È cambiato un numero su un conto? Allora cambia quello che devi.",turni=[
+   dict(t="Mattina, primo cliente",b="1",x="Sara apre un conto e versa una banconota da 50 €.",opz=_banca(150,150,
+     ["Cassa +50, devi +50",1,"Sì: 100 + 50 = 150 €. Il foglio adesso è tuo, e in cambio li devi a Sara."],
+     ["Cassa +50, devi uguale",0,"La cassa sale, ma quei 50 € li devi a Sara: 150 e 150."],
+     ["Cassa uguale, devi +50",0,"Li devi a Sara, ma il foglio è entrato in cassa: 150 e 150."])),
+   dict(t="Secondo cliente",b="2",x="Ivo preleva 30 €: vuole banconote.",opz=_banca(120,120,
+     ["Cassa −30, devi uguale",0,"I fogli escono, ma a Ivo devi anche di meno: 120 e 120."],
+     ["Cassa −30, devi −30",1,"Sì: 150 − 30 = 120 €. I fogli escono, e a Ivo devi di meno."],
+     ["Cassa uguale, devi −30",0,"Devi di meno, ma i fogli sono usciti: 120 e 120."])),
+   dict(t="Un pagamento dal telefono",b="3",x="Sara paga 20 € a Ivo con l'app. Tutti e due hanno il conto da te.",opz=_banca(120,120,
+     ["Cassa −20, devi uguale",0,"Nessuno ha preso banconote. I 20 € passano dal conto di Sara a quello di Ivo."],
+     ["Cassa −20, devi −20",0,"I 20 € non sono usciti dalla banca. Prima li dovevi a Sara, adesso a Ivo."],
+     ["Restano uguali tutti e due",1,"Sì. Non si muove un foglio. Cambia solo a chi li devi: prima a Sara, adesso a Ivo."])),
+   dict(t="Un prestito",b="4",x="Lea ti chiede 100 € in prestito. Glieli scrivi sul conto.",opz=_banca(120,220,
+     ["Cassa uguale, devi +100",1,"Sì: 120 + 100 = 220 €. Quei 100 € prima non c'erano su nessun conto. È moneta nuova."],
+     ["Cassa −100, devi uguale",0,"Lea non ha preso banconote. Hai scritto un numero sul suo conto: 120 + 100 = 220 €."],
+     ["Cassa −100, devi +100",0,"Devi 100 € in più, è vero. Ma in cassa non si è mosso un foglio: restano 120 €."])),
+   dict(t="Un pagamento con la carta",b="5",x="Lea compra una lampada da 40 € e paga con la carta. Anche il negozio ha il conto da te.",opz=_banca(120,220,
+     ["Cassa −40, devi −40",0,"I 40 € passano da un conto all'altro, e i conti sono tutti e due da te."],
+     ["Restano uguali tutti e due",1,"Sì. Dovevi 40 € a Lea, adesso li devi al negozio."],
+     ["Cassa uguale, devi −40",0,"Lea ne ha 40 in meno, ma il negozio 40 in più: devi sempre 220 €."])),
+   dict(t="La sera",b="6",x="Tutti vogliono i loro soldi in banconote: 220 €. Per quanti euro ce n'è?",opz=_banca(0,100,
+     ["Per tutti i 220 €",0,"In cassa ci sono 120 €. Li dai tutti, e devi ancora 220 − 120 = 100 €."],
+     ["Per 120 €",1,"Sì. E devi ancora 220 − 120 = 100 €. Sono quelli del prestito: scritti, senza un foglio dietro."],
+     ["Per 100 €",0,"In cassa ce ne sono 120. I 100 € sono quelli che mancano: 220 − 120 = 100 €."]))])),
+ domanda("Versi 500 € in banconote sul tuo conto. La banca presta 400 € a un'altra persona, e glieli scrive sul conto. Quanti soldi ci sono adesso, in tutto, sui due conti?",
+  [("900 €",1),("500 €","-"),("100 €","-")],"-","-"),
  nome("Moneta","-",
-  [("nell'area euro, in miliardi di euro",r"\A{11.381}=\B{1.633}+\C{9.748}"),("con le lettere",r"\A{M}=\B{C}+\C{D}")],
-  [("M","i soldi pronti da spendere, a ottobre 2026"),("C","le banconote, fatte dalla banca centrale"),("D","tutto il resto: quasi solo soldi sui conti, che le banche devono ai clienti")],conto="Sono circa",
-  fig=fig('tabella',righe=[["","In tasca","Sul conto"],["Che cos'è","un foglio","un numero"],["Chi lo fa","la banca centrale","la tua banca"],["Se perdi portafoglio e carta","è perso","c'è ancora"],["Per pagare 5.000 €","vietato","si può"]]),
-  esame=[("moneta a corso legale: per legge si accetta nei pagamenti","legal tender"),("moneta fiduciaria: non si può cambiare in oro","fiat money"),("moneta bancaria: i depositi, cioè i soldi sui conti","bank money, deposits"),("aggregati monetari: M1 sono i contanti più i conti da cui prelevi subito","monetary aggregates")],
-  regole=dict(anno=2026,x=["Da 5.000 € in su non si paga in contanti, nemmeno tra privati. Versare o prelevare sul proprio conto non è un pagamento.","Lo stipendio è un caso a parte: l'azienda non può pagarlo in contanti, nemmeno se è basso. Per chi lavora in casa, come colf e badanti, questo divieto non c'è.","Dividere apposta un pagamento non aiuta: conta il prezzo intero. Le rate vere, scritte in un contratto, di solito sono ammesse.","Dal 10 luglio 2027 ci sarà un tetto europeo di 10.000 € per chi compra da negozi e aziende. Ogni Paese può tenerne uno più basso: in Italia, a dicembre 2026, resta 5.000.","Chi rifiuta la carta rischia 30 € più il 4% della cifra. Non vale se l'apparecchio è davvero guasto."],fonti=[CONTANTI,STIPENDI,RATE,TETTOUE,POS])),
+  [("nell'area euro, in miliardi di euro",r"\A{11.300}=\B{1.633}+\C{9.667}"),("con le lettere",r"\A{M}=\B{C}+\C{D}")],
+  [("M","i soldi pronti da spendere: circa 11.300 miliardi ad agosto 2026"),("C","le banconote, fatte dalla banca centrale: 1.633 miliardi a ottobre 2026"),("D","tutto il resto: quasi solo soldi sui conti, che le banche devono ai clienti")],conto="Sono circa",
+  fig=fig('tabella',righe=[["","In tasca","Sul conto"],["Che cos'è","un foglio","un numero"],["Chi lo fa","la banca centrale","la tua banca"],["Se perdi portafoglio e carta","è perso","c'è ancora"],["Se la banca fallisce","non cambia niente","garantito fino a 100.000 €"]]),
+  esame=[("moneta a corso legale: per legge si accetta nei pagamenti","legal tender"),("moneta fiduciaria: non si può cambiare in oro","fiat money"),("moneta bancaria: i depositi, cioè i soldi sui conti","bank money, deposits"),("aggregati monetari: M1 sono i contanti più i conti da cui prelevi subito","monetary aggregates")]),
  piana=d3("Sul conto hai 270 €. In tasca hai 30 €, e ne versi 20 allo sportello. Quanto ti deve la banca, adesso?",
   [("290 €",1),("300 €","-"),("250 €","-")],"-"),
- tosta=d3("Il cane ha mangiato un pezzo della tua banconota da 100 €. Te ne resta il 60%. La porti alla Banca d'Italia. Quanto ti danno?",
-  [("100 €",1),("60 €","-"),("Niente: è rovinata","-")],"-","-"),
+ tosta=d3("Una banca ha 2.000 € di banconote in cassa, e deve 2.000 € ai clienti. Presta 600 €, e li scrive sul conto di chi li ha chiesti. Poi un cliente preleva 300 €. Che cosa leggi, alla fine?",
+  [("In cassa 1.700 €, ai clienti ne deve 2.300",1),("In cassa 1.100 €, ai clienti ne deve 2.300","-"),("In cassa 1.700 €, ai clienti ne deve 1.700","-")],"-","-"),
  fondo=[perche("Quanta moneta nasce da 1.000 € versati?",["la banca tiene ferma una quota \\(r\\) di ogni deposito: si chiama riserva","presta tutto il resto","chi riceve i soldi prestati, o chi li incassa dopo, li mette su un conto"],
    [(r"D_1=V","il primo deposito D₁ è il versamento V: per esempio 1.000 €"),(r"D_2=V\,(1-r)","la banca tiene ferma la quota r e presta il resto. Quei soldi finiscono su un altro conto, e lì sono un deposito nuovo"),(r"T=V\,[1+(1-r)+(1-r)^2+\dots]","il giro si ripete, ogni volta un po' più piccolo. T è la somma di tutti i depositi"),(r"T=\dfrac{V}{r}","togli il primo versamento V. I pezzi che restano sono ancora tutto T, ma per (1 − r): quindi T − V = T − rT, cioè rT = V. Dividi per r")],
    "Prova con una riserva del 10%: la banca tiene fermi 10 € ogni 100 e presta gli altri 90.\n#il primo deposito||1.000 €\n#il secondo|1.000 × (1 − 10%)|900 €\n#il terzo|900 × (1 − 10%)|810 €\n#+dopo tre giri|somma|2.710 €\n#con tutti i giri|1.000 ÷ 10%|10.000 €",
    "Con \\(r=1\\) la banca tiene fermo tutto, non presta niente, e i 1.000 € restano 1.000.",
-   anche="Il numero \\(1 \\div r\\) si chiama **moltiplicatore**. Nell'area euro la riserva obbligatoria è circa l'1% dei depositi. Se questo racconto bastasse, ogni euro ne farebbe nascere cento.\n#il moltiplicatore|1 ÷ 1%|100\nAll'esame si conta anche chi tiene banconote in tasca. Scrivi \\(c\\) per le banconote divise per i depositi. Tutta la moneta è allora \\(1+c\\) volte i depositi. Banconote e riserve insieme si chiamano **base monetaria**, e sono \\(c+r\\) volte i depositi. Dividi, e il moltiplicatore diventa \\((1+c) \\div (c+r)\\).\n#i depositi, in miliardi|11.381 − 1.633|9.748\n#c, a ottobre 2026|1.633 ÷ 9.748|16,75%\n#con la riserva dell'1%|(1 + 16,75%) ÷ (16,75% + 1%)|6,58\nAdesso i dati veri. Per esempio, a ottobre 2026 le banche avevano alla banca centrale 331,6 miliardi sui conti e 1.954,7 in depositi di un giorno. È molto più dell'obbligo.\n#le riserve, in miliardi|331,6 + 1.954,7|2.286,3\n#la base monetaria|1.633 + 2.286,3|3.919,3\n#il moltiplicatore vero|11.381 ÷ 3.919,3|2,9\nIl libro dice 6,58, i dati 2,9. Le banche hanno tante riserve in più, e non per questo prestano di più."),
+   anche="Il numero \\(1 \\div r\\) si chiama **moltiplicatore**. Nell'area euro la riserva obbligatoria è circa l'1% dei depositi. Se questo racconto bastasse, ogni euro ne farebbe nascere cento.\n#il moltiplicatore|1 ÷ 1%|100\nAll'esame si conta anche chi tiene banconote in tasca. Scrivi \\(c\\) per le banconote divise per i depositi. Tutta la moneta è allora \\(1+c\\) volte i depositi. Banconote e riserve insieme si chiamano **base monetaria**, e sono \\(c+r\\) volte i depositi. Dividi, e il moltiplicatore diventa \\((1+c) \\div (c+r)\\).\n#i depositi, in miliardi|11.300 − 1.633|9.667\n#c, nel 2026|1.633 ÷ 9.667|16,89%\n#con la riserva dell'1%|(1 + 16,89%) ÷ (16,89% + 1%)|6,53\nAdesso i dati veri. Per esempio, a ottobre 2026 le banche avevano alla banca centrale 331,6 miliardi sui conti e 1.954,7 in depositi di un giorno. È molto più dell'obbligo.\n#le riserve, in miliardi|331,6 + 1.954,7|2.286,3\n#la base monetaria|1.633 + 2.286,3|3.919,3\n#il moltiplicatore vero|11.300 ÷ 3.919,3|2,9\nIl libro dice 6,53, i dati 2,9. Le banche hanno tante riserve in più, e non per questo prestano di più."),
   quandono("Le banche centrali lo raccontano al contrario","Nel conto dei libri prima arriva il deposito, poi il prestito. La Banca d'Inghilterra nel 2014, e la Bundesbank, cioè la banca centrale tedesca, nel 2017 hanno spiegato che in pratica comincia tutto dal prestito.",
    [("Ti prestano 1.000 €","la banca scrive due numeri nello stesso momento. Non li toglie dal conto di un altro cliente: è moneta nuova\n#hai sul conto||1.000 €\n#devi alla banca||1.000 €"),
     ("Restituisci i 1.000 €","i due numeri si cancellano, e quella moneta non c'è più\n#sul conto|1.000 − 1.000|0 €\n#il debito|1.000 − 1.000|0 €"),
@@ -254,9 +272,178 @@ L('Ba1',1,5,
   spiega(("Quali sono i tre mestieri della moneta?",["**mezzo di scambio**: la dai e ricevi una cosa. Senza, chi vende pane e vuole scarpe deve trovare un calzolaio che vuole pane: è la doppia coincidenza dei bisogni","**unità di conto**: tutti i prezzi si scrivono in euro, quindi si confrontano","**riserva di valore**: la tieni e la spendi dopo. Se i prezzi salgono, questo mestiere lo fa peggio"]),
    ("Perché un foglio vale 50 €?",["per legge si accetta, e la banca centrale usa i tassi perché i prezzi salgano poco: la BCE punta al 2% l'anno","ognuno lo prende perché conta che lo prenderanno gli altri","se la fiducia finisce, finisce il valore: in Germania, a novembre 1923, un dollaro costava 4.200 miliardi di marchi"]),
    ("Quando un numero sul telefono sarà della banca centrale?",["con l'**euro digitale**: come il contante, ma sul telefono, e con un limite a quanto puoi tenerne","il 10 dicembre 2026 Parlamento europeo e governi si sono accordati sulle regole. A fine dicembre mancava ancora il voto finale","la prova è prevista dal 2027. L'uso vero non prima del 2029, se la BCE decide di sì"]),
-   ("M1 sono i soldi pronti da spendere. M3 aggiunge quelli quasi pronti, come i depositi vincolati per poco: in tutto circa 17.764 miliardi. Che parte di M3 sono le banconote?",r"\dfrac{1.633}{17.764}","Circa il 9%","Le banconote sono sempre le stesse. Cresce il numero sotto.\n#su M1|1.633 ÷ 11.381|14%\n#su M3|1.633 ÷ 17.764|9%\nPiù larga è la misura della moneta, meno contano le banconote. E per la BCE tra un terzo e metà delle banconote, circa, sta fuori dai Paesi dell'euro: dentro, la parte di carta è ancora più piccola."))],
- adesso="In tasca ho un foglio della banca centrale. Sul conto ho una promessa della mia banca.",scena=[['portafoglio','in tasca'],['telefono','sul conto',1],['banca','chi li fa?']],fonti=[MONETA,BANCONOTE,FUORI,MASSE,CENTESIMI,CAMBIO,SOSPETTE,INGHILTERRA,BUNDESBANK,WERNER,RISERVA,SCOTTI,DIGITALE,WEIMAR],
+   ("M1 sono i soldi pronti da spendere. M3 aggiunge quelli quasi pronti, come i depositi vincolati per poco: in tutto circa 17.600 miliardi, a luglio 2026. Che parte di M3 sono le banconote?",r"\dfrac{1.633}{17.600}","Circa il 9%","Le banconote sono sempre le stesse. Cresce il numero sotto.\n#su M1|1.633 ÷ 11.300|14%\n#su M3|1.633 ÷ 17.600|9%\nPiù larga è la misura della moneta, meno contano le banconote. E per la BCE tra un terzo e metà delle banconote, circa, sta fuori dai Paesi dell'euro: dentro, la parte di carta è ancora più piccola."))],
+ adesso="In tasca ho un foglio della banca centrale. Sul conto ho una promessa della mia banca.",scena=[['portafoglio','in tasca'],['telefono','sul conto',1],['banca','chi li fa?']],fonti=[MONETA,BANCONOTE,FUORI,MASSE,LIVELLI,FITD,INGHILTERRA,BUNDESBANK,WERNER,RISERVA,SCOTTI,DIGITALE,WEIMAR],
  vero="Apri l'app della tua banca e leggi il saldo disponibile. Poi conta i soldi nel portafoglio. Dividi quelli di carta per la somma dei due, e moltiplica per 100. Per esempio, con 40 € in tasca e 760 sul conto viene 5: di ogni 100 € che puoi spendere, 5 sono di carta.")
 
+# ------------------------------------------------------------------ 6. le regole dei contanti
+ck(20-12,8); ck(2500*2,5000); ck(40*.5,20); ck(80*.2,16); ck(100-1.2,98.8); ck(30+.04*25,31); ck(30+.04*2,30.08); ck(30+.04*5100,234); ck(3000*2,6000); ck(20*2,40); ck(5400-5000,400); ck(2700*2,5400); ck(5000-4800,200); ck(5200-5000,200)
+# Baumol e Tobin: 7.200 € l'anno in contanti, 50 centesimi a prelievo, conto al 2%
+_K=lambda n,Y=7200,b=.5,i=.02: b*n+i*Y/(2*n)
+ck(math.sqrt(.02*7200/(2*.5)),12); ck(_K(12),12); ck(_K(6),15); ck(_K(24),15); ck(math.sqrt(.5*7200/(2*.02)),300); ck(math.sqrt(.5*7200/(2*.08)),150); ck(math.sqrt(.5*28800/(2*.02)),600)
+ck(math.sqrt(.02*2500/(2*1)),5); ck(_K(5,2500,1),10)
+L('Ba1',1,6,
+ scommetti("Hai un negozio di mobili. Un divano costa 5.000 €, e una cliente mette sul banco 5.000 € in banconote. Sono tutte buone, e siete d'accordo.","Puoi prenderle?",
+  ["Sì: i contanti si accettano sempre","Sì: 5.000 € è proprio il limite","No: è vietato"],2,"No. Da 5.000 € in su i contanti sono vietati, e 5.000 € esatti sono già troppi. Con 4.999 € avresti dovuto accettarli.",
+  fig=fig('foglio',titolo="Il conto del divano",righe=[["Divano a tre posti","5.000 €"],["Come paga","banconote"]]),esito="La regola"),
+ guarda(fig('tempo',tappe=[["Banconote, sotto 5.000 €","le accetti",'m'],["Banconote, da 5.000 € in su","è vietato",'c'],["Più di 50 monete insieme","puoi dire di no",'g'],["Carta, per qualunque cifra","la accetti",'m'],["Strappata o sospetta","puoi dire di no",'g']],leg=[['m','devi accettare'],['g','puoi scegliere'],['c','vietato']]),None,None),
+ fai('secchi',"Un quaderno, un armadio, una cucina: tutti pagano in modo diverso. Guarda che cosa ti danno, quanti pezzi sono, e quanto costa la cosa intera.","Sei alla cassa: per ogni pagamento tocca che cosa prevede la regola","-",
+  secchi=["Lo devo accettare","Posso dire di no","È vietato"],scene=[
+   ["Un quaderno da 2 €, pagato con la carta",0,"-"],
+   ["60 € in 60 monete da 1 €",1,"-"],
+   ["Un armadio: 6.000 € in banconote",2,"-"],
+   ["Una banconota da 20 € senza un angolo grande",1,"-"],
+   ["Una cucina da 5.100 €, pagata con la carta",0,"-"],
+   ["L'armadio da 6.000 €: 3.000 in banconote oggi, 3.000 domani",2,"-"],
+   ["40 € con 20 monete da 2 €",0,"-"]]),
+ domanda("Vendi il motorino al vicino per 5.400 €. Arriva con tutti i soldi in banconote. Che cosa gli rispondi?",
+  [("Va bene, siamo due privati","-"),("Va bene, ma in due giorni: 2.700 e 2.700","-"),("Meglio un bonifico: così è vietato",1)],"-","-"),
+ nome("Corso legale","-",
+  [("la multa per il libro da 25 €",r"\A{31}=\B{30}+\C{25}\times 4\%"),("con le lettere",r"\A{M}=\B{F}+\C{P}\times 4\%")],
+  [("M","la multa per chi rifiuta la carta"),("F","la parte fissa, sempre 30 €"),("P","il prezzo di quello che vendi")],conto="Sono",
+  esame=[("corso legale: per legge si accetta nei pagamenti","legal tender"),("domanda di moneta per le transazioni: quanto contante si tiene per fare acquisti","transactions demand for money"),("modello di Baumol e Tobin: quante volte conviene prelevare","Baumol–Tobin model"),("economia sommersa: lavoro e vendite nascosti al fisco","shadow economy")],
+  regole=dict(anno=2026,x=["Da 5.000 € in su non si paga in contanti, nemmeno tra privati. Versare o prelevare sul proprio conto non è un pagamento.","Lo stipendio è un caso a parte: l'azienda non può pagarlo in contanti, nemmeno se è basso. Per chi lavora in casa, come colf e badanti, questo divieto non c'è.","Dividere apposta un pagamento non aiuta: conta il prezzo intero. Le rate vere, scritte in un contratto, di solito sono ammesse.","Dal 10 luglio 2027 ci sarà un tetto europeo di 10.000 € per chi compra da negozi e aziende. Ogni Paese può tenerne uno più basso: in Italia, a dicembre 2026, resta 5.000.","Chi rifiuta la carta rischia 30 € più il 4% della cifra. Non vale se l'apparecchio è davvero guasto.","Chi rifiuta euro buoni senza un motivo rischia fino a 30 €: è l'articolo 693 del codice penale.","La regola sulle banconote grandi è una raccomandazione della Commissione europea, del 2010: è un consiglio, non una legge."],fonti=[CONTANTI,STIPENDI,RATE,TETTOUE,POS,RIFIUTO])),
+ piana=d3("Un ragazzo compra uno zaino da 45 €, e ti dà 45 monete da 1 €. Le puoi rifiutare?",
+  [("No, sono meno di 50",1),("Sì, sono troppi spiccioli","-"),("Sì, per 45 € servono banconote","-")],"-","-"),
+ tosta=d3("Il cane ha mangiato un pezzo della tua banconota da 100 €. Te ne resta il 60%. La porti alla Banca d'Italia. Quanto ti danno?",
+  [("100 €",1),("60 €","-"),("Niente: è rovinata","-")],"-","-"),
+ fondo=[perche("Quanto contante conviene tenere in tasca?",["in un anno spendi \\(Y\\) € in contanti, un po' ogni giorno e sempre uguale","ogni prelievo ti costa \\(b\\) €, tra tempo e strada","i soldi lasciati sul conto rendono \\(i\\) in un anno","fai \\(n\\) prelievi uguali, e torni a prelevare quando sei a zero"],
+   [(r"C=\dfrac{Y}{2n}","C è il contante che hai in tasca in media. Ogni volta prelevi Y ÷ n. Parti da lì e scendi a zero sempre allo stesso ritmo: in media ne hai la metà"),
+    (r"K=b\,n+\dfrac{i\,Y}{2n}","K è il costo di un anno. Il primo pezzo sono gli n prelievi, a b € l'uno. Il secondo sono gli interessi che perdi: i sul contante medio"),
+    (r"b\,n\times\dfrac{i\,Y}{2n}=\dfrac{b\,i\,Y}{2}","moltiplica i due pezzi: la n sparisce. Quindi il loro prodotto è sempre lo stesso, quanti prelievi fai non conta"),
+    (r"(x+y)^2=(x-y)^2+4xy","vale per due numeri qualunque x e y. Se il prodotto xy è fisso, la somma è la più piccola quando x − y è zero, cioè quando sono uguali"),
+    (r"b\,n=\dfrac{i\,Y}{2n}\;\Rightarrow\;n=\sqrt{\dfrac{i\,Y}{2b}}","allora metti uguali i due pezzi. Moltiplichi per n, dividi per b, e fai la radice"),
+    (r"C=\sqrt{\dfrac{b\,Y}{2i}}","rimetti questa n nella prima riga: è il contante che conviene avere in media")],
+   "Per esempio, spendi 7.200 € l'anno in contanti, un prelievo ti costa 0,50 €, e il conto rende il 2%, già tolte le tasse. Il numero che, moltiplicato per sé stesso, dà 144 è 12.\n#dentro la radice|2% × 7.200 ÷ (2 × 0,50)|144\n#la prova|12 × 12|144\n#ogni volta prelevi|7.200 ÷ 12|600 €\n#in media hai in tasca|600 ÷ 2|300 €\nAdesso il costo di un anno, con tre scelte diverse. Per esempio, con 6 prelievi hai in tasca in media 600 €, con 24 ne hai 150.\n#12 prelievi|12 × 0,50 + 2% × 300|12 €\n#6 prelievi|6 × 0,50 + 2% × 600|15 €\n#24 prelievi|24 × 0,50 + 2% × 150|15 €\nCon 12 i due pezzi sono uguali, 6 € e 6 €, e la somma è la più bassa.",
+   "Se \\(i=0\\) il conto non rende niente. Tenere contante non costa, e il modello dice di prelevare tutto in una volta. Non conta il rischio di perderlo.",
+   anche="La radice ha un nome all'esame: **elasticità** di 1/2. L'elasticità dice di quanti punti per cento cambia una cosa, quando un'altra cambia dell'1%. Per un cambio piccolo, il tasso sale dell'1% e il contante scende di circa mezzo punto. Con i cambi grandi si vede bene: per esempio, con un tasso quattro volte più alto il contante si dimezza.\n#con il tasso al 2%|0,50 × 7.200 ÷ (2 × 2%)|90.000\n#la radice|300 × 300|90.000\n#con il tasso all'8%|0,50 × 7.200 ÷ (2 × 8%)|22.500\n#la radice|150 × 150|22.500\nIn media passi da 300 a 150 €. L'idea è di William Baumol, nel 1952, e di James Tobin, nel 1956."),
+  quandono("Che cosa fanno davvero le famiglie","Il modello immagina una persona che torna allo sportello solo quando è a zero. Gli economisti l'hanno provato sulle famiglie italiane.",
+   [("Prelevano prima di finire i soldi","Fernando Alvarez e Francesco Lippi, 2009. Se passi davanti a uno sportello comodo, prelevi anche con il portafoglio mezzo pieno. Così hai sempre qualcosa per gli imprevisti"),
+    ("Il tasso conta meno di quanto dice la radice","secondo gli stessi studi la reazione è più piccola di 1/2. Chi può prelevare spesso e senza fatica tiene già poco contante, con qualunque tasso"),
+    ("Contano gli sportelli vicini","Francesco Lippi e Alessandro Secchi, Banca d'Italia, 2008, sulle famiglie italiane dal 1989 al 2004. Quanto contante tieni, e quanto guardi il tasso, dipende da quanto è facile prelevare")],
+   "Il modello resta utile. Dice quali cose contano: quanto spendi, quanto ti costa prelevare, quanto rende il conto. Il numero preciso cambia da persona a persona."),
+  spiega(("Che cosa vuol dire corso legale?",["per legge chi aspetta dei soldi accetta gli euro, al valore scritto sopra","il debito è pagato, anche se chi li riceve preferiva altro"]),
+   ("Perché uno Stato mette un limite ai contanti?",["un bonifico lascia scritto chi ha pagato chi, una banconota no. Chi vuole un limite basso dice che così è più difficile nascondere i guadagni al fisco","nel 2016 l'Italia ha alzato il limite da 1.000 a 3.000 €. Giammatteo, Iezzi e Zizza, della Banca d'Italia, trovano che l'economia sommersa è cresciuta: hanno confrontato le province tra il 2015 e il 2017","il governo che dal 2023 l'ha portato a 5.000 € risponde che un limite basso pesa su chi usa poco le banche. E dice che tra i Paesi europei non si vede un legame chiaro tra limite ed evasione. Il confronto è ancora aperto"]),
+   ("Se spendi quattro volte tanto, tieni quattro volte più contante?",["no, solo il doppio: la spesa è sotto la radice","prelevi due volte più spesso, e ogni volta il doppio","si chiama economia di scala: chi spende di più tiene meno contante per ogni euro speso"]),
+   ("Spendi 2.500 € l'anno in contanti. Un prelievo ti costa 1 €, e il conto rende il 2%. Quante volte conviene prelevare?",r"\sqrt{\dfrac{0{,}02\times 2.500}{2\times 1}}","5 volte","Conta prima quello che sta dentro la radice.\n#dentro la radice|2% × 2.500 ÷ (2 × 1)|25\n#la prova|5 × 5|25\n#ogni volta prelevi|2.500 ÷ 5|500 €\n#il costo di un anno|5 × 1 + 2% × 500 ÷ 2|10 €"))],
+ adesso="Sotto i 5.000 € li accetto. Da 5.000 in su, niente contanti.",scena=[['registratoreCassa','tu incassi'],['semaforo','li prendi?',1]],serve="Ba1.1.5",fonti=[CONTANTI,TETTOUE,RATE,STIPENDI,POS,CENTESIMI,CAMBIO,SOSPETTE,RIFIUTO,TAGLI,TAGLI2,BAUMOL,ALVAREZ,SECCHI_,PECUNIA,PAGELLA],
+ vero="La prossima volta che paghi, guarda la cassa. C'è scritto che non prendono la carta, o le banconote grandi? Confronta il cartello con le regole che hai letto qui.")
+
+# ------------------------------------------------------------------ 7. l'inflazione personale: quattro voci, quattro rincari, un anno inventato
+_w=dict(casa=.06,cibo=.03,tras=.01,lib=-.02); _s=lambda a,b,c,d: a*.06+b*.03+c*.01-d*.02
+ck(_s(250,250,250,250),20); ck(_s(600,250,50,100),42); ck(42*12,504); ck(_s(100,300,300,300),12); ck(100*1.1,110); ck(50*1.1+50,105); ck(250*.06+250*.03,22.5); ck(250*.01-250*.02,-2.5); ck(42-20,22)
+# il gioco: si parte da 9 €, la casa a 400 basta per il 3%; nella seconda, con 400 € d'affitto, il minimo è 22 €
+ck(_s(100,300,200,400),9); ck(_s(400,300,200,100),33); ck(_s(350,300,200,150),29); ck(_s(400,350,150,100),34); ck(_s(400,200,100,300),25); ck(_s(400,200,0,400),22)
+ck(500*.08,40); ck(40/800,.05); ck(800*.03,24); ck(800*.08,64); ck(200*.04,8); ck(2000*.05,100); ck(2000*.4*.08,64); ck((100-64)/1200,.03); ck(.05-.4*.08,.018)
+ck(.6*.06+.25*.03+.05*.01-.1*.02,.042); ck(4000*.01+1000*.05,90); ck(90/5000,.018); ck((1+5)/2,3); ck(.35*.06+.45*.04-.2*.01,.037)
+_LEG7=[['c',"casa e bollette, +6%"],['g',"cibo, +3%"],['a',"trasporti, +1%"],['m',"tempo libero e telefono, −2%"]]
+_fig7=barre([["La tua spesa",[["h",'c'],["f",'g'],["t",'a'],["r",'m']],"{p|+%1}"],["La spesa media",[[250,'c'],[250,'g'],[250,'a'],[250,'m']],"+2%"]],max=1000,leg=_LEG7)
+L('Ba1',1,7,
+ stima("Immagina un anno in cui i prezzi salgono in media del 2%. Quelli della casa, però, salgono del 6%. Zoe spende 1.000 € al mese, e 600 se ne vanno tra affitto e bollette.","Quanti euro in più spende ogni mese, per comprare le stesse cose?",0,100,1,42,6,"€",
+  "42 €, cioè il 4,2%. Il 2% di 1.000 sarebbero 20 €: è la media di tutti, e Zoe spende in un altro modo.",esito="In più al mese"),
+ guarda(barre([["La spesa media",[[250,'c'],[250,'g'],[250,'a'],[250,'m']],"+2%"],["Zoe",[[600,'c'],[250,'g'],[50,'a'],[100,'m']],"+4,2%"],["Ivo",[[100,'c'],[300,'g'],[300,'a'],[300,'m']],"+1,2%"]],max=1000,leg=_LEG7),None,None),
+ fai('leva',"","","",parti=[
+  dict(x="",meta="",fatto="Hai spostato i soldi sulla voce che rincara di più. I prezzi non li hai toccati: è cambiato solo quello che compri.",
+   leva=dict(comandi=[dict(id='h',nome="Casa e bollette",min=0,max=500,step=50,da=100,u='e0'),dict(id='f',nome="Cibo",min=0,max=300,step=50,da=300,u='e0'),dict(id='t',nome="Trasporti",min=0,max=200,step=50,da=200,u='e0')],
+    calc=dict(r="1000-h-f-t",e="h*0.06+f*0.03+t*0.01-r*0.02",p="e/1000"),val=[["Tempo libero e telefono","r","e0"],["In più ogni mese","e","+e2"]],ok="e>=30",a=dict(h=400,f=300,t=200),fig=_fig7)),
+  dict(x="",meta="",fatto="Hai messo i soldi dove i prezzi scendono, e li hai tolti da cibo e trasporti.",
+   leva=dict(comandi=[dict(id='f',nome="Cibo",min=200,max=400,step=50,da=350,u='e0'),dict(id='t',nome="Trasporti",min=0,max=200,step=50,da=150,u='e0')],
+    calc=dict(h="400",r="600-f-t",e="24+f*0.03+t*0.01-r*0.02",p="e/1000"),val=[["Tempo libero e telefono","r","e0"],["In più ogni mese","e","+e2"]],ok="e<=25",a=dict(f=200,t=100),fig=_fig7))]),
+ domanda("In un anno i prezzi salgono in media del 3%. Tu spendi 800 € al mese: 500 di affitto, che sale dell'8%, e 300 in cose che non cambiano prezzo. Di quanto sale la tua spesa ogni mese?",
+  [("40 €",1),("24 €","-"),("64 €","-")],"-","-"),
+ nome("Inflazione personale","-",
+  [("per Zoe",r"\A{4{,}2\%}=\B{42}\div\C{1.000}"),("con le lettere",r"\A{\pi}=\B{D}\div\C{S}")],
+  [(r"\pi","la tua inflazione. È la lettera greca pi, e qui non vuol dire 3,14"),("D","quanti euro in più ti servono per le stesse cose"),("S","quanto spendevi prima")],
+  "Zoe spende il 4,2% in più. Ivo, nello stesso anno, l'1,2% in più.",
+  esame=[("indice dei prezzi al consumo: segue il costo di un elenco fisso di cose","consumer price index (CPI)"),("quota di spesa: la parte della tua spesa che va in una voce","expenditure share"),("indice plutocratico: conta di più chi spende di più","plutocratic index"),("indice democratico: ogni famiglia conta uguale","democratic index")],
+  regole=dict(anno=2026,x=["L'Istat è l'ufficio pubblico delle statistiche. Ogni mese pubblica l'inflazione: è una media su tutte le famiglie.","Per aggiornare gli affitti si usa di solito un suo indice, il FOI: segue la spesa delle famiglie di operai e impiegati.","L'affitto sale con quell'indice solo se è scritto nel contratto. Se chi affitta ha scelto la cedolare secca, un'imposta fissa sull'affitto, l'aggiornamento non può chiederlo."],fonti=[ISTAT,AFFITTI])),
+ piana=d3("Spendi 400 € al mese. Metà va in cibo, che rincara del 4%. L'altra metà in cose che restano ferme. Quanto spendi in più ogni mese?",
+  [("8 €",1),("16 €","-"),("4 €","-")],"-","-"),
+ tosta=d3("Rita spende 2.000 € al mese, e la sua spesa è salita del 5%. L'affitto è il 40% della spesa, ed è salito dell'8%. Di quanto è salito in media tutto il resto?",
+  [("Del 3%",1),("Del 2%","-"),("Dell'1,8%","-")],"-","-"),
+ fondo=[perche("Perché l'inflazione è una media pesata?",["compri le stesse quantità prima e dopo","la cosa numero \\(j\\) costa \\(p_j\\), e ne compri \\(q_j\\)","il suo prezzo sale di \\(\\pi_j\\)"],
+   [(r"S_0=\sum_j p_j\,q_j","la spesa di partenza. Il segno Σ vuol dire «somma»: per ogni cosa fai prezzo per quantità, poi sommi tutto"),
+    (r"S_1=\sum_j p_j(1+\pi_j)\,q_j","la spesa dopo. Ogni prezzo cresce del suo rincaro, e le quantità restano le stesse"),
+    (r"S_1-S_0=\sum_j p_j\,q_j\,\pi_j","togli la prima dalla seconda. Restano solo gli euro in più, voce per voce"),
+    (r"\pi=\dfrac{S_1-S_0}{S_0}=\sum_j \dfrac{p_j\,q_j}{S_0}\,\pi_j","l'inflazione è quanto spendi in più, diviso quanto spendevi. Dividi ogni pezzo della somma"),
+    (r"\pi=\sum_j w_j\,\pi_j","w è la quota di spesa: quanto va in quella voce, diviso il totale. È il peso, e tutti i pesi insieme fanno 1")],
+   "La prova con Zoe: ogni quota per il suo rincaro.\n#casa e bollette|600 ÷ 1.000 × 6%|3,6%\n#cibo|250 ÷ 1.000 × 3%|0,75%\n#trasporti|50 ÷ 1.000 × 1%|0,05%\n#tempo libero e telefono|100 ÷ 1.000 × (−2%)|−0,2%\n#+la sua inflazione|somma|4,2%",
+   "Se tutti i prezzi salgono della stessa percentuale, i pesi non contano: l'inflazione è uguale per tutti.",
+   anche="E la media di tutte le famiglie? Dipende da come le pesi. Per esempio, una famiglia spende 4.000 € al mese e i suoi prezzi salgono dell'1%. L'altra ne spende 1.000, e i suoi salgono del 5%.\n#la prima spende in più|4.000 × 1%|40 €\n#la seconda spende in più|1.000 × 5%|50 €\n#se ogni euro conta uguale|(40 + 50) ÷ (4.000 + 1.000)|1,8%\n#se ogni famiglia conta uguale|(1% + 5%) ÷ 2|3%\nIl primo si chiama indice **plutocratico**: chi spende quattro volte tanto conta quattro volte. Il secondo si chiama **democratico**. L'inflazione ufficiale è del primo tipo, perché usa la spesa di tutte le famiglie sommata."),
+  quandono("Chi paga di più, quando i prezzi salgono","L'Istat divide le famiglie in cinque gruppi, dalla spesa più bassa alla più alta. Poi calcola un'inflazione per ognuno.",
+   [("2022: molto peggio per chi spende meno","rincaravano soprattutto energia e cibo, che pesano di più su chi spende poco. Per esempio, il gruppo con la spesa più bassa ha avuto il 12,1%, quello con la più alta il 7,2%\n#la distanza, in punti|12,1 − 7,2|4,9"),
+    ("Inizio 2026: il contrario","nei primi tre mesi salivano di più i prezzi di chi spende tanto: per esempio, 1,6% contro 1%\n#la distanza, in punti|1 − 1,6|−0,6"),
+    ("Estate 2026: di nuovo come nel 2022","tra luglio e settembre chi spende meno ha avuto, per esempio, il 4,4%, e chi spende di più il 2,9%\n#la distanza, in punti|4,4 − 2,9|1,5")],
+   "Non c'è una regola fissa. Dipende da che cosa rincara. E la formula ha un limite: se una cosa rincara, molti ne comprano meno, e la loro spesa sale un po' meno di così."),
+  spiega(("Che differenza c'è tra la tua inflazione e quella ufficiale?",["i rincari sono gli stessi","cambiano i pesi: quanta parte della spesa va in ogni voce"]),
+   ("Perché l'inflazione ci sembra più alta di quella ufficiale?",["guardiamo i prezzi che paghiamo spesso. D'Acunto, Malmendier, Ospina e Weber, 2021, sulle famiglie americane: chi fa la spesa si fa un'idea dell'inflazione da quei cartellini","un aumento si nota più di un ribasso uguale","la BCE lo misura nell'area euro: dal 2020 l'inflazione percepita è stata in media 1,2 punti sopra quella misurata"]),
+   ("Quando un solo numero per tutti racconta poco?",["quando i prezzi si muovono in modo molto diverso tra loro","quando chi spende poco e chi spende tanto comprano cose diverse, come nel 2022"]),
+   ("L'affitto è il 35% della spesa e sale del 6%. Il cibo è il 45% e sale del 4%. Il resto è il 20% e scende dell'1%. Qual è l'inflazione?",r"0{,}35\times 6\%+0{,}45\times 4\%-0{,}20\times 1\%","3,7%","Ogni quota per il suo rincaro, poi sommi.\n#affitto|35% × 6%|2,1%\n#cibo|45% × 4%|1,8%\n#il resto|20% × (−1%)|−0,2%\n#+in tutto|somma|3,7%"))],
+ adesso="Il 2% è una media. La mia inflazione dipende da che cosa compro.",scena=[['giornale','dice 2%'],['casetta','affitto +6%',1],['pane','cibo +3%']],serve="Ba1.1.1",fonti=[ISTAT,ISTAT22,ISTAT26,AFFITTI,DACUNTO,PERCEPITA],
+ vero="Guarda i movimenti del conto dell'ultimo mese. Somma casa e bollette, e dividi per tutto quello che hai speso. Poi cerca sul sito dell'Istat di quanto sono salite quest'anno. Se è la tua voce più grande, è lei a decidere la tua inflazione.")
+
+# ------------------------------------------------------------------ 8. il costo opportunità
+ck(4*9,36); ck(2*15,30); ck(36+30,66); ck(3000*.02,60); ck(500*12,6000); ck(5*8,40); ck(40+55,95); ck(55+25,80); ck(55-40,15); ck(70*12,840); ck((70+55)*12,1500); ck(5000*.025-5000*.005,100); ck(50-40,10)
+ck(90000-66000,24000); ck(60000*.03,1800); ck(21000+1800,22800); ck(24000-22800,1200); ck(50000-32000,18000); ck(20000*.04,800); ck(18000-17800,200); ck(12*5,60); ck(8*5,40); ck(60/40,1.5)
+L('Ba1',1,8,
+ scommetti("Ti regalano un biglietto per il concerto di sabato sera. La stessa sera potevi lavorare al bar: 4 ore a 9 € l'una. Oppure dare due ripetizioni da 15 € l'una. Puoi fare una cosa sola.","Quanto ti costa andare al concerto?",
+  ["Niente: è un regalo","36 €","66 €"],1,"36 €. Dal portafoglio non esce niente, ma lasci il turno al bar: 4 × 9 = 36 €. Le ripetizioni non si sommano, perché la sera è una sola.",esito="Ti costa"),
+ guarda(fig('schema',nodi=[["sabato sera",0,1,'g'],["concerto\n0 €",1,0,'m'],["turno al bar\n36 €",1,1,'c'],["ripetizioni\n30 €",1,2,'n']],frecce=[[0,1,""],[0,2,""],[0,3,""]],leg=[['m','quello che scegli'],['c','la cosa migliore che lasci'],['n','non la conti']],lab="Sabato sera si divide in tre strade: concerto, turno al bar da 36 euro, ripetizioni da 30 euro"),None,None),
+ fai('trattativa',"Mira ti invita al lago, e paga tutto lei. Poi arrivano altre tre proposte per lo stesso sabato. Puoi fare una cosa sola.","Dopo ogni proposta, di' quanto ti costa davvero il lago","-",ob="Alla fine il costo giusto",
+  tratta=dict(chi="Mira",metro=dict(nome="Il lago ti costa",da=0,u="e0"),ok="abs(m-55)<0.01",no="Il costo non torna. Ogni volta chiediti: se non andassi al lago, che cosa farei? Una cosa sola, quella che vale di più.",giri=[
+   dict(dice="Sabato andiamo al lago, offro io! Per ora non hai altro da fare. Quanto ti costa venire?",opz=[
+     ["0 €: non lascio niente di pagato.",  "0","Giusto. Se non perdi altro, è gratis davvero."],
+     ["Quello che spendi tu per me.","20","Quei 20 € escono dal mio portafoglio, non dal tuo."],
+     ["Non lo so: gratis non esiste.","0","Qualche volta esiste. Dipende da che cosa lasci."]]),
+   dict(dice="Aspetta: al mercatino cercano una persona per sabato. 5 ore a 8 € l'una. Se vieni al lago, quanto lasci?",opz=[
+     ["40 €: sono 5 × 8.","40","Sì. Se vieni con me, quei 40 € non arrivano."],
+     ["8 €: è la paga.","8","8 € è la paga di un'ora. Le ore sono 5."],
+     ["Sempre 0 €: il lago lo offri tu.","0","Io offro il lago. Ma i soldi del mercatino li perdi lo stesso."]]),
+   dict(dice="E mio zio cerca aiuto per un trasloco, sempre sabato: dà 55 € in tutto. E adesso?",opz=[
+     ["95 €: 40 più 55.","95","Ma sabato è uno solo. Non puoi fare il mercatino e il trasloco insieme."],
+     ["40 €: resto alla prima.","40","Ma il trasloco paga di più. Se non vieni, sceglieresti quello."],
+     ["55 €: conta solo la migliore.","55","Sì. Se non venissi al lago, faresti il trasloco. Il mercatino lo lasceresti comunque."]]),
+   dict(dice="Ultima: la vicina ti dà 25 € per stare con i suoi due gatti, sabato. Cambia qualcosa?",opz=[
+     ["Sì, aggiungo 25 €.",25,"Per sommarli ti servirebbero due sabati."],
+     ["No: c'è già una proposta che vale di più.",0,"Esatto. I gatti non sono la migliore, quindi il conto non si muove."],
+     ["Sì, adesso è 25 €: è l'ultima arrivata.","25","Non conta l'ordine in cui arrivano. Conta quella che vale di più."]]),
+   dict(dice="Allora, che cosa fai sabato?",opz=[
+     ["Vengo al lago: per me vale quei soldi.",0,"Che bello! E sai quanto vale per te questa giornata."],
+     ["Faccio il trasloco: il lago un'altra volta.",0,"Va benissimo. A te costa la giornata al lago, a me la tua compagnia."],
+     ["Vado al mercatino: mi piace di più.",0,"Ci sta. Lasci 55 € per prenderne 40: il piacere di starci ti costa 15 €."]])])),
+ domanda("Hai un garage vuoto. Un vicino te lo affitterebbe a 70 € al mese, un altro a 55. Tu lo tieni vuoto, perché ti fa comodo. Quanto ti costa in un anno, prima delle tasse?",
+  [("840 €",1),("1.500 €","-"),("Niente: il garage è già tuo","-")],"-","-"),
+ nome("Costo opportunità","-",
+  [("per il concerto",r"\A{36}=\max(\B{36},\;\C{30})"),("con le lettere",r"\A{C}=\max(\B{A_1},\;\C{A_2})")],
+  [("C","il costo opportunità di quello che scegli"),("A_1, A_2","quanto ti resterebbe con ognuna delle altre cose, tolto quello che pagheresti per farla"),(r"\max","il più grande della lista: non la somma")],conto="Il costo è",
+  esame=[("costo opportunità","opportunity cost"),("costo sommerso: già pagato, non torna più qualunque cosa tu scelga","sunk cost"),("profitto contabile: ricavi meno spese pagate","accounting profit"),("profitto economico: quello contabile, meno ciò a cui rinunci","economic profit")]),
+ piana=d3("Hai 5.000 € su un conto che rende lo 0,5% l'anno. Un altro conto, con le stesse garanzie, rende il 2,5%. Sono numeri già senza tasse. Quanto ti costa, in un anno, non spostarli?",
+  [("100 €",1),("125 €","-"),("Niente: sono sempre 5.000 €","-")],"-","-"),
+ tosta=d3("Ti regalano un biglietto per un concerto, e non puoi rivenderlo. L'unica altra cosa che faresti è andare alla partita: il biglietto costa 40 €, e per te quella serata ne vale 50. Contando anche i soldi che non spendi, quanto ti costa il concerto?",
+  [("10 €",1),("50 €","-"),("Niente: è un regalo","-")],"-","-"),
+ fondo=[perche("Un bar in guadagno conviene sempre?",["il bar è di una persona sola, che ci lavora tutto l'anno","se lo chiudesse, troverebbe un lavoro da dipendente per \\(L\\) € l'anno","nel bar ha messo \\(K\\) € suoi, che altrove renderebbero \\(i\\), con lo stesso rischio"],
+   [(r"\Pi_c=R-S","il profitto contabile, quello dei registri: gli incassi R, meno le spese pagate S. Π è la lettera greca pi, maiuscola"),
+    (r"O=L+i\,K","quello a cui rinuncia: lo stipendio L, più gli interessi sui soldi suoi"),
+    (r"\Pi_e=\Pi_c-O","il profitto economico: toglie anche quello che non si paga, ma si perde"),
+    (r"\Pi_e>0\iff\Pi_c>L+i\,K","è sopra zero solo se il bar rende più dell'alternativa migliore. I due segni insieme, la doppia freccia, vogliono dire «è lo stesso che dire»")],
+   "Per esempio, un bar incassa 90.000 € e ne spende 66.000. Mettiamo che chi lo tiene aperto prenderebbe 21.000 € da dipendente, e che i suoi 60.000 € altrove renderebbero il 3%.\n#profitto contabile|90.000 − 66.000|24.000 €\n#gli interessi che lascia|60.000 × 3%|1.800 €\n#a cui rinuncia, in tutto|21.000 + 1.800|22.800 €\n#profitto economico|24.000 − 22.800|1.200 €\nIl bar rende 1.200 € in più dell'altra vita possibile. Sono pochi, ma sono sopra zero.",
+   "Se \\(\\Pi_e=0\\) il bar rende proprio quanto l'alternativa. I libri lo chiamano profitto normale: non è un cattivo affare, è un pareggio.",
+   anche="La stessa idea si disegna. Un forno in un'ora fa 12 focacce, oppure 8 pizze. In 5 ore può fare tutte focacce, tutte pizze, o un misto.\n#tutte focacce|12 × 5|60\n#tutte pizze|8 × 5|40\n#ogni pizza costa, in focacce|60 ÷ 40|1,5\nMetti le pizze in orizzontale e le focacce in verticale. La linea tra i due estremi si chiama **frontiera delle possibilità produttive**. La sua pendenza è il costo opportunità di una pizza: una focaccia e mezza. Nei libri la linea è spesso curva: più pizze fai, più ognuna costa."),
+  quandono("I soldi già spesi non sono un costo","Il costo opportunità guarda avanti: che cosa posso ancora fare? Quello che hai già pagato, e che non torna, è lo stesso in ogni caso. Si chiama **costo sommerso**.",
+   [("Il film che non ti piace","hai pagato 9 €, e dopo mezz'ora vorresti uscire. I 9 € non tornano né se resti né se esci. Conta solo che cosa faresti nell'ora che rimane\n#se resti, hai speso||9 €\n#se esci, hai speso||9 €"),
+    ("Gli abbonamenti a teatro","Hal Arkes e Catherine Blumer, 1985. Un teatro universitario americano vendette lo stesso abbonamento a prezzi diversi, dati a caso: per esempio, c'era chi pagava 15 dollari, chi 13 e chi 8. Nella prima metà della stagione chi aveva pagato il prezzo pieno andò di più. Gli spettacoli erano gli stessi"),
+    ("La domanda che confonde gli economisti","Paul Ferraro e Laura Taylor, 2005. Chiesero il costo opportunità di un concerto gratis, con quattro risposte tra cui scegliere. Gli economisti erano 199, e di ogni 100 risposero bene circa 22\n#tirando a caso|1 ÷ 4|25%")],
+   "Su quella domanda si discute ancora. Nel 2012 Joel Potter e Shane Sanders hanno scritto che era formulata male, e che ogni risposta si può difendere: dipende da come conti quello che non spendi. Per questo, in un esame, di' sempre che cosa stai contando."),
+  spiega(("Che cos'è il costo opportunità?",["quanto vale la migliore tra le cose a cui rinunci","una sola, non la somma"]),
+   ("Perché un bar può guadagnare 24.000 € e valere poco la pena?",["chi lo tiene aperto rinuncia a uno stipendio e agli interessi sui suoi soldi","il profitto economico li toglie, quello contabile no"]),
+   ("Quando un costo non va contato?",["quando è già pagato e non torna: è un costo sommerso","quando lo pagheresti uguale con tutte le scelte"]),
+   ("Un negozio incassa 50.000 € e ne spende 32.000. Chi lo gestisce prenderebbe 17.000 € da dipendente, e ci ha messo 20.000 € che altrove renderebbero il 4%. Qual è il profitto economico?",r"(50.000-32.000)-(17.000+20.000\times 4\%)","200 €","Prima il profitto contabile, poi quello a cui rinuncia.\n#profitto contabile|50.000 − 32.000|18.000 €\n#gli interessi che lascia|20.000 × 4%|800 €\n#a cui rinuncia, in tutto|17.000 + 800|17.800 €\n#profitto economico|18.000 − 17.800|200 €"))],
+ adesso="Ogni scelta costa quanto la cosa migliore che lascio. Una sola.",scena=[['regalo','il biglietto'],['bivio','sabato sera',1],['tazza','turno al bar']],fonti=[QUADERNI,ARKES,FERRARO,POTTER],
+ vero="Apri l'app della banca e cerca la voce «tasso» o «interessi»: è quanto rende il tuo conto. Poi cerca lo stesso numero sul foglio informativo di un altro conto. La differenza, per i soldi che non ti servono, è quanto ti costa lasciarli lì un anno.")
+consegna('Ba1-1-7',"Sposta i soldi tra le voci: prima fai salire la tua inflazione, poi falla scendere")
+consegna(('Ba1-1-7',0),"Fai salire la tua inflazione almeno al 3%","Spendi 1.000 € al mese, e i prezzi sono quelli dell'anno inventato. Quello che non metti nelle prime tre voci va in tempo libero e telefono.","Almeno il 3%")
+consegna(('Ba1-1-7',1),"Fai scendere la tua inflazione al 2,5% o meno","Adesso paghi 400 € di affitto e bollette, e non puoi cambiarli. Puoi spostare solo gli altri 600. Il cibo non scende sotto i 200 €.","Al massimo il 2,5%")
+
+
 racconto('Ba1',1,"Siamo alla torre dell'orologio. Le lancette girano, e intanto i prezzi cambiano. Rally tiene 100 € in un cassetto, ed è sicuro che varranno sempre uguale.",
- ["dire quante cose comprano i tuoi soldi, oggi e tra vent'anni","calcolare due sconti, uno dopo l'altro","vedere quanto crescono i soldi su un conto, e se crescono più dei prezzi"])
+ ["capire quante cose comprano i tuoi soldi quando i prezzi salgono, con la tua spesa e non con quella media","fare il conto giusto su sconti, interessi e scelte: che cosa risparmi, che cosa guadagni, a che cosa rinunci","dire che cosa c'è davvero in tasca e sul conto, e quando i contanti si possono usare"])
