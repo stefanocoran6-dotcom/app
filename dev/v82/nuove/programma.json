@@ -6,9 +6,9 @@
     "q": "I soldi nel tempo",
     "storia": "Siamo alla torre dell’orologio. Le lancette girano, e intanto i prezzi cambiano. Rally tiene 100 € in un cassetto, ed è sicuro che varranno sempre uguale.",
     "sai": [
-     "dire quante cose comprano i tuoi soldi, oggi e tra vent’anni",
-     "calcolare due sconti, uno dopo l’altro",
-     "vedere quanto crescono i soldi su un conto, e se crescono più dei prezzi"
+     "capire quante cose comprano i tuoi soldi quando i prezzi salgono, con la tua spesa e non con quella media",
+     "fare il conto giusto su sconti, interessi e scelte: che cosa risparmi, che cosa guadagni, a che cosa rinunci",
+     "dire che cosa c’è davvero in tasca e sul conto, e quando i contanti si possono usare"
     ]
    },
    "2": {
@@ -16,15 +16,15 @@
     "storia": "Siamo nella bottega. Sul banco c’è il quaderno dei conti dei Riva: 1.600 € al mese, segnati riga per riga. Rally è sicuro: chi guadagna un po’ meno, risparmia un po’ meno.",
     "sai": [
      "dire quanto ti resta se un mese entra di più, o di meno",
-     "vedere in anticipo il mese in cui il conto va sotto zero",
-     "calcolare per quanti mesi bastano i soldi, e quando conviene pagare tutto subito"
+     "vedere in anticipo il mese in cui il conto va sotto zero, e per quanti mesi bastano i soldi",
+     "contare che cosa è tuo davvero, tolti i debiti, e quanto esce da solo in un anno"
     ]
    },
    "3": {
     "q": "Lo stipendio",
     "storia": "Marco ha un contratto da 30.000 € l’anno. Sul conto gli arrivano in media 1.802 €, per 13 stipendi. Sale all’ufficio paghe, dove lavora Rally, a chiedere dov’è finito il resto.",
     "sai": [
-     "passare da quanto spende l’azienda a quanto arriva a te",
+     "passare da quanto spende l’azienda a quanto arriva a te, e trovare la riga giusta sul cedolino",
      "calcolare quanto ti resta di un aumento",
      "confrontare due offerte con mensilità diverse"
     ]
@@ -119,6 +119,46 @@
     "m": 9
    },
    {
+    "id": "nuova-Ba1-1-in-tasca-o-sul-conto-sono-gli-stessi-50",
+    "c": 1,
+    "i": 5,
+    "t": "In tasca o sul conto: sono gli stessi 50 €?",
+    "p": "I soldi sul conto sono le mie banconote, chiuse in cassaforte.",
+    "s": "La banconota la emette la banca centrale. I 50 € sul conto invece sono un numero: quello che la tua banca ti deve, e che puoi trasformare in banconote quando vuoi. Se la banca fallisce una garanzia copre fino a 100.000 € a persona. In un pagamento solo nessuno è obbligato ad accettare più di 50 monete; da 5.000 € in su non si può pagare in contanti; una banconota strappata si cambia se ne presenti più di metà.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-Ba1-1-ti-pagano-in-contanti-puoi-dire-di-no",
+    "c": 1,
+    "i": 6,
+    "t": "Ti pagano in contanti: puoi dire di no?",
+    "p": "I contanti si devono accettare sempre, qualunque sia la cifra.",
+    "s": "Da 5.000 € in su pagare in contanti è vietato, anche tra amici e anche a pezzi. Sotto, chi vende li deve accettare: ma mai più di 50 monete in un pagamento solo. La carta, un negozio la deve accettare per qualunque cifra. Una banconota strappata si cambia gratis, se ne hai più di metà.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-Ba1-1-i-prezzi-salgono-del-2-e-la-tua-spesa",
+    "c": 1,
+    "i": 7,
+    "t": "I prezzi salgono del 2%. E la tua spesa?",
+    "p": "Se l’inflazione è al 2%, anche la mia spesa sale del 2%.",
+    "s": "L’inflazione è una media su tutte le famiglie. Nello stesso anno in cui la media fa 2%, la spesa di chi paga soprattutto l’affitto sale del 4,2%, quella di chi ha già la casa dell’1,2%. Conta che cosa compri, e quanto pesa.",
+    "da": [],
+    "m": 11
+   },
+   {
+    "id": "nuova-Ba1-1-il-biglietto-e-gratis-quanto-costa-il-concerto",
+    "c": 1,
+    "i": 8,
+    "t": "Il biglietto è gratis: quanto costa il concerto?",
+    "p": "Se non tiro fuori soldi, non mi costa niente.",
+    "s": "Se per il concerto rinunci a un turno al bar da 36 €, il concerto ti costa 36 €. È il costo opportunità: il valore della migliore cosa a cui rinunci, una sola. Vale anche per i soldi: 3.000 € fermi a zero, quando un conto ne rende il 2%, costano 60 € l’anno.",
+    "da": [],
+    "m": 9
+   },
+   {
     "id": "basi-7-1",
     "c": 2,
     "i": 1,
@@ -170,6 +210,26 @@
     "m": 9
    },
    {
+    "id": "nuova-Ba1-2-lei-ha-la-casa-lui-l-affitto-chi-ha-di-piu",
+    "c": 2,
+    "i": 5,
+    "t": "Lei ha la casa, lui l’affitto: chi ha di più?",
+    "p": "Chi ha una casa da 180.000 € ha 180.000 €.",
+    "s": "Lei ha 194.000 € di cose e 159.000 € di debiti: di suo sono 35.000 €. Lui è in affitto, non deve niente a nessuno e ha 40.000 €. Quello che hai meno quello che devi si chiama patrimonio netto.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Ba1-2-quanto-esce-dal-conto-senza-toccare-niente",
+    "c": 2,
+    "i": 6,
+    "t": "Quanto esce dal conto senza toccare niente?",
+    "p": "Sono pochi euro al mese, non cambiano niente.",
+    "s": "Sette pagamenti che partono da soli fanno 75,84 € al mese: 910,08 € l’anno, più uno da 39,99 € che arriva una volta sola e nessuno se lo ricorda. Una prova gratis che ti dimentichi diventa un pagamento.",
+    "da": [],
+    "m": 10
+   },
+   {
     "id": "basi-12-1",
     "c": 3,
     "i": 1,
@@ -218,6 +278,36 @@
      "Due offerte, una mensilità in più"
     ],
     "m": 9
+   },
+   {
+    "id": "nuova-Ba1-3-firmi-lunedi-quali-righe-leggi-prima",
+    "c": 3,
+    "i": 5,
+    "t": "Firmi lunedì: quali righe leggi prima?",
+    "p": "Nel contratto conta lo stipendio: il resto è uguale per tutti.",
+    "s": "Un annuncio dice 30.000 € lordi, ma il contratto è al 50% delle ore: ne paga 15.000. La prova non può durare più di sei mesi. Un contratto a termine dura fino a 12 mesi, o fino a 24 se c’è un motivo scritto.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Ba1-3-1-000-in-piu-aumento-premio-o-buoni",
+    "c": 3,
+    "i": 6,
+    "t": "1.000 € in più: aumento, premio o buoni?",
+    "p": "1.000 € sono 1.000 €, comunque me li diano.",
+    "s": "Con lo stipendio di Marco, un aumento di 1.000 € lordi ne lascia circa 580. Gli stessi 1.000 € come premio di risultato, tassato all’1% nel 2026 e nel 2027, ne lasciano 899. In buoni e rimborsi, entro i limiti, arrivano tutti: ma si spendono solo lì. Se passi il limite anche di poco, paghi su tutto.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-Ba1-3-questo-mese-e-arrivato-di-meno-quale-riga-guardi",
+    "c": 3,
+    "i": 7,
+    "t": "Questo mese è arrivato di meno: quale riga guardi?",
+    "p": "Se arriva di meno, l’azienda ha sbagliato.",
+    "s": "Il foglio della busta paga si chiama cedolino, e si legge in tre pezzi: chi sei e che contratto hai, che cosa hai guadagnato in quel mese, che cosa è stato tolto. In fondo ci sono il netto, il TFR, le ferie che ti restano. Quasi sempre la differenza sta in una riga sola.",
+    "da": [],
+    "m": 10
    },
    {
     "id": "basi-11-1",
@@ -1070,7 +1160,7 @@
     "i": 3,
     "t": "Dieci anni di affitto, pagati oggi",
     "p": "Dieci affitti da 1.200 € valgono 12.000 €.",
-    "s": "Al 4% valgono 9.733 €. Il decimo, visto da oggi, ne vale 811.",
+    "s": "Al 4% valgono 9.733 €. Il decimo, visto da oggi, ne vale 811.",
     "da": [],
     "m": 8
    },
@@ -1080,7 +1170,7 @@
     "i": 4,
     "t": "Da dove esce la rata",
     "p": "Il 6% per quattro anni fa il 24% di interessi.",
-    "s": "10.000 € al 6% in 48 rate: 234,85 € al mese e 1.273 € di interessi, non 2.400.",
+    "s": "10.000 € al 6% in 48 rate: 234,85 € al mese e 1.273 € di interessi, non 2.400.",
     "da": [],
     "m": 9
    },
@@ -1090,7 +1180,7 @@
     "i": 5,
     "t": "Vendi l’auto a rate",
     "p": "Se le rate fanno più del prezzo, è un affare.",
-    "s": "48 rate da 200 € fanno 9.600 €. Se la prima arriva tra un anno, oggi ne valgono 8.061.",
+    "s": "48 rate da 200 € fanno 9.600 €. Se la prima arriva tra un anno, oggi ne valgono 8.061.",
     "da": [],
     "m": 7
    },
@@ -1120,7 +1210,7 @@
     "i": 8,
     "t": "Un po’ di più ogni anno",
     "p": "Il 3% in più ogni anno non cambia quasi niente.",
-    "s": "Al 5% per trent’anni: da 66.439 a 94.734 €.",
+    "s": "Al 5% per trent’anni: da 66.439 a 94.734 €.",
     "da": [],
     "m": 10
    },
@@ -1130,7 +1220,7 @@
     "i": 9,
     "t": "Due mutui, 6.322 € di interessi di differenza",
     "p": "Il mutuo con meno interessi in tutto costa meno.",
-    "s": "120.000 € al 4%: con il piano italiano paghi 6.322 € di interessi in meno, e il prezzo è lo stesso.",
+    "s": "120.000 € al 4%: con il piano italiano paghi 6.322 € di interessi in meno, e il prezzo è lo stesso.",
     "da": [],
     "m": 9
    },
@@ -1503,7 +1593,7 @@
     "i": 3,
     "t": "A chi vanno i tuoi 3.000 €?",
     "p": "Comprando azioni finanzio l’azienda.",
-    "s": "250 azioni a 12 €: 3.000 € vanno a un altro investitore, zero a Velonda. Dodici anni fa Velonda incassò 40 milioni, vendendo 5 milioni di azioni nuove a 8 €; altri 24 milioni andarono alla famiglia, che vendette 3 milioni delle sue.",
+    "s": "250 azioni a 12 €: 3.000 € vanno a un altro investitore, zero a Velonda. Dodici anni fa Velonda incassò 40 milioni, vendendo 5 milioni di azioni nuove a 8 €; altri 24 milioni andarono alla famiglia, che vendette 3 milioni delle sue.",
     "da": [
      "Come un’azienda arriva in Borsa",
      "A chi vanno i tuoi soldi"
@@ -1551,9 +1641,9 @@
     "id": "nuova-Az1-2-su-100-di-vendite-quanti-vanno-ai-soci",
     "c": 2,
     "i": 1,
-    "t": "Su 100 € di vendite, quanti vanno ai soci?",
+    "t": "Su 100 € di vendite, quanti vanno ai soci?",
     "p": "Vende per 300 milioni: i soci sono ricchissimi.",
-    "s": "Velonda vende per 300 milioni. Toglie 180 di costi variabili, 90 di costi fissi, 6 di ammortamenti, 4 di interessi e 5 di imposte: ai soci ne restano 15. Di ogni 100 € di vendite, ne restano 5.",
+    "s": "Velonda vende per 300 milioni. Toglie 180 di costi variabili, 90 di costi fissi, 6 di ammortamenti, 4 di interessi e 5 di imposte: ai soci ne restano 15. Di ogni 100 € di vendite, ne restano 5.",
     "da": [],
     "m": 10
    },
@@ -1651,7 +1741,7 @@
     "i": 1,
     "t": "Vince chi ha il prodotto migliore?",
     "p": "Vince chi ha il prodotto migliore.",
-    "s": "Una bici bellissima: il cliente pagherebbe fino a 900 €, e farla ne costa 700. Una più semplice: il cliente arriva a 700, e farla ne costa 400. La distanza è 200 contro 300: è più forte la seconda.",
+    "s": "Una bici bellissima: il cliente pagherebbe fino a 900 €, e farla ne costa 700. Una più semplice: il cliente arriva a 700, e farla ne costa 400. La distanza è 200 contro 300: è più forte la seconda.",
     "da": [
      "Che cos’è un vantaggio",
      "Costare meno, o valere di più"
@@ -1727,7 +1817,7 @@
     "i": 4,
     "t": "10 volte gli utili o 20: quale costa meno?",
     "p": "P/E basso vuol dire che costa poco.",
-    "s": "Due azioni guadagnano 1 € a testa. Una costa 10 € e resta ferma, l’altra costa 20 € e cresce del 20% l’anno. Dopo quattro anni la seconda guadagna 2,07 €: i 20 € pagati sono 9,6 volte quell’utile, meno delle 10 della prima.",
+    "s": "Due azioni guadagnano 1 € a testa. Una costa 10 € e resta ferma, l’altra costa 20 € e cresce del 20% l’anno. Dopo quattro anni la seconda guadagna 2,07 €: i 20 € pagati sono 9,6 volte quell’utile, meno delle 10 della prima.",
     "da": [
      "Il P/E: il prezzo contro gli utili",
      "Da dove viene la crescita, e il P/E giusto"
@@ -1831,7 +1921,7 @@
     "id": "az-6-03",
     "c": 6,
     "i": 3,
-    "t": "Hai messo uno stop a 10 €. Dormi tranquillo?",
+    "t": "Hai messo uno stop a 10 €. Dormi tranquillo?",
     "p": "Con uno stop a 10 € non perdo più di 2 € per azione.",
     "s": "Notizia nella notte, apertura a 8 €: su 250 azioni perdi 1.000 €, non 500.",
     "da": [
@@ -1883,7 +1973,7 @@
     "i": 1,
     "t": "Arriva il dividendo: sei più ricco?",
     "p": "Il dividendo è un guadagno in più.",
-    "s": "L’azione da 12 € stacca 0,45 e apre intorno a 11,55. Prima delle tasse hai la stessa ricchezza in due pezzi. Dopo il 26%, dei 112,50 € di Nora ne arrivano 83,25.",
+    "s": "L’azione da 12 € stacca 0,45 e apre intorno a 11,55. Prima delle tasse hai la stessa ricchezza in due pezzi. Dopo il 26%, dei 112,50 € di Nora ne arrivano 83,25.",
     "da": [
      "Il dividendo non è un regalo",
      "Quando il dividendo compra altre azioni"
@@ -1943,9 +2033,9 @@
     "id": "nuova-Az1-7-ti-offrono-15-per-azione-puoi-dire-di-no",
     "c": 7,
     "i": 6,
-    "t": "Ti offrono 15 € per azione: puoi dire di no?",
+    "t": "Ti offrono 15 € per azione: puoi dire di no?",
     "p": "Se non accetto, mi tengo le mie azioni come prima.",
-    "s": "L’azione è a 12 € e l’offerta è a 15, il 25% in più: per 250 azioni sono 3.750 € invece di 3.000. Ma se chi compra arriva al 90%, cioè a 18 milioni di azioni su 20, può comprare anche le tue allo stesso prezzo, e l’azione esce dalla Borsa.",
+    "s": "L’azione è a 12 € e l’offerta è a 15, il 25% in più: per 250 azioni sono 3.750 € invece di 3.000. Ma se chi compra arriva al 90%, cioè a 18 milioni di azioni su 20, può comprare anche le tue allo stesso prezzo, e l’azione esce dalla Borsa.",
     "da": [],
     "m": 11
    },
@@ -1994,7 +2084,7 @@
     "i": 4,
     "t": "+1.000 e −1.000: sei pari?",
     "p": "Ho guadagnato 1.000 e perso 1.000: non devo niente.",
-    "s": "Con la banca che paga le tasse per te, se vendi prima l’azione in guadagno paghi subito 1.000 × 26% = 260 €. Quando poi vendi quella in perdita, i 260 € non tornano: ti resta una perdita di 1.000 € da usare entro quattro anni. Nell’ordine contrario paghi zero.",
+    "s": "Con la banca che paga le tasse per te, se vendi prima l’azione in guadagno paghi subito 1.000 × 26% = 260 €. Quando poi vendi quella in perdita, i 260 € non tornano: ti resta una perdita di 1.000 € da usare entro quattro anni. Nell’ordine contrario paghi zero.",
     "da": [],
     "m": 10
    },
@@ -2181,7 +2271,7 @@
     "id": "studio-Fo1-1",
     "c": 1,
     "i": 1,
-    "t": "Quota da 10 € o da 50: quale conviene?",
+    "t": "Quota da 10 € o da 50: quale conviene?",
     "p": "Meglio il fondo con la quota più bassa.",
     "s": "105.000 € di titoli, 5.000 di debiti, 2.000 quote: 50 € l’una. Se le quote fossero 10.000 ne varrebbero 10, stessa cosa.",
     "da": [
@@ -2205,9 +2295,9 @@
     "id": "nuova-Fo1-1-la-societa-del-fondo-fallisce-e-i-tuoi-1-000",
     "c": 1,
     "i": 3,
-    "t": "La società del fondo fallisce: e i tuoi 1.000 €?",
+    "t": "La società del fondo fallisce: e i tuoi 1.000 €?",
     "p": "Se fallisce la società del fondo, perdo tutto.",
-    "s": "Il fondo ha 2.000 quote da 50 €, tu ne hai 20: 1.000 €. La società che lo gestisce fallisce con 3 milioni di debiti: ai suoi creditori vanno 0 € del fondo, e tu hai ancora 20 quote da 50 €. Se invece i titoli dentro scendono del 20%, hai 800 € e nessuno ti ridà gli altri 200.",
+    "s": "Il fondo ha 2.000 quote da 50 €, tu ne hai 20: 1.000 €. La società che lo gestisce fallisce con 3 milioni di debiti: ai suoi creditori vanno 0 € del fondo, e tu hai ancora 20 quote da 50 €. Se invece i titoli dentro scendono del 20%, hai 800 € e nessuno ti ridà gli altri 200.",
     "da": [],
     "m": 9
    },
@@ -2241,7 +2331,7 @@
     "i": 1,
     "t": "Sullo schermo ci sono due prezzi",
     "p": "Il prezzo è uno solo: quello scritto in grande.",
-    "s": "40 quote di un ETF: compri a 25,02 € e paghi 1.000,80 €. Se rivendi subito a 24,98 incassi 999,20 €. Hai perso 1,60 €, lo 0,16%, senza che il mercato si muovesse. Con due commissioni da 2 € diventano 5,60 €.",
+    "s": "40 quote di un ETF: compri a 25,02 € e paghi 1.000,80 €. Se rivendi subito a 24,98 incassi 999,20 €. Hai perso 1,60 €, lo 0,16%, senza che il mercato si muovesse. Con due commissioni da 2 € diventano 5,60 €.",
     "da": [],
     "m": 10
    },
@@ -2249,7 +2339,7 @@
     "id": "studio-Fo1-3",
     "c": 3,
     "i": 2,
-    "t": "Costa 101 €: e dentro quanto c’è?",
+    "t": "Costa 101 €: e dentro quanto c’è?",
     "p": "Lo pago quello che vale.",
     "s": "Dentro ci sono 100 €, sullo schermo costa 101: se il punto in più sparisce, lo perdi tu.",
     "da": [
@@ -2261,7 +2351,7 @@
     "id": "mercati-Fo1-3",
     "c": 3,
     "i": 3,
-    "t": "La quota scende di 2 €: hai perso?",
+    "t": "La quota scende di 2 €: hai perso?",
     "p": "Se la quota cala ho perso.",
     "s": "Da 80 a 78 €, ma 2 € sono sul tuo conto.",
     "da": [
@@ -2311,7 +2401,7 @@
     "i": 2,
     "t": "Rischio 4 su 7: è tanto o poco?",
     "p": "4 su 7 è a metà della scala, quindi il doppio di 2.",
-    "s": "Il gradino 2 arriva a un’oscillazione del 5% l’anno, il 4 fino al 20%: quattro volte. Il fondo di Nora oscilla del 15%, quindi sta nel 4: in un anno su quaranta, circa, su 10.000 € ne perde più di 2.630 (stima senza guadagno medio: 10.000 × (1 − e^(−1,96 × 0,15 − 0,15² ÷ 2))).",
+    "s": "Il gradino 2 arriva a un’oscillazione del 5% l’anno, il 4 fino al 20%: quattro volte. Il fondo di Nora oscilla del 15%, quindi sta nel 4: in un anno su quaranta, circa, su 10.000 € ne perde più di 2.630 (stima senza guadagno medio: 10.000 × (1 − e^(−1,96 × 0,15 − 0,15² ÷ 2))).",
     "da": [],
     "m": 10
    },
@@ -2321,7 +2411,7 @@
     "i": 3,
     "t": "Sette etichette e un solo fondo giusto",
     "p": "Prendo quello che ha reso di più.",
-    "s": "Due fondi sullo stesso indice, che fa +6% l’anno. Uno resta indietro di 0,10 punti, l’altro di 0,25. Dopo 10 anni, da 10.000 €: 17.740 contro 17.491. Sono 250 € di differenza, con le stesse aziende dentro.",
+    "s": "Due fondi sullo stesso indice, che fa +6% l’anno. Uno resta indietro di 0,10 punti, l’altro di 0,25. Dopo 10 anni, da 10.000 €: 17.740 contro 17.491. Sono 250 € di differenza, con le stesse aziende dentro.",
     "da": [],
     "m": 10
    },
@@ -2392,7 +2482,7 @@
     "i": 2,
     "t": "Un ordine o dodici?",
     "p": "Vince chi ha la percentuale più bassa.",
-    "s": "A: 3 € a ordine e 0,10% l’anno. B: niente a ordine e 0,35%. Con 12.000 € versati subito, il primo anno A costa 15 € e B 42. Con 1.000 € al mese A costa 42,50 e B 22,75: vince l’altro. Se però poi smetti di versare e tieni tutto, dopo un po’ B torna a costare di più.",
+    "s": "A: 3 € a ordine e 0,10% l’anno. B: niente a ordine e 0,35%. Con 12.000 € versati subito, il primo anno A costa 15 € e B 42. Con 1.000 € al mese A costa 42,50 e B 22,75: vince l’altro. Se però poi smetti di versare e tieni tutto, dopo un po’ B torna a costare di più.",
     "da": [
      "Prova finale · Un ordine o dodici?"
     ],
@@ -2850,6 +2940,551 @@
      "Leggi il rendimento dentro il prezzo"
     ],
     "m": 29
+   }
+  ]
+ },
+ "So1": {
+  "area": "basi",
+  "cap": {
+   "1": {
+    "q": "Se lavoro per conto mio, quanto mi resta?",
+    "storia": "Lo studio di Livia sta sopra il porto. Dalla finestra si vede Nino che pulisce la barca. Rally dipinge un’insegna: gliel’hanno appena pagata, e vorrebbe spendere tutto stasera.",
+    "sai": [
+     "dire quanto ti resta davvero di un incasso",
+     "mettere via la parte giusta prima che te la chiedano",
+     "fissare una spesa al mese che regge anche nei mesi vuoti"
+    ]
+   },
+   "2": {
+    "q": "Ma arrivano tutte adesso, le spese?",
+    "storia": "Sul tetto c’è la cisterna, e Rally le fa la guardia. A gennaio la riempie piano piano, ed è contento. A luglio aprono tutti il rubinetto insieme, e lui corre a guardare quanta ne resta.",
+    "sai": [
+     "trovare il mese in cui i soldi messi via non bastano",
+     "dire quanti dei tuoi soldi puoi usare domani",
+     "scegliere quanta rete tenere, e per quando un obiettivo"
+    ]
+   },
+   "3": {
+    "q": "Com’è finito nel carrello?",
+    "storia": "Nella via delle vetrine tutto è in offerta, e gli orologi corrono all’indietro. Rally sta alla cassa, e il primo carrello pieno è il suo. Un’ora fa non cercava niente.",
+    "sai": [
+     "capire quando uno sconto è davvero un risparmio",
+     "separare, in una spesa, quello che serve da quello che scegli",
+     "riconoscere chi è pagato per mostrarti una cosa"
+    ]
+   },
+   "4": {
+    "q": "Quanto costa cavarsela da soli?",
+    "storia": "Alla stazione delle prime volte i treni partono presto. Gaia sale a 14 anni con la prima paghetta, a 19 con una valigia, a 26 con un mazzo di chiavi. Rally le porta i bagagli, e sbaglia i conti.",
+    "sai": [
+     "confrontare una cifra a settimana con una al mese",
+     "contare quanto serve per studiare fuori o entrare in una casa",
+     "sapere che cosa chiedere, ed entro quando, se perdi il lavoro"
+    ]
+   }
+  },
+  "lez": [
+   {
+    "id": "nuova-So1-1-il-cliente-ti-ha-pagato-quanto-e-tuo",
+    "c": 1,
+    "i": 1,
+    "t": "Il cliente ti ha pagato. Quanto è tuo?",
+    "p": "Mi hanno pagato 3.000 €: questo mese ho guadagnato 3.000 €.",
+    "s": "3.000 € incassati da una grafica con partita IVA (forfettario, quota 78%, imposta 15%, regole 2026, arrotondati all’euro): lo Stato conta 2.340 €. Contributi 26,07% = 610. Imposta 15% su 1.730 = 260. Restano 2.130. Tolte 250 € di spese di lavoro, 1.880 €: circa 63 ogni 100.",
+    "da": [
+     "Il cliente ti ha pagato. Quanto è tuo?"
+    ],
+    "m": 10
+   },
+   {
+    "id": "nuova-So1-1-il-primo-anno-non-paghi-quasi-niente-e-poi",
+    "c": 1,
+    "i": 2,
+    "t": "Il primo anno non paghi quasi niente. E poi?",
+    "p": "È passato un anno e non mi hanno chiesto niente: allora quei soldi sono miei.",
+    "s": "Il primo anno di Livia: 30.000 € incassati, imposta al 5%, gestione separata. Dovuti 6.100 di contributi + 1.170 di imposta = 7.270 €. A giugno dell’anno dopo ne servono 10.295, perché si aggiunge il primo acconto (40% dei contributi e 50% dell’imposta: 3.025). Con novembre fanno 13.320: 1,83 volte il dovuto del primo anno.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-So1-1-tre-lavori-finiti-perche-il-conto-e-a-1-200",
+    "c": 1,
+    "i": 3,
+    "t": "Tre lavori finiti: perché il conto è a −1.200?",
+    "p": "Ho consegnato, quindi adesso mi pagano.",
+    "s": "Consegna il 28 marzo, fattura mandata il 10 aprile, pagamento a 60 giorni: i soldi arrivano il 9 giugno, 73 giorni dopo. Con la fattura lo stesso giorno e 30 giorni: 27 aprile. Tre lavori da 1.500 €, spese 1.300 al mese, 2.700 € in partenza: a 60 giorni a marzo sei a −1.200; con metà pagata all’inizio sei a +1.050. Gli incassi sono gli stessi 4.500 €.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-So1-1-cinque-mesi-pieni-sette-vuoti-quanto-spendi",
+    "c": 1,
+    "i": 4,
+    "t": "Cinque mesi pieni, sette vuoti: quanto spendi?",
+    "p": "D’estate guadagno 3.600 € al mese, quindi 2.500 li posso spendere.",
+    "s": "Nino incassa 3.600 € al mese da maggio a settembre, già tolti contributi, imposta e spese: 18.000 €. Diviso 12 fa 1.500 € al mese. Chi ne spende 2.500 arriva a fine settembre con 5.500 €, e a fine dicembre è a −2.000.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-So1-2-200-al-mese-bastano-e-a-luglio",
+    "c": 2,
+    "i": 1,
+    "t": "200 € al mese bastano. E a luglio?",
+    "p": "Ho fatto la media: 200 € al mese e sono a posto tutto l’anno.",
+    "s": "Occhiali 300 € (febbraio), gomme 400 (aprile), vacanza 1.200 (luglio), dentista 240 (ottobre), corso 260 (novembre): 2.400 € l’anno, 200 al mese. Partendo da zero a gennaio, a luglio sei a −500 €. Con 500 € all’inizio non vai mai sotto zero, e a dicembre sono di nuovo lì.",
+    "da": [
+     "200 € al mese bastano. E a luglio?"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-So1-2-9-000-in-banca-quanti-puoi-usarne-domani",
+    "c": 2,
+    "i": 2,
+    "t": "9.000 € in banca: quanti puoi usarne domani?",
+    "p": "In banca ho 9.000 €, quindi se succede qualcosa sono a posto.",
+    "s": "Conto 2.800 € (900 già promessi: affitto 600, bollette e carta 300), deposito con 32 giorni di preavviso 3.200, deposito fermo per 8 mesi 3.000. Domani puoi usarne 1.900.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-So1-2-un-debito-al-16-e-un-salvadanaio-all-1",
+    "c": 2,
+    "i": 3,
+    "t": "Un debito al 16% e un salvadanaio all’1%",
+    "p": "I risparmi non si toccano. Il debito lo pago a rate, piano piano.",
+    "s": "1.000 € da parte all’1% e 1.000 € di debito al 16%: in un anno ricevi 10 € e ne paghi 160. Tenerli insieme costa 150 € l’anno.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-So1-2-7-200-per-quando",
+    "c": 2,
+    "i": 4,
+    "t": "7.200 € per quando?",
+    "p": "Per l’auto servono 300 € al mese. Non ce li ho, quindi non si può fare.",
+    "s": "7.200 € in 24 mesi sono 300 € al mese, in 40 mesi 180. Se metti 180 e tieni la data a 24 mesi arrivi a 4.320: ne mancano 2.880.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-So1-3-da-120-a-60-quanto-hai-risparmiato",
+    "c": 3,
+    "i": 1,
+    "t": "Da 120 a 60 €: quanto hai risparmiato?",
+    "p": "Era a 120 e l’ho presa a 60: ho guadagnato 60 €.",
+    "s": "Dal conto escono 60 €. A 9 € netti l’ora sono 6 ore e 40 minuti di lavoro. E se negli ultimi 30 giorni il prezzo più basso era 75 €, per legge il cartello doveva dire −20%, non −50%.",
+    "da": [
+     "Da 120 a 60 €: quanto hai risparmiato?"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-So1-3-ti-serve-il-telefono-o-quel-telefono",
+    "c": 3,
+    "i": 2,
+    "t": "Ti serve il telefono, o quel telefono?",
+    "p": "O una cosa serve o è un capriccio. E se vuoi risparmiare, comincia dal caffè.",
+    "s": "In un mese, affitto a parte, spendi 526 €: 320 servono, 206 sono scelti per piacere, cioè 2.472 € l’anno. Il telefono da 600 € tenuto 24 mesi fa 25 € al mese, e ne bastava uno da 240 (10 al mese). Il caffè, 20 da 1,30 €, è 26 dei 206: uno su otto.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-So1-3-tutti-in-vacanza-tranne-te",
+    "c": 3,
+    "i": 3,
+    "t": "Tutti in vacanza tranne te?",
+    "p": "Apro il telefono e sono tutti in viaggio. Solo io resto a casa.",
+    "s": "Segui 300 persone e ognuna fa 2 settimane di vacanza l’anno: 600 settimane ÷ 52 = 11,5. Ogni settimana ce ne sono 11 o 12 in vacanza. Le altre 288 sono a casa, e di solito non lo pubblicano.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-So1-3-prendi-tre-paghi-due-quanto-costa-ognuno",
+    "c": 3,
+    "i": 4,
+    "t": "Prendi tre, paghi due: quanto costa ognuno?",
+    "p": "Tre al prezzo di due: conviene sempre.",
+    "s": "Tre vasetti da 4 € al prezzo di due fanno 8 €. Se li usi tutti costano 2,67 € l’uno; se ne usi due, 4 €: come senza offerta. Scarponi da 40 € messi 5 volte costano 8 € a uscita, quelli da 200 messi 100 volte ne costano 2.",
+    "da": [],
+    "m": 8
+   },
+   {
+    "id": "nuova-So1-4-10-a-settimana-o-40-al-mese",
+    "c": 4,
+    "i": 1,
+    "t": "10 € a settimana o 40 € al mese?",
+    "p": "È uguale: un mese sono quattro settimane.",
+    "s": "10 € per 52 settimane fanno 520 € l’anno. 40 € per 12 mesi ne fanno 480. Mancano 40 €, un mese intero. In un mese ci sono in media 4,33 settimane: per pareggiare servono 43,33 € al mese.",
+    "da": [
+     "10 € a settimana o 40 € al mese?"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-So1-4-tasse-zero-quanto-costa-l-anno",
+    "c": 4,
+    "i": 2,
+    "t": "Tasse zero. Quanto costa l’anno?",
+    "p": "Con il nostro ISEE le tasse non si pagano: allora l’università è gratis.",
+    "s": "ISEE 15.000 €, tasse zero, dieci mesi in un’altra città: tassa regionale e bollo 156, stanza 5.750 (575 × 10), bollette 600, cibo 2.500, autobus 300, viaggi 400, libri 300, resto 1.000. Totale 11.006 €. Con la borsa minima (7.171,11), la tassa regionale restituita (140) e la detrazione dell’affitto (500,27, l’anno dopo) restano da trovare 3.194,62 €: 319,46 al mese.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-So1-4-affitto-a-600-con-quanto-entri-in-casa",
+    "c": 4,
+    "i": 3,
+    "t": "Affitto a 600 €: con quanto entri in casa?",
+    "p": "L’affitto è 600 €: ne ho 600, posso entrare.",
+    "s": "Affitto 600 €. Il primo giorno: deposito di 3 mesi 1.800, primo mese 600, agenzia 600 + IVA 22% = 732, metà dell’imposta di registro 72 (2% di 7.200 = 144, diviso due), prime cose per la casa 400. Totale 3.604 €: sei mesi di affitto. Alla fine tornano solo i 1.800 del deposito.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-So1-4-perdi-il-lavoro-che-cosa-arriva-e-quando",
+    "c": 4,
+    "i": 4,
+    "t": "Perdi il lavoro: che cosa arriva, e quando?",
+    "p": "C’è la disoccupazione: prendo il 75% dello stipendio e sto tranquillo.",
+    "s": "Media INPS 2.200 € lordi al mese, 18 mesi lavorati, regole 2026: 75% di 1.456,72 = 1.092,54, più 25% di 743,28 = 185,82. Fanno 1.278,36 € lordi, il 58%. Durano 39 settimane, circa nove mesi, e dal sesto mese calano del 3% al mese. Contratto finito il 31 gennaio: si parte dall’8 febbraio, e si può chiedere solo fino al 9 aprile.",
+    "da": [],
+    "m": 10
+   }
+  ]
+ },
+ "Pi1": {
+  "area": "mercati",
+  "cap": {
+   "1": {
+    "q": "Quanti soldi posso mettere in gioco?",
+    "storia": "Siamo alla stazione, davanti alla biglietteria. Rally vuole partire subito e mette sul banco tutti i 6.000 € che ha. Poi gli ricordano l’assicurazione, il dentista e la vacanza già prenotata. Il viaggio è lungo, e chi scende in fretta può rimetterci: prima di salire deve capire quanti soldi possono restare a bordo.",
+    "sai": [
+     "togliere dal saldo le spese in arrivo e tre mesi di spese",
+     "confrontare un debito con quello che speri di guadagnare, dopo le tasse",
+     "trasformare un calo in euro, e dire se il tuo obiettivo può aspettare la risalita"
+    ]
+   },
+   "2": {
+    "q": "Come apro il conto, e a chi lo affido?",
+    "storia": "Siamo in portineria, dove per entrare chiedono chi sei e che cosa vieni a fare. Rally ha fretta: sceglie la porta con scritto «gratis», risponde a caso e dice di essere un esperto. Poi cerca la banca su internet, apre il primo sito che trova e ha già il dito sul bonifico.",
+    "sai": [
+     "dire quale conto costa meno per come compri tu",
+     "rispondere al questionario, e dire chi paga la tassa e quando",
+     "controllare a chi stai mandando i soldi prima di farlo"
+    ]
+   },
+   "3": {
+    "q": "È proprio quello che cercavo?",
+    "storia": "In biblioteca cerchi un libro, e sullo scaffale trovi quattro dorsi quasi uguali. Rally prende il primo e corre alla cassa. La bibliotecaria lo ferma: il titolo si somiglia, il codice sul retro no. Prima di portarlo a casa bisogna guardare dentro.",
+    "sai": [
+     "riconoscere un fondo dal codice, anche quando quattro nomi si somigliano",
+     "dire quale moneta decide i costi, e quale decide che cosa rischi",
+     "trovare in tre pagine rischio, costi e durata, e tradurli nei tuoi euro"
+    ]
+   },
+   "4": {
+    "q": "Premo «compra»: che cosa controllo?",
+    "storia": "Siamo in cabina di comando, e il porto è lì davanti. Rally ha già la mano sulla leva: vuole partire. Il comandante gli mostra un foglio con sette righe. Si leggono sempre, anche quando il mare è calmo e la rotta è la stessa di ieri.",
+    "sai": [
+     "calcolare quante quote puoi comprare, contando anche la commissione",
+     "scegliere tra un ordine al mercato e uno con un prezzo massimo",
+     "rileggere sette righe e trovare l’errore prima di premere"
+    ]
+   },
+   "5": {
+    "q": "Che cosa succede dopo il tasto?",
+    "storia": "Al banco dei pacchi Rally ha appena premuto «invia» e ha già le braccia aperte. L’impiegato gli dà metà del pacco, un foglio da controllare e una data. La storia e tutti i nomi sono inventati, i passaggi sono quelli veri.",
+    "sai": [
+     "dire quante quote hai davvero e quanti soldi sono ancora fermi",
+     "controllare la conferma riga per riga, e trovare quanto ti è costata una quota",
+     "leggere la pagina del conto la prima sera, e dire quali soldi possono tornare"
+    ]
+   },
+   "6": {
+    "q": "Vendo: quanti soldi mi arrivano?",
+    "storia": "Nel frutteto Rally conta le mele: quelle nel cestino e quelle ancora sull’albero. Oggi gliene serve qualcuna, e deve decidere quante coglierne. La storia, i nomi e i prezzi sono inventati.",
+    "sai": [
+     "trovare quante quote vendere per avere in mano una certa cifra",
+     "distinguere il guadagno preso da quello che può ancora sparire",
+     "farti le domande giuste quando sei in perdita, invece di guardare il prezzo pagato"
+    ]
+   },
+   "7": {
+    "q": "Che cosa è successo ai miei soldi?",
+    "storia": "Dal belvedere Rally guarda un anno intero, con il binocolo: quanto è salito, quanto è costato, da dove è partito. Poi squilla un telefono. La storia, i nomi e i prezzi sono inventati.",
+    "sai": [
+     "separare i soldi che hai messo tu da quelli guadagnati",
+     "rifare il risultato di un anno, leggendo un rendiconto riga per riga",
+     "contare quanto costa cambiare fondo, prima di rispondere a chi te lo propone"
+    ]
+   }
+  },
+  "lez": [
+   {
+    "id": "nuova-Pi1-1-6-000-fermi-sul-conto-li-investi-tutti",
+    "c": 1,
+    "i": 1,
+    "t": "6.000 € fermi sul conto. Li investi tutti?",
+    "p": "Sul conto sono fermi, tanto vale investirli tutti.",
+    "s": "6.000 − 1.200 di spese già previste (assicurazione 480, dentista 350, vacanza 370) − 3 mesi da 1.100 € = 1.500 €. Solo un quarto. Se li investi tutti e scendono del 30% ne restano 4.200, ma ne servono 4.500.",
+    "da": [
+     "6.000 € fermi sul conto. Li investi tutti?"
+    ],
+    "m": 8
+   },
+   {
+    "id": "nuova-Pi1-1-il-debito-al-9-o-la-borsa",
+    "c": 1,
+    "i": 2,
+    "t": "Il debito al 9% o la Borsa?",
+    "p": "Il debito lo pago piano piano, intanto i soldi li faccio rendere.",
+    "s": "Mettiamo un debito di 1.000 € al 9% che resta intero per un anno: costa 90 € certi. Gli stessi 1.000 € investiti al 6%, se va bene, danno 60 − 15,60 di tasse = 44,40 €. Per pareggiare serve il 12,16% (9 ÷ 0,74).",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-Pi1-1-30-quanti-euro-sono-per-te",
+    "c": 1,
+    "i": 3,
+    "t": "«−30%»: quanti euro sono, per te?",
+    "p": "Un calo del 30% lo reggo, che sarà mai.",
+    "s": "1.500 × 30% = 450 €. Al contrario: chi non vuole perdere più di 300 € ne impegna 300 ÷ 30% = 1.000. Tra febbraio e marzo 2020 le azioni dei Paesi ricchi, contate in euro, persero il 33,76% in poco più di un mese: 1.500 € diventavano 993,60.",
+    "da": [],
+    "m": 8
+   },
+   {
+    "id": "nuova-Pi1-1-ti-servono-tra-due-anni-o-tra-dieci",
+    "c": 1,
+    "i": 4,
+    "t": "Ti servono tra due anni. O tra dieci?",
+    "p": "Tanto poi risale: basta aspettare.",
+    "s": "1.500 € che perdono il 30% diventano 1.050. Se poi crescono del 5% l’anno (ipotesi), per tornare a 1.500 servono 7,3 anni: dopo 7 sono 1.477,46, dopo 8 sono 1.551,33. Dopo due anni sono 1.157,63: ne mancano 342,37.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-2-un-ordine-l-anno-quale-conto-costa-meno",
+    "c": 2,
+    "i": 1,
+    "t": "Un ordine l’anno: quale conto costa meno?",
+    "p": "Zero commissioni: è gratis, prendo quello.",
+    "s": "Un ordine da 1.500 € in un anno. Banca Nespola: 0,20% con minimo 5 € = 5 €. Corniolo: 0 € a ordine ma 1,50 € al mese = 18 €. «Zero commissioni» costa 13 € in più. Con quattro ordini si rovescia: 20 € contro 18.",
+    "da": [
+     "Un ordine l’anno: quale conto costa meno?"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-2-perche-ti-chiedono-se-sai-cos-e-un-fondo",
+    "c": 2,
+    "i": 2,
+    "t": "Perché ti chiedono se sai cos’è un fondo?",
+    "p": "Rispondo da esperto, così non mi bloccano niente.",
+    "s": "Rally ha 6.000 € e scrive 50.000. Un consulente che si ferma al 10% (un tetto inventato) gli propone 5.000 €: è l’83% di quello che ha davvero. Con il dato vero gliene avrebbe proposti 600.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-2-le-tasse-ci-pensa-la-banca-o-ci-pensi-tu",
+    "c": 2,
+    "i": 3,
+    "t": "Le tasse: ci pensa la banca o ci pensi tu?",
+    "p": "Se le tasse le faccio io, ne pago meno.",
+    "s": "Guadagni 100 € vendendo un’azione. Con la banca che trattiene arrivano 74 € e hai finito. Se dichiari tu ne arrivano 100, ma l’anno dopo ne paghi 26. Con un ETF tenuto in Italia arrivano 74 € con tutte e due le caselle.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-2-a-chi-stai-mandando-i-soldi",
+    "c": 2,
+    "i": 4,
+    "t": "A chi stai mandando i soldi?",
+    "p": "Il sito è uguale a quello vero, quindi è vero.",
+    "s": "Dal 1° gennaio al 23 dicembre 2026 la Consob ha fatto oscurare 400 siti finanziari abusivi: più di uno al giorno. Una prova da 100 € prima dei 1.500 mette a rischio il 6,7% della somma invece di tutto.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-3-quattro-nomi-quasi-uguali",
+    "c": 3,
+    "i": 1,
+    "t": "Quattro nomi quasi uguali",
+    "p": "Il nome è quello, quindi è lui.",
+    "s": "Quattro righe cominciano tutte con «Cinciallegra Azioni Mondo». Tre sono lo stesso fondo in tre versioni: due allo 0,20%, una allo 0,30% con la copertura del cambio. La quarta è un altro fondo, con un settore solo, allo 0,35%. Su 1.500 € sono 3, 3, 4,50 e 5,25 € l’anno.",
+    "da": [
+     "Quattro nomi quasi uguali"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-3-paghi-in-euro-il-dollaro-c-entra-ancora",
+    "c": 3,
+    "i": 2,
+    "t": "Paghi in euro: il dollaro c’entra ancora?",
+    "p": "L’ho pagato in euro, il dollaro non c’entra.",
+    "s": "Prezzo in euro, dentro azioni in dollari: se il dollaro scende del 5%, su 1.500 € ne perdi 75. Prezzo in dollari, dentro azioni in euro: paghi solo il cambio, 4,50 € (lo 0,30%).",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-3-stesso-codice-due-borse-e-lo-stesso",
+    "c": 3,
+    "i": 3,
+    "t": "Stesso codice, due Borse. È lo stesso?",
+    "p": "Il codice è uguale, quindi comprare qui o là è uguale.",
+    "s": "Con 1.500 €. A Milano in euro: 5 €. In una Borsa estera in dollari: 5 € + 0,30% di cambio (4,50) = 9,50. Andata e ritorno, allo stesso valore: 19 € contro 10. Dentro c’è la stessa identica cosa.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-3-tre-pagine-quali-cinque-risposte-cerchi",
+    "c": 3,
+    "i": 4,
+    "t": "Tre pagine: quali cinque risposte cerchi?",
+    "p": "Rischio 4 su 7: è a metà, quindi è tranquillo.",
+    "s": "Nel KID lo scenario di stress porta 10.000 € a 4.350 in un anno. Sui tuoi 1.500 vuol dire restare con 652,50 €: 847,50 in meno. I costi scritti sono 3,30 € l’anno, ma 5 € di commissione e 3 di bollo lì non ci sono.",
+    "da": [],
+    "m": 11
+   },
+   {
+    "id": "nuova-Pi1-4-1-500-a-38-40-l-una-quante-quote",
+    "c": 4,
+    "i": 1,
+    "t": "1.500 € a 38,40 l’una: quante quote?",
+    "p": "1.500 diviso 38,40 fa 39: ne prendo 39.",
+    "s": "39 × 38,40 = 1.497,60, e con 5 € di commissione fanno 1.502,60: l’ordine non parte per 2,60 €. Con 38 quote servono 1.464,20 €, e ne avanzano 35,80.",
+    "da": [
+     "1.500 € a 38,40 l’una: quante quote?"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-4-quale-prezzo-scrivi-nell-ordine",
+    "c": 4,
+    "i": 2,
+    "t": "Quale prezzo scrivi nell’ordine?",
+    "p": "Con il prezzo massimo compro di sicuro a quel prezzo.",
+    "s": "In vendita ci sono 19 quote a 38,36 e 50 a 38,42, e tu ne vuoi 38. Con un massimo di 38,40 ne prendi 19 e aspetti; con 38,42 le prendi tutte subito, per 1.458,82 €: solo 38 centesimi in più. Senza massimo, in una mattina agitata, spendi 1.470,25 €: 12,57 in più che a 38,36.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-4-rileggi-sette-righe-prima-di-premere",
+    "c": 4,
+    "i": 3,
+    "t": "Rileggi sette righe prima di premere",
+    "p": "L’ho appena scritto io, che cosa vuoi che ci sia di sbagliato.",
+    "s": "Tre errori: vendita invece di acquisto, il codice di un’altra versione, 38,04 al posto di 38,40. La banca ferma solo la vendita, perché hai 0 quote. Con il codice sbagliato compri un altro prodotto, e rimediare costa 11,52 €. Con 38,04 nessuno ti vende: la sera hai 0 quote e credi di aver comprato.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-5-hai-premuto-hai-comprato",
+    "c": 5,
+    "i": 1,
+    "t": "Hai premuto. Hai comprato?",
+    "p": "Ordine inviato, quindi le quote sono mie.",
+    "s": "Volevi 38 quote. Alle 10:15 ne hai 19, pagate 728,84 €. Le altre 19 aspettano e tengono fermi 729,60 €. Con 5 € di commissione, dei tuoi 1.500 ne restano liberi 36,56, anche se hai comprato solo metà.",
+    "da": [
+     "Hai premuto. Hai comprato?"
+    ],
+    "m": 10
+   },
+   {
+    "id": "nuova-Pi1-5-quanto-ti-e-costata-davvero-una-quota",
+    "c": 5,
+    "i": 2,
+    "t": "Quanto ti è costata davvero una quota?",
+    "p": "Se c’è scritto confermato, è tutto a posto.",
+    "s": "Sul foglio il prezzo medio è 38,38 €. Ma hai pagato 1.463,44 € per 38 quote: ognuna ti è costata 38,51. La differenza è la commissione. Il primo numero serve per la tassa, il secondo per sapere se guadagni.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-5-compri-giovedi-quando-le-quote-sono-tue",
+    "c": 5,
+    "i": 3,
+    "t": "Compri giovedì. Quando le quote sono tue?",
+    "p": "Ho premuto, quindi titoli e soldi si sono già scambiati.",
+    "s": "Servono due giorni di Borsa aperta. Compri giovedì 2 aprile 2026: venerdì 3 e lunedì 6 la Borsa è chiusa, quindi le quote sono tue mercoledì 8. Sei giorni sul calendario. Dall’11 ottobre 2027 il giorno di Borsa sarà uno solo.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-5-la-prima-sera-perche-manca-qualche-euro",
+    "c": 5,
+    "i": 4,
+    "t": "La prima sera: perché manca qualche euro?",
+    "p": "Ho appena comprato e perdo già: ho sbagliato.",
+    "s": "La sera del 19 gennaio hai 1.456,92 € di titoli e 36,56 di contanti: 1.493,48. Mancano 6,52 €. Cinque sono la commissione, 1,52 il prezzo che è sceso di 4 centesimi.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-6-ti-servono-500-quante-quote-vendi",
+    "c": 6,
+    "i": 1,
+    "t": "Ti servono 500 €: quante quote vendi?",
+    "p": "500 diviso 41,80 fa 12: ne vendo 12.",
+    "s": "Il corso costa 1.300 €, ne hai messi via 800: ne mancano 500. Una quota vale 41,80 €, l’avevi pagata 38,38. Con 12: 501,60 − 5 di commissione − 10,67 di tassa = 485,93 €. Con 13: 543,40 − 5 − 11,56 = 526,84 €.",
+    "da": [
+     "Ti servono 500 €: quante quote vendi?"
+    ],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-6-il-guadagno-c-e-ma-e-gia-tuo",
+    "c": 6,
+    "i": 2,
+    "t": "Il guadagno c’è. Ma è già tuo?",
+    "p": "Ho guadagnato 130 €: lo dice lo schermo.",
+    "s": "38 quote salite di 3,42 € fanno 129,96 € sullo schermo. Ne vendi 13: 44,46 € sono presi, 85,50 restano sulla carta. Se il prezzo torna a 38,90, di quegli 85,50 ne restano 13.",
+    "da": [],
+    "m": 8
+   },
+   {
+    "id": "nuova-Pi1-6-in-perdita-vendi-o-aspetti",
+    "c": 6,
+    "i": 3,
+    "t": "In perdita: vendi o aspetti?",
+    "p": "Finché non vendo non ho perso.",
+    "s": "Se il prezzo fosse 30,70 € invece di 38,38 saresti a −20%, e per tornare pari servirebbe +25%. Su 38 quote mancano già 291,84 €, che tu venda o no. Se vendi, in mano hai 1.161,60 €.",
+    "da": [],
+    "m": 10
+   },
+   {
+    "id": "nuova-Pi1-7-il-conto-sale-di-900-e-tutto-guadagno",
+    "c": 7,
+    "i": 1,
+    "t": "Il conto sale di 900 €. È tutto guadagno?",
+    "p": "Tre mesi fa avevo 1.052 €, ora 1.952: ho guadagnato 900 €.",
+    "s": "Il conto passa da 1.052,76 a 1.952,76 €: 900 in più. Ma a ottobre ne hai versati 800. Il guadagno è 100 €.",
+    "da": [
+     "Il conto sale di 900 €. È tutto guadagno?"
+    ],
+    "m": 8
+   },
+   {
+    "id": "nuova-Pi1-7-hai-versato-2-300-ne-vedi-1-952-hai-perso",
+    "c": 7,
+    "i": 2,
+    "t": "Hai versato 2.300 €, ne vedi 1.952: hai perso?",
+    "p": "Ho versato 2.300 € e ne ho 1.952,76: ho perso 347 €.",
+    "s": "Hai versato 2.300 €, ma 500 li hai presi tu: il risultato è +152,76 €. Gli investimenti ne hanno prodotti 186,71; tra commissioni, tasse e bollo ne sono andati via 33,95. Sono 18 € ogni 100.",
+    "da": [],
+    "m": 9
+   },
+   {
+    "id": "nuova-Pi1-7-un-anno-dopo-lo-rifaresti",
+    "c": 7,
+    "i": 3,
+    "t": "Un anno dopo: lo rifaresti?",
+    "p": "L’anno scorso ha fatto +12%: passo a quello.",
+    "s": "Per cambiare fondo vendi tutto: 33,35 € di tassa sul guadagno di 128,25, 5 € di commissione, 36,70 € di ingresso (2% di 1.835). Il primo giorno sei sotto di 75,05 €. Poi paghi l’1,80% l’anno invece dello 0,22%.",
+    "da": [],
+    "m": 10
    }
   ]
  }

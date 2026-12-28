@@ -162,7 +162,7 @@ L('Pi1',5,3,
    ("Perché non succede subito?",["due banche che non si conoscono devono controllare di avere titoli e soldi","una cassa in mezzo somma tutti gli scambi, e muove solo le differenze"]),
    ("Quando i giorni sul calendario sono di più?",["quando in mezzo c'è un fine settimana","quando la Borsa è chiusa per una festa"]),
    ("Compri giovedì 30 aprile 2026. Venerdì 1° maggio la Borsa è chiusa. Quando passano di mano quote e soldi?",r"30\ \text{aprile}+2\ \text{giorni di Borsa aperta}","Martedì 5 maggio","Venerdì, sabato e domenica non contano. Lunedì 4 è il primo giorno, martedì 5 il secondo.\n#sul calendario|3 + 2|5 giorni"))],
- adesso="Eseguito oggi, scambiato tra due giorni di Borsa aperta. Le feste non contano.",scena=[['calendario','giovedì'],['scatolone','e le quote?',1]],serve="Pi1.5.1",
+ adesso="Eseguito oggi, scambiato tra due giorni di Borsa aperta. Le feste non contano.",scena=[['agenda','giovedì'],['scatolone','e le quote?',1]],serve="Pi1.5.1",
  fonti=[DTCC,SIFMA,SEC,GENSLER],
  vero="Apri la conferma di un acquisto, o fatti mostrare quella di qualcuno. Cerca due date: quella dell'operazione e quella del regolamento. Conta i giorni in mezzo, e trova quelli in cui la Borsa era chiusa. Per i prossimi mesi segna le feste: il calendario è sul sito di Borsa Italiana.")
 

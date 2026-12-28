@@ -65,7 +65,7 @@ L('Pi1',2,1,
    ("Come si trova il pareggio tra due offerte?",["dividi il canone di un anno per quello che costa un ordine","sotto conviene chi si fa pagare a ordine, sopra chi ha il canone"]),
    ("Quando il minimo pesa di più?",["quando l'ordine è piccolo","5 € su 100 € sono il 5%, su 2.500 € sono lo 0,20%"]),
    ("Un'app costa 3 € al mese. Una banca prende lo 0,30% a ordine, almeno 9 €. Con ordini da 1.000 €, quanti ordini pareggiano?",r"\dfrac{12\times 3}{\max(9,\;3)}","4 ordini","Lo 0,30% è meno del minimo, quindi un ordine costa 9 €.\n#lo 0,30%|1.000 × 0,30%|3 €\n#un anno di app|12 × 3|36 €\n#il pareggio|36 ÷ 9|4"))],
- adesso="Prima conto quanti ordini farò in un anno. Poi leggo il listino.",scena=[['zero','0 € a ordine'],['banca','minimo 5 €',1]],serve="Fo1.8.2",
+ adesso="Prima conto quanti ordini farò in un anno. Poi leggo il listino.",scena=[['listino','0 € a ordine'],['banca','minimo 5 €',1]],serve="Fo1.8.2",
  vero="Apri il sito della tua banca e cerca il documento con i costi degli investimenti. Trova tre righe: canone, commissione, minimo a ordine. Poi moltiplica per gli ordini che pensi di fare davvero in un anno, non per quelli che ti piacerebbe fare.",
  fonti=[ALBI,IMPRESE,PALESTRA,SCELTA])
 

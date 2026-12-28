@@ -1,6 +1,6 @@
 # Oggetti di scena: che cosa si vede e a che cosa serve
 
-La scena di una lezione ne usa due o tre. Sono tutti disegnati nello stile di Rally: **197 in tutto**, e fuori da questa pagina non ce ne sono altri. Se quello che cerchi manca, scegline uno vicino: `capitolo.py` segnala chi usa un oggetto che non esiste.
+La scena di una lezione ne usa due o tre. Sono tutti disegnati nello stile di Rally: **210 in tutto**, e fuori da questa pagina non ce ne sono altri. Se quello che cerchi manca, scegline uno vicino: `capitolo.py` segnala chi usa un oggetto che non esiste.
 
 **Quelli che si capiscono dal nome:** albero, assi, auto, banchetto, bancomat, bandiera, barattoli, barattoloTfr, barca, barile, bersaglio, bicchieri, bici, biglietto, bilancia, binocolo, bivio, bussola, caffettiera, calendario, campana, cappello, carrello, carta, casaFuoco, casaScambio, casetta, cassaforte, cassetto, cedolino, cento, chiavi, clessidra, contratto, corona, cronometro, dadi, domino, fabbrichetta, forbici, freccia, gara, gelato, giornale, goccia, grafico, grandine, lampadina, lente, libro, lingotto, mappaCarta, martello, maschera, medico, megafono, mesi, microscopio, molla, mondo, muro, negozio, occhiali, offerte, ombrello, palloncino, pc, pianta, pila, pilina, pizza, polizza, puzzle, raccomandata, ragnatela, razzo, rogito, rubinetto, ruota, sacco, salvadanaio, salvagente, scala, scarpe, scudo, secchio, specchio, spiga, targhetta, tazza, telefono, telefonoRotto, termometro, tessera, torta, trenino, uova, uovo, valigia, zero.
 
@@ -124,3 +124,18 @@ Gli altri, con quello che si vede e a che cosa servono:
 - sportelloCambi: chiosco che scambia una moneta d’oro e una d’argento → cambiare valuta, viaggio
 - microfono: microfono da radio di una volta → annunci, interviste
 - telefonoFisso: vecchio telefono a disco → ordine al telefono, truffa
+
+## Nati per «Soldi, lavoro e risparmio» e «Il mio primo investimento»
+- fattura: una lettera piegata con il marchio a fiore, due lavori, il totale in un riquadro verde e un giorno cerchiato → chi lavora in proprio chiede di essere pagato entro una data
+- tavoloGrafica: tavolino con tavoletta, penna, mazzetta dei colori e tazza → il lavoro in proprio, il primo cliente (il fiore è lo stesso di `fattura`)
+- moduloF24: modulo azzurro con «F24» e tre caselle che diventano una → imposte e contributi, tante voci in un pagamento solo
+- agenda: agenda aperta con un solo giorno cerchiato → una scadenza precisa (per un mese intero c’è `calendario`; non insieme a `libro`)
+- appConto: telefono con il saldo e quattro movimenti, verdi con il più e corallo con il meno → leggere il conto, che cosa entra e che cosa esce
+- vasetti: tre yogurt legati con il bollino «3», l’ultimo con il coperchio gonfio e una mosca → prendi tre, spreco, scadenza (solo per offerte da tre)
+- giacca: giacca blu con il prezzo vecchio barrato e il bollino «%» → saldi, sconti, acquisti d’impulso
+- documentoKid: tre fogli con sette tondi dal verde al corallo, il quarto acceso con «4» → il KID di un fondo, il rischio 4 su 7
+- etichetteGemelle: due cartellini con lo stesso uccellino, cambia solo l’ultima barra del codice → due prodotti che sembrano uguali
+- moneteDueValute: una moneta con «€» che si apre, dentro ce n’è una con «$» → paghi in euro, dentro ci sono dollari
+- listino: la lavagna di un bar con «0 €» grande e una riga piccolissima sotto la lente → zero commissioni non vuol dire gratis
+- tastoConferma: grosso tasto giallo con la spunta, mezzo premuto → l’ultimo secondo buono per rileggere
+- rendiconto: foglio lungo che esce da una busta con il «31» → il rendiconto di fine anno

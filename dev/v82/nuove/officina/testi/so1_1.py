@@ -81,7 +81,7 @@ L('So1',1,1,
    ("Perché i contributi pesano più dell'imposta?",["si calcolano per primi, sulla parte contata intera","26,07% contro 15%, e il 15% si prende su quello che resta"]),
    ("Quando il forfait non conviene?",["quando le spese vere sono molto più alte di quelle contate","con gli incassi dell'esempio, quando superano circa il 27%"]),
    ("Un interprete incassa 1.500 €. Lo Stato ne conta 78 ogni 100. Quanto sono i contributi, al 26,07%?",r"1.500\times78\%\times26{,}07\%","305 €","La percentuale si prende sulla parte contata, non sull'incasso.\n#la parte contata|1.500 × 78%|1.170 €\n#i contributi|1.170 × 26,07%|305 €\n#ogni 100 € incassati|305 ÷ 1.500 × 100|20 €"))],
- adesso="Quello che incasso non è tutto mio. Prima tolgo, poi conto.",scena=[['portafoglio','3.000 €'],['forbici','quanti suoi?',1]],serve="Ba1.3.1",
+ adesso="Quello che incasso non è tutto mio. Prima tolgo, poi conto.",scena=[['tavoloGrafica','incassa 3.000 €'],['forbici','quanti suoi?',1]],serve="Ba1.3.1",
  fonti=[LEGGE,QUOTE,GS,ART,RID,DETR,ALOSA],
  vero="Prendi l'ultima cifra che ti hanno pagato, tua o di qualcuno che lavora in proprio con il forfait al 15% e quota 78. Togli 29 € ogni 100: sono contributi e imposta. Su 500 € fanno 145, e ne restano 355. Se invece hai uno stipendio, guarda quanto ti hanno già tolto sulla busta paga.")
 ck(500*.29,145)
@@ -127,7 +127,7 @@ L('So1',1,2,
    ("Perché il secondo anno pesa così tanto?",["paghi l'anno finito, tutto insieme","e in più anticipi quello nuovo, in due volte"]),
    ("Quando puoi versare un acconto più basso?",["quando pensi di guadagnare meno dell'anno prima","ma se sbagli la previsione paghi una sanzione e gli interessi"]),
    ("Devi 5.000 € di contributi e 1.000 di imposta per l'anno finito. Quant'è il primo acconto?",r"5.000\times40\%+1.000\times50\%","2.500 €","Ogni parte ha la sua percentuale.\n#sui contributi|5.000 × 40%|2.000 €\n#sull'imposta|1.000 × 50%|500 €\n#+il primo acconto|somma|2.500 €\n#con il saldo, a giugno|5.000 + 1.000 + 2.500|8.500 €"))],
- adesso="Se nessuno mi chiede niente, non vuol dire che non devo niente.",scena=[['mesi','un anno di silenzio'],['raccomandata','a giugno',1]],serve="Ba1.2.2",
+ adesso="Se nessuno mi chiede niente, non vuol dire che non devo niente.",scena=[['mesi','un anno di silenzio'],['moduloF24','a giugno',1]],serve="Ba1.2.2",
  fonti=[SCAD,SCAD2,QRR,LEGGE,F24,PREV,MENTE],
  vero="Se lavori in proprio, apri l'app della banca e crea un salvadanaio con il nome «Tasse». Sposta lì subito un quarto dell'ultimo incasso, o un terzo se paghi il 15%. Se non lavori in proprio, cerca sulla tua busta paga le trattenute: è lo stesso cassetto, ma lo riempie l'azienda.")
 
@@ -172,7 +172,7 @@ L('So1',1,3,
    ("Perché si può guadagnare e restare senza soldi?",["le spese escono ogni mese","l'incasso arriva settimane dopo la consegna"]),
    ("Quando l'anticipo non basta?",["quando ogni lavoro ti lascia meno di quello che spendi","in quel caso il problema è il prezzo, non la data"]),
    ("Un cliente paga 2.000 € con 60 giorni di ritardo. Al 10,40% l'anno, quanto fanno gli interessi di mora?",r"2.000\times10{,}40\%\times\tfrac{60}{365}","34,19 €","Il tasso è di un anno: ne prendi solo i giorni di ritardo.\n#in un anno sarebbero|2.000 × 10,40%|208 €\n#in un giorno|208 ÷ 365|0,57 €\n#in 60 giorni|208 × 60 ÷ 365|34,19 €"))],
- adesso="Il giorno in cui mi pagano lo decido prima di cominciare.",scena=[['contratto','60 giorni'],['calendario','28 marzo'],['clessidra','e i soldi?',1]],serve="Ba1.2.2",
+ adesso="Il giorno in cui mi pagano lo decido prima di cominciare.",scena=[['fattura','60 giorni'],['clessidra','e i soldi?',1]],serve="Ba1.2.2",
  fonti=[MORA,L81,TASSO,ANTIC,QUICK,QUICK0,OCC,BOLLO],
  vero="Prendi l'ultima fattura che hai mandato, o l'ultimo lavoretto che hai fatto. Cerca due date: quando hai finito e quando ti hanno pagato. Conta i giorni in mezzo. Poi scrivi oggi la frase che userai la prossima volta: «metà all'inizio, il resto entro 30 giorni».")
 ck(2000*.104*60/365,34.19); ck(208/365,.57)

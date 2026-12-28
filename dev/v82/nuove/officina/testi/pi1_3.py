@@ -86,7 +86,7 @@ L('Pi1',3,1,
    ("Perché il nome non basta?",["fondi diversi hanno nomi quasi uguali","le app tagliano i nomi lunghi, e la parola che conta sparisce"]),
    ("Quando il codice non basta?",["quando lo hai copiato da un messaggio e non dal documento ufficiale","non dice la Borsa, i costi, né se il fondo fa per te"]),
    ("La versione Acc ha il codice ZZ00TL4M0A17. Dopo i raddoppi le cifre dei primi 11 caratteri sommano 58. L'ultima cifra è giusta?",r"(10-58\bmod 10)\bmod 10","2","Servirebbe un 2, e il codice finisce per 7: è inventato anche questo.\n#la decina dopo|58 + 2|60\n#mancano|60 − 58|2"))],
- adesso="Il nome lo leggo. Il codice lo confronto, carattere per carattere.",scena=[['fotocopiatrice','quasi uguali'],['targhetta','12 caratteri',1]],serve="Fo1.3.3",
+ adesso="Il nome lo leggo. Il codice lo confronto, carattere per carattere.",scena=[['etichetteGemelle','quasi uguali'],['lente','12 caratteri',1]],serve="Fo1.3.3",
  vero="Apri l'app della tua banca, o il sito di una Borsa, e cerca «azioni mondo» o «world». Non devi comprare niente. Conta quante righe cominciano allo stesso modo, poi guarda dove sta scritto il codice ISIN: spesso è in piccolo, sotto il nome.",
  fonti=[ANNA,LUHN,RASHES,BALA,VIDEO,VIDEO2])
 
@@ -135,7 +135,7 @@ L('Pi1',3,2,
    ("Perché pagare in euro non ti protegge?",["il prezzo in euro è il valore dei dollari, tradotto","se il dollaro scende, scende anche la traduzione"]),
    ("Quando la moneta non conta?",["quando quello che hai dentro è nella tua moneta","quando la copertura toglie quasi tutto l'effetto"]),
    ("Le azioni di un fondo fanno +25% nella loro moneta. Di quanto deve scendere quella moneta perché tu, in euro, sia in pari?",r"\dfrac{1}{1+0{,}25}-1","−20%","Basta un calo più piccolo del guadagno, perché agisce su una cifra già cresciuta.\n#la moneta deve valere|1 ÷ 1,25|0,80\n#cioè|0,80 − 1|−20%"))],
- adesso="La moneta con cui pago decide il cambio. Quella che c'è dentro decide il rischio.",scena=[['telefono','paghi in euro'],['mondo','e qui dentro?',1]],serve="Fo1.5.1",
+ adesso="La moneta con cui pago decide il cambio. Quella che c'è dentro decide il rischio.",scena=[['moneteDueValute','paghi in euro'],['mondo','e qui dentro?',1]],serve="Fo1.5.1",
  vero="Cerca la scheda di un fondo di azioni del mondo. Trova due righe: la «valuta di negoziazione», cioè la moneta del prezzo, e la tabella dei Paesi o delle valute. Sono due risposte diverse. Se la tabella dice 60% di dollari e il dollaro perde il 5%, il fondo perde circa 60% × 5% = 3%.",
  fonti=[CAMP,FROOT,UBS,RTS,FED,BCE17])
 
@@ -248,6 +248,6 @@ L('Pi1',3,4,
    ("Perché riporti i numeri alla tua cifra?",["il documento parte sempre da 10.000 €","una perdita in euro si capisce meglio di una percentuale"]),
    ("Quando il KID non basta?",["non conosce la tua banca, né le tue tasse","guarda il passato: domani può andare peggio"]),
    ("In un KID, 10.000 € diventano 12.155 in quattro anni. Quanto fa, in media, ogni anno?",r"\left(\dfrac{12.155}{10.000}\right)^{1/4}-1","5%","Non dividere per quattro: la crescita si ripete su una cifra già cresciuta.\n#la crescita di un anno|(12.155 ÷ 10.000)^(1 ÷ 4) − 1|5%\n#la prova|10.000 × 1,05^4|12.155 €"))],
- adesso="Cinque domande, cinque risposte, e i numeri riportati ai miei soldi.",scena=[['contratto','3 pagine'],['tachimetro','quanto rischio?',1]],serve="Fo1.5.2",
+ adesso="Cinque domande, cinque risposte, e i numeri riportati ai miei soldi.",scena=[['documentoKid','3 pagine'],['tachimetro','quanto rischio?',1]],serve="Fo1.5.2",
  vero="Cerca su internet il nome di un fondo più la parola KID, e rispondi alle cinque domande in cinque minuti. Poi apri le note del telefono, dove tieni la lista da guardare prima di comprare, e aggiungi: «**Che cosa compro.** I 12 caratteri sono quelli del KID che ho letto. Moneta e Borsa sono quelle che volevo.»",
  fonti=[RTS,SCEN,CONSOB,BESH,BOLLO,VOTO,ART52])

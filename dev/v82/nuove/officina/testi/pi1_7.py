@@ -103,7 +103,7 @@ L('Pi1',7,2,
    ("Perché i prelievi si aggiungono?",["quei soldi li hai tu","non sono spariti: erano già usciti dal conto"]),
    ("Quando la riga delle cedole non è zero?",["quando hai obbligazioni, o un fondo di obbligazioni che le paga","le azioni pagano dividendi"]),
    ("Metti 1.000 €, diventano 1.100. Ne aggiungi 1.100, poi tutto scende del 5%. Quanto è il rendimento pesato per il tempo, e quanti euro hai guadagnato?",r"1{,}10\times0{,}95-1","4,5%, ma hai perso 10 €","Per esempio, +10% vuol dire per 1,10, e −5% per 0,95. Moltiplichi i pezzi, poi conti i soldi.\n#pesato per il tempo|1,10 × 0,95 − 1|4,5%\n#il conto, alla fine|(1.100 + 1.100) × 0,95|2.090 €\n#in euro|2.090 − 1.000 − 1.100|−10 €\nAvevi più soldi proprio nel pezzo in discesa."))],
- adesso="Il saldo da solo non basta. Conta quanto ho messo e quanto ho preso.",scena=[['raccoglitori','un anno intero'],['lente','ho perso?',1]],serve="Pi1.7.1",
+ adesso="Il saldo da solo non basta. Conta quanto ho messo e quanto ho preso.",scena=[['rendiconto','un anno intero'],['lente','ho perso?',1]],serve="Pi1.7.1",
  fonti=[DUEMODI,DISTANZA],
  vero="Cerca l'ultimo rendiconto, nell'app o tra le lettere della banca. Segna con tre colori: i soldi tuoi, quelli prodotti, quelli andati via. Poi rifai il risultato in due modi, dal saldo e dalle righe. Se non hai investimenti, fallo con l'estratto del conto corrente.")
 

@@ -61,7 +61,7 @@ L('So1',3,1,
    ("Perché il prezzo sbarrato fa comprare?",["diventa il prezzo di riferimento, e il confronto sembra un guadagno","sul conto però si vede solo quello che paghi"]),
    ("Quando lo sconto è un risparmio vero?",["quando la volevi già, e l'avresti pagata a prezzo pieno","allora risparmi la differenza tra i due prezzi"]),
    ("In un mese ti restano in tasca 1.440 €, per 160 ore di lavoro. Per andare e tornare viaggi altre 20 ore. Quante ore costa davvero la giacca da 60 €?",r"60:\dfrac{1.440}{160+20}","7 ore e mezza","Il viaggio serve per lavorare: contalo insieme alle ore di lavoro.\n#un'ora, senza viaggio|1.440 ÷ 160|9 €\n#le ore, con il viaggio|160 + 20|180\n#un'ora, con il viaggio|1.440 ÷ 180|8 €\n#la giacca|60 ÷ 8|7,5 ore"))],
- adesso="Lo sconto è scritto sul cartello. Il risparmio si vede solo sul conto.",scena=[['cronometro','12 minuti'],['manichino','la giacca'],['targhetta','metà prezzo?',1]],serve="Ba1.1.2",
+ adesso="Lo sconto è scritto sul cartello. Il risparmio si vede solo sul conto.",scena=[['cronometro','12 minuti'],['giacca','metà prezzo?',1]],serve="Ba1.1.2",
  fonti=[TRUCCHI,SCONTI,CURIA,RECESSO,PULSANTE,THALER,MANY,CARTA],
  vero="Apri un carrello che hai lasciato a metà, o guarda gli ultimi tre acquisti. Accanto a ogni cosa scrivi sì o no: il giorno prima la volevo? Poi somma solo i prezzi dei «no».")
 
@@ -200,6 +200,6 @@ L('So1',3,4,
    ("Perché un'offerta vera può non convenire?",["il prezzo si divide per quello che usi, non per quello che prendi","se butti una parte grande come lo sconto, sei pari a prima"]),
    ("Quando conviene la cosa più cara?",["quando la usi più volte del punto di pareggio","e quando i soldi per comprarla ci sono"]),
    ("Un succo costa 3 €. L'offerta è sei succhi a 15 €. Quanti ne puoi buttare restando pari?",r"s=1-\dfrac{15}{6\times3}","Uno su sei","Trova lo sconto: è la parte che puoi buttare restando pari.\n#a prezzo pieno|6 × 3|18 €\n#non paghi|18 − 15|3 €\n#che parte è|3 ÷ 18|16,7%\n#quanti succhi|6 × 16,7%|1\n#la prova, con cinque|15 ÷ 5|3 €"))],
- adesso="Divido il prezzo per le volte che la uso, non per quante ne prendo.",scena=[['carrello','3 al prezzo di 2'],['calendario','uno scade',1]],serve="So1.3.1",
+ adesso="Divido il prezzo per le volte che la uso, non per quante ne prendo.",scena=[['vasetti','3 al prezzo di 2'],['calendario','uno scade',1]],serve="So1.3.1",
  fonti=[CIBO,DATE,SVEZIA,OLANDA,ABBONA],
  vero="Apri l'app della banca, o la pagina «abbonamenti» del telefono. Accanto a ogni pagamento che torna scrivi quante volte l'hai usato nell'ultimo mese. Dove c'è zero, decidi oggi se tenerlo.")

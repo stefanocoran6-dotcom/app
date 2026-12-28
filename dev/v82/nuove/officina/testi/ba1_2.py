@@ -107,7 +107,7 @@ L('Ba1',2,2,
    ("Perché spostare una data può salvarti senza farti spendere meno?",["la somma delle spese resta la stessa","il punto più basso del conto si alza"]),
    ("Quando spostare le date non basta?",["quando ogni mese esce più di quello che entra","prima o poi finisce anche la riserva"]),
    ("Parti da 800 €. Per tre mesi i movimenti sono +100, −1.000 e +300 €. Qual è il mese peggiore?",r"800+100-1.000","Il secondo: −100 €","Un mese alla volta.\n#dopo il primo mese|800 + 100|900 €\n#dopo il secondo|900 − 1.000|−100 €\n#dopo il terzo|−100 + 300|200 €\nAlla fine hai 200 €. Eppure in mezzo eri sotto."))],
- adesso="Conta il giorno peggiore, non il totale dell'anno.",scena=[['calendario','febbraio'],['polizza','1.100 €',1]],serve="Ba1.2.1",
+ adesso="Conta il giorno peggiore, non il totale dell'anno.",scena=[['agenda','febbraio'],['polizza','1.100 €',1]],serve="Ba1.2.1",
  fonti=[COSTI,AGI,SCONFINI],
  vero="Scrivi le tre spese più grosse dei prossimi dodici mesi, ognuna con il suo mese. Ce n'è uno in cui cadono insieme?")
 
@@ -293,7 +293,7 @@ L('Ba1',2,6,
    ("Perché una prova gratis porta clienti anche se pochi la scelgono dopo?",["chi non fa niente diventa un cliente che paga","in economia si chiama **inerzia**: si resta sulla scelta già fatta, perché cambiarla costa tempo e attenzione"]),
    ("Che cosa è ancora discusso?",["quanto dipende dalla distrazione, e quanto dalla fatica di trovare il tasto per disdire: lo studio fa il conto con due modelli, uno per ciascuna","quanto è grande l'effetto: nella prima versione, del 2023, gli incassi in più andavano dal 14% a oltre il 200%, a seconda dell'abbonamento"]),
    ("Un abbonamento costa 9 € al mese. Ogni mese ti ricordi di disdire con probabilità 25%. Quanto spendi, in media, prima di fermarlo?",r"\dfrac{1}{0{,}25}\times9","36 €","Prima trovi i pagamenti, poi li moltiplichi per il prezzo.\n#i pagamenti, in media|1 ÷ 25%|4\n#in euro|4 × 9|36 €"))],
- adesso="Li guardo a un anno, tutti insieme. Poi scelgo quali tenere.",scena=[['telefono','sette pagamenti'],['rubinetto','ogni mese',1]],serve="Ba1.2.4",
+ adesso="Li guardo a un anno, tutti insieme. Poi scelgo quali tenere.",scena=[['appConto','sette pagamenti'],['rubinetto','ogni mese',1]],serve="Ba1.2.4",
  fonti=[EINAV,EINAV23],
  vero="Apri l'app della banca e cerca «ricorrente» o «addebito diretto» nell'ultimo mese. Somma quello che trovi e moltiplica per 12. La cifra ti sembra giusta per quello che usi? Allora va bene così.")
 

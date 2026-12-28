@@ -106,7 +106,7 @@ L('So1',2,2,
    ("Perché il totale dell'app non basta?",["conta anche i soldi fermi o con un preavviso","conta anche quelli che stanno per uscire"]),
    ("Quando conviene fermare dei soldi?",["quando è molto difficile che ti servano prima","quando ne hai altri liberi per un guaio improvviso"]),
    ("Hai 4.000 € sul conto, 1.300 già promessi, e 2.500 con 32 giorni di preavviso. Quanti ne hai liberi domani, e quanti tra 32 giorni?",r"4.000-1.300","2.700 € domani","Prima togli i promessi, poi aggiungi quelli che arrivano.\n#domani|4.000 − 1.300|2.700 €\n#tra 32 giorni|2.700 + 2.500|5.200 €"))],
- adesso="Non chiedo quanto ho. Chiedo quanti posso usarne domani.",scena=[['telefono','9.000 €'],['lucchetto','8 mesi'],['auto','si ferma',1]],serve="Ba1.2.2",
+ adesso="Non chiedo quanto ho. Chiedo quanti posso usarne domani.",scena=[['appConto','9.000 €'],['lucchetto','8 mesi'],['auto','si ferma',1]],serve="Ba1.2.2",
  fonti=[ABI,VINC,USURA,KVW],
  vero="Apri l'app della banca. Dal saldo togli i pagamenti che partono prima del prossimo stipendio, e la cifra che vuoi tenere per gli imprevisti. Dividi per i giorni che mancano: è quanto ti resta, al giorno. Con la paghetta funziona uguale. Se le tue entrate cambiano, conta fino al prossimo incasso sicuro.")
 

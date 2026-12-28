@@ -156,6 +156,6 @@ L('Pi1',4,3,
    ("Perché la banca non ferma tutti gli errori?",["controlla se hai i soldi, o le quote","non sa che cosa volevi comprare"]),
    ("Quando rileggere non basta?",["quando rileggi di fretta quello che hai appena scritto","quando non hai accanto il foglio con quello che volevi"]),
    ("Un foglio ha 5 righe, e ne sbagli in media il 3%. Con che probabilità c'è almeno un errore?",r"1-(1-0{,}03)^5","14,1%","Prima la probabilità che siano tutte giuste, poi il resto.\n#tutte giuste|(1 − 3%)^5|85,9%\n#almeno un errore|1 − 85,9%|14,1%"))],
- adesso="Sette righe, una alla volta. E il totale lo rifaccio io.",scena=[['lente','sette righe'],['timbro','confermi?',1]],serve="Pi1.4.2",
+ adesso="Sette righe, una alla volta. E il totale lo rifaccio io.",scena=[['lente','sette righe'],['tastoConferma','confermi?',1]],serve="Pi1.4.2",
  vero="Apri le note del telefono, dove tieni la lista da guardare prima di comprare, e aggiungi: «**L'ordine, sette righe.** Compra o vendi · nome e codice · Borsa e moneta · quante quote · prezzo massimo · fino a quando · totale con la commissione.» Sta tutta in uno schermo: rileggila prima di ogni «Conferma».",
  fonti=[DURATA,FCA,BOE,DANE,BURG,URBA])

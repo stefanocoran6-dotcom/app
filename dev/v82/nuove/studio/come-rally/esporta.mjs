@@ -6,7 +6,8 @@ for(const f of readdirSync(QUI).filter(f=>/^oggetti\d*\.mjs$/.test(f)).sort())Ob
 const scelti=(process.argv[2]??'').split(',').filter(Boolean),nomi=scelti.length?scelti:Object.keys(A).sort();mkdirSync(SITO+'resi/p',{recursive:true});
 const vecchi=scelti.length&&existsSync(SITO+'resi.js')?(await import(pathToFileURL(SITO+'resi.js').href+'?'+nomi.length)).RESI:{},RESI={...vecchi},LATO=156;
 // numeri più corti e niente spazi di troppo: il disegno non cambia, il file sì
-const stringi=s=>s.replace(/(\d+\.\d{2})\d+/g,'$1').replace(/(\.\d*?)0+(?=[^\d.])/g,'$1').replace(/\.(?=[^\d])/g,'').replace(/\s*\n\s*/g,'').replace(/ \/>/g,'/>').replace(/ >/g,'>');
+// (le scale delle scritte sono numeri piccoli, come 0.046: a quelle restano quattro cifre, altrimenti le lettere si rimpiccioliscono)
+const stringi=s=>s.replace(/scale\([^)]*\)|(\d+\.\d{2})\d+/g,(t,n)=>n??t.replace(/(\d*\.\d{4})\d+/g,'$1')).replace(/(\.\d*?)0+(?=[^\d.])/g,'$1').replace(/\.(?=[^\d])/g,'').replace(/\s*\n\s*/g,'').replace(/ \/>/g,'/>').replace(/ >/g,'>');
 const b=await chromium.launch(),pagine=await Promise.all([0,1,2,3].map(()=>b.newPage({viewport:{width:200,height:200}})));let peso=0,pesoP=0;
 const fai=async(q,n)=>{if(!A[n])throw Error('Non c’è il disegno '+n);const s=A[n](),[x,y,w,h]=s.match(/viewBox="([^"]+)"/)[1].split(' ').map(Number),m=s.match(/<ellipse class="terra"[^>]*cy="([\d.-]+)"/),terra=m?(+m[1]-y)/h:1;
   const f=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">`+stringi(s.replace(/^\s*<svg [^>]*>/,'').replace(' class="terra"',''));if(/<text|Gradient|<filter/.test(f))throw Error(n+': testo o sfumature');

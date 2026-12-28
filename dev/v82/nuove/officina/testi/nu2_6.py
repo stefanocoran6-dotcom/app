@@ -72,7 +72,7 @@ L('Nu2',6,2,
    ("Perché dal vivo crolla?",["la colonna migliore è vuota","resta solo quello che si poteva sapere"]),
    ("Quando un dato di dopo si può usare?",["mai per decidere prima","solo per controllare com'è andata"]),
    ("Il bilancio del 2025 viene pubblicato il 28 marzo 2026. Da quando lo puoi usare in una prova?",r"\text{28 marzo 2026}","Dal 28 marzo 2026","Non dal 31 dicembre, anche se parla di quell'anno."))],
- adesso="Per ogni colonna chiedo: quel giorno si poteva già sapere?",scena=[['raccomandata','la fattura, oggi'],['calendario','l’incasso, dopo',1]],serve="Nu2.5.1",
+ adesso="Per ogni colonna chiedo: quel giorno si poteva già sapere?",scena=[['fattura','la fattura, oggi'],['calendario','l’incasso, dopo',1]],serve="Nu2.5.1",
  vero="Ripensa a una volta che hai detto «si capiva benissimo». Che cosa sapevi quel giorno, e che cosa hai saputo dopo?")
 
 ck(math.log(1000/10),4.6,.006); ck(math.log(1000/900),.105,.001); ck(2*math.log(1000/50),5.99,.005); ck(math.log(10),2.3,.003)
