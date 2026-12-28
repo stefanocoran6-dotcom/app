@@ -298,6 +298,8 @@
 .ff p.sez{font-weight:800;border-top:2.200px solid var(--nero)}
 .ff p.tot{border-top:2.200px solid var(--nero);font-size:19px;font-weight:800}
 .ff p.meno b{color:#b3261e}
+/* la riga appena aggiunta a una lista: gialla, non un totale */
+.ff p.nuova{border-top-color:transparent;background:#fff0b8;border-radius:9px;font-weight:800}.ff p.nuova+p{border-top-color:transparent}
 /* la pagina di un'app o la scheda di un titolo: testa colorata, righe, tasti */
 .fsch{border-radius:17px;overflow:hidden;background:#f7f5fd;box-shadow:inset 0 0 0 2px #dcd7f0;color:#121b2f}
 .fsch header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:9px 13px 12px;background:linear-gradient(to top,var(--o) 0 4px,var(--c) 4px)}
@@ -363,10 +365,11 @@
 .fb{display:grid;gap:12px}
 .fb p{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.22;margin-bottom:5px;font-weight:680}
 .fb p b{flex:none;font-weight:800;white-space:nowrap}
-.fb-b{display:flex;gap:2px;height:30px;border-radius:10px;background:#e9e8f5}
+.fb-b{display:flex;gap:2px;height:30px;border-radius:10px;background:#efeef8}
 .fig.comoda .fb{gap:15px}.fig.comoda .fb-b{height:33px}.fig.comoda .fb p{font-size:15.500px}.fig.comoda .fb-b i{line-height:28px;font-size:13.500px}
 /* se la scritta non entra nel suo pezzo va a capo, sotto il bordo, e non si vede: la dice la legenda */
 .fb-b i{background:linear-gradient(to top,var(--o) 0 5px,var(--c) 5px);display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;border-radius:3px;font:780 13px/25px Bricolage,system-ui,sans-serif;white-space:nowrap;overflow:hidden}.fb-b i::before{content:'';width:0;height:100%}
+.fb-b i{min-width:5px}.fb-b i.vuoto{background:linear-gradient(to top,#b3a7dc 0 5px,#ddd6f5 5px)}
 .fb-b i:first-child{border-radius:10px 3px 3px 10px}.fb-b i:last-child{border-radius:3px 10px 10px 3px}.fb-b i:only-child{border-radius:10px}
 .ft{list-style:none;display:grid}
 .ft li{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:12px;padding-bottom:15px;position:relative;line-height:1.3}

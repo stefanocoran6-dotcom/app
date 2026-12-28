@@ -16,6 +16,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const svg=(w,hh,b,lab)=>`<svg viewBox="0 0 ${w} ${hh}" role="img" aria-label="${esc(lab)}"><g stroke="${INCHIOSTRO}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="none">${b}</g></svg>`;
 const NOTO='#4a4f86'; // un punto che si sa già
 let ALTO=1; // quanto può crescere in altezza una figura, se nello schermo c'è posto
+let ACCESI=null; // le parti di cui si parla, quando la figura ha poco posto e può mostrare solo quelle
 const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" stroke="none" ${o}>${esc(t)}</text>`;
 const MEZZO='text-anchor="middle"',FINE='text-anchor="end"',TENUE='style="font-weight:560;fill:#4b5670"',ALONE='stroke:#fff;stroke-width:4.5px;paint-order:stroke;stroke-linejoin:round';
 // dove scrivere il nome di un punto: vicino, senza coprire linee, altri punti e altre scritte
@@ -32,22 +33,25 @@ const bel=x=>{const e=10**Math.floor(Math.log10(Math.abs(x)||1));return Math.cei
 const DIS={
   // barre orizzontali: r=[etichetta,[[valore,colore,testo?],…],in fondo?]
   barre(f,c,h){const R=f.r.map(([l,p,e])=>[riempi(l,c),p.map(([v,k,t])=>[Math.max(0,calcola(v,c)),k,t==null?'':riempi(t,c)]),e==null?'':riempi(e,c)]),mx=f.max?calcola(f.max,c):Math.max(1e-9,...R.map(r=>r[1].reduce((a,x)=>a+x[0],0)));
-    return h('div',{class:'fb'},R.map(([l,p,e],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},e)),h('div',{class:'fb-b'},p.filter(x=>x[0]>0).map(([v,k,t])=>h('i',{style:`width:${(v/mx*100).toFixed(2)}%;${veste(K[k])}`},t))))))},
+    return h('div',{class:'fb'},R.map(([l,p,e],i)=>h('div',{'data-r':i+1},h('p',{},h('span',{},l),h('b',{},e)),h('div',{class:'fb-b'},p.filter(x=>x[0]>0).map(([v,k,t])=>h('i',{class:k==='b'?'vuoto':'',style:`width:${(v/mx*100).toFixed(2)}%;${veste(K[k])}`},t))))))},
   // colonne nel tempo: x=[etichette] oppure n=[da,a]; s=[[nome,colore,valori o conto in t],…]
   colonne(f,c){const X=f.n?Array.from({length:Math.round(calcola(f.n[1],c)-calcola(f.n[0],c))+1},(_,i)=>calcola(f.n[0],c)+i):f.x.map((_,i)=>i);
     const S=f.s.map(([nome,k,e])=>[nome,k,X.map((t,i)=>Array.isArray(e)?calcola(e[i],{...c,t}):calcola(e,{...c,t}))]);
     const alti=X.map((_,i)=>S.reduce((a,s)=>a+Math.max(0,s[2][i]),0)),bassi=X.map((_,i)=>S.reduce((a,s)=>a+Math.min(0,s[2][i]),0));
-    const mx=Math.max(f.max!=null?calcola(f.max,c):0,...alti,1e-9),mn=Math.min(f.min!=null?calcola(f.min,c):0,...bassi),W=320,H=Math.round(196*ALTO),w=(W-19)/X.length,L=Math.min(w*.8,54),su=f.et?22:9,giu=mn<0&&f.et?42:27,Y=v=>su+(mx-v)/(mx-mn)*(H-su-giu),fino=f.fino!=null?calcola(f.fino,c):Infinity;let b=piano(2,W-2,Y(0)),cifre='';
+    const mx=Math.max(f.max!=null?calcola(f.max,c):0,...alti,1e-9),mn=Math.min(f.min!=null?calcola(f.min,c):0,...bassi),W=320,H=Math.round(196*ALTO),w=(W-19)/X.length,L=Math.min(w*.8,54),su=f.et?22:9,giu=mn<0&&f.et?42:27,Y=v=>su+(mx-v)/(mx-mn)*(H-su-giu),fino=f.fino!=null?calcola(f.fino,c):Infinity,riga=f.linea?Y(calcola(f.linea[0],c)):null;let b=piano(2,W-2,Y(0)),cifre='';
     X.forEach((t,i)=>{let a=0,z=0;const x=4+i*w+(w-L)/2;b+=`<g class="blocchi" ${alti[i]<=0&&bassi[i]<0?'data-giu="1" ':''}data-r="${i+1}" opacity="${t<=fino?1:.16}">`;const vivi=S.filter(s=>s[2][i]>0).length,morti=S.filter(s=>s[2][i]<0).length,st=w>7?1.8:.7;let u=0,g=0;
       for(const[,k,v]of S){const q=v[i];if(!q)continue;const y0=q>0?a:z,y1=y0+q;q>0?(a=y1,u++):(z=y1,g++);b+=blocco(x,Math.min(Y(y0),Y(y1))+(q<0&&g===1?5:0),L,Math.max(.8,Math.abs(Y(y1)-Y(y0))-(q<0&&g===1?5:0)),K[q<0?f.neg??'c':k],q>0?(u===vivi?1:0):g===morti?-1:0,(q>0?u:g)>1?st:0)}b+='</g>';
-      if(f.et&&t<=fino){const q=a+z;cifre+=tx(x+L/2,q>=0?Y(Math.max(a,0))-(a>0?6:9):Y(z)+15,fmt(q,f.et),MEZZO+` style="font-size:12px${f.linea?';'+ALONE:''}"`)}});
+      if(f.et&&t<=fino){const q=a+z,ty=q>=0?Y(Math.max(a,0))-(a>0?6:9):Y(z)+15,te=fmt(q,f.et),lw=te.length*6.7+7;
+        // se il tratteggio passerebbe sul numero, lì si interrompe
+        cifre+=(riga!=null&&riga>ty-13&&riga<ty+5?`<rect x="${(x+L/2-lw/2).toFixed(1)}" y="${(ty-11.5).toFixed(1)}" width="${lw.toFixed(1)}" height="15" rx="5" fill="#fff" stroke="none"/>`:'')+tx(x+L/2,ty,te,MEZZO+` style="font-size:12px${f.linea?';'+ALONE:''}"`)}});
     if(f.linea){const y=calcola(f.linea[0],c),nome=riempi(f.linea[1],c),lun=nome.length*6.9,st='font-weight:600;fill:#3b4560',
         // c'è posto fra da e a, fra le altezze su1 e giu1? contano le colonne e i loro numeri
         libero=(da,a,su1,giu1)=>!X.some((_,i)=>{const x=4+i*w+(w-L)/2;return alti[i]>0&&x+L>da&&x<a&&Y(alti[i])-(f.et?18:0)<giu1&&su1<Y(0)});
       b+=`<path d="M2 ${Y(y)}h${W-4}" stroke-dasharray="5 5" stroke-width="1.8"/>`;
       // il nome sta sulla linea, a destra o a sinistra; se ci passano le colonne va in alto con il suo trattino
       b+=libero(W-4-lun,W-4,Y(y)-18,Y(y)-5)?tx(W-4,Y(y)-6,nome,FINE+` style="${st}"`):libero(4,4+lun,Y(y)-18,Y(y)-5)?tx(4,Y(y)-6,nome,`style="${st}"`):
-        libero(0,30+lun,2,20)?`<path d="M3 11h21" stroke-dasharray="5 5" stroke-width="1.8"/>`+tx(30,15.500,nome,`style="${st}"`):tx(W-4,Y(y)-6,nome,FINE+` style="${st};${ALONE}"`)}b+=cifre;
+        libero(0,30+lun,2,20)?`<path d="M3 11h21" stroke-dasharray="5 5" stroke-width="1.8"/>`+tx(30,15.500,nome,`style="${st}"`):
+        libero(W-32-lun,W,2,20)?`<path d="M${(W-30-lun).toFixed(1)} 11h21" stroke-dasharray="5 5" stroke-width="1.8"/>`+tx(W-3,15.500,nome,FINE+` style="${st}"`):tx(W-4,Y(y)-6,nome,FINE+` style="${st};${ALONE}"`)}b+=cifre;
     const xl=f.xl?.map(([t,l])=>[t,riempi(l,c)])??(f.x?X.map(t=>[t,f.x[t]]):[[X[0],String(X[0])],[X.at(-1),String(X.at(-1))]]);
     for(const[t,l]of xl){const i=X.indexOf(calcola(t,c));if(i<0)continue;const x=4+i*w+w/2;b+=tx(Math.min(W-3,Math.max(3,x)),H-6,l,(xl.length<=3&&i===0&&X.length>5?'':xl.length<=3&&i===X.length-1&&X.length>5?FINE:MEZZO)+' '+TENUE)}
     return svg(W,H,b,f.lab??'Grafico a colonne')},
@@ -96,7 +100,7 @@ const DIS={
     const tinte=(f.gruppi??[]).flatMap(([q,t],j)=>Array(Math.round(calcola(q,c))).fill([K[t],j+1]));
     for(let i=0;i<n;i++){const t=f.gruppi?tinte[i]?.[0]:i<p?k:null;b+=`<g ${tinte[i]?`data-r="${tinte[i][1]}" `:''}transform="translate(${(i%col+.5)*s+2} ${(Math.floor(i/col)+.5)*s+2})">${F(s,t)}</g>`}
     return svg(320,r*s+4,b,f.lab??`${p} su ${n}`)},
-  // un foglio: righe [voce, valore, stile?] con stile «tot», «sez» o «meno». Con schermo=[sopra, numero grande, sotto?] è la pagina di un'app o la scheda di un titolo; tasti=['Compra','Vendi']
+  // un foglio: righe [voce, valore, stile?] con stile «tot», «sez», «meno» o «nuova» (la riga appena aggiunta a una lista). Con schermo=[sopra, numero grande, sotto?] è la pagina di un'app o la scheda di un titolo; tasti=['Compra','Vendi']
   foglio(f,c,h){const R=f.righe.map(([a,b,s],i)=>h('p',{class:s??'','data-r':i+1},h('span',{},riempi(a,c)),b==null?null:h('b',{},riempi(b,c))));if(!f.schermo)return h('div',{class:'ff'},f.titolo&&h('p',{class:'ff-t'},f.titolo),R);
     const[su,n,giu]=f.schermo;return h('div',{class:'fsch',style:veste(K[f.c??'a'])},h('header',{},h('div',{},h('b',{},f.titolo),su&&h('span',{},riempi(su,c))),n&&h('div',{},h('b',{},riempi(n,c)),giu&&h('span',{},riempi(giu,c)))),h('div',{class:'ff'},R),f.tasti&&h('footer',{},f.tasti.map((t,i)=>h('span',{style:veste(K[f.tasti.length>1&&!i?'m':'g'])},t))))},
   // il libro degli ordini: chi vende sopra, dal prezzo più alto; chi compra sotto. presi = quante azioni si prende un ordine che non aspetta (con il meno: quante ne vende)
@@ -125,13 +129,18 @@ const DIS={
   albero(f,c){const L=f.livelli,n=L.length-1,W=330,H=60+n*62,X=i=>36+i*(W-72)/n,Y=(i,j)=>H/2+(j-i/2)*62;let b='';
     for(let i=0;i<n;i++)L[i].forEach((_,j)=>{for(const d of[0,1])if(L[i+1][j+d]!=null)b+=filo(`M${X(i)} ${Y(i,j)}L${X(i+1)} ${Y(i+1,j+d)}`)});
     L.forEach((r,i)=>r.forEach((v,j)=>{if(v==null)return;const[p,s]=Array.isArray(v)?v:[v],y=Y(i,j);b+=nodo(X(i)-32,y-(s?20:15),64,s?40:30,K[i===0?'g':i===n?'m':'b'])+tx(X(i),y+(s?-3:5),riempi(p,c),MEZZO+' style="font-size:12.5px"')+(s?tx(X(i),y+13,riempi(s,c),MEZZO+' style="font-size:11.5px;font-weight:560"'):'')}));return svg(W,H,b,f.lab??'Albero di prezzi')},
-  // chi dà che cosa a chi: nodi [nome,colonna,riga,colore], frecce [da,a,testo]. Un nome può stare su due righe («utile\n0,78 €»); le parti da accendere sono i nodi, nell'ordine
-  schema(f,c){const C=Math.max(...f.nodi.map(n=>n[1]))+1,R=Math.max(...f.nodi.map(n=>n[2]))+1,W=330,passo=R>2?70:92,H=(R-1)*passo+62,X=n=>W/C*(n[1]+.5),Y=n=>32+n[2]*passo,LN=Math.min(f.nodi.some(n=>n[0].includes('\n'))?124:104,W/C-14);let b='';const da=new Map();
-    for(const[i,j,t]of f.frecce){const A=f.nodi[i],B=f.nodi[j],k=[Math.min(i,j),Math.max(i,j)].join(),q=da.get(k)??0;da.set(k,q+1);const doppia=f.frecce.filter(z=>[Math.min(z[0],z[1]),Math.max(z[0],z[1])].join()===k).length>1,sp=doppia?(q?11:-11):0;let x1=X(A),y1=Y(A),x2=X(B),y2=Y(B);const oriz=A[2]===B[2],dx=Math.sign(x2-x1),dy=Math.sign(y2-y1);
-      if(oriz){x1+=dx*LN/2;x2-=dx*(LN/2+4);y1+=sp;y2+=sp}else{y1+=dy*20;y2-=dy*24;x1+=sp*1.6;x2+=sp*1.6}
-      const g=Math.atan2(y2-y1,x2-x1),p=(r,s)=>`${x2-r*Math.cos(g)+s*Math.sin(g)} ${y2-r*Math.sin(g)-s*Math.cos(g)}`;b+=`<path d="M${x1} ${y1}L${x2} ${y2}M${p(10,7)}L${x2} ${y2}L${p(10,-7)}" stroke-width="3.4"/>`;
-      if(t){const mx=(x1+x2)/2,my=(y1+y2)/2;b+=oriz?tx(mx,sp>0?my+17:my-8,t,MEZZO+' style="font-size:12px;font-weight:600"'):tx(mx+(sp<0?-8:8),my+4,t,(sp<0?FINE:'')+' style="font-size:12px;font-weight:600"')}}
-    f.nodi.forEach((n,i)=>{const r=riempi(n[0],c).split('\n'),due=r.length>1;b+=`<g data-r="${i+1}">${nodo(X(n)-LN/2,Y(n)-(due?23:20),LN,due?46:40,K[n[3]??'b'])}${due?tx(X(n),Y(n)-4,r[0],MEZZO+' style="font-size:13px;font-weight:600"')+tx(X(n),Y(n)+14,r[1],MEZZO+' style="font-size:15.5px"'):tx(X(n),Y(n)+5,r[0],MEZZO)}</g>`});return svg(W,H,b,f.lab??'Chi dà che cosa a chi')},
+  // chi dà che cosa a chi: nodi [nome,colonna,riga,colore], frecce [da,a,testo]. Un nome può stare su due righe («utile\n0,78 €»); le parti da accendere sono i nodi, nell'ordine.
+  // Con poco posto (ACCESI) restano le righe di cui si parla e le più vicine: le scritte non rimpiccioliscono mai
+  schema(f,c){const N=f.nodi,C=Math.max(...N.map(n=>n[1]))+1,tutte=[...new Set(N.map(n=>n[2]))].sort((a,b)=>a-b),W=330,verso=([i,j])=>[Math.sign(N[j][1]-N[i][1]),Math.sign(N[j][2]-N[i][2])],giu=f.frecce.some(z=>!verso(z)[0]),sbieco=f.frecce.some(z=>verso(z)[0]&&verso(z)[1]),meta=n=>n[0].includes('\n')?23:20,LN=Math.min(sbieco?106:N.some(n=>n[0].includes('\n'))?124:104,W/C-14),
+      p0=tutte.length>2?70:92,stretto=giu?68:sbieco?58:56,alta=((tutte.length-1)*p0+62)*ALTO,V=(()=>{if(!ACCESI?.length)return tutte;const A=[...new Set(N.filter((_,i)=>ACCESI.includes(String(i+1))).map(n=>n[2]))],d=r=>Math.min(...A.map(a=>Math.abs(a-r)));return[...tutte].sort((a,b)=>d(a)-d(b)).slice(0,Math.max(A.length,1+Math.floor(Math.max(0,alta-60)/stretto))).sort((a,b)=>a-b)})(),
+      R=V.length,passo=R>1?Math.round(Math.max(stretto,Math.min(p0*1.3,(alta-62)/(R-1)))):p0,H=(R-1)*passo+62,X=n=>W/C*(n[1]+.5),Y=n=>32+V.indexOf(n[2])*passo,x=v=>+v.toFixed(1),da=new Map(),PICCOLO='style="font-size:12px;font-weight:600"',F=N.map(()=>'');let b='';
+    for(const z of f.frecce){const[i,j,t]=z,A=N[i],B=N[j];if(!V.includes(A[2])||!V.includes(B[2]))continue;const k=[Math.min(i,j),Math.max(i,j)].join(),q=da.get(k)??0;da.set(k,q+1);const doppia=f.frecce.filter(w=>[Math.min(w[0],w[1]),Math.max(w[0],w[1])].join()===k).length>1,sp=doppia?(q?11:-11):0,[dx,dy]=verso(z);let x1=X(A),y1=Y(A),x2=X(B),y2=Y(B),d,punta;
+      // di lato si esce dal fianco e si entra nel fianco, anche quando la riga cambia; in verticale si va da sotto a sopra
+      if(dx){x1+=dx*LN/2;x2-=dx*(LN/2+4);if(!dy){y1+=sp;y2+=sp}const m=(x2-x1)*.55;d=dy?`M${x(x1)} ${x(y1)}C${x(x1+m)} ${x(y1)} ${x(x2-m)} ${x(y2)} ${x(x2)} ${x(y2)}`:`M${x(x1)} ${x(y1)}H${x(x2)}`;punta=`M${x(x2-dx*9)} ${x(y2-7)}L${x(x2)} ${x(y2)}L${x(x2-dx*9)} ${x(y2+7)}`}
+      else{y1+=dy*meta(A);y2-=dy*(meta(B)+4);x1+=sp*1.6;x2+=sp*1.6;d=`M${x(x1)} ${x(y1)}V${x(y2)}`;punta=`M${x(x2-7)} ${x(y2-dy*9)}L${x(x2)} ${x(y2)}L${x(x2+7)} ${x(y2-dy*9)}`}
+      F[j]+=`<g data-r="${j+1}"><path d="${d}${punta}" stroke-width="3.4"/>`;
+      if(t){const mx=(x1+x2)/2,my=(y1+y2)/2;F[j]+=!dy?tx(mx,sp>0?my+17:my-8,t,MEZZO+' '+PICCOLO):tx(mx+(sp<0?-8:dx?0:10),dx?Math.min(y1,y2)-6:my+4,t,(sp<0?FINE:dx?MEZZO:'')+' '+PICCOLO)}F[j]+='</g>'}
+    N.forEach((n,i)=>{if(!V.includes(n[2]))return;const r=riempi(n[0],c).split('\n'),due=r.length>1;b+=`${F[i]}<g data-r="${i+1}">${nodo(X(n)-LN/2,Y(n)-(due?23:20),LN,due?46:40,K[n[3]??'b'])}${due?tx(X(n),Y(n)-4,r[0],MEZZO+' style="font-size:13px;font-weight:600"')+tx(X(n),Y(n)+14,r[1],MEZZO+' style="font-size:15.5px"'):tx(X(n),Y(n)+5,r[0],MEZZO)}</g>`});return svg(W,H,b,f.lab??'Chi dà che cosa a chi')},
   // i prezzi uno dentro l'altro, un cursore sugli anni
   matrioska,anni
 };
@@ -182,14 +191,14 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
     e.innerHTML=Array.from({length:14},(_,i)=>{const lato=i%2?1:-1,x=lato*(mezza*.35+(i*37%60)/60*mezza*.8),y=-(26+(i*53%70));return`<i style="--x:${x.toFixed(0)}px;--y:${y}px;--g:${lato*(120+i*31%200)}deg;--q:${(.5+(i*29%50)/80).toFixed(2)};--t:${(i%5)*28}ms;color:${['#ffda48','#fff','#8fc5ff','#ffb4c8','#ffab8a'][i%5]}">${STELLA}</i>`}).join('');el.append(e);setTimeout(()=>e.remove(),1300)};
   const cielo=()=>raw(W.fondale()+(calma||st.tutto?'':aria(W)));
   const dice=(posa,t,alto=74)=>h('div',{class:'dice'},raw(rally(posa,W.costume,alto),'chi'),h('p',{},typeof t==='string'?testo(t):t));
-  const figura=(f,c={})=>{const vec=Object.keys(f).length===1||!DIS[f.t]?VECCHIE[f.t]:null,e=h('div',{class:'fig f-'+f.t}),r=vec?vec(f):DIS[f.t](f,c,h),leg=vec?LEG[f.t]:f.leg?.map(([k,t])=>[K[k],riempi(t,c)]);
+  const figura=(f,c={})=>{const vec=Object.keys(f).length===1||!DIS[f.t]?VECCHIE[f.t]:null,e=h('div',{class:'fig f-'+f.t}),r=vec?vec(f):DIS[f.t](f,c,h),leg=vec?LEG[f.t]:f.leg?.map(([k,t])=>[k==='b'&&/^(barre|cascata)$/.test(f.t)?'#ddd6f5':K[k],riempi(t,c)]);
     if(f.tit)e.append(h('b',{class:'fig-t'},f.tit));if(typeof r==='string')e.append(raw(r));else{e.append(r);if(r.vai)e.vai=r.vai}
     if(leg)e.append(h('div',{class:'leg'},leg.map(([k,t])=>h('span',{},h('b',{style:'background:'+k}),t))));if(f.nota)e.append(h('p',{class:'sotto'},riempi(f.nota,c)));
-    e.tipo=f.t;if(typeof r==='string')e.rifai=k=>{const v=e.querySelector('svg'),d=h('div',{});ALTO=k;try{d.innerHTML=vec?vec(f):DIS[f.t](f,c,h)}finally{ALTO=1}const A=[...v.querySelectorAll('.acceso')].map(x=>x.dataset.r);v.replaceWith(d.firstElementChild);for(const x of e.querySelectorAll('svg [data-r]'))if(A.includes(x.dataset.r))x.classList.add('acceso');return e.querySelector('svg')};return e};
+    e.tipo=f.t;if(typeof r==='string')e.rifai=(k,poco)=>{const v=e.querySelector('svg'),d=h('div',{}),A=e.accese??[...v.querySelectorAll('.acceso')].map(x=>x.dataset.r);ALTO=k;ACCESI=poco?A:null;try{d.innerHTML=vec?vec(f):DIS[f.t](f,c,h)}finally{ALTO=1;ACCESI=null}v.replaceWith(d.firstElementChild);for(const x of e.querySelectorAll('svg [data-r]'))if(A.includes(x.dataset.r))x.classList.add('acceso');return e.querySelector('svg')};return e};
   /* I grafici sono elastici: larghi quanto il foglio, alti quanto serve. Le scritte restano della stessa misura, cambiano le colonne.
      Se nello schermo avanza posto la figura se lo prende; appena parte la spiegazione torna compatta */
-  const ELASTICI=/^(colonne|linee|nuvola|flussi|campana)$/,misure=F=>{const v=F.querySelector('svg');if(!v)return;v.style.maxHeight='';const tetto=parseFloat(getComputedStyle(v).maxHeight)||1e3;v.style.maxHeight='none';const largo=v.parentElement.clientWidth,b=v.viewBox.baseVal;F.naturale??=Math.min(430,largo)*b.height/b.width;return{tetto,pieno:F.naturale}};
-  const alza=(F,px)=>{const v=F.querySelector('svg');if(ELASTICI.test(F.tipo)&&F.rifai){const n=F.rifai(Math.max(.5,Math.min(1.5,px/F.naturale)));n.style.maxHeight='none';return n}v.style.maxHeight=Math.min(px,F.naturale)+'px';return v};
+  const ELASTICI=/^(colonne|linee|nuvola|flussi|campana|schema)$/,misure=F=>{const v=F.querySelector('svg');if(!v)return;v.style.maxHeight='';const tetto=parseFloat(getComputedStyle(v).maxHeight)||1e3;v.style.maxHeight='none';const largo=v.parentElement.clientWidth,b=v.viewBox.baseVal;F.naturale??=Math.min(430,largo)*b.height/b.width;return{tetto,pieno:F.naturale}};
+  const alza=(F,px,poco)=>{const v=F.querySelector('svg');if(ELASTICI.test(F.tipo)&&F.rifai){const n=F.rifai(Math.max(F.tipo==='schema'?.28:.5,Math.min(1.5,px/F.naturale)),poco);n.style.maxHeight='none';return n}v.style.maxHeight=Math.min(px,F.naturale)+'px';return v};
   /* La figura di un gioco. Un grafico che ha poco posto in altezza si ridisegna più basso: resta largo quanto il foglio e le scritte non rimpiccioliscono.
      Si fanno i conti una volta sola, quando il foglio cambia larghezza: mentre muovi il cursore il grafico si disegna già della misura giusta */
   const tela=(comandi=()=>null)=>{const e=h('div',{});let k=1,ultima=null,largo=0;
@@ -322,7 +331,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
     const misura=()=>{if(!fig.offsetHeight)return false;const T=[...fig.querySelectorAll('.fuori')];T.forEach(e=>e.classList.remove('fuori'));const f=fig.offsetHeight+5;T.forEach(e=>e.classList.add('fuori'));if(Math.abs(f-F)<1)return false;
       const intera=S>=F-3,su=px(banda,'paddingTop');F=f;K=px(pag,'paddingTop')+px(posto,'marginTop')+su;posto.style.height=F+su+'px';posto.style.top=aggancio()-su-corpo.getBoundingClientRect().top+'px';if(intera)S=m=F;ora=-1;chiave='';disegna();return true};
     /* un grafico cambia altezza e si vede che si abbassa, non salta */
-    const porta=px=>{const v=fig.querySelector('svg'),h1=v?.getBoundingClientRect().height,prima=F;if(!h1)return;const n=alza(fig,px),h0=n.getBoundingClientRect().height;bassa=!!fig.basso&&px<fig.basso-12;pezzi=null;misura();if(prima>F+2){m=Math.max(m,Math.min(prima,m+prima-F));ora=-1;disegna()}
+    const porta=px=>{const v=fig.querySelector('svg'),h1=v?.getBoundingClientRect().height,prima=F;if(!h1)return;const n=alza(fig,px,!!fig.basso&&px<fig.basso-12),h0=n.getBoundingClientRect().height;bassa=!!fig.basso&&px<fig.basso-12;pezzi=null;misura();if(prima>F+2){m=Math.max(m,Math.min(prima,m+prima-F));ora=-1;disegna()}
       if(!calma&&n!==v){n.style.transformOrigin='50% 0';n.animate({transform:[`scaleY(${(h1/h0).toFixed(3)})`,'none']},{duration:300,easing:'ease-out'})}};
     const io={strizza(){const v=fig.querySelector('svg');if(fig.basso&&v?.getBoundingClientRect().height>=fig.basso+4)porta(fig.basso)},
       // la figura torna intera, sotto la barra: serve quando sta per muoversi
@@ -332,9 +341,9 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
       sta(el,fermo){ultimo=el;aperta=mia=false;pezzi=null;chiave='';requestAnimationFrame(()=>{if(!corpo.contains(posto)||!F)return;
         const C=corpo.getBoundingClientRect().bottom,su=aggancio(),blocchi=[...pag.querySelectorAll(':scope>.passetti>li,:scope>.quindi,:scope>.scheda')],fondo=P(blocchi.at(-1))+blocchi.at(-1).offsetHeight,A=C-su-SOTTO-14,resto=A-(fondo-P(el));
         // un grafico si ridisegna alto quanto può
-        if(fig.rifai&&fig.basso&&ELASTICI.test(fig.tipo)&&!fig.vai){const v=fig.querySelector('svg').getBoundingClientRect().height/(fig.getBoundingClientRect().width/fig.offsetWidth||1),fuori=F-5-v,basso=Math.min(98,fig.basso),vuole=Math.round(Math.max(basso,Math.min(fig.basso,resto-5-fuori)));if(Math.abs(vuole-v)>5)porta(vuole)}
+        if(fig.rifai&&fig.basso&&ELASTICI.test(fig.tipo)&&!fig.vai){const v=fig.querySelector('svg').getBoundingClientRect().height/(fig.getBoundingClientRect().width/fig.offsetWidth||1),fuori=F-5-v,basso=Math.min(fig.tipo==='schema'?62:98,fig.basso),vuole=Math.round(Math.max(basso,Math.min(fig.basso,resto-5-fuori)));if(Math.abs(vuole-v)>5||fig.tipo==='schema'&&bassa)porta(vuole)}
         const g=scorso(),prima=ora;let c=F-5;if(resto<F){c=componi(resto-5);chiave=''}
-        S=resto>=F?F:c<=resto-5+1?c+5:resto-5>=c*(fig.vai?.45:righe().length?.8:.62)?resto:Math.min(F,STRISCIA);if(S===STRISCIA)componi(1e4);if(S===F&&g<=0&&su-K-g+fondo+14<=C)return anima(F);
+        S=resto>=F?F:c<=resto-5+1?c+5:resto-5>=c*(fig.vai?.45:.8)?resto:Math.min(F,STRISCIA);if(S===STRISCIA)componi(1e4);if(S===F&&g<=0&&su-K-g+fondo+14<=C)return anima(F);
         const primo=blocchi.slice(0,blocchi.indexOf(el)+1).find(x=>fondo-P(x)<=A-S)??el,meta=Math.max(0,P(primo)-K-S-SOTTO);
         pag.style.minHeight=Math.ceil(C-su+K+meta)+'px';if(!fermo&&Math.abs(meta-g)>2)corpo.scrollBy({top:meta-g,behavior:calma?'auto':'smooth'});ora=-1;chiave='';disegna();anima(S)})}};return io};
   /* i comandi restano attaccati in basso, dove arriva il pollice. Al primo tocco la figura si porta tutta sopra di loro */
@@ -488,7 +497,7 @@ export function lezione({box,l,info,mondo:W,h,testo:parla,formula,nota,dopo,rito
     spiegazione(p){const s=l.passi.find(x=>x.k==='stima'),V=p.passi,fig=figura(p.fig),lista=h('ol',{class:'passetti'}),posto=h('div',{class:'posto-fig'},fig),chips=st.scommessa&&h('div',{class:'numeri'},!s.opz&&h('p',{},'Tu hai detto',h('b',{},st.scommessa)),info.amico&&!s.opz&&h('p',{},'Il tuo amico',h('b',{},num(+info.amico,0,0)+(s.unita==='%'?'':'\u00a0')+s.unita)),h('p',{class:'si'},s.opz&&st.vicino?'Giusto':'La risposta',h('b',{},st.giusta)));
       const scheda=(c,t,x)=>x&&h('div',{class:c},h('b',{},t),righe(x).map(z=>h('p',{},z))),quindi=scheda('quindi','Quindi',p.quindi),errore=scheda('scheda errore','L’errore più comune',p.errore),trucco=scheda('scheda trucco','Per ricordarlo',p.trucco),facile=scheda('scheda facile','Un altro esempio',p.facile);
       const testa=h('div',{class:'apre spiega-t'},cielo(),chips,h('div',{class:'dice'},raw(rally(st.vicino&&st.scommessa?'giusto':'insegna',W.costume,92),'chi'),h('h1',{},p.titolo))),pag=pagina(posto,lista),viva=st.tutto?null:teca(posto,fig,pag);
-      const luce=(r,subito)=>{if(fig.vai)return r!=null&&fig.vai(r,st.tutto||subito);const R=r==null?null:[].concat(r).map(String);fig.classList.toggle('parti',!!R);for(const e of fig.querySelectorAll('[data-r]'))if(!e.parentElement.closest('[data-r]'))e.classList.toggle('acceso',!!R&&R.includes(e.dataset.r))};
+      const luce=(r,subito)=>{if(fig.vai)return r!=null&&fig.vai(r,st.tutto||subito);const R=r==null?null:[].concat(r).map(String);fig.accese=R??[];fig.classList.toggle('parti',!!R);for(const e of fig.querySelectorAll('[data-r]'))if(!e.parentElement.closest('[data-r]'))e.classList.toggle('acceso',!!R&&R.includes(e.dataset.r))};
       const passo=([t,x,c])=>{const e=h('li',{},t&&h('b',{},t),righe(x).map(z=>h('p',{},z)),c&&h('p',{class:'calcolo'},testo(c)));lista.append(e);return e};
       if(st.tutto){V.forEach(passo);if(fig.vai)luce(V.at(-1)[3]);pag.append(...[quindi,errore,trucco,facile].filter(Boolean));return schermo('guarda spiega',p,[testa,pag])}
       // che cosa arriva a ogni tocco: un passo, poi la regola, poi errore e trucco insieme

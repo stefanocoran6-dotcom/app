@@ -2,10 +2,10 @@
 // Tre tinte piatte per ogni pezzo (luce, ombra, lampo), niente contorno nero, niente sfumature. I numeri non cambiano.
 import {rr,tinta} from './mano.js';
 // i colori delle figure: un po' più decisi di quelli dei bottoni, perché qui il contorno non c'è
-export const K={m:'#5fdaae',g:'#ffcf3f',a:'#7dbbfb',l:'#b79df6',c:'#ff9b78',b:'#ffffff',n:'#cdd2e8'},INCHIOSTRO='#37346b';
+export const K={m:'#5fdaae',g:'#ffcf3f',a:'#7dbbfb',l:'#b79df6',c:'#ff9b78',b:'#ffffff',n:'#c1c8e2'},INCHIOSTRO='#37346b';
 const VUOTO='#e4e4f2',VUOTO2='#cfcfe5',n=x=>+x.toFixed(2);
 // [luce, ombra, lampo, segno]. Il bianco sta su una scheda bianca: per farsi vedere diventa lilla chiarissimo
-const BIANCO=['#f0edfb','#cbc4e6','#ffffff','#8f86bd'],NEUTRO=['#dde0f0','#aeb4d2','#f4f5fc','#6f779f'];
+const BIANCO=['#f0edfb','#cbc4e6','#ffffff','#8f86bd'],NEUTRO=['#c1c8e2','#929bc3','#e4e8f5','#626b95'];
 export const tre=c=>c==='#ffffff'?BIANCO:c===K.n?NEUTRO:tinta(c);
 // le stesse tinte per le figure fatte di pagina (barre, tappe, bicchieri)
 export const veste=c=>{const[a,b,z]=tre(c);return`--c:${a};--o:${b};--z:${z}`};
