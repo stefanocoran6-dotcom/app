@@ -1,16 +1,16 @@
 """Le spiegazioni del capitolo 2 di Pi1. Ogni numero ha accanto il conto che lo fa nascere: «#che cos'è|il conto|il risultato».
 La storia: 1.500 € da investire, Banca Nespola (0,20%, almeno 5 €) e Corniolo (1,50 € al mese), prova di 100 € e poi 1.400."""
-S('Pi1-2-1',t="Perché «zero commissioni» ti costa 13 € in più",ft="Due offerte, vicine",
- p=[("Banca o app fanno lo stesso gesto per te","L'**intermediario**, o **broker**, è la banca o la società che manda in Borsa, il mercato delle azioni, i tuoi ordini: le richieste di comprare o vendere. Poi custodisce quello che compri, separato dal suo.",None,None),
-    ("Che cosa cambia tra banca e broker","La banca ti tiene anche i soldi di tutti i giorni. Una società di soli investimenti di solito fa quello e basta, spesso con un'app. Se è estera, spesso le tasse le dichiari tu.",None,4),
+S('Pi1-2-1',t="Perché «zero commissioni» ti costa 13 € in più",ft="Quanto paghi in un anno",
+ p=[("Banca o app fanno lo stesso gesto per te","L'**intermediario** è la banca o la società che manda in Borsa, il mercato delle azioni, i tuoi ordini: le richieste di comprare o vendere. Poi custodisce quello che compri, separato dal suo.",None,None),
+    ("Che cosa cambia tra banca e broker","**Broker** è la parola inglese per intermediario. Di solito si dice delle società di soli investimenti, spesso con un'app. La banca, invece, ti tiene anche i soldi di tutti i giorni.",None,None),
     ("Avrai due cassetti","Nel **conto corrente** stanno i soldi. Nel **conto titoli** l'intermediario segna i titoli che sono tuoi: azioni e pezzi di fondi. Quando compri, escono soldi dal primo ed entrano titoli nel secondo.",None,None),
     ("In piccolo, è come la palestra","Mettiamo 6 € a ingresso, oppure 20 € al mese e vai quando vuoi. Se ci vai due volte conviene l'ingresso.\n#due ingressi|2 × 6|12 €\n#quattro ingressi|4 × 6|24 €\nDecide quante volte ci vai davvero.",None,None),
-    ("La banca si paga a ogni ordine","È la **commissione**. Nespola prende lo 0,20%, ma almeno 5 €. La cifra più bassa che ti chiedono si chiama **minimo**.\n#lo 0,20%|1.500 × 0,20%|3 €\nÈ sotto il minimo: paghi 5 €.",None,2),
-    ("L'app si paga ogni mese","È il **canone**: lo paghi per avere il conto, anche se non compri niente.\n#in un anno|12 × 1,50|18 €",None,1),
+    ("La banca si paga a ogni ordine","È la **commissione**. Nespola prende lo 0,20%, ma almeno 5 €. La cifra più bassa che ti chiedono si chiama **minimo**.\n#lo 0,20%|1.500 × 0,20%|3 €\nÈ sotto il minimo: paghi 5 €.",None,1),
+    ("L'app si paga ogni mese","È il **canone**: lo paghi per avere il conto, anche se non compri niente.\n#in un anno|12 × 1,50|18 €",None,2),
     ("Con un ordine solo, «zero» costa di più","Per lo stesso acquisto.\n#con l'app paghi in più|18 − 5|13 €\nE in un anno senza ordini la banca non ti costa niente, l'app sempre 18 €.",None,[1,2]),
-    ("Più compri, più l'app recupera","Ogni ordine aggiunge 5 € alla banca. L'app resta a 18.\n#tre ordini con la banca|3 × 5|15 €\nPrima o poi si rovescia: lo trovi tu, nell'esercizio.",None,2),
-    ("Il prezzo non è l'unica riga","Con l'app, qui, le tasse le dichiari tu. Se compri in dollari paghi il **cambio** per trasformare i tuoi euro: mettiamo lo 0,30% o lo 0,50%.\n#con Nespola|1.500 × 0,30%|4,50 €\n#con Corniolo|1.500 × 0,50%|7,50 €",None,[3,4]),
-    ("Prima di tutto, che sia autorizzata","Tutte e due stanno nel registro ufficiale. Se una società non c'è, non conta quanto costa: non le dai i soldi. Come si guarda lo impari nella quarta lezione di questo capitolo.",None,5),
+    ("Più compri, più l'app recupera","Ogni ordine aggiunge 5 € alla banca. L'app resta a 18.\n#tre ordini con la banca|3 × 5|15 €\nPrima o poi si rovescia: lo trovi tu, nell'esercizio.",None,[3, 4]),
+    ("Il prezzo non è l'unica riga","L'app è estera, e qui le tasse le dichiari tu. Se compri in dollari paghi il **cambio** per trasformare i tuoi euro: mettiamo lo 0,30% o lo 0,50%.\n#con Nespola|1.500 × 0,30%|4,50 €\n#con Corniolo|1.500 × 0,50%|7,50 €",None,None),
+    ("Prima di tutto, che sia autorizzata","Tutte e due stanno nel registro ufficiale. Se una società non c'è, non conta quanto costa: non le dai i soldi. Come si guarda lo impari nella quarta lezione di questo capitolo.",None,None),
     ("Quindi conta i tuoi ordini","Con un ordine l'anno costa meno Banca Nespola: 5 € contro 18. I prezzi li trovi nel foglio dei costi, che ogni intermediario deve darti prima. Cerca tre parole: canone, commissione, minimo.",None,[1,2])],
  q="Il conto che costa meno dipende da quante volte compri. Conta gli ordini di un anno, poi somma canoni e commissioni.",
  err="Leggere «0,20%» e scordare il minimo. Mettiamo un ordine da 100 €.\n#sembra|100 × 0,20%|0,20 €\n#paghi il minimo||5 €\n#che parte è di 100 €|5 ÷ 100|5%\nCon ordini così piccoli parti già sotto del 5%.",
@@ -70,7 +70,7 @@ S('Pi1-2-2',t="Perché un numero gonfiato si ritorce contro di te",ft="Le domand
  pind="Quando scegli da solo, la banca controlla una cosa sola. Quale?",
  nome="L'**adeguatezza** è il controllo di chi ti consiglia: conosci il prodotto, reggi la perdita, è in linea con i tuoi scopi? L'**appropriatezza** è quello più corto, senza consiglio: conosci questo prodotto e i suoi rischi?")
 
-S('Pi1-2-3',t="Perché la tassa è uguale, ma non arriva uguale",ft="100 € di guadagno, due caselle",
+S('Pi1-2-3',t="Perché la tassa è uguale, ma non arriva uguale",ft="100 € di guadagno: chi paga la tassa",
  p=[("Quando guadagni, una parte va allo Stato","Nel 2026 è il 26%, sulle azioni e sugli **ETF**, i fondi che si comprano in Borsa. Si calcola solo sul guadagno, non su tutto quello che incassi.\n#la tassa|100 × 26%|26 €\n#ti restano|100 − 26|74 €",None,None),
     ("La casella dice chi la paga per te","Quando apri il conto scegli il **regime fiscale**, cioè chi fa i conti con lo Stato. Nella domanda di apertura le caselle sono due: «amministrato» e «dichiarativo».",None,[1,2,3,4]),
     ("Amministrato: ci pensa la banca","Nel **regime amministrato** la banca calcola, trattiene e versa la tassa al posto tuo.\n#a giugno arrivano|100 − 26|74 €\nL'anno dopo non hai niente da scrivere.",None,[1,2]),
@@ -107,17 +107,17 @@ S('Pi1-2-3',t="Perché la tassa è uguale, ma non arriva uguale",ft="100 € di 
  nome="Nel **regime amministrato** la banca calcola, trattiene e versa le tasse sui tuoi investimenti al posto tuo. Nel **regime dichiarativo** incassi tutto al lordo, cioè senza tasse tolte. Poi calcoli le tasse e le paghi con la dichiarazione dei redditi.")
 
 S('Pi1-2-4',t="Perché si parte dal registro, non dal sito",ft="Il bonifico di prova, fatto bene",
- p=[("Il primo versamento va su un conto mai usato","Il **primo versamento** è il bonifico dal tuo conto corrente al conto nuovo. Lo indirizzi con l'**IBAN**, il codice che indica un conto solo. Se scrivi quello di un altro, i soldi vanno a lui.",None,[2,3]),
+ p=[("Il primo versamento va su un conto mai usato","Il **primo versamento** è il bonifico dal tuo conto corrente al conto nuovo. Lo indirizzi con l'**IBAN**, il codice che indica un conto solo. Se scrivi quello di un altro, i soldi vanno a lui.",None,2),
     ("Una pagina si copia in un pomeriggio","Logo, colori, nome: si copia tutto. Mettiamo insieme due dati, i 400 siti che la Consob ha fatto oscurare nel 2026 e i 357 giorni passati fino al 23 dicembre.\n#in media, al giorno|400 ÷ 357|1,1",None,None),
     ("Il registro, chi truffa non lo può cambiare","Chi ha il permesso di custodire i tuoi titoli sta in un elenco pubblico, l'**albo**. Per le banche lo tiene la Banca d'Italia, per le altre società la Consob. Cercalo sui loro siti.",None,None),
     ("Quindi si va al contrario","Prima cerchi il nome nell'albo. Da lì prendi il sito, e nel contratto trovi l'IBAN. Cercare nei siti oscurati non basta: l'elenco dice solo chi è già stato scoperto.",None,None),
     ("Tre cose devono essere uguali","Nome della società, sito, intestatario del conto. Si confrontano parola per parola: una parola in più può voler dire un'altra società.",None,1),
     ("Di solito il conto nuovo è intestato a te","Stai spostando soldi tuoi su un conto tuo. Se al posto del tuo nome ce n'è un altro, non mandare niente finché non sai chi è.",None,1),
-    ("La tua banca controlla il nome","È la **verifica del nome**: guarda se quello che scrivi è quello del conto con quell'IBAN. Se ti avvisa che non corrisponde e confermi lo stesso, di solito il danno resta a te.",None,[1,2,3]),
-    ("Prima una prova da 100 €","Mettiamo che tu voglia versarne 1.500. Se mandi tutto subito e l'IBAN è sbagliato, li rischi tutti. Con la prova rischi quella.\n#la parte che rischi|100 ÷ 1.500|6,7%\n#quello che salvi|1.500 − 100|1.400 €",None,5),
-    ("Se la prova arriva, mandi il resto","La prova parte mercoledì 7 gennaio 2026 e arriva giovedì 8. Il resto parte venerdì 9 e arriva lunedì 12: sabato e domenica il bonifico normale non viaggia.\n#sul conto nuovo|100 + 1.400|1.500 €",None,5),
+    ("La tua banca controlla il nome","È la **verifica del nome**: guarda se quello che scrivi è quello del conto con quell'IBAN. Se ti avvisa che non corrisponde e confermi lo stesso, di solito il danno resta a te.",None,[1, 2]),
+    ("Prima una prova da 100 €","Mettiamo che tu voglia versarne 1.500. Se mandi tutto subito e l'IBAN è sbagliato, li rischi tutti. Con la prova rischi quella.\n#la parte che rischi|100 ÷ 1.500|6,7%\n#quello che salvi|1.500 − 100|1.400 €",None,4),
+    ("Se la prova arriva, mandi il resto","La prova parte mercoledì 7 gennaio 2026 e arriva giovedì 8. Il resto parte venerdì 9 e arriva lunedì 12: sabato e domenica il bonifico normale non viaggia.\n#sul conto nuovo|100 + 1.400|1.500 €",None,4),
     ("Nel registro non vuol dire senza rischio","Autorizzato vuol dire controllato. Il prodotto che compri può scendere lo stesso.",None,None),
-    ("A chi li stai mandando?","A te, su un conto aperto con chi è nel registro. Nome, sito e intestatario tornano, e i primi 100 € sono arrivati. Se manca una di queste cose, il resto non parte.",None,[1,2,3,4,5])],
+    ("A chi li stai mandando?","A te, su un conto aperto con chi è nel registro. Nome, sito e intestatario tornano, e i primi 100 € sono arrivati. Se manca una di queste cose, il resto non parte.",None,[1, 2, 3, 4])],
  q="Parti dal registro ufficiale, prendi da lì il sito, controlla l'intestatario. Poi manda una cifra piccola, e solo dopo il resto.",
  err="Fidarsi perché la società non è tra i siti oscurati. Mettiamo che di 10 pagine false ne abbiano già scoperte 7.\n#ancora in giro|10 − 7|3\nQuelle tre non sono nell'elenco, e sembrano a posto. Il registro ragiona al contrario: chi non c'è non ha il permesso.",
  tr="Registro, sito, nome, prova. In quest'ordine.",
@@ -138,4 +138,4 @@ S('Pi1-2-4',t="Perché si parte dal registro, non dal sito",ft="Il bonifico di p
      ("Che cosa dice il registro","Contiene chi ha il permesso di lavorare. Se il nome non c'è, non mandi niente.")],
  pno={"Sì: se":"In quell'elenco ci sono solo i siti già scoperti. Uno aperto ieri può essere falso e non esserci ancora.","Sì, se la":"Un logo si copia in un minuto. Conta se il nome è nel registro, uguale parola per parola."},
  pind="Un sito falso aperto ieri sarebbe già in quell'elenco?",
- nome="Con la **verifica del nome** la banca controlla se il nome che scrivi è quello del conto con quell'IBAN. È un aiuto in più, non basta da sola: prima viene il registro. La prova piccola limita quello che rischi.")
+ nome="Con la **verifica del nome** la banca controlla se il nome che scrivi è quello del conto con quell'IBAN. È un aiuto in più, non basta da sola: prima viene il registro. La prova piccola limita quello che rischi. Sotto c'è la tua lista, con la seconda riga.")

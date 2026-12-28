@@ -12,6 +12,19 @@ Le lezioni delle Basi della finanza (Ba1, Ba2) dicono come stanno le cose il 24 
 | Quando entra in vigore la regola europea sui pagamenti | Ba1 4.3 | Rimborso a chi è truffato da un finto impiegato della banca |
 | Se i tassi si muovono molto | Ba1 7.3 e Ba2 1.4 | BTP a dieci anni: circa 4,2% |
 
+### Le nove lezioni aggiunte a «I miei soldi» il 28 dicembre 2026 (Ba1 1.5-1.8, 2.5-2.6, 3.5-3.7)
+
+| Quando | Lezione | Che cosa |
+|---|---|---|
+| Dopo il voto finale su contante ed euro digitale (l'accordo europeo è del 10 dicembre 2026) | Ba1 1.5 e 1.6 | Obbligo di accettare i contanti, euro digitale: oggi manca il voto |
+| Nel 2027, quando il ministero riscrive le regole | Ba1 1.6 | Limite di 5.000 € in contanti e multa minima. Per la multa le fonti non sono d'accordo (1.000, 3.000 o 5.000 €) |
+| Appena si legge una fonte ufficiale | Ba1 1.6 | Banconota strappata alla cassa: solo siti non ufficiali. Banconote da 100 e 200 € per un caffè: raccomandazione europea 2010/191 e articolo 693 del codice penale |
+| Ogni tre mesi | Ba1 1.5 «A fondo» | M1 11.293 miliardi (agosto 2026, una fonte sola) e M3 17.614 (BCE, luglio); banconote 1.633 miliardi (BCE, 3 novembre 2026) |
+| Gennaio 2027 | Ba1 1.7 | Inflazione 2,0%. Le due medie del 2022, 12,1% e 7,2%, sono dell'Istat |
+| Una volta l'anno | Ba1 2.5 | Patrimonio delle famiglie: media circa 451.000 €, metà ne ha meno di 178.000 (inizio 2026, un giornale solo). Il 10% più ricco ha il 60,6% (fine 2025) |
+| Se cambia la legge | Ba1 2.6 | Rimborso degli addebiti: 8 settimane, 13 mesi se non autorizzati. Tasto per ripensarci dal 19 giugno 2026 (direttiva 2023/2673). Prova gratuita: sentenza C-565/22 |
+| Dopo il voto del Senato sulla legge di bilancio 2027, poi ogni gennaio | Ba1 3.5, 3.6 e 3.7 | Straordinari, premi, conguaglio: aliquote e detrazioni del 2026. Il divisore 26 dipende dal contratto |
+
 ## Fondi ed ETF (Fo1)
 
 Le lezioni dicono come stanno le cose il 25 dicembre 2026.
@@ -81,5 +94,9 @@ Le lezioni dicono come stanno le cose il 28 dicembre 2026. La storia è tutta ne
 | Quando entra in vigore il nuovo documento con le informazioni chiave | Pi1 3.4 | Tre pagine e rischio da 1 a 7: il Parlamento europeo ha detto sì al nuovo modello il 12 novembre 2026, ma vale ancora quello di oggi |
 | Una volta l'anno | Pi1 4.2 «A fondo» | Orari di Borsa a Milano e le due aste |
 | 11 ottobre 2027 | Pi1 5.3, e la data in 5.2, 6.1 | Tra l'ordine e lo scambio passerà un giorno invece di due |
+| Appena si legge il testo intero, non il riassunto | Pi1 1.1 «A fondo», 1.4, 5.1 «A fondo» | Tre studi letti solo nel riassunto: 39 Paesi e il 12% dei casi, Samuelson 1969, Harris e Hasbrouck 1996 |
+| Appena si legge su EUR-Lex | Pi1 7.1 | Elenco di titoli e soldi ogni tre mesi: regolamento 2017/565, articolo 63 (confermato dal regolatore olandese, non letto) |
+| Una volta l'anno | Pi1 6.3 «A fondo» e 7.3 | Quanto rendono i fondi e quanto ci guadagna chi li compra: 9,9% e 8,7% (Morningstar, 2026) |
+| Prima di ogni pubblicazione | Pi1, in tutti i capitoli | Banca Nespola, Corniolo e Cinciallegra sono nomi inventati: ricontrollare che nei registri non ci sia nessuno che si chiama così |
 
 Come si cambia una lezione: si corregge il file in `testi/` o `chiare/`, poi `costruisci.py Ba` (deve dire «guai 0»), poi si ricostruisce il sito.

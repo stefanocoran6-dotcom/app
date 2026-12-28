@@ -1,4 +1,5 @@
 # Pi1 · I conti di «Il mio primo investimento»
+**Dopo la rilettura (28 dicembre 2026) comandano le lezioni.** Che cosa è cambiato rispetto a questa pagina: la crescita ipotizzata nei capitoli 1-4 è una sola, il **5% l'anno** (nella 1-2: 50 − 13 = 37 €, chiudere il debito vince di 53 €); i soldi non servono «per almeno 5 anni», ovunque; il conto sul rimandare la tassa della 2-3 è su 5.000 € al 5% per 10 anni (136,44 € di differenza); la 5-2 fa trovare gli errori di una conferma (12 quote a 27,35 e 17 a 27,41, commissione 7 €: 801,17 € invece di 797,15, cioè 4,02 di troppo); la 5-4 parla dell'app che mostra solo i titoli (sembrano mancare 43,08 €); la 7-3 confronta la prima riga della lista con quello che è successo (500 su 1.500, il 33%; metà di oggi 976 € invece di 750). `pi1.py controlla` controlla queste due pagine, non le lezioni.
 
 Aggiornata al **28 dicembre 2026**. Un conto solo, con **soldi finti**, da fine dicembre 2025 al rendiconto del 31 dicembre 2026. Nomi, prezzi, rendimenti e offerte sono **inventati**: scrivilo nella prima schermata di ogni lezione. Vere sono le date, le regole e le tasse.
 

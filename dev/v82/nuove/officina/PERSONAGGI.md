@@ -326,6 +326,11 @@ Prima di usare un nome nuovo cercalo qui. In una lezione puoi ridare un altro ru
 | I Rossi | 1.950 € al mese, 1.180 di spese, 1.500 da parte, vogliono 120.000 € di mutuo | Ba1 5 |
 | Teresa | 65 anni, in pensione tra due | Ba2 5 |
 | Toni | vende l'abbonamento alla piscina: 20 € al mese o 180 l'anno | Ba1 2.4 |
+| Zoe e Ivo | spendono 1.000 € al mese a testa, in cose diverse: a prezzi saliti in media del 2%, lei paga il 4,2% in più, lui l'1,2%. È **un altro Ivo** | Ba1 1.7 |
+| Adele, Ines, Pietro | quello che parte da solo dal conto: abbonamenti, movimenti di due mesi, assicurazione da dividere | Ba1 2.6 |
+| Tommaso, Elisa | quanto è tuo, tolti i debiti: lui ha 24 anni e lavora da quasi due; lei ha un'auto da 8.000 € e 20 rate da 270 € | Ba1 2.5, 2.6 |
+| Nadia, Tullio | un cedolino a testa: lei 1.820 € lordi al mese e tre giorni di permesso non pagato; lui al primo gennaio di lavoro | Ba1 3.7 |
+| Lia | vende 18 quote a 58 € perché le servono 1.000 €. È **un'altra Lia** | Pi1 6.1 |
 | Alba e Brina | fanno **biscotti**. Alba 10 € × 50 milioni, Brina 100 € × 2 milioni | Ba2 1 |
 | Banca Nespola | la banca italiana dove apri il conto titoli: 0,20% a ordine, minimo 5 € (28 dicembre 2026) | Pi1 |
 | Corniolo | l'app estera che le si confronta: 0 € a ordine, 1,50 € al mese | Pi1 |

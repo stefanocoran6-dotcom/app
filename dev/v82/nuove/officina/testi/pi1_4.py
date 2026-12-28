@@ -22,7 +22,7 @@ racconto('Pi1',4,"Siamo in cabina di comando, e il porto è lì davanti. Rally h
  ["calcolare quante quote puoi comprare, contando anche la commissione","scegliere tra un ordine al mercato e uno con un prezzo massimo","rileggere sette righe e trovare l'errore prima di premere"])
 
 # ------------------------------------------------------------------ 1. quante quote
-ck(1500/38.4,39.06); ck(39*38.4,1497.6); ck(1497.6+5,1502.6); ck((1500-5)/38.4,38.93); ck(38*38.4,1459.2); ck(1459.2+5,1464.2); ck(1500-1464.2,35.8); ck(2*38.4,76.8); ck(5/76.8,.0651,.0001); ck(5/1459.2,.0034,.0001); ck((2*38.4+10)/2,43.4)
+ck(1500/38.4,39.06); ck(1464.2/2,732.1); ck(39*38.4,1497.6); ck(1497.6+5,1502.6); ck((1500-5)/38.4,38.93); ck(38*38.4,1459.2); ck(1459.2+5,1464.2); ck(1500-1464.2,35.8); ck(2*38.4,76.8); ck(5/76.8,.0651,.0001); ck(5/1459.2,.0034,.0001); ck((2*38.4+10)/2,43.4)
 ck(640/31.8,20.13); ck(20*31.8+6,642); ck((640-6)/31.8,19.94); ck(19*31.8+6,610.2); ck(640-610.2,29.8)
 ck((800-4)/27.35,29.1); ck(29*27.35,793.15); ck(793.15+4,797.15); ck(800-797.15,2.85); ck(28*27.35+4,769.8); ck(800-769.8,30.2)
 ck(1970/53.1,37.1); ck(37*53.1,1964.7); ck((1970-7)/53.1,36.97); ck(36*53.1+7,1918.6); ck(1970-1918.6,51.4); ck((200-10)/48,3.96); ck(4*48+10,202); ck(3*48+10,154)
@@ -30,7 +30,7 @@ ck(38.4+10/(2*.74),45.16); ck(5/.002,2500); ck(4000*.002,8); ck(8*5,40); ck((300
 L('Pi1',4,1,
  stima("Hai 1.500 €. Vuoi più quote possibile di un fondo, cioè di una cassa comune che investe per tanti: una quota è una delle parti uguali in cui è divisa. La paghi al massimo 38,40 €. La banca prende 5 € per l'ordine. Fondo e prezzi sono inventati.","Quante quote intere compri?",25,45,1,38,.4,"quote",
   "38. Con 39 servono 1.502,60 €: ne mancano 2,60, e la banca non manda l'ordine.",esito="Ne compri"),
- guarda(fig('cascata',r=[["Hai",1500,'a'],["La commissione",-5,'c'],["38 quote a 38,40 €",-1459.2,'g'],["Avanzano",'tot','m']],u='e2'),None,None),
+ guarda(fig('griglia',n=39,col=10,forma='moneta',gruppi=[[38,'g'],[1,'c']],leg=[['g',"38 quote: 1.459,20 €"],['c',"la 39ª non ci sta"]],nota="Al suo posto restano 5 € di commissione e 35,80 € che avanzano.",lab="Con 1.500 euro compri 38 quote da 38,40. La trentanovesima non ci sta: restano 5 euro di commissione e 35,80 che avanzano"),None,None),
  fai('conto',"Hai 640 €. Una quota costa 31,80 €. La banca chiede 6 € per l'ordine.","Metti insieme l'ordine più grande che la banca accetta","-",
   titolo="640 € da impegnare",conto=[
    scrivi("640 ÷ 31,80 fa 20,13. Sembrano 20 quote. Quanto ti costano, con la commissione?",642,"€",r=["20 quote, più la commissione","642 €"],ok="Prima le quote, poi l'ordine.\n#le quote|20 × 31,80|636 €\n#con la commissione|636 + 6|642 €",no="Moltiplica 20 per 31,80. Poi aggiungi i 6 € della banca.",tol=.05),
@@ -64,7 +64,7 @@ L('Pi1',4,1,
    ("Perché togli prima la commissione?",["la banca la prende dagli stessi soldi","se la dimentichi, l'ultima quota non ci sta"]),
    ("Quando il conto è diverso?",["quando la commissione è una percentuale","quando l'app vende frazioni di quota"]),
    ("Hai 300 €, una quota costa 70 €, la commissione è 5 €. Quante quote, e quanto avanza?",r"\left\lfloor\dfrac{300-5}{70}\right\rfloor","4 quote","La divisione dà 4,21: tieni 4.\n#per le quote|300 − 5|295 €\n#quante|295 ÷ 70|4,21\n#spendi|4 × 70 + 5|285 €\n#avanzano|300 − 285|15 €"))],
- adesso="Prima metto via la commissione, poi divido. E tengo solo le quote intere.",scena=[['portafoglio','1.500 €'],['carrello','quante quote?',1]],serve="Ba1.4.2",
+ adesso="Prima metto via la commissione, poi divido. E tengo solo le quote intere.",scena=[['portafoglio','1.500 €'],['torta','quante quote?',1]],serve="Ba1.4.2",
  vero="Prendi il foglio dei prezzi della tua banca e cerca la commissione per un ordine in Borsa. Guarda se c'è un minimo. Poi dividi quel minimo per la cifra che metteresti: se è 8 € su 400, l'ordine ti costa 8 ÷ 400 = 2%.",
  fonti=[TASSA,VJ,GUISO,ROOIJ,ESMAF])
 
@@ -76,9 +76,9 @@ L('Pi1',4,2,
  scommetti("Vuoi 38 quote, cioè 38 parti uguali, di un fondo che si scambia in Borsa. In questo momento un venditore ne offre 19 a 38,36 € l'una, un altro 50 a 38,42 €. Tu scrivi nell'ordine: «al massimo 38,40 €». Prezzi inventati.","Che cosa compri subito?",
   ["38 quote a 38,40 €","19 quote a 38,36 €","Niente, finché non scende"],1,"19 quote, e le paghi 38,36 €: quello che chiede chi vende, non il tuo massimo. Le altre 19 aspettano.",esito="Compri"),
  guarda(fig('ordini',presi=19,leg=[['g',"quelle che compri tu"]],**LIBRO),None,None),
- fai('leva',"Vuoi 38 quote. Il **prezzo limite** è il massimo che accetti di pagare per una. Sono le stesse righe: 19 quote a 38,36 €, poi 50 a 38,42, poi 120 a 38,44.","Alza il prezzo limite finché le prendi tutte e 38 subito","-",ob="tutte e 38 le quote, con il limite più basso che ci riesce",
+ fai('leva',"Il **prezzo limite** è il massimo che accetti di pagare per una quota.","Alza il prezzo limite finché le prendi tutte e 38 subito","-",ob="tutte e 38 le quote, con il limite più basso che ci riesce",
   leva=dict(nome="Il tuo prezzo limite",min=38.30,max=38.50,step=.02,da=38.30,u='e2',calc=dict(n="se(x>38.41,38,se(x>38.35,19,0))",s="min(n,19)*38.36+max(n-19,0)*38.42"),
-   val=[["Prendi subito","n","n0"],["Spendi per le quote","s","e2"]],ok="n>=38",a=38.42,fig=fig('ordini',presi="n",leg=[['g',"quelle che compri tu"]],**LIBRO))),
+   val=[["Prendi subito","n","n0"],["Spendi per le quote","s","e2"]],ok="n>=38",a=38.42,fig=fig('ordini',presi="n",leg=[['g',"quelle che compri tu"]],**{**LIBRO,'compra':LIBRO['compra'][:1]}))),
  domanda("Mandi un ordine al mercato, cioè senza prezzo massimo, per 29 quote. Sullo schermo leggi 27,35 €. È appena uscita una notizia, e i prezzi corrono: in media le paghi 28,05 €. Quanto spendi in più di quello che pensavi?",
   [("20,30 €",1),("0,70 €","-"),("Niente: fa fede lo schermo","-")],"-","-"),
  nome("Ordine con limite","-",
@@ -114,7 +114,7 @@ L('Pi1',4,2,
 ck(38*37.9,1440.2); ck(2*5+38*.04,11.52); ck(38*.04,1.52); ck(38*38.04,1445.52); ck(1445.52-5,1440.52); ck(38.4-38.04,.36); ck(38*38.04+5,1450.52); ck(1464.2-1450.52,13.68)
 ck(29*27.53,798.37); ck(798.37+4-800,2.37); ck(36*(53.1-51.3),64.8); ck(1-.98**7,.1319,.0001); ck(1-(1-.004)**7,.0277,.0001); ck(1-(1-.0008)**7,.0056,.0001); ck(.02*.2,.004); ck(.004*.2,.0008); ck(1-.97**5,.1413,.0001); ck(444000/58,7655.2,.1)
 ck(12*24.1+5,294.2); ck(12*21.4+5,261.8)
-RIEP=fig('foglio',titolo="Azioni Mondo USD Dist",schermo=["Riepilogo dell'ordine","1.464,20 €","servono al massimo"],righe=[["1 · Operazione","Acquisto"],["2 · Codice","ZZ00TL4M0D14"],["3 · Mercato","Milano, in euro"],["4 · Quantità","38"],["5 · Prezzo limite","38,40 €"],["6 · Valido","solo oggi"],["7 · Totale","1.464,20 €"]],tasti=["Modifica","Conferma"],c='m')
+RIEP=fig('foglio',titolo="Riepilogo ordine",schermo=["Azioni Mondo USD Dist","1.464,20 €","servono al massimo"],righe=[["1 · Operazione","Acquisto"],["2 · Codice","ZZ00TL4M0D14"],["3 · Mercato","Milano, in euro"],["4 · Quantità","38"],["5 · Prezzo limite","38,40 €"],["6 · Valido","solo oggi"],["7 · Totale","1.464,20 €"]],tasti=["Modifica","Conferma"],c='m')
 L('Pi1',4,3,
  scommetti("Volevi comprare 38 quote di un fondo a 38,40 € al massimo. Chi vende chiede 38,36 €. Mentre scrivi scambi due cifre: 38,04 al posto di 38,40. Non te ne accorgi, e premi «Conferma». Fondo e prezzi sono inventati.","Che cosa succede?",
   ["La banca se ne accorge e ti avvisa","L'ordine parte, e la sera hai 0 quote","Compri a 38,04 €: un affare"],1,"Parte. Per la banca 38,04 € è un prezzo come un altro. Ma nessuno ti vende a così poco, e la sera hai 0 quote.",esito="Così"),
@@ -123,7 +123,7 @@ L('Pi1',4,3,
   indizi=dict(titolo="Riepilogo · Azioni Mondo UCITS ETF EUR Hedged Dist",righe=[
    ["Operazione","Vendita",1,"Volevi comprare. Qui la banca ti ferma, perché hai 0 quote. Se ne avessi già, le venderebbe."],
    ["Codice","ZZ00TL4M0H10",1,"Il tuo finisce per D14. Questa è la versione Hedged, a 37,90 €. Con le altre righe giuste l'ordine passa, e compri un altro prodotto.\n#spenderesti|38 × 37,90|1.440,20 €"],
-   ["Mercato","Borsa di Milano, in euro",0,"È quello che volevi: niente cambio da pagare."],
+   ["Mercato","Milano, in euro",0,"È quello che volevi: niente cambio da pagare."],
    ["Quantità","38",0,"Sono le tue 38 quote."],
    ["Prezzo limite","38,04 €",1,"Due cifre scambiate. Con le altre righe giuste l'ordine passa, ma chi vende chiede 38,36 €: la sera hai 0 quote.\n#di meno, a quota|38,40 − 38,04|0,36 €"],
    ["Valido","solo oggi",0,"Giusto: se stasera non è eseguito, si cancella da solo."],
@@ -133,7 +133,7 @@ L('Pi1',4,3,
  nome("Riepilogo dell'ordine","-",
   [("la riga da rifare a mano",r"\A{1.464{,}20}=\B{38}\times\C{38{,}40}+\D{5}"),("con due cifre scambiate",r"1.450{,}52=\B{38}\times\C{38{,}04}+\D{5}")],
   [("1.464{,}20","il totale che deve esserci scritto. Se è un altro, una riga sopra è sbagliata"),("38","quante quote volevi"),("38{,}40","il prezzo massimo che volevi"),("5","la commissione")],conto="Così",
-  fig=fig('foglio',titolo="Prima di premere «compra»",righe=[["1 · I soldi","reggo il calo"],["2 · A chi li do","è nel registro"],["3 · Che cosa compro","codice del KID"],["4 · L'ordine","sette righe","tot"]]),
+  fig=fig('foglio',titolo="La tua lista",schermo=["Prima di premere «compra»","4 di 7","righe pronte"],c='g',righe=[["1 · I soldi","reggo il calo"],["2 · A chi li do","è nel registro"],["3 · Che cosa","codice del KID"],["4 · L'ordine","sette righe","tot"]]),
   esame=[("riepilogo dell'ordine: tutto quello che stai per mandare, prima dell'invio","order preview, pre-trade summary"),("durata dell'ordine: fino a quando resta in attesa","time in force"),("errore di battitura in un ordine","fat-finger error"),("controlli prima dell'invio: quelli che la banca fa da sola","pre-trade controls")],
   regole=dict(anno=2026,x=["Un ordine può valere solo per la giornata, fino a una data, oppure finché non lo togli. Il massimo lo decide la tua banca: è scritto nell'app o nel contratto."],fonti=[DURATA])),
  piana=d3("Vuoi comprare 10 quote a 20 € l'una al massimo, con 5 € di commissione. Nel riepilogo leggi: «Servono al massimo 205 €». Torna?",[("Sì: 200 per le quote, 5 per la banca",1),("No: dovrebbe essere 200 €","-"),("No: dovrebbe essere 250 €","-")],"-","-"),
@@ -156,6 +156,6 @@ L('Pi1',4,3,
    ("Perché la banca non ferma tutti gli errori?",["controlla se hai i soldi, o le quote","non sa che cosa volevi comprare"]),
    ("Quando rileggere non basta?",["quando rileggi di fretta quello che hai appena scritto","quando non hai accanto il foglio con quello che volevi"]),
    ("Un foglio ha 5 righe, e ne sbagli in media il 3%. Con che probabilità c'è almeno un errore?",r"1-(1-0{,}03)^5","14,1%","Prima la probabilità che siano tutte giuste, poi il resto.\n#tutte giuste|(1 − 3%)^5|85,9%\n#almeno un errore|1 − 85,9%|14,1%"))],
- adesso="Sette righe, una alla volta. E il totale lo rifaccio io.",scena=[['telefono','il riepilogo'],['timbro','confermi?',1]],serve="Pi1.4.2",
+ adesso="Sette righe, una alla volta. E il totale lo rifaccio io.",scena=[['lente','sette righe'],['timbro','confermi?',1]],serve="Pi1.4.2",
  vero="Apri le note del telefono, dove tieni la lista da guardare prima di comprare, e aggiungi: «**L'ordine, sette righe.** Compra o vendi · nome e codice · Borsa e moneta · quante quote · prezzo massimo · fino a quando · totale con la commissione.» Sta tutta in uno schermo: rileggila prima di ogni «Conferma».",
  fonti=[DURATA,FCA,BOE,DANE,BURG,URBA])

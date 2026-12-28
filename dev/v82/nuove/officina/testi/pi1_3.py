@@ -1,6 +1,6 @@
 """Pi1, capitolo 3, «È proprio quello che cercavo?». I quattro libri uguali: una biblioteca dove quattro dorsi hanno quasi lo stesso titolo.
 La storia è una sola per tutto il corso: ogni cifra viene da mappe/Pi1-conti.md (documenti D5, D6, D7, D8). 1.500 € da impegnare, Banca Nespola, il fondo Cinciallegra Azioni Mondo, classe USD Dist.
-Che cosa invecchia: il documento con le informazioni chiave (nella 4: il Parlamento europeo ha approvato un testo nuovo il 12 novembre 2026, ma non è ancora legge), gli orari di Borsa (nella 3), il bollo dello 0,20% (nella 4, ogni gennaio).
+Che cosa invecchia: la differenza tra i tassi in dollari e in euro (nella 2: circa 1,4 punti a fine dicembre 2026, come in Fo1-5-1), il documento con le informazioni chiave (nella 4: il Parlamento europeo ha approvato un testo nuovo il 12 novembre 2026, ma non è ancora legge), gli orari di Borsa (nella 3), il bollo dello 0,20% (nella 4, ogni gennaio).
 Fondo, banche, codici e prezzi sono inventati: ZZ non è un Paese, e l'ultima cifra dei quattro codici non torna, apposta. La classe a distribuzione serve per avere, più avanti nel corso, un dividendo da leggere: non è un consiglio."""
 from scrivi import *
 ANNA=("Banca d'Italia, domande e risposte sui codici ISIN: come sono fatti e chi li assegna in Italia","https://www.bancaditalia.it/statistiche/servizi/isin-anagrafe-titoli/faq/index.html")
@@ -22,6 +22,9 @@ BESH=("Beshears, Choi, Laibson e Madrian, «How Does Simplified Disclosure Affec
 SCEN=("Deloitte, come si calcolano gli scenari dal 1° gennaio 2023 (in inglese)","https://www.deloitte.com/lu/en/Industries/investment-management/blogs/priips-rts-calculation-methodology-for-performance-scenarios.html")
 BOLLO=("Agenzia delle Entrate, circolare 48/E del 21 dicembre 2012: il bollo sugli investimenti","https://www.dirittobancario.it/wp-content/uploads/sites/default/files/allegati/circolare_agenzia_delle_entrate_21_dicembre_2012_n._48_e.pdf")
 
+FED=("Federal Reserve, comunicato del 9 dicembre 2026: tasso tra il 4 e il 4,25% (in inglese)","https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm")
+ART52=("Direttiva 2009/65/CE, articolo 52: il limite del 10% verso la banca dell'accordo (ESMA, Interactive Single Rulebook)","https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/ucits/article-52")
+BCE17=("Banca centrale europea, 17 dicembre 2026: tasso sui depositi al 2,75%","https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.it.html")
 racconto('Pi1',3,"In biblioteca cerchi un libro, e sullo scaffale trovi quattro dorsi quasi uguali. Rally prende il primo e corre alla cassa. La bibliotecaria lo ferma: il titolo si somiglia, il codice sul retro no. Prima di portarlo a casa bisogna guardare dentro.",
  ["riconoscere un fondo dal codice, anche quando quattro nomi si somigliano","dire quale moneta decide i costi, e quale decide che cosa rischi","trovare in tre pagine rischio, costi e durata, e tradurli nei tuoi euro"])
 
@@ -40,7 +43,7 @@ for c in COD: assert (10-luhn(c[:11])%10)%10!=int(c[-1]),c   # inventati: nessun
 ck((10-luhn('ZZ00TL4M0A1')%10)%10,2); ck((10-luhn('ZZ00TL4M0S1')%10)%10,2)   # A e S danno la stessa ultima cifra: il controllo non vede lo scambio
 for c in('ZZ00QRTX5171','ZZ00QRTX5711'): assert (10-luhn(c[:11])%10)%10!=int(c[-1]),c
 ck(1500*.002,3); ck(1500*.003,4.5); ck(1500*.0035,5.25); ck(2000*.0018,3.6); ck(2000*.0045,9); ck(9-3.6,5.4); ck(1000/20*22,1100); ck(1000/25*27.5,1100)
-NOMI=fig('foglio',titolo="Azioni Mondo",schermo=["Hai cercato","4 righe","il nome continua così"],righe=[["UCITS ETF USD Dist","ZZ00TL4M0D14"],["UCITS ETF USD Acc","ZZ00TL4M0A17"],["UCITS ETF EUR Hedged Dist","ZZ00TL4M0H10"],["Tecnologia UCITS ETF USD Dist","ZZ00TL4T0D19"]],c='a')
+NOMI=fig('foglio',titolo="Azioni Mondo",schermo=["Hai cercato","4 righe","il nome continua così"],righe=[["Un fondo, in tre versioni",None,'sez'],["UCITS ETF USD Dist","ZZ00TL4M0D14"],["UCITS ETF USD Acc","ZZ00TL4M0A17"],["UCITS ETF EUR Hedged Dist","ZZ00TL4M0H10"],["Un altro fondo",None,'sez'],["Tecnologia UCITS ETF USD Dist","ZZ00TL4T0D19"]],c='a')
 L('Pi1',3,1,
  scommetti("Nell'app della banca cerchi un fondo, cioè una cassa comune che investe per tanti. Scrivi «Azioni Mondo» ed escono quattro righe. Cominciano tutte con lo stesso nome. Fondo, codici e prezzi sono inventati.","Quante di queste righe sono lo stesso fondo?",
   ["Tutte e quattro","Tre","Una sola"],1,"Tre. Sono versioni diverse dello stesso fondo. La quarta è un altro fondo: ha una parola in più, proprio in mezzo.",
@@ -83,18 +86,18 @@ L('Pi1',3,1,
    ("Perché il nome non basta?",["fondi diversi hanno nomi quasi uguali","le app tagliano i nomi lunghi, e la parola che conta sparisce"]),
    ("Quando il codice non basta?",["quando lo hai copiato da un messaggio e non dal documento ufficiale","non dice la Borsa, i costi, né se il fondo fa per te"]),
    ("La versione Acc ha il codice ZZ00TL4M0A17. Dopo i raddoppi le cifre dei primi 11 caratteri sommano 58. L'ultima cifra è giusta?",r"(10-58\bmod 10)\bmod 10","2","Servirebbe un 2, e il codice finisce per 7: è inventato anche questo.\n#la decina dopo|58 + 2|60\n#mancano|60 − 58|2"))],
- adesso="Il nome lo leggo. Il codice lo confronto, carattere per carattere.",scena=[['libro','stesso titolo?'],['lente','12 caratteri',1]],serve="Fo1.3.3",
+ adesso="Il nome lo leggo. Il codice lo confronto, carattere per carattere.",scena=[['fotocopiatrice','quasi uguali'],['targhetta','12 caratteri',1]],serve="Fo1.3.3",
  vero="Apri l'app della tua banca, o il sito di una Borsa, e cerca «azioni mondo» o «world». Non devi comprare niente. Conta quante righe cominciano allo stesso modo, poi guarda dove sta scritto il codice ISIN: spesso è in piccolo, sotto il nome.",
  fonti=[ANNA,LUHN,RASHES,BALA,VIDEO,VIDEO2])
 
 # ------------------------------------------------------------------ 2. la moneta che paghi e quella che hai
 ck(1500*.05,75); ck(1500*.003,4.5); ck(1500*1.05,1575); ck(1575*.95,1496.25); ck(1500-1496.25,3.75); ck(100*1.05*.95,99.75); ck(100*1.05*1.05,110.25); ck(1500*(.003-.002),1.5)
 ck(2000*.003,6); ck(800*.1,80); ck(4000*.03+4000*.002,128); ck(4000*.003,12); ck(128-12,116)
-ck(1500*1.08*.9,1458); ck(1500*.95*1.1,1567.5); ck(1/1.05-1,-.0476,.0001); ck(1500*1.05*.952,1499.4); ck(1-.25*.16/.08,.5); ck(1500*(.04-.025),22.5); ck((.16**2+.08**2-2*.25*.16*.08)**.5,.16,.0001); ck((.16**2+.04**2-2*.25*.16*.04)**.5,.1549,.0001); ck(1/1.25-1,-.2)
+ck(1500*1.08*.9,1458); ck(1500*.95*1.1,1567.5); ck(1/1.05-1,-.0476,.0001); ck(1500*1.05*.952,1499.4); ck(1-.25*.16/.08,.5); ck((4+4.25)/2-2.75,1.375); ck(1500*.014,21); ck((.16**2+.08**2-2*.25*.16*.08)**.5,.16,.0001); ck((.16**2+.04**2-2*.25*.16*.04)**.5,.1549,.0001); ck(1/1.25-1,-.2)
 L('Pi1',3,2,
  stima("Compri in euro, alla Borsa di Milano, un fondo con dentro azioni, cioè pezzi di aziende, di tutto il mondo. Mettiamo che siano pagate tutte in dollari. Metti 1.500 €. In un anno le azioni restano ferme, ma il dollaro vale il 5% in meno, contato in euro.","Quanti euro perdi?",0,150,5,75,10,"€",
   "75 €. Hai pagato in euro, ma dentro il fondo ci sono dollari. Se valgono meno loro, vale meno anche la tua parte.",esito="Perdi"),
- guarda(fig('tabella',righe=[["La moneta","Qual è","Che cosa decide"],["del prezzo","euro","il cambio: 0 €"],["del nome (USD)","dollaro","solo i suoi conti"],["di quello che c'è dentro","dollari","il rischio: −75 €"]]),None,None),
+ guarda(fig('schema',nodi=[["Il prezzo\neuro",0,0,'m'],["Il nome\nUSD",0,1,'a'],["Dentro ci sono\ndollari",0,2,'c'],["il cambio\n0 €",1,0,'m'],["il tuo rischio\nnon cambia",1,1,'a'],["il dollaro\n−75 €",1,2,'c']],frecce=[[0,3,""],[1,4,""],[2,5,""]],lab="Il prezzo è in euro: il cambio costa 0 euro. Il nome dice USD: il rischio non cambia. Dentro ci sono dollari: il dollaro ti toglie 75 euro"),None,None),
  fai('secchi',"Metti 1.500 €. Se paghi in un'altra moneta, la banca prende lo 0,30% per il cambio. Per ogni scheda fai due domande. In che moneta pago? In che moneta è quello che c'è dentro?","Metti ogni fondo nel secchio di quello che ti tocca","-",
   secchi=["Solo il rischio","Solo il cambio","Tutti e due","Nessuno, o quasi"],scene=[
    ["Prezzo in euro, dentro azioni americane",0,"Paghi in euro: nessun cambio. Dentro ci sono dollari: se scendono del 5%, perdi.\n#il rischio|1.500 × 5%|75 €"],
@@ -124,7 +127,7 @@ L('Pi1',3,2,
    [("Azioni di tutto il mondo","Campbell, Serfaty-de Medeiros e Viceira, nel 2010, hanno guardato sette grandi monete dal 1975 al 2005. Dollaro, euro e franco svizzero tendevano a salire quando le Borse scendevano. Per chi aveva azioni, tenerne un po' senza copertura riduceva il rischio."),
     ("Obbligazioni di altri Paesi","Le **obbligazioni** sono prestiti a Stati e aziende. Oscillano meno, e la moneta può pesare più di loro. Nello stesso studio, per ridurre il rischio conveniva coprirla quasi tutta."),
     ("Molti anni","Froot, nel 1993, trovò che la copertura riduce le oscillazioni su periodi brevi. Su molti anni no, e a volte le aumenta. Il motivo: a lungo andare i cambi tendono a seguire i prezzi delle cose nei due Paesi. I corsi la chiamano **parità del potere d'acquisto**."),
-    ("Quanto costa coprire, davvero","Il fondo vende dollari **a termine**: il prezzo si decide oggi, lo scambio si fa dopo. Quel prezzo contiene la differenza tra i tassi, cioè tra gli interessi che si prendono con le due monete. Si chiama **parità coperta dei tassi**. Mettiamo il 4% in dollari e il 2,5% in euro.\n#in un anno, circa|1.500 × (4% − 2,5%)|22,50 €\nSi aggiunge al costo annuo del fondo. Se è il tasso in euro a essere più alto, quella differenza ti arriva."),
+    ("Quanto costa coprire, davvero","Il fondo vende dollari **a termine**: il prezzo si decide oggi, lo scambio si fa dopo. Quel prezzo contiene la differenza tra i tassi, cioè tra gli interessi che si prendono con le due monete. Si chiama **parità coperta dei tassi**. Per esempio, a fine dicembre 2026 il tasso americano sta tra il 4 e il 4,25%, quello europeo al 2,75%.\n#il punto di mezzo americano|(4 + 4,25) ÷ 2|4,125\n#la differenza, in punti|4,125 − 2,75|1,375\nCirca l'1,4% l'anno.\n#con 1.500 €|1.500 × 1,4%|21 €\nSi aggiunge al costo annuo del fondo, e cambia con i tassi. Se è il tasso in euro a essere più alto, quella differenza ti arriva."),
     ("La moneta scritta nel nome","EUR nel nome, ma senza «Hedged», vuol dire solo che i conti sono in euro: dentro restano i dollari, e il rischio anche. Con USD nel nome, il dividendo può essere deciso in dollari: chiedi alla banca se prende qualcosa per cambiarlo."),
     ("Anche le aziende hanno le loro monete","Un'azienda italiana che vende in America incassa dollari: se il dollaro scende, guadagna meno euro. Qui contiamo solo la moneta in cui si scambiano le azioni. L'altro effetto si chiama **esposizione economica**, ed è più difficile da misurare.")],
    "È ancora discusso. Un altro periodo, o un'altra moneta, può dare il risultato opposto. Per questo la copertura è una scelta, non una regola."),
@@ -134,7 +137,7 @@ L('Pi1',3,2,
    ("Le azioni di un fondo fanno +25% nella loro moneta. Di quanto deve scendere quella moneta perché tu, in euro, sia in pari?",r"\dfrac{1}{1+0{,}25}-1","−20%","Basta un calo più piccolo del guadagno, perché agisce su una cifra già cresciuta.\n#la moneta deve valere|1 ÷ 1,25|0,80\n#cioè|0,80 − 1|−20%"))],
  adesso="La moneta con cui pago decide il cambio. Quella che c'è dentro decide il rischio.",scena=[['telefono','paghi in euro'],['mondo','e qui dentro?',1]],serve="Fo1.5.1",
  vero="Cerca la scheda di un fondo di azioni del mondo. Trova due righe: la «valuta di negoziazione», cioè la moneta del prezzo, e la tabella dei Paesi o delle valute. Sono due risposte diverse. Se la tabella dice 60% di dollari e il dollaro perde il 5%, il fondo perde circa 60% × 5% = 3%.",
- fonti=[CAMP,FROOT,UBS,RTS])
+ fonti=[CAMP,FROOT,UBS,RTS,FED,BCE17])
 
 # ------------------------------------------------------------------ 3. stesso codice, due Borse
 ck(5+1500*.003,9.5); ck(9.5*2,19); ck(19-10,9); ck(1500*.005,7.5); ck(100*.01,1); ck(38.36-38.32,.04)
@@ -176,22 +179,22 @@ L('Pi1',3,3,
    ("Quando la Borsa estera ha senso?",["quando il fondo a Milano non c'è","quando hai già dei soldi in quella moneta, e non devi cambiarli"]),
    ("Un ordine da 250 € in dollari: 5 € fissi e lo 0,30% per il cambio. Quanto paghi in percentuale?",r"\dfrac{5}{250}+0{,}30\%","2,3%","Con un ordine piccolo comanda la parte fissa.\n#la parte fissa|5 ÷ 250|2%\n#con il cambio|2% + 0,30%|2,3%"))],
  adesso="Lo stesso codice può costarmi di più: guardo la Borsa e la moneta.",scena=[['bivio','due Borse'],['sportelloCambi','cambi due volte?',1]],serve="Pi1.3.2",
- vero="Cerca su internet il codice ISIN di un ETF qualsiasi. Il sito ti mostra una tabella con le Borse dove si scambia: accanto a ognuna c'è una sigla e una moneta. Conta quante sono. Poi cerca nel foglio dei prezzi della tua banca la riga «cambio valuta».",
+ vero="Cerca su internet il codice ISIN di un ETF qualsiasi. Il sito ti mostra una tabella con le Borse dove si scambia: accanto a ognuna ci sono una sigla e una moneta. Conta quante sono. Poi cerca nel foglio dei prezzi della tua banca la riga «cambio valuta».",
  fonti=[ETFPLUS,GAGNON,DIMEN])
 
 # ------------------------------------------------------------------ 4. tre pagine, cinque risposte
-ck(1500*4350/10000,652.5); ck(1500-652.5,847.5); ck(1500*.0022,3.3); ck(5+1500*.002,8); ck(100*.435,43.5); ck(20+2,22); ck(22/10000,.0022,1e-6)
+ck(1500*4350/10000,652.5); ck(1500*20/10000,3); ck(1500*.1,150); ck(1500-652.5,847.5); ck(1500*.0022,3.3); ck(5+1500*.002,8); ck(100*.435,43.5); ck(20+2,22); ck(22/10000,.0022,1e-6)
 ck(2000*5200/10000,1040); ck(2000-1040,960); ck(800*3800/10000,304); ck(800*.0042,3.36); ck(3.36+4+800*.002,8.96); ck(22*(1.08**5-1)/.08,129.07); ck((14690/10000)**.2-1,.08,.0005); ck((3980/10000)**.2-1,-.168,.0005); ck((19250/10000)**.2-1,.14,.0005); ck((10150/10000)**.2-1,.003,.0002)
 ck(.08+.0022,.0822); ck(38*.04,1.52); ck(10000*(1.05**4),12155.06,.01); ck((12155/10000)**.25-1,.05,.0001)
 L('Pi1',3,4,
  stima("Un fondo è una cassa comune che investe per tanti. Il suo documento ufficiale fa i conti partendo da 10.000 €. Nel più brutto dei suoi quattro esempi, che si chiama «stress», dopo un anno ne restano 4.350. Tu ne metti 1.500. Fondo e numeri sono inventati.","Quanti euro ti resterebbero?",0,1500,50,650,50,"€",
   "652,50 €. Il documento usa sempre 10.000 €: per sapere che cosa succede a te, riporti il conto alla tua cifra.",esito="Restano"),
- guarda(fig('foglio',titolo="Azioni Mondo USD Dist",schermo=["Conti su 10.000 €","4 su 7","rischio"],righe=[["1 · Che cos'è?","copia un indice"],["2 · Quanto posso perdere?","ne restano 4.350 €"],["3 · Quanto costa?","22 € l'anno"],["4 · Per quanto tempo?","almeno 5 anni"],["5 · A chi reclamo?","alla società"],["A te, con 1.500 €","652,50 €","tot"]],c='g'),None,None),
+ guarda(fig('foglio',titolo="Azioni Mondo USD Dist",schermo=["Conti su 10.000 €","4 su 7","rischio"],righe=[["1 · Che cos'è?","copia un indice"],["2 · Quanto perdo?","restano 4.350 €"],["3 · Quanto costa?","22 € l'anno"],["4 · Quanto tempo?","almeno 5 anni"],["5 · A chi reclamo?","alla società"],["Dei tuoi 1.500 €","652,50 €","tot"]],c='g'),None,None),
  fai('documento',"","","Sei righe su venti. Le altre servono, ma dopo: queste sei decidono se vai avanti o no.",
   parti=[
    dict(x="Un **indice** è un elenco di titoli già fatto. Ogni riga che tocchi dice a che cosa serve.",meta="Trova la riga che dice per quanto tenerlo, e quella che dice se i tuoi soldi sono garantiti",fatto="Cinque anni almeno, e nessuna garanzia.",
     indizi=dict(titolo="Pagina 1 · Che cos'è, e il rischio",righe=[
-     ["Prodotto","fondo, classe USD Dist",0,"Dice che cosa hai in mano: una parte di un fondo, nella versione che versa i dividendi."],
+     ["Prodotto","classe USD Dist",0,"Dice che cosa hai in mano: una parte di un fondo, nella versione che versa i dividendi."],
      ["Codice","ZZ00TL4M0D14",0,"Serve a controllare che sia proprio il tuo. Non parla di tempo né di garanzie."],
      ["Obiettivo","copiare un indice",0,"Dice che cosa fa con i tuoi soldi: compra i titoli di un elenco."],
      ["Tienilo almeno","5 anni",1,"Se i soldi ti servono prima, questo fondo non è fatto per quel compito."],
@@ -221,7 +224,7 @@ L('Pi1',3,4,
  nome("KID","-",
   [("quanto ti resta nello stress",r"\A{652{,}50}=\B{15}\times\C{43{,}50}"),("quanto ti costa un anno",r"3{,}30=\B{15}\times\D{0{,}22}")],
   [("15","quante volte 100 € ci sono nei tuoi 1.500"),("43{,}50","quanto resta di ogni 100 €, dopo un anno di stress: 4.350 su 10.000"),("0{,}22","quanto costa un anno ogni 100 €: 22 su 10.000")],conto="Restano",
-  fig=fig('foglio',titolo="Prima di premere «compra»",righe=[["1 · I soldi","reggo il calo"],["2 · A chi li do","è nel registro"],["3 · Che cosa compro","codice del KID","tot"]]),
+  fig=fig('foglio',titolo="La tua lista",schermo=["Prima di premere «compra»","3 di 7","righe pronte"],c='g',righe=[["1 · I soldi","reggo il calo"],["2 · A chi li do","è nel registro"],["3 · Che cosa","codice del KID","tot"]]),
   esame=[("documento contenente le informazioni chiave: tre pagine al massimo, con rischio, costi e durata consigliata","key information document, KID"),("indicatore sintetico di rischio: il numero da 1 a 7","summary risk indicator, SRI"),("scenari di performance: i quattro esempi di quanto potresti avere","performance scenarios"),("periodo di detenzione raccomandato: per quanto tenerlo","recommended holding period")],
   regole=dict(anno=2026,x=["Il KID ha al massimo tre pagine e te lo devono dare prima che tu compri. Le domande sono le stesse per tutti i prodotti, così li confronti.","Chi ha investimenti paga ogni anno il bollo: nel 2026 è lo 0,20% del loro valore. Nel KID non c'è.","Il 12 novembre 2026 il Parlamento europeo ha approvato un testo che cambia questo documento. Non è ancora legge: per ora vale quello di oggi."],fonti=[RTS,CONSOB,BOLLO,VOTO])),
  piana=d3("Nel KID, nello stress, 10.000 € diventano 3.800 dopo un anno. Tu ne metti 800. Quanti te ne resterebbero?",[("304 €",1),("496 €","-"),("3.800 €","-")],"-","-"),
@@ -239,12 +242,12 @@ L('Pi1',3,4,
     ("Lo stress","Parte dai momenti in cui il prezzo ha oscillato di più, e immagina che durino. Per questo è più brutto dello sfavorevole. Non è un limite: una perdita più grande resta possibile."),
     ("Il documento aiuta a scegliere?","Beshears, Choi, Laibson e Madrian, nel 2009, fecero scegliere dei fondi a un gruppo di volontari. Chi riceveva il foglio corto ci metteva meno tempo, ma sceglieva quasi come gli altri. E molti non evitavano le spese d'ingresso, nemmeno dovendo vendere dopo un mese."),
     ("La riga dei costi in percentuale","Accanto agli euro il KID scrive l'**incidenza annuale dei costi**: quanto rendimento ti tolgono ogni anno. Qui il fondo cresce dell'8% dopo i costi, e i costi sono lo 0,22%.\n#prima dei costi|8% + 0,22%|8,22%\nPer confrontare due fondi è meglio degli euro: quelli cambiano anche con la crescita immaginata."),
-    ("Un costo che nessuno scrive","È la **forbice**: la differenza tra il prezzo a cui compri e quello a cui vendi nello stesso momento. Mettiamo 0,04 € a quota, e 38 quote rivendute subito.\n#la perdi|38 × 0,04|1,52 €")],
+    ("Un costo che nel KID non vedi","È la **forbice**: la differenza tra il prezzo a cui compri e quello a cui vendi nello stesso momento. Mettiamo 0,04 € a quota, e 38 quote rivendute subito.\n#la perdi|38 × 0,04|1,52 €")],
    "È ancora discusso se gli scenari aiutino o illudano: vengono dal passato, e dopo anni buoni sembrano tutti migliori. Intanto, in Europa, il documento è di nuovo in discussione."),
   spiega(("Che cos'è il KID?",["un documento di tre pagine al massimo, con rischio, costi e durata consigliata","te lo devono dare prima di comprare"]),
    ("Perché riporti i numeri alla tua cifra?",["il documento parte sempre da 10.000 €","una perdita in euro si capisce meglio di una percentuale"]),
    ("Quando il KID non basta?",["non conosce la tua banca, né le tue tasse","guarda il passato: domani può andare peggio"]),
    ("In un KID, 10.000 € diventano 12.155 in quattro anni. Quanto fa, in media, ogni anno?",r"\left(\dfrac{12.155}{10.000}\right)^{1/4}-1","5%","Non dividere per quattro: la crescita si ripete su una cifra già cresciuta.\n#la crescita di un anno|(12.155 ÷ 10.000)^(1 ÷ 4) − 1|5%\n#la prova|10.000 × 1,05^4|12.155 €"))],
- adesso="Cinque domande, cinque risposte, e i numeri riportati ai miei soldi.",scena=[['pagella','3 pagine'],['occhiali','5 risposte',1]],serve="Fo1.5.2",
- vero="Cerca su internet il nome di un fondo più la parola KID, e rispondi alle cinque domande in cinque minuti. Poi apri le note del telefono, dove tieni la lista da guardare prima di comprare, e aggiungi: «**Che cosa compro.** I 12 caratteri sono quelli del KID che ho letto: versione, moneta, Borsa.»",
- fonti=[RTS,SCEN,CONSOB,BESH,BOLLO,VOTO])
+ adesso="Cinque domande, cinque risposte, e i numeri riportati ai miei soldi.",scena=[['contratto','3 pagine'],['tachimetro','quanto rischio?',1]],serve="Fo1.5.2",
+ vero="Cerca su internet il nome di un fondo più la parola KID, e rispondi alle cinque domande in cinque minuti. Poi apri le note del telefono, dove tieni la lista da guardare prima di comprare, e aggiungi: «**Che cosa compro.** I 12 caratteri sono quelli del KID che ho letto. Moneta e Borsa sono quelle che volevo.»",
+ fonti=[RTS,SCEN,CONSOB,BESH,BOLLO,VOTO,ART52])
