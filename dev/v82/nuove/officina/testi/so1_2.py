@@ -30,11 +30,11 @@ SALDO="200*t-se(t>=2,300,0)-se(t>=4,400,0)-se(t>=7,1200,0)-se(t>=10,240,0)-se(t>
 L('So1',2,1,
  scommetti("Ogni anno ti aspettano cinque spese: occhiali 300 € a febbraio, gomme 400 ad aprile, vacanza 1.200 a luglio, dentista 240 a ottobre, corso 260 a novembre. Da gennaio metti via 200 € al mese, e parti da zero.","A luglio paghi la vacanza. Che cosa succede?",
   ["Basta: 200 € al mese è la media giusta","Mancano 500 €","Mancano 1.000 €"],1,"Mancano 500 €. La media è giusta, ma la spesa più grossa arriva prima dei soldi.",esito="La risposta è"),
- guarda(fig('colonne',x=["G","F","M","A","M","G","L","A","S","O","N","D"],s=[["","m",[200,100,300,100,300,500,-500,-300,-100,-140,-200,0]]],leg=[['m',"nel barattolo a fine mese"],['c',"mancano"]],lab="I soldi nel barattolo alla fine di ogni mese: sopra zero fino a giugno, a luglio 500 euro sotto"),None,None),
+ guarda(fig('colonne',x=["G","F","M","A","M","G","L","A","S","O","N","D"],s=[["","m",[200,100,300,100,300,500,-500,-300,-100,-140,-200,0]]],leg=[['m',"nel barattolo"],['c',"mancano: a luglio 500 €"]],lab="I soldi nel barattolo alla fine di ogni mese: sopra zero fino a giugno, a luglio 500 euro sotto"),None,None),
  fai('leva',"","","",ob="il barattolo non va mai sotto zero",
   leva=dict(nome="Nel barattolo, il primo gennaio",min=0,max=1000,step=50,da=0,u='e0',calc=dict(p="x-500",f="x-100"),
    val=[["Il mese più basso","p","e0"],["A dicembre","x","e0"]],ok="p>=0",a=500,
-   fig=fig('colonne',n=["1","12"],s=[["","m","x+"+SALDO]],min=-600,max=2000,xl=[["1","gen"],["4","apr"],["7","lug"],["10","ott"]],leg=[['m',"nel barattolo"],['c',"mancano"]],lab="I dodici mesi del barattolo, con la scorta che hai scelto"))),
+   fig=fig('colonne',n=["1","12"],s=[["","m","x+"+SALDO]],min=-600,max=1500,xl=[["1","gen"],["4","apr"],["7","lug"],["10","ott"]],leg=[['m',"nel barattolo"],['c',"mancano"]],lab="I dodici mesi del barattolo, con la scorta che hai scelto"))),
  domanda("Metti via 60 € al mese, da gennaio. Servono 300 € a marzo per lo scooter, 180 a maggio per il tagliando, 240 a settembre per i libri. Quanti soldi devono esserci già nel barattolo, all'inizio, per non andare mai sotto zero?",
   [("180 €",1),("120 €","-"),("300 €","-")],"-","-"),
  nome("Accantonamento","-",
@@ -116,7 +116,7 @@ ck(K(1000,.16,.01),150); ck(150/12,12.5); ck(K(1000,.16,.01,.26),152.6); ck(K(70
 L('So1',2,3,
  scommetti("In un salvadanaio hai 1.000 €. La banca ti dà 1 € l'anno ogni 100. Sulla carta hai un debito di 1.000 €. Lì paghi 16 € l'anno ogni 100. I risparmi non li tocchi, e il debito resta aperto.","Dopo un anno, quanto ti è costato tenerli insieme?",
   ["Niente: 1.000 e 1.000 si pareggiano","15 €","150 €"],2,"150 €. Le due cifre sono uguali, i due tassi no: ricevi 10 € e ne paghi 160.",esito="Ti è costato"),
- guarda(barre([["Il salvadanaio ti dà",[[10,'m']],"10 €"],["Il debito ti chiede",[[160,'c']],"160 €"],["Paghi tu la differenza",[[10,'n'],[150,'g']],"150 €"]],max=160,leg=[['m',"soldi che ricevi"],['c',"soldi che paghi"],['g',"quanto ci perdi in un anno"],['n',"coperti dal salvadanaio"]]),None,None),
+ guarda(barre([["Il salvadanaio ti dà",[[10,'m']],"10 €"],["Il debito ti chiede",[[160,'c']],"160 €"],["Paghi tu la differenza",[[10,'m'],[150,'g']],"150 €"]],max=160,leg=[['m',"arrivano dal salvadanaio"],['g',"quanto ci perdi in un anno"]]),None,None),
  fai('trattativa',"","","",parti=[
   dict(x="",meta="",fatto="La spesa è pagata e il debito è più piccolo. La rete l'hai scelta tu.",tratta=dict(chi="Rally",metro=dict(nome="Rally tiene da parte",da=2000,u="e0"),ok="m>=0 & m<1300 & abs(m-giu(m))<0.0001",
    no="Non ancora. Se il salvadanaio è sotto zero, hai pagato pochissimi interessi, ma oggi il bonifico non parte. Se segna 1.300 €, la spesa è pagata, ma il debito è ancora tutto lì. Se hai scelto la carta, la spesa è da pagare.",giri=[
@@ -155,7 +155,7 @@ L('So1',2,3,
    ("Perché tenere risparmi e debito insieme costa?",["il debito ti chiede molto più di quanto il risparmio ti dà","paghi tu la differenza tra i due tassi"]),
    ("Quando conviene tenerli tutti e due?",["quando una spesa si può pagare solo con soldi veri","quando il debito è a tasso zero o quasi"]),
    ("Hai 2.000 € da parte allo 0,5% e 2.000 € di debito al 14%. Quanto costa tenerli insieme per un anno, senza le tasse?",r"2.000\times(14\%-0{,}5\%)","270 €","Prima la differenza tra i tassi, poi i soldi.\n#la differenza|14% − 0,5%|13,5%\n#in un anno|2.000 × 13,5%|270 €\n#in un mese|270 ÷ 12|22,50 €"))],
- adesso="La rete ha un prezzo. Quanta tenerne lo scelgo io.",scena=[['salvadanaio','ti dà 1%'],['bilancia','1.000 e 1.000'],['carta','ti chiede 16%',1]],serve="Ba1.2.3",
+ adesso="La rete ha un prezzo. Quanta tenerne lo scelgo io.",scena=[['salvadanaio','ti dà 1%'],['bilancia','pari?'],['carta','ti chiede 16%',1]],serve="Ba1.2.3",
  fonti=[USURA,ABF,ABI,DETRAE,BOSTON],
  vero="Se hai una carta a rate o un prestito, cerca sul contratto o nell'estratto conto la sigla TAEG: è quanto costa in un anno, spese comprese. Accanto scrivi quanto rende il tuo conto. Se il primo numero è più grande, decidi quanta rete vuoi lasciare. Se non hai debiti, scrivi solo la rete.")
 

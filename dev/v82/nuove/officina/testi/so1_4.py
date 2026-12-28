@@ -79,7 +79,7 @@ ck(156+4000+500+2200+200+300+250+800,8406); ck(8406-7171.11-640.27,594.62); ck(1
 L('So1',4,2,
  stima("Gaia ha 19 anni, e si iscrive all'università in un'altra città. La sua famiglia ha un ISEE di 15.000 €. È un numero che riassume quanto guadagna e quanto possiede una famiglia. Sotto 22.000 € le tasse dell'università statale sono zero.","Quanto costa il suo primo anno, dieci mesi, prima degli aiuti?",0,20000,100,11000,1500,"€",
   "Circa 11.000 €: 11.006, per la precisione. Più di metà è la stanza. Tasse dell'università: zero.",esito="Costa circa"),
- guarda(fig('cascata',r=[["Stanza","5750",'c'],["Cibo, bollette, altro","5256",'c'],["Borsa di studio","-7171.11",'g'],["Torna più tardi","-640.27",'m'],["Restano",'tot','a']],u='e0'),None,None),
+ guarda(fig('cascata',r=[["Stanza","5750",'c'],["Cibo, bollette, altro","5256",'c'],["Borsa di studio","-7171.11",'g'],["Torna più tardi","-640.27",'m'],["Restano da trovare",'tot','a']],u='e0'),None,None),
  fai('secchi',"L'anno di Gaia costa 11.006 €. Ha la borsa di studio minima, 7.171 €. Qui ci sono sei pezzi, in euro interi. Per ognuno chiediti chi paga, e quando. «Torna più tardi» vuol dire che prima lo paghi, poi lo riavrai.","Metti ogni pezzo dell'anno al suo posto","-",
   secchi=["Paga subito","Lo copre la borsa","Torna più tardi","Non si paga"],scene=[
    ["Le tasse dell'università",3,"L'ISEE è 15.000 €, sotto il limite di 22.000."],
@@ -118,7 +118,7 @@ ck(900+450+549+54+300,2253); ck(2400+800+976+96+500,4772); ck(800*12*.02/2,96); 
 L('So1',4,3,
  stima("Gaia ha 26 anni, e lo stipendio le lascia in tasca 1.650 € al mese. Trova una casa in affitto a 600 €. C'è un'agenzia da pagare, e il proprietario chiede tre mesi di garanzia.","Quanti euro le servono per entrare?",600,6000,50,3600,350,"€",
   "3.604 €, cioè circa sei mesi di affitto. Alla fine 1.800 tornano, se la casa è in ordine.",esito="Servono circa"),
- guarda(fig('foglio',titolo="",righe=[["Deposito, 3 mesi","1.800 €"],["Primo mese","600 €"],["Agenzia, con IVA","732 €"],["Imposta di registro, metà","72 €"],["Prime cose per la casa","400 €"],["Servono","3.604 €",'tot'],["Alla fine tornano","1.800 €"]]),None,None),
+ guarda(fig('griglia',n=36,col=9,forma='moneta',gruppi=[[18,'m'],[6,'a'],[7,'c'],[1,'g'],[4,'l']],leg=[['m',"deposito, 1.800 €: alla fine tornano"],['a',"primo mese, 600 €"],['c',"agenzia, 732 €"],['g',"registro, 72 €"],['l',"cose per la casa, 400 €"]],lab="3.604 euro in 36 monete da circa 100: metà sono il deposito, che alla fine torna"),None,None),
  fai('documento',None,"Trova che cosa non torna nel contratto, poi il totale vero","-",parti=[
   dict(x="Affitto di 600 € al mese. L'agenzia chiede un mese, più l'IVA del 22%. L'imposta di registro è il 2% di un anno di affitto, metà a testa. Gaia sta per firmare.",meta="Tocca le tre righe che non tornano",
    fatto="Prima di firmare si rifanno i conti, e si chiede di correggere.\n#agenzia, in più|752 − 732|20 €\n#registro, in più|144 − 72|72 €",

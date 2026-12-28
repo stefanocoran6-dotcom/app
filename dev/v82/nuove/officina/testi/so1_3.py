@@ -34,7 +34,7 @@ ck((45-60)+(120-60),45); ck((45-60)+(75-60),0); ck(1440/160,9); ck(1440/180,8); 
 L('So1',3,1,
  scommetti("Sono le undici di sera, e online trovi una giacca. C'è scritto 120 € con una riga sopra, e sotto 60 €. Un orologio dice: «mancano 12 minuti». Un'ora fa non cercavi niente. La compri. Sul conto avevi 500 €.","Che cosa è successo al tuo conto?",
   ["Ho risparmiato: 60 € in più","È sceso: 60 € in meno","Niente: spesa e sconto sono pari"],1,"60 € in meno: erano 500, adesso sono 440. I 120 € scritti sul cartello non sono mai passati di lì.",esito="Sul conto"),
- guarda(fig('foglio',titolo="Il tuo conto",schermo=["Lista movimenti, ore 23:04","440 €","quello che hai adesso"],c='a',righe=[["Alle 22 avevi","500 €"],["Giacca","−60 €",'meno'],["Adesso hai","440 €",'tot'],["Prezzo sbarrato, 120 €","qui non c'è"],["Ore di lavoro, a 9 € l'una","6 ore e 40"]]),None,None),
+ guarda(fig('foglio',titolo="Lista movimenti",schermo=["ore 23:04","440 €","saldo disponibile"],c='a',righe=[["Alle 22 avevi","500 €"],["Giacca","−60 €",'meno'],["Qui non li vedi",None,'sez'],["Prezzo sbarrato","120 €"],["Lavoro, a 9 € l'ora","6 ore e 40"]]),None,None),
  fai('scelta',"Nel carrello ci sono tre cose, 101 € in tutto. Le scarpe costano 56 € invece di 80, e le cerchi da una settimana. La lampada costa 27 € invece di 45, il cuscino 18 € invece di 30: li hai visti stasera. L'orologio dice: mancano 4 minuti.","Scegli come chiudere la serata, poi difendi la scelta","-",scelte=dict(opz=[
     ["Compro tutto","Escono 101 €","Per le scarpe avevi già un motivo. Lampada e cuscino li hai decisi stasera.\n#spesi per cose nuove|27 + 18|45 €\nSe ti piacciono e i soldi ci sono, va bene. Ma quei 45 € sono spesi, non risparmiati.",1],
     ["Compro solo le scarpe","Escono 56 €","Le cercavi già, e le avresti pagate 80 €. Quindi qui il risparmio è vero.\n#risparmiati davvero|80 − 56|24 €",1],
@@ -61,7 +61,7 @@ L('So1',3,1,
    ("Perché il prezzo sbarrato fa comprare?",["diventa il prezzo di riferimento, e il confronto sembra un guadagno","sul conto però si vede solo quello che paghi"]),
    ("Quando lo sconto è un risparmio vero?",["quando la volevi già, e l'avresti pagata a prezzo pieno","allora risparmi la differenza tra i due prezzi"]),
    ("In un mese ti restano in tasca 1.440 €, per 160 ore di lavoro. Per andare e tornare viaggi altre 20 ore. Quante ore costa davvero la giacca da 60 €?",r"60:\dfrac{1.440}{160+20}","7 ore e mezza","Il viaggio serve per lavorare: contalo insieme alle ore di lavoro.\n#un'ora, senza viaggio|1.440 ÷ 160|9 €\n#le ore, con il viaggio|160 + 20|180\n#un'ora, con il viaggio|1.440 ÷ 180|8 €\n#la giacca|60 ÷ 8|7,5 ore"))],
- adesso="Lo sconto è scritto sul cartello. Il risparmio si vede solo sul conto.",scena=[['cronometro','mancano 12 min'],['carrello','giacca, 60 €',1]],serve="Ba1.1.2",
+ adesso="Lo sconto è scritto sul cartello. Il risparmio si vede solo sul conto.",scena=[['cronometro','12 minuti'],['manichino','la giacca'],['targhetta','metà prezzo?',1]],serve="Ba1.1.2",
  fonti=[TRUCCHI,SCONTI,CURIA,RECESSO,PULSANTE,THALER,MANY,CARTA],
  vero="Apri un carrello che hai lasciato a metà, o guarda gli ultimi tre acquisti. Accanto a ogni cosa scrivi sì o no: il giorno prima la volevo? Poi somma solo i prezzi dei «no».")
 
@@ -70,7 +70,7 @@ ck(1000-550-320,130); ck(206-130,76); ck(70/2*12,420); ck((400-250)*12,1800); ck
 L('So1',3,2,
  stima("Un telefono da 600 € lo tieni 24 mesi. Per quello che ti serve, cioè chiamare, mappe, banca e lavoro, ne basta uno da 240 €, che dura uguale.","Ogni mese, quanti euro paghi perché vuoi proprio quel telefono?",0,30,1,15,2,"€",
   "15 €. Il telefono costa 25 € al mese: 10 per quello che serve, 15 per averlo più bello.",esito="Ogni mese"),
- guarda(barre([["Supermercato",[[200,'a','200'],[60,'g','60']],"260 €"],["Pranzi fuori",[[40,'a','40'],[70,'g','70']],"110 €"],["Vestiti e scarpe",[[25,'a','25'],[35,'g','35']],"60 €"],["Treno per il lavoro",[[45,'a','45']],"45 €"],["Caffè al bar",[[26,'g','26']],"26 €"],["Telefono",[[10,'a'],[15,'g']],"10 + 15 €"]],leg=[['a','serve'],['g','scelto per piacere']]),None,None),
+ guarda(barre([["Telefono",[[10,'a'],[15,'g']],"10 + 15 €"],["Supermercato",[[200,'a','200'],[60,'g','60']],"260 €"],["Pranzi fuori",[[40,'a','40'],[70,'g','70']],"110 €"],["Vestiti e scarpe",[[25,'a','25'],[35,'g','35']],"60 €"],["Treno per il lavoro",[[45,'a','45']],"45 €"],["Caffè al bar",[[26,'g','26']],"26 €"]],leg=[['a','serve'],['g','scelto per piacere']]),None,None),
  fai('secchi',None,"Dividi il mese di Rally, poi trova 400 € in un anno","-",parti=[
   dict(x="È un mese di Rally, affitto a parte. Ogni spesa è già divisa in pezzi. Il confine è il suo: il tuo può essere diverso.",meta="Metti i dieci pezzi al loro posto: serve, o scelto per piacere",fatto="Nel secondo secchio ci sono 206 € al mese. Non sono sprecati: sono la parte che Rally può spostare.\n#scelto per piacere|60 + 15 + 70 + 35 + 26|206 €",
    secchi=["Serve","Scelto per piacere"],scene=[
@@ -168,7 +168,7 @@ ck(90/300,.3); ck(30/60,.5); ck(9/4,2.25); ck(9/3,3); ck(3/.5,6); ck(1.8/.5,3.6)
 L('So1',3,4,
  scommetti("Un vasetto di yogurt costa 4 €. Oggi c'è un'offerta vera: ne prendi tre e ne paghi due, 8 € in tutto. Li compri. Due li mangi, il terzo scade e lo butti.","Quanto ti è costato ogni vasetto mangiato?",
   ["2,67 €: un terzo in meno","4 €: come senza offerta","8 €: il doppio"],1,"4 €, come senza offerta. Hai pagato 8 €, e ne hai mangiati due.",esito="Ti è costato"),
- guarda(fig('colonne',x=["uno solo","3 usati","2 usati","1 usato"],s=[["","n",["4","0","0","0"]],["","m",["0","2.67","0","0"]],["","g",["0","0","4","0"]],["","c",["0","0","0","8"]]],et='e2',max=9.6,leg=[['n','senza offerta'],['m','offerta, tutti usati'],['g','uno buttato'],['c','due buttati']]),None,None),
+ guarda(barre([["Senza offerta",[["4",'a',"4 €"]],"1 mangiato"],["Non butti niente",[["8/3",'m',"2,67 €"]]*3,"3 mangiati"],["Ne butti uno",[["4",'g',"4 €"]]*2,"2 mangiati"],["Ne butti due",[["8",'c',"8 €"]],"1 mangiato"]],max=8),None,None),
  fai('leva',None,"Scegli che cosa disdire, poi trova quando la cosa cara conviene","-",parti=[
   dict(x="Nell'app della banca ci sono i pagamenti che tornano ogni mese. Accanto a ognuno c'è quanto l'hai usato ad aprile. In edicola un numero della rivista costa 5 €.",meta="Tocca i due abbonamenti che conviene disdire",
    fatto="Due righe si possono disdire. Le altre due le usi, e le singole volte costano poco.\n#il corso di lingue, in un anno|8 × 12|96 €\n#la rivista, in un anno|(15 − 5) × 12|120 €\n#in tutto|96 + 120|216 €",
@@ -200,6 +200,6 @@ L('So1',3,4,
    ("Perché un'offerta vera può non convenire?",["il prezzo si divide per quello che usi, non per quello che prendi","se butti una parte grande come lo sconto, sei pari a prima"]),
    ("Quando conviene la cosa più cara?",["quando la usi più volte del punto di pareggio","e quando i soldi per comprarla ci sono"]),
    ("Un succo costa 3 €. L'offerta è sei succhi a 15 €. Quanti ne puoi buttare restando pari?",r"s=1-\dfrac{15}{6\times3}","Uno su sei","Trova lo sconto: è la parte che puoi buttare restando pari.\n#a prezzo pieno|6 × 3|18 €\n#non paghi|18 − 15|3 €\n#che parte è|3 ÷ 18|16,7%\n#quanti succhi|6 × 16,7%|1\n#la prova, con cinque|15 ÷ 5|3 €"))],
- adesso="Divido il prezzo per le volte che la uso, non per quante ne prendo.",scena=[['barattoli','3 al prezzo di 2'],['secchio','uno buttato',1]],serve="So1.3.1",
+ adesso="Divido il prezzo per le volte che la uso, non per quante ne prendo.",scena=[['carrello','3 al prezzo di 2'],['calendario','uno scade',1]],serve="So1.3.1",
  fonti=[CIBO,DATE,SVEZIA,OLANDA,ABBONA],
  vero="Apri l'app della banca, o la pagina «abbonamenti» del telefono. Accanto a ogni pagamento che torna scrivi quante volte l'hai usato nell'ultimo mese. Dove c'è zero, decidi oggi se tenerlo.")

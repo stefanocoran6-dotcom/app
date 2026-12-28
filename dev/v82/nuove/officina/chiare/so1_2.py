@@ -1,5 +1,5 @@
 """Le spiegazioni di So1, capitolo 2. Ogni numero ha accanto il conto che lo fa nascere: «#che cos'è|il conto|il risultato»."""
-S('So1-2-1',t="La media è giusta, ma a luglio mancano 500 €",ft="Nel barattolo, mese per mese",
+S('So1-2-1',t="La media è giusta, ma a luglio mancano 500 €",ft="Nel barattolo, alla fine di ogni mese",
  p=[("Due barattoli diversi","Una **spesa prevedibile** sai già che arriverà, anche se non ogni mese: le gomme, la vacanza. Un **imprevisto** può non arrivare mai: una lavatrice rotta. Va in un altro barattolo, il **fondo di emergenza**.",None,None),
     ("In piccolo: un regalo a luglio","Mettiamo che a luglio serva un regalo da 120 €, e che tu metta via 10 € al mese da gennaio.\n#in un anno|10 × 12|120 €\n#a luglio ne hai|10 × 7|70 €\n#mancano|120 − 70|50 €\nIn un anno bastavano. A luglio no.",None,None),
     ("Mettere via un po' al mese ha un nome","Si chiama **accantonamento**: i soldi che metti da parte un po' al mese per una spesa che arriverà. Nell'app è spesso un «salvadanaio». Il primo passo è fare la media dell'anno.",None,None),

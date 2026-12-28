@@ -1,8 +1,8 @@
 """Le spiegazioni del capitolo 3 di So1. Ogni numero ha accanto il conto che lo fa nascere: «#che cos'è|il conto|il risultato»."""
 S('So1-3-1',t="Che cosa è successo davvero al conto",ft="Il tuo conto, prima e dopo la giacca",
- p=[("Sul conto ci sono 60 € in meno","Prima di aprire il negozio online avevi 500 €. Hai pagato la giacca, e quei soldi sono andati via.\n#ti restano|500 − 60|440 €",None,[1,2,3]),
-    ("I 120 € non sono mai passati di qui","Nella lista dei movimenti il prezzo sbarrato non compare. È un numero scritto dal negozio. Tu hai pagato l'altro.\n#la distanza tra i due|120 − 60|60 €\nQuesta distanza è lo **sconto**: sta sul cartello, non sul conto.",None,4),
-    ("Cambia il cartello: il conto non cambia","Qui sconto e spesa sono tutti e due 60 €, e si confondono. Mettiamo che sul cartello ci fosse scritto 300 €.\n#lo sconto|300 − 60|240 €\n#sul conto|500 − 60|440 €\nLo sconto è molto più grande. I soldi sono gli stessi.",None,3),
+ p=[("Sul conto ci sono 60 € in meno","Prima di aprire il negozio online avevi 500 €. Hai pagato la giacca, e quei soldi sono andati via.\n#ti restano|500 − 60|440 €",None,[1,2]),
+    ("I 120 € non sono mai passati di qui","Nella lista dei movimenti il prezzo sbarrato non compare. È un numero scritto dal negozio. Tu hai pagato l'altro.\n#la distanza tra i due|120 − 60|60 €\nQuesta distanza è lo **sconto**: sta sul cartello, non sul conto.",None,[3,4]),
+    ("Cambia il cartello: il conto non cambia","Qui sconto e spesa sono tutti e due 60 €, e si confondono. Mettiamo che sul cartello ci fosse scritto 300 €.\n#lo sconto|300 − 60|240 €\n#sul conto|500 − 60|440 €\nLo sconto è molto più grande. I soldi sono gli stessi.",None,2),
     ("Quanto lavoro sono 60 €","Mettiamo che ti restino in tasca 9 € per ogni ora di lavoro. Dividi: scopri quante volte 9 ci sta in 60. Sono 6 ore, e avanza qualcosa.\n#con 6 ore guadagni|6 × 9|54 €\n#mancano|60 − 54|6 €",None,5),
     ("Gli ultimi 6 € sono 40 minuti","Dividi 6 per 9: trovi quale parte di un'ora serve. Poi moltiplichi per 60, perché un'ora ha 60 minuti.\n#in minuti|6 ÷ 9 × 60|40\nIn tutto, la giacca costa 6 ore e 40 minuti di lavoro.",None,5),
     ("Quando il risparmio è vero","Mettiamo che quella giacca la cercassi da un mese, e che l'avresti pagata 120 €. Allora senza sconto avresti speso di più.\n#ti restano in più|120 − 60|60 €\nEcco la domanda da farti: **ieri la volevo?**",None,None),
@@ -34,15 +34,15 @@ S('So1-3-1',t="Che cosa è successo davvero al conto",ft="Il tuo conto, prima e 
  nome="Un **acquisto d'impulso** è un acquisto deciso in pochi minuti, che prima di vederlo non avevi in mente. Per capire quanto pesa, trasforma il prezzo in ore di lavoro.")
 
 S('So1-3-2',t="Dentro ogni spesa ci sono due pezzi",ft="Un mese, affitto a parte",
- p=[("Il telefono costa 25 € al mese","L'hai pagato 600 €, ma lo usi per 24 mesi. Dividi il prezzo per i mesi: così lo confronti con le altre spese.\n#ogni mese|600 ÷ 24|25 €",None,6),
-    ("Per quello che serve ne bastano 10","Un telefono da 240 € chiama, apre la banca e mostra le mappe. Mettiamo che duri gli stessi 24 mesi.\n#ogni mese|240 ÷ 24|10 €\n#la differenza|25 − 10|15 €\nQuei 15 € li paghi perché vuoi proprio quel telefono.",None,6),
+ p=[("Il telefono costa 25 € al mese","L'hai pagato 600 €, ma lo usi per 24 mesi. Dividi il prezzo per i mesi: così lo confronti con le altre spese.\n#ogni mese|600 ÷ 24|25 €",None,1),
+    ("Per quello che serve ne bastano 10","Un telefono da 240 € chiama, apre la banca e mostra le mappe. Mettiamo che duri gli stessi 24 mesi.\n#ogni mese|240 ÷ 24|10 €\n#la differenza|25 − 10|15 €\nQuei 15 € li paghi perché vuoi proprio quel telefono.",None,1),
     ("I due pezzi hanno un nome","Il **bisogno** è la parte di una spesa senza cui non puoi vivere, curarti, studiare o lavorare. Il **desiderio** è la parte che scegli perché ti piace. Non è un errore: è quella che sposti.",None,None),
-    ("I pranzi fuori: 40 più 70","Quando lavori devi mangiare. Mettiamo che il pranzo portato da casa costi 40 € al mese, e che fuori ne spendi 110.\n#scelto per piacere|110 − 40|70 €",None,2),
-    ("Supermercato e vestiti, allo stesso modo","Mettiamo che al supermercato, su 260 €, 200 siano pasta, frutta e sapone. E che tra i vestiti, su 60 €, 25 siano per scarpe che servivano.\n#supermercato, scelto|260 − 200|60 €\n#vestiti, scelto|60 − 25|35 €",None,[1,3]),
-    ("Il treno serve tutto, il caffè è tutto scelto","Mettiamo che il treno per il lavoro costi 45 €. Servono tutti. Mettiamo poi 20 caffè al bar da 1,30 €: li prendi perché ti piacciono.\n#i caffè|20 × 1,30|26 €",None,[4,5]),
+    ("I pranzi fuori: 40 più 70","Quando lavori devi mangiare. Mettiamo che il pranzo portato da casa costi 40 € al mese, e che fuori ne spendi 110.\n#scelto per piacere|110 − 40|70 €",None,3),
+    ("Supermercato e vestiti, allo stesso modo","Mettiamo che al supermercato, su 260 €, 200 siano pasta, frutta e sapone. E che tra i vestiti, su 60 €, 25 siano per scarpe che servivano.\n#supermercato, scelto|260 − 200|60 €\n#vestiti, scelto|60 − 25|35 €",None,[2,4]),
+    ("Il treno serve tutto, il caffè è tutto scelto","Mettiamo che il treno per il lavoro costi 45 €. Servono tutti. Mettiamo poi 20 caffè al bar da 1,30 €: li prendi perché ti piacciono.\n#i caffè|20 × 1,30|26 €",None,[5,6]),
     ("In un mese scegli 206 €","Sommi i pezzi gialli, poi quelli azzurri.\n#scelto per piacere|60 + 70 + 35 + 26 + 15|206 €\n#serve|200 + 40 + 25 + 45 + 10|320 €\n#in tutto|206 + 320|526 €",None,[1,2,3,4,5,6]),
-    ("Il caffè è solo un ottavo","È la spesa di cui parlano tutti. Dividi, e vedi quante volte sta nei 206 €: quasi otto.\n#quante volte ci sta|206 ÷ 26|7,9\n#pranzi e supermercato|70 + 60|130 €\n#rispetto ai caffè|130 ÷ 26|5 volte",None,[1,2,5]),
-    ("In un anno sono 2.472 €","Un mese sembra poco. Un anno sono dodici mesi.\n#tutto quello che scegli|206 × 12|2.472 €\n#solo il telefono|15 × 12|180 €",None,[1,2,3,5,6]),
+    ("Il caffè è solo un ottavo","È la spesa di cui parlano tutti. Dividi, e vedi quante volte sta nei 206 €: quasi otto.\n#quante volte ci sta|206 ÷ 26|7,9\n#pranzi e supermercato|70 + 60|130 €\n#rispetto ai caffè|130 ÷ 26|5 volte",None,[2,3,6]),
+    ("In un anno sono 2.472 €","Un mese sembra poco. Un anno sono dodici mesi.\n#tutto quello che scegli|206 × 12|2.472 €\n#solo il telefono|15 × 12|180 €",None,[1,2,3,4,6]),
     ("Il mese in cui entrano 1.000 €","Mettiamo che entrino 1.000 €, e che l'affitto sia 550.\n#da scegliere|1.000 − 550 − 320|130 €\n#mancano|206 − 130|76 €\n#senza caffè, mancano|76 − 26|50 €\nIl caffè non basta. Se hai già diviso le spese, sai dove cercare gli altri.",None,None),
     ("L'app conta, ma non sa che cosa ti serve","Nell'app della banca le spese sono già in gruppi: «Supermercato», «Ristoranti», «Acquisti». Ma l'app non sa quanta parte ti serviva. Quella la sai solo tu, e per un'altra persona può essere diversa.",None,None)],
  q="Paghi 15 € al mese, cioè 180 € l'anno, perché vuoi proprio quel telefono. Gli altri 10 servono. Vale per quasi ogni spesa: un pezzo serve, un pezzo lo scegli.",
@@ -101,7 +101,7 @@ S('So1-3-3',t="Quante persone sono davvero in vacanza",ft="Le 300 persone che se
  pno={"20":"Così lo cambierebbero tutti ogni anno.\n#il tuo conto|240 ÷ 12|20\n#in tre anni|240 ÷ 36|6,7","80":"Sono quelli nuovi in un anno, non in un mese.\n#in un anno|240 ÷ 3|80\n#in un mese|80 ÷ 12|6,7"},
  nome="Il **confronto sociale** è giudicare come stai tu guardando gli altri. Sulla bacheca guardi solo chi ha scelto di mostrarsi. Prima di confrontarti, conta quanti sono su quanti.")
 
-S('So1-3-4',t="Quanto costa un vasetto che mangi",ft="Quanto costa ogni vasetto mangiato",
+S('So1-3-4',t="Quanto costa un vasetto che mangi",ft="8 € divisi per i vasetti che mangi",
  p=[("Tre vasetti, 8 €","Uno costa 4 €. Con l'offerta ne prendi tre e ne paghi due.\n#paghi|2 × 4|8 €\n#senza offerta, tre costano|3 × 4|12 €",None,1),
     ("Se li mangi tutti, conviene","Dividi quello che hai pagato per i vasetti mangiati.\n#ognuno|8 ÷ 3|2,67 €\n#risparmi|12 − 8|4 €\nQui l'offerta è vera, e il risparmio pure.",None,2),
     ("Se ne butti uno, sei come prima","Hai sempre pagato 8 €, ma i vasetti mangiati sono due.\n#ognuno|8 ÷ 2|4 €\nÈ il prezzo senza offerta. Lo sconto è finito nel cestino.",None,[1,3]),
