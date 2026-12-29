@@ -1,11 +1,29 @@
 {
  "v": 1,
- "aggiornato": "2026-12-28",
+ "aggiornato": "2026-12-29",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-29-tesoro-nuovi-btp-2027",
+   "data": "2026-12-29",
+   "cat": "Risparmio",
+   "titolo": "Tesoro, tre nuovi Btp a inizio 2027. E il debito costa di più",
+   "nastro": "Tre nuovi Btp a inizio 2027",
+   "numero": "3,13%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-29-borsa-milano-cuba",
+   "data": "2026-12-29",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano sale dello 0,4% nonostante l'attacco Usa a Cuba",
+   "nastro": "Milano +0,40% nonostante Cuba, gas su",
+   "numero": "+0,40%",
+   "min": 2
+  },
   {
    "id": "2026-12-28-saldi-invernali-2027",
    "data": "2026-12-28",

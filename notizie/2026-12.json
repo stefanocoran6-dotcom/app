@@ -3,6 +3,165 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-29-tesoro-nuovi-btp-2027",
+   "cat": "Risparmio",
+   "nastro": "Tre nuovi Btp a inizio 2027",
+   "titolo": "Tesoro, tre nuovi Btp a inizio 2027. E il debito costa di più",
+   "evid": "tre nuovi Btp",
+   "sommario": "Lunedì 28 dicembre il ministero dell'Economia ha presentato i titoli di Stato che venderà tra gennaio e marzo. Nel 2026 il costo medio dei nuovi titoli è salito al 3,13%.",
+   "numero": "3,13%",
+   "nota": "2,75% nel 2025",
+   "didascalia": "Il costo medio dei titoli di Stato emessi dal Tesoro nel 2026, cioè l'interesse medio che lo Stato si è impegnato a pagare a chi gli ha prestato i soldi",
+   "breve": [
+    "Tra gennaio e marzo 2027 il Tesoro metterà in vendita tre nuovi Btp, a 3, 7 e 10 anni, e rimetterà in vendita quattro Btp già esistenti.",
+    "Nel 2027 prevede di emettere titoli a medio e lungo termine per 340-355 miliardi di euro; circa 235 miliardi servono a rimborsare titoli in scadenza.",
+    "Nel 2026 il costo medio dei nuovi titoli è salito al 3,13%, dal 2,75% del 2025; secondo il Tesoro l'inflazione è il principale rischio per l'economia nei prossimi mesi."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa ha annunciato il Tesoro",
+     "p": [
+      "Lunedì 28 dicembre il Tesoro, cioè il ministero dell'Economia, ha pubblicato l'elenco dei titoli di Stato che venderà da gennaio a marzo 2027. Un titolo di Stato è un prestito: chi lo compra dà soldi allo Stato, che li restituisce a una data fissata e nel frattempo paga un interesse, la **cedola**.",
+      "Arriveranno tre nuovi **Btp**: a 3 anni (scadenza 20 aprile 2030), a 7 anni (15 marzo 2034) e a 10 anni (1° luglio 2037). Verranno rimessi in vendita anche quattro Btp già in circolazione."
+     ]
+    },
+    {
+     "h": "Quanto deve prendere in prestito lo Stato",
+     "p": [
+      "Per tutto il 2027 il Tesoro prevede di emettere titoli a medio e lungo termine per 340-355 miliardi di euro, un po' meno dei circa 361 miliardi del 2026. Circa 235 miliardi servono a rimborsare titoli che scadono durante l'anno, senza contare i **Bot**, quelli che durano al massimo un anno: il **debito pubblico** si rinnova di continuo, perché lo Stato restituisce i soldi dei titoli che scadono e ne vende di nuovi."
+     ]
+    },
+    {
+     "h": "Il debito costa di più",
+     "p": [
+      "Nel 2026 il costo medio dei nuovi titoli, cioè l'interesse medio promesso a chi li ha comprati, è salito al 3,13%, dal 2,75% del 2025. Quando i tassi di interesse salgono, anche lo Stato deve offrire di più per trovare chi gli presta i soldi."
+     ]
+    },
+    {
+     "h": "L'inflazione è il rischio principale",
+     "p": [
+      "Nello stesso documento il Tesoro scrive che l'**inflazione**, cioè l'aumento dei prezzi, è il principale rischio per l'economia nei prossimi mesi: i prezzi alti dell'energia potrebbero ridurre quello che le famiglie riescono a comprare.",
+      "Secondo l'Istat, a novembre i prezzi misurati con l'indice europeo erano più alti del 5,6% rispetto a un anno prima. Senza contare energia e alimentari freschi, l'**inflazione di fondo** era invece all'1,7%: la differenza mostra quanto pesa l'energia.",
+      "Sulla crescita, il Tesoro calcola per il 2026 una crescita acquisita dello 0,9%: è quanto aumenterebbe il **Pil** anche se negli ultimi tre mesi dell'anno l'economia restasse ferma. L'obiettivo del governo è l'1%."
+     ]
+    }
+   ],
+   "perche": "I titoli di Stato sono uno dei modi più comuni con cui le famiglie italiane tengono i risparmi. Quanto costa allo Stato il suo debito riguarda tutti: i soldi spesi in interessi non si possono usare per altro.",
+   "fonti": [
+    {
+     "nome": "Teleborsa",
+     "titolo": "I nuovi Btp del primo trimestre 2027, le emissioni dell'anno e il costo del debito (28 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/28/tesoro-nel-primo-trimestre-2027-nuovi-btp-a-3-7-e-10-anni-emissioni-annue-attese-tra-340-e-355-miliardi-125.html"
+    },
+    {
+     "nome": "MilanoFinanza",
+     "titolo": "Il programma del Tesoro, il fabbisogno e lo scenario economico (28 dicembre)",
+     "url": "https://www.milanofinanza.it/news/bond-nel-primo-trimestre-in-arrivo-almeno-29-miliardi-di-nuovi-btp-ordinari-il-programma-del-mef-202612281702092297"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Il Tesoro indica l'inflazione come principale rischio (28 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/28/mef-inflazione-principale-fattore-di-rischio-caro-energia-puo-frenare-consumi_72a9381e-fb9e-4229-baa8-07c0abb26a69.html"
+    },
+    {
+     "nome": "Istat",
+     "titolo": "I prezzi al consumo di novembre 2026, dati definitivi (16 dicembre)",
+     "url": "https://www.istat.it/comunicato-stampa/prezzi-al-consumo-novembre-2026/"
+    }
+   ],
+   "data": "2026-12-29"
+  },
+  {
+   "id": "2026-12-29-borsa-milano-cuba",
+   "cat": "Borsa",
+   "nastro": "Milano +0,40% nonostante Cuba, gas su",
+   "titolo": "Borsa, Milano sale dello 0,4% nonostante l'attacco Usa a Cuba",
+   "evid": "sale dello 0,4%",
+   "sommario": "Lunedì 28 dicembre, prima seduta dopo Natale, Piazza Affari ha chiuso in rialzo dello 0,40%. L'attacco degli Stati Uniti a Cuba ha spinto i titoli della difesa, mentre il gas è salito per il freddo in arrivo.",
+   "numero": "+0,40%",
+   "nota": "Leonardo +1,71%",
+   "didascalia": "La variazione del Ftse Mib, l'indice delle 40 principali società della Borsa di Milano, lunedì 28 dicembre 2026",
+   "breve": [
+    "Lunedì 28 dicembre il Ftse Mib è salito dello 0,40%; anche le altre Borse europee hanno chiuso in positivo, mentre Londra era chiusa per le feste.",
+    "Poco prima dell'apertura gli Stati Uniti avevano colpito una struttura militare e un cantiere navale nel porto dell'Avana, a Cuba; Leonardo, che lavora nella difesa, è stato il titolo migliore.",
+    "Nel pomeriggio il prezzo del gas sul mercato di Amsterdam è salito sopra i 66 euro al megawattora, per le previsioni di temperature più fredde in Europa."
+   ],
+   "corpo": [
+    {
+     "h": "Come è andata",
+     "p": [
+      "Lunedì 28 dicembre le Borse hanno riaperto dopo la pausa di Natale. Il Ftse Mib, l'**indice** che riassume l'andamento delle 40 principali società quotate a Milano, ha chiuso in rialzo dello 0,40%.",
+      "Anche le altre Borse europee hanno chiuso in positivo. La Borsa di Londra invece era chiusa per le feste."
+     ]
+    },
+    {
+     "h": "L'attacco a Cuba",
+     "p": [
+      "Poco prima dell'apertura dei mercati europei, aerei americani hanno colpito una struttura militare e un cantiere navale nel porto dell'Avana, la capitale di Cuba. Secondo il governo degli Stati Uniti lì si costruivano droni e missili che potevano minacciare il territorio americano, e tutte quelle armi sono state distrutte.",
+      "Il governo cubano nega di avere armi per attaccare gli Stati Uniti e ha definito l'attacco ingiustificato. Secondo le autorità cubane c'è stato un ferito."
+     ]
+    },
+    {
+     "h": "Chi è salito e chi è sceso",
+     "p": [
+      "Il titolo migliore tra le grandi società è stato Leonardo, il gruppo italiano della difesa e dell'aerospazio, con un +1,71%. Secondo l'agenzia ANSA, gli investitori hanno comprato **azioni** delle società della difesa proprio dopo l'attacco a Cuba. Bene anche Brunello Cucinelli, la casa di moda, con un +1,65%.",
+      "Stellantis, il gruppo che produce auto come Fiat e Peugeot, è salita in mattinata ma ha chiuso in calo dello 0,99%."
+     ]
+    },
+    {
+     "h": "Gas e petrolio",
+     "p": [
+      "Nel pomeriggio il prezzo del gas sul mercato di Amsterdam, il TTF, che fa da riferimento per l'Europa, è salito sopra i 66 euro al megawattora. Il megawattora è un'unità per misurare l'energia: mille kilowattora, quelli che si leggono in bolletta. A spingere il prezzo sono state soprattutto le previsioni di temperature più basse nei prossimi giorni in parte dell'Europa, che fanno aumentare i consumi per il riscaldamento.",
+      "Il petrolio invece è salito un poco in mattinata, ma poi ha chiuso in calo."
+     ]
+    }
+   ],
+   "perche": "Una sola seduta dice poco sull'andamento della Borsa. Il prezzo del gas all'ingrosso, invece, col tempo arriva nelle bollette di luce e gas delle famiglie.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "La chiusura di Piazza Affari e i titoli migliori e peggiori (28 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/borsa-milano-chiude-a-040-con-leonardo-in-testa_84ff878a-1004-4493-be7c-759dfb1dfbdb.html"
+    },
+    {
+     "nome": "MilanoFinanza",
+     "titolo": "Il commento di chiusura: Borse, petrolio e Cuba (28 dicembre)",
+     "url": "https://www.milanofinanza.it/news/borsa-commento-di-chiusura-202612281836015216"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Piazza Affari in mattinata, Londra chiusa e l'attacco all'Avana (28 dicembre)",
+     "url": "https://www.borsaitaliana.it/borsa/notizie/teleborsa/finanza/piazza-affari-positiva-insieme-al-resto-d-europa-3_2026-12-28_TLB-BIT.html"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Il gas sopra i 66 euro con il freddo in arrivo (28 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/28/prezzo-del-gas-oltre-66-euro-con-temperature-piu-fredde-nei_0b43ab61-fdf7-4a04-915d-dff9c2ffec87.html"
+    },
+    {
+     "nome": "Geagency",
+     "titolo": "Il prezzo del gas ad Amsterdam e le sue cause (28 dicembre)",
+     "url": "https://geagency.it/breaking-news/gas-prezzo-ttf-amsterdam-in-rialzo-a-664-euro-mwh-39/"
+    },
+    {
+     "nome": "Casa Bianca",
+     "titolo": "La scheda del governo americano sull'attacco a Cuba (28 dicembre)",
+     "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-trump-takes-decisive-action-to-eliminate-cubas-drone-and-missile-threat-to-the-american-homeland/"
+    },
+    {
+     "nome": "Time",
+     "titolo": "L'orario dell'attacco e la risposta di Cuba (28 dicembre)",
+     "url": "https://time.com/article/2026/12/28/us-cuba-strike-attack-trump"
+    },
+    {
+     "nome": "CBS News",
+     "titolo": "La posizione del governo cubano e il bilancio dei danni (28 dicembre)",
+     "url": "https://www.cbsnews.com/miami/live-updates/cuba-military-strike-updates-south-florida-reactions/"
+    }
+   ],
+   "data": "2026-12-29"
+  },
+  {
    "id": "2026-12-28-saldi-invernali-2027",
    "cat": "Prezzi",
    "nastro": "Saldi invernali al via dal 5 gennaio",
