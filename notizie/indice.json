@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-29",
+ "aggiornato": "2026-12-30",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-30-manovra-2027-legge",
+   "data": "2026-12-30",
+   "cat": "Tasse",
+   "titolo": "La manovra 2027 è legge: Irpef, bollo auto e soldi ai nuovi nati",
+   "nastro": "La manovra 2027 è legge: che cosa cambia",
+   "numero": "33%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-30-tassi-soglia-usura",
+   "data": "2026-12-30",
+   "cat": "Tassi",
+   "titolo": "Mutui e prestiti, ecco i tassi oltre i quali scatta l'usura",
+   "nastro": "Prestiti, le nuove soglie dell'usura",
+   "numero": "9,7375%",
+   "min": 2
+  },
+  {
+   "id": "2026-12-30-borsa-milano-gas",
+   "data": "2026-12-30",
+   "cat": "Borsa",
+   "titolo": "Borsa, Milano sale dello 0,36%. Il gas torna sotto i 65 euro",
+   "nastro": "Milano +0,36%, il gas scende a 64 euro",
+   "numero": "+0,36%",
+   "min": 2
+  },
   {
    "id": "2026-12-29-tesoro-nuovi-btp-2027",
    "data": "2026-12-29",

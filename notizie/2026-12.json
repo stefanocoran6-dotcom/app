@@ -3,6 +3,215 @@
  "mese": "2026-12",
  "articoli": [
   {
+   "id": "2026-12-30-manovra-2027-legge",
+   "cat": "Tasse",
+   "nastro": "La manovra 2027 è legge: che cosa cambia",
+   "titolo": "La manovra 2027 è legge: Irpef, bollo auto e soldi ai nuovi nati",
+   "evid": "La manovra 2027",
+   "sommario": "Martedì 29 dicembre il Senato ha approvato in via definitiva la legge di bilancio per il 2027. Ecco le misure che toccano più da vicino le famiglie.",
+   "numero": "33%",
+   "nota": "prima 43%",
+   "didascalia": "L'aliquota Irpef che nel 2027 si applica anche alla parte di reddito tra 50.000 e 55.000 euro l'anno",
+   "breve": [
+    "Martedì 29 dicembre il Senato ha approvato la manovra con 107 voti a favore e 60 contrari: ora è legge e vale dal 1° gennaio 2027.",
+    "Nel 2027 la parte di reddito tra 50.000 e 55.000 euro sarà tassata al 33% invece che al 43%; dal 2027 non si paga il bollo su un veicolo fino a 80 kW.",
+    "Ogni bambino nato dal 1° gennaio 2027 riceverà 100 euro l'anno in un fondo dell'Inps fino ai 18 anni; ai pensionati di almeno 75 anni con una pensione fino a 28.000 euro va un contributo una tantum di 300 euro."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa è successo",
+     "p": [
+      "Martedì 29 dicembre il Senato ha dato il via libera definitivo alla legge di bilancio, la manovra con cui ogni anno il governo decide come raccogliere e spendere i soldi pubblici. I voti a favore sono stati 107, quelli contrari 60. La Camera l'aveva già approvata martedì 22 dicembre."
+     ]
+    },
+    {
+     "h": "Le tasse sul reddito",
+     "p": [
+      "L'**Irpef** è l'imposta sul reddito di chi lavora o è in pensione. Funziona a **scaglioni**: ogni pezzo di reddito paga la sua percentuale, l'**aliquota marginale**. Finora la parte di reddito oltre i 50.000 euro l'anno era tassata al 43%. Nel 2027 il 33% si applicherà fino a 55.000 euro.",
+      "Chi guadagna più di 55.000 euro paga quindi il 33% invece del 43% su quei 5.000 euro: 500 euro di tasse in meno in un anno, il massimo possibile. Chi guadagna tra 50.000 e 55.000 euro risparmia meno, in proporzione. Per chi è sotto i 50.000 euro questa misura non cambia nulla."
+     ]
+    },
+    {
+     "h": "Auto, famiglie e anziani",
+     "p": [
+      "Dal 2027 non si paga il bollo su un'auto o una moto con potenza fino a 80 kW, circa 109 cavalli. L'esenzione vale per un solo veicolo per persona.",
+      "Nasce il fondo per i nuovi nati: per ogni bambino nato dal 1° gennaio 2027, adottato o in affido, lo Stato verserà 100 euro l'anno in un fondo gestito dall'Inps, fino ai 18 anni.",
+      "Il bonus per le mamme lavoratrici con almeno due figli sale a 100 euro al mese.",
+      "I pensionati che compiono 75 anni entro il 31 dicembre 2026 e hanno una pensione fino a 28.000 euro l'anno possono chiedere all'Inps un contributo una tantum, cioè pagato una sola volta, di 300 euro. La domanda va fatta entro il 31 maggio 2027."
+     ]
+    },
+    {
+     "h": "Le pensioni",
+     "p": [
+      "Per il 2027 c'è Quota 64: si può andare in pensione a 64 anni con 39 anni di **contributi** per gli uomini e 38 per le donne, se i requisiti sono raggiunti entro il 31 dicembre 2026."
+     ]
+    }
+   ],
+   "perche": "La manovra decide quante tasse si pagano e quali aiuti arrivano nel 2027. Per sapere se una misura riguarda la propria famiglia conviene guardare i requisiti: età, reddito, numero di figli, potenza dell'auto.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "Tutte le misure della manovra approvata (29 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/29/manovra-famiglie-imprese-sanita-scuola-tutte-le-misure_ce39d05a-c269-460b-bcf6-fafe6e95e638.html"
+    },
+    {
+     "nome": "AGI",
+     "titolo": "Le principali misure della manovra, dall'Irpef alle pensioni (29 dicembre)",
+     "url": "https://www.agi.it/economia/news/2026-12-29/manovra-misure-40713518/"
+    },
+    {
+     "nome": "Italpress",
+     "titolo": "Il voto finale del Senato sulla manovra (29 dicembre)",
+     "url": "https://www.italpress.com/dal-senato-via-libera-definitivo-alla-manovra/"
+    },
+    {
+     "nome": "Open",
+     "titolo": "La manovra è legge: il voto del Senato (29 dicembre)",
+     "url": "https://www.open.online/2026/12/29/manovra-senato-approva-legge-bilancio-2027/"
+    }
+   ],
+   "data": "2026-12-30"
+  },
+  {
+   "id": "2026-12-30-tassi-soglia-usura",
+   "cat": "Tassi",
+   "nastro": "Prestiti, le nuove soglie dell'usura",
+   "titolo": "Mutui e prestiti, ecco i tassi oltre i quali scatta l'usura",
+   "evid": "scatta l'usura",
+   "sommario": "La Banca d'Italia ha pubblicato i tassi soglia che valgono da gennaio a marzo 2027. Per un mutuo a tasso fisso il limite è il 9,7375%.",
+   "numero": "9,7375%",
+   "nota": "media 4,59%",
+   "didascalia": "Il tasso oltre il quale un mutuo a tasso fisso è considerato usura, dal 1° gennaio al 31 marzo 2027",
+   "breve": [
+    "Lunedì 28 dicembre la Banca d'Italia ha pubblicato i tassi soglia contro l'usura che valgono dal 1° gennaio al 31 marzo 2027.",
+    "Per i mutui a tasso fisso la soglia è il 9,7375%, per quelli a tasso variabile il 9,6625%; per i prestiti personali il 19,2375%.",
+    "La soglia più alta è quella del credito revolving, il 24,49%: chi presta soldi a un tasso più alto commette un reato."
+   ],
+   "corpo": [
+    {
+     "h": "Che cosa è stato pubblicato",
+     "p": [
+      "Lunedì 28 dicembre la Banca d'Italia ha diffuso i nuovi tassi soglia contro l'usura. Valgono dal 1° gennaio al 31 marzo 2027 e saranno pubblicati in Gazzetta Ufficiale con un decreto del ministero dell'Economia.",
+      "L'usura è il prestito a interessi troppo alti. In Italia è un reato, e la legge fissa un limite preciso: il tasso soglia. Chi presta soldi chiedendo più di quella percentuale commette usura, che sia una banca, una finanziaria o un privato."
+     ]
+    },
+    {
+     "h": "Come si calcola la soglia",
+     "p": [
+      "Ogni tre mesi la Banca d'Italia raccoglie i tassi applicati davvero da banche e finanziarie, li divide per tipo di prestito e ne calcola la media. Questa volta i dati sono quelli del terzo trimestre 2026.",
+      "La soglia si ottiene aggiungendo alla media un quarto del suo valore e poi altri 4 punti. Tra la media e la soglia, però, non possono esserci più di 8 punti. Per esempio, per un **mutuo** a **tasso fisso** la media è stata del 4,59%: un quarto in più fa circa 5,74%, e con 4 punti si arriva al 9,7375%."
+     ]
+    },
+    {
+     "h": "Le soglie principali",
+     "p": [
+      "Mutui a tasso fisso: 9,7375%. Mutui a **tasso variabile**: 9,6625%, con una media del 4,53%.",
+      "Prestiti personali: 19,2375%. Cessione del quinto, il prestito che si restituisce con una trattenuta su stipendio o pensione: 22,075% fino a 15.000 euro e 16,4375% oltre.",
+      "Credito **revolving**, quello di molte carte che permettono di pagare a rate: 24,49%. Qui la media era così alta che è scattato il limite degli 8 punti."
+     ]
+    },
+    {
+     "h": "Come usare questi numeri",
+     "p": [
+      "Per confrontare un prestito con la soglia bisogna guardare il **TAEG**, il tasso che comprende anche spese e **commissioni**, non solo gli **interessi**. Le medie rilevate dalla Banca d'Italia mostrano anche dove stanno di solito i tassi: per i mutui, poco sopra il 4,5%."
+     ]
+    }
+   ],
+   "perche": "Chi chiede un mutuo, un prestito o paga a rate con una carta può controllare se il costo è dentro i limiti di legge. Le soglie cambiano ogni tre mesi e seguono l'andamento dei tassi.",
+   "fonti": [
+    {
+     "nome": "Radiocor (Borsa Italiana)",
+     "titolo": "Bankitalia definisce le soglie usura del primo trimestre 2027 (28 dicembre)",
+     "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/finanza/dettaglio/bankitalia-definiti-i-tassi-soglia-usura-per-il-i-trimestre-2027-nRC_28122026_1858_437669921.html"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Le nuove soglie usura, con i tassi medi dei mutui (28 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/28/usura-le-nuove-soglie-per-il-primo-trimestre-2027-mutui-a-tasso-fisso-al-9-74percent-179.html"
+    },
+    {
+     "nome": "La Discussione",
+     "titolo": "Tassi medi e soglie per tipo di prestito (29 dicembre)",
+     "url": "https://ladiscussione.com/479689/economia/bankitalia-tassi-soglia-usura/"
+    }
+   ],
+   "data": "2026-12-30"
+  },
+  {
+   "id": "2026-12-30-borsa-milano-gas",
+   "cat": "Borsa",
+   "nastro": "Milano +0,36%, il gas scende a 64 euro",
+   "titolo": "Borsa, Milano sale dello 0,36%. Il gas torna sotto i 65 euro",
+   "evid": "sale dello 0,36%",
+   "sommario": "Martedì 29 dicembre Piazza Affari ha chiuso in leggero rialzo, in una seduta tranquilla di fine anno. Dopo la chiusura il prezzo del gas è sceso del 4%.",
+   "numero": "+0,36%",
+   "nota": "gas −4%",
+   "didascalia": "La variazione del Ftse Mib, l'indice delle 40 principali società della Borsa di Milano, martedì 29 dicembre 2026",
+   "breve": [
+    "Martedì 29 dicembre il Ftse Mib è salito dello 0,36%, chiudendo poco sopra i 51.500 punti; Francoforte ha guadagnato circa lo 0,2%.",
+    "Gli investitori aspettavano i verbali della Fed, il resoconto della riunione di dicembre della banca centrale americana, in uscita mercoledì 30 dicembre.",
+    "Dopo la chiusura delle Borse il prezzo del gas sul mercato di Amsterdam è sceso del 4%, a circa 64 euro al megawattora."
+   ],
+   "corpo": [
+    {
+     "h": "Come è andata",
+     "p": [
+      "Martedì 29 dicembre il Ftse Mib, l'**indice** che riassume l'andamento delle 40 principali società quotate a Milano, ha chiuso in rialzo dello 0,36%, poco sopra i 51.500 punti. Il giorno prima era salito dello 0,40%.",
+      "In Europa la Borsa di Francoforte ha guadagnato circa lo 0,2%. Secondo Teleborsa gli scambi sono stati pochi, come capita spesso negli ultimi giorni dell'anno, quando molti investitori sono in vacanza."
+     ]
+    },
+    {
+     "h": "L'attesa per la Fed",
+     "p": [
+      "Mercoledì 9 dicembre la **Fed**, la banca centrale degli Stati Uniti, ha alzato i tassi di interesse al 4-4,25%. Mercoledì 30 dicembre pubblica i verbali di quella riunione: il resoconto di che cosa si sono detti i suoi membri.",
+      "I mercati li leggono per capire se nel 2027 arriveranno altri rialzi. Quando i tassi salgono, prendere soldi in prestito costa di più, per le famiglie e per le aziende, e questo pesa anche sulle Borse. Per questo, prima di un appuntamento così, molti investitori preferiscono aspettare."
+     ]
+    },
+    {
+     "h": "Il gas scende",
+     "p": [
+      "Martedì 29 dicembre, dopo la chiusura delle Borse europee, il prezzo del gas sul mercato di Amsterdam, il TTF, che fa da riferimento per l'Europa, è sceso del 4%, a circa 64 euro al **megawattora**. Il prezzo è quello dei contratti per il gas consegnato a gennaio.",
+      "Lunedì 28 dicembre lo stesso prezzo era salito sopra i 66 euro, per le previsioni di freddo in Europa. Il prezzo del gas all'ingrosso cambia molto da un giorno all'altro: conta l'andamento nelle settimane, non il singolo giorno."
+     ]
+    },
+    {
+     "h": "Perché conta",
+     "p": [
+      "Il gas serve a scaldare le case e a produrre una parte dell'elettricità. Il suo prezzo all'ingrosso, cioè quello pagato da chi lo compra in grandi quantità, arriva con un certo ritardo nelle bollette di famiglie e imprese."
+     ]
+    }
+   ],
+   "perche": "La Borsa e il prezzo del gas raccontano come si muovono l'economia e i costi dell'energia. Un giorno solo dice poco: conta la direzione nel tempo.",
+   "fonti": [
+    {
+     "nome": "ANSA",
+     "titolo": "La chiusura della Borsa di Milano (29 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/29/borsa-milano-chiude-in-lieve-rialzo-ftse-mib-036_f3826523-4cd9-4a0e-980f-d3b4763df486.html"
+    },
+    {
+     "nome": "Teleborsa",
+     "titolo": "Piazza Affari e le Borse europee in chiusura, con volumi bassi (29 dicembre)",
+     "url": "https://www.teleborsa.it/News/2026/12/29/piazza-affari-chiude-in-rialzo-in-un-europa-cauta-e-con-volumi-sottili-135.html"
+    },
+    {
+     "nome": "MilanoFinanza",
+     "titolo": "I mercati in apertura e l'attesa per i verbali della Fed (29 dicembre)",
+     "url": "https://www.milanofinanza.it/news/borse-oggi-diretta-29-dicembre-2026-chiusura-apertura-europee-borsa-milano-ftse-mib-piazza-affari-202612290800009705"
+    },
+    {
+     "nome": "ANSA",
+     "titolo": "Il gas in calo del 4% sul mercato di Amsterdam (29 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/29/il-gas-in-calo-4-a-64-euro-al-megawattora_b5a9fdb5-aeb7-4c84-8903-82be5b428ac0.html"
+    },
+    {
+     "nome": "Finanza.com",
+     "titolo": "Il prezzo del gas TTF sotto i 65 euro (29 dicembre)",
+     "url": "https://www.finanza.com/finanza/valute-e-materie-prime/prezzo-gas-naturale-ttf-calo"
+    }
+   ],
+   "data": "2026-12-30"
+  },
+  {
    "id": "2026-12-29-tesoro-nuovi-btp-2027",
    "cat": "Risparmio",
    "nastro": "Tre nuovi Btp a inizio 2027",
