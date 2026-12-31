@@ -1,11 +1,38 @@
 {
  "v": 1,
- "aggiornato": "2026-12-30",
+ "aggiornato": "2026-12-31",
  "mesi": [
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2026-12-31-bolletta-luce-vulnerabili",
+   "data": "2026-12-31",
+   "cat": "Bollette",
+   "titolo": "Bolletta della luce, −7,6% da gennaio per i clienti vulnerabili",
+   "nastro": "Luce, bolletta −7,6% per i vulnerabili",
+   "numero": "−7,6%",
+   "min": 3
+  },
+  {
+   "id": "2026-12-31-fiducia-istat-dicembre",
+   "data": "2026-12-31",
+   "cat": "Economia",
+   "titolo": "Istat, cala la fiducia delle famiglie. Sale quella delle imprese",
+   "nastro": "Famiglie meno fiduciose, imprese di più",
+   "numero": "89,8",
+   "min": 2
+  },
+  {
+   "id": "2026-12-31-borsa-milano-fine-anno",
+   "data": "2026-12-31",
+   "cat": "Borsa",
+   "titolo": "Borsa, ultima seduta dell'anno: Milano +0,19%, nel 2026 circa +15%",
+   "nastro": "Milano chiude il 2026 con circa il +15%",
+   "numero": "+0,19%",
+   "min": 2
+  },
   {
    "id": "2026-12-30-manovra-2027-legge",
    "data": "2026-12-30",

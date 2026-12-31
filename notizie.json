@@ -1,211 +1,217 @@
 {
  "v": 1,
- "data": "2026-12-30",
+ "data": "2026-12-31",
  "articoli": [
   {
-   "id": "2026-12-30-manovra-2027-legge",
-   "cat": "Tasse",
-   "nastro": "La manovra 2027 è legge: che cosa cambia",
-   "titolo": "La manovra 2027 è legge: Irpef, bollo auto e soldi ai nuovi nati",
-   "evid": "La manovra 2027",
-   "sommario": "Martedì 29 dicembre il Senato ha approvato in via definitiva la legge di bilancio per il 2027. Ecco le misure che toccano più da vicino le famiglie.",
-   "numero": "33%",
-   "nota": "prima 43%",
-   "didascalia": "L'aliquota Irpef che nel 2027 si applica anche alla parte di reddito tra 50.000 e 55.000 euro l'anno",
+   "id": "2026-12-31-bolletta-luce-vulnerabili",
+   "cat": "Bollette",
+   "nastro": "Luce, bolletta −7,6% per i vulnerabili",
+   "titolo": "Bolletta della luce, −7,6% da gennaio per i clienti vulnerabili",
+   "evid": "−7,6% da gennaio",
+   "sommario": "Mercoledì 30 dicembre l'Arera ha aggiornato il prezzo della luce per circa 3 milioni di clienti vulnerabili. Da gennaio a marzo 2027 la bolletta tipo scende del 7,6%.",
+   "numero": "−7,6%",
+   "nota": "prima +37,3%",
+   "didascalia": "Il calo della bolletta della luce per il cliente tipo vulnerabile in Maggior Tutela, da gennaio a marzo 2027 rispetto a ottobre-dicembre 2026",
    "breve": [
-    "Martedì 29 dicembre il Senato ha approvato la manovra con 107 voti a favore e 60 contrari: ora è legge e vale dal 1° gennaio 2027.",
-    "Nel 2027 la parte di reddito tra 50.000 e 55.000 euro sarà tassata al 33% invece che al 43%; dal 2027 non si paga il bollo su un veicolo fino a 80 kW.",
-    "Ogni bambino nato dal 1° gennaio 2027 riceverà 100 euro l'anno in un fondo dell'Inps fino ai 18 anni; ai pensionati di almeno 75 anni con una pensione fino a 28.000 euro va un contributo una tantum di 300 euro."
+    "Mercoledì 30 dicembre l'Arera ha annunciato che da gennaio a marzo 2027 la bolletta della luce del cliente tipo vulnerabile scende del 7,6% rispetto ai tre mesi precedenti.",
+    "Il calo riguarda solo i circa 3 milioni di clienti vulnerabili rimasti in Maggior Tutela, per esempio chi ha almeno 75 anni o ha diritto al bonus sociale.",
+    "Scende perché il gas costa meno all'ingrosso, grazie al clima mite e al molto vento; ma nei dodici mesi da aprile 2026 a marzo 2027 la spesa resta più alta del 23,8%."
    ],
    "corpo": [
     {
      "h": "Che cosa è successo",
      "p": [
-      "Martedì 29 dicembre il Senato ha dato il via libera definitivo alla legge di bilancio, la manovra con cui ogni anno il governo decide come raccogliere e spendere i soldi pubblici. I voti a favore sono stati 107, quelli contrari 60. La Camera l'aveva già approvata martedì 22 dicembre."
+      "Mercoledì 30 dicembre l'Arera, l'autorità pubblica che controlla i servizi di luce, gas e acqua, ha fissato le nuove condizioni per i clienti vulnerabili che hanno ancora la Maggior Tutela. In questo servizio il prezzo lo aggiorna l'Arera ogni tre mesi.",
+      "Per il cliente tipo, una famiglia che consuma 2.000 kilowattora l'anno con un contatore da 3 kilowatt, la bolletta di gennaio, febbraio e marzo 2027 sarà più bassa del 7,6% rispetto a ottobre-dicembre 2026. Il kilowattora è l'unità che misura l'energia consumata: dal 1° gennaio costa 40,12 centesimi, tasse comprese, contro i 43,43 di ottobre."
      ]
     },
     {
-     "h": "Le tasse sul reddito",
+     "h": "Chi riguarda",
      "p": [
-      "L'**Irpef** è l'imposta sul reddito di chi lavora o è in pensione. Funziona a **scaglioni**: ogni pezzo di reddito paga la sua percentuale, l'**aliquota marginale**. Finora la parte di reddito oltre i 50.000 euro l'anno era tassata al 43%. Nel 2027 il 33% si applicherà fino a 55.000 euro.",
-      "Chi guadagna più di 55.000 euro paga quindi il 33% invece del 43% su quei 5.000 euro: 500 euro di tasse in meno in un anno, il massimo possibile. Chi guadagna tra 50.000 e 55.000 euro risparmia meno, in proporzione. Per chi è sotto i 50.000 euro questa misura non cambia nulla."
+      "Sono circa 3 milioni di clienti. Secondo l'Arera è vulnerabile chi ha compiuto 75 anni, chi ha diritto al bonus sociale per la luce, chi ha una disabilità riconosciuta dalla legge 104, chi vive in una casa di emergenza dopo una calamità o su una piccola isola non collegata alla rete nazionale.",
+      "Per tutti gli altri questo aggiornamento non vale. Chi non è vulnerabile e non aveva scelto un'offerta del mercato libero è passato dal 1° luglio 2024 al Servizio a Tutele Graduali, che finisce il 31 marzo 2027. Il suo prezzo dipende da quel servizio o dal contratto firmato."
      ]
     },
     {
-     "h": "Auto, famiglie e anziani",
+     "h": "Perché il prezzo scende",
      "p": [
-      "Dal 2027 non si paga il bollo su un'auto o una moto con potenza fino a 80 kW, circa 109 cavalli. L'esenzione vale per un solo veicolo per persona.",
-      "Nasce il fondo per i nuovi nati: per ogni bambino nato dal 1° gennaio 2027, adottato o in affido, lo Stato verserà 100 euro l'anno in un fondo gestito dall'Inps, fino ai 18 anni.",
-      "Il bonus per le mamme lavoratrici con almeno due figli sale a 100 euro al mese.",
-      "I pensionati che compiono 75 anni entro il 31 dicembre 2026 e hanno una pensione fino a 28.000 euro l'anno possono chiedere all'Inps un contributo una tantum, cioè pagato una sola volta, di 300 euro. La domanda va fatta entro il 31 maggio 2027."
+      "Il motivo principale è il prezzo all'ingrosso dell'elettricità, quello pagato da chi la compra in grandi quantità, previsto in calo per i primi tre mesi del 2027. In Italia molta elettricità si produce con il gas, che costa meno. Secondo l'Arera aiutano il clima mite e il molto vento per le pale eoliche.",
+      "Salgono invece i costi per tenere in equilibrio la rete elettrica, più alti d'inverno, e di poco quelli per il trasporto e il contatore. Gli oneri di sistema, che finanziano per esempio le rinnovabili, restano quasi uguali. L'Arera avverte che le tensioni internazionali pesano ancora sui prezzi."
      ]
     },
     {
-     "h": "Le pensioni",
+     "h": "Il conto dell'anno",
      "p": [
-      "Per il 2027 c'è Quota 64: si può andare in pensione a 64 anni con 39 anni di **contributi** per gli uomini e 38 per le donne, se i requisiti sono raggiunti entro il 31 dicembre 2026."
+      "Il calo arriva dopo un forte aumento: da ottobre a dicembre 2026 la stessa bolletta era salita del 37,3%. Per questo la spesa del cliente tipo nei dodici mesi da aprile 2026 a marzo 2027 è di 731,42 euro, il 23,8% in più dei 590,73 euro dei dodici mesi precedenti."
      ]
     }
    ],
-   "perche": "La manovra decide quante tasse si pagano e quali aiuti arrivano nel 2027. Per sapere se una misura riguarda la propria famiglia conviene guardare i requisiti: età, reddito, numero di figli, potenza dell'auto.",
+   "perche": "Chi ha almeno 75 anni, il bonus sociale o una delle altre condizioni ed è rimasto in Maggior Tutela troverà il nuovo prezzo nelle bollette dei primi tre mesi del 2027. Per gli altri il prezzo dipende dal contratto.",
    "fonti": [
     {
+     "nome": "Arera",
+     "titolo": "Il comunicato sul −7,6% per i clienti vulnerabili (30 dicembre)",
+     "url": "https://www.arera.it/comunicati-stampa/dettaglio/elettricita-maggior-tutela-76-nel-i-trimestre-2027-per-i-clienti-vulnerabili"
+    },
+    {
+     "nome": "Arera",
+     "titolo": "Chi sono i clienti vulnerabili e che cosa succede agli altri",
+     "url": "https://www.arera.it/consumatori/fine-tutela-ele"
+    },
+    {
+     "nome": "Arera",
+     "titolo": "Il comunicato sul +37,3% di ottobre-dicembre 2026 (29 settembre)",
+     "url": "https://www.arera.it/comunicati-stampa/dettaglio/elettricit%C3%A0-maggior-tutela-373-nel-iv-trimestre-2026-per-i-clienti-vulnerabili"
+    },
+    {
+     "nome": "Sky TG24",
+     "titolo": "La bolletta della luce dei vulnerabili nel 2027 (30 dicembre)",
+     "url": "https://tg24.sky.it/economia/2026/12/30/bolletta-luce-2027-vulnerabili"
+    },
+    {
      "nome": "ANSA",
-     "titolo": "Tutte le misure della manovra approvata (29 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/29/manovra-famiglie-imprese-sanita-scuola-tutte-le-misure_ce39d05a-c269-460b-bcf6-fafe6e95e638.html"
+     "titolo": "Cala la bolletta della luce per i vulnerabili (30 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/cala-la-bolletta-della-luce-76-nel-primo-trimestre-2027-per-vulnerabili_9ffac15e-ea34-4ddd-832f-f0c16bee5e4c.html"
     },
     {
-     "nome": "AGI",
-     "titolo": "Le principali misure della manovra, dall'Irpef alle pensioni (29 dicembre)",
-     "url": "https://www.agi.it/economia/news/2026-12-29/manovra-misure-40713518/"
-    },
-    {
-     "nome": "Italpress",
-     "titolo": "Il voto finale del Senato sulla manovra (29 dicembre)",
-     "url": "https://www.italpress.com/dal-senato-via-libera-definitivo-alla-manovra/"
-    },
-    {
-     "nome": "Open",
-     "titolo": "La manovra è legge: il voto del Senato (29 dicembre)",
-     "url": "https://www.open.online/2026/12/29/manovra-senato-approva-legge-bilancio-2027/"
+     "nome": "Radiocor (Borsa Italiana)",
+     "titolo": "Le ragioni del calo e il prezzo di riferimento (30 dicembre)",
+     "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/economia/dettaglio/arera-bollette-luce-76-in-i-trim-2027-per-vulnerabili-2-nRC_30122026_1529_376693778.html"
     }
    ]
   },
   {
-   "id": "2026-12-30-tassi-soglia-usura",
-   "cat": "Tassi",
-   "nastro": "Prestiti, le nuove soglie dell'usura",
-   "titolo": "Mutui e prestiti, ecco i tassi oltre i quali scatta l'usura",
-   "evid": "scatta l'usura",
-   "sommario": "La Banca d'Italia ha pubblicato i tassi soglia che valgono da gennaio a marzo 2027. Per un mutuo a tasso fisso il limite è il 9,7375%.",
-   "numero": "9,7375%",
-   "nota": "media 4,59%",
-   "didascalia": "Il tasso oltre il quale un mutuo a tasso fisso è considerato usura, dal 1° gennaio al 31 marzo 2027",
+   "id": "2026-12-31-fiducia-istat-dicembre",
+   "cat": "Economia",
+   "nastro": "Famiglie meno fiduciose, imprese di più",
+   "titolo": "Istat, cala la fiducia delle famiglie. Sale quella delle imprese",
+   "evid": "cala la fiducia delle famiglie",
+   "sommario": "A dicembre le famiglie italiane sono più pessimiste sull'economia e sui propri conti. Le imprese invece, soprattutto nei servizi e nei negozi, vedono il futuro un po' meglio.",
+   "numero": "89,8",
+   "nota": "novembre 91,3",
+   "didascalia": "L'indice Istat della fiducia dei consumatori a dicembre 2026",
    "breve": [
-    "Lunedì 28 dicembre la Banca d'Italia ha pubblicato i tassi soglia contro l'usura che valgono dal 1° gennaio al 31 marzo 2027.",
-    "Per i mutui a tasso fisso la soglia è il 9,7375%, per quelli a tasso variabile il 9,6625%; per i prestiti personali il 19,2375%.",
-    "La soglia più alta è quella del credito revolving, il 24,49%: chi presta soldi a un tasso più alto commette un reato."
+    "Mercoledì 30 dicembre l'Istat ha comunicato che a dicembre l'indice della fiducia dei consumatori è sceso a 89,8, da 91,3 di novembre.",
+    "Peggiorano i giudizi delle famiglie sia sull'economia in generale sia sulla propria situazione, e anche le attese per i prossimi mesi.",
+    "L'indice della fiducia delle imprese è salito a 95,0, da 93,9: crescono servizi, commercio al dettaglio e costruzioni, mentre l'industria manifatturiera cala."
    ],
    "corpo": [
     {
-     "h": "Che cosa è stato pubblicato",
+     "h": "Che cosa misura l'Istat",
      "p": [
-      "Lunedì 28 dicembre la Banca d'Italia ha diffuso i nuovi tassi soglia contro l'usura. Valgono dal 1° gennaio al 31 marzo 2027 e saranno pubblicati in Gazzetta Ufficiale con un decreto del ministero dell'Economia.",
-      "L'usura è il prestito a interessi troppo alti. In Italia è un reato, e la legge fissa un limite preciso: il tasso soglia. Chi presta soldi chiedendo più di quella percentuale commette usura, che sia una banca, una finanziaria o un privato."
+      "Ogni mese l'Istat, l'istituto pubblico di statistica, chiede a un campione di famiglie e di imprese come vedono l'economia e i propri affari, adesso e nei mesi a venire. Le risposte diventano due numeri. Ognuno è un **indice**: da solo dice poco, ma mostra se l'umore migliora o peggiora da un mese all'altro.",
+      "Mercoledì 30 dicembre l'Istat ha diffuso i dati di dicembre. La fiducia dei consumatori è scesa a 89,8, da 91,3 di novembre. Quella delle imprese è salita a 95,0, da 93,9."
      ]
     },
     {
-     "h": "Come si calcola la soglia",
+     "h": "Le famiglie",
      "p": [
-      "Ogni tre mesi la Banca d'Italia raccoglie i tassi applicati davvero da banche e finanziarie, li divide per tipo di prestito e ne calcola la media. Questa volta i dati sono quelli del terzo trimestre 2026.",
-      "La soglia si ottiene aggiungendo alla media un quarto del suo valore e poi altri 4 punti. Tra la media e la soglia, però, non possono esserci più di 8 punti. Per esempio, per un **mutuo** a **tasso fisso** la media è stata del 4,59%: un quarto in più fa circa 5,74%, e con 4 punti si arriva al 9,7375%."
+      "L'indice delle famiglie si divide in quattro parti, e scendono tutte. Il clima economico, cioè come si vede l'economia del Paese, passa da 83,6 a 82,4. Quello sulla propria situazione da 94,2 a 92,4. Le opinioni sul presente calano da 89,5 a 88,6, le attese sul futuro da 93,7 a 91,3.",
+      "Tra le singole domande qualcosa migliora: per esempio cresce l'intenzione di comprare elettrodomestici ed elettronica."
      ]
     },
     {
-     "h": "Le soglie principali",
+     "h": "Le imprese",
      "p": [
-      "Mutui a tasso fisso: 9,7375%. Mutui a **tasso variabile**: 9,6625%, con una media del 4,53%.",
-      "Prestiti personali: 19,2375%. Cessione del quinto, il prestito che si restituisce con una trattenuta su stipendio o pensione: 22,075% fino a 15.000 euro e 16,4375% oltre.",
-      "Credito **revolving**, quello di molte carte che permettono di pagare a rate: 24,49%. Qui la media era così alta che è scattato il limite degli 8 punti."
+      "Tra le imprese l'umore migliora quasi ovunque. Nei servizi l'indice sale da 95,0 a 97,2, nel commercio al dettaglio, cioè i negozi, da 99,3 a 102,0, nelle costruzioni da 94,6 a 95,8.",
+      "Scende solo l'industria manifatturiera, quella che fabbrica prodotti: da 90,9 a 90,4. Le imprese del settore giudicano peggio gli ordini ricevuti, ma si aspettano di produrre di più. Nelle costruzioni migliorano i giudizi sugli ordini, ma calano le attese sui posti di lavoro."
      ]
     },
     {
-     "h": "Come usare questi numeri",
+     "h": "Perché si guarda la fiducia",
      "p": [
-      "Per confrontare un prestito con la soglia bisogna guardare il **TAEG**, il tasso che comprende anche spese e **commissioni**, non solo gli **interessi**. Le medie rilevate dalla Banca d'Italia mostrano anche dove stanno di solito i tassi: per i mutui, poco sopra il 4,5%."
+      "La fiducia è un indizio, non una previsione. Le famiglie che vedono il futuro con più preoccupazione spesso rimandano gli acquisti non necessari e mettono da parte più soldi. Le imprese più fiduciose sono più disposte a investire e ad assumere. Per questo economisti e governi seguono questi dati, insieme a quelli su consumi, produzione e lavoro."
      ]
     }
    ],
-   "perche": "Chi chiede un mutuo, un prestito o paga a rate con una carta può controllare se il costo è dentro i limiti di legge. Le soglie cambiano ogni tre mesi e seguono l'andamento dei tassi.",
+   "perche": "Questi indici raccontano come si sentono famiglie e imprese prima che i cambiamenti si vedano nei consumi e nel lavoro. Un solo mese dice poco: conta se la tendenza continua nei prossimi.",
    "fonti": [
     {
-     "nome": "Radiocor (Borsa Italiana)",
-     "titolo": "Bankitalia definisce le soglie usura del primo trimestre 2027 (28 dicembre)",
-     "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/finanza/dettaglio/bankitalia-definiti-i-tassi-soglia-usura-per-il-i-trimestre-2027-nRC_28122026_1858_437669921.html"
+     "nome": "Teleborsa (ANSA)",
+     "titolo": "A dicembre cala la fiducia dei consumatori, sale quella delle imprese (30 dicembre)",
+     "url": "https://teleborsa.ansa.it/notiziario/economia/istat-a-dicembre-cala-la-fiducia-consumatori-ma-sale-quella-delle-imprese/"
     },
     {
-     "nome": "Teleborsa",
-     "titolo": "Le nuove soglie usura, con i tassi medi dei mutui (28 dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/28/usura-le-nuove-soglie-per-il-primo-trimestre-2027-mutui-a-tasso-fisso-al-9-74percent-179.html"
+     "nome": "Agra Press",
+     "titolo": "I dati Istat di dicembre, indice per indice (30 dicembre)",
+     "url": "https://www.agrapress.it/2026/12/istat-a-dicembre-2026-cala-fiducia-dei-consumatori-e-sale-quella-delle-imprese/"
     },
     {
-     "nome": "La Discussione",
-     "titolo": "Tassi medi e soglie per tipo di prestito (29 dicembre)",
-     "url": "https://ladiscussione.com/479689/economia/bankitalia-tassi-soglia-usura/"
+     "nome": "Business People",
+     "titolo": "La fiducia dei consumatori a 89,8 punti (30 dicembre)",
+     "url": "https://www.businesspeople.it/news/fiducia-dei-consumatori-ai-minimi-dal-2022-lindice-istat-scende-a-898-punti/"
+    },
+    {
+     "nome": "Istat",
+     "titolo": "Il comunicato di novembre, con la data di uscita dei dati di dicembre",
+     "url": "https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-novembre-2026/"
     }
    ]
   },
   {
-   "id": "2026-12-30-borsa-milano-gas",
+   "id": "2026-12-31-borsa-milano-fine-anno",
    "cat": "Borsa",
-   "nastro": "Milano +0,36%, il gas scende a 64 euro",
-   "titolo": "Borsa, Milano sale dello 0,36%. Il gas torna sotto i 65 euro",
-   "evid": "sale dello 0,36%",
-   "sommario": "Martedì 29 dicembre Piazza Affari ha chiuso in leggero rialzo, in una seduta tranquilla di fine anno. Dopo la chiusura il prezzo del gas è sceso del 4%.",
-   "numero": "+0,36%",
-   "nota": "gas −4%",
-   "didascalia": "La variazione del Ftse Mib, l'indice delle 40 principali società della Borsa di Milano, martedì 29 dicembre 2026",
+   "nastro": "Milano chiude il 2026 con circa il +15%",
+   "titolo": "Borsa, ultima seduta dell'anno: Milano +0,19%, nel 2026 circa +15%",
+   "evid": "nel 2026 circa +15%",
+   "sommario": "Mercoledì 30 dicembre Piazza Affari ha chiuso l'anno con un piccolo rialzo. Nel 2026 l'indice principale della Borsa di Milano è salito di circa il 15%.",
+   "numero": "+0,19%",
+   "nota": "anno circa +15%",
+   "didascalia": "La variazione del Ftse Mib, l'indice delle 40 principali società della Borsa di Milano, mercoledì 30 dicembre 2026",
    "breve": [
-    "Martedì 29 dicembre il Ftse Mib è salito dello 0,36%, chiudendo poco sopra i 51.500 punti; Francoforte ha guadagnato circa lo 0,2%.",
-    "Gli investitori aspettavano i verbali della Fed, il resoconto della riunione di dicembre della banca centrale americana, in uscita mercoledì 30 dicembre.",
-    "Dopo la chiusura delle Borse il prezzo del gas sul mercato di Amsterdam è sceso del 4%, a circa 64 euro al megawattora."
-   ]
-  ,
+    "Mercoledì 30 dicembre, ultima seduta del 2026, il Ftse Mib è salito dello 0,19% e ha chiuso a 51.683 punti.",
+    "Nell'intero 2026 l'indice ha guadagnato circa il 15%: tra le principali Borse europee solo Amsterdam ha fatto meglio, con circa il 20%.",
+    "La Borsa di Milano riapre lunedì 4 gennaio; i mercati aspettavano i verbali della riunione di dicembre della Fed."
+   ],
    "corpo": [
     {
      "h": "Come è andata",
      "p": [
-      "Martedì 29 dicembre il Ftse Mib, l'**indice** che riassume l'andamento delle 40 principali società quotate a Milano, ha chiuso in rialzo dello 0,36%, poco sopra i 51.500 punti. Il giorno prima era salito dello 0,40%.",
-      "In Europa la Borsa di Francoforte ha guadagnato circa lo 0,2%. Secondo Teleborsa gli scambi sono stati pochi, come capita spesso negli ultimi giorni dell'anno, quando molti investitori sono in vacanza."
+      "Mercoledì 30 dicembre la Borsa di Milano ha aperto per l'ultima volta nel 2026. Il Ftse Mib, l'**indice** che riassume l'andamento delle 40 principali società quotate a Milano, ha chiuso in rialzo dello 0,19%, a 51.683 punti. Le altre Borse europee hanno chiuso poco sopra la parità: Francoforte ha guadagnato lo 0,35%, Parigi circa lo 0,1%.",
+      "Giovedì 31 dicembre e venerdì 1° gennaio Piazza Affari resta chiusa. Le contrattazioni ripartono lunedì 4 gennaio."
      ]
     },
     {
-     "h": "L'attesa per la Fed",
+     "h": "Il bilancio del 2026",
      "p": [
-      "Mercoledì 9 dicembre la **Fed**, la banca centrale degli Stati Uniti, ha alzato i tassi di interesse al 4-4,25%. Mercoledì 30 dicembre pubblica i verbali di quella riunione: il resoconto di che cosa si sono detti i suoi membri.",
-      "I mercati li leggono per capire se nel 2027 arriveranno altri rialzi. Quando i tassi salgono, prendere soldi in prestito costa di più, per le famiglie e per le aziende, e questo pesa anche sulle Borse. Per questo, prima di un appuntamento così, molti investitori preferiscono aspettare."
+      "Nell'anno il Ftse Mib è salito di circa il 15%. Tra le principali Borse europee solo Amsterdam ha guadagnato di più, intorno al 20%.",
+      "Un indice che sale vuol dire che, in media, le **azioni** delle società che lo compongono valgono di più. Non vuol dire che tutte siano salite, e l'andamento di un anno non dice nulla su quello del successivo."
      ]
     },
     {
-     "h": "Il gas scende",
+     "h": "L'euro e la Fed",
      "p": [
-      "Martedì 29 dicembre, dopo la chiusura delle Borse europee, il prezzo del gas sul mercato di Amsterdam, il TTF, che fa da riferimento per l'Europa, è sceso del 4%, a circa 64 euro al **megawattora**. Il prezzo è quello dei contratti per il gas consegnato a gennaio.",
-      "Lunedì 28 dicembre lo stesso prezzo era salito sopra i 66 euro, per le previsioni di freddo in Europa. Il prezzo del gas all'ingrosso cambia molto da un giorno all'altro: conta l'andamento nelle settimane, non il singolo giorno."
-     ]
-    },
-    {
-     "h": "Perché conta",
-     "p": [
-      "Il gas serve a scaldare le case e a produrre una parte dell'elettricità. Il suo prezzo all'ingrosso, cioè quello pagato da chi lo compra in grandi quantità, arriva con un certo ritardo nelle bollette di famiglie e imprese."
+      "L'euro ha chiuso l'anno intorno a 1,06 dollari: per comprare un euro servono circa 1,06 dollari. Questo **tasso di cambio** conta per chi viaggia fuori dall'Europa e per le imprese che vendono o comprano all'estero.",
+      "Mercoledì 30 dicembre gli investitori aspettavano anche i verbali della **Fed**, la banca centrale degli Stati Uniti: il resoconto della riunione di dicembre, quando ha alzato i tassi di interesse di 0,25 punti. Dai verbali i mercati cercano di capire se nel 2027 arriveranno altri rialzi."
      ]
     }
    ],
-   "perche": "La Borsa e il prezzo del gas raccontano come si muovono l'economia e i costi dell'energia. Un giorno solo dice poco: conta la direzione nel tempo.",
+   "perche": "La Borsa riflette quanto valgono le società e quello che gli investitori si aspettano dall'economia. Un anno buono non garantisce il successivo: chi investe guarda a periodi lunghi, non a un singolo anno.",
    "fonti": [
     {
      "nome": "ANSA",
-     "titolo": "La chiusura della Borsa di Milano (29 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/29/borsa-milano-chiude-in-lieve-rialzo-ftse-mib-036_f3826523-4cd9-4a0e-980f-d3b4763df486.html"
+     "titolo": "La chiusura della Borsa di Milano (30 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/30/borsa-milano-chiude-a-019-con-inwit-e-saipem-in-luce_a72e1421-2cb3-44f2-80c5-ecb34249a944.html"
     },
     {
-     "nome": "Teleborsa",
-     "titolo": "Piazza Affari e le Borse europee in chiusura, con volumi bassi (29 dicembre)",
-     "url": "https://www.teleborsa.it/News/2026/12/29/piazza-affari-chiude-in-rialzo-in-un-europa-cauta-e-con-volumi-sottili-135.html"
+     "nome": "Money.it",
+     "titolo": "Piazza Affari chiude in lieve rialzo, con i valori della seduta (30 dicembre)",
+     "url": "https://www.money.it/piazza-affari-chiude-in-lieve-rialzo-30-12-2026"
+    },
+    {
+     "nome": "FIRSTonline",
+     "titolo": "Il bilancio annuale delle Borse, l'euro e l'attesa per la Fed (30 dicembre)",
+     "url": "https://www.firstonline.info/borse-30-dicembre-piazza-affari-al-top-deuropa-nel-2026-con-un-rialzo-annuo-del-15-milano-ha-fatto-meglio-di-nasdaq-e-sp/"
     },
     {
      "nome": "MilanoFinanza",
-     "titolo": "I mercati in apertura e l'attesa per i verbali della Fed (29 dicembre)",
-     "url": "https://www.milanofinanza.it/news/borse-oggi-diretta-29-dicembre-2026-chiusura-apertura-europee-borsa-milano-ftse-mib-piazza-affari-202612290800009705"
+     "titolo": "La giornata dei mercati e il bilancio del 2026 (30 dicembre)",
+     "url": "https://www.milanofinanza.it/news/borse-oggi-diretta-30-dicembre-2026-chiusura-apertura-europee-borsa-milano-ftse-mib-piazza-affari-202612300831005828"
     },
     {
-     "nome": "ANSA",
-     "titolo": "Il gas in calo del 4% sul mercato di Amsterdam (29 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/29/il-gas-in-calo-4-a-64-euro-al-megawattora_b5a9fdb5-aeb7-4c84-8903-82be5b428ac0.html"
-    },
-    {
-     "nome": "Finanza.com",
-     "titolo": "Il prezzo del gas TTF sotto i 65 euro (29 dicembre)",
-     "url": "https://www.finanza.com/finanza/valute-e-materie-prime/prezzo-gas-naturale-ttf-calo"
+     "nome": "Euroborsa",
+     "titolo": "Piazza Affari chiude il 2026, seconda in Europa (30 dicembre)",
+     "url": "https://euroborsa.it/piazza-affari-chiusura-2026-ftse-mib-capitalizzazione-borsa-milano.aspx"
     }
    ]
   }
