@@ -1,11 +1,39 @@
 {
  "v": 1,
- "aggiornato": "2026-12-31",
+ "aggiornato": "2027-01-01",
  "mesi": [
+  "2027-01",
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2027-01-01-cartelle-96-rate",
+   "data": "2027-01-01",
+   "cat": "Tasse",
+   "titolo": "Cartelle del fisco, dal 1° gennaio si possono pagare in 96 rate",
+   "nastro": "Cartelle, da gennaio fino a 96 rate",
+   "numero": "96",
+   "min": 3
+  },
+  {
+   "id": "2027-01-01-fed-verbali-rialzi",
+   "data": "2027-01-01",
+   "cat": "Stati Uniti",
+   "titolo": "Fed, i verbali di dicembre: quasi tutti vedono altri rialzi nel 2027",
+   "nastro": "Fed, i verbali: altri rialzi nel 2027",
+   "numero": "+0,25",
+   "min": 2
+  },
+  {
+   "id": "2027-01-01-petrolio-wall-street",
+   "data": "2027-01-01",
+   "cat": "Borsa",
+   "titolo": "Ultimo giorno del 2026: balza il petrolio, Wall Street chiude in calo",
+   "nastro": "Petrolio su di oltre il 5%, Wall Street giù",
+   "numero": "oltre +5%",
+   "min": 2
+  },
   {
    "id": "2026-12-31-bolletta-luce-vulnerabili",
    "data": "2026-12-31",

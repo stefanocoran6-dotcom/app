@@ -1,217 +1,202 @@
 {
  "v": 1,
- "data": "2026-12-31",
+ "data": "2027-01-01",
  "articoli": [
   {
-   "id": "2026-12-31-bolletta-luce-vulnerabili",
-   "cat": "Bollette",
-   "nastro": "Luce, bolletta −7,6% per i vulnerabili",
-   "titolo": "Bolletta della luce, −7,6% da gennaio per i clienti vulnerabili",
-   "evid": "−7,6% da gennaio",
-   "sommario": "Mercoledì 30 dicembre l'Arera ha aggiornato il prezzo della luce per circa 3 milioni di clienti vulnerabili. Da gennaio a marzo 2027 la bolletta tipo scende del 7,6%.",
-   "numero": "−7,6%",
-   "nota": "prima +37,3%",
-   "didascalia": "Il calo della bolletta della luce per il cliente tipo vulnerabile in Maggior Tutela, da gennaio a marzo 2027 rispetto a ottobre-dicembre 2026",
+   "id": "2027-01-01-cartelle-96-rate",
+   "cat": "Tasse",
+   "nastro": "Cartelle, da gennaio fino a 96 rate",
+   "titolo": "Cartelle del fisco, dal 1° gennaio si possono pagare in 96 rate",
+   "evid": "in 96 rate",
+   "sommario": "Da venerdì 1° gennaio chi ha un debito con il fisco fino a 120.000 euro può chiedere di pagarlo in 96 rate mensili, cioè in otto anni, senza presentare documenti. Fino al 2026 il limite era di 84 rate.",
+   "numero": "96",
+   "nota": "prima 84",
+   "didascalia": "Il numero massimo di rate mensili per pagare una cartella fino a 120.000 euro con una semplice richiesta, per le domande del 2027 e del 2028",
    "breve": [
-    "Mercoledì 30 dicembre l'Arera ha annunciato che da gennaio a marzo 2027 la bolletta della luce del cliente tipo vulnerabile scende del 7,6% rispetto ai tre mesi precedenti.",
-    "Il calo riguarda solo i circa 3 milioni di clienti vulnerabili rimasti in Maggior Tutela, per esempio chi ha almeno 75 anni o ha diritto al bonus sociale.",
-    "Scende perché il gas costa meno all'ingrosso, grazie al clima mite e al molto vento; ma nei dodici mesi da aprile 2026 a marzo 2027 la spesa resta più alta del 23,8%."
+    "Per le domande presentate dal 1° gennaio 2027 il debito con l'Agenzia delle Entrate-Riscossione, fino a 120.000 euro, si può dividere in 96 rate mensili: otto anni.",
+    "Basta dichiarare di trovarsi in una difficoltà economica temporanea. Per arrivare fino a 120 rate, cioè dieci anni, bisogna invece dimostrarla, per esempio con l'Isee.",
+    "La regola viene dalla riforma della riscossione del 2024, che allarga il limite a tappe: 84 rate per le domande del 2025 e del 2026, 96 per il 2027 e il 2028, 108 dal 2029."
    ],
    "corpo": [
     {
-     "h": "Che cosa è successo",
+     "h": "Che cosa cambia",
      "p": [
-      "Mercoledì 30 dicembre l'Arera, l'autorità pubblica che controlla i servizi di luce, gas e acqua, ha fissato le nuove condizioni per i clienti vulnerabili che hanno ancora la Maggior Tutela. In questo servizio il prezzo lo aggiorna l'Arera ogni tre mesi.",
-      "Per il cliente tipo, una famiglia che consuma 2.000 kilowattora l'anno con un contatore da 3 kilowatt, la bolletta di gennaio, febbraio e marzo 2027 sarà più bassa del 7,6% rispetto a ottobre-dicembre 2026. Il kilowattora è l'unità che misura l'energia consumata: dal 1° gennaio costa 40,12 centesimi, tasse comprese, contro i 43,43 di ottobre."
+      "La cartella di pagamento è la richiesta con cui l'Agenzia delle Entrate-Riscossione, l'ente pubblico che incassa i debiti verso lo Stato, chiede di pagare tasse, multe o contributi non versati. Chi non riesce a pagare tutto insieme può chiedere di dividere la somma in **rate** mensili.",
+      "Da venerdì 1° gennaio 2027 il numero massimo di rate che si ottiene con una semplice richiesta sale da 84 a 96, cioè otto anni. Vale per i debiti fino a 120.000 euro, contando solo quelli inseriti nella stessa domanda. Conta l'anno in cui si presenta la domanda."
      ]
     },
     {
-     "h": "Chi riguarda",
+     "h": "Quando servono i documenti",
      "p": [
-      "Sono circa 3 milioni di clienti. Secondo l'Arera è vulnerabile chi ha compiuto 75 anni, chi ha diritto al bonus sociale per la luce, chi ha una disabilità riconosciuta dalla legge 104, chi vive in una casa di emergenza dopo una calamità o su una piccola isola non collegata alla rete nazionale.",
-      "Per tutti gli altri questo aggiornamento non vale. Chi non è vulnerabile e non aveva scelto un'offerta del mercato libero è passato dal 1° luglio 2024 al Servizio a Tutele Graduali, che finisce il 31 marzo 2027. Il suo prezzo dipende da quel servizio o dal contratto firmato."
+      "Per le 96 rate basta dichiarare di essere in una temporanea difficoltà economica, senza allegare altro. Chi ha bisogno di più tempo può arrivare fino a 120 rate, dieci anni, ma deve dimostrare la difficoltà.",
+      "Per le persone e le ditte individuali con contabilità semplificata si guarda l'Isee, l'indicatore che misura la situazione economica di una famiglia. Per le altre imprese si guardano i conti dell'azienda, per i condomini l'ultimo rendiconto. Sopra i 120.000 euro di debito i documenti servono sempre, e il massimo resta di 120 rate."
      ]
     },
     {
-     "h": "Perché il prezzo scende",
+     "h": "Da dove viene la regola",
      "p": [
-      "Il motivo principale è il prezzo all'ingrosso dell'elettricità, quello pagato da chi la compra in grandi quantità, previsto in calo per i primi tre mesi del 2027. In Italia molta elettricità si produce con il gas, che costa meno. Secondo l'Arera aiutano il clima mite e il molto vento per le pale eoliche.",
-      "Salgono invece i costi per tenere in equilibrio la rete elettrica, più alti d'inverno, e di poco quelli per il trasporto e il contatore. Gli oneri di sistema, che finanziano per esempio le rinnovabili, restano quasi uguali. L'Arera avverte che le tensioni internazionali pesano ancora sui prezzi."
+      "Il cambiamento non è una misura nuova: lo prevede il decreto legislativo 110 del 2024, la riforma della riscossione. Ha deciso di allungare i tempi a tappe. Le domande del 2025 e del 2026 arrivavano a 84 rate, quelle del 2027 e del 2028 arrivano a 96, dal 2029 si potrà chiedere fino a 108 rate."
      ]
     },
     {
-     "h": "Il conto dell'anno",
+     "h": "Come si chiede",
      "p": [
-      "Il calo arriva dopo un forte aumento: da ottobre a dicembre 2026 la stessa bolletta era salita del 37,3%. Per questo la spesa del cliente tipo nei dodici mesi da aprile 2026 a marzo 2027 è di 731,42 euro, il 23,8% in più dei 590,73 euro dei dodici mesi precedenti."
+      "La domanda si fa sul sito dell'Agenzia delle Entrate-Riscossione, con il servizio Rateizza adesso nell'area riservata, entrando con Spid, carta d'identità elettronica o Cns. Le richieste con i documenti si possono mandare anche per Pec o allo sportello.",
+      "Più rate vuol dire una rata più bassa ogni mese, ma anche pagare **interessi** per più tempo: alla fine il totale pagato cresce. Sul sito c'è un simulatore che calcola il numero di rate e l'importo indicativo."
      ]
     }
    ],
-   "perche": "Chi ha almeno 75 anni, il bonus sociale o una delle altre condizioni ed è rimasto in Maggior Tutela troverà il nuovo prezzo nelle bollette dei primi tre mesi del 2027. Per gli altri il prezzo dipende dal contratto.",
+   "perche": "Chi ha ricevuto una cartella e non riesce a pagarla tutta insieme ha da gennaio più tempo a disposizione. Rate più lunghe pesano meno ogni mese, ma costano di più in interessi.",
    "fonti": [
     {
-     "nome": "Arera",
-     "titolo": "Il comunicato sul −7,6% per i clienti vulnerabili (30 dicembre)",
-     "url": "https://www.arera.it/comunicati-stampa/dettaglio/elettricita-maggior-tutela-76-nel-i-trimestre-2027-per-i-clienti-vulnerabili"
-    },
-    {
-     "nome": "Arera",
-     "titolo": "Chi sono i clienti vulnerabili e che cosa succede agli altri",
-     "url": "https://www.arera.it/consumatori/fine-tutela-ele"
-    },
-    {
-     "nome": "Arera",
-     "titolo": "Il comunicato sul +37,3% di ottobre-dicembre 2026 (29 settembre)",
-     "url": "https://www.arera.it/comunicati-stampa/dettaglio/elettricit%C3%A0-maggior-tutela-373-nel-iv-trimestre-2026-per-i-clienti-vulnerabili"
-    },
-    {
      "nome": "Sky TG24",
-     "titolo": "La bolletta della luce dei vulnerabili nel 2027 (30 dicembre)",
-     "url": "https://tg24.sky.it/economia/2026/12/30/bolletta-luce-2027-vulnerabili"
+     "titolo": "Cartelle a rate, che cosa cambia nel 2027 (31 dicembre)",
+     "url": "https://tg24.sky.it/economia/2026/12/31/cartelle-esattoriali-pagamento-rate-novita-2027"
     },
     {
-     "nome": "ANSA",
-     "titolo": "Cala la bolletta della luce per i vulnerabili (30 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/economia/2026/12/30/cala-la-bolletta-della-luce-76-nel-primo-trimestre-2027-per-vulnerabili_9ffac15e-ea34-4ddd-832f-f0c16bee5e4c.html"
+     "nome": "Panorama",
+     "titolo": "Cartelle fino a 96 rate dal 2027: regole e documenti (29 dicembre)",
+     "url": "https://www.panorama.it/attualita/economia/cartelle-esattoriali-fino-a-96-rate-cosa-cambia-nel-2027"
     },
     {
-     "nome": "Radiocor (Borsa Italiana)",
-     "titolo": "Le ragioni del calo e il prezzo di riferimento (30 dicembre)",
-     "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/economia/dettaglio/arera-bollette-luce-76-in-i-trim-2027-per-vulnerabili-2-nRC_30122026_1529_376693778.html"
+     "nome": "QuotidianoPiù",
+     "titolo": "Le rate previste dal decreto legislativo 110 del 2024, anno per anno",
+     "url": "https://www.quotidianopiu.it/dettaglio/16936689/DLT_____20240729000000000000110"
     }
    ]
   },
   {
-   "id": "2026-12-31-fiducia-istat-dicembre",
-   "cat": "Economia",
-   "nastro": "Famiglie meno fiduciose, imprese di più",
-   "titolo": "Istat, cala la fiducia delle famiglie. Sale quella delle imprese",
-   "evid": "cala la fiducia delle famiglie",
-   "sommario": "A dicembre le famiglie italiane sono più pessimiste sull'economia e sui propri conti. Le imprese invece, soprattutto nei servizi e nei negozi, vedono il futuro un po' meglio.",
-   "numero": "89,8",
-   "nota": "novembre 91,3",
-   "didascalia": "L'indice Istat della fiducia dei consumatori a dicembre 2026",
+   "id": "2027-01-01-fed-verbali-rialzi",
+   "cat": "Stati Uniti",
+   "nastro": "Fed, i verbali: altri rialzi nel 2027",
+   "titolo": "Fed, i verbali di dicembre: quasi tutti vedono altri rialzi nel 2027",
+   "evid": "altri rialzi nel 2027",
+   "sommario": "La banca centrale degli Stati Uniti ha pubblicato il resoconto della riunione di dicembre. Quasi tutti i partecipanti pensano che nel 2027 servirà alzare ancora i tassi di interesse per frenare l'inflazione.",
+   "numero": "+0,25",
+   "nota": "rialzo di dicembre",
+   "didascalia": "L'aumento, in punti percentuali, del tasso di interesse di riferimento deciso dalla Fed nella riunione dell'8 e 9 dicembre 2026",
    "breve": [
-    "Mercoledì 30 dicembre l'Istat ha comunicato che a dicembre l'indice della fiducia dei consumatori è sceso a 89,8, da 91,3 di novembre.",
-    "Peggiorano i giudizi delle famiglie sia sull'economia in generale sia sulla propria situazione, e anche le attese per i prossimi mesi.",
-    "L'indice della fiducia delle imprese è salito a 95,0, da 93,9: crescono servizi, commercio al dettaglio e costruzioni, mentre l'industria manifatturiera cala."
+    "Mercoledì 30 dicembre la Fed ha pubblicato i verbali della riunione dell'8 e 9 dicembre, quando ha alzato i tassi di 0,25 punti con il voto di tutti i 12 membri.",
+    "Secondo i verbali quasi tutti i partecipanti ritengono probabile che nel 2027 serviranno altri rialzi, perché l'inflazione resta sopra l'obiettivo del 2%.",
+    "Alcuni hanno detto che potrebbero servire aumenti più grandi di 0,25 punti, se l'inflazione non mostrerà di scendere in modo convincente."
    ],
    "corpo": [
     {
-     "h": "Che cosa misura l'Istat",
+     "h": "Che cosa sono i verbali",
      "p": [
-      "Ogni mese l'Istat, l'istituto pubblico di statistica, chiede a un campione di famiglie e di imprese come vedono l'economia e i propri affari, adesso e nei mesi a venire. Le risposte diventano due numeri. Ognuno è un **indice**: da solo dice poco, ma mostra se l'umore migliora o peggiora da un mese all'altro.",
-      "Mercoledì 30 dicembre l'Istat ha diffuso i dati di dicembre. La fiducia dei consumatori è scesa a 89,8, da 91,3 di novembre. Quella delle imprese è salita a 95,0, da 93,9."
+      "La **Fed** è la **banca centrale** degli Stati Uniti: decide il **tasso** di interesse di riferimento, che influenza quanto costano prestiti e mutui in tutto il Paese. Dopo ogni riunione pubblica, a qualche settimana di distanza, i verbali: il resoconto di come si è discusso e di che cosa pensano i partecipanti.",
+      "Mercoledì 30 dicembre sono usciti i verbali della riunione dell'8 e 9 dicembre 2026. In quella riunione la Fed aveva alzato il tasso di 0,25 punti. La decisione è stata presa all'unanimità dai 12 membri che votano."
      ]
     },
     {
-     "h": "Le famiglie",
+     "h": "Che cosa dicono",
      "p": [
-      "L'indice delle famiglie si divide in quattro parti, e scendono tutte. Il clima economico, cioè come si vede l'economia del Paese, passa da 83,6 a 82,4. Quello sulla propria situazione da 94,2 a 92,4. Le opinioni sul presente calano da 89,5 a 88,6, le attese sul futuro da 93,7 a 91,3.",
-      "Tra le singole domande qualcosa migliora: per esempio cresce l'intenzione di comprare elettrodomestici ed elettronica."
+      "Secondo i verbali, quasi tutti i partecipanti pensano che nel 2027 sarà probabilmente opportuno alzare ancora i tassi. Il motivo è l'**inflazione**, cioè l'aumento dei prezzi, che resta sopra l'obiettivo del 2% fissato dalla Fed.",
+      "Alcuni hanno aggiunto che potrebbero servire rialzi più grandi di 0,25 punti, se i prezzi non mostreranno di rallentare in modo convincente."
      ]
     },
     {
-     "h": "Le imprese",
+     "h": "Perché alzare i tassi",
      "p": [
-      "Tra le imprese l'umore migliora quasi ovunque. Nei servizi l'indice sale da 95,0 a 97,2, nel commercio al dettaglio, cioè i negozi, da 99,3 a 102,0, nelle costruzioni da 94,6 a 95,8.",
-      "Scende solo l'industria manifatturiera, quella che fabbrica prodotti: da 90,9 a 90,4. Le imprese del settore giudicano peggio gli ordini ricevuti, ma si aspettano di produrre di più. Nelle costruzioni migliorano i giudizi sugli ordini, ma calano le attese sui posti di lavoro."
+      "Quando i tassi salgono, prendere soldi in prestito costa di più. Famiglie e imprese spendono e investono un po' meno, e questo nel tempo aiuta a frenare i prezzi. Il rovescio è che l'economia può rallentare."
      ]
     },
     {
-     "h": "Perché si guarda la fiducia",
+     "h": "Che cosa c'entra con l'Europa",
      "p": [
-      "La fiducia è un indizio, non una previsione. Le famiglie che vedono il futuro con più preoccupazione spesso rimandano gli acquisti non necessari e mettono da parte più soldi. Le imprese più fiduciose sono più disposte a investire e ad assumere. Per questo economisti e governi seguono questi dati, insieme a quelli su consumi, produzione e lavoro."
+      "I tassi americani pesano anche sui mercati europei. Tassi più alti negli Stati Uniti tendono a rendere più attraente il dollaro, e questo cambia il **tasso di cambio** con l'euro, che giovedì 31 dicembre era intorno a 1,06 dollari. Per l'Italia e l'area euro, però, i tassi li decide la Bce, la Banca centrale europea, non la Fed."
      ]
     }
    ],
-   "perche": "Questi indici raccontano come si sentono famiglie e imprese prima che i cambiamenti si vedano nei consumi e nel lavoro. Un solo mese dice poco: conta se la tendenza continua nei prossimi.",
+   "perche": "Le scelte della Fed influenzano il dollaro, i mercati e il costo del denaro in tutto il mondo. Nei prossimi mesi conteranno i dati sui prezzi americani, che diranno se i rialzi arriveranno davvero.",
    "fonti": [
     {
      "nome": "Teleborsa (ANSA)",
-     "titolo": "A dicembre cala la fiducia dei consumatori, sale quella delle imprese (30 dicembre)",
-     "url": "https://teleborsa.ansa.it/notiziario/economia/istat-a-dicembre-cala-la-fiducia-consumatori-ma-sale-quella-delle-imprese/"
+     "titolo": "Le Borse europee a fine anno e i verbali della Fed (31 dicembre)",
+     "url": "https://teleborsa.ansa.it/notiziario/finanza/borse-ue-chiudono-ultima-seduta-del-2026-in-frazionale-ribasso/"
     },
     {
-     "nome": "Agra Press",
-     "titolo": "I dati Istat di dicembre, indice per indice (30 dicembre)",
-     "url": "https://www.agrapress.it/2026/12/istat-a-dicembre-2026-cala-fiducia-dei-consumatori-e-sale-quella-delle-imprese/"
+     "nome": "Yahoo Finance (Proactive)",
+     "titolo": "I verbali indicano altri rialzi nel 2027 (30 dicembre)",
+     "url": "https://finance.yahoo.com/economy/policy/articles/fed-minutes-signal-more-rate-195000910.html"
     },
     {
-     "nome": "Business People",
-     "titolo": "La fiducia dei consumatori a 89,8 punti (30 dicembre)",
-     "url": "https://www.businesspeople.it/news/fiducia-dei-consumatori-ai-minimi-dal-2022-lindice-istat-scende-a-898-punti/"
+     "nome": "The National News Desk (KOMO)",
+     "titolo": "Più rialzi probabili nel 2027, il voto unanime di dicembre (30 dicembre)",
+     "url": "https://komonews.com/news/nation-world/fed-minutes-more-rate-increases-likely-ahead-in-2027-to-tackle-stubborn-inflation"
     },
     {
-     "nome": "Istat",
-     "titolo": "Il comunicato di novembre, con la data di uscita dei dati di dicembre",
-     "url": "https://www.istat.it/comunicato-stampa/fiducia-dei-consumatori-e-delle-imprese-novembre-2026/"
+     "nome": "ANSA",
+     "titolo": "Le Borse europee a fine anno e il cambio euro-dollaro (31 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/31/borsa-europa-contrastata-a-fine-anno-parigi-032-londra-005_0cff5a12-031f-4c5e-9ce7-4048c8932fec.html"
     }
    ]
   },
   {
-   "id": "2026-12-31-borsa-milano-fine-anno",
+   "id": "2027-01-01-petrolio-wall-street",
    "cat": "Borsa",
-   "nastro": "Milano chiude il 2026 con circa il +15%",
-   "titolo": "Borsa, ultima seduta dell'anno: Milano +0,19%, nel 2026 circa +15%",
-   "evid": "nel 2026 circa +15%",
-   "sommario": "Mercoledì 30 dicembre Piazza Affari ha chiuso l'anno con un piccolo rialzo. Nel 2026 l'indice principale della Borsa di Milano è salito di circa il 15%.",
-   "numero": "+0,19%",
-   "nota": "anno circa +15%",
-   "didascalia": "La variazione del Ftse Mib, l'indice delle 40 principali società della Borsa di Milano, mercoledì 30 dicembre 2026",
+   "nastro": "Petrolio su di oltre il 5%, Wall Street giù",
+   "titolo": "Ultimo giorno del 2026: balza il petrolio, Wall Street chiude in calo",
+   "evid": "balza il petrolio",
+   "sommario": "Giovedì 31 dicembre, con la Borsa di Milano chiusa, il prezzo del petrolio è salito di oltre il 5% per le tensioni intorno all'Iran. Le Borse europee aperte hanno chiuso quasi ferme, Wall Street in calo di circa lo 0,9%.",
+   "numero": "oltre +5%",
+   "nota": "petrolio Wti",
+   "didascalia": "Il rialzo del prezzo del petrolio americano Wti giovedì 31 dicembre 2026",
    "breve": [
-    "Mercoledì 30 dicembre, ultima seduta del 2026, il Ftse Mib è salito dello 0,19% e ha chiuso a 51.683 punti.",
-    "Nell'intero 2026 l'indice ha guadagnato circa il 15%: tra le principali Borse europee solo Amsterdam ha fatto meglio, con circa il 20%.",
-    "La Borsa di Milano riapre lunedì 4 gennaio; i mercati aspettavano i verbali della riunione di dicembre della Fed."
+    "Giovedì 31 dicembre il petrolio americano Wti è salito di oltre il 5%, per i timori di nuove tensioni militari intorno all'Iran.",
+    "Milano e Francoforte erano chiuse; Parigi ha perso lo 0,32%, Madrid lo 0,24%, Londra ha guadagnato lo 0,05%.",
+    "A New York i tre indici principali hanno perso circa lo 0,9%, chiudendo il 2026 comunque in rialzo, ma con il risultato annuale più debole dal 2022."
    ],
    "corpo": [
     {
-     "h": "Come è andata",
+     "h": "L'Europa a metà giornata",
      "p": [
-      "Mercoledì 30 dicembre la Borsa di Milano ha aperto per l'ultima volta nel 2026. Il Ftse Mib, l'**indice** che riassume l'andamento delle 40 principali società quotate a Milano, ha chiuso in rialzo dello 0,19%, a 51.683 punti. Le altre Borse europee hanno chiuso poco sopra la parità: Francoforte ha guadagnato lo 0,35%, Parigi circa lo 0,1%.",
-      "Giovedì 31 dicembre e venerdì 1° gennaio Piazza Affari resta chiusa. Le contrattazioni ripartono lunedì 4 gennaio."
+      "Giovedì 31 dicembre la Borsa di Milano e quella di Francoforte sono rimaste chiuse per le feste. Le altre Borse europee hanno lavorato solo fino a metà giornata e hanno chiuso quasi ferme: Parigi ha perso lo 0,32%, Madrid lo 0,24%, mentre Londra ha guadagnato lo 0,05%.",
+      "L'euro è rimasto intorno a 1,06 dollari. Piazza Affari riapre lunedì 4 gennaio."
      ]
     },
     {
-     "h": "Il bilancio del 2026",
+     "h": "Il salto del petrolio",
      "p": [
-      "Nell'anno il Ftse Mib è salito di circa il 15%. Tra le principali Borse europee solo Amsterdam ha guadagnato di più, intorno al 20%.",
-      "Un indice che sale vuol dire che, in media, le **azioni** delle società che lo compongono valgono di più. Non vuol dire che tutte siano salite, e l'andamento di un anno non dice nulla su quello del successivo."
+      "La notizia della giornata è stata il prezzo del petrolio. Il Wti, il petrolio di riferimento negli Stati Uniti, è salito di oltre il 5% in un solo giorno. Secondo le agenzie e i siti finanziari, a spingerlo sono stati i timori di nuove azioni militari intorno all'Iran, uno dei Paesi che producono più petrolio, in una zona da cui passa una parte importante del greggio mondiale.",
+      "Il petrolio più caro pesa su chi ne consuma molto: nella giornata sono scese, tra le altre, le **azioni** di diverse compagnie aeree, per cui il carburante è una delle spese principali."
      ]
     },
     {
-     "h": "L'euro e la Fed",
+     "h": "Wall Street chiude l'anno in calo",
      "p": [
-      "L'euro ha chiuso l'anno intorno a 1,06 dollari: per comprare un euro servono circa 1,06 dollari. Questo **tasso di cambio** conta per chi viaggia fuori dall'Europa e per le imprese che vendono o comprano all'estero.",
-      "Mercoledì 30 dicembre gli investitori aspettavano anche i verbali della **Fed**, la banca centrale degli Stati Uniti: il resoconto della riunione di dicembre, quando ha alzato i tassi di interesse di 0,25 punti. Dai verbali i mercati cercano di capire se nel 2027 arriveranno altri rialzi."
+      "A New York, a **Wall Street**, i tre indici principali, S&P 500, Dow Jones e Nasdaq, hanno perso tutti circa lo 0,9%. Oltre al petrolio hanno pesato i timori sull'inflazione e sui tassi di interesse alti.",
+      "Nel complesso del 2026 gli indici americani hanno chiuso in rialzo, ma con il risultato annuale più debole dal 2022."
+     ]
+    },
+    {
+     "h": "Perché il petrolio conta",
+     "p": [
+      "Dal petrolio dipendono i prezzi di benzina e gasolio, i costi dei trasporti e, in parte, quelli dell'energia. Per questo un rialzo forte può spingere in su l'**inflazione**. Un solo giorno però dice poco: conta se il prezzo resta alto nelle settimane seguenti."
      ]
     }
    ],
-   "perche": "La Borsa riflette quanto valgono le società e quello che gli investitori si aspettano dall'economia. Un anno buono non garantisce il successivo: chi investe guarda a periodi lunghi, non a un singolo anno.",
+   "perche": "Il prezzo del petrolio arriva fino ai distributori di benzina e alle bollette. Un balzo di un giorno non cambia subito i prezzi: conta quanto dura.",
    "fonti": [
     {
      "nome": "ANSA",
-     "titolo": "La chiusura della Borsa di Milano (30 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/30/borsa-milano-chiude-a-019-con-inwit-e-saipem-in-luce_a72e1421-2cb3-44f2-80c5-ecb34249a944.html"
+     "titolo": "Le Borse europee a fine anno e il petrolio (31 dicembre)",
+     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/31/borsa-europa-contrastata-a-fine-anno-parigi-032-londra-005_0cff5a12-031f-4c5e-9ce7-4048c8932fec.html"
     },
     {
-     "nome": "Money.it",
-     "titolo": "Piazza Affari chiude in lieve rialzo, con i valori della seduta (30 dicembre)",
-     "url": "https://www.money.it/piazza-affari-chiude-in-lieve-rialzo-30-12-2026"
+     "nome": "Teleborsa (ANSA)",
+     "titolo": "Le Borse europee chiudono il 2026 in lieve calo (31 dicembre)",
+     "url": "https://teleborsa.ansa.it/notiziario/finanza/borse-ue-chiudono-ultima-seduta-del-2026-in-frazionale-ribasso/"
     },
     {
-     "nome": "FIRSTonline",
-     "titolo": "Il bilancio annuale delle Borse, l'euro e l'attesa per la Fed (30 dicembre)",
-     "url": "https://www.firstonline.info/borse-30-dicembre-piazza-affari-al-top-deuropa-nel-2026-con-un-rialzo-annuo-del-15-milano-ha-fatto-meglio-di-nasdaq-e-sp/"
+     "nome": "The Motley Fool",
+     "titolo": "Wall Street nell'ultima seduta del 2026 (31 dicembre)",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
     },
     {
-     "nome": "MilanoFinanza",
-     "titolo": "La giornata dei mercati e il bilancio del 2026 (30 dicembre)",
-     "url": "https://www.milanofinanza.it/news/borse-oggi-diretta-30-dicembre-2026-chiusura-apertura-europee-borsa-milano-ftse-mib-piazza-affari-202612300831005828"
-    },
-    {
-     "nome": "Euroborsa",
-     "titolo": "Piazza Affari chiude il 2026, seconda in Europa (30 dicembre)",
-     "url": "https://euroborsa.it/piazza-affari-chiusura-2026-ftse-mib-capitalizzazione-borsa-milano.aspx"
+     "nome": "Invezz",
+     "titolo": "Il Dow Jones chiude il 2026 in calo (31 dicembre)",
+     "url": "https://invezz.com/news/2026/12/31/dow-jones-closes-447-points-lower-as-wall-street-ends-volatile-2026-on-a-low-note/"
     }
    ]
   }
