@@ -1,12 +1,30 @@
 {
  "v": 1,
- "aggiornato": "2027-01-01",
+ "aggiornato": "2027-01-02",
  "mesi": [
   "2027-01",
   "2026-12",
   "2026-11"
  ],
  "articoli": [
+  {
+   "id": "2027-01-02-pensioni-gennaio",
+   "data": "2027-01-02",
+   "cat": "Pensioni",
+   "titolo": "Pensioni, a gennaio l'aumento del 3,2%: si paga il 4 e il 5",
+   "nastro": "Pensioni di gennaio più alte del 3,2%",
+   "numero": "+3,2%",
+   "min": 3
+  },
+  {
+   "id": "2027-01-02-pedaggi",
+   "data": "2027-01-02",
+   "cat": "Prezzi",
+   "titolo": "Autostrade, dal 1° gennaio i pedaggi salgono del 2,1%",
+   "nastro": "Autostrade, pedaggi su del 2,1%",
+   "numero": "+2,1%",
+   "min": 2
+  },
   {
    "id": "2027-01-01-cartelle-96-rate",
    "data": "2027-01-01",

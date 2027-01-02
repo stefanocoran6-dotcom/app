@@ -1,202 +1,137 @@
 {
  "v": 1,
- "data": "2027-01-01",
+ "data": "2027-01-02",
  "articoli": [
   {
-   "id": "2027-01-01-cartelle-96-rate",
-   "cat": "Tasse",
-   "nastro": "Cartelle, da gennaio fino a 96 rate",
-   "titolo": "Cartelle del fisco, dal 1° gennaio si possono pagare in 96 rate",
-   "evid": "in 96 rate",
-   "sommario": "Da venerdì 1° gennaio chi ha un debito con il fisco fino a 120.000 euro può chiedere di pagarlo in 96 rate mensili, cioè in otto anni, senza presentare documenti. Fino al 2026 il limite era di 84 rate.",
-   "numero": "96",
-   "nota": "prima 84",
-   "didascalia": "Il numero massimo di rate mensili per pagare una cartella fino a 120.000 euro con una semplice richiesta, per le domande del 2027 e del 2028",
+   "id": "2027-01-02-pensioni-gennaio",
+   "cat": "Pensioni",
+   "nastro": "Pensioni di gennaio più alte del 3,2%",
+   "titolo": "Pensioni, a gennaio l'aumento del 3,2%: si paga il 4 e il 5",
+   "evid": "l'aumento del 3,2%",
+   "sommario": "Con l'assegno di gennaio le pensioni crescono per recuperare l'aumento dei prezzi: il 3,2% pieno fino a 2.447,40 euro lordi al mese, meno sopra. Alle Poste si ritira da lunedì 4 gennaio, in banca arriva martedì 5.",
+   "numero": "+3,2%",
+   "nota": "nel 2026 +1,4%",
+   "didascalia": "La rivalutazione provvisoria delle pensioni per il 2027, data per intero agli assegni fino a quattro volte il minimo",
    "breve": [
-    "Per le domande presentate dal 1° gennaio 2027 il debito con l'Agenzia delle Entrate-Riscossione, fino a 120.000 euro, si può dividere in 96 rate mensili: otto anni.",
-    "Basta dichiarare di trovarsi in una difficoltà economica temporanea. Per arrivare fino a 120 rate, cioè dieci anni, bisogna invece dimostrarla, per esempio con l'Isee.",
-    "La regola viene dalla riforma della riscossione del 2024, che allarga il limite a tappe: 84 rate per le domande del 2025 e del 2026, 96 per il 2027 e il 2028, 108 dal 2029."
+    "Dal 1° gennaio 2027 le pensioni sono rivalutate del 3,2%, cioè aumentano per tenere il passo con i prezzi. La percentuale è fissata da un decreto del ministero dell'Economia del 13 novembre 2026.",
+    "Il 3,2% intero spetta a chi riceve fino a 2.447,40 euro lordi al mese. Sopra, l'aumento scende a tappe, fino all'1,024% per gli assegni oltre 6.118,50 euro.",
+    "La pensione minima passa da 611,85 a 631,43 euro al mese. Alle Poste la pensione di gennaio si ritira da lunedì 4 gennaio, sul conto in banca arriva martedì 5."
    ],
    "corpo": [
     {
      "h": "Che cosa cambia",
      "p": [
-      "La cartella di pagamento è la richiesta con cui l'Agenzia delle Entrate-Riscossione, l'ente pubblico che incassa i debiti verso lo Stato, chiede di pagare tasse, multe o contributi non versati. Chi non riesce a pagare tutto insieme può chiedere di dividere la somma in **rate** mensili.",
-      "Da venerdì 1° gennaio 2027 il numero massimo di rate che si ottiene con una semplice richiesta sale da 84 a 96, cioè otto anni. Vale per i debiti fino a 120.000 euro, contando solo quelli inseriti nella stessa domanda. Conta l'anno in cui si presenta la domanda."
+      "Ogni anno a gennaio le pensioni vengono aumentate per recuperare la crescita dei prezzi dell'anno prima, cioè l'**inflazione**. Senza questo aumento, con gli stessi soldi si comprerebbe ogni anno un po' meno: si perderebbe **potere d'acquisto**.",
+      "Per il 2027 l'aumento è del 3,2%. L'ha fissato un decreto del ministero dell'Economia firmato venerdì 13 novembre 2026 e pubblicato in Gazzetta Ufficiale martedì 24 novembre. Per chi prende 1.000 euro al mese di importo **lordo**, cioè prima delle tasse, vuol dire 32 euro lordi in più."
      ]
     },
     {
-     "h": "Quando servono i documenti",
+     "h": "Chi riceve quanto",
      "p": [
-      "Per le 96 rate basta dichiarare di essere in una temporanea difficoltà economica, senza allegare altro. Chi ha bisogno di più tempo può arrivare fino a 120 rate, dieci anni, ma deve dimostrare la difficoltà.",
-      "Per le persone e le ditte individuali con contabilità semplificata si guarda l'Isee, l'indicatore che misura la situazione economica di una famiglia. Per le altre imprese si guardano i conti dell'azienda, per i condomini l'ultimo rendiconto. Sopra i 120.000 euro di debito i documenti servono sempre, e il massimo resta di 120 rate."
+      "L'aumento pieno del 3,2% spetta alle pensioni fino a quattro volte il minimo, cioè fino a 2.447,40 euro lordi al mese. Sopra questa soglia l'aumento si riduce per fasce, come deciso dalla legge di bilancio approvata martedì 29 dicembre: 2,88% fino a 3.059,25 euro, 1,92% fino a 3.671,10 euro, circa 1,5% fino a 4.894,80 euro, circa 1,18% fino a 6.118,50 euro e 1,024% oltre.",
+      "La pensione minima, l'importo che lo Stato garantisce a chi ha versato pochi contributi, sale da 611,85 a 631,43 euro al mese. Chi nel 2026 riceveva anche un piccolo aumento straordinario, che è finito il 31 dicembre, prendeva 619,80 euro: per lui l'aumento reale è di 11,63 euro al mese."
      ]
     },
     {
-     "h": "Da dove viene la regola",
+     "h": "Perché il 3,2% è provvisorio",
      "p": [
-      "Il cambiamento non è una misura nuova: lo prevede il decreto legislativo 110 del 2024, la riforma della riscossione. Ha deciso di allungare i tempi a tappe. Le domande del 2025 e del 2026 arrivavano a 84 rate, quelle del 2027 e del 2028 arrivano a 96, dal 2029 si potrà chiedere fino a 108 rate."
+      "La percentuale si basa su una stima dell'inflazione del 2026. Quando ci saranno i dati definitivi, se la stima risulterà diversa, le differenze verranno sistemate con un **conguaglio** nel 2028. Per il 2026 invece il dato definitivo ha confermato l'1,4% già dato: non ci sono arretrati."
      ]
     },
     {
-     "h": "Come si chiede",
+     "h": "Quando arriva",
      "p": [
-      "La domanda si fa sul sito dell'Agenzia delle Entrate-Riscossione, con il servizio Rateizza adesso nell'area riservata, entrando con Spid, carta d'identità elettronica o Cns. Le richieste con i documenti si possono mandare anche per Pec o allo sportello.",
-      "Più rate vuol dire una rata più bassa ogni mese, ma anche pagare **interessi** per più tempo: alla fine il totale pagato cresce. Sul sito c'è un simulatore che calcola il numero di rate e l'importo indicativo."
+      "Di solito la pensione si paga il primo giorno bancabile del mese, ma a gennaio si paga il secondo. Per questo chi la ritira alle Poste la trova da lunedì 4 gennaio, mentre chi la riceve su un **conto corrente** in banca la vede arrivare martedì 5 gennaio. In contanti si possono ritirare al massimo 1.000 euro netti: sopra serve un conto."
      ]
     }
    ],
-   "perche": "Chi ha ricevuto una cartella e non riesce a pagarla tutta insieme ha da gennaio più tempo a disposizione. Rate più lunghe pesano meno ogni mese, ma costano di più in interessi.",
+   "perche": "Chi è in pensione, o ha un genitore o un nonno in pensione, vede da gennaio un assegno un po' più alto. La cifra esatta si legge nel cedolino, il foglio con il dettaglio della pensione, sul sito dell'Inps.",
    "fonti": [
     {
      "nome": "Sky TG24",
-     "titolo": "Cartelle a rate, che cosa cambia nel 2027 (31 dicembre)",
-     "url": "https://tg24.sky.it/economia/2026/12/31/cartelle-esattoriali-pagamento-rate-novita-2027"
+     "titolo": "Pensioni di gennaio 2027: rivalutazione, fasce, minimo e date (1° gennaio)",
+     "url": "https://tg24.sky.it/economia/2027/01/01/pensioni-rivalutazione-aumenti-gennaio-2027"
     },
     {
-     "nome": "Panorama",
-     "titolo": "Cartelle fino a 96 rate dal 2027: regole e documenti (29 dicembre)",
-     "url": "https://www.panorama.it/attualita/economia/cartelle-esattoriali-fino-a-96-rate-cosa-cambia-nel-2027"
+     "nome": "ItaliaOggi",
+     "titolo": "Il decreto del 13 novembre: rivalutazione del 3,2% e nuovo minimo (26 novembre)",
+     "url": "https://www.italiaoggi.it/diritto-e-fisco/lavoro-e-previdenza/linflazione-premia-le-pensioni-da-gennaio-2027-rivalutazione-del-3-2-c87v353a"
     },
     {
-     "nome": "QuotidianoPiù",
-     "titolo": "Le rate previste dal decreto legislativo 110 del 2024, anno per anno",
-     "url": "https://www.quotidianopiu.it/dettaglio/16936689/DLT_____20240729000000000000110"
+     "nome": "QuiFinanza",
+     "titolo": "Le fasce della rivalutazione nella legge di bilancio 2027 (30 dicembre)",
+     "url": "https://quifinanza.it/fisco-tasse/leggi/quanto-costa-pacchetto-pensioni-legge-bilancio-2027/1029613/"
+    },
+    {
+     "nome": "Affaritaliani",
+     "titolo": "Pensioni di gennaio: il 4 alle Poste, il 5 in banca (21 dicembre)",
+     "url": "https://www.affaritaliani.it/economia/pensioni-gennaio-2027-pagamenti-in-due-date-diverse-linps-pubblica-il-calendario-ufficiale.html"
     }
    ]
   },
   {
-   "id": "2027-01-01-fed-verbali-rialzi",
-   "cat": "Stati Uniti",
-   "nastro": "Fed, i verbali: altri rialzi nel 2027",
-   "titolo": "Fed, i verbali di dicembre: quasi tutti vedono altri rialzi nel 2027",
-   "evid": "altri rialzi nel 2027",
-   "sommario": "La banca centrale degli Stati Uniti ha pubblicato il resoconto della riunione di dicembre. Quasi tutti i partecipanti pensano che nel 2027 servirà alzare ancora i tassi di interesse per frenare l'inflazione.",
-   "numero": "+0,25",
-   "nota": "rialzo di dicembre",
-   "didascalia": "L'aumento, in punti percentuali, del tasso di interesse di riferimento deciso dalla Fed nella riunione dell'8 e 9 dicembre 2026",
+   "id": "2027-01-02-pedaggi",
+   "cat": "Prezzi",
+   "nastro": "Autostrade, pedaggi su del 2,1%",
+   "titolo": "Autostrade, dal 1° gennaio i pedaggi salgono del 2,1%",
+   "evid": "salgono del 2,1%",
+   "sommario": "Da venerdì 1° gennaio su gran parte delle autostrade a pagamento il pedaggio costa il 2,1% in più. Alcune tratte restano ferme, altre salgono molto di più.",
+   "numero": "+2,1%",
+   "nota": "nel 2026 +1,5%",
+   "didascalia": "L'aumento dei pedaggi deciso per il 2027 sulle autostrade le cui società hanno il piano dei conti in corso di aggiornamento",
    "breve": [
-    "Mercoledì 30 dicembre la Fed ha pubblicato i verbali della riunione dell'8 e 9 dicembre, quando ha alzato i tassi di 0,25 punti con il voto di tutti i 12 membri.",
-    "Secondo i verbali quasi tutti i partecipanti ritengono probabile che nel 2027 serviranno altri rialzi, perché l'inflazione resta sopra l'obiettivo del 2%.",
-    "Alcuni hanno detto che potrebbero servire aumenti più grandi di 0,25 punti, se l'inflazione non mostrerà di scendere in modo convincente."
+    "Dal 1° gennaio 2027 i pedaggi aumentano del 2,1%, la stessa percentuale dell'inflazione programmata per il 2027. L'hanno deciso il ministero delle Infrastrutture e quello dell'Economia.",
+    "Restano fermi i pedaggi di Autostrade Alto Adriatico, Concessioni Autostradali Venete, A10 e A12 di Concessioni del Tirreno, A5 e A21 della Ivrea-Torino-Piacenza e Strada dei Parchi.",
+    "Su alcune tratte l'aumento è più alto: +12,96% sulla Tangenziale esterna di Milano, +7,10% sull'Autostrada Tirrenica, +6,62% sulla Pedemontana lombarda."
    ],
    "corpo": [
     {
-     "h": "Che cosa sono i verbali",
+     "h": "Che cosa cambia",
      "p": [
-      "La **Fed** è la **banca centrale** degli Stati Uniti: decide il **tasso** di interesse di riferimento, che influenza quanto costano prestiti e mutui in tutto il Paese. Dopo ogni riunione pubblica, a qualche settimana di distanza, i verbali: il resoconto di come si è discusso e di che cosa pensano i partecipanti.",
-      "Mercoledì 30 dicembre sono usciti i verbali della riunione dell'8 e 9 dicembre 2026. In quella riunione la Fed aveva alzato il tasso di 0,25 punti. La decisione è stata presa all'unanimità dai 12 membri che votano."
+      "Il pedaggio è quello che si paga al casello per usare un'autostrada. In Italia le autostrade a pagamento sono gestite da società che le hanno in concessione dallo Stato: le costruiscono o le mantengono e in cambio incassano i pedaggi.",
+      "Da venerdì 1° gennaio 2027 il pedaggio sale del 2,1% per le società che hanno un contratto in vigore e stanno aggiornando il loro piano economico-finanziario, cioè il documento che mette in fila investimenti, costi e incassi per gli anni a venire. Su un viaggio che finora costava 10 euro si pagano circa 21 centesimi in più. È il secondo anno di fila con un aumento: a gennaio 2026 era stato dell'1,5%."
      ]
     },
     {
-     "h": "Che cosa dicono",
+     "h": "Perché proprio il 2,1%",
      "p": [
-      "Secondo i verbali, quasi tutti i partecipanti pensano che nel 2027 sarà probabilmente opportuno alzare ancora i tassi. Il motivo è l'**inflazione**, cioè l'aumento dei prezzi, che resta sopra l'obiettivo del 2% fissato dalla Fed.",
-      "Alcuni hanno aggiunto che potrebbero servire rialzi più grandi di 0,25 punti, se i prezzi non mostreranno di rallentare in modo convincente."
+      "L'aumento è legato all'**inflazione** programmata, cioè alla crescita dei prezzi che il governo mette nei suoi conti per l'anno. Per il 2027 è del 2,1%. Lo prevedono una legge del 2024 e una delibera dell'Autorità di regolazione dei trasporti, l'ente pubblico che controlla le tariffe. Secondo il ministero delle Infrastrutture si tratta di un aumento contenuto."
      ]
     },
     {
-     "h": "Perché alzare i tassi",
+     "h": "Dove non cambia nulla",
      "p": [
-      "Quando i tassi salgono, prendere soldi in prestito costa di più. Famiglie e imprese spendono e investono un po' meno, e questo nel tempo aiuta a frenare i prezzi. Il rovescio è che l'economia può rallentare."
+      "Sette tratte tengono i prezzi fermi per tutto il 2027: Autostrade Alto Adriatico, Concessioni Autostradali Venete, i tronchi A10 e A12 di Concessioni del Tirreno, i tronchi A5 e A21 della Ivrea-Torino-Piacenza e Strada dei Parchi."
      ]
     },
     {
-     "h": "Che cosa c'entra con l'Europa",
+     "h": "Dove si paga molto di più",
      "p": [
-      "I tassi americani pesano anche sui mercati europei. Tassi più alti negli Stati Uniti tendono a rendere più attraente il dollaro, e questo cambia il **tasso di cambio** con l'euro, che giovedì 31 dicembre era intorno a 1,06 dollari. Per l'Italia e l'area euro, però, i tassi li decide la Bce, la Banca centrale europea, non la Fed."
-     ]
-    }
-   ],
-   "perche": "Le scelte della Fed influenzano il dollaro, i mercati e il costo del denaro in tutto il mondo. Nei prossimi mesi conteranno i dati sui prezzi americani, che diranno se i rialzi arriveranno davvero.",
-   "fonti": [
-    {
-     "nome": "Teleborsa (ANSA)",
-     "titolo": "Le Borse europee a fine anno e i verbali della Fed (31 dicembre)",
-     "url": "https://teleborsa.ansa.it/notiziario/finanza/borse-ue-chiudono-ultima-seduta-del-2026-in-frazionale-ribasso/"
-    },
-    {
-     "nome": "Yahoo Finance (Proactive)",
-     "titolo": "I verbali indicano altri rialzi nel 2027 (30 dicembre)",
-     "url": "https://finance.yahoo.com/economy/policy/articles/fed-minutes-signal-more-rate-195000910.html"
-    },
-    {
-     "nome": "The National News Desk (KOMO)",
-     "titolo": "Più rialzi probabili nel 2027, il voto unanime di dicembre (30 dicembre)",
-     "url": "https://komonews.com/news/nation-world/fed-minutes-more-rate-increases-likely-ahead-in-2027-to-tackle-stubborn-inflation"
-    },
-    {
-     "nome": "ANSA",
-     "titolo": "Le Borse europee a fine anno e il cambio euro-dollaro (31 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/31/borsa-europa-contrastata-a-fine-anno-parigi-032-londra-005_0cff5a12-031f-4c5e-9ce7-4048c8932fec.html"
-    }
-   ]
-  },
-  {
-   "id": "2027-01-01-petrolio-wall-street",
-   "cat": "Borsa",
-   "nastro": "Petrolio su di oltre il 5%, Wall Street giù",
-   "titolo": "Ultimo giorno del 2026: balza il petrolio, Wall Street chiude in calo",
-   "evid": "balza il petrolio",
-   "sommario": "Giovedì 31 dicembre, con la Borsa di Milano chiusa, il prezzo del petrolio è salito di oltre il 5% per le tensioni intorno all'Iran. Le Borse europee aperte hanno chiuso quasi ferme, Wall Street in calo di circa lo 0,9%.",
-   "numero": "oltre +5%",
-   "nota": "petrolio Wti",
-   "didascalia": "Il rialzo del prezzo del petrolio americano Wti giovedì 31 dicembre 2026",
-   "breve": [
-    "Giovedì 31 dicembre il petrolio americano Wti è salito di oltre il 5%, per i timori di nuove tensioni militari intorno all'Iran.",
-    "Milano e Francoforte erano chiuse; Parigi ha perso lo 0,32%, Madrid lo 0,24%, Londra ha guadagnato lo 0,05%.",
-    "A New York i tre indici principali hanno perso circa lo 0,9%, chiudendo il 2026 comunque in rialzo, ma con il risultato annuale più debole dal 2022."
-   ],
-   "corpo": [
-    {
-     "h": "L'Europa a metà giornata",
-     "p": [
-      "Giovedì 31 dicembre la Borsa di Milano e quella di Francoforte sono rimaste chiuse per le feste. Le altre Borse europee hanno lavorato solo fino a metà giornata e hanno chiuso quasi ferme: Parigi ha perso lo 0,32%, Madrid lo 0,24%, mentre Londra ha guadagnato lo 0,05%.",
-      "L'euro è rimasto intorno a 1,06 dollari. Piazza Affari riapre lunedì 4 gennaio."
-     ]
-    },
-    {
-     "h": "Il salto del petrolio",
-     "p": [
-      "La notizia della giornata è stata il prezzo del petrolio. Il Wti, il petrolio di riferimento negli Stati Uniti, è salito di oltre il 5% in un solo giorno. Secondo le agenzie e i siti finanziari, a spingerlo sono stati i timori di nuove azioni militari intorno all'Iran, uno dei Paesi che producono più petrolio, in una zona da cui passa una parte importante del greggio mondiale.",
-      "Il petrolio più caro pesa su chi ne consuma molto: nella giornata sono scese, tra le altre, le **azioni** di diverse compagnie aeree, per cui il carburante è una delle spese principali."
-     ]
-    },
-    {
-     "h": "Wall Street chiude l'anno in calo",
-     "p": [
-      "A New York, a **Wall Street**, i tre indici principali, S&P 500, Dow Jones e Nasdaq, hanno perso tutti circa lo 0,9%. Oltre al petrolio hanno pesato i timori sull'inflazione e sui tassi di interesse alti.",
-      "Nel complesso del 2026 gli indici americani hanno chiuso in rialzo, ma con il risultato annuale più debole dal 2022."
-     ]
-    },
-    {
-     "h": "Perché il petrolio conta",
-     "p": [
-      "Dal petrolio dipendono i prezzi di benzina e gasolio, i costi dei trasporti e, in parte, quelli dell'energia. Per questo un rialzo forte può spingere in su l'**inflazione**. Un solo giorno però dice poco: conta se il prezzo resta alto nelle settimane seguenti."
+      "Alcune società hanno regole diverse nei loro contratti. Sulla Tangenziale esterna di Milano il pedaggio sale del 12,96%, sulla Pedemontana lombarda del 6,62%. Sull'Autostrada Tirrenica, gestita dalla società Sat, l'aumento è del 7,10% e da gennaio si paga il pedaggio pieno anche sui 14,6 chilometri tra Tarquinia e Civitavecchia. Sulla Salerno-Pompei-Napoli l'aumento è del 2,361%."
      ]
     }
    ],
-   "perche": "Il prezzo del petrolio arriva fino ai distributori di benzina e alle bollette. Un balzo di un giorno non cambia subito i prezzi: conta quanto dura.",
+   "perche": "Chi usa l'auto per lavoro o per viaggiare spende un po' di più ai caselli. Quanto dipende dall'autostrada: su alcune tratte il prezzo è fermo, su altre sale oltre il 6%.",
    "fonti": [
     {
      "nome": "ANSA",
-     "titolo": "Le Borse europee a fine anno e il petrolio (31 dicembre)",
-     "url": "https://www.ansa.it/sito/notizie/topnews/2026/12/31/borsa-europa-contrastata-a-fine-anno-parigi-032-londra-005_0cff5a12-031f-4c5e-9ce7-4048c8932fec.html"
+     "titolo": "Pedaggi su del 2,1%, le tratte ferme e quelle con aumenti maggiori (1° gennaio)",
+     "url": "https://www.ansa.it/sito/notizie/economia/2027/01/01/scatta-laumento-dei-pedaggi-autostradali-da-oggi-21_9cbe91ec-c8dc-499f-98b5-f5a1a53e3003.html"
     },
     {
-     "nome": "Teleborsa (ANSA)",
-     "titolo": "Le Borse europee chiudono il 2026 in lieve calo (31 dicembre)",
-     "url": "https://teleborsa.ansa.it/notiziario/finanza/borse-ue-chiudono-ultima-seduta-del-2026-in-frazionale-ribasso/"
+     "nome": "Sky TG24",
+     "titolo": "Pedaggi 2027: l'aumento, le regole e le tratte escluse (1° gennaio)",
+     "url": "https://tg24.sky.it/motori/2027/01/01/autostrade-aumento-pedaggi-2027"
     },
     {
-     "nome": "The Motley Fool",
-     "titolo": "Wall Street nell'ultima seduta del 2026 (31 dicembre)",
-     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
+     "nome": "Motor1",
+     "titolo": "Pedaggi 2027, la tabella degli aumenti società per società (1° gennaio)",
+     "url": "https://it.motor1.com/news/820606/pedaggi-autostradali-aumenti-2027-ufficiale"
     },
     {
-     "nome": "Invezz",
-     "titolo": "Il Dow Jones chiude il 2026 in calo (31 dicembre)",
-     "url": "https://invezz.com/news/2026/12/31/dow-jones-closes-447-points-lower-as-wall-street-ends-volatile-2026-on-a-low-note/"
+     "nome": "Avvenire",
+     "titolo": "L'aumento dell'1,5% dei pedaggi a gennaio 2026",
+     "url": "https://www.avvenire.it/da-gennaio-2026-i-pedaggi-autostradali-aumenteranno-dell15_102629"
     }
    ]
   }
